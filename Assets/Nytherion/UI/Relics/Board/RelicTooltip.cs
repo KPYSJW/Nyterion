@@ -24,6 +24,31 @@ namespace Nytherion.UI.RelicBoard
     private const float LevelIconSpacing = 4f;
 
     public static RelicTooltip Instance { get; private set; }
+    public event System.Action EffectPreviewChanged;
+    public RelicSetBonusData PreviewSet { get; private set; }
+    public bool IsDecreasePreview { get; private set; }
+    public bool IsDraggingEffectPreview { get; private set; }
+    private Component effectPreviewOwner;
+
+    public void SetEffectPreview(RelicBlock block, Component owner, bool dragging, bool decrease = false)
+    {
+        if (IsDraggingEffectPreview && effectPreviewOwner != owner) return;
+        effectPreviewOwner = owner;
+        PreviewSet = block?.SourceData.synergySetBonusData;
+        IsDecreasePreview = decrease;
+        IsDraggingEffectPreview = dragging;
+        EffectPreviewChanged?.Invoke();
+    }
+
+    public void ClearEffectPreview(Component owner)
+    {
+        if (effectPreviewOwner != owner) return;
+        effectPreviewOwner = null;
+        PreviewSet = null;
+        IsDecreasePreview = false;
+        IsDraggingEffectPreview = false;
+        EffectPreviewChanged?.Invoke();
+    }
 
     [SerializeField] private GameObject tooltipPanel;
     [SerializeField] private TextMeshProUGUI nameText;
@@ -92,6 +117,7 @@ namespace Nytherion.UI.RelicBoard
 
     private void OnDisable()
     {
+        currentBlock = null;
         LocalizationText.LanguageChanged -= OnTemporaryLanguageChanged;
 
         if (isLocalizationSubscribed)
@@ -672,36 +698,16 @@ namespace Nytherion.UI.RelicBoard
         if (setText == null || effectBadgeViews.Count == 0) return false;
 
         List<EffectBadgeData> badges = new List<EffectBadgeData>();
-        HashSet<string> addedNames = new HashSet<string>();
         var setBonusData = block.SourceData.synergySetBonusData;
 
         if (setBonusData != null)
         {
-            if (!string.IsNullOrEmpty(setBonusData.DisplayName) &&
-                addedNames.Add(setBonusData.DisplayName))
+            if (!string.IsNullOrEmpty(setBonusData.DisplayName))
             {
                 badges.Add(new EffectBadgeData(
                     setBonusData.DisplayName,
                     setBonusData.badgeBackgroundColor,
                     setBonusData.badgeTextColor));
-            }
-
-            if (setBonusData.linkedTranscendenceEffects != null)
-            {
-                foreach (var transcendenceData in setBonusData.linkedTranscendenceEffects)
-                {
-                    if (transcendenceData == null ||
-                        string.IsNullOrEmpty(transcendenceData.DisplayName) ||
-                        !addedNames.Add(transcendenceData.DisplayName))
-                    {
-                        continue;
-                    }
-
-                    badges.Add(new EffectBadgeData(
-                        transcendenceData.DisplayName,
-                        transcendenceData.badgeBackgroundColor,
-                        transcendenceData.badgeTextColor));
-                }
             }
         }
 

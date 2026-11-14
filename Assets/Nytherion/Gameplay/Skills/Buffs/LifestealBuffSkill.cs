@@ -18,6 +18,7 @@ namespace Nytherion.GamePlay.Skills
         private EventManager eventManager;
         private PlayerHealth playerHealth;
         private bool isBuffActive = false;
+        public override bool IsBuffActive => isActiveAndEnabled && isBuffActive;
         private readonly SpriteBodyBounds bodyBounds = new SpriteBodyBounds();
         private SpriteRenderer activationRenderer;
         private SpriteRenderer playerBody;
@@ -129,6 +130,7 @@ namespace Nytherion.GamePlay.Skills
             }
 
             isBuffActive = true;
+            StartBuffTimer(lifestealData.buffDuration);
             // 적 타격 이벤트 구독 (플레이어가 적에게 피해를 입힐 때마다 HandleEnemyDamaged 메서드 호출)
             eventManager.OnEnemyDamagedByPlayer += HandleEnemyDamaged;
 

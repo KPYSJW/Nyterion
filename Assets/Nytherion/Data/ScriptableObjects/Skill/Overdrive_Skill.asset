@@ -15,7 +15,7 @@ MonoBehaviour:
   skillID: skill_overdrive
   isDisabled: 0
   skillType: 7
-  skillName: 폭주
+  skillName: "\uD3ED\uC8FC"
   description: "\uC77C\uC815 \uC2DC\uAC04 \uACF5\uACA9\uB825, \uACF5\uACA9 \uC18D\uB3C4\uC640
     \uB300\uC2DC \uC18D\uB3C4 \uC99D\uAC00"
   skillLevel: 1
@@ -27,7 +27,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 6cf5c84ea61cae748bdd3db9f032f00c, type: 3}
   skillPrefab: {fileID: 304015754417785721, guid: 850ef03ac20a1da47908507e7084879d, type: 3}
   unlockMilestoneID: milestone_giant_slayer
-  buffDuration: 5
+  buffDuration: 10
   statModifiers:
   - stat: 4
     value: 0.2

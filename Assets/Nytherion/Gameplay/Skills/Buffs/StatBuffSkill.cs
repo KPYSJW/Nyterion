@@ -18,6 +18,7 @@ namespace Nytherion.GamePlay.Skills
         private PlayerManager playerManager;
         private Coroutine activeBuffCoroutine;
         private bool isBuffApplied = false;
+        public override bool IsBuffActive => isActiveAndEnabled && isBuffApplied;
         private readonly SpriteBodyBounds bodyBounds = new SpriteBodyBounds();
         private SpriteRenderer activationRenderer;
         private SpriteRenderer playerBody;
@@ -159,6 +160,7 @@ namespace Nytherion.GamePlay.Skills
             }
 
             // 지속 시간 대기
+            StartBuffTimer(statBuffData.buffDuration);
             yield return new WaitForSeconds(statBuffData.buffDuration);
 
             RemoveBuffs();
