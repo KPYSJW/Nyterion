@@ -1,0 +1,665 @@
+[
+  {
+    "dataX": 2,
+    "colliderHeight": 0.65,
+    "name": "moss_boulder",
+    "colliderWidth": 1.4,
+    "textureGuid": "32a657b6887e45c5801434a30fb00d9f",
+    "prefabGuid": "605e4d2f33454181b2b3b3d877172b3f",
+    "breakable": false,
+    "dataY": 1,
+    "frames": [
+      {
+        "pivotY": 0.15625,
+        "pivotX": 0.5,
+        "h": 444,
+        "bounds": [
+          43,
+          23,
+          383,
+          388,
+          410
+        ],
+        "x": 0,
+        "y": 443,
+        "w": 444,
+        "top": 0
+      },
+      {
+        "pivotY": 0.15850225225225226,
+        "pivotX": 0.5,
+        "h": 444,
+        "bounds": [
+          43,
+          23,
+          383,
+          387,
+          409
+        ],
+        "x": 444,
+        "y": 443,
+        "w": 443,
+        "top": 0
+      },
+      {
+        "pivotY": 0.15850225225225226,
+        "pivotX": 0.5,
+        "h": 444,
+        "bounds": [
+          44,
+          23,
+          382,
+          387,
+          409
+        ],
+        "x": 887,
+        "y": 443,
+        "w": 443,
+        "top": 0
+      },
+      {
+        "pivotY": 0.15850225225225226,
+        "pivotX": 0.5,
+        "h": 444,
+        "bounds": [
+          45,
+          23,
+          382,
+          387,
+          409
+        ],
+        "x": 1330,
+        "y": 443,
+        "w": 444,
+        "top": 0
+      },
+      {
+        "pivotY": 0.15660270880361174,
+        "pivotX": 0.5,
+        "h": 443,
+        "bounds": [
+          43,
+          25,
+          383,
+          385,
+          409
+        ],
+        "x": 0,
+        "y": 0,
+        "w": 444,
+        "top": 444
+      },
+      {
+        "pivotY": 0.15660270880361174,
+        "pivotX": 0.5,
+        "h": 443,
+        "bounds": [
+          44,
+          25,
+          382,
+          385,
+          409
+        ],
+        "x": 444,
+        "y": 0,
+        "w": 443,
+        "top": 444
+      },
+      {
+        "pivotY": 0.15660270880361174,
+        "pivotX": 0.5,
+        "h": 443,
+        "bounds": [
+          44,
+          25,
+          382,
+          385,
+          409
+        ],
+        "x": 887,
+        "y": 0,
+        "w": 443,
+        "top": 444
+      },
+      {
+        "pivotY": 0.15660270880361174,
+        "pivotX": 0.5,
+        "h": 443,
+        "bounds": [
+          45,
+          25,
+          382,
+          385,
+          409
+        ],
+        "x": 1330,
+        "y": 0,
+        "w": 444,
+        "top": 444
+      }
+    ],
+    "footOffset": 0.15,
+    "worldMax": 1.6,
+    "worldHeight": 1.6,
+    "worldWidth": 1.579381443298969,
+    "ppu": 242.5,
+    "textureWidth": 1774,
+    "textureHeight": 887,
+    "approvedSource": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-21d4e0fd-4b9d-4156-8b66-b49f61fa42e1.png",
+    "animation": "8 frame idle, 4 fps, 2 seconds"
+  },
+  {
+    "colliderWidth": 1.25,
+    "colliderHeight": 0.42,
+    "name": "hollow_heartwood",
+    "worldHeight": 2.3,
+    "frames": [
+      {
+        "pivotY": 0.10484292737352255,
+        "pivotX": 0.5,
+        "h": 1247,
+        "bounds": [
+          161,
+          45,
+          939,
+          1146,
+          1190
+        ],
+        "x": 0,
+        "y": 0,
+        "w": 1261,
+        "top": 0
+      }
+    ],
+    "breakable": false,
+    "worldWidth": 1.8845549738219893,
+    "footOffset": 0.15,
+    "ppu": 498.26086956521743,
+    "source": "C:\\Users\\rkswl\\.codex\\generated_images\\01a1cec7-a815-7cd3-8620-13ad78c1c675\\exec-80a9ef76-3cf7-49e3-9c33-b35c823c4648.png",
+    "worldMax": 2.3,
+    "prefabGuid": "67bc00ba7c89d29d50a812213f0d7e34",
+    "textureGuid": "5cd2aff91181206727a546b63fe78c8d",
+    "dataX": 2,
+    "dataY": 1,
+    "textureWidth": 1261,
+    "textureHeight": 1247,
+    "approvedSource": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-07231bfa-043f-4b65-9fae-311747f6351c.png",
+    "animation": "SapLight pulse, visible 0.3 -> 1 -> 0.3 RGB tint, 2 seconds"
+  },
+  {
+    "colliderWidth": 0.7,
+    "colliderHeight": 0.36,
+    "name": "thorn_bloom",
+    "worldHeight": 1.4,
+    "frames": [
+      {
+        "pivotY": 0.20463634672619047,
+        "pivotX": 0.5,
+        "h": 1536,
+        "bounds": [
+          105,
+          69,
+          809,
+          1291,
+          1359
+        ],
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "top": 0
+      }
+    ],
+    "breakable": false,
+    "worldWidth": 0.8773044151820294,
+    "footOffset": 0.15,
+    "ppu": 922.1428571428572,
+    "source": "C:\\Users\\rkswl\\.codex\\generated_images\\01a1cec7-a815-7cd3-8620-13ad78c1c675\\exec-74954e30-75ae-4d30-843b-e62ed414f3b5.png",
+    "worldMax": 1.4,
+    "prefabGuid": "2c3ea518f0a4635819511ac6914f3c6f",
+    "textureGuid": "d8da7e2abaec2e00abe346ea0a6cd1bb",
+    "dataX": 1,
+    "dataY": 1,
+    "textureWidth": 1024,
+    "textureHeight": 1536,
+    "approvedSource": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-e782d662-c513-4ac8-a3b1-91358f7a6371.png",
+    "animation": "BudBody breath, fixed roots, 2 seconds"
+  },
+  {
+    "colliderWidth": 0.56,
+    "colliderHeight": 0.34,
+    "name": "moss_clay_urn",
+    "worldHeight": 0.7178823529411764,
+    "frames": [
+      {
+        "pivotY": 0.19294294294294292,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 0,
+        "h": 444,
+        "bounds": [
+          61,
+          76,
+          322,
+          339,
+          414
+        ]
+      },
+      {
+        "pivotY": 0.19294294294294292,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 444,
+        "h": 444,
+        "bounds": [
+          61,
+          76,
+          321,
+          339,
+          414
+        ]
+      },
+      {
+        "pivotY": 0.19294294294294292,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 887,
+        "h": 444,
+        "bounds": [
+          62,
+          76,
+          321,
+          339,
+          414
+        ]
+      },
+      {
+        "pivotY": 0.19069069069069067,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 1330,
+        "h": 444,
+        "bounds": [
+          62,
+          76,
+          321,
+          340,
+          415
+        ]
+      },
+      {
+        "pivotY": 0.18886380737396535,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 0,
+        "h": 443,
+        "bounds": [
+          61,
+          76,
+          322,
+          340,
+          415
+        ]
+      },
+      {
+        "pivotY": 0.18886380737396535,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 444,
+        "h": 443,
+        "bounds": [
+          55,
+          71,
+          336,
+          345,
+          415
+        ]
+      },
+      {
+        "pivotY": 0.18886380737396535,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 887,
+        "h": 443,
+        "bounds": [
+          15,
+          161,
+          396,
+          255,
+          415
+        ]
+      },
+      {
+        "pivotY": 0.18886380737396535,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 1330,
+        "h": 443,
+        "bounds": [
+          26,
+          296,
+          392,
+          120,
+          415
+        ]
+      }
+    ],
+    "breakable": true,
+    "worldWidth": 0.6818823529411765,
+    "footOffset": 0.12,
+    "ppu": 472.22222222222223,
+    "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-46c034cb-22f9-4f04-bcc3-6f17db37cd62.png",
+    "worldMax": 0.72,
+    "prefabGuid": "61547b0faeb2eb6a95c8a5d8f48ff2fc",
+    "textureGuid": "fc6fd54096d719f6e7ad0d8823570fb6",
+    "dataX": 1,
+    "dataY": 1
+  },
+  {
+    "colliderWidth": 0.5354258823529412,
+    "colliderHeight": 0.34,
+    "name": "vine_supply_crate",
+    "worldHeight": 0.6967058823529412,
+    "frames": [
+      {
+        "pivotY": 0.2087087087087087,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 0,
+        "h": 444,
+        "bounds": [
+          71,
+          79,
+          294,
+          329,
+          407
+        ]
+      },
+      {
+        "pivotY": 0.2087087087087087,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 444,
+        "h": 444,
+        "bounds": [
+          71,
+          68,
+          293,
+          340,
+          407
+        ]
+      },
+      {
+        "pivotY": 0.2087087087087087,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 887,
+        "h": 444,
+        "bounds": [
+          71,
+          83,
+          294,
+          325,
+          407
+        ]
+      },
+      {
+        "pivotY": 0.2087087087087087,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 1330,
+        "h": 444,
+        "bounds": [
+          72,
+          81,
+          293,
+          327,
+          407
+        ]
+      },
+      {
+        "pivotY": 0.20692249811888636,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 0,
+        "h": 443,
+        "bounds": [
+          71,
+          79,
+          294,
+          329,
+          407
+        ]
+      },
+      {
+        "pivotY": 0.22498118886380736,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 444,
+        "h": 443,
+        "bounds": [
+          67,
+          83,
+          312,
+          317,
+          399
+        ]
+      },
+      {
+        "pivotY": 0.23626787057938298,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 887,
+        "h": 443,
+        "bounds": [
+          38,
+          163,
+          343,
+          232,
+          394
+        ]
+      },
+      {
+        "pivotY": 0.2385252069224981,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 1330,
+        "h": 443,
+        "bounds": [
+          37,
+          258,
+          371,
+          136,
+          393
+        ]
+      }
+    ],
+    "breakable": true,
+    "worldWidth": 0.6225882352941177,
+    "footOffset": 0.12,
+    "ppu": 472.22222222222223,
+    "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-c57ce688-5b0e-45fe-8c85-6645bb1fef10.png",
+    "worldMax": 0.72,
+    "prefabGuid": "6f8b3d9fc1015e79a1a867c558e60288",
+    "textureGuid": "9123ab860e51a9ca5efe2f42655e2690",
+    "dataX": 1,
+    "dataY": 1
+  },
+  {
+    "colliderWidth": 0.56,
+    "colliderHeight": 0.34,
+    "name": "dry_thorn_bundle",
+    "worldHeight": 0.6289156626506024,
+    "frames": [
+      {
+        "pivotY": 0.23723723723723725,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 0,
+        "h": 444,
+        "bounds": [
+          62,
+          104,
+          324,
+          290,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.23723723723723725,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 444,
+        "h": 444,
+        "bounds": [
+          62,
+          104,
+          323,
+          290,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.23723723723723725,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 443,
+        "x": 887,
+        "h": 444,
+        "bounds": [
+          62,
+          104,
+          324,
+          290,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.23723723723723725,
+        "pivotX": 0.5,
+        "top": 0,
+        "y": 443,
+        "w": 444,
+        "x": 1330,
+        "h": 444,
+        "bounds": [
+          63,
+          104,
+          332,
+          290,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.23551542513167797,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 0,
+        "h": 443,
+        "bounds": [
+          50,
+          104,
+          337,
+          290,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.23551542513167797,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 444,
+        "h": 443,
+        "bounds": [
+          43,
+          114,
+          349,
+          280,
+          393
+        ]
+      },
+      {
+        "pivotY": 0.2287434161023326,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 443,
+        "x": 887,
+        "h": 443,
+        "bounds": [
+          31,
+          183,
+          379,
+          214,
+          396
+        ]
+      },
+      {
+        "pivotY": 0.23325808878856286,
+        "pivotX": 0.5,
+        "top": 444,
+        "y": 0,
+        "w": 444,
+        "x": 1330,
+        "h": 443,
+        "bounds": [
+          41,
+          285,
+          358,
+          110,
+          394
+        ]
+      }
+    ],
+    "breakable": true,
+    "worldWidth": 0.7026506024096385,
+    "footOffset": 0.12,
+    "ppu": 461.11111111111114,
+    "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-9df7b62d-3985-4108-9fb3-11b3bfad7eb4.png",
+    "worldMax": 0.72,
+    "prefabGuid": "7e808550d6896bb330185d68eb87a199",
+    "textureGuid": "413feebb0d794db4e10f262bd9f3addb",
+    "dataX": 1,
+    "dataY": 1
+  }
+]

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 742e9e1339086c94b85fd539b07b2450, type: 3}
+  m_Name: Stage4_DungeonData
+  m_EditorClassIdentifier: 
+  isStage4FinalBoss: 1
+  stage4PassagePrefab: {fileID: 2311304213159145408, guid: 7058b55aaa90a7eaddbf1e3fadbd0a79, type: 3}
+  stage4RoomGap: 24
+  floorTile: {fileID: 11400000, guid: b3813ea7668cedf3327c74fe8e1e183d, type: 2}
+  floorTileVariants: []
+  wallRuleTile: {fileID: 11400000, guid: 7dc05f2a0ed44430a71a7ca1e61ef837, type: 2}
+  portalTile: {fileID: 11400000, guid: 60268d1341ec1362ca014d39a9192b9b, type: 2}
+  crackedFloorTiles: []
+  stainedFloorTiles: []
+  crackedFloorPatchSize: 4
+  crackedFloorDensity: 0.17
+  stainedFloorPatchSize: 6
+  stainedFloorDensity: 0.18
+  floorWearSeed: 0
+  floorDecorations: []
+  floorDecorationChance: 0
+  floorDecorationSeed: 0
+  startRoomTile: {fileID: 0}
+  shopRoomTile: {fileID: 0}
+  itemRoomTile: {fileID: 0}
+  desiredNumberOfRooms: 4
+  minRoomSize: {x: 20, y: 20}
+  maxRoomSize: {x: 20, y: 20}
+  compoundRoomChance: 0
+  numberOfShopRooms: 1
+  numberOfItemRooms: 0
+  ShopRoomPrefab: {fileID: 2311304213159145408, guid: 71953fe6fb00d10bc942d7493d663e5b, type: 3}
+  StartRoomPrefab: {fileID: 2311304213159145408, guid: a671e14a37b47820f9ea0e98e781e1bc, type: 3}
+  ItemRoomPrefab: {fileID: 0}
+  bossRoomPrefab: {fileID: 2311304213159145408, guid: 23bdb6097354ae968480fdf59580720f, type: 3}
+  bossMonsterData: {fileID: 11400000, guid: 7a7a709344a847d7b73cc7c765ec697c, type: 2}
+  indestructibleObstacles: []
+  minIndestructibleObstaclesPerRoom: 0
+  maxIndestructibleObstaclesPerRoom: 0
+  destructibleObstacles: []
+  minDestructibleObstaclesPerRoom: 0
+  maxDestructibleObstaclesPerRoom: 0
+  minimapRoomColors:
+  - type: 1
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - type: 2
+    color: {r: 1, g: 0, b: 0, a: 1}
+  - type: 3
+    color: {r: 0, g: 0.15722227, b: 1, a: 1}
+  - type: 4
+    color: {r: 0.16368961, g: 1, b: 0, a: 1}
+  - type: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  dungeonMonsters: []
+  wallThickness: 10
+  roomSpacingMultiplier: 2
+  placementIterations: 50
+  maxGenerationAttempts: 200
+  victoryPortalPrefab: {fileID: 7692483418629133086, guid: 1c4a0d2897d8c53429317d5f90b902b6, type: 3}

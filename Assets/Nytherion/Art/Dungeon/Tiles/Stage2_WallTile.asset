@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03fc275a4fb4798bb711467b3a7219e, type: 3}
+  m_Name: Stage2_WallTile
+  m_EditorClassIdentifier: 
+  m_DefaultSprite: {fileID: 1498768868, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  m_DefaultGameObject: {fileID: 0}
+  m_DefaultColliderType: 1
+  m_TilingRules: []
+  mainDefaultTile: {fileID: 11400000, guid: 3c8a288bd2c9dc243af9dfeb818dd884, type: 2}
+  defaultTiles:
+  - {fileID: 11400000, guid: 70578f618bcccac4d9b69e6fd72260a1, type: 2}
+  - {fileID: 11400000, guid: bbb45edfd0645bd4dad28c93b2c74bc7, type: 2}
+  - {fileID: 11400000, guid: 51e4812fca6cdf84c8ed84f3da63bcfa, type: 2}
+  - {fileID: 11400000, guid: 971eca4031ad34142b270403f361a5db, type: 2}
+  - {fileID: 11400000, guid: e7af13054198a6a438eff27d1a0b66a7, type: 2}
+  - {fileID: 11400000, guid: 9ae13ab26b42b8b4aa20a421ea5d7caa, type: 2}
+  variantChance: 0.05
+  topWall: {fileID: -1321268674, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  topWallVariants:
+  - {fileID: 879474517, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  - {fileID: -1321268674, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  bottomWall: {fileID: 36437277, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  bottomWallVariants:
+  - {fileID: -1597343106, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  - {fileID: 36437277, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  leftWall: {fileID: -162525830, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  leftWallVariants:
+  - {fileID: -263977875, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  - {fileID: -162525830, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  rightWall: {fileID: -559249781, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  rightWallVariants:
+  - {fileID: 225322368, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  - {fileID: -559249781, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  outerTopLeft: {fileID: 871802698, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  outerTopLeftVariants: []
+  outerTopRight: {fileID: -1468006396, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  outerTopRightVariants: []
+  outerBottomLeft: {fileID: 563078123, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  outerBottomLeftVariants: []
+  outerBottomRight: {fileID: -1697849135, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  outerBottomRightVariants: []
+  innerFloorUpLeft: {fileID: -1803050740, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  innerFloorUpLeftVariants: []
+  innerFloorUpRight: {fileID: 1683730515, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  innerFloorUpRightVariants: []
+  innerFloorDownLeft: {fileID: 400871729, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  innerFloorDownLeftVariants: []
+  innerFloorDownRight: {fileID: -1828936278, guid: 4825004bde899e941a24350024941cd2, type: 3}
+  innerFloorDownRightVariants: []

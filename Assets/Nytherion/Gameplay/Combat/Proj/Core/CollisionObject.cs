@@ -1,4 +1,5 @@
 using Nytherion.Core.Interfaces;
+using Nytherion.GamePlay.Dungeon;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Enums;
 using System.Collections.Generic;
@@ -214,6 +215,20 @@ namespace Nytherion.GamePlay.Combat
             if (collision.TryGetComponent(out ProjectileGateController gate))
             {
                 gate.TryConvert(this);
+                return;
+            }
+            DestructibleObstacle obstacle = collision.GetComponentInParent<DestructibleObstacle>();
+            if (obstacle != null)
+            {
+                if (obstacle.IsBroken) return;
+                CurrentHitCenter = collision.bounds.center;
+                Vector2 obstacleHitPoint = collision.ClosestPoint(transform.position);
+                // A solid prop stops the projectile, including piercing shots.
+                // Returning it prevents later collider callbacks from counting another hit.
+                obstacle.RegisterHit();
+                WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, obstacleHitPoint, chargePercent,
+                    -transform.right, alignHitEffectToIncomingDirection);
+                ReturnToPool();
                 return;
             }
             bool isEnemy = IsEnemyCollider(collision);
