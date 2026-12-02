@@ -153,7 +153,6 @@ namespace Nytherion.Editor
             {
                 var collision = root.GetComponent<CollisionObject>();
                 collision.hitEffectPrefab = prefab;
-                Require(!collision.playHitEffectOnWall, "적 충돌 시 재생");
                 collision.alignHitEffectToIncomingDirection = true;
                 PrefabUtility.SaveAsPrefabAsset(root, ProjectilePath);
             }

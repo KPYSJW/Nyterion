@@ -286,12 +286,12 @@ namespace Nytherion.GamePlay.Combat
 
         public void ApplyEffect(StatusEffect newEffect)
         {
+            if (newEffect == null || owner == null || owner.isDead || !gameObject.activeInHierarchy) return;
+
             if (database == null)
             {
                 Debug.LogError("StatusEffectDatabase가 주입되지 않았습니다! RootLifetimeScope를 확인하세요.");
             }
-            if (newEffect == null) return;
-
             if (!enabled) enabled = true;
 
             CombatModifierSnapshot currentSnapshot = playerManager != null && playerManager.playerRelicManager != null
@@ -389,6 +389,9 @@ namespace Nytherion.GamePlay.Combat
                 StatusEffect effect = activeEffects[i];
                 effect.UpdateTimer(deltaTime);
                 effect.OnUpdate(deltaTime);
+
+                // 지속 피해로 사망하면 사망 처리 중 목록이 비워지므로 즉시 갱신을 끝냅니다.
+                if (owner == null || owner.isDead || !gameObject.activeInHierarchy || !enabled) return;
 
                 if (effect.Timer <= 0f)
                 {

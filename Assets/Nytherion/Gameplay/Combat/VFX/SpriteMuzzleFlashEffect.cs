@@ -17,6 +17,9 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("프리팹 루트의 Position을 발사 지점 기준 오프셋으로 사용합니다.")]
         [SerializeField] private bool usePrefabPositionOffset;
 
+        [Tooltip("왼쪽으로 발사할 때 이미지의 위아래 방향을 유지합니다.")]
+        [SerializeField] private bool preserveVerticalOrientation;
+
         [Header("표시 순서")]
         [SerializeField] private int sortingOrderOffset = 2;
         [SerializeField] private int minimumSortingOrder = -32768;
@@ -106,6 +109,11 @@ namespace Nytherion.GamePlay.Combat
             {
                 effectRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
                 effectRenderer.sortingOrder = Mathf.Max(minimumSortingOrder, weaponRenderer.sortingOrder + sortingOrderOffset);
+            }
+            if (preserveVerticalOrientation)
+            {
+                // 왼쪽 조준의 180도 회전에 의한 상하 반전만 보정합니다.
+                effectRenderer.flipY = transform.right.x < 0f;
             }
         }
 

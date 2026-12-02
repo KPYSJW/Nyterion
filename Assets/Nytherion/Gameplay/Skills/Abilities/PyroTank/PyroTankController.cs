@@ -29,6 +29,7 @@ namespace Nytherion.GamePlay.Skills
         private PyroTankSkillData data;
         private Collider2D targetCollider;
         private Transform target;
+        private Transform owner;
         private ContactFilter2D enemyFilter;
         private float expiresAt;
         private bool hasExploded;
@@ -65,13 +66,14 @@ namespace Nytherion.GamePlay.Skills
         }
 
         public void Begin(PyroTankSkillData skill, Vector3 position, Vector2 launchDirection,
-            float sizeMultiplier = 1f, float damageMultiplier = 1f)
+            float sizeMultiplier = 1f, float damageMultiplier = 1f, Transform caster = null)
         {
             CacheComponents();
             effectSizeMultiplier = Mathf.Max(0.01f, sizeMultiplier);
             skillDamageMultiplier = Mathf.Max(0f, damageMultiplier);
             transform.localScale = baseScale * effectSizeMultiplier;
             data = skill;
+            owner = caster;
             hasExploded = false;
             target = null;
             targetCollider = null;
@@ -171,16 +173,36 @@ namespace Nytherion.GamePlay.Skills
             }
 
             if (!IsValidTarget()) FindClosestEnemy();
+            // 적이 감지되면 플레이어 동행보다 돌격을 우선합니다.
             if (target == null)
             {
-                body.velocity = Vector2.zero;
-                tankAnimator.SetBool(IsMoving, false);
+                if (owner != null && owner.gameObject.activeInHierarchy)
+                    MoveTowards(owner.position, Mathf.Max(0f, data.followDistance));
+                else
+                    StopMoving();
                 return;
             }
 
-            Vector2 offset = (Vector2)target.position - body.position;
+            MoveTowards(target.position, 0f);
+        }
+
+        private void StopMoving()
+        {
+            body.velocity = Vector2.zero;
+            tankAnimator.SetBool(IsMoving, false);
+        }
+
+        private void MoveTowards(Vector2 destination, float stoppingDistance)
+        {
+            Vector2 offset = destination - body.position;
+            float remainingDistance = Mathf.Max(0f, offset.magnitude - stoppingDistance);
+            if (remainingDistance <= 0f)
+            {
+                StopMoving();
+                return;
+            }
             Vector2 direction = offset.normalized;
-            float distance = Mathf.Min(offset.magnitude, Mathf.Max(0.01f, data.moveSpeed) * Time.fixedDeltaTime);
+            float distance = Mathf.Min(remainingDistance, Mathf.Max(0.01f, data.moveSpeed) * Time.fixedDeltaTime);
             if (TryExplodeAlongPath(direction, distance)) return;
 
             body.velocity = direction * (distance / Time.fixedDeltaTime);
@@ -350,6 +372,7 @@ namespace Nytherion.GamePlay.Skills
             if (explosionVisual != null) explosionVisual.SetActive(false);
             ResetJumpVisual();
             data = null;
+            owner = null;
             target = null;
             targetCollider = null;
             overlaps.Clear();

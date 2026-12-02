@@ -6,8 +6,11 @@ using Nytherion.UI.Components;
 using Nytherion.UI.Inventory.Utils;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
+using TMPro;
+using Nytherion.Core.Utils;
 
 namespace Nytherion.UI.Inventory
 {
@@ -22,9 +25,15 @@ namespace Nytherion.UI.Inventory
 
         private EquipmentDataManager equipmentDataManager;
         private InventoryDataManager inventoryDataManager;
+        private PlayerManager summaryPlayerManager;
+        [Header("장착 장비 요약")]
+        [SerializeField] private TextMeshProUGUI summaryName;
+        [SerializeField] private TextMeshProUGUI summaryStats;
+        [SerializeField] private Image summaryNameBackground;
 
         [Inject]
-        public void Construct(EquipmentDataManager equipmentDataManager, InventoryDataManager inventoryDataManager)
+        public void Construct(EquipmentDataManager equipmentDataManager, InventoryDataManager inventoryDataManager,
+            PlayerManager playerManager = null)
         {
             if (this.equipmentDataManager != null)
             {
@@ -32,6 +41,9 @@ namespace Nytherion.UI.Inventory
             }
             this.equipmentDataManager = equipmentDataManager;
             this.inventoryDataManager = inventoryDataManager;
+            if (summaryPlayerManager != null)
+                summaryPlayerManager.OnPlayerStatsChanged -= RefreshEquipmentSummary;
+            summaryPlayerManager = playerManager;
             if (isActiveAndEnabled)
             {
                 SubscribeAndRefreshEquipment();
@@ -92,6 +104,51 @@ namespace Nytherion.UI.Inventory
                     item is WeaponData weaponData ? weaponData.inventoryIconScale : 1f, item is WeaponData,
                     item is WeaponData weapon ? weapon.inventoryIconSizeMultiplier : 1f);
             base.UpdateVisuals(item, count);
+            RefreshEquipmentSummary();
+        }
+
+        private void RefreshEquipmentSummary()
+        {
+            if (slotType != EquipmentSlotType.Weapon || summaryName == null || summaryStats == null) return;
+
+            if (!(CurrentItem is WeaponData weapon) || CurrentCount <= 0)
+            {
+                summaryName.text = LocalizationText.GetFallback("무기 미장착", "No weapon equipped");
+                summaryName.color = summaryStats.color;
+                summaryStats.text = string.Empty;
+                if (summaryNameBackground != null) summaryNameBackground.enabled = false;
+                return;
+            }
+
+            summaryName.text = weapon.itemName;
+            summaryName.color = TooltipPanel.GetRarityNameColor(weapon.rarity, summaryStats.color);
+            if (summaryNameBackground != null)
+            {
+                summaryNameBackground.enabled = true;
+            }
+            float damage = weapon.damage;
+            float cooldown = weapon.cooldown;
+            bool invert = false;
+            if (summaryPlayerManager != null && weapon.traits != null)
+                foreach (EquipmentTrait trait in weapon.traits)
+                    if (summaryPlayerManager.IsTraitInverted(trait)) { invert = true; break; }
+
+            // 툴팁과 동일하게 장비 자체의 보정과 특성 반전을 반영한다.
+            if (weapon.statModifiers != null)
+                foreach (var modifier in weapon.statModifiers)
+                {
+                    float value = invert && modifier.value < 0f ? Mathf.Abs(modifier.value) : modifier.value;
+                    if (modifier.stat == StatType.RangedDamage)
+                        damage = modifier.isPercentage ? damage * (1f + value) : damage + value;
+                    else if (modifier.stat == StatType.RangedSpeed)
+                        cooldown = modifier.isPercentage ? cooldown * (1f - value) : cooldown - value;
+                }
+
+            string attack = LocalizationText.Get(LocalizationTables.UI, "ui.tooltip.attack",
+                "공격력: {0:F1}", "Attack: {0:F1}", Mathf.Max(0f, damage));
+            string speed = LocalizationText.Get(LocalizationTables.UI, "ui.tooltip.attack_speed",
+                "공격 속도: {0:0.##}", "Attack Speed: {0:0.##}", 1f / Mathf.Max(0.1f, cooldown));
+            summaryStats.text = attack + "\n" + speed;
         }
 
         protected override void ApplyIconLayout()
@@ -114,11 +171,18 @@ namespace Nytherion.UI.Inventory
 
         public void OnEnable()
         {
+            LocalizationText.LanguageChanged -= RefreshEquipmentSummary;
+            LocalizationText.LanguageChanged += RefreshEquipmentSummary;
             SubscribeAndRefreshEquipment();
         }
 
         private void SubscribeAndRefreshEquipment()
         {
+            if (summaryPlayerManager != null)
+            {
+                summaryPlayerManager.OnPlayerStatsChanged -= RefreshEquipmentSummary;
+                summaryPlayerManager.OnPlayerStatsChanged += RefreshEquipmentSummary;
+            }
             if (equipmentDataManager != null)
             {
                 // OnEnable 이후 주입되거나 Start에서 참조를 확보해도 구독을 보장한다.
@@ -130,6 +194,9 @@ namespace Nytherion.UI.Inventory
 
         public void OnDisable()
         {
+            LocalizationText.LanguageChanged -= RefreshEquipmentSummary;
+            if (summaryPlayerManager != null)
+                summaryPlayerManager.OnPlayerStatsChanged -= RefreshEquipmentSummary;
             if (equipmentDataManager != null)
             {
                 equipmentDataManager.OnEquipmentChanged -= HandleEquipmentChanged;

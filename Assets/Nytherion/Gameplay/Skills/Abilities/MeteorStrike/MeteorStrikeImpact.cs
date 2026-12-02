@@ -5,10 +5,11 @@ using UnityEngine;
 namespace Nytherion.GamePlay.Skills
 {
     /// <summary>배정된 적을 추적하며 낙하하고, 폭발 프레임에서 해당 적에게 한 번 피해를 줍니다.</summary>
-    [RequireComponent(typeof(Animator))]
+    [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
     public sealed class MeteorStrikeImpact : MonoBehaviour
     {
         private Animator animator;
+        private SpriteRenderer spriteRenderer;
         private EnemyBase target;
         private float damage;
         private float fallSpeed;
@@ -19,7 +20,11 @@ namespace Nytherion.GamePlay.Skills
         private bool falling;
         private bool damageApplied;
 
-        private void Awake() => animator = GetComponent<Animator>();
+        private void Awake()
+        {
+            animator = GetComponent<Animator>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
 
         public void Begin(MeteorStrikeSkillData data, EnemyBase enemy, float strikeDamage, float size)
         {
@@ -40,6 +45,7 @@ namespace Nytherion.GamePlay.Skills
             if (animator == null) animator = GetComponent<Animator>();
             animator.Rebind();
             animator.Update(0f);
+            spriteRenderer.flipX = false;
         }
 
         private Vector3 GetTargetPosition() => target.TryGetGroundHitBounds(out Bounds bounds)
@@ -66,6 +72,7 @@ namespace Nytherion.GamePlay.Skills
             if (remainingHeight > 0f) return;
             falling = false;
             transform.rotation = Quaternion.identity;
+            spriteRenderer.flipX = true;
             // 폭발 시트의 위치 보정은 착탄 후에만 적용해 낙하 궤적과 분리합니다.
             transform.position = destination - Vector3.up * yOffset;
             expiresAt = Time.time + 2f;

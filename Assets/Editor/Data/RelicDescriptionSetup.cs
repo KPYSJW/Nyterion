@@ -48,7 +48,7 @@ namespace Nytherion.Editor
                 ["TargetMaker"] = ("불그늘·단절·연쇄 점화의 공격 중심을 조준 지점으로 변경", "Centers Blazeshade, Isolation and Chain Ignition attacks on the aimed position."),
                 ["WindStone"] = ("적중 시 20% 확률로 풍석 발사\n0.25초마다 적중 피해의 50% (레벨당 +10%p)", "On hit: 20% chance to fire a Wind Stone.\nDeals 50% of hit damage every 0.25s (+10pp per level)."),
                 ["PowerDevice"] = ("광란을 풀차징한 뒤 다음 공격 버튼을 누르는 동안 계속 연사합니다.", "After fully charging Frenzy, hold the next attack press to fire continuously."),
-                ["Zenith"] = ("파이로폴 추가 화염구가 화면 내 적을 자동 조준", "Pyrofall's extra fireballs automatically target enemies in view."),
+                ["Zenith"] = ("낙화 추가 화염구가 화면 내 적을 자동 조준", "Pyrofall's extra fireballs automatically target enemies in view."),
                 ["Rubber Ball"] = ("투사체가 주변 적에게 최대 3회 도탄", "Projectiles bounce to nearby enemies up to 3 times."),
                 ["Globe"] = ("투사체가 적을 관통", "Projectiles pierce enemies."),
                 ["ManaCharger"] = ("무기 차징 공격 활성화", "Enables charged weapon attacks."),
@@ -84,6 +84,9 @@ namespace Nytherion.Editor
         {
             switch (skill.skillID)
             {
+                case "skill_rift": return "균열 마법 책";
+                case "skill_holy_sword": return "신성검 마법 책";
+                case "skill_shield_bash": return "실드 배쉬 마법 책";
                 case "skill_blackhole": return "블랙홀 마법 책";
                 case "skill_bubble_shield": return "비눗방울";
                 case "skill_chain_ignition": return "연쇄 점화 마법 책";
@@ -103,6 +106,14 @@ namespace Nytherion.Editor
         {
             switch (skill.skillID)
             {
+                case "skill_shield_bash":
+                    korean = "실드를 앞세워 적을 밀쳐내고 피해를 주는 돌진 스킬을 얻는다.";
+                    english = "Grants a shield bash skill that charges forward, pushing and damaging enemies.";
+                    return;
+                case "skill_holy_sword":
+                    korean = "화면 안의 적에게 주기적으로 성검을 떨어뜨리는 스킬을 얻는다.";
+                    english = "Grants a skill that periodically drops holy swords on enemies in camera view.";
+                    return;
                 case "skill_blackhole":
                     korean = "적을 끌어당기며 피해를 주는 블랙홀 스킬을 얻는다.";
                     english = "Grants a black hole skill that pulls in and damages enemies.";

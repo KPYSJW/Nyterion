@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace Nytherion.Editor.Localization
 {
@@ -116,6 +116,9 @@ namespace Nytherion.Editor.Localization
         public static readonly IReadOnlyDictionary<string, (string Korean, string English)> Skills =
             new Dictionary<string, (string, string)>
             {
+                ["skill_shadow_bind"] = ("어둠의 속박", "Shadow Bind"),
+                ["skill_shield_bash"] = ("실드 배쉬", "Shield Bash"),
+                ["skill_holy_sword"] = ("신성검", "Divine Sword"),
                 ["skill_bubble_shield"] = ("비눗방울", "Bubble Shield"),
                 ["skill_decoy"] = ("허수아비", "Decoy"),
                 ["skill_fire_bolt"] = ("파이어볼", "Fireball"),
@@ -124,7 +127,7 @@ namespace Nytherion.Editor.Localization
                 ["skill_aura"] = ("오라", "Aura"),
                 ["skill_blackhole"] = ("블랙홀", "Black Hole"),
                 ["skill_lifesteal"] = ("생명력 흡수", "Lifesteal"),
-                ["skill_meteor_strike"] = ("운석 낙하", "Meteor Strike"),
+                ["skill_meteor_strike"] = ("유성우", "Meteor Strike"),
                 ["skill_multishot"] = ("다중 사격", "Multi Shot"),
                 ["skill_overdrive"] = ("폭주", "Overdrive"),
                 ["skill_shadow_clone"] = ("그림자 분신", "Shadow Clone"),
@@ -137,6 +140,9 @@ namespace Nytherion.Editor.Localization
         public static readonly IReadOnlyDictionary<string, string> SkillKoreanDescriptions =
             new Dictionary<string, string>
             {
+                ["skill_shadow_bind"] = "주변의 어둠 상태인 적들을 속박합니다.",
+                ["skill_shield_bash"] = "실드를 앞세워 돌진하며 적을 밀쳐내고 피해를 줍니다.",
+                ["skill_holy_sword"] = "일정 시간 동안 화면 안의 적에게 주기적으로 성검을 떨어뜨립니다.",
                 ["skill_poison_drop"] = "독방울을 떨어뜨려 범위 안의 적에게 피해와 독 효과를 부여합니다.",
                 ["skill_fire_storm"] = "마우스 위치에 화염 폭풍을 일으켜 범위 안의 적에게 지속적으로 화염 피해를 줍니다.",
                 ["skill_bubble_shield"] = "피해를 흡수하는 비눗방울 생성",
@@ -157,6 +163,9 @@ namespace Nytherion.Editor.Localization
         public static readonly IReadOnlyDictionary<string, string> SkillEnglishDescriptions =
             new Dictionary<string, string>
             {
+                ["skill_shadow_bind"] = "Bind nearby enemies affected by Darkness.",
+                ["skill_shield_bash"] = "Charge forward with a shield, pushing and damaging enemies.",
+                ["skill_holy_sword"] = "Periodically drop holy swords on enemies in camera view for a duration.",
                 ["skill_poison_drop"] = "Drops a poison glob that damages and poisons enemies in an area.",
                 ["skill_fire_storm"] = "Creates a fire storm at the cursor that repeatedly deals fire damage to enemies in its area.",
                 ["skill_bubble_shield"] = "Creates a damage-absorbing bubble shield.",

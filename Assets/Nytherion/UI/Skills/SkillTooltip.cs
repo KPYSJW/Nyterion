@@ -117,6 +117,24 @@ namespace Nytherion.UI.Skill
                 "피해  {0}\n쿨타임  {1}초",
                 "Damage  {0}\nCooldown  {1}s",
                 currentSkill.damage * damageMultiplier, cooldown);
+            if (currentSkill is DivineSwordSkillData divineSword)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.holy_sword_stats",
+                    "피해  {0}\n타격 반경  {1}\n지속시간  {2}초\n타격 간격  {3}초\n동시 대상  {4}명\n대상  카메라 화면 안의 적\n쿨타임  {5}초",
+                    "Damage  {0}\nImpact radius  {1}\nDuration  {2}s\nStrike interval  {3}s\nSimultaneous targets  {4}\nTargets  Enemies in camera view\nCooldown  {5}s",
+                    divineSword.GetDamage(level) * damageMultiplier, divineSword.impactRadius, divineSword.duration,
+                    divineSword.strikeInterval, divineSword.GetTargetCount(player != null && player.currentPlayerData != null
+                        ? player.currentPlayerData.extraProjectiles : 0f), cooldown);
+            if (currentSkill is ShadowBindSkillData shadowBind)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.shadow_bind_stats",
+                    "속박 시간  {0}초\n범위  {1}\n쿨타임  {2}초",
+                    "Bind duration  {0}s\nRange  {1}\nCooldown  {2}s",
+                    shadowBind.bindDuration, shadowBind.range, cooldown);
+            if (currentSkill is RiftSkillData rift)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.rift_stats",
+                    "참격 피해  {0}\n균열 피해  {1} / {2}초\n지속시간  {3}초\n쿨타임  {4}초",
+                    "Slash damage  {0}\nRift damage  {1} / {2}s\nDuration  {3}s\nCooldown  {4}s",
+                    rift.damage * damageMultiplier, rift.fieldDamage * damageMultiplier,
+                    rift.fieldTickInterval, rift.fieldDuration, cooldown);
             if (currentSkill is MeteorStrikeSkillData meteor)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.meteor_strike_stats",
                     "피해  {0}\n쿨타임  {1}초\n낙하 간격  {2}초\n조준 대상  화면 안의 모든 적",

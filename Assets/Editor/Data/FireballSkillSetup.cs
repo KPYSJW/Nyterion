@@ -36,11 +36,23 @@ namespace Nytherion.Editor
                 AssetDatabase.LoadAssetAtPath<FireballSkillData>(DataPath) == null &&
                 AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Projectile.png") != null)
                 CreateAssets();
+            if (!EditorApplication.isPlayingOrWillChangePlaymode) RestoreCastAudioName();
             FireballSkillData data = AssetDatabase.LoadAssetAtPath<FireballSkillData>(DataPath);
             if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
                 (data.castFrames == null || data.castFrames.Length != 5 || data.castFrames.Any(frame => frame == null)) &&
                 AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Cast.png") != null)
                 UpdateCastAnimation();
+        }
+
+        private static void RestoreCastAudioName()
+        {
+            const string oldPath = "Assets/Nytherion/Audio/Skills/Bolt_Cast.wav";
+            const string path = "Assets/Nytherion/Audio/Skills/Fireball_Cast.wav";
+            if (AssetDatabase.LoadAssetAtPath<AudioClip>(oldPath) == null ||
+                AssetDatabase.LoadAssetAtPath<AudioClip>(path) != null) return;
+            string error = AssetDatabase.MoveAsset(oldPath, path);
+            if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException(error);
+            Debug.Log("[FireballSkillSetup] 시전음 파일명을 파이어볼 전용으로 복원했습니다.");
         }
 
         [MenuItem("Tools/Nytherion/Fireball/Update Cast Animation")]

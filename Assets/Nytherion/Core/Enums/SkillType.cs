@@ -28,6 +28,10 @@ namespace Nytherion.Core.Enums
         MagicMissile,
         StormCloud,
         FireStorm,
-        PoisonDrop
+        PoisonDrop,
+        Rift,
+        ShadowBind,
+        HolySword,
+        ShieldBash
     }
 }

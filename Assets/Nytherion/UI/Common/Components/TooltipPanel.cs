@@ -602,20 +602,25 @@ namespace Nytherion.UI.Components
                 ? equipmentData.rarity
                 : Rarity.Common;
 
-            nameText.color = rarity switch
+            nameText.color = GetRarityNameColor(rarity, defaultNameTextColor);
+
+            if (nameTextBackground != null)
+            {
+                nameTextBackground.color = GetItemNameBackgroundColor(rarity);
+            }
+        }
+
+        public static Color GetRarityNameColor(Rarity rarity, Color fallbackColor)
+        {
+            return rarity switch
             {
                 Rarity.Common => new Color32(170, 170, 170, 255),
                 Rarity.Uncommon => new Color32(39, 232, 106, 255),
                 Rarity.Rare => new Color32(21, 154, 232, 255),
                 Rarity.Epic => new Color32(181, 65, 238, 255),
                 Rarity.Legendary => new Color32(255, 196, 0, 255),
-                _ => defaultNameTextColor
+                _ => fallbackColor
             };
-
-            if (nameTextBackground != null)
-            {
-                nameTextBackground.color = GetItemNameBackgroundColor(rarity);
-            }
         }
 
         private void ResetNameTextColor()
@@ -721,7 +726,7 @@ namespace Nytherion.UI.Components
             return roundedSprite;
         }
 
-        private static Color32 GetItemNameBackgroundColor(Rarity rarity)
+        public static Color32 GetItemNameBackgroundColor(Rarity rarity)
         {
             return rarity switch
             {

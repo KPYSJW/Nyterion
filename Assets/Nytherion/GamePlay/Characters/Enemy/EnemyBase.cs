@@ -288,6 +288,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
             eventManager?.TriggerEnemyDeathEvent(this);
 
+            // 사망 시 전파 효과를 처리한 뒤 소멸 연출 전에 상태 이상과 이펙트를 정리합니다.
+            statusEffectManager?.ClearAllEffects();
+
             if (hitFlashCoroutine != null)
             {
                 StopCoroutine(hitFlashCoroutine);

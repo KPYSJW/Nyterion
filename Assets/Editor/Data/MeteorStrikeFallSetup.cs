@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
+using UnityEditor.Localization;
+using Nytherion.Core.Utils;
 using UnityEngine;
 
 namespace Nytherion.Editor
@@ -17,6 +19,8 @@ namespace Nytherion.Editor
         private const string ExplosionClipPath = "Assets/Nytherion/Art/Combat/VFX/Animations/MeteorStrikeExplosion.anim";
         private const string ControllerPath = "Assets/Nytherion/Art/Combat/VFX/Animations/MeteorStrikeSkill.overrideController";
         private const string Request = MeteorStrikeSkillSetup.Output + "/fall-setup.request";
+        private const float ExplosionFramesPerSecond = 20f;
+        private const float ExplosionDamageTime = 0.1f * 12f / ExplosionFramesPerSecond;
 
         static MeteorStrikeFallSetup() => EditorApplication.update += Update;
 
@@ -24,8 +28,61 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Request)) return;
+            bool nameAndSpeed = File.ReadAllText(Request).Trim() == "name-and-speed";
             File.Delete(Request);
-            Connect();
+            if (!nameAndSpeed) { Connect(); return; }
+            try { ApplyNameAndSpeed(); }
+            catch (Exception error)
+            {
+                File.WriteAllText(MeteorStrikeSkillSetup.Output + "/name-speed.txt", "FAIL " + error);
+                Debug.LogException(error);
+            }
+        }
+
+        private static void ApplyNameAndSpeed()
+        {
+            var data = AssetDatabase.LoadAssetAtPath<Nytherion.Data.ScriptableObjects.Skill.MeteorStrikeSkillData>(MeteorStrikeSkillSetup.DataPath);
+            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ExplosionClipPath);
+            AnimationClip fall = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath);
+            if (data == null || clip == null || fall == null) throw new MissingReferenceException("유성우 데이터 또는 애니메이션 누락");
+            float fallDuration = fall.length;
+            float fallRate = fall.frameRate;
+            Sprite[] frames = AnimationUtility.GetObjectReferenceCurve(clip,
+                EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite")).Select(key => key.value as Sprite).ToArray();
+            if (frames.Length != 20 || frames.Any(frame => frame == null)) throw new InvalidOperationException("폭발 20프레임 참조 누락");
+            data.skillName = "유성우";
+            Save(data);
+            var collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationTables.Skills);
+            if (collection != null)
+            {
+                foreach (var table in collection.StringTables)
+                {
+                    if (table.LocaleIdentifier.Code != "ko") continue;
+                    string key = LocalizationKeys.SkillName(data.skillID);
+                    var entry = table.GetEntry(key);
+                    if (entry == null) table.AddEntry(key, "유성우");
+                    else entry.Value = "유성우";
+                    Save(table);
+                }
+                Save(collection.SharedData);
+            }
+            SetExplosionAnimation(clip, frames);
+            var keys = AnimationUtility.GetObjectReferenceCurve(clip,
+                EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"));
+            var events = AnimationUtility.GetAnimationEvents(clip);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(ControllerPath);
+            if (data.skillName != "유성우" || !Mathf.Approximately(clip.frameRate, ExplosionFramesPerSecond) ||
+                !Mathf.Approximately(clip.length, 20f / ExplosionFramesPerSecond) ||
+                !keys.Select(key => key.value).SequenceEqual(frames.Cast<UnityEngine.Object>()) ||
+                keys.Where((key, index) => !Mathf.Approximately(key.time, index / ExplosionFramesPerSecond)).Any() ||
+                !events.Any(evt => evt.functionName == "ApplyDamage" && Mathf.Approximately(evt.time, ExplosionDamageTime)) ||
+                !events.Any(evt => evt.functionName == "DisableProjectile" && Mathf.Approximately(evt.time, 20f / ExplosionFramesPerSecond - 0.001f)) ||
+                fall.length != fallDuration || fall.frameRate != fallRate || controller == null || controller["Explode"] != clip)
+                throw new InvalidOperationException("유성우 이름·폭발 속도·이벤트·클립 연결 검증 실패");
+            Directory.CreateDirectory(MeteorStrikeSkillSetup.Output);
+            File.WriteAllText(MeteorStrikeSkillSetup.Output + "/name-speed.txt", "PASS 한글 스킬 이름=유성우\n" +
+                $"PASS 폭발 {clip.frameRate}fps, 길이={clip.length:F6}초, 20프레임 참조 유지\n" +
+                "PASS 피해·반환 이벤트 시간 보정, 스킬 전용 클립 연결, 낙하 속도 유지\n");
         }
 
         [MenuItem("Tools/Nytherion/Meteor Strike/Connect Fall And Explosion Sprite Sheets")]
@@ -116,16 +173,16 @@ namespace Nytherion.Editor
                     explosionKeys.Length != 20 ||
                     !explosionKeys.Select(key => key.value).SequenceEqual(frames.Skip(5).Cast<UnityEngine.Object>()) ||
                     AnimationUtility.GetAnimationClipSettings(explosion).loopTime ||
-                    !Mathf.Approximately(explosion.length, 20f / 12f) ||
+                    !Mathf.Approximately(explosion.length, 20f / ExplosionFramesPerSecond) ||
                     prefab.GetComponent<Animator>().runtimeAnimatorController != controller ||
                     prefab.GetComponent<SpriteRenderer>().sprite != fallFrames[0] ||
                     controller["Fall"] != clip || controller["Explode"] != explosion ||
-                    !AnimationUtility.GetAnimationEvents(explosion).Any(evt => evt.functionName == "ApplyDamage" && Mathf.Approximately(evt.time, 0.1f)) ||
+                    !AnimationUtility.GetAnimationEvents(explosion).Any(evt => evt.functionName == "ApplyDamage" && Mathf.Approximately(evt.time, ExplosionDamageTime)) ||
                     !AnimationUtility.GetAnimationEvents(explosion).Any(evt => evt.functionName == "DisableProjectile" &&
-                        Mathf.Approximately(evt.time, 20f / 12f - 0.001f)))
+                        Mathf.Approximately(evt.time, 20f / ExplosionFramesPerSecond - 0.001f)))
                     throw new InvalidOperationException("낙하·폭발 교체 또는 피해·반환 이벤트 검증에 실패했습니다.");
                 File.WriteAllText(MeteorStrikeSkillSetup.Output + "/fall-setup.txt",
-                    "PASS Unity 컴파일·통합 768x384 시트 25프레임·낙하 5프레임(머리 피벗/바닥 제외)·착탄/폭발 20프레임 단발·12fps·폭발 피벗 (45,6)·착탄 아래쪽 보정 0.5·스킬 전용 프리팹 연결·착탄 0.1초 피해·폭발 종료 후 반환\n");
+                    $"PASS 통합 25프레임·낙하 5프레임 12fps·폭발 20프레임 {ExplosionFramesPerSecond}fps·피해/반환 이벤트 및 스킬 전용 연결\n");
             }
             catch (Exception error)
             {
@@ -154,10 +211,16 @@ namespace Nytherion.Editor
                 clip = new AnimationClip { name = "MeteorStrikeExplosion" };
                 AssetDatabase.CreateAsset(clip, ExplosionClipPath);
             }
-            clip.frameRate = 12f;
+            SetExplosionAnimation(clip, frames);
+            return clip;
+        }
+
+        private static void SetExplosionAnimation(AnimationClip clip, Sprite[] frames)
+        {
+            clip.frameRate = ExplosionFramesPerSecond;
             AnimationUtility.SetObjectReferenceCurve(clip,
                 EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"),
-                frames.Select((frame, index) => new ObjectReferenceKeyframe { time = index / 12f, value = frame }).ToArray());
+                frames.Select((frame, index) => new ObjectReferenceKeyframe { time = index / ExplosionFramesPerSecond, value = frame }).ToArray());
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
             settings.startTime = 0f;
             settings.stopTime = frames.Length / clip.frameRate;
@@ -165,11 +228,10 @@ namespace Nytherion.Editor
             AnimationUtility.SetAnimationClipSettings(clip, settings);
             AnimationUtility.SetAnimationEvents(clip, new[]
             {
-                new AnimationEvent { time = 0.1f, functionName = "ApplyDamage" },
-                new AnimationEvent { time = frames.Length / 12f - 0.001f, functionName = "DisableProjectile" }
+                new AnimationEvent { time = ExplosionDamageTime, functionName = "ApplyDamage" },
+                new AnimationEvent { time = frames.Length / ExplosionFramesPerSecond - 0.001f, functionName = "DisableProjectile" }
             });
             Save(clip);
-            return clip;
         }
 
         private static void Slice(TextureImporter importer, string prefix, int count, Vector2 pivot)

@@ -92,7 +92,7 @@ namespace Nytherion.Editor
                 data.baseValue = 150;
                 data.damage = 4f;
                 data.range = 8f;
-                data.cooldown = 0.6f;
+                data.cooldown = 0.7f;
                 data.fireDuration = 1.2f;
                 data.tickInterval = 0.2f;
                 data.damageTickCount = 3;

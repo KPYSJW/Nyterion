@@ -15,7 +15,7 @@ namespace Nytherion.UI.Components
         [SerializeField] private Image mpFillImage;
         [SerializeField] private TextMeshProUGUI mpText;
         [Header("지속 버프 아이콘")]
-        [SerializeField, Min(1f)] private float buffIconSize = 32f;
+        [SerializeField, Min(1f)] private float buffIconSize = 48f;
         [SerializeField, Min(0f)] private float buffIconSpacing = 6f;
         [SerializeField, Min(0f)] private float buffIconOffset = 6f;
         [SerializeField, Range(0f, 1f)] private float buffIconDarkness = 0.7f;
@@ -55,7 +55,7 @@ namespace Nytherion.UI.Components
                 foreach (var skill in manaOwner.equippedSkills)
                 {
                     if (skill == null || !skill.IsBuffActive || skill.skillData == null ||
-                        skill.skillData.icon == null) continue;
+                        skill.skillData.BuffIcon == null) continue;
 
                     if (buffIconRoot == null)
                     {
@@ -97,7 +97,7 @@ namespace Nytherion.UI.Components
                     }
 
                     Image activeIcon = buffIcons[visibleCount];
-                    activeIcon.sprite = skill.skillData.icon;
+                    activeIcon.sprite = skill.skillData.BuffIcon;
                     activeIcon.rectTransform.sizeDelta = Vector2.one * buffIconSize;
                     activeIcon.rectTransform.anchoredPosition = new Vector2(visibleCount * (buffIconSize + buffIconSpacing), 0f);
                     activeIcon.gameObject.SetActive(true);

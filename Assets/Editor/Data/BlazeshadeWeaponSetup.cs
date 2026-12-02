@@ -86,7 +86,7 @@ namespace Nytherion.Editor
             data.equipmentType = EquipmentType.Weapon;
             data.traits = new List<EquipmentTrait> { EquipmentTrait.Fire };
             data.statModifiers = new List<Nytherion.Core.Data.StatModifier>();
-            data.damage = 10f;
+            data.damage = 12f;
             data.range = 2.75f;
             data.cooldown = 1f;
             data.weaponType = WeaponType.Ranged;
