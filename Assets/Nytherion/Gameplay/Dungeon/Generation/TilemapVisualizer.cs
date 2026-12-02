@@ -40,6 +40,10 @@ namespace Nytherion.GamePlay.Dungeon
         private FloorAwareWallRuleTile boundWallTile;
         private Tilemap boundWallTilemap;
         private Tilemap createdDecorationTilemap;
+        private Transform portalVisualHolder;
+        private TilemapRenderer hiddenPortalRenderer;
+        private bool portalRendererWasEnabled;
+        private PortalTileController visualPortalController;
 
         private TileBase FloorTile => activeTileData != null && activeTileData.floorTile != null
             ? activeTileData.floorTile : floorTile;
@@ -411,6 +415,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private void OnDestroy()
         {
+            ClearPortalVisuals();
             ReleaseWallTileBinding();
             if (createdDecorationTilemap != null)
             {
@@ -426,7 +431,149 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void PaintPortals(IEnumerable<Vector2Int> portalPositions)
         {
-            PaintTiles(portalPositions, portalTilemap, PortalTile);
+            ClearPortalVisuals();
+            HashSet<Vector2Int> cells = portalPositions != null
+                ? new HashSet<Vector2Int>(portalPositions)
+                : new HashSet<Vector2Int>();
+            PaintTiles(cells, portalTilemap, PortalTile);
+
+            GameObject visualPrefab = activeTileData != null ? activeTileData.portalVisualPrefab : null;
+            if (visualPrefab == null || portalTilemap == null || PortalTile == null || cells.Count == 0)
+                return;
+
+            visualPortalController = portalTilemap.GetComponent<PortalTileController>();
+            if (visualPortalController != null) visualPortalController.BeginVisualEntrances();
+
+            // Hide only the tile graphics; the Tilemap and its collision remain unchanged.
+            hiddenPortalRenderer = portalTilemap.GetComponent<TilemapRenderer>();
+            if (hiddenPortalRenderer != null)
+            {
+                portalRendererWasEnabled = hiddenPortalRenderer.enabled;
+                hiddenPortalRenderer.enabled = false;
+            }
+
+            CreateObjectHolder();
+            portalVisualHolder = new GameObject("PortalVisuals").transform;
+            portalVisualHolder.SetParent(obstacleHolder, false);
+            Vector2Int[] directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+            var queue = new Queue<Vector2Int>();
+            int entranceIndex = 0;
+
+            // Each contiguous three-cell entrance gets one visual centered on the existing tiles.
+            while (cells.Count > 0)
+            {
+                Vector2Int first = cells.OrderBy(cell => cell.x).ThenBy(cell => cell.y).First();
+                cells.Remove(first);
+                queue.Enqueue(first);
+                var entranceCells = new List<Vector2Int>();
+                while (queue.Count > 0)
+                {
+                    Vector2Int cell = queue.Dequeue();
+                    entranceCells.Add(cell);
+                    foreach (Vector2Int direction in directions)
+                    {
+                        Vector2Int neighbor = cell + direction;
+                        if (cells.Remove(neighbor)) queue.Enqueue(neighbor);
+                    }
+                }
+
+                if (!TryGetPortalFloorAnchor(entranceCells, visualPrefab, out Vector3 floorAnchor))
+                {
+                    Debug.LogWarning("Portal visual skipped: its image and activation area do not fit on the floor.", this);
+                    continue;
+                }
+                GameObject visual = Instantiate(visualPrefab, floorAnchor, Quaternion.identity, portalVisualHolder);
+                visual.name = visualPrefab.name + "_" + entranceIndex++;
+                if (visualPortalController != null)
+                {
+                    Vector2Int centerCell = entranceCells.OrderBy(cell => cell.x)
+                        .ThenBy(cell => cell.y).ElementAt(entranceCells.Count / 2);
+                    visualPortalController.RegisterVisualEntrance((Vector3Int)centerCell, floorAnchor, visual);
+                }
+            }
+        }
+
+        private bool TryGetPortalFloorAnchor(List<Vector2Int> entranceCells, GameObject visualPrefab, out Vector3 anchor)
+        {
+            anchor = Vector3.zero;
+            if (floorTilemap == null || portalTilemap == null || visualPrefab == null || entranceCells.Count == 0)
+                return false;
+
+            SpriteRenderer image = visualPrefab.GetComponentInChildren<SpriteRenderer>(true);
+            if (image == null || image.sprite == null) return false;
+            Vector3 imageSize = image.sprite.bounds.size;
+            Vector3 imageScale = image.transform.lossyScale;
+            float radius = visualPortalController != null ? visualPortalController.CenterActivationRadius : 0.3f;
+            Vector2 halfSize = new Vector2(
+                Mathf.Max(Mathf.Abs(imageSize.x * imageScale.x) * 0.5f, radius),
+                Mathf.Max(Mathf.Abs(imageSize.y * imageScale.y) * 0.5f, radius));
+
+            int width = entranceCells.Max(cell => cell.x) - entranceCells.Min(cell => cell.x);
+            int height = entranceCells.Max(cell => cell.y) - entranceCells.Min(cell => cell.y);
+            Vector2Int[] inwardDirections = width >= height
+                ? new[] { Vector2Int.down, Vector2Int.up }
+                : new[] { Vector2Int.right, Vector2Int.left };
+
+            // Check the closest strip first, keeping the visual centered along the doorway.
+            int searchDepth = Mathf.Max(3, Mathf.CeilToInt(Mathf.Max(halfSize.x, halfSize.y)) + 2);
+            for (int distance = 1; distance <= searchDepth; distance++)
+            foreach (Vector2Int direction in inwardDirections)
+            {
+                Vector3 sum = Vector3.zero;
+                bool allOnFloor = true;
+                foreach (Vector2Int entranceCell in entranceCells)
+                {
+                    Vector3 worldCenter = portalTilemap.GetCellCenterWorld(
+                        (Vector3Int)(entranceCell + direction * distance));
+                    Vector3Int floorCell = floorTilemap.WorldToCell(worldCenter);
+                    if (!floorTilemap.HasTile(floorCell))
+                    {
+                        allOnFloor = false;
+                        break;
+                    }
+                    sum += floorTilemap.GetCellCenterWorld(floorCell);
+                }
+                if (!allOnFloor) continue;
+
+                Vector3 center = sum / entranceCells.Count;
+                if (!IsPortalFootprintOnFloor(center, halfSize)) continue;
+                anchor = center;
+                return true;
+            }
+            return false;
+        }
+
+        private bool IsPortalFootprintOnFloor(Vector3 center, Vector2 halfSize)
+        {
+            // Inset only the exact outer edges so tiles touching at a border are not counted twice.
+            const float inset = 0.001f;
+            Vector3Int min = floorTilemap.WorldToCell(center - new Vector3(halfSize.x - inset, halfSize.y - inset, 0f));
+            Vector3Int max = floorTilemap.WorldToCell(center + new Vector3(halfSize.x - inset, halfSize.y - inset, 0f));
+            for (int y = min.y; y <= max.y; y++)
+            for (int x = min.x; x <= max.x; x++)
+                if (!floorTilemap.HasTile(new Vector3Int(x, y, min.z))) return false;
+            return true;
+        }
+
+        private void ClearPortalVisuals()
+        {
+            if (visualPortalController != null)
+            {
+                visualPortalController.ClearVisualEntrances();
+                visualPortalController = null;
+            }
+            if (portalVisualHolder != null)
+            {
+                portalVisualHolder.gameObject.SetActive(false);
+                if (Application.isPlaying) Destroy(portalVisualHolder.gameObject);
+                else DestroyImmediate(portalVisualHolder.gameObject);
+                portalVisualHolder = null;
+            }
+            if (hiddenPortalRenderer != null)
+            {
+                hiddenPortalRenderer.enabled = portalRendererWasEnabled;
+                hiddenPortalRenderer = null;
+            }
         }
 
         /// <summary>
@@ -476,6 +623,7 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void Clear()
         {
+            ClearPortalVisuals();
             floorTilemap?.ClearAllTiles();
             wallTilemap?.ClearAllTiles();
             portalTilemap?.ClearAllTiles();

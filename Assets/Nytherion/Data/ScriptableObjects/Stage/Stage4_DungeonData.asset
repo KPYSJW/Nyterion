@@ -19,6 +19,7 @@ MonoBehaviour:
   floorTileVariants: []
   wallRuleTile: {fileID: 11400000, guid: 7dc05f2a0ed44430a71a7ca1e61ef837, type: 2}
   portalTile: {fileID: 11400000, guid: 60268d1341ec1362ca014d39a9192b9b, type: 2}
+  portalVisualPrefab: {fileID: 5617744718106360532, guid: c9b2fb1ace9a0c1fa34294e4a96a0755, type: 3}
   crackedFloorTiles: []
   stainedFloorTiles: []
   crackedFloorPatchSize: 4
@@ -61,7 +62,7 @@ MonoBehaviour:
   - type: 0
     color: {r: 1, g: 1, b: 1, a: 1}
   dungeonMonsters: []
-  wallThickness: 10
+  wallThickness: 2
   roomSpacingMultiplier: 2
   placementIterations: 50
   maxGenerationAttempts: 200

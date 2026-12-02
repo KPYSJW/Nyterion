@@ -55,6 +55,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public TileBase[] floorTileVariants;
         public RuleTile wallRuleTile;
         public TileBase portalTile;
+        [Tooltip("Optional animated visual per portal entrance. Portal tiles keep their existing collision and travel behavior.")]
+        public GameObject portalVisualPrefab;
 
         [Header("Floor Wear Patches")]
         [Tooltip("Cracked stone tiles placed in clusters. Empty entries are ignored.")]
@@ -155,7 +157,7 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
 
         [Header("Wall Settings")]
         [Tooltip("������ ���� �β� (Ÿ�� ����)�Դϴ�.")]
-        [Range(1, 10)]
+        [Range(0, 10)]
         public int wallThickness = 1;
 
         [Header("Generation Algorithm Settings")]

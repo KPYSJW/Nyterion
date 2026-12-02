@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.Rendering;
 using VContainer;
 
 namespace Nytherion.GamePlay.Dungeon
@@ -19,6 +20,244 @@ namespace Nytherion.GamePlay.Dungeon
         private DungeonManager _dungeonManager;
 
         private Collider2D tilemapCollider;
+
+        [SerializeField, Min(0.05f)]
+        [Tooltip("Distance from the player's floor position to the portal image's center on the floor.")]
+        private float centerActivationRadius = 0.3f;
+
+        [SerializeField, Min(0.1f)]
+        private float revealDistance = 5f;
+        [SerializeField, Min(0.1f)]
+        private float hideDistance = 6f;
+
+        private static readonly int VisibleParameter = Animator.StringToHash("Visible");
+        private static readonly int HiddenState = Animator.StringToHash("Base Layer.Hidden");
+        private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
+
+        public float CenterActivationRadius => Mathf.Max(0.05f, centerActivationRadius);
+
+        private sealed class VisualEntrance
+        {
+            public Vector3Int portalCell;
+            public Vector2 floorCenter;
+            public Animator animator;
+            public SpriteRenderer[] renderers;
+            public bool animatePresence;
+            public bool requestedVisible;
+        }
+
+        private readonly List<VisualEntrance> visualEntrances = new List<VisualEntrance>();
+        private bool useVisualCenters;
+        private bool waitForCenterExit;
+        private SortingGroup raisedPlayerSortingGroup;
+        private int originalPlayerSortingLayer;
+        private int originalPlayerSortingOrder;
+
+        public void BeginVisualEntrances()
+        {
+            ClearVisualEntrances();
+            useVisualCenters = true;
+            // A loaded checkpoint may already be inside a destination portal. Require an entry from outside.
+            waitForCenterExit = true;
+        }
+
+        public void RegisterVisualEntrance(Vector3Int portalCell, Vector3 floorCenter, GameObject visual = null)
+        {
+            Animator animator = visual != null ? visual.GetComponentInChildren<Animator>(true) : null;
+            var entrance = new VisualEntrance
+            {
+                portalCell = portalCell,
+                floorCenter = floorCenter,
+                animator = animator,
+                renderers = visual != null ? visual.GetComponentsInChildren<SpriteRenderer>(true) : System.Array.Empty<SpriteRenderer>(),
+                animatePresence = animator != null && animator.runtimeAnimatorController != null &&
+                    animator.HasState(0, HiddenState) && animator.HasState(0, IdleState)
+            };
+            visualEntrances.Add(entrance);
+            if (entrance.animatePresence)
+            {
+                // Clear the prefab's preview sprite before the first rendered frame.
+                animator.SetBool(VisibleParameter, false);
+                animator.Play(HiddenState, 0, 0f);
+                animator.Update(0f);
+            }
+            else
+            {
+                foreach (SpriteRenderer renderer in entrance.renderers)
+                    if (renderer != null) renderer.enabled = false;
+            }
+        }
+
+        public void ClearVisualEntrances()
+        {
+            RestorePlayerSorting();
+            visualEntrances.Clear();
+            useVisualCenters = false;
+            waitForCenterExit = false;
+        }
+
+        private void FixedUpdate()
+        {
+            if (!useVisualCenters) return;
+            GameObject player = _dungeonManager != null ? _dungeonManager.playerObject : null;
+            bool canTravel = _dungeonManager != null && floorTilemap != null && portalTilemap != null &&
+                tilemapCollider != null && tilemapCollider.isActiveAndEnabled && tilemapCollider.isTrigger;
+            UpdateVisualPresence(player, canTravel);
+            if (!canTravel || player == null || !player.activeInHierarchy) return;
+
+            Vector2 playerPosition = player.transform.position;
+            float radius = Mathf.Max(0.05f, centerActivationRadius);
+            float closestDistance = radius * radius;
+            int closestEntrance = -1;
+            for (int i = 0; i < visualEntrances.Count; i++)
+            {
+                float distance = (playerPosition - visualEntrances[i].floorCenter).sqrMagnitude;
+                if (distance > closestDistance) continue;
+                closestDistance = distance;
+                closestEntrance = i;
+            }
+
+            // Leave every portal center before another trip, including a destination with a short floor.
+            if (waitForCenterExit)
+            {
+                if (closestEntrance < 0) waitForCenterExit = false;
+                return;
+            }
+
+            // DungeonManager already switches this collider's trigger state when locking/unlocking portals.
+            if (closestEntrance < 0 || !IsVisualEntranceReady(visualEntrances[closestEntrance])) return;
+
+            Collider2D playerCollider = player.GetComponent<Collider2D>();
+            if (playerCollider == null) return;
+            Vector3Int source = visualEntrances[closestEntrance].portalCell;
+            if (!_dungeonManager.TryGetDestination(source, out Vector3Int destination)) return;
+
+            TeleportPlayer(playerCollider, destination);
+            waitForCenterExit = true;
+            _dungeonManager.SaveCheckpointAtCurrentPlayerPosition(true);
+        }
+        private void UpdateVisualPresence(GameObject player, bool canTravel)
+        {
+            bool playerAvailable = player != null && player.activeInHierarchy;
+            float showRadius = Mathf.Max(CenterActivationRadius + 0.1f, revealDistance);
+            float hideRadius = Mathf.Max(showRadius + 0.1f, hideDistance);
+            foreach (VisualEntrance entrance in visualEntrances)
+            {
+                float radius = entrance.requestedVisible ? hideRadius : showRadius;
+                bool wanted = canTravel && playerAvailable &&
+                    _dungeonManager.TryGetDestination(entrance.portalCell, out Vector3Int destination) &&
+                    ((Vector2)player.transform.position - entrance.floorCenter).sqrMagnitude <= radius * radius;
+                if (wanted == entrance.requestedVisible) continue;
+
+                entrance.requestedVisible = wanted;
+                if (entrance.animatePresence)
+                {
+                    if (entrance.animator != null) entrance.animator.SetBool(VisibleParameter, wanted);
+                }
+                else
+                {
+                    foreach (SpriteRenderer renderer in entrance.renderers)
+                        if (renderer != null) renderer.enabled = wanted;
+                }
+            }
+        }
+
+        private static bool IsVisualEntranceReady(VisualEntrance entrance)
+        {
+            if (!entrance.requestedVisible) return false;
+            return !entrance.animatePresence || (entrance.animator != null &&
+                entrance.animator.isActiveAndEnabled && !entrance.animator.IsInTransition(0) &&
+                entrance.animator.GetCurrentAnimatorStateInfo(0).fullPathHash == IdleState);
+        }
+
+        private void LateUpdate()
+        {
+            GameObject player = useVisualCenters && _dungeonManager != null ? _dungeonManager.playerObject : null;
+            if (player == null || !player.activeInHierarchy)
+            {
+                RestorePlayerSorting();
+                return;
+            }
+
+            SortingGroup group = player.GetComponent<SortingGroup>();
+            if (group == null) group = player.GetComponentInChildren<SortingGroup>(true);
+            SpriteRenderer playerImage = player.GetComponent<SpriteRenderer>();
+            if (playerImage == null) playerImage = player.GetComponentInChildren<SpriteRenderer>(true);
+            if (group == null || !group.isActiveAndEnabled || playerImage == null ||
+                !playerImage.enabled || playerImage.sprite == null)
+            {
+                RestorePlayerSorting();
+                return;
+            }
+            if (raisedPlayerSortingGroup != null && raisedPlayerSortingGroup != group)
+                RestorePlayerSorting();
+
+            int baseLayer = raisedPlayerSortingGroup == group ? originalPlayerSortingLayer : group.sortingLayerID;
+            int baseOrder = raisedPlayerSortingGroup == group ? originalPlayerSortingOrder : group.sortingOrder;
+            int targetLayer = baseLayer;
+            int targetOrder = baseOrder;
+            int targetLayerValue = SortingLayer.GetLayerValueFromID(baseLayer);
+            Bounds playerBounds = playerImage.bounds;
+
+            foreach (VisualEntrance entrance in visualEntrances)
+            foreach (SpriteRenderer portalImage in entrance.renderers)
+            {
+                // Closing portals still draw until Hidden clears their sprite.
+                if (portalImage == null || !portalImage.enabled || portalImage.sprite == null ||
+                    !portalImage.gameObject.activeInHierarchy || portalImage.color.a <= 0f ||
+                    !OverlapsInPlane(playerBounds, portalImage.bounds)) continue;
+
+                int layerValue = SortingLayer.GetLayerValueFromID(portalImage.sortingLayerID);
+                if (layerValue > targetLayerValue ||
+                    (layerValue == targetLayerValue && portalImage.sortingOrder >= targetOrder))
+                {
+                    targetLayer = portalImage.sortingLayerID;
+                    targetLayerValue = layerValue;
+                    targetOrder = portalImage.sortingOrder + 1;
+                }
+            }
+
+            if (targetLayer == baseLayer && targetOrder == baseOrder)
+            {
+                RestorePlayerSorting();
+                return;
+            }
+            if (raisedPlayerSortingGroup == null)
+            {
+                raisedPlayerSortingGroup = group;
+                originalPlayerSortingLayer = group.sortingLayerID;
+                originalPlayerSortingOrder = group.sortingOrder;
+            }
+            group.sortingLayerID = targetLayer;
+            group.sortingOrder = targetOrder;
+        }
+
+        private static bool OverlapsInPlane(Bounds a, Bounds b)
+        {
+            return a.min.x <= b.max.x && a.max.x >= b.min.x &&
+                a.min.y <= b.max.y && a.max.y >= b.min.y;
+        }
+
+        private void RestorePlayerSorting()
+        {
+            if (raisedPlayerSortingGroup != null)
+            {
+                raisedPlayerSortingGroup.sortingLayerID = originalPlayerSortingLayer;
+                raisedPlayerSortingGroup.sortingOrder = originalPlayerSortingOrder;
+            }
+            raisedPlayerSortingGroup = null;
+        }
+
+        private void OnDisable()
+        {
+            RestorePlayerSorting();
+        }
+
+        private void OnDestroy()
+        {
+            RestorePlayerSorting();
+        }
+
         [Inject]
         public void Construct(
             DungeonManager dungeonManager,
@@ -41,6 +280,8 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         private void OnTriggerEnter2D(Collider2D other)
         {
+            if (useVisualCenters) return;
+
             // 충돌한 오브젝트가 "Player" 태그를 가지고 있지 않으면 아무것도 하지 않습니다.
 
             if (!other.CompareTag("Player"))
