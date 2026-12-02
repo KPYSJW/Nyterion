@@ -55,6 +55,7 @@ namespace Nytherion.Editor
                     AssetDatabase.ImportAsset(DataPath, ImportAssetOptions.ForceUpdate);
                 }
                 MeteorStrikeSkillData data = Require<MeteorStrikeSkillData>(DataPath);
+                data.skillName = "유성우";
                 if (data.targetLayers.value == 0) data.targetLayers = LayerMask.GetMask("Enemy");
                 data.description = Description;
                 if (data.icon == null)

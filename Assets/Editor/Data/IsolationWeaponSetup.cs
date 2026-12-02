@@ -95,8 +95,8 @@ namespace Nytherion.Editor
                 var serialized = new SerializedObject(data);
                 serialized.FindProperty("uniqueID").stringValue = Guid.NewGuid().ToString();
                 serialized.ApplyModifiedPropertiesWithoutUndo();
-                data.damage = 10f;
-                data.cooldown = 1f;
+                data.damage = 18f;
+                data.cooldown = 0.9f;
                 data.fullChargeRangeMultiplier = 1.6f;
                 data.range = effects.Max(effect => effect.NativeRadius) * 2f;
                 data.traits = new List<EquipmentTrait>();

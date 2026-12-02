@@ -42,6 +42,28 @@ namespace Nytherion.Editor
         private static void Update()
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/button-images.request"))
+            {
+                File.Delete(Output + "/button-images.request");
+                try { ApplyButtonImages(); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(Output + "/button-images-result.txt", "FAIL " + error);
+                    Debug.LogException(error);
+                }
+                return;
+            }
+            if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/storage-layout.request"))
+            {
+                File.Delete(Output + "/storage-layout.request");
+                try { ApplyStorageLayout(); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(Output + "/storage-layout-result.txt", "FAIL " + error);
+                    Debug.LogException(error);
+                }
+                return;
+            }
             if (SessionState.GetBool("Nytherion.Dismantle.VerifyPlay", false) && EditorApplication.isPlaying &&
                 EditorApplication.timeSinceStartup >= playReadyAt)
             {
@@ -133,6 +155,110 @@ namespace Nytherion.Editor
             File.Delete(Output + "/setup.request");
             try { Apply(); File.WriteAllText(Output + "/result.txt", "PASS 씬 설정과 분해 데이터/UI 검증 완료"); }
             catch (Exception error) { File.WriteAllText(Output + "/result.txt", "FAIL " + error); Debug.LogException(error); }
+        }
+
+        [MenuItem("Tools/Nytherion/Inventory/분해·초기화 버튼 이미지 적용")]
+        public static void ApplyButtonImages()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("플레이 모드를 종료한 뒤 적용하세요.");
+            Directory.CreateDirectory(Output);
+            const string path = "Assets/Scenes/GameScene.unity";
+            const string spritePath = "Assets/Nytherion/Art/UI/Inventory/DismantleActionButton.png";
+            AssetDatabase.ImportAsset(spritePath, ImportAssetOptions.ForceSynchronousImport);
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            Require(sprite != null, "분해·초기화 버튼 이미지");
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool loaded = scene.IsValid() && scene.isLoaded;
+            if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<GameSceneUIRefs>(true)).First(item => item.DismantlePanel != null);
+                Require(EditorSceneManager.SaveScene(scene, Output + "/GameScene-before-button-images.unity", true),
+                    "버튼 변경 전 씬 복사본 저장");
+                foreach (string name in new[] { "DismantleButton", "ResetButton" })
+                {
+                    Image image = refs.DismantlePanel.transform.Find(name).GetComponent<Image>();
+                    Require(image != null, name + " 이미지 참조");
+                    Undo.RecordObject(image, "분해·초기화 버튼 이미지 적용");
+                    image.sprite = sprite;
+                    image.color = Color.white;
+                    image.type = Image.Type.Sliced;
+                    image.preserveAspect = false;
+                    image.pixelsPerUnitMultiplier = 1f;
+                    EditorUtility.SetDirty(image);
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                Require(EditorSceneManager.SaveScene(scene), "버튼 이미지 변경 저장");
+                File.WriteAllText(Output + "/button-images-result.txt",
+                    "PASS 두 버튼에 DismantleActionButton 적용, 원본 색상·모서리 유지, 크기·위치·글씨 보존, 열린 씬=" + loaded);
+            }
+            finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Nytherion/Inventory/분해 슬롯을 보관함 배치에 맞추기")]
+        public static void ApplyStorageLayout()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("플레이 모드를 종료한 뒤 적용하세요.");
+            Directory.CreateDirectory(Output);
+            const string path = "Assets/Scenes/GameScene.unity";
+            const string spritePath = "Assets/Nytherion/Art/UI/Inventory/DismantleStorageBackground.png";
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool loaded = scene.IsValid() && scene.isLoaded;
+            if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<GameSceneUIRefs>(true)).First(item => item.DismantlePanel != null);
+                Transform panel = refs.DismantlePanel.transform;
+                RectTransform header = (RectTransform)panel.Find("Header");
+                RectTransform scroll = (RectTransform)panel.Find("Scroll");
+                RectTransform viewport = (RectTransform)scroll.Find("Viewport");
+                RectTransform content = (RectTransform)viewport.Find("Content");
+                GridLayoutGroup grid = content.GetComponent<GridLayoutGroup>();
+                RectTransform template = (RectTransform)panel.Find("DismantleSlotTemplate");
+                Image background = scroll.GetComponent<Image>();
+                Require(header != null && grid != null && template != null && background != null, "분해 창 참조");
+                AssetDatabase.ImportAsset(spritePath, ImportAssetOptions.ForceSynchronousImport);
+                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+                Require(sprite != null, "분해 전용 배경 이미지");
+                string before = $"제목 Y={header.anchoredPosition.y}, 슬롯={grid.cellSize}, " +
+                    $"간격={grid.spacing}, 열={grid.constraintCount}, 배경={background.sprite?.name}";
+                string backup = Output + "/GameScene-before-storage-layout.unity";
+                Require(EditorSceneManager.SaveScene(scene, backup, true), "현재 열린 씬의 변경 전 복사본 저장");
+                Undo.RecordObjects(new Object[] { header, viewport, content, grid, template, background }, "분해 보관함 배치 적용");
+                header.anchoredPosition = new Vector2(header.anchoredPosition.x, -42f);
+                viewport.anchorMin = viewport.anchorMax = new Vector2(0.5f, 1f);
+                viewport.pivot = new Vector2(0.5f, 1f);
+                viewport.sizeDelta = Vector2.one * 584f;
+                viewport.anchoredPosition = new Vector2(0f, -58f);
+                content.anchorMin = new Vector2(0f, 1f);
+                content.anchorMax = Vector2.one;
+                content.pivot = new Vector2(0.5f, 1f);
+                content.anchoredPosition = Vector2.zero;
+                content.sizeDelta = Vector2.zero;
+                grid.padding = new RectOffset();
+                grid.childAlignment = TextAnchor.UpperLeft;
+                grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+                grid.startAxis = GridLayoutGroup.Axis.Horizontal;
+                grid.cellSize = Vector2.one * 108.8f;
+                grid.spacing = Vector2.one * 10f;
+                grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 5;
+                template.sizeDelta = grid.cellSize;
+                background.sprite = sprite;
+                background.color = Color.white;
+                background.type = Image.Type.Simple;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                EditorSceneManager.MarkSceneDirty(scene);
+                Require(EditorSceneManager.SaveScene(scene), "분해 창 배치 저장");
+                File.WriteAllText(Output + "/storage-layout-result.txt", "PASS\n변경 전: " + before +
+                    "\n변경 후: 제목 Y=-42, 슬롯=108.8, 간격=10, 5열, 여백=58, 배경=DismantleStorageBackground" +
+                    "\n열려 있던 씬=" + loaded + "\n변경 전 복사본=" + backup);
+            }
+            finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
         [MenuItem("Tools/Nytherion/Inventory/분해 패널 설정 및 검증")]

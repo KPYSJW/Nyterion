@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: ThornSpirit
+  m_EditorClassIdentifier: 
+  relicName: ThornSpirit
+  koreanName: "\uAC00\uC2DC\uB839"
+  englishName: Thorn Spirit
+  description_KR: "\uC8FC\uBCC0 \uC801\uC758 \uBC1C\uBC11\uC5D0 \uAC00\uC2DC\uB97C
+    \uC19F\uAC8C \uD574 \uBC94\uC704 \uD53C\uD574\uB97C \uC8FC\uB294 \uAC00\uC2DC\uB839\uC744
+    \uC18C\uD658\uD569\uB2C8\uB2E4."
+  description_EN: Summons a thorn spirit that raises spikes beneath nearby enemies
+    to deal area damage.
+  Image: {fileID: 21300000, guid: cfd14cfa68fe7e540a5897a3f964d2cd, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  effectModules:
+  - description_KR: "\uC8FC\uBCC0 \uC801\uC758 \uBC1C\uBC11\uC5D0 \uAC00\uC2DC\uB97C
+      \uC19F\uAC8C \uD574 \uBC94\uC704 \uD53C\uD574\uB97C \uC8FC\uB294 \uAC00\uC2DC\uB839\uC744
+      \uC18C\uD658\uD569\uB2C8\uB2E4."
+    description_EN: Summons a thorn spirit that raises spikes beneath nearby enemies
+      to deal area damage.
+    condition:
+      rid: 4304072385576304640
+    effects:
+    - rid: 4304072385576304641
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: SummonedCreatureSeries
+  synergySetBonusData: {fileID: 11400000, guid: c8dd4f60b0b84dbda16774328e1a99ff, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4304072385576304640
+      type: {class: AlwaysTrueCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 4304072385576304641
+      type: {class: SummonedCompanionRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        companionPrefab: {fileID: 2326430282019967145, guid: 2588a537b9d0bdf4e94d284cc20ceff8, type: 3}
+        spawnOffset: {x: -1.2, y: 0.6, z: 0}

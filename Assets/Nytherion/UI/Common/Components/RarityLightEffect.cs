@@ -27,6 +27,8 @@ namespace Nytherion.UI.Components
 
         private bool isPlaying;
         private bool isStrongReveal;
+        private bool showParticles;
+        private float glowScale = 1f;
         private float elapsedTime;
         private float intensity;
         private float ambientAlpha;
@@ -43,7 +45,8 @@ namespace Nytherion.UI.Components
         /// <summary>
         /// Rare 이상일 때만 효과를 재생한다. strongReveal은 뽑기 결과처럼 강한 첫 등장 연출에 사용한다.
         /// </summary>
-        public void Play(Rarity rarity, RectTransform foreground, bool strongReveal)
+        public void Play(Rarity rarity, RectTransform foreground, bool strongReveal,
+            bool showParticles = true, float glowScale = 1f, bool playBurst = true)
         {
             if (rarity < Rarity.Rare)
             {
@@ -56,13 +59,16 @@ namespace Nytherion.UI.Components
 
             isPlaying = true;
             isStrongReveal = strongReveal;
+            this.showParticles = showParticles;
+            this.glowScale = Mathf.Max(0f, glowScale);
             elapsedTime = 0f;
             effectColor = GetColor(rarity);
             intensity = GetIntensity(rarity);
             ambientAlpha = strongReveal ? 0.38f * intensity : 0.24f * intensity;
 
             PlaceBehindForeground(foreground);
-            ConfigureVisuals(rarity);
+            ConfigureVisuals(rarity, playBurst);
+            flashImage.gameObject.SetActive(playBurst);
             effectRoot.gameObject.SetActive(true);
         }
 
@@ -96,7 +102,10 @@ namespace Nytherion.UI.Components
             Vector2 baseSize = GetBaseSize();
             UpdateBurst(baseSize);
             UpdateRays(baseSize);
-            UpdateSparks(baseSize);
+            if (showParticles)
+            {
+                UpdateSparks(baseSize);
+            }
         }
 
         private void EnsureVisuals()
@@ -139,7 +148,7 @@ namespace Nytherion.UI.Components
             effectRoot.gameObject.SetActive(false);
         }
 
-        private void ConfigureVisuals(Rarity rarity)
+        private void ConfigureVisuals(Rarity rarity, bool playBurst)
         {
             int activeRayCount = rarity == Rarity.Legendary ? RayCount : rarity == Rarity.Epic ? 6 : 4;
             int activeSparkCount = rarity == Rarity.Legendary ? SparkCount : rarity == Rarity.Epic ? 9 : 6;
@@ -147,7 +156,7 @@ namespace Nytherion.UI.Components
             for (int i = 0; i < rayVisuals.Count; i++)
             {
                 RayVisual visual = rayVisuals[i];
-                visual.isActive = i < activeRayCount;
+                visual.isActive = playBurst && i < activeRayCount;
                 visual.angle = Random.Range(0f, 360f);
                 visual.delay = Random.Range(0f, 0.13f);
                 visual.lengthMultiplier = Random.Range(0.95f, 1.45f) * intensity;
@@ -164,7 +173,7 @@ namespace Nytherion.UI.Components
             for (int i = 0; i < sparkVisuals.Count; i++)
             {
                 SparkVisual visual = sparkVisuals[i];
-                visual.isActive = i < activeSparkCount;
+                visual.isActive = showParticles && i < activeSparkCount;
                 visual.angle = Random.Range(0f, 360f);
                 visual.startDelay = Random.Range(isStrongReveal ? 0.18f : 0.05f, isStrongReveal ? 0.65f : 0.35f);
                 visual.speed = Random.Range(0.34f, 0.62f);
@@ -197,6 +206,7 @@ namespace Nytherion.UI.Components
 
         private void UpdateBurst(Vector2 baseSize)
         {
+            baseSize *= glowScale;
             float burstProgress = Mathf.Clamp01(elapsedTime / BurstDuration);
             float burstFade = 1f - burstProgress;
             float flashStrength = isStrongReveal ? 0.82f : 0.48f;
@@ -287,7 +297,7 @@ namespace Nytherion.UI.Components
             return image;
         }
 
-        private static Sprite GetGlowSprite()
+        internal static Sprite GetGlowSprite()
         {
             if (glowSprite != null) return glowSprite;
 

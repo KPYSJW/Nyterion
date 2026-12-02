@@ -20,7 +20,8 @@ namespace Nytherion.GamePlay.Combat
         [Header("Projectile Traits")]
         public List<EquipmentTrait> traits = new List<EquipmentTrait>();
         public GameObject hitEffectPrefab;
-        [Tooltip("벽과 충돌할 때도 피격 이펙트를 재생합니다.")]
+        // 기존 프리팹 직렬화 호환용입니다. 적과 벽 모두 일반 타격 이펙트를 사용합니다.
+        [HideInInspector]
         public bool playHitEffectOnWall;
         [Tooltip("타격 이펙트의 오른쪽 축이 탄환이 날아온 쪽을 향합니다.")]
         public bool alignHitEffectToIncomingDirection;
@@ -63,7 +64,6 @@ namespace Nytherion.GamePlay.Combat
             output.HasPassedProjectileGate = true;
             output.isChainDamage = isChainDamage;
             output.hitEffectPrefab = hitEffectPrefab;
-            output.playHitEffectOnWall = playHitEffectOnWall;
             output.alignHitEffectToIncomingDirection = alignHitEffectToIncomingDirection;
             output.useObstacleCollision = useObstacleCollision;
             output.obstacleCollisionLayers = obstacleCollisionLayers;
@@ -231,6 +231,15 @@ namespace Nytherion.GamePlay.Combat
                 if (alignHitEffectToIncomingDirection && TryGetComponent(out Rigidbody2D hitRigidbody) &&
                     hitRigidbody.velocity.sqrMagnitude > 0.000001f)
                     incomingDirection = -hitRigidbody.velocity.normalized;
+                Transform hitContactTarget = null;
+                Vector2 effectHitPoint = hitPoint;
+                if (isEnemy && alignHitEffectToIncomingDirection && hitEffectPrefab != null &&
+                    hitEffectPrefab.TryGetComponent<PooledVFXAnimationEvent>(out var contactEffect) &&
+                    contactEffect.UseUprightTravelDirection)
+                {
+                    // 처치·넉백으로 대상이 변하기 전에 보이는 윤곽의 접촉점을 구합니다.
+                    effectHitPoint = contactEffect.GetVisibleContactPoint(collision, hitPoint, -incomingDirection, out hitContactTarget);
+                }
                 if (isEnemy)
                 {
                     IDamageable target = collision.GetComponentInParent<IDamageable>();
@@ -275,12 +284,9 @@ namespace Nytherion.GamePlay.Combat
 
                 }
 
-                if (isEnemy || (isWall && playHitEffectOnWall))
-                {
-                    // 적 또는 설정된 벽 충돌 위치에 피격 이펙트를 재생합니다.
-                    WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, hitPoint, chargePercent,
-                        incomingDirection, alignHitEffectToIncomingDirection);
-                }
+                // 적과 벽은 동일한 타격 이펙트를 사용하며, 미지정 시 헬퍼가 재생을 생략합니다.
+                WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectHitPoint, chargePercent,
+                    incomingDirection, alignHitEffectToIncomingDirection, hitContactTarget);
 
                 bool shouldSurvive = false;
                 bool bounced = false;

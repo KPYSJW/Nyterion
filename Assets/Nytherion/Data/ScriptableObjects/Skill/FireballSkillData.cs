@@ -15,6 +15,9 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         public Sprite[] castFrames;
         [Min(1f)] public float castFps = 14f;
         [Min(0.01f)] public float castVisualScale = 0.75f;
+        [Header("시전 효과음")]
+        public AudioClip castSound;
+        [Range(0f, 1f)] public float castSoundVolume = 0.7f;
         [Header("투사체 설정")]
         [Tooltip("투사체 이미지의 기본 크기입니다. 충돌 반경에는 영향을 주지 않습니다.")]
         [Min(0.01f)] public float projectileVisualScale = 0.6f;

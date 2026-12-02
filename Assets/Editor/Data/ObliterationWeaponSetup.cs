@@ -64,7 +64,7 @@ namespace Nytherion.Editor
                 data.chargeFrames = chargeFrames;
                 data.beamFrames = beamFrames;
                 data.startEndFrames = startEndFrames;
-                data.damage = 4f;
+                data.damage = 10f;
                 data.range = 10f;
                 data.cooldown = 0.6f;
                 data.maxChargeTime = 1.2f;

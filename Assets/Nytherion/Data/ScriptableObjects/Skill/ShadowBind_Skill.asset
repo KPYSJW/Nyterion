@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2e20759242d258408f69ce68b732c23, type: 3}
+  m_Name: ShadowBind_Skill
+  m_EditorClassIdentifier: 
+  skillID: skill_shadow_bind
+  isDisabled: 0
+  skillType: 28
+  skillName: "\uC5B4\uB460\uC758 \uC18D\uBC15"
+  description: "\uC8FC\uBCC0\uC758 \uC5B4\uB460 \uC0C1\uD0DC\uC778 \uC801\uB4E4\uC744
+    \uC18D\uBC15\uD569\uB2C8\uB2E4."
+  skillLevel: 1
+  exp: 0
+  coolDown: 10
+  manaCost: 20
+  damage: 0
+  range: 6
+  icon: {fileID: 1898521940, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  buffIcon: {fileID: 0}
+  skillPrefab: {fileID: 7084075609995437840, guid: 9ef02924341bf86449944d0421525bd8, type: 3}
+  unlockMilestoneID: 
+  bindDuration: 3
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  effectPrefab: {fileID: 3897302521212683376, guid: 7bffbd67acf34a8489e55a53e65ceec3, type: 3}
+  frames:
+  - {fileID: -2103579747, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: -1433089693, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: -676509049, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 1898521940, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 399012364, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 822714774, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 239327674, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: -1349265332, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 1511416922, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  - {fileID: 794308531, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  groundSprite: {fileID: 21300000, guid: 8ab19ed0d81decc4b97bc89d4907f395, type: 3}
+  framesPerSecond: 12
+  visualScale: 1
+  nativeVisualSize: {x: 1.28125, y: 1.21875}
+  visualOffset: {x: 0, y: -0.1}

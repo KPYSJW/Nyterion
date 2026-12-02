@@ -14,6 +14,20 @@ namespace Nytherion.GamePlay.Skills
         /// <summary> 스킬의 기본 정보와 능력치를 담고 있는 데이터/// </summary>
         public SkillData skillData;
 
+        /// <summary>현재 지속 버프가 실제로 적용 중인지 HUD에 알립니다.</summary>
+        public virtual bool IsBuffActive => false;
+
+        public float BuffDuration { get; private set; }
+        public float RemainingBuffTime => IsBuffActive ? Mathf.Max(0f, buffEndTime - Time.time) : 0f;
+        private float buffEndTime;
+
+        // 실제 효과를 적용하거나 지속 시간을 갱신하는 시점에 호출합니다.
+        protected void StartBuffTimer(float duration)
+        {
+            BuffDuration = Mathf.Max(0f, duration);
+            buffEndTime = Time.time + BuffDuration;
+        }
+
         private readonly List<SpriteRenderer> activationWeaponRenderers = new List<SpriteRenderer>();
 
         // 무기의 본체와 자식 스프라이트보다 사용 이펙트를 앞에 그립니다.

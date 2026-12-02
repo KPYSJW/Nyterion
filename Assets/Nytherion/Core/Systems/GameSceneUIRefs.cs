@@ -45,6 +45,12 @@ public class GameSceneUIRefs : MonoBehaviour
     [Header("Inventory UI References")]
     [SerializeField] private Transform inventorySlotParent;
     public Transform InventorySlotParent => inventorySlotParent;
+    [SerializeField] private Button inventoryPreviousPageButton;
+    public Button InventoryPreviousPageButton => inventoryPreviousPageButton;
+    [SerializeField] private Button inventoryNextPageButton;
+    public Button InventoryNextPageButton => inventoryNextPageButton;
+    [SerializeField] private TMP_Text inventoryPageText;
+    public TMP_Text InventoryPageText => inventoryPageText;
     [SerializeField] private CanvasGroup inventoryCanvasGroup;
     public CanvasGroup InventoryCanvasGroup => inventoryCanvasGroup;
     [SerializeField] private GameObject inventorySlotPrefab;

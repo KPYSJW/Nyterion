@@ -15,7 +15,7 @@ MonoBehaviour:
   skillID: skill_meteor_strike
   isDisabled: 0
   skillType: 5
-  skillName: Meteor Strike
+  skillName: "\uC720\uC131\uC6B0"
   description: "\uC2DC\uC804 \uC21C\uAC04 \uCE74\uBA54\uB77C \uC548\uC758 \uBAA8\uB4E0
     \uC801\uC744 \uC870\uC900\uD574 \uC6B4\uC11D\uC744 \uD558\uB098\uC529 \uC2DC\uAC04\uCC28\uB85C
     \uB5A8\uC5B4\uB728\uB9BD\uB2C8\uB2E4. \uB808\uBCA8\uC774 \uC624\uB97C\uC218\uB85D
@@ -27,6 +27,7 @@ MonoBehaviour:
   damage: 120
   range: 10
   icon: {fileID: 21300000, guid: 2eaac90482922a741904bacc2c0275be, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 5855128319438904853, guid: e80e977e29bdf6743b8057c45e53e2cf, type: 3}
   unlockMilestoneID: milestone_untouchable
   damagePerLevel: 20

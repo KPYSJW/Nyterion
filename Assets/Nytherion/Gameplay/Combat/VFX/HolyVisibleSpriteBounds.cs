@@ -10,6 +10,7 @@ namespace Nytherion.GamePlay.Combat
         private sealed class CachedBounds
         {
             public Bounds bounds;
+            public bool pending;
         }
 
         private static readonly Dictionary<Sprite, CachedBounds> Cache = new Dictionary<Sprite, CachedBounds>();
@@ -24,6 +25,13 @@ namespace Nytherion.GamePlay.Combat
                 RequestPixels(sprite, cached);
             }
             return cached.bounds;
+        }
+
+        public static Bounds GetLocalBounds(Sprite sprite, out bool pending)
+        {
+            Bounds bounds = GetLocalBounds(sprite);
+            pending = sprite != null && Cache.TryGetValue(sprite, out CachedBounds cached) && cached.pending;
+            return bounds;
         }
 
         private static Bounds GetFallbackBounds(Sprite sprite)
@@ -68,9 +76,11 @@ namespace Nytherion.GamePlay.Combat
                 int width = Mathf.RoundToInt(rect.width);
                 int height = Mathf.RoundToInt(rect.height);
                 if (width <= 0 || height <= 0 || pixelsPerUnit <= 0f) return;
+                cached.pending = true;
                 AsyncGPUReadback.Request(sprite.texture, 0, Mathf.RoundToInt(rect.x), width,
                     Mathf.RoundToInt(rect.y), height, 0, 1, TextureFormat.RGBA32, request =>
                     {
+                        cached.pending = false;
                         if (request.hasError) return;
                         var pixels = request.GetData<Color32>();
                         if (pixels.Length < width * height) return;
@@ -97,10 +107,12 @@ namespace Nytherion.GamePlay.Combat
             }
             catch (UnityException)
             {
+                cached.pending = false;
                 // 촘촘히 패킹된 아틀라스 등은 물리/메시 경계를 사용합니다.
             }
             catch (System.ArgumentException)
             {
+                cached.pending = false;
                 // 플랫폼에서 해당 텍스처 읽기를 지원하지 않으면 대체 경계를 유지합니다.
             }
         }
