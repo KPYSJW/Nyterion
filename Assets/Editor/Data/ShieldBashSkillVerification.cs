@@ -335,6 +335,11 @@ namespace Nytherion.Editor
         public int Hits { get; private set; }
         public float Damage { get; private set; }
         protected override bool HasUnlimitedHealth => true;
-        protected override float ModifyIncomingDamage(float damage) { Hits++; Damage += damage; return damage; }
+        protected override float ModifyIncomingDamage(float damage, Vector2? hitPoint)
+        {
+            Hits++;
+            Damage += damage;
+            return damage;
+        }
     }
 }
