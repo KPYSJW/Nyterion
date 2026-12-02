@@ -19,6 +19,8 @@ namespace Nytherion.GamePlay.Dungeon
         public Tilemap wallTilemap;
         [Tooltip("포탈 타일을 그릴 타일맵")]
         public Tilemap portalTilemap;
+        [Tooltip("Optional decoration layer. Created automatically above the floor when left unassigned.")]
+        public Tilemap decorationTilemap;
 
         [Header("오브젝트 부모")]
         [Tooltip("생성된 장애물 오브젝트들을 담을 부모 Transform")]
@@ -35,6 +37,13 @@ namespace Nytherion.GamePlay.Dungeon
         [SerializeField] private TileBase itemRoomTile;
 
         private DungeonData activeTileData;
+        private FloorAwareWallRuleTile boundWallTile;
+        private Tilemap boundWallTilemap;
+        private Tilemap createdDecorationTilemap;
+        private Transform portalVisualHolder;
+        private TilemapRenderer hiddenPortalRenderer;
+        private bool portalRendererWasEnabled;
+        private PortalTileController visualPortalController;
 
         private TileBase FloorTile => activeTileData != null && activeTileData.floorTile != null
             ? activeTileData.floorTile : floorTile;
@@ -143,8 +152,14 @@ namespace Nytherion.GamePlay.Dungeon
         {
             TileBase[] variants = activeTileData?.floorTileVariants?
                 .Where(tile => tile != null)
-                .ToArray();
-            if (variants == null || variants.Length == 0)
+                .ToArray() ?? new TileBase[0];
+            TileBase[] crackedTiles = activeTileData?.crackedFloorTiles?
+                .Where(tile => tile != null)
+                .ToArray() ?? new TileBase[0];
+            TileBase[] stainedTiles = activeTileData?.stainedFloorTiles?
+                .Where(tile => tile != null)
+                .ToArray() ?? new TileBase[0];
+            if (variants.Length == 0 && crackedTiles.Length == 0 && stainedTiles.Length == 0)
             {
                 PaintTiles(floorPositions, floorTilemap, FloorTile);
                 return;
@@ -158,7 +173,27 @@ namespace Nytherion.GamePlay.Dungeon
             TileBase[] tiles = new TileBase[positions.Length];
             for (int i = 0; i < positions.Length; i++)
             {
-                tiles[i] = variants[GetFloorVariantIndex(positions[i], variants.Length)];
+                Vector3Int position = positions[i];
+                TileBase tile = variants.Length > 0
+                    ? variants[GetFloorVariantIndex(position, variants.Length)]
+                    : FloorTile;
+
+                if (crackedTiles.Length > 0 &&
+                    GetFloorPatchNoise(position, activeTileData.crackedFloorPatchSize,
+                        unchecked((uint)activeTileData.floorWearSeed ^ 0xA511E9B3u)) <
+                    Mathf.Clamp01(activeTileData.crackedFloorDensity))
+                {
+                    tile = crackedTiles[GetFloorVariantIndex(position, crackedTiles.Length)];
+                }
+                else if (stainedTiles.Length > 0 &&
+                    GetFloorPatchNoise(position, activeTileData.stainedFloorPatchSize,
+                        unchecked((uint)activeTileData.floorWearSeed ^ 0x63D83595u)) <
+                    Mathf.Clamp01(activeTileData.stainedFloorDensity))
+                {
+                    tile = stainedTiles[GetFloorVariantIndex(position, stainedTiles.Length)];
+                }
+
+                tiles[i] = tile;
             }
 
             floorTilemap.SetTiles(positions, tiles);
@@ -166,15 +201,189 @@ namespace Nytherion.GamePlay.Dungeon
 
         private static int GetFloorVariantIndex(Vector3Int position, int variantCount)
         {
+            return (int)(GetFloorHash(position.x, position.y, 0) % (uint)variantCount);
+        }
+
+        private static float GetFloorPatchNoise(Vector3Int position, float patchSize, uint seed)
+        {
+            float sampleX = position.x / Mathf.Max(1f, patchSize);
+            float sampleY = position.y / Mathf.Max(1f, patchSize);
+            int cellX = Mathf.FloorToInt(sampleX);
+            int cellY = Mathf.FloorToInt(sampleY);
+            float blendX = Mathf.SmoothStep(0f, 1f, sampleX - cellX);
+            float blendY = Mathf.SmoothStep(0f, 1f, sampleY - cellY);
+            const float hashScale = 1f / 16777216f;
+
+            // Smooth interpolation makes neighboring cells share a patch, including at negative coordinates.
+            float bottomLeft = (GetFloorHash(cellX, cellY, seed) & 0xFFFFFFu) * hashScale;
+            float bottomRight = (GetFloorHash(cellX + 1, cellY, seed) & 0xFFFFFFu) * hashScale;
+            float topLeft = (GetFloorHash(cellX, cellY + 1, seed) & 0xFFFFFFu) * hashScale;
+            float topRight = (GetFloorHash(cellX + 1, cellY + 1, seed) & 0xFFFFFFu) * hashScale;
+            return Mathf.Lerp(Mathf.Lerp(bottomLeft, bottomRight, blendX),
+                Mathf.Lerp(topLeft, topRight, blendX), blendY);
+        }
+
+        private static uint GetFloorHash(int x, int y, uint seed)
+        {
             // Mix the cell coordinates so loading a saved layout reproduces the same choices.
             unchecked
             {
-                uint hash = (uint)position.x * 0x9E3779B1u ^ (uint)position.y * 0x85EBCA77u;
+                uint hash = (uint)x * 0x9E3779B1u ^ (uint)y * 0x85EBCA77u ^ seed;
                 hash ^= hash >> 16;
                 hash *= 0x7FEB352Du;
                 hash ^= hash >> 15;
-                return (int)(hash % (uint)variantCount);
+                return hash;
             }
+        }
+
+        public void PaintFloorDecorations(
+            IEnumerable<Vector2Int> floorPositions,
+            IEnumerable<Vector2Int> portalPositions,
+            List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
+        {
+            if (decorationTilemap != null)
+                decorationTilemap.ClearAllTiles();
+            if (activeTileData == null || floorTilemap == null || floorPositions == null)
+                return;
+
+            FloorDecorationPattern[] patterns = activeTileData.floorDecorations?
+                .Where(pattern => pattern != null && pattern.IsComplete)
+                .ToArray();
+            float chance = Mathf.Clamp01(activeTileData.floorDecorationChance);
+            if (patterns == null || patterns.Length == 0 || chance <= 0f)
+                return;
+
+            EnsureDecorationTilemap();
+            HashSet<TileBase> baseTiles = new HashSet<TileBase>(
+                activeTileData.floorTileVariants?.Where(tile => tile != null) ?? Enumerable.Empty<TileBase>());
+            if (FloorTile != null)
+                baseTiles.Add(FloorTile);
+
+            baseTiles.ExceptWith(activeTileData.crackedFloorTiles ?? new TileBase[0]);
+            baseTiles.ExceptWith(activeTileData.stainedFloorTiles ?? new TileBase[0]);
+            HashSet<Vector2Int> available = new HashSet<Vector2Int>(
+                floorPositions.Where(cell => baseTiles.Contains(floorTilemap.GetTile((Vector3Int)cell))));
+            available.ExceptWith(GetDecorationBlockedCells(portalPositions, obstacles));
+
+            uint seed = unchecked((uint)activeTileData.floorDecorationSeed);
+            // A fixed priority and tie-break order reproduces placement independently of HashSet enumeration.
+            Vector2Int[] anchors = available
+                .OrderBy(cell => GetFloorHash(cell.x, cell.y, seed))
+                .ThenBy(cell => cell.x)
+                .ThenBy(cell => cell.y)
+                .ToArray();
+            foreach (Vector2Int anchor in anchors)
+            {
+                float roll = (GetFloorHash(anchor.x, anchor.y, seed ^ 0xB5297A4Du) & 0xFFFFFFu) / 16777216f;
+                if (!available.Contains(anchor) || roll >= chance)
+                    continue;
+
+                int firstPattern = (int)(GetFloorHash(anchor.x, anchor.y, seed ^ 0x68E31DA4u) % (uint)patterns.Length);
+                for (int attempt = 0; attempt < patterns.Length; attempt++)
+                {
+                    FloorDecorationPattern pattern = patterns[(firstPattern + attempt) % patterns.Length];
+                    if (TryPlaceDecoration(pattern, anchor, available))
+                        break;
+                }
+            }
+        }
+
+        private void EnsureDecorationTilemap()
+        {
+            if (decorationTilemap == null)
+            {
+                GameObject layer = new GameObject("FloorDecorationTilemap", typeof(Tilemap), typeof(TilemapRenderer));
+                layer.layer = floorTilemap.gameObject.layer;
+                createdDecorationTilemap = layer.GetComponent<Tilemap>();
+                decorationTilemap = createdDecorationTilemap;
+            }
+
+            if (decorationTilemap == createdDecorationTilemap)
+            {
+                Transform floorTransform = floorTilemap.transform;
+                decorationTilemap.transform.SetParent(floorTransform.parent, false);
+                decorationTilemap.transform.localPosition = floorTransform.localPosition;
+                decorationTilemap.transform.localRotation = floorTransform.localRotation;
+                decorationTilemap.transform.localScale = floorTransform.localScale;
+                decorationTilemap.tileAnchor = floorTilemap.tileAnchor;
+                decorationTilemap.orientation = floorTilemap.orientation;
+                decorationTilemap.orientationMatrix = floorTilemap.orientationMatrix;
+            }
+
+            TilemapRenderer floorRenderer = floorTilemap.GetComponent<TilemapRenderer>();
+            TilemapRenderer decorationRenderer = decorationTilemap.GetComponent<TilemapRenderer>();
+            if (floorRenderer != null && decorationRenderer != null)
+            {
+                decorationRenderer.sharedMaterials = floorRenderer.sharedMaterials;
+                decorationRenderer.sortingLayerID = floorRenderer.sortingLayerID;
+                decorationRenderer.sortingOrder = floorRenderer.sortingOrder + 1;
+                decorationRenderer.sortOrder = floorRenderer.sortOrder;
+            }
+        }
+
+        private HashSet<Vector2Int> GetDecorationBlockedCells(
+            IEnumerable<Vector2Int> portalPositions,
+            List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
+        {
+            HashSet<Vector2Int> blocked = new HashSet<Vector2Int>();
+            if (portalPositions != null)
+            {
+                foreach (Vector2Int portal in portalPositions)
+                {
+                    for (int x = -1; x <= 1; x++)
+                        for (int y = -1; y <= 1; y++)
+                            blocked.Add(portal + new Vector2Int(x, y));
+                }
+            }
+
+            if (obstacles == null) return blocked;
+            foreach (RoomFirstDungeonGenerator.PlacedObstacleData obstacle in obstacles)
+            {
+                Vector2Int center = (Vector2Int)floorTilemap.WorldToCell(obstacle.worldPosition);
+                Vector2Int size = Vector2Int.one;
+                // Stored obstacle placements identify a prefab, so reserve the largest configured footprint for it.
+                if (activeTileData != null)
+                {
+                    foreach (ObstacleData definition in activeTileData.AllObstacles)
+                    {
+                        if (definition != null && definition.prefab == obstacle.prefab)
+                            size = Vector2Int.Max(size, definition.size);
+                    }
+                }
+
+                int marginX = Mathf.CeilToInt((size.x - 1) / 2f);
+                int marginY = Mathf.CeilToInt((size.y - 1) / 2f);
+                for (int x = -marginX; x <= marginX; x++)
+                    for (int y = -marginY; y <= marginY; y++)
+                        blocked.Add(center + new Vector2Int(x, y));
+            }
+
+            return blocked;
+        }
+
+        private bool TryPlaceDecoration(
+            FloorDecorationPattern pattern, Vector2Int anchor, HashSet<Vector2Int> available)
+        {
+            Vector3Int[] positions = new Vector3Int[pattern.tiles.Length];
+            for (int y = 0; y < pattern.size.y; y++)
+            {
+                for (int x = 0; x < pattern.size.x; x++)
+                {
+                    Vector2Int cell = anchor + new Vector2Int(x, y);
+                    if (!available.Contains(cell))
+                        return false;
+
+                    Vector3 worldCenter = floorTilemap.GetCellCenterWorld((Vector3Int)cell);
+                    positions[y * pattern.size.x + x] = decorationTilemap.WorldToCell(worldCenter);
+                }
+            }
+
+            decorationTilemap.SetTiles(positions, pattern.tiles);
+            for (int y = 0; y < pattern.size.y; y++)
+                for (int x = 0; x < pattern.size.x; x++)
+                    available.Remove(anchor + new Vector2Int(x, y));
+
+            return true;
         }
 
         /// <summary>
@@ -182,8 +391,39 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void PaintWallsWithRuleTile(IEnumerable<Vector2Int> wallPositions)
         {
-            PaintTiles(wallPositions, wallTilemap, WallRuleTile);
+            ReleaseWallTileBinding();
+            RuleTile tile = WallRuleTile;
+            if (tile is FloorAwareWallRuleTile floorAwareTile && wallTilemap != null && floorTilemap != null)
+            {
+                boundWallTile = floorAwareTile;
+                boundWallTilemap = wallTilemap;
+                floorAwareTile.BindFloorTilemap(wallTilemap, floorTilemap);
+            }
+
+            PaintTiles(wallPositions, wallTilemap, tile);
             Debug.Log("타일완성");
+        }
+
+        private void ReleaseWallTileBinding()
+        {
+            if (boundWallTile != null)
+                boundWallTile.UnbindFloorTilemap(boundWallTilemap);
+
+            boundWallTile = null;
+            boundWallTilemap = null;
+        }
+
+        private void OnDestroy()
+        {
+            ClearPortalVisuals();
+            ReleaseWallTileBinding();
+            if (createdDecorationTilemap != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(createdDecorationTilemap.gameObject);
+                else
+                    DestroyImmediate(createdDecorationTilemap.gameObject);
+            }
         }
 
         /// <summary>
@@ -191,7 +431,149 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void PaintPortals(IEnumerable<Vector2Int> portalPositions)
         {
-            PaintTiles(portalPositions, portalTilemap, PortalTile);
+            ClearPortalVisuals();
+            HashSet<Vector2Int> cells = portalPositions != null
+                ? new HashSet<Vector2Int>(portalPositions)
+                : new HashSet<Vector2Int>();
+            PaintTiles(cells, portalTilemap, PortalTile);
+
+            GameObject visualPrefab = activeTileData != null ? activeTileData.portalVisualPrefab : null;
+            if (visualPrefab == null || portalTilemap == null || PortalTile == null || cells.Count == 0)
+                return;
+
+            visualPortalController = portalTilemap.GetComponent<PortalTileController>();
+            if (visualPortalController != null) visualPortalController.BeginVisualEntrances();
+
+            // Hide only the tile graphics; the Tilemap and its collision remain unchanged.
+            hiddenPortalRenderer = portalTilemap.GetComponent<TilemapRenderer>();
+            if (hiddenPortalRenderer != null)
+            {
+                portalRendererWasEnabled = hiddenPortalRenderer.enabled;
+                hiddenPortalRenderer.enabled = false;
+            }
+
+            CreateObjectHolder();
+            portalVisualHolder = new GameObject("PortalVisuals").transform;
+            portalVisualHolder.SetParent(obstacleHolder, false);
+            Vector2Int[] directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+            var queue = new Queue<Vector2Int>();
+            int entranceIndex = 0;
+
+            // Each contiguous three-cell entrance gets one visual centered on the existing tiles.
+            while (cells.Count > 0)
+            {
+                Vector2Int first = cells.OrderBy(cell => cell.x).ThenBy(cell => cell.y).First();
+                cells.Remove(first);
+                queue.Enqueue(first);
+                var entranceCells = new List<Vector2Int>();
+                while (queue.Count > 0)
+                {
+                    Vector2Int cell = queue.Dequeue();
+                    entranceCells.Add(cell);
+                    foreach (Vector2Int direction in directions)
+                    {
+                        Vector2Int neighbor = cell + direction;
+                        if (cells.Remove(neighbor)) queue.Enqueue(neighbor);
+                    }
+                }
+
+                if (!TryGetPortalFloorAnchor(entranceCells, visualPrefab, out Vector3 floorAnchor))
+                {
+                    Debug.LogWarning("Portal visual skipped: its image and activation area do not fit on the floor.", this);
+                    continue;
+                }
+                GameObject visual = Instantiate(visualPrefab, floorAnchor, Quaternion.identity, portalVisualHolder);
+                visual.name = visualPrefab.name + "_" + entranceIndex++;
+                if (visualPortalController != null)
+                {
+                    Vector2Int centerCell = entranceCells.OrderBy(cell => cell.x)
+                        .ThenBy(cell => cell.y).ElementAt(entranceCells.Count / 2);
+                    visualPortalController.RegisterVisualEntrance((Vector3Int)centerCell, floorAnchor, visual);
+                }
+            }
+        }
+
+        private bool TryGetPortalFloorAnchor(List<Vector2Int> entranceCells, GameObject visualPrefab, out Vector3 anchor)
+        {
+            anchor = Vector3.zero;
+            if (floorTilemap == null || portalTilemap == null || visualPrefab == null || entranceCells.Count == 0)
+                return false;
+
+            SpriteRenderer image = visualPrefab.GetComponentInChildren<SpriteRenderer>(true);
+            if (image == null || image.sprite == null) return false;
+            Vector3 imageSize = image.sprite.bounds.size;
+            Vector3 imageScale = image.transform.lossyScale;
+            float radius = visualPortalController != null ? visualPortalController.CenterActivationRadius : 0.3f;
+            Vector2 halfSize = new Vector2(
+                Mathf.Max(Mathf.Abs(imageSize.x * imageScale.x) * 0.5f, radius),
+                Mathf.Max(Mathf.Abs(imageSize.y * imageScale.y) * 0.5f, radius));
+
+            int width = entranceCells.Max(cell => cell.x) - entranceCells.Min(cell => cell.x);
+            int height = entranceCells.Max(cell => cell.y) - entranceCells.Min(cell => cell.y);
+            Vector2Int[] inwardDirections = width >= height
+                ? new[] { Vector2Int.down, Vector2Int.up }
+                : new[] { Vector2Int.right, Vector2Int.left };
+
+            // Check the closest strip first, keeping the visual centered along the doorway.
+            int searchDepth = Mathf.Max(3, Mathf.CeilToInt(Mathf.Max(halfSize.x, halfSize.y)) + 2);
+            for (int distance = 1; distance <= searchDepth; distance++)
+            foreach (Vector2Int direction in inwardDirections)
+            {
+                Vector3 sum = Vector3.zero;
+                bool allOnFloor = true;
+                foreach (Vector2Int entranceCell in entranceCells)
+                {
+                    Vector3 worldCenter = portalTilemap.GetCellCenterWorld(
+                        (Vector3Int)(entranceCell + direction * distance));
+                    Vector3Int floorCell = floorTilemap.WorldToCell(worldCenter);
+                    if (!floorTilemap.HasTile(floorCell))
+                    {
+                        allOnFloor = false;
+                        break;
+                    }
+                    sum += floorTilemap.GetCellCenterWorld(floorCell);
+                }
+                if (!allOnFloor) continue;
+
+                Vector3 center = sum / entranceCells.Count;
+                if (!IsPortalFootprintOnFloor(center, halfSize)) continue;
+                anchor = center;
+                return true;
+            }
+            return false;
+        }
+
+        private bool IsPortalFootprintOnFloor(Vector3 center, Vector2 halfSize)
+        {
+            // Inset only the exact outer edges so tiles touching at a border are not counted twice.
+            const float inset = 0.001f;
+            Vector3Int min = floorTilemap.WorldToCell(center - new Vector3(halfSize.x - inset, halfSize.y - inset, 0f));
+            Vector3Int max = floorTilemap.WorldToCell(center + new Vector3(halfSize.x - inset, halfSize.y - inset, 0f));
+            for (int y = min.y; y <= max.y; y++)
+            for (int x = min.x; x <= max.x; x++)
+                if (!floorTilemap.HasTile(new Vector3Int(x, y, min.z))) return false;
+            return true;
+        }
+
+        private void ClearPortalVisuals()
+        {
+            if (visualPortalController != null)
+            {
+                visualPortalController.ClearVisualEntrances();
+                visualPortalController = null;
+            }
+            if (portalVisualHolder != null)
+            {
+                portalVisualHolder.gameObject.SetActive(false);
+                if (Application.isPlaying) Destroy(portalVisualHolder.gameObject);
+                else DestroyImmediate(portalVisualHolder.gameObject);
+                portalVisualHolder = null;
+            }
+            if (hiddenPortalRenderer != null)
+            {
+                hiddenPortalRenderer.enabled = portalRendererWasEnabled;
+                hiddenPortalRenderer = null;
+            }
         }
 
         /// <summary>
@@ -204,6 +586,14 @@ namespace Nytherion.GamePlay.Dungeon
         {
             foreach (RoomFirstDungeonGenerator.Room room in specialRooms)
             {
+                if (dungeonData.isStage4FinalBoss)
+                {
+                    GameObject preset = GetRoomPrefab(room.type, dungeonData);
+                    if (preset != null)
+                        PaintPrefab(room.center, preset.GetComponentInChildren<Tilemap>());
+                    continue;
+                }
+
                 // 보스 방이고, 프리팹이 지정되어 있다면 프리팹을 그립니다.
                 if (room.type == RoomFirstDungeonGenerator.RoomType.Boss && dungeonData.bossRoomPrefab != null)
                 {
@@ -233,9 +623,13 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void Clear()
         {
+            ClearPortalVisuals();
             floorTilemap?.ClearAllTiles();
             wallTilemap?.ClearAllTiles();
             portalTilemap?.ClearAllTiles();
+            if (decorationTilemap != null)
+                decorationTilemap.ClearAllTiles();
+            ReleaseWallTileBinding();
 
             // 장애물 홀더의 자식 오브젝트들도 모두 삭제합니다.
              CreateObjectHolder();
@@ -268,6 +662,31 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public TileBase GetTileForRoomType(RoomFirstDungeonGenerator.RoomType type)
         {
+            if (activeTileData != null)
+            {
+                TileBase roomTile = null;
+                switch (type)
+                {
+                    case RoomFirstDungeonGenerator.RoomType.Start:
+                        roomTile = activeTileData.startRoomTile;
+                        break;
+                    case RoomFirstDungeonGenerator.RoomType.Shop:
+                        roomTile = activeTileData.shopRoomTile;
+                        break;
+                    case RoomFirstDungeonGenerator.RoomType.Item:
+                        roomTile = activeTileData.itemRoomTile;
+                        break;
+                }
+                if (roomTile != null) return roomTile;
+
+                // A prefab's main floor matches its room better than Inspector defaults.
+                TileBase prefabFloor = GetMainPrefabFloorTile(GetRoomPrefab(type, activeTileData));
+                if (prefabFloor != null) return prefabFloor;
+                if (activeTileData.floorTile != null) return activeTileData.floorTile;
+                return activeTileData.floorTileVariants?.FirstOrDefault(tile => tile != null);
+            }
+
+            // Preserve the legacy Inspector setup when no dungeon data is bound.
             switch (type)
             {
                 case RoomFirstDungeonGenerator.RoomType.Start:
@@ -277,8 +696,32 @@ namespace Nytherion.GamePlay.Dungeon
                 case RoomFirstDungeonGenerator.RoomType.Item:
                     return ItemRoomTile;
                 default:
-                    return FloorTile; // 일반 방이나 보스 방은 다른 방식으로 처리되므로 null 반환
+                    return FloorTile;
             }
+        }
+
+        private static TileBase GetMainPrefabFloorTile(GameObject prefab)
+        {
+            Tilemap tilemap = prefab != null ? prefab.GetComponentInChildren<Tilemap>() : null;
+            if (tilemap == null) return null;
+
+            Dictionary<TileBase, int> counts = new Dictionary<TileBase, int>();
+            TileBase mainTile = null;
+            int mainCount = 0;
+            foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
+            {
+                TileBase tile = tilemap.GetTile(cell);
+                if (tile == null) continue;
+                counts.TryGetValue(tile, out int count);
+                count++;
+                counts[tile] = count;
+                if (count > mainCount)
+                {
+                    mainCount = count;
+                    mainTile = tile;
+                }
+            }
+            return mainTile;
         }
 
         /// <summary>
@@ -313,6 +756,8 @@ namespace Nytherion.GamePlay.Dungeon
                     return dungeonData.ItemRoomPrefab;
                 case RoomFirstDungeonGenerator.RoomType.Boss:
                     return dungeonData.bossRoomPrefab;
+                case RoomFirstDungeonGenerator.RoomType.Stage4Passage:
+                    return dungeonData.isStage4FinalBoss ? dungeonData.stage4PassagePrefab : null;
                 default:
                     return null;
             }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Nytherion.Core.Interfaces;
+using Nytherion.GamePlay.Dungeon;
 using System.Collections.Generic;
 
 namespace Nytherion.GamePlay.Combat
@@ -45,8 +46,13 @@ namespace Nytherion.GamePlay.Combat
 
             foreach (RaycastHit2D hit in hits)
             {
-                IDamageable target = hit.collider.GetComponent<IDamageable>();
+                IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                 
+                if (target is DestructibleObstacle obstacle)
+                {
+                    HitObstacle(obstacle, hit.collider);
+                    continue;
+                }
                 if (target != null)
                 {
                     DealAttackDamage(target, weaponData.damage * EffectiveDamageMultiplier,
@@ -71,12 +77,35 @@ namespace Nytherion.GamePlay.Combat
             weaponAniRelay.currentWeapon=this;
         }
 
+        private void HitObstacle(DestructibleObstacle obstacle, Collider2D collision)
+        {
+            if (obstacle.IsBroken || !hitTargets.Add(obstacle)) return;
+
+            // Capture contact before the final hit disables the prop collider.
+            Vector2 hitPoint = collision.ClosestPoint(transform.position);
+            if (col != null)
+            {
+                ColliderDistance2D distance = col.Distance(collision);
+                if (distance.isValid) hitPoint = distance.pointB;
+            }
+
+            obstacle.RegisterHit();
+            if (weaponData != null)
+            {
+                Vector3 attackDirection = ((Vector3)hitPoint - transform.position).normalized;
+                WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, hitPoint, direction: attackDirection);
+            }
+        }
+
          private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (!collision.CompareTag("Enemy")) return;
-            
-            IDamageable target;
-            if (!collision.TryGetComponent<IDamageable>(out target)) return;
+            IDamageable target = collision.GetComponentInParent<IDamageable>();
+            if (target is DestructibleObstacle obstacle)
+            {
+                HitObstacle(obstacle, collision);
+                return;
+            }
+            if (!collision.CompareTag("Enemy") || target == null) return;
             
             if (hitTargets.Contains(target)) return;
             hitTargets.Add(target);

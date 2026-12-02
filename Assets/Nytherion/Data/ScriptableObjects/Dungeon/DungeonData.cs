@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.Serialization;
 
 namespace Nytherion.Data.ScriptableObjects.Dungeon
 {
@@ -39,6 +40,14 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
     [CreateAssetMenu(fileName = "DungeonGenerationData", menuName = "Procedural Generation/Dungeon Generation Data")]
     public class DungeonData : ScriptableObject
     {
+        [Header("Stage 4 Final Boss Stage Only")]
+        [Tooltip("Use only for Stage 4: Start -> Shop -> Passage -> Boss, with fixed prefab floors and portal links.")]
+        public bool isStage4FinalBoss;
+        [Tooltip("Stage 4's long passage. Author its floor Tilemap around local (0, 0), with an Objects child for fixed decorations.")]
+        public GameObject stage4PassagePrefab;
+        [Min(4), Tooltip("Empty cells between Stage 4 preset bounds. Does not affect procedural stages.")]
+        public int stage4RoomGap = 24;
+
         [Header("Tile Assets")]
         [Tooltip("Unassigned tiles use the TilemapVisualizer Inspector defaults.")]
         public TileBase floorTile;
@@ -46,6 +55,37 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public TileBase[] floorTileVariants;
         public RuleTile wallRuleTile;
         public TileBase portalTile;
+        [Tooltip("Optional animated visual per portal entrance. Portal tiles keep their existing collision and travel behavior.")]
+        public GameObject portalVisualPrefab;
+
+        [Header("Floor Wear Patches")]
+        [Tooltip("Cracked stone tiles placed in clusters. Empty entries are ignored.")]
+        public TileBase[] crackedFloorTiles;
+        [Tooltip("Stained stone tiles placed in clusters. Cracks take priority where patches overlap.")]
+        public TileBase[] stainedFloorTiles;
+        [Min(1f)]
+        [Tooltip("Approximate size of cracked patches, in cells.")]
+        public float crackedFloorPatchSize = 6f;
+        [Range(0f, 1f)]
+        [Tooltip("Noise cutoff for cracked patches. Higher values cover more floor; this is not an exact percentage.")]
+        public float crackedFloorDensity = 0.28f;
+        [Min(1f)]
+        [Tooltip("Approximate size of stained patches, in cells.")]
+        public float stainedFloorPatchSize = 8f;
+        [Range(0f, 1f)]
+        [Tooltip("Noise cutoff for stained patches. Higher values cover more floor; this is not an exact percentage.")]
+        public float stainedFloorDensity = 0.25f;
+        [Tooltip("Controls patch placement. Keep this unchanged to reproduce the same wear when loading a saved map.")]
+        public int floorWearSeed;
+
+        [Header("Floor Decorations")]
+        [Tooltip("Complete decoration patterns to place above ordinary room floors.")]
+        public FloorDecorationPattern[] floorDecorations;
+        [Range(0f, 1f)]
+        [Tooltip("Placement chance per candidate anchor cell. Multi-cell patterns still require their full footprint to be free.")]
+        public float floorDecorationChance = 0.025f;
+        [Tooltip("Keep this unchanged to reproduce decoration placement when loading the same map.")]
+        public int floorDecorationSeed;
 
         [Header("Special Room Tile Assets")]
         [Tooltip("Start and shop room prefabs take priority over these floor tiles.")]
@@ -79,13 +119,33 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Tooltip("���� �濡 ������ ���� ������ �������Դϴ�.")]
         public EnemyData bossMonsterData;
 
-        [Header("Obstacle Settings")]
-        [Tooltip("�� �ȿ� ��ġ�� �� �ִ� ��ֹ� ������ ����Դϴ�.")]
-        public ObstacleData[] obstacles;
-        [Tooltip("�� �ϳ��� ������ ��ֹ��� �ּ� �����Դϴ�.")]
-        public int minObstaclesPerRoom = 1;
-        [Tooltip("�� �ϳ��� ������ ��ֹ��� �ִ� �����Դϴ�.")]
-        public int maxObstaclesPerRoom = 3;
+        [Header("Indestructible Obstacles")]
+        [FormerlySerializedAs("obstacles")]
+        public ObstacleData[] indestructibleObstacles;
+        [Min(0), FormerlySerializedAs("minObstaclesPerRoom")]
+        public int minIndestructibleObstaclesPerRoom = 1;
+        [Min(0), FormerlySerializedAs("maxObstaclesPerRoom")]
+        public int maxIndestructibleObstaclesPerRoom = 2;
+
+        [Header("Destructible Obstacles")]
+        public ObstacleData[] destructibleObstacles;
+        [Min(0)]
+        public int minDestructibleObstaclesPerRoom = 2;
+        [Min(0)]
+        public int maxDestructibleObstaclesPerRoom = 4;
+
+        public IEnumerable<ObstacleData> AllObstacles
+        {
+            get
+            {
+                if (indestructibleObstacles != null)
+                    foreach (ObstacleData obstacle in indestructibleObstacles)
+                        yield return obstacle;
+                if (destructibleObstacles != null)
+                    foreach (ObstacleData obstacle in destructibleObstacles)
+                        yield return obstacle;
+            }
+        }
 
         [Header("Minimap Settings")]
         [Tooltip("�����/�̴ϸʿ��� �� �� �������� ǥ�õ� ���� �����Դϴ�.")]
@@ -97,7 +157,7 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
 
         [Header("Wall Settings")]
         [Tooltip("������ ���� �β� (Ÿ�� ����)�Դϴ�.")]
-        [Range(1, 5)]
+        [Range(0, 10)]
         public int wallThickness = 1;
 
         [Header("Generation Algorithm Settings")]
