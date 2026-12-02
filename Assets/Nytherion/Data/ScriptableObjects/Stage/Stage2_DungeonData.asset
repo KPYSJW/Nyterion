@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 742e9e1339086c94b85fd539b07b2450, type: 3}
+  m_Name: Stage2_DungeonData
+  m_EditorClassIdentifier: 
+  floorTile: {fileID: 0}
+  floorTileVariants:
+  - {fileID: 11400000, guid: 843db1ef20ccd8249a6160b14f51d5c0, type: 2}
+  wallRuleTile: {fileID: 11400000, guid: 7c79597a5c7a485488e9c5dd270f6b3b, type: 2}
+  portalTile: {fileID: 0}
+  portalVisualPrefab: {fileID: 5617744718106360532, guid: 6060277c26a055b48103b29a658009ad, type: 3}
+  crackedFloorTiles:
+  - {fileID: 11400000, guid: ebd6cdd93ffa4ed4e9ab01da0892a7e5, type: 2}
+  stainedFloorTiles:
+  - {fileID: 11400000, guid: 65fa4df8e1f94c74882253f802be4d13, type: 2}
+  crackedFloorPatchSize: 4
+  crackedFloorDensity: 0.17
+  stainedFloorPatchSize: 6
+  stainedFloorDensity: 0.18
+  floorWearSeed: 0
+  floorDecorations:
+  - {fileID: 11400000, guid: 1c21c9d64066ce54699d593481935f45, type: 2}
+  - {fileID: 11400000, guid: 9274e2425e92df446953972d135eaf2e, type: 2}
+  - {fileID: 11400000, guid: c8261399573fa5a499ea262ca6200c1c, type: 2}
+  - {fileID: 11400000, guid: 6f9b94f0f79140b4c938b4f3d6e985e8, type: 2}
+  - {fileID: 11400000, guid: bc3b83e8496e9ac4284054b3c83b047b, type: 2}
+  - {fileID: 11400000, guid: 3c8b5441372761948ad636577a16ed1f, type: 2}
+  - {fileID: 11400000, guid: 7e201552f079b3a4bae8d4fa48bb5f52, type: 2}
+  floorDecorationChance: 0.06
+  floorDecorationSeed: 0
+  startRoomTile: {fileID: 0}
+  shopRoomTile: {fileID: 0}
+  itemRoomTile: {fileID: 0}
+  desiredNumberOfRooms: 4
+  minRoomSize: {x: 20, y: 20}
+  maxRoomSize: {x: 20, y: 20}
+  compoundRoomChance: 1
+  numberOfShopRooms: 1
+  numberOfItemRooms: 0
+  ShopRoomPrefab: {fileID: 2311304213159145408, guid: c5d6dea887f642c29227fc341ec295cf, type: 3}
+  StartRoomPrefab: {fileID: 2311304213159145408, guid: 13ec0cadc91c40b88528c06ca1ca73cb, type: 3}
+  ItemRoomPrefab: {fileID: 2311304213159145408, guid: ecf4718509ffaf846be5b10b50f93dca, type: 3}
+  bossRoomPrefab: {fileID: 2311304213159145408, guid: 4273a7de25fe4fcbbfc4fb7137004753, type: 3}
+  bossMonsterData: {fileID: 11400000, guid: 36729b13c6d5401a819756387b9b7c47, type: 2}
+  indestructibleObstacles:
+  - prefab: {fileID: 5617744718106360532, guid: 11d609f8d920423eb80ac1363265e904, type: 3}
+    size: {x: 2, y: 1}
+  - prefab: {fileID: 5617744718106360532, guid: e035439e85704aa3ab61bfd885d509ca, type: 3}
+    size: {x: 1, y: 1}
+  - prefab: {fileID: 5617744718106360532, guid: 150d75d2456c48cab94955dcafc299d3, type: 3}
+    size: {x: 2, y: 1}
+  minIndestructibleObstaclesPerRoom: 1
+  maxIndestructibleObstaclesPerRoom: 2
+  destructibleObstacles:
+  - prefab: {fileID: 5617744718106360532, guid: 1abd3ebee6b340c9ab7052179765b1fd, type: 3}
+    size: {x: 1, y: 1}
+  - prefab: {fileID: 5617744718106360532, guid: 495bd88b1be644bf9d6467523b6b8f49, type: 3}
+    size: {x: 1, y: 1}
+  - prefab: {fileID: 5617744718106360532, guid: 0cba09e2ed114c2289b9704cd02dead5, type: 3}
+    size: {x: 1, y: 1}
+  minDestructibleObstaclesPerRoom: 0
+  maxDestructibleObstaclesPerRoom: 7
+  minimapRoomColors:
+  - type: 1
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - type: 2
+    color: {r: 1, g: 0, b: 0, a: 1}
+  - type: 3
+    color: {r: 0, g: 0.15722227, b: 1, a: 1}
+  - type: 4
+    color: {r: 0.16368961, g: 1, b: 0, a: 1}
+  - type: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  dungeonMonsters:
+  - {fileID: 11400000, guid: b15c6291357c5e04897e4debe06019c3, type: 2}
+  wallThickness: 10
+  roomSpacingMultiplier: 2
+  placementIterations: 50
+  maxGenerationAttempts: 200
+  victoryPortalPrefab: {fileID: 7692483418629133086, guid: 1c4a0d2897d8c53429317d5f90b902b6, type: 3}

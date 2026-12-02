@@ -18,7 +18,20 @@ namespace Nytherion.GamePlay.Characters.NPC
         private static GachaChest inputTarget;
 
         private void OnEnable() => activeChests.Add(this);
-        private void OnDisable() => activeChests.Remove(this);
+        private void OnDisable()
+        {
+            activeChests.Remove(this);
+            if (openingEffectRoutine != null)
+            {
+                StopCoroutine(openingEffectRoutine);
+                openingEffectRoutine = null;
+            }
+            if (openingEffectRenderer != null)
+            {
+                openingEffectRenderer.enabled = false;
+                openingEffectRenderer.sprite = null;
+            }
+        }
 
         public static GachaChest FindAvailableChest(Transform player)
         {
@@ -56,6 +69,14 @@ namespace Nytherion.GamePlay.Characters.NPC
         private int droppedRelicPoolSize = 30;
         [SerializeField] private Animator animator;
         [SerializeField] private float closeDelay = 1.0f; // 아이템 생성 후 상자가 닫히기까지 대기 시간
+
+        [Header("상자 뒤 열기 이펙트")]
+        [SerializeField] private SpriteRenderer openingEffectRenderer;
+        [SerializeField] private Sprite[] openingEffectFrames;
+        [SerializeField, Min(1f)] private float openingEffectFrameRate = 16f;
+        [SerializeField, Min(1), Tooltip("유물이 나오는 이펙트 프레임입니다. 첫 프레임은 1입니다.")]
+        private int relicSpawnFrame = 3;
+        private Coroutine openingEffectRoutine;
 
         [Header("드롭 유물 착지 간격")]
         [SerializeField, Min(0.1f), Tooltip("드롭 유물끼리 확보할 최소 중심 간격입니다.")]
@@ -229,7 +250,28 @@ namespace Nytherion.GamePlay.Characters.NPC
         /// </summary>
         public void OnOpenAnimationEnd()
         {
-            // 4. 물리 드롭 유물 스폰
+            if (!isAnimating || openingEffectRoutine != null) return;
+            openingEffectRoutine = StartCoroutine(OpeningSequenceRoutine());
+        }
+
+        private IEnumerator OpeningSequenceRoutine()
+        {
+            // 이펙트 도중 지정한 프레임에 유물을 생성합니다.
+            if (openingEffectRenderer != null && openingEffectFrames != null && openingEffectFrames.Length > 0)
+            {
+                yield return PlayOpeningEffect();
+            }
+
+            // 이펙트가 없거나 프레임이 건너뛰어진 경우에도 유물은 생성합니다.
+            SpawnPendingRelics();
+
+            // 이펙트를 끝까지 재생한 뒤 상자 닫기 대기를 시작합니다.
+            yield return CloseSequenceRoutine();
+            openingEffectRoutine = null;
+        }
+
+        private void SpawnPendingRelics()
+        {
             if (pendingDrawnItems != null && pendingDrawnItems.Count > 0)
             {
                 List<Vector2> reservedLandingPositions = new List<Vector2>();
@@ -245,8 +287,36 @@ namespace Nytherion.GamePlay.Characters.NPC
                 pendingDrawnItems.Clear();
             }
 
-            // 대기 후 Close 애니메이션 재생 및 Idle 복귀
-            StartCoroutine(CloseSequenceRoutine());
+        }
+
+        private IEnumerator PlayOpeningEffect()
+        {
+            SpriteRenderer chestRenderer = GetComponent<SpriteRenderer>();
+            openingEffectRenderer.enabled = true;
+            float elapsed = 0f;
+            float frameRate = Mathf.Max(1f, openingEffectFrameRate);
+            int spawnFrameIndex = Mathf.Clamp(relicSpawnFrame - 1, 0, openingEffectFrames.Length - 1);
+            bool relicsSpawned = false;
+            while (elapsed < openingEffectFrames.Length / frameRate)
+            {
+                // 상자의 정렬 설정을 따라가되 한 단계 뒤에서 표시합니다.
+                if (chestRenderer != null)
+                {
+                    openingEffectRenderer.sortingLayerID = chestRenderer.sortingLayerID;
+                    openingEffectRenderer.sortingOrder = chestRenderer.sortingOrder - 1;
+                }
+                int frameIndex = Mathf.Min((int)(elapsed * frameRate), openingEffectFrames.Length - 1);
+                openingEffectRenderer.sprite = openingEffectFrames[frameIndex];
+                if (!relicsSpawned && frameIndex >= spawnFrameIndex)
+                {
+                    SpawnPendingRelics();
+                    relicsSpawned = true;
+                }
+                yield return null;
+                elapsed += Time.deltaTime;
+            }
+            openingEffectRenderer.enabled = false;
+            openingEffectRenderer.sprite = null;
         }
 
         private IEnumerator CloseSequenceRoutine()

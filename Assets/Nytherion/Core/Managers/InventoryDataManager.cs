@@ -17,9 +17,17 @@ namespace Nytherion.Core.Managers
     /// </summary>
     public class InventoryDataManager : BaseManager, IDataManager, IInventoryDataNotifier
     {
+        public const int SlotsPerPage = 25;
+
+        // 마지막 페이지의 빈칸도 아이템을 보관할 수 있도록 페이지 단위로 확보한다.
+        private static int GetPageSlotCapacity(int requiredSlots)
+        {
+            return Mathf.Max(1, Mathf.CeilToInt(requiredSlots / (float)SlotsPerPage)) * SlotsPerPage;
+        }
+
         [Header("Inventory Settings")]
         [Tooltip("인벤토리의 최대 슬롯 개수를 지정")]
-        [SerializeField] private int maxSlotCount = 24;
+        [SerializeField] private int maxSlotCount = 50;
 
         public int MaxSlotCount => InventoryModel?.MaxSlots ?? maxSlotCount;
 
@@ -49,7 +57,7 @@ namespace Nytherion.Core.Managers
         {
             if (InventoryModel == null)
             {
-                InventoryModel = new InventoryModel(maxSlotCount);
+                InventoryModel = new InventoryModel(GetPageSlotCapacity(maxSlotCount));
             }
 
             // InventoryModel의 이벤트를 데이터 변경 알림으로 변환
@@ -382,7 +390,7 @@ namespace Nytherion.Core.Managers
         public void EnsureSlotCapacity(int requiredSlots)
         {
             if (!IsInitialized) return;
-            InventoryModel.EnsureSlotCapacity(requiredSlots);
+            InventoryModel.EnsureSlotCapacity(GetPageSlotCapacity(requiredSlots));
         }
 
 
@@ -420,7 +428,7 @@ namespace Nytherion.Core.Managers
             {
                 InventoryModel.OnInventoryUpdated -= HandleInventoryModelUpdate;
             }
-            InventoryModel = new InventoryModel(requiredSlots);
+            InventoryModel = new InventoryModel(GetPageSlotCapacity(requiredSlots));
 
             int loadedCount = 0;
             foreach (ItemEntry entry in saveData.inventoryData)

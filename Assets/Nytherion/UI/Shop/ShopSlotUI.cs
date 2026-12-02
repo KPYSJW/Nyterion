@@ -34,6 +34,26 @@ namespace Nytherion.UI.Shop
         private ShopUI shopUI;
         private string currentShopName;
         private RarityLightEffect rarityLightEffect;
+        public bool IsRevealConcealed { get; private set; }
+        public Image RevealIconImage => iconImage;
+
+        public bool CanPlayReveal => !IsSoldOut() && CurrentItem.item is EquipmentData equipment &&
+            equipment.rarity >= Rarity.Epic;
+
+        public void SetRevealConcealed(bool concealed, bool playRarityEffect = true)
+        {
+            IsRevealConcealed = concealed;
+            if (canvasGroup != null) canvasGroup.alpha = concealed ? 0f : 1f;
+            if (concealed)
+            {
+                ClearRarityEffect();
+                TooltipPanel.Instance?.HideTooltip();
+            }
+            else if (playRarityEffect && CanPlayReveal && CurrentItem.item is EquipmentData equipment)
+            {
+                PlayRarityEffect(equipment.rarity);
+            }
+        }
 
         [Inject]
         public void Construct(ShopUI shopUI)
@@ -134,7 +154,8 @@ namespace Nytherion.UI.Shop
                 rarityLightEffect = RarityLightEffect.GetOrAdd(gameObject);
             }
 
-            rarityLightEffect?.Play(rarity, iconImage != null ? iconImage.rectTransform : null, false);
+            rarityLightEffect?.Play(rarity, iconImage != null ? iconImage.rectTransform : null, false,
+                showParticles: false, glowScale: 0.5f, playBurst: false);
         }
 
         private void ClearRarityEffect()
@@ -147,6 +168,7 @@ namespace Nytherion.UI.Shop
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (IsRevealConcealed) return;
             if (eventData.button == PointerEventData.InputButton.Left && eventData.clickCount >= 2)
             {
                 if (CurrentItem != null && !IsSoldOut())
@@ -280,6 +302,7 @@ namespace Nytherion.UI.Shop
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            if (IsRevealConcealed) return;
             if (CurrentItem != null && CurrentItem.item != null && !IsSoldOut())
             {
                 if (TooltipPanel.Instance != null)

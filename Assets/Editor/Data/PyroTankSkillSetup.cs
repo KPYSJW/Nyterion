@@ -67,11 +67,11 @@ namespace Nytherion.Editor
                 data.skillID = "skill_pyro_tank";
                 data.skillType = SkillType.PyroTank;
                 data.skillName = "폭열 전차";
-                data.description = "플레이어 위치에 폭열 전차를 소환합니다. 주변에서 가장 가까운 적에게 돌진하고, 적이나 벽에 닿거나 수명이 다하면 폭발하여 범위 피해를 줍니다. 표적이 사라지면 다시 탐색하며 적이 없으면 정지합니다.";
+                data.description = "적에게 돌진해 폭발하는 전차 소환";
                 data.skillLevel = 1;
                 data.coolDown = 8f;
                 data.damage = 25f;
-                data.range = 8f;
+                data.range = 4f;
                 data.enemyLayers = LayerMask.GetMask("Enemy");
                 data.obstacleLayers = LayerMask.GetMask("Wall", "Obstacle");
                 AssetDatabase.CreateAsset(data, DataPath);

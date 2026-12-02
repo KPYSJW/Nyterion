@@ -17,6 +17,7 @@ namespace Nytherion.UI.RelicBoard
     /// </summary>
     public sealed class RelicEffectStatusUI : MonoBehaviour
     {
+        private static readonly Color InactiveColor = new Color32(128, 128, 128, 255);
         private static readonly Color[] SetTierNameColors =
         {
             new Color32(39, 232, 106, 255),
@@ -27,6 +28,7 @@ namespace Nytherion.UI.RelicBoard
 
         private sealed class SetStatusDisplayData
         {
+            public RelicSetBonusData Source { get; }
             public Sprite Icon { get; }
             public string Label { get; }
             public string TooltipTitle { get; }
@@ -34,12 +36,14 @@ namespace Nytherion.UI.RelicBoard
             public Color NameColor { get; }
 
             public SetStatusDisplayData(
+                RelicSetBonusData source,
                 Sprite icon,
                 string label,
                 string tooltipTitle,
                 string tooltipBody,
                 Color nameColor)
             {
+                Source = source;
                 Icon = icon;
                 Label = label;
                 TooltipTitle = tooltipTitle;
@@ -50,6 +54,7 @@ namespace Nytherion.UI.RelicBoard
 
         private sealed class TranscendenceStatusDisplayData
         {
+            public RelicTranscendenceData Source { get; }
             public Sprite Icon { get; }
             public string Label { get; }
             public string TooltipTitle { get; }
@@ -58,6 +63,7 @@ namespace Nytherion.UI.RelicBoard
             public IReadOnlyList<Sprite> RequirementIcons { get; }
 
             public TranscendenceStatusDisplayData(
+                RelicTranscendenceData source,
                 Sprite icon,
                 string label,
                 string tooltipTitle,
@@ -65,6 +71,7 @@ namespace Nytherion.UI.RelicBoard
                 Color nameColor,
                 IReadOnlyList<Sprite> requirementIcons)
             {
+                Source = source;
                 Icon = icon;
                 Label = label;
                 TooltipTitle = tooltipTitle;
@@ -85,6 +92,8 @@ namespace Nytherion.UI.RelicBoard
         private GameObject setEntryPrefab;
         private GameObject transcendenceEntryPrefab;
         private RelicTooltip tooltip;
+        private readonly List<RelicSetBonusData> displayedSets = new List<RelicSetBonusData>();
+        private readonly List<RelicTranscendenceData> displayedTranscendences = new List<RelicTranscendenceData>();
         private bool initialized;
         private bool isLocalizationSubscribed;
 
@@ -113,6 +122,7 @@ namespace Nytherion.UI.RelicBoard
             setEntryPrefab = assignedSetEntryPrefab;
             transcendenceEntryPrefab = assignedTranscendenceEntryPrefab;
             tooltip = assignedTooltip;
+            tooltip.EffectPreviewChanged += Refresh;
 
             relicManager.OnRelicStateChanged += Refresh;
             LocalizationText.LanguageChanged += OnTemporaryLanguageChanged;
@@ -128,6 +138,7 @@ namespace Nytherion.UI.RelicBoard
 
         private void OnDestroy()
         {
+            if (tooltip != null) tooltip.EffectPreviewChanged -= Refresh;
             LocalizationText.LanguageChanged -= OnTemporaryLanguageChanged;
 
             if (isLocalizationSubscribed)
@@ -163,11 +174,18 @@ namespace Nytherion.UI.RelicBoard
                 relicManager.GetEquippedRelics()
                     .Where(relic => relic != null && relic.synergySetBonusData != null)
                     .Select(relic => relic.synergySetBonusData));
+            RelicSetBonusData previewSet = tooltip.PreviewSet;
+            // 이미 표시하던 항목만 마지막 장착 유물을 드래그하는 동안 유지한다.
+            if (tooltip.IsDraggingEffectPreview && tooltip.IsDecreasePreview &&
+                previewSet != null && displayedSets.Contains(previewSet))
+            {
+                equippedSets.Add(previewSet);
+            }
 
-            List<SetStatusDisplayData> activeSetDisplays = equippedSets
-                .Where(setBonus => setBonus != null && setBonus.IsAnyTierActive(relicManager))
+            List<SetStatusDisplayData> setDisplays = equippedSets
                 .OrderBy(setBonus => setBonus.DisplayName)
                 .Select(setBonus => new SetStatusDisplayData(
+                    setBonus,
                     setBonus.statusIcon,
                     $"{setBonus.DisplayName} ({setBonus.GetEquippedCount(relicManager)})",
                     setBonus.DisplayName,
@@ -175,7 +193,7 @@ namespace Nytherion.UI.RelicBoard
                     GetSetNameColor(setBonus.GetActiveTierIndex(relicManager))))
                 .ToList();
 
-            UpdateSetEntries(activeSetDisplays);
+            UpdateSetEntries(setDisplays);
 
             HashSet<RelicTranscendenceData> transcendenceEffects = new HashSet<RelicTranscendenceData>();
             foreach (RelicSetBonusData setBonus in equippedSets)
@@ -192,13 +210,30 @@ namespace Nytherion.UI.RelicBoard
             }
 
             List<TranscendenceStatusDisplayData> transcendenceDisplays = transcendenceEffects
-                .Where(effect => effect.HasVisibleProgress(relicManager))
                 .OrderBy(effect => effect.DisplayName)
                 .Select(BuildTranscendenceDisplayData)
                 .ToList();
 
             UpdateTranscendenceEntries(transcendenceDisplays);
+            UpdateHighlights(previewSet);
             RebuildStatusLayouts();
+        }
+
+        private void UpdateHighlights(RelicSetBonusData hoveredSet)
+        {
+            for (int i = 0; i < setEntries.Count; i++)
+            {
+                setEntries[i].SetHighlighted(hoveredSet != null && i < displayedSets.Count &&
+                                             displayedSets[i] == hoveredSet, tooltip.IsDecreasePreview);
+            }
+
+            for (int i = 0; i < transcendenceEntries.Count; i++)
+            {
+                bool related = hoveredSet != null && i < displayedTranscendences.Count &&
+                               hoveredSet.linkedTranscendenceEffects != null &&
+                               hoveredSet.linkedTranscendenceEffects.Contains(displayedTranscendences[i]);
+                transcendenceEntries[i].SetHighlighted(related, tooltip.IsDecreasePreview);
+            }
         }
 
         private void RebuildStatusLayouts()
@@ -218,7 +253,7 @@ namespace Nytherion.UI.RelicBoard
         private static Color GetSetNameColor(int tierIndex)
         {
             return tierIndex < 0
-                ? new Color32(128, 128, 128, 255)
+                ? InactiveColor
                 : SetTierNameColors[Mathf.Min(tierIndex, SetTierNameColors.Length - 1)];
         }
 
@@ -226,16 +261,19 @@ namespace Nytherion.UI.RelicBoard
             RelicTranscendenceData transcendence)
         {
             return new TranscendenceStatusDisplayData(
+                transcendence,
                 transcendence.statusIcon,
                 transcendence.DisplayName,
                 transcendence.DisplayName,
                 transcendence.BuildTooltipText(relicManager, true),
-                transcendence.nameColor,
+                transcendence.IsActive(relicManager) ? transcendence.nameColor : InactiveColor,
                 transcendence.requirements?.Select(requirement => requirement?.setBonusData?.statusIcon).ToArray());
         }
 
         private void UpdateSetEntries(IReadOnlyList<SetStatusDisplayData> displayData)
         {
+            displayedSets.Clear();
+            displayedSets.AddRange(displayData.Select(data => data.Source));
             while (setEntries.Count < displayData.Count)
             {
                 GameObject entryObject = Instantiate(setEntryPrefab, setStatusPanel, false);
@@ -271,13 +309,16 @@ namespace Nytherion.UI.RelicBoard
             for (int i = 0; i < displayData.Count; i++)
             {
                 SetStatusDisplayData data = displayData[i];
-                setEntries[i].Bind(data.Icon, data.Label, data.TooltipTitle, data.TooltipBody, data.NameColor);
+                setEntries[i].Bind(data.Icon, data.Label, data.TooltipTitle, data.TooltipBody,
+                    data.NameColor, data.Source.IsAnyTierActive(relicManager));
             }
         }
 
         private void UpdateTranscendenceEntries(
             IReadOnlyList<TranscendenceStatusDisplayData> displayData)
         {
+            displayedTranscendences.Clear();
+            displayedTranscendences.AddRange(displayData.Select(data => data.Source));
             while (transcendenceEntries.Count < displayData.Count)
             {
                 GameObject entryObject = Instantiate(
@@ -322,7 +363,8 @@ namespace Nytherion.UI.RelicBoard
                     data.TooltipTitle,
                     data.TooltipBody,
                     data.NameColor,
-                    data.RequirementIcons);
+                    data.RequirementIcons,
+                    data.Source.IsActive(relicManager));
             }
         }
 
@@ -359,6 +401,8 @@ namespace Nytherion.UI.RelicBoard
         IPointerExitHandler
     {
         private Image iconImage;
+        private Image highlightIcon;
+        private Image decreaseIcon;
         private TextMeshProUGUI labelText;
         private RelicTooltip tooltip;
         private string tooltipTitle;
@@ -374,6 +418,8 @@ namespace Nytherion.UI.RelicBoard
             if (initialized) return iconImage != null && labelText != null;
 
             Transform iconTransform = transform.Find("Image");
+            highlightIcon = transform.Find("HighlightIcon")?.GetComponent<Image>();
+            decreaseIcon = transform.Find("HighlightIcon/DecreaseIcon")?.GetComponent<Image>();
             Transform textTransform = transform.Find("Text (TMP)");
             iconImage = iconTransform != null ? iconTransform.GetComponent<Image>() : null;
             labelText = textTransform != null
@@ -385,11 +431,19 @@ namespace Nytherion.UI.RelicBoard
             return initialized;
         }
 
-        public void Bind(Sprite icon, string label, string title, string body, Color? nameColor = null)
+        public void SetHighlighted(bool highlighted, bool decrease)
+        {
+            if (highlightIcon != null) highlightIcon.enabled = highlighted && !decrease;
+            if (decreaseIcon != null) decreaseIcon.enabled = highlighted && decrease;
+        }
+
+        public void Bind(Sprite icon, string label, string title, string body,
+            Color? nameColor = null, bool isActive = true)
         {
             if (!initialized) return;
 
             RelicStatusIconUtility.Apply(iconImage, icon);
+            iconImage.color = isActive ? Color.white : new Color32(128, 128, 128, 255);
             labelText.text = label;
             labelText.color = nameColor ?? defaultLabelColor;
             tooltipTitleColor = labelText.color;
@@ -422,6 +476,8 @@ namespace Nytherion.UI.RelicBoard
     public sealed class RelicTranscendenceEffectStatusEntryUI : MonoBehaviour
     {
         private Image iconImage;
+        private Image highlightIcon;
+        private Image decreaseIcon;
         private TextMeshProUGUI labelText;
         private RelicStatusTooltipTrigger headerTooltipTrigger;
         private RelicTooltip tooltip;
@@ -433,6 +489,8 @@ namespace Nytherion.UI.RelicBoard
             if (initialized) return true;
 
             Transform header = transform.Find("Header");
+            highlightIcon = header?.Find("HighlightIcon")?.GetComponent<Image>();
+            decreaseIcon = header?.Find("HighlightIcon/DecreaseIcon")?.GetComponent<Image>();
             Transform iconTransform = header?.Find("Icon");
             Transform textTransform = header?.Find("Text (TMP)");
 
@@ -458,17 +516,25 @@ namespace Nytherion.UI.RelicBoard
             return initialized;
         }
 
+        public void SetHighlighted(bool highlighted, bool decrease)
+        {
+            if (highlightIcon != null) highlightIcon.enabled = highlighted && !decrease;
+            if (decreaseIcon != null) decreaseIcon.enabled = highlighted && decrease;
+        }
+
         public void Bind(
             Sprite icon,
             string label,
             string title,
             string body,
             Color? nameColor = null,
-            IReadOnlyList<Sprite> requirementIcons = null)
+            IReadOnlyList<Sprite> requirementIcons = null,
+            bool isActive = true)
         {
             if (!initialized) return;
 
             RelicStatusIconUtility.Apply(iconImage, icon);
+            iconImage.color = isActive ? Color.white : new Color32(128, 128, 128, 255);
             labelText.text = label;
             labelText.color = nameColor ?? defaultLabelColor;
             headerTooltipTrigger.Bind(title, body, true, labelText.color, icon, requirementIcons);

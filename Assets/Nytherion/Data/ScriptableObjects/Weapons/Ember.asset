@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: Ember
+  m_EditorClassIdentifier: 
+  uniqueID: d9a5519f-dd8c-4081-bf10-8fdf9c10f87f
+  itemName_KR: "\uBD88\uC528"
+  itemName_EN: Ember
+  icon: {fileID: 21300000, guid: 9451e21c48a05d74ea7705cc6d744bd7, type: 3}
+  description_KR: "\uB2E8\uC77C \uB300\uC0C1\uC744 \uD0C0\uACA9\uD558\uB294 \uD0C4\uD658\uC744
+    \uBC1C\uC0AC\uD558\uBA70, \uCDA9\uC804\uD558\uBA74 \uC5EC\uB7EC \uBC1C\uC744
+    \uD769\uBFCC\uB9BD\uB2C8\uB2E4."
+  description_EN: Fires a single-target bullet; charging releases a spread of shots.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 10
+  range: 12
+  cooldown: 0.45
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: ecbae7c103e257249bed718f588795d6, type: 3}
+  firePointOffset: {x: 0.4, y: 0.09, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: -0.5, y: -0.1, z: 0}
+  visualScale: 0.7
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 1
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 7552378320336365173, guid: ddc795cd62e46674ca23d2dc22d59bf7, type: 3}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 0}
+  fireSoundVolume: 0.65
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 5301615534894341398, guid: 33786bb0ca44a46419a3b380ca6d3dd3, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 16
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: 7eb90c71c537f0e46b7de1fd6460f36d, type: 3}
+  weaponPrefab: {fileID: 7678294445679639163, guid: 60838018cb71a004190f16b7d31f3ccb, type: 3}
+  isArchivable: 1

@@ -38,7 +38,7 @@ namespace Nytherion.GamePlay.Dungeon
             public Room startRoom;
         }
 
-        public enum RoomType { Normal, Start, Boss, Shop, Item }
+        public enum RoomType { Normal, Start, Boss, Shop, Item, Stage4Passage }
 
         public class Room
         {
@@ -216,6 +216,12 @@ namespace Nytherion.GamePlay.Dungeon
             _dungeonManager?.ClearDungeonData();
             tilemapVisualizer.Clear();
 
+            if (dungeonData.isStage4FinalBoss)
+            {
+                onComplete?.Invoke(BuildStage4FinalBossDungeon());
+                yield break;
+            }
+
             List<Vector2Int> selectedGridPositions = SelectGridPositions();
             if (selectedGridPositions.Count == 0)
             {
@@ -251,6 +257,108 @@ namespace Nytherion.GamePlay.Dungeon
                 obstacles = obstacles,
                 startRoom = startRoom
             });
+        }
+
+        // Stage 4 has exactly four authored presets. It never enters the procedural placement path.
+        private DungeonBuildResult BuildStage4FinalBossDungeon()
+        {
+            GameObject[] prefabs =
+            {
+                dungeonData.StartRoomPrefab, dungeonData.ShopRoomPrefab,
+                dungeonData.stage4PassagePrefab, dungeonData.bossRoomPrefab
+            };
+            RoomType[] types = { RoomType.Start, RoomType.Shop, RoomType.Stage4Passage, RoomType.Boss };
+            DungeonBuildResult result = new DungeonBuildResult
+            {
+                rooms = new List<Room>(),
+                roomFloorData = new Dictionary<Room, HashSet<Vector2Int>>(),
+                totalFloorPositions = new HashSet<Vector2Int>(),
+                portalPositions = new HashSet<Vector2Int>(),
+                portalLinks = new List<Tuple<Vector2Int, Vector2Int>>(),
+                roomConnections = new List<Tuple<Room, Room>>(),
+                obstacles = new List<PlacedObstacleData>()
+            };
+
+            int previousTop = 0;
+            int gap = Mathf.Max(4, dungeonData.stage4RoomGap);
+            for (int i = 0; i < prefabs.Length; i++)
+            {
+                Tilemap floor = prefabs[i] != null ? prefabs[i].GetComponentInChildren<Tilemap>() : null;
+                if (floor == null)
+                {
+                    Debug.LogError($"[Stage4] {types[i]} requires a preset with a floor Tilemap.");
+                    return null;
+                }
+
+                BoundsInt bounds = floor.cellBounds;
+                Room room = new Room(new Vector2Int(0, i), new Vector2Int(bounds.size.x, bounds.size.y))
+                {
+                    id = i,
+                    type = types[i],
+                    center = new Vector2(0, i == 0 ? 0 : previousTop + gap - bounds.yMin),
+                    cleared = types[i] != RoomType.Boss
+                };
+                HashSet<Vector2Int> cells = CreateFloorFromPrefab(room, floor);
+                if (cells.Count == 0 || !cells.Contains(Vector2Int.RoundToInt(room.center)))
+                {
+                    Debug.LogError($"[Stage4] {types[i]} needs a nonempty floor with local (0, 0) walkable.");
+                    return null;
+                }
+
+                if (types[i] == RoomType.Boss)
+                {
+                    BossSpawnPoint marker = prefabs[i].GetComponentInChildren<BossSpawnPoint>();
+                    room.bossSpawnPoint = marker != null
+                        ? room.center + (Vector2)marker.transform.localPosition
+                        : room.center;
+                    if (!cells.Contains(Vector2Int.FloorToInt(room.bossSpawnPoint.Value)))
+                    {
+                        Debug.LogError("[Stage4] Boss spawn point must be on the boss preset's floor.");
+                        return null;
+                    }
+                }
+
+                previousTop = Mathf.RoundToInt(room.center.y) + bounds.yMax;
+                result.rooms.Add(room);
+                result.roomFloorData.Add(room, cells);
+                result.totalFloorPositions.UnionWith(cells);
+            }
+
+            for (int i = 0; i < result.rooms.Count - 1; i++)
+            {
+                Room from = result.rooms[i];
+                Room to = result.rooms[i + 1];
+                if (!TryGetStage4Portal(from, result.roomFloorData[from], Vector2Int.up, out Vector2Int exit) ||
+                    !TryGetStage4Portal(to, result.roomFloorData[to], Vector2Int.down, out Vector2Int entrance))
+                {
+                    Debug.LogError($"[Stage4] {from.type} -> {to.type} needs five floor cells along each portal edge.");
+                    return null;
+                }
+
+                result.roomConnections.Add(Tuple.Create(from, to));
+                result.portalLinks.Add(Tuple.Create(exit, entrance));
+                for (int x = -1; x <= 1; x++)
+                {
+                    result.portalPositions.Add(exit + Vector2Int.right * x);
+                    result.portalPositions.Add(entrance + Vector2Int.right * x);
+                }
+            }
+
+            result.startRoom = result.rooms[0];
+            result.wallPositions = WallGenerator.FindWalls(result.totalFloorPositions, dungeonData.wallThickness);
+            return result;
+        }
+
+        private static bool TryGetStage4Portal(Room room, HashSet<Vector2Int> floor, Vector2Int direction, out Vector2Int portal)
+        {
+            int edgeY = direction == Vector2Int.up ? floor.Max(cell => cell.y) : floor.Min(cell => cell.y);
+            List<Vector2Int> candidates = floor.Where(cell => cell.y == edgeY &&
+                Enumerable.Range(-2, 5).All(x => floor.Contains(cell + Vector2Int.right * x) &&
+                    !floor.Contains(cell + direction + Vector2Int.right * x)))
+                .OrderBy(cell => Mathf.Abs(cell.x - room.center.x))
+                .ThenBy(cell => cell.x).ThenBy(cell => cell.y).ToList();
+            portal = candidates.Count > 0 ? candidates[0] + direction : Vector2Int.zero;
+            return candidates.Count > 0;
         }
 
         // 생성 또는 복원된 던전 결과를 타일맵, 몬스터, 네비메시, 매니저에 반영합니다.
@@ -466,10 +574,10 @@ namespace Nytherion.GamePlay.Dungeon
         // 저장된 장애물 prefabId와 일치하는 장애물 프리팹을 던전 데이터에서 찾습니다.
         private GameObject FindObstaclePrefabById(string prefabId)
         {
-            if (string.IsNullOrEmpty(prefabId) || dungeonData?.obstacles == null)
+            if (string.IsNullOrEmpty(prefabId) || dungeonData == null)
                 return null;
 
-            foreach (ObstacleData obstacle in dungeonData.obstacles)
+            foreach (ObstacleData obstacle in dungeonData.AllObstacles)
             {
                 if (obstacle?.prefab != null && obstacle.prefab.name == prefabId)
                     return obstacle.prefab;
@@ -549,6 +657,7 @@ namespace Nytherion.GamePlay.Dungeon
         // 방 정보와 장애물 위치를 기준으로 몬스터 스폰을 실행합니다.
         private void SpawnMonstersInRooms(Dictionary<Vector2Int, Room> roomGrid, List<PlacedObstacleData> obstacles, Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
         {
+            if (dungeonData.isStage4FinalBoss) return;
             SpawnMonsters(roomGrid, obstacles, roomFloorData);
         }
 
@@ -570,9 +679,12 @@ namespace Nytherion.GamePlay.Dungeon
             tilemapVisualizer.PaintPortals(portalPositions);
 
             HashSet<Vector2Int> allWallPositions = WallGenerator.FindWalls(totalFloorPositions, dungeonData.wallThickness);
-            RemoveThinWalls(totalFloorPositions, allWallPositions, tilemapVisualizer, roomFloorData);
+            if (!dungeonData.isStage4FinalBoss)
+                RemoveThinWalls(totalFloorPositions, allWallPositions, tilemapVisualizer, roomFloorData);
 
             tilemapVisualizer.PaintWallsWithRuleTile(allWallPositions);
+            if (!dungeonData.isStage4FinalBoss)
+                tilemapVisualizer.PaintFloorDecorations(normalFloorPositions, portalPositions, obstaclesToPlace);
 
             tilemapVisualizer.InstantiateObstacles(obstaclesToPlace);
             tilemapVisualizer.InstantiateSpecialRoomObjects(specialRooms, dungeonData);
@@ -900,73 +1012,91 @@ namespace Nytherion.GamePlay.Dungeon
             }
 
 
+            HashSet<Vector2Int> reservedCells = new HashSet<Vector2Int>();
             foreach (KeyValuePair<Room, HashSet<Vector2Int>> roomData in roomFloorData)
             {
                 if (roomData.Key.type != RoomType.Normal) continue;
 
                 HashSet<Vector2Int> candidatePositions = new HashSet<Vector2Int>(roomData.Value);
-                int numberOfObstacles = Random.Range(dungeonData.minObstaclesPerRoom, dungeonData.maxObstaclesPerRoom + 1);
-
-                for (int i = 0; i < numberOfObstacles && candidatePositions.Count > 1; i++)
-                {
-                    if (dungeonData.obstacles.Length == 0) break;
-                    ObstacleData selectedObstacleData = dungeonData.obstacles[Random.Range(0, dungeonData.obstacles.Length)];
-
-                    if (selectedObstacleData.prefab == null) continue;
-
-                    Vector2Int obstacleSize = selectedObstacleData.size;
-                    int marginX = Mathf.CeilToInt((obstacleSize.x - 1) / 2.0f);
-                    int marginY = Mathf.CeilToInt((obstacleSize.y - 1) / 2.0f);
-
-                    List<Vector2Int> validPlacementSpots = new List<Vector2Int>();
-                    foreach (Vector2Int potentialCenter in candidatePositions)
-                    {
-                        bool isSafe = true;
-                        for (int x = -marginX; x <= marginX; x++)
-                        {
-                            for (int y = -marginY; y <= marginY; y++)
-                            {
-                                Vector2Int checkPos = potentialCenter + new Vector2Int(x, y);
-                                if (allWallPositions.Contains(checkPos) || portalExclusionZone.Contains(checkPos) || !roomData.Value.Contains(checkPos))
-                                {
-                                    isSafe = false;
-                                    break;
-                                }
-                            }
-                            if (!isSafe) break;
-                        }
-
-                        if (isSafe)
-                        {
-                            validPlacementSpots.Add(potentialCenter);
-                        }
-                    }
-
-                    if (validPlacementSpots.Count > 0)
-                    {
-                        Vector2Int placementCenter = validPlacementSpots[Random.Range(0, validPlacementSpots.Count)];
-                        obstaclesToPlace.Add(new PlacedObstacleData
-                        {
-                            prefab = selectedObstacleData.prefab,
-                            worldPosition = (Vector2)placementCenter + new Vector2(0.5f, 0.5f)
-                        });
-
-                        int exclusionMarginX = marginX + 1;
-                        int exclusionMarginY = marginY + 1;
-                        for (int x = -exclusionMarginX; x <= exclusionMarginX; x++)
-                        {
-                            for (int y = -exclusionMarginY; y <= exclusionMarginY; y++)
-                            {
-                                candidatePositions.Remove(placementCenter + new Vector2Int(x, y));
-                            }
-                        }
-                    }
-                }
+                PlaceObstacleGroup(dungeonData.indestructibleObstacles,
+                    dungeonData.minIndestructibleObstaclesPerRoom, dungeonData.maxIndestructibleObstaclesPerRoom,
+                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone, obstaclesToPlace);
+                PlaceObstacleGroup(dungeonData.destructibleObstacles,
+                    dungeonData.minDestructibleObstaclesPerRoom, dungeonData.maxDestructibleObstaclesPerRoom,
+                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone, obstaclesToPlace);
             }
             return obstaclesToPlace;
         }
 
 
+
+        private void PlaceObstacleGroup(
+            ObstacleData[] definitions, int minimum, int maximum,
+            HashSet<Vector2Int> roomFloor, HashSet<Vector2Int> candidatePositions,
+            HashSet<Vector2Int> reservedCells, HashSet<Vector2Int> wallPositions,
+            HashSet<Vector2Int> portalExclusionZone, List<PlacedObstacleData> obstaclesToPlace)
+        {
+            if (definitions == null || candidatePositions.Count == 0) return;
+            ObstacleData[] validDefinitions = definitions.Where(definition => definition?.prefab != null).ToArray();
+            if (validDefinitions.Length == 0) return;
+
+            minimum = Mathf.Clamp(minimum, 0, roomFloor.Count);
+            maximum = Mathf.Clamp(maximum, minimum, roomFloor.Count);
+            int numberOfObstacles = Random.Range(minimum, maximum + 1);
+            for (int i = 0; i < numberOfObstacles && candidatePositions.Count > 0; i++)
+            {
+                ObstacleData selectedObstacleData = validDefinitions[Random.Range(0, validDefinitions.Length)];
+                Vector2Int obstacleSize = Vector2Int.Max(Vector2Int.one, selectedObstacleData.size);
+                int marginX = Mathf.CeilToInt((obstacleSize.x - 1) / 2.0f);
+                int marginY = Mathf.CeilToInt((obstacleSize.y - 1) / 2.0f);
+
+                List<Vector2Int> validPlacementSpots = new List<Vector2Int>();
+                foreach (Vector2Int potentialCenter in candidatePositions)
+                {
+                    bool isSafe = true;
+                    for (int x = -marginX; x <= marginX; x++)
+                    {
+                        for (int y = -marginY; y <= marginY; y++)
+                        {
+                            Vector2Int checkPos = potentialCenter + new Vector2Int(x, y);
+                            if (wallPositions.Contains(checkPos) || portalExclusionZone.Contains(checkPos) || !roomFloor.Contains(checkPos) || reservedCells.Contains(checkPos))
+                            {
+                                isSafe = false;
+                                break;
+                            }
+                        }
+                        if (!isSafe) break;
+                    }
+
+                    if (isSafe)
+                    {
+                        validPlacementSpots.Add(potentialCenter);
+                    }
+                }
+
+                if (validPlacementSpots.Count > 0)
+                {
+                    Vector2Int placementCenter = validPlacementSpots[Random.Range(0, validPlacementSpots.Count)];
+                    obstaclesToPlace.Add(new PlacedObstacleData
+                    {
+                        prefab = selectedObstacleData.prefab,
+                        worldPosition = (Vector2)placementCenter + new Vector2(0.5f, 0.5f)
+                    });
+
+                    int exclusionMarginX = marginX + 1;
+                    int exclusionMarginY = marginY + 1;
+                    for (int x = -exclusionMarginX; x <= exclusionMarginX; x++)
+                    {
+                        for (int y = -exclusionMarginY; y <= exclusionMarginY; y++)
+                        {
+                            Vector2Int reservedCell = placementCenter + new Vector2Int(x, y);
+                            candidatePositions.Remove(reservedCell);
+                            reservedCells.Add(reservedCell);
+                        }
+                    }
+                }
+            }
+        }
 
         // 방 개수를 줄이지 않고, 필요한 막다른 방 수를 만족하는 연결 그리드를 찾습니다.
         private List<Vector2Int> RetrySelectConnectedGridPositions(Vector2Int gridSize)
@@ -1519,7 +1649,7 @@ namespace Nytherion.GamePlay.Dungeon
             return floor;
         }
 
-        // 너무 얇게 남은 벽을 바닥으로 바꿔 이동과 시야가 어색한 구간을 줄입니다.
+        // 바닥 사이에 한 칸만 남은 벽을 보정합니다. 두 칸 이상의 벽/용암은 유지합니다.
         private void RemoveThinWalls(
     HashSet<Vector2Int> allFloorPositions,
     HashSet<Vector2Int> allWallPositions,
@@ -1571,14 +1701,7 @@ namespace Nytherion.GamePlay.Dungeon
                 {
                     addWall(wallPos); continue;
                 }
-                if (allFloorPositions.Contains(wallPos + Vector2Int.down) && allWallPositions.Contains(wallPos + Vector2Int.up) && allFloorPositions.Contains(wallPos + Vector2Int.up * 2))
-                {
-                    addWall(wallPos); addWall(wallPos + Vector2Int.up); continue;
-                }
-                if (allFloorPositions.Contains(wallPos + Vector2Int.left) && allWallPositions.Contains(wallPos + Vector2Int.right) && allFloorPositions.Contains(wallPos + Vector2Int.right * 2))
-                {
-                    addWall(wallPos); addWall(wallPos + Vector2Int.right); continue;
-                }
+
             }
 
             if (totalWallsToConvert.Count > 0)

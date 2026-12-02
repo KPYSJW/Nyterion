@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f1fe2b17003a8846bf51540f3be18f5, type: 3}
+  m_Name: Rift_Skill
+  m_EditorClassIdentifier: 
+  skillID: skill_rift
+  isDisabled: 0
+  skillType: 27
+  skillName: "\uADE0\uC5F4"
+  description: "\uC9C0\uC815\uD55C \uC9C0\uC810\uC744 \uAC08\uB77C \uC9C0\uC18D \uD53C\uD574\uB97C
+    \uC8FC\uB294 \uADE0\uC5F4\uC744 \uB0A8\uAE41\uB2C8\uB2E4."
+  skillLevel: 1
+  exp: 0
+  coolDown: 6
+  manaCost: 25
+  damage: 80
+  range: 8
+  icon: {fileID: 21300000, guid: d5d69907dbceed242b60aeeb2196774a, type: 3}
+  buffIcon: {fileID: 0}
+  skillPrefab: {fileID: 7350290345375055610, guid: d9c811e3e5f9b8b47a3496e0a8aa34d6, type: 3}
+  unlockMilestoneID: 
+  slashPrefab: {fileID: 181231421760057645, guid: 2ca1bef1752867e4fa2516c00dafd718, type: 3}
+  frames:
+  - {fileID: 499750400, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: -1281341529, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: 495217168, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: -1686085633, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: -1375603702, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: -252088070, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  - {fileID: 2068380510, guid: 0e26690e56f871347b0d4c06bb594a35, type: 3}
+  framesPerSecond: 14
+  visualScale: 1
+  damageFrame: 1
+  damageEndFrame: 3
+  frameHitRects:
+  - serializedVersion: 2
+    x: -1.234375
+    y: -1.21875
+    width: 0.78125
+    height: 1.125
+  - serializedVersion: 2
+    x: -1.234375
+    y: -1.21875
+    width: 2.0625
+    height: 1.21875
+  - serializedVersion: 2
+    x: -1.234375
+    y: -0.96875
+    width: 2.0625
+    height: 1.03125
+  - serializedVersion: 2
+    x: -1.203125
+    y: -0.78125
+    width: 2.03125
+    height: 0.90625
+  - serializedVersion: 2
+    x: -1.078125
+    y: -0.5625
+    width: 1.90625
+    height: 0.78125
+  - serializedVersion: 2
+    x: -1.109375
+    y: -0.375
+    width: 1.9375
+    height: 0.6875
+  - serializedVersion: 2
+    x: -1.265625
+    y: -0.40625
+    width: 1.96875
+    height: 0.8125
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  hitOffset: {x: 0, y: -0.6}
+  hitSize: {x: 2.1, y: 1.2}
+  fieldFrames:
+  - {fileID: -908405320, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1881272336, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1891192846, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 2143024177, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1246695510, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 49275763, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -2140331522, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 577807308, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 546741652, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -952746094, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1542095115, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1195124941, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1999211680, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -1212535160, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -895175563, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1594861009, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -54662804, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -1240159923, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 1747709013, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 2022243872, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 874071248, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: 984546214, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -1222719515, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  - {fileID: -65640126, guid: b8b2f5e309c39e74d957ffce4c779ee7, type: 3}
+  fieldFramesPerSecond: 12
+  fieldVisualScale: 1
+  fieldDuration: 4
+  fieldTickInterval: 0.5
+  fieldDamage: 20
+  fieldHitSize: {x: 1, y: 2.90625}
+  hitEffectPrefab: {fileID: 220422504656469295, guid: 63a872101bc41c74dab9af600054088b, type: 3}
+  hitFrames:
+  - {fileID: -1486852621, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: 1592587284, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -798479596, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -1482088184, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -1396271521, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -329667133, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -337085615, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  - {fileID: -912426152, guid: 212ce2433782a7445b278f8d87fdc12f, type: 3}
+  hitFramesPerSecond: 18
+  hitVisualScale: 0.3
+  hitReferenceBodySize: 1
+  hitBodySizeExponent: 0.79248124
+  hitCenterChance: 1
+  hitOffsetRatio: 0

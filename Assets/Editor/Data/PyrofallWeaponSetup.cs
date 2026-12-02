@@ -100,7 +100,7 @@ namespace Nytherion.Editor
         {
             if (applyDefaults)
             {
-                data.itemName_KR = "파이로폴";
+                data.itemName_KR = "낙화";
                 data.itemName_EN = "Pyrofall";
                 data.description_KR = "지정한 지점의 카메라 상단에서 화염구를 떨어뜨려 타원형 범위에 폭발 피해를 줍니다.";
                 data.description_EN = "Drops a fireball from the top of the camera, damaging enemies in an elliptical blast.";
@@ -109,7 +109,7 @@ namespace Nytherion.Editor
                 data.baseValue = 220;
                 data.traits = new List<EquipmentTrait> { EquipmentTrait.Fire };
                 data.statModifiers = new List<Nytherion.Core.Data.StatModifier>();
-                data.damage = 20f;
+                data.damage = 24f;
                 data.range = 2.25f;
                 data.cooldown = 1.4f;
                 data.firePointOffset = Vector3.zero;

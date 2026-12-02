@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03fc275a4fb4798bb711467b3a7219e, type: 3}
+  m_Name: Stage1_WallTile
+  m_EditorClassIdentifier: 
+  m_DefaultSprite: {fileID: 1337914331, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  m_DefaultGameObject: {fileID: 0}
+  m_DefaultColliderType: 1
+  m_TilingRules: []
+  topWall: {fileID: 1483325024, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  bottomWall: {fileID: -1400062265, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  leftWall: {fileID: -1851322410, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  rightWall: {fileID: -219357612, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  outerTopLeft: {fileID: 1851538521, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  outerTopRight: {fileID: 1238427440, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  outerBottomLeft: {fileID: -1494180946, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  outerBottomRight: {fileID: -2073793144, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  innerFloorUpLeft: {fileID: 387903773, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  innerFloorUpRight: {fileID: 2092491644, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  innerFloorDownLeft: {fileID: 1335183579, guid: 073951dda538ff547b04df432dc6ef84, type: 3}
+  innerFloorDownRight: {fileID: -945640235, guid: 073951dda538ff547b04df432dc6ef84, type: 3}

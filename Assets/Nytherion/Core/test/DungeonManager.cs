@@ -58,6 +58,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private RoomFirstDungeonGenerator.Room currentPlayerRoom = null;
         public RoomFirstDungeonGenerator.Room CurrentPlayerRoom => currentPlayerRoom;
+        public event System.Action<RoomFirstDungeonGenerator.Room, RoomFirstDungeonGenerator.Room> PlayerEnteredRoom;
         private RoomFirstDungeonGenerator.Room previousPlayerRoom = null;
         private bool hasBossSpawned = false;
 
@@ -543,6 +544,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private void OnPlayerEnteredRoom(RoomFirstDungeonGenerator.Room newRoom, RoomFirstDungeonGenerator.Room oldRoom)
         {
+            PlayerEnteredRoom?.Invoke(newRoom, oldRoom);
             oldRoom?.DeactivateEnemies();
             newRoom.visited = true;
             newRoom?.ActivateEnemies();

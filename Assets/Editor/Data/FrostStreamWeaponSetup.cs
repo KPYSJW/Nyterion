@@ -88,7 +88,7 @@ namespace Nytherion.Editor
                 SerializedObject serialized = new SerializedObject(data);
                 serialized.FindProperty("uniqueID").stringValue = Guid.NewGuid().ToString();
                 serialized.ApplyModifiedPropertiesWithoutUndo();
-                data.damage = 2f;
+                data.damage = 6f;
                 data.cooldown = 0.4f;
                 data.range = 4f;
                 data.firePointOffset = new Vector3(0.3f, -0.25f, 0f);

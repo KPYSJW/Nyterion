@@ -13,6 +13,7 @@ namespace Nytherion.GamePlay.Relics
         public string RelicId => SourceData.relicName;
         public List<Vector2Int> Shape => SourceData.shape;
         public int Level => SourceData.level;
+        public int BaseLevel => baseLevel;
 
         private int baseLevel;
         private bool influenceWarningIssued;

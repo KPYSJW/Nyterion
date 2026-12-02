@@ -1,0 +1,34 @@
+{
+  "tool": "built-in image_gen",
+  "sources": [
+    {
+      "name": "moss_boulder",
+      "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-21d4e0fd-4b9d-4156-8b66-b49f61fa42e1.png"
+    },
+    {
+      "name": "hollow_heartwood",
+      "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-07231bfa-043f-4b65-9fae-311747f6351c.png"
+    },
+    {
+      "name": "thorn_bloom",
+      "source": "C:/Users/rkswl/.codex/generated_images/01a1cec7-a815-7cd3-8620-13ad78c1c675/exec-e782d662-c513-4ac8-a3b1-91358f7a6371.png"
+    }
+  ],
+  "prompts": {
+    "tool": "built-in image_gen",
+    "items": [
+      {
+        "name": "hollow_heartwood",
+        "prompt": "Careful professional PIXEL-ART CLEANUP of reference ONE, using reference TWO only as the desired pixel-art finish. Preserve all of reference ONE's good structural drawing, depth and visual quality. Subject: the hollow forked dead tree, moss tufts, thick twisted roots and stone footing; keep the carved depth of the hollow and bark ridges. The user likes the current detailed design but wants the deliberate chunky hand-pixelled finish of the boulder in reference TWO. They rejected drastic pixelation, flat simplified icons, square green stickers and deleted structure. DO NOT crudely downsample the image. DO NOT reduce to 3 colors. DO NOT turn it into a flat or blobby cartoon. Keep 5-6 well-separated mauve/wood/shell shades, 3 greens, deep plum outline, coherent top-left highlights. Preserve inner edges, occlusion shadows, material planes and gracefully formed hooks/branches. Re-draw the forms with carefully designed, moderately chunky pixel clusters: intentional stepped contours, broad flat color areas, localized small highlights, crisp clean boundaries instead of many fuzzy tiny color transitions. Match the crafted pixel-art quality of reference TWO. The effect should be a skilled pixel artist cleaning and clustering the SAME drawing, not a resolution filter. Output a SINGLE sprite of this same approved object, frame-1 idle pose, transparent background, complete object with margins, same top-down view. No sprite sheet, no scenery, no text, no gradient rendering, no antialiasing, no edge noise. Retain attractive dimensional form and the original object's proportions. This single sprite is for reviewing the cleaned art before producing animation frames."
+      },
+      {
+        "name": "thorn_bloom",
+        "prompt": "Careful professional PIXEL-ART CLEANUP of reference ONE, using reference TWO only as the desired pixel-art finish. Preserve all of reference ONE's good structural drawing, depth and visual quality. Subject: the tall closed maroon thorn bud, three convex shell sections, narrow green seams, hooked thorns and braided root footing; preserve the shell's rounded volume and layered roots. The user likes the current detailed design but wants the deliberate chunky hand-pixelled finish of the boulder in reference TWO. They rejected drastic pixelation, flat simplified icons, square green stickers and deleted structure. DO NOT crudely downsample the image. DO NOT reduce to 3 colors. DO NOT turn it into a flat or blobby cartoon. Keep 5-6 well-separated mauve/wood/shell shades, 3 greens, deep plum outline, coherent top-left highlights. Preserve inner edges, occlusion shadows, material planes and gracefully formed hooks/branches. Re-draw the forms with carefully designed, moderately chunky pixel clusters: intentional stepped contours, broad flat color areas, localized small highlights, crisp clean boundaries instead of many fuzzy tiny color transitions. Match the crafted pixel-art quality of reference TWO. The effect should be a skilled pixel artist cleaning and clustering the SAME drawing, not a resolution filter. Output a SINGLE sprite of this same approved object, frame-1 idle pose, transparent background, complete object with margins, same top-down view. No sprite sheet, no scenery, no text, no gradient rendering, no antialiasing, no edge noise. Retain attractive dimensional form and the original object's proportions. This single sprite is for reviewing the cleaned art before producing animation frames."
+      }
+    ]
+  },
+  "boulderPrompt": {
+    "tool": "built-in image_gen",
+    "prompt": "Create a single beautifully designed pixel art obstacle sprite for a dark top-down dungeon game. Transparent background. REFERENCE: this gallery shows the existing game's approved pixel coarseness and camera. Match that handcrafted aesthetic, especially the angular stone work of the demon crystal grasp and the simple clear brazier. NEW SUBJECT: an ancient angular BROKEN MONOLITH BOULDER, moss and hooked thorn vine overgrown. Visual design: asymmetrical roughly triangular silhouette, a large dark dusty mauve stone slab cracked diagonally into three interlocking chunky angular masses, one corner sheared away revealing a lighter clean cut plane; broad top plane clearly visible from above, smaller dark front and side planes. It is a low 2-cell-wide ground obstacle, NOT a tall pillar. Rich but restrained silhouette, about 32 pixels wide by 28 pixels tall at native logical scale, with clearly readable stair-step square pixels. Bright muted emerald moss grows as clustered jagged leafy tufts along the upper-left ledge and inside the main crack, one thick dark green thorn vine emerges from behind, curls diagonally around the rock to the lower right and roots at its base; just 3-4 pale sharp thorn pixels. Organic growth must follow and wrap the form, not be disconnected green rectangles pasted on a round stone. A couple of tiny sharp broken stone fragments at the foot give age. Stone 4 deliberate dusty plum/mauve shades, near-black purple outline, moss 3 emerald/olive greens, pale muted thorn accents; top-left light with coherent large flat pixel planes. Craftsmanship of 1990s SNES action-RPG environmental sprites. Do not oversimplify into a featureless blob. No soft shading, no gradients, no grain, no painterly rendering, no realistic texture, no black background, no floor or scenery, no text or UI, no sprite sheet. Enlarge the logical low-res sprite with nearest-neighbor so crisp chunky individual pixel squares are apparent. Camera: Zelda-like three-quarter TOP-DOWN, looking down at roughly 45 degrees; visible rock upper surface takes about half silhouette. Center the complete single sprite with transparent margin."
+  }
+}

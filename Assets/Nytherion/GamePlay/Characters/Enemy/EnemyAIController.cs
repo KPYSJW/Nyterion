@@ -51,6 +51,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private IEnemyCombatBehavior combatBehavior;
 
         private bool movementAllowed = true;
+        private EnemyMovementLock movementLock;
+        private bool CanMove
+        {
+            get
+            {
+                if (movementLock == null) movementLock = GetComponent<EnemyMovementLock>();
+                return movementAllowed && (movementLock == null || !movementLock.IsLocked);
+            }
+        }
         private bool isUpdatingState;
         private bool hasPendingDestination;
         private Vector3 pendingDestination;
@@ -124,7 +133,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 isUpdatingState = false;
             }
 
-            if (hasPendingDestination && movementAllowed)
+            if (hasPendingDestination && CanMove)
                 movementBehavior?.MoveTowards(pendingDestination);
             hasPendingDestination = false;
             UpdateDirection();
@@ -132,6 +141,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void RequestMovement(Vector3 destination)
         {
+            if (!CanMove) return;
             if (isUpdatingState)
             {
                 pendingDestination = destination;
@@ -166,7 +176,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         }
         public bool TryMoveToForcedDestination()
         {
-            if (!movementAllowed || !hasForcedDestination || movementBehavior == null)
+            if (!CanMove || !hasForcedDestination || movementBehavior == null)
                 return false;
 
             RequestMovement(forcedDestination);
@@ -218,7 +228,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void MoveTowardsPlayer()
         {
-            if (!movementAllowed) return;
+            if (!CanMove) return;
             if (movementBehavior == null) return;
             if (!hasForcedDestination && CurrentTarget == null) return;
 
@@ -231,7 +241,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void MoveToTarget(Vector2 targetPosition)
         {
-            if (!movementAllowed) return;
+            if (!CanMove) return;
             if (movementBehavior == null) return;
 
             RequestMovement(targetPosition);
@@ -245,7 +255,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void MoveInDirection(Vector2 direction, float distance = 1.5f)
         {
-            if (!movementAllowed || movementBehavior == null) return;
+            if (!CanMove || movementBehavior == null) return;
 
             if (direction.sqrMagnitude < 0.001f)
             {
@@ -647,7 +657,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void MoveAwayFromPlayer(float retreatDistance = 4f)
         {
-            if (!movementAllowed) return;
+            if (!CanMove) return;
             if (CurrentTarget == null || movementBehavior == null) return;
 
             Vector2 direction = ((Vector2)transform.position - (Vector2)CurrentTarget.position).normalized;

@@ -25,6 +25,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Min(0.1f)] public float shatterRadius = 2.5f;
         [Min(1)] public int maxShatterTargets = 3;
 
+        [Header("냉기 소모 연출")]
+        public FrostShatterVFX shatterEffectPrefab;
+
         [Header("파편 연출")]
         public Texture2D shardTexture;
         public IceShotSkillData shardHitEffect;
@@ -51,7 +54,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                 ShatterRadius = shatterRadius,
                 MaxShatterTargets = maxShatterTargets,
                 ShardTexture = shardTexture,
-                ShardHitEffect = shardHitEffect
+                ShardHitEffect = shardHitEffect,
+                ShatterEffectPrefab = shatterEffectPrefab
             });
         }
 
@@ -77,6 +81,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         public int MaxShatterTargets;
         public Texture2D ShardTexture;
         public IceShotSkillData ShardHitEffect;
+        public FrostShatterVFX ShatterEffectPrefab;
     }
 
     public sealed class FrostSetBonusRuntime : MonoBehaviour
@@ -88,6 +93,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         private EventManager eventManager;
         private Texture2D shardTexture;
         private IceShotSkillData shardHitEffect;
+        private FrostShatterVFX shatterEffectPrefab;
         private readonly Dictionary<Texture2D, Sprite[]> shardFrameCache = new Dictionary<Texture2D, Sprite[]>();
         private readonly List<SpriteRenderer> shardVisuals = new List<SpriteRenderer>();
 
@@ -144,6 +150,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             MaxShatterTargets = 0;
             shardTexture = null;
             shardHitEffect = null;
+            shatterEffectPrefab = null;
 
             foreach (FrostSetBonusValues bonus in bonuses.Values)
             {
@@ -153,6 +160,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                 ShatterDamageRatio = Mathf.Max(ShatterDamageRatio, bonus.ShatterDamageRatio);
                 ShatterRadius = Mathf.Max(ShatterRadius, bonus.ShatterRadius);
                 MaxShatterTargets = Mathf.Max(MaxShatterTargets, bonus.MaxShatterTargets);
+                if (bonus.EnableShatter && bonus.ShatterEffectPrefab != null)
+                    shatterEffectPrefab = bonus.ShatterEffectPrefab;
                 if (bonus.EnableShatter && bonus.ShardTexture != null && bonus.ShardHitEffect != null)
                 {
                     shardTexture = bonus.ShardTexture;
@@ -180,12 +189,24 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             if (!triggerShatter) return;
             Vector3 center = eventData.Target.transform.position;
+            PlayShatterVisual(eventData.Target);
             eventData.Target.TakeDamage(eventData.DamageAmount * Mathf.Max(0f, ShatterDamageRatio), true);
             if (playerManager != null &&
                 playerManager.TryGetComponent(out IceSplinterRuntime iceSplinter))
             {
                 iceSplinter.Fire(center, eventData.Target, eventData.DamageAmount * iceSplinter.ShardDamageRatio, 3, 8f);
             }
+        }
+
+        private void PlayShatterVisual(EnemyBase target)
+        {
+            if (shatterEffectPrefab == null || target.BodyRenderer == null) return;
+            ObjectPoolManager pool = playerManager != null ? playerManager.ObjectPool : null;
+            GameObject instance = pool != null
+                ? pool.SpawnFromPool(shatterEffectPrefab.gameObject, target.transform.position, Quaternion.identity, 2)
+                : Instantiate(shatterEffectPrefab.gameObject, target.transform.position, Quaternion.identity);
+            if (instance != null && instance.TryGetComponent(out FrostShatterVFX effect))
+                effect.Play(pool, target);
         }
 
         private void DamageNearbyEnemies(

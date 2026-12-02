@@ -29,6 +29,7 @@ namespace Nytherion.UI.RelicBoard
         private CanvasGroup canvasGroup;
         private RectTransform rectTransform;
         [SerializeField] private TextMeshProUGUI levelText;
+        private RectTransform levelBadge;
         private bool isDragging = false;
         
         private InputManager inputManager;
@@ -82,6 +83,7 @@ namespace Nytherion.UI.RelicBoard
         private void OnDisable()
         {
             CancelDrag();
+            relicTooltip?.ClearEffectPreview(this);
             if (inputManager != null)
             {
                 inputManager.onRelicRotate -= HandleRotation;
@@ -127,6 +129,8 @@ namespace Nytherion.UI.RelicBoard
             if (blockData == null || relicManager == null || relicGridUI == null || relicGridUI.rootCanvas == null) return;
 
             isDragging = true;
+            if (levelBadge != null) levelBadge.gameObject.SetActive(false);
+            relicTooltip?.SetEffectPreview(blockData, this, true, isPlaced);
             uiAudioManager?.RequestUISound(UISoundType.Pickup);
 
             if (isPlaced)
@@ -177,6 +181,7 @@ namespace Nytherion.UI.RelicBoard
         {
             if (!isDragging) return;
             isDragging = false;
+            relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
             relicGridUI?.ClearPreview();
             relicManager?.EndDrag(null);
@@ -188,6 +193,7 @@ namespace Nytherion.UI.RelicBoard
             if (eventData.button != PointerEventData.InputButton.Left || !isDragging) return;
 
             isDragging = false;
+            relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
 
             if (relicGridUI != null)
@@ -273,11 +279,62 @@ namespace Nytherion.UI.RelicBoard
                 }
             }
 
-            if (levelText != null)
-            {
-                levelText.gameObject.SetActive(false);
-            }
             UpdateMissingIcon(iconSize);
+            UpdateLevelBadge();
+        }
+
+        private void UpdateLevelBadge()
+        {
+            bool visible = isPlaced && !isDragging && blockData != null && blockData.SourceData != null;
+            if (!visible)
+            {
+                if (levelBadge != null) levelBadge.gameObject.SetActive(false);
+                if (levelText != null) levelText.gameObject.SetActive(false);
+                return;
+            }
+
+            if (levelBadge == null)
+            {
+                // 기존 프리팹의 폰트를 유지하고 장착 슬롯 안에만 배지를 표시한다.
+                GameObject badgeObject = new GameObject("LevelBadge", typeof(RectTransform), typeof(Image));
+                badgeObject.layer = gameObject.layer;
+                levelBadge = badgeObject.GetComponent<RectTransform>();
+                levelBadge.SetParent(transform, false);
+                levelBadge.anchorMin = levelBadge.anchorMax = new Vector2(1f, 0f);
+                levelBadge.pivot = new Vector2(1f, 0f);
+                levelBadge.anchoredPosition = new Vector2(-4f, 4f);
+                levelBadge.sizeDelta = new Vector2(58f, 24f);
+                Image background = badgeObject.GetComponent<Image>();
+                background.color = new Color(0.06f, 0.07f, 0.1f, 0.92f);
+                background.raycastTarget = false;
+
+                if (levelText == null)
+                {
+                    GameObject textObject = new GameObject("LevelText", typeof(RectTransform), typeof(TextMeshProUGUI));
+                    textObject.layer = gameObject.layer;
+                    levelText = textObject.GetComponent<TextMeshProUGUI>();
+                    levelText.font = TMP_Settings.defaultFontAsset;
+                }
+                RectTransform textRect = levelText.rectTransform;
+                textRect.SetParent(levelBadge, false);
+                textRect.anchorMin = Vector2.zero;
+                textRect.anchorMax = Vector2.one;
+                textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+                levelText.fontSize = 18f;
+                levelText.enableAutoSizing = false;
+                levelText.enableWordWrapping = false;
+                levelText.alignment = TextAlignmentOptions.Center;
+                levelText.raycastTarget = false;
+            }
+
+            bool disabled = blockData.SourceData.isDisabled;
+            levelText.text = disabled ? "봉인" : $"Lv.{blockData.Level}";
+            levelText.color = disabled ? new Color(0.85f, 0.65f, 1f) :
+                blockData.Level > blockData.BaseLevel ? new Color(0.45f, 1f, 0.6f) :
+                blockData.Level < blockData.BaseLevel ? new Color(1f, 0.45f, 0.4f) : Color.white;
+            levelText.gameObject.SetActive(true);
+            levelBadge.SetAsLastSibling();
+            levelBadge.gameObject.SetActive(true);
         }
 
         private void UpdateMissingIcon(float size)
@@ -320,7 +377,8 @@ namespace Nytherion.UI.RelicBoard
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (isDragging || relicTooltip == null || blockData == null || relicManager == null) return;
+            if (isDragging || relicTooltip == null || relicTooltip.IsDraggingEffectPreview ||
+                blockData == null || relicManager == null) return;
 
             RelicBlock liveBlockData = null;
 
@@ -336,10 +394,14 @@ namespace Nytherion.UI.RelicBoard
             if (liveBlockData != null)
             {
                 relicTooltip.Show(liveBlockData);
+                if (!isPlaced && !isDismantleStaged)
+                    relicTooltip.SetEffectPreview(liveBlockData, this, false);
             }
         }
         public void OnPointerExit(PointerEventData eventData)
         {
+            if (isDragging) return;
+            relicTooltip?.ClearEffectPreview(this);
             if (relicTooltip != null)
             {
                 relicTooltip.Hide();

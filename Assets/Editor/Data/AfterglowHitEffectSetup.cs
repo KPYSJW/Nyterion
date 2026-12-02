@@ -137,7 +137,6 @@ namespace Nytherion.Editor
             {
                 var collision = root.GetComponent<CollisionObject>();
                 collision.hitEffectPrefab = prefab;
-                Require(!collision.playHitEffectOnWall, "적 충돌 시 재생");
                 var multiHit = root.GetComponent<SlowMultiHitModifier>();
                 Require(multiHit != null, "기존 반복 피해 유지");
                 multiHit.playHitEffectOnTick = true;

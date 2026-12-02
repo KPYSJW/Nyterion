@@ -42,6 +42,10 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Header("Skill Icon")]
         public Sprite icon;
 
+        [Tooltip("지속 버프 표시용 아이콘입니다. 비어 있으면 스킬 아이콘을 사용합니다.")]
+        public Sprite buffIcon;
+        public Sprite BuffIcon => buffIcon != null ? buffIcon : icon;
+
         [Header("Skill Prefab")]
         public GameObject skillPrefab;
 
