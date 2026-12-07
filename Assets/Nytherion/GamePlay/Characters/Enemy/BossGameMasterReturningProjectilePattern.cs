@@ -23,7 +23,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         [SerializeField] private Vector2 upgradedOriginOffset = new Vector2(0.9f, 2.1f);
         [SerializeField] private LayerMask wallLayers = (1 << 9) | (1 << 11);
         [Header("Visuals / 이미지")]
-        [Tooltip("0~4: 출발 및 역재생 정지, 5번 이후: 이동 루프")]
+        [Tooltip("전체 프레임을 순서대로 반복 재생합니다. 이동 단계와 무관하게 재생됩니다.")]
         [SerializeField] private Sprite[] projectileFrames;
         [SerializeField] private Material projectileMaterial;
 
@@ -43,7 +43,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             Cache();
             if (!isActiveAndEnabled || owner == null || owner.isDead || owner.IsUpgrading ||
                 ai == null || ai.CurrentTarget == null || projectileMaterial == null ||
-                projectileFrames == null || projectileFrames.Length <= 5) return false;
+                projectileFrames == null || projectileFrames.Length == 0) return false;
             foreach (Sprite frame in projectileFrames) if (frame == null) return false;
             return true;
         }

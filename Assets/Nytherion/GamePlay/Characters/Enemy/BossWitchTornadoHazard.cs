@@ -9,9 +9,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
     public sealed class BossWitchTornadoHazard : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer tornadoVisual;
-        [SerializeField] private Material warningMaterial;
-        [SerializeField, Min(0.1f)] private float hitRadius = 0.75f;
-        [Tooltip("이미지 크기만 조절합니다. 판정 반경과 예고 원에는 영향을 주지 않습니다.")]
+        [Tooltip("토네이도 배치 간격 계산에 사용하는 반경입니다. 피해 판정은 고정 사다리꼴을 사용합니다.")]
+        [SerializeField, Min(0.1f)] private float hitRadius = 1.55f;
+        [Header("Fixed Trapezoid Hit Area")]
+        [SerializeField, Min(0.1f)] private float hitBottomWidth = 1.1f;
+        [SerializeField, Min(0.1f)] private float hitTopWidth = 2.5f;
+        [SerializeField, Min(0.1f)] private float hitHeight = 2.6f;
+        [SerializeField] private float hitBottomOffset = 0.1f;
+        [Tooltip("이미지와 사다리꼴 피해 판정 크기를 함께 조절합니다.")]
         [SerializeField, Min(0.01f)] private float visualScale = 1f;
         [SerializeField, Min(1f)] private float framesPerSecond = 14f;
         [SerializeField] private Sprite[] spawnSprites;
@@ -21,13 +26,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private readonly BossWitchTornadoTimeline timeline = new BossWitchTornadoTimeline();
         private readonly Collider2D[] hits = new Collider2D[64];
         private readonly HashSet<int> damagedTargets = new HashSet<int>();
-        private MaterialPropertyBlock fillProperties;
+        private PolygonCollider2D hitArea;
+        private LineRenderer warningRing;
         private EnemyBase owner;
         private float damage;
         private bool initialized;
-        private LineRenderer ring;
-        private MeshRenderer fill;
-        private Mesh warningMesh;
         public float Radius => hitRadius;
 
         public void Initialize(EnemyBase source, float radius, float warningDuration,
@@ -48,7 +51,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     tornadoVisual.sortingOrder = body.sortingOrder + 1;
                 }
             }
-            BuildWarning();
+            BuildHitArea();
+            BuildWarningRing();
             initialized = true;
             UpdateVisuals();
         }
@@ -68,13 +72,24 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void FixedUpdate()
         {
-            if (!initialized) return;
+            if (!initialized || hitArea == null) return;
             if (!OwnerAlive) { Cancel(); return; }
             if (!timeline.TryDamageTick(Time.time)) return;
             ContactFilter2D filter = new ContactFilter2D();
             filter.SetLayerMask(Physics2D.AllLayers);
             filter.useTriggers = true;
-            int count = Physics2D.OverlapCircle(transform.position, hitRadius, filter, hits);
+            // Query only during damage ticks so the shape cannot generate trigger events.
+            hitArea.enabled = true;
+            int count;
+            try
+            {
+                Physics2D.SyncTransforms();
+                count = hitArea.OverlapCollider(filter, hits);
+            }
+            finally
+            {
+                hitArea.enabled = false;
+            }
             damagedTargets.Clear();
             for (int i = 0; i < count; i++)
             {
@@ -95,20 +110,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
             BossWitchTornadoTimeline.Phase phase = timeline.GetPhase(Time.time);
             bool warning = phase == BossWitchTornadoTimeline.Phase.Warning;
             bool active = phase == BossWitchTornadoTimeline.Phase.Active;
-            if (ring != null)
-            {
-                ring.enabled = warning || active;
-                ring.startColor = ring.endColor = warning ? new Color(1f, 0.2f, 0.05f, 0.95f) :
-                    new Color(1f, 0.45f, 0.05f, 0.65f);
-            }
-            if (fill != null)
-            {
-                fill.enabled = warning || active;
-                fillProperties.SetColor("_Color", new Color(1f, 0.2f, 0.02f, warning ? 0.18f : 0.1f));
-                fill.SetPropertyBlock(fillProperties);
-            }
+            if (warningRing != null) warningRing.enabled = warning;
             if (tornadoVisual == null) return;
-            // Keep only the ground warning visible; play the entire growth sequence after it ends.
+            // Preserve the preparation delay before playing the full growth sequence.
             if (warning || phase == BossWitchTornadoTimeline.Phase.Pending)
             {
                 tornadoVisual.enabled = false;
@@ -133,82 +137,75 @@ namespace Nytherion.GamePlay.Characters.Enemy
             tornadoVisual.sprite = sprites[loop ? index % sprites.Length : Mathf.Min(index, sprites.Length - 1)];
         }
 
-        private void BuildWarning()
+        private Vector2[] GetHitOutline()
         {
+            float bottomHalfWidth = Mathf.Max(0.1f, hitBottomWidth) * 0.5f;
+            float topHalfWidth = Mathf.Max(0.1f, hitTopWidth) * 0.5f;
+            float top = hitBottomOffset + Mathf.Max(0.1f, hitHeight);
+            return new[]
+            {
+                new Vector2(-bottomHalfWidth, hitBottomOffset),
+                new Vector2(bottomHalfWidth, hitBottomOffset),
+                new Vector2(topHalfWidth, top),
+                new Vector2(-topHalfWidth, top)
+            };
+        }
+
+        private void BuildHitArea()
+        {
+            if (tornadoVisual == null) return;
+            hitArea = tornadoVisual.gameObject.AddComponent<PolygonCollider2D>();
+            hitArea.enabled = false;
+            hitArea.isTrigger = true;
+            hitArea.pathCount = 1;
+            hitArea.SetPath(0, GetHitOutline());
+        }
+
+        private void BuildWarningRing()
+        {
+            if (tornadoVisual == null) return;
             const int segments = 64;
-            GameObject warningObject = new GameObject("Tornado Ground Warning");
-            warningObject.transform.SetParent(transform, false);
-            MeshFilter meshFilter = warningObject.AddComponent<MeshFilter>();
-            fill = warningObject.AddComponent<MeshRenderer>();
-            fill.sharedMaterial = warningMaterial;
-            fillProperties = new MaterialPropertyBlock();
-            GameObject ringObject = new GameObject("Tornado Warning Ring");
-            ringObject.transform.SetParent(transform, false);
-            ring = ringObject.AddComponent<LineRenderer>();
-            ring.sharedMaterial = warningMaterial;
-            ring.useWorldSpace = true;
-            ring.loop = true;
-            ring.widthMultiplier = 0.04f;
-            ring.positionCount = segments;
-            int sortingLayer = tornadoVisual != null ? tornadoVisual.sortingLayerID : 0;
-            int sortingOrder = tornadoVisual != null ? tornadoVisual.sortingOrder - 3 : -2;
-            fill.sortingLayerID = ring.sortingLayerID = sortingLayer;
-            fill.sortingOrder = sortingOrder;
-            ring.sortingOrder = sortingOrder + 1;
-            Vector3[] vertices = new Vector3[segments + 1];
-            Vector2[] uv = new Vector2[vertices.Length];
-            Color[] colors = new Color[vertices.Length];
-            int[] triangles = new int[segments * 3];
-            colors[0] = Color.white;
+            GameObject ringObject = new GameObject("Tornado Base Warning");
+            ringObject.transform.SetParent(tornadoVisual.transform, false);
+            warningRing = ringObject.AddComponent<LineRenderer>();
+            warningRing.enabled = false;
+            warningRing.sharedMaterial = tornadoVisual.sharedMaterial;
+            warningRing.useWorldSpace = false;
+            warningRing.loop = true;
+            warningRing.widthMultiplier = 0.04f;
+            warningRing.startColor = warningRing.endColor = new Color(1f, 0.2f, 0.05f, 0.95f);
+            warningRing.sortingLayerID = tornadoVisual.sortingLayerID;
+            warningRing.sortingOrder = tornadoVisual.sortingOrder - 1;
+            warningRing.positionCount = segments;
+            // Match the base width and inherit the visual's scale; this is not the damage shape.
+            float radius = Mathf.Max(0.1f, hitBottomWidth) * 0.5f;
             for (int i = 0; i < segments; i++)
             {
                 float angle = i * Mathf.PI * 2f / segments;
-                Vector3 point = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * hitRadius;
-                vertices[i + 1] = point;
-                colors[i + 1] = Color.white;
-                ring.SetPosition(i, transform.position + point);
-                triangles[i * 3] = 0;
-                triangles[i * 3 + 1] = i + 1;
-                triangles[i * 3 + 2] = (i + 1) % segments + 1;
+                warningRing.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius);
             }
-            warningMesh = new Mesh { name = "Witch Tornado Warning" };
-            warningMesh.vertices = vertices;
-            warningMesh.uv = uv;
-            warningMesh.colors = colors;
-            warningMesh.triangles = triangles;
-            warningMesh.RecalculateBounds();
-            meshFilter.sharedMesh = warningMesh;
         }
 
         public void Cancel()
         {
             initialized = false;
             if (tornadoVisual != null) tornadoVisual.enabled = false;
-            if (ring != null) ring.enabled = false;
-            if (fill != null) fill.enabled = false;
+            if (hitArea != null) hitArea.enabled = false;
+            if (warningRing != null) warningRing.enabled = false;
             Destroy(gameObject);
-        }
-
-        private void OnDestroy()
-        {
-            if (warningMesh != null) Destroy(warningMesh);
         }
 
         private void OnDrawGizmosSelected()
         {
+            if (tornadoVisual == null) return;
             Color previous = Gizmos.color;
             Matrix4x4 previousMatrix = Gizmos.matrix;
-            Gizmos.matrix = Matrix4x4.identity;
+            Gizmos.matrix = tornadoVisual.transform.localToWorldMatrix *
+                Matrix4x4.Scale(Vector3.one * (initialized ? 1f : visualScale));
             Gizmos.color = Color.red;
-            Vector3 center = transform.position;
-            Vector3 last = center + Vector3.right * hitRadius;
-            for (int i = 1; i <= 64; i++)
-            {
-                float angle = i * Mathf.PI * 2f / 64;
-                Vector3 next = center + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * hitRadius;
-                Gizmos.DrawLine(last, next);
-                last = next;
-            }
+            Vector2[] outline = GetHitOutline();
+            for (int i = 0; i < outline.Length; i++)
+                Gizmos.DrawLine(outline[i], outline[(i + 1) % outline.Length]);
             Gizmos.color = previous;
             Gizmos.matrix = previousMatrix;
         }

@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using Nytherion.Core.Interfaces;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Skills;
@@ -6,13 +8,12 @@ using UnityEngine;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
-    public sealed class BossWitchIcePillarHazard : MonoBehaviour
+    public sealed class BossWitchIcePillarHazard : MonoBehaviour, IDamageable
     {
         [SerializeField] private SpriteRenderer pillarVisual;
         [SerializeField] private Material warningMaterial;
         [SerializeField, Min(1f)] private float framesPerSecond = 14f;
         [SerializeField, Min(0.1f)] private float hitRadius = 0.85f;
-        [SerializeField, Min(0.1f)] private float blockingRadius = 0.65f;
         [SerializeField, Min(0.01f)] private float visualScale = 0.75f;
         [Header("Rise Knockback")]
         [SerializeField, Min(0f)] private float knockbackSpeed = 10f;
@@ -21,6 +22,27 @@ namespace Nytherion.GamePlay.Characters.Enemy
         [SerializeField] private Sprite standingSprite;
         [SerializeField] private Sprite[] breakSprites;
 
+        [Header("Player Attacks")]
+        [SerializeField, Min(1)] private int hitsToBreak = 3;
+        [Tooltip("피격과 이동 차단에 함께 사용하는 고정 모양입니다. 이미지와 같은 배율로 확대됩니다.")]
+        [SerializeField] private Vector2[] attackHitOutline =
+        {
+            new Vector2(-0.9f, 0.15f),
+            new Vector2(0.85f, 0.23f),
+            new Vector2(0.73f, 2.42f),
+            new Vector2(0.46f, 2.15f),
+            new Vector2(-0.38f, 1f)
+        };
+        [Header("Hit Flash")]
+        [SerializeField] private Color hitColor = Color.red;
+        [SerializeField, Min(0f)] private float hitFlashDuration = 0.08f;
+        [SerializeField, Range(0f, 1f)] private float hitFlashStrength = 0.9f;
+        [SerializeField, Min(0f)] private float hitFlashHoldDuration = 0.03f;
+
+        private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor");
+        private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static Material sharedHitFlashMaterial;
+
         private readonly BossWitchTornadoTimeline timeline = new BossWitchTornadoTimeline();
         private readonly Collider2D[] hits = new Collider2D[64];
         private readonly HashSet<int> damaged = new HashSet<int>();
@@ -28,23 +50,58 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private float damage;
         private bool initialized;
         private bool rose;
-        private CircleCollider2D solid;
+        private bool breaking;
+        private float brokenAt;
+        private PolygonCollider2D solid;
+        private PolygonCollider2D attackHitbox;
         private LineRenderer warning;
+        private Coroutine hitFlashCoroutine;
+        private MaterialPropertyBlock hitFlashProperties;
+        private Material materialBeforeHitFlash;
+        private Color originalColor;
+        private Color flashColorBeforeHit;
+        private float flashAmountBeforeHit;
+        private bool hitFlashMaterialApplied;
+
+        public int RemainingHits { get; private set; }
+        public bool IsAttackHitbox(Collider2D collider) => collider == attackHitbox;
+        public bool CanTakeHit => initialized && !breaking && OwnerAlive &&
+            timeline.GetPhase(Time.time) == BossWitchTornadoTimeline.Phase.Active;
+        private float BreakDuration => breakSprites != null ? breakSprites.Length / framesPerSecond : 0f;
 
         public void Initialize(EnemyBase source, float warningSeconds, float duration,
             float damageRadius, float obstacleRadius, float damageAmount, float warningDelay = 0f,
             int sortingOrderOffset = 1)
         {
             owner = source;
+            RemainingHits = Mathf.Max(1, hitsToBreak);
+            breaking = false;
+            rose = false;
+            originalColor = pillarVisual.color;
+            hitFlashProperties = new MaterialPropertyBlock();
             hitRadius = Mathf.Max(0.1f, damageRadius);
-            blockingRadius = Mathf.Max(0.1f, obstacleRadius);
             damage = Mathf.Max(0f, damageAmount);
             timeline.Start(Time.time + Mathf.Max(0f, warningDelay), warningSeconds, duration,
                 breakSprites != null ? breakSprites.Length / framesPerSecond : 0f, 1f);
-            solid = gameObject.AddComponent<CircleCollider2D>();
-            solid.radius = blockingRadius;
+            // Keep the spawn signature compatible; obstacleRadius is now only used by pattern placement.
+            GameObject blockerObject = new GameObject("Ice Pillar Blocker");
+            blockerObject.transform.SetParent(pillarVisual.transform, false);
+            blockerObject.layer = gameObject.layer;
+            solid = blockerObject.AddComponent<PolygonCollider2D>();
             solid.isTrigger = false;
             solid.enabled = false;
+            solid.pathCount = 1;
+            solid.SetPath(0, attackHitOutline);
+            // The solid remains PlayerOnlyObstacle; only player attacks target the Enemy-layer trigger.
+            GameObject hitboxObject = new GameObject("Ice Pillar Hitbox");
+            hitboxObject.transform.SetParent(pillarVisual.transform, false);
+            hitboxObject.layer = LayerMask.NameToLayer("Enemy");
+            hitboxObject.tag = "Enemy";
+            attackHitbox = hitboxObject.AddComponent<PolygonCollider2D>();
+            attackHitbox.isTrigger = true;
+            attackHitbox.enabled = false;
+            attackHitbox.pathCount = 1;
+            attackHitbox.SetPath(0, attackHitOutline);
             // PlayerOnlyObstacle collides with the player body, without carving enemy navigation.
             pillarVisual.transform.localScale = Vector3.one * visualScale;
             SpriteRenderer body = owner.GetComponent<SpriteRenderer>();
@@ -78,7 +135,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void Update()
         {
             if (!initialized) return;
-            if (!OwnerAlive || timeline.GetPhase(Time.time) == BossWitchTornadoTimeline.Phase.Finished)
+            bool finished = breaking ? Time.time >= brokenAt + BreakDuration :
+                timeline.GetPhase(Time.time) == BossWitchTornadoTimeline.Phase.Finished;
+            if (!OwnerAlive || finished)
             { Cancel(); return; }
             UpdateVisuals();
         }
@@ -87,7 +146,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             if (!initialized) return;
             if (!OwnerAlive) { Cancel(); return; }
-            if (timeline.GetPhase(Time.time) != BossWitchTornadoTimeline.Phase.Active)
+            if (!CanTakeHit)
             { DisableBlocker(); return; }
             if (!rose)
             {
@@ -95,6 +154,20 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 ApplyRiseDamage();
             }
             EnableBlocker();
+            attackHitbox.enabled = true;
+        }
+
+        public void TakeDamage(float damageAmount, bool isChain = false)
+        {
+            if (damageAmount <= 0f || !CanTakeHit) return;
+            RemainingHits = Mathf.Max(0, RemainingHits - 1);
+            PlayHitFlash();
+            if (RemainingHits > 0) return;
+
+            breaking = true;
+            brokenAt = Time.time;
+            DisableBlocker();
+            UpdateVisuals();
         }
 
         private int Overlaps(float radius)
@@ -145,10 +218,18 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void DisableBlocker()
         {
             if (solid != null) solid.enabled = false;
+            if (attackHitbox != null) attackHitbox.enabled = false;
         }
 
         private void UpdateVisuals()
         {
+            if (breaking)
+            {
+                warning.enabled = false;
+                pillarVisual.enabled = true;
+                ShowBreakFrame(Time.time - brokenAt);
+                return;
+            }
             BossWitchTornadoTimeline.Phase phase = timeline.GetPhase(Time.time);
             bool warningPhase = phase == BossWitchTornadoTimeline.Phase.Warning;
             warning.enabled = warningPhase;
@@ -163,14 +244,96 @@ namespace Nytherion.GamePlay.Characters.Enemy
             else
             {
                 DisableBlocker();
-                int frame = Mathf.Max(0, Mathf.FloorToInt((Time.time - timeline.ExpiresAt) * framesPerSecond));
-                if (breakSprites != null && breakSprites.Length > 0)
-                    pillarVisual.sprite = breakSprites[Mathf.Min(frame, breakSprites.Length - 1)];
+                ShowBreakFrame(Time.time - timeline.ExpiresAt);
             }
+        }
+
+        private void ShowBreakFrame(float elapsed)
+        {
+            int frame = Mathf.Max(0, Mathf.FloorToInt(elapsed * framesPerSecond));
+            if (breakSprites != null && breakSprites.Length > 0)
+                pillarVisual.sprite = breakSprites[Mathf.Min(frame, breakSprites.Length - 1)];
+        }
+
+        private void PlayHitFlash()
+        {
+            StopHitFlash();
+            hitFlashCoroutine = StartCoroutine(HitFlashRoutine());
+        }
+
+        private IEnumerator HitFlashRoutine()
+        {
+            Shader shader = Shader.Find("Custom/SpriteFlash");
+            if (shader != null)
+            {
+                if (sharedHitFlashMaterial == null || sharedHitFlashMaterial.shader != shader)
+                    sharedHitFlashMaterial = new Material(shader)
+                    {
+                        name = "Shared Ice Pillar Hit Flash",
+                        hideFlags = HideFlags.HideAndDontSave
+                    };
+                materialBeforeHitFlash = pillarVisual.sharedMaterial;
+                pillarVisual.GetPropertyBlock(hitFlashProperties);
+                flashColorBeforeHit = hitFlashProperties.GetColor(FlashColorId);
+                flashAmountBeforeHit = hitFlashProperties.GetFloat(FlashAmountId);
+                pillarVisual.sharedMaterial = sharedHitFlashMaterial;
+                hitFlashMaterialApplied = true;
+            }
+
+            float duration = Mathf.Max(0f, hitFlashDuration);
+            float hold = Mathf.Min(duration, Mathf.Max(0f, hitFlashHoldDuration));
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                float progress = elapsed <= hold ? 0f : (elapsed - hold) / Mathf.Max(0.0001f, duration - hold);
+                float amount = Mathf.Clamp01(hitFlashStrength) * (1f - Mathf.SmoothStep(0f, 1f, progress));
+                if (hitFlashMaterialApplied)
+                {
+                    // Preserve animation texture changes while updating only the flash properties.
+                    pillarVisual.GetPropertyBlock(hitFlashProperties);
+                    hitFlashProperties.SetColor(FlashColorId, hitColor);
+                    hitFlashProperties.SetFloat(FlashAmountId, amount);
+                    pillarVisual.SetPropertyBlock(hitFlashProperties);
+                }
+                else
+                {
+                    Color tint = Color.Lerp(originalColor, hitColor, amount);
+                    tint.a = originalColor.a;
+                    pillarVisual.color = tint;
+                }
+                yield return null;
+                elapsed += Time.deltaTime;
+            }
+            RestoreHitFlash();
+            hitFlashCoroutine = null;
+        }
+
+        private void StopHitFlash()
+        {
+            if (hitFlashCoroutine != null) StopCoroutine(hitFlashCoroutine);
+            hitFlashCoroutine = null;
+            RestoreHitFlash();
+        }
+
+        private void RestoreHitFlash()
+        {
+            if (pillarVisual == null) return;
+            if (hitFlashMaterialApplied)
+            {
+                pillarVisual.sharedMaterial = materialBeforeHitFlash;
+                pillarVisual.GetPropertyBlock(hitFlashProperties);
+                hitFlashProperties.SetColor(FlashColorId, flashColorBeforeHit);
+                hitFlashProperties.SetFloat(FlashAmountId, flashAmountBeforeHit);
+                pillarVisual.SetPropertyBlock(hitFlashProperties);
+                materialBeforeHitFlash = null;
+                hitFlashMaterialApplied = false;
+            }
+            if (initialized) pillarVisual.color = originalColor;
         }
 
         public void Cancel()
         {
+            StopHitFlash();
             initialized = false;
             DisableBlocker();
             if (warning != null) warning.enabled = false;
@@ -178,24 +341,35 @@ namespace Nytherion.GamePlay.Characters.Enemy
             Destroy(gameObject);
         }
 
-        private void OnDisable() => DisableBlocker();
+        private void OnDisable()
+        {
+            DisableBlocker();
+            StopHitFlash();
+        }
 
         private void OnDrawGizmosSelected()
         {
             Color color = Gizmos.color;
             Matrix4x4 matrix = Gizmos.matrix;
             Gizmos.matrix = Matrix4x4.identity;
-            foreach (float radius in new[] { hitRadius, blockingRadius })
+            Gizmos.color = Color.red;
+            Vector3 previous = transform.position + Vector3.right * hitRadius;
+            for (int i = 1; i <= 64; i++)
             {
-                Gizmos.color = radius == hitRadius ? Color.red : Color.cyan;
-                Vector3 previous = transform.position + Vector3.right * radius;
-                for (int i = 1; i <= 64; i++)
-                {
-                    float angle = i * Mathf.PI * 2f / 64;
-                    Vector3 next = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
-                    Gizmos.DrawLine(previous, next);
-                    previous = next;
-                }
+                float angle = i * Mathf.PI * 2f / 64;
+                Vector3 next = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * hitRadius;
+                Gizmos.DrawLine(previous, next);
+                previous = next;
+            }
+            if (pillarVisual != null && attackHitOutline != null && attackHitOutline.Length >= 3)
+            {
+                Gizmos.color = Color.green;
+                Transform visual = pillarVisual.transform;
+                Gizmos.matrix = initialized ? visual.localToWorldMatrix :
+                    visual.parent.localToWorldMatrix * Matrix4x4.TRS(
+                        visual.localPosition, visual.localRotation, Vector3.one * visualScale);
+                for (int i = 0; i < attackHitOutline.Length; i++)
+                    Gizmos.DrawLine(attackHitOutline[i], attackHitOutline[(i + 1) % attackHitOutline.Length]);
             }
             Gizmos.color = color;
             Gizmos.matrix = matrix;

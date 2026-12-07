@@ -23,6 +23,7 @@ namespace Nytherion.Core.Managers
 
         private CanvasGroup fadeCanvasGroup;
         private bool isTransitioning = false;
+        public bool IsTransitioning => isTransitioning;
 
         protected override void Awake()
         {

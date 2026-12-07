@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c2145fed0a5294d82373ddbf684387, type: 3}
+  m_Name: Stage3-3
+  m_EditorClassIdentifier: 
+  stageName: '"3-3"'
+  chapterNumber: 3
+  stageNumber: 3
+  isBossStage: 0
+  stageBackground: {fileID: 0}
+  dungeonData: {fileID: 11400000, guid: d4ee6d78706078d4091eba24b4754c06, type: 2}
+  nextStageData: {fileID: 11400000, guid: 66b86c7d2899af841b6d0f39cc7514ed, type: 2}
+  victorySceneName: GameScene

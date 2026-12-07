@@ -8,7 +8,7 @@ using VContainer;
 namespace Nytherion.GamePlay.Dungeon
 {
     /// <summary>
-    /// 포탈 타일과의 상호작용을 처리합니다. 플레이어가 포탈에 닿으면 연결된 다른 포탈로 텔레포트시킵니다.
+    /// 포탈의 표시와 상호작용 이동을 처리합니다. 이동은 상호작용 키로만 실행합니다.
     /// 이 스크립트가 붙는 게임오브젝트에는 반드시 Tilemap과 TilemapCollider2D 컴포넌트가 있어야 합니다.
     /// </summary>
     [RequireComponent(typeof(Tilemap), typeof(TilemapCollider2D))]
@@ -44,11 +44,11 @@ namespace Nytherion.GamePlay.Dungeon
             public SpriteRenderer[] renderers;
             public bool animatePresence;
             public bool requestedVisible;
+            public DungeonPortalEntrance interaction;
         }
 
         private readonly List<VisualEntrance> visualEntrances = new List<VisualEntrance>();
         private bool useVisualCenters;
-        private bool waitForCenterExit;
         private SortingGroup raisedPlayerSortingGroup;
         private int originalPlayerSortingLayer;
         private int originalPlayerSortingOrder;
@@ -57,8 +57,6 @@ namespace Nytherion.GamePlay.Dungeon
         {
             ClearVisualEntrances();
             useVisualCenters = true;
-            // A loaded checkpoint may already be inside a destination portal. Require an entry from outside.
-            waitForCenterExit = true;
         }
 
         public void RegisterVisualEntrance(Vector3Int portalCell, Vector3 floorCenter, GameObject visual = null)
@@ -74,6 +72,16 @@ namespace Nytherion.GamePlay.Dungeon
                     animator.HasState(0, HiddenState) && animator.HasState(0, IdleState)
             };
             visualEntrances.Add(entrance);
+            // Keep interaction independent of the visual's animated scale (Hidden scales it to zero).
+            var target = new GameObject("PortalInteraction");
+            target.transform.SetParent(transform, false);
+            target.transform.position = floorCenter;
+            target.layer = LayerMask.NameToLayer("Interactable");
+            var trigger = target.AddComponent<CircleCollider2D>();
+            trigger.isTrigger = true;
+            trigger.radius = CenterActivationRadius;
+            entrance.interaction = target.AddComponent<DungeonPortalEntrance>();
+            entrance.interaction.Initialize(this, portalCell);
             if (entrance.animatePresence)
             {
                 // Clear the prefab's preview sprite before the first rendered frame.
@@ -91,9 +99,14 @@ namespace Nytherion.GamePlay.Dungeon
         public void ClearVisualEntrances()
         {
             RestorePlayerSorting();
+            foreach (VisualEntrance entrance in visualEntrances)
+            {
+                if (entrance.interaction == null) continue;
+                entrance.interaction.gameObject.SetActive(false);
+                Destroy(entrance.interaction.gameObject);
+            }
             visualEntrances.Clear();
             useVisualCenters = false;
-            waitForCenterExit = false;
         }
 
         private void FixedUpdate()
@@ -103,37 +116,30 @@ namespace Nytherion.GamePlay.Dungeon
             bool canTravel = _dungeonManager != null && floorTilemap != null && portalTilemap != null &&
                 tilemapCollider != null && tilemapCollider.isActiveAndEnabled && tilemapCollider.isTrigger;
             UpdateVisualPresence(player, canTravel);
-            if (!canTravel || player == null || !player.activeInHierarchy) return;
+        }
 
-            Vector2 playerPosition = player.transform.position;
-            float radius = Mathf.Max(0.05f, centerActivationRadius);
-            float closestDistance = radius * radius;
-            int closestEntrance = -1;
-            for (int i = 0; i < visualEntrances.Count; i++)
-            {
-                float distance = (playerPosition - visualEntrances[i].floorCenter).sqrMagnitude;
-                if (distance > closestDistance) continue;
-                closestDistance = distance;
-                closestEntrance = i;
-            }
+        public bool CanInteractWithPortal(Vector3Int portalCell, Transform interactor)
+        {
+            if (!isActiveAndEnabled || !useVisualCenters || _dungeonManager == null ||
+                floorTilemap == null || portalTilemap == null || tilemapCollider == null ||
+                !tilemapCollider.isActiveAndEnabled || !tilemapCollider.isTrigger) return false;
 
-            // Leave every portal center before another trip, including a destination with a short floor.
-            if (waitForCenterExit)
-            {
-                if (closestEntrance < 0) waitForCenterExit = false;
-                return;
-            }
+            GameObject player = _dungeonManager.playerObject;
+            if (player == null || !player.activeInHierarchy || player.transform != interactor ||
+                player.GetComponent<Collider2D>() == null) return false;
 
-            // DungeonManager already switches this collider's trigger state when locking/unlocking portals.
-            if (closestEntrance < 0 || !IsVisualEntranceReady(visualEntrances[closestEntrance])) return;
+            VisualEntrance entrance = visualEntrances.Find(item => item.portalCell == portalCell);
+            return entrance != null && IsVisualEntranceReady(entrance) &&
+                _dungeonManager.TryGetDestination(portalCell, out _);
+        }
 
-            Collider2D playerCollider = player.GetComponent<Collider2D>();
-            if (playerCollider == null) return;
-            Vector3Int source = visualEntrances[closestEntrance].portalCell;
-            if (!_dungeonManager.TryGetDestination(source, out Vector3Int destination)) return;
+        public void InteractWithPortal(Vector3Int portalCell)
+        {
+            GameObject player = _dungeonManager != null ? _dungeonManager.playerObject : null;
+            if (player == null || !CanInteractWithPortal(portalCell, player.transform) ||
+                !_dungeonManager.TryGetDestination(portalCell, out Vector3Int destination)) return;
 
-            TeleportPlayer(playerCollider, destination);
-            waitForCenterExit = true;
+            TeleportPlayer(player.GetComponent<Collider2D>(), destination);
             _dungeonManager.SaveCheckpointAtCurrentPlayerPosition(true);
         }
         private void UpdateVisualPresence(GameObject player, bool canTravel)
@@ -276,121 +282,22 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         /// <summary>
-        /// 다른 Collider2D가 이 오브젝트의 트리거 영역에 들어왔을 때 호출됩니다.
-        /// </summary>
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (useVisualCenters) return;
-
-            // 충돌한 오브젝트가 "Player" 태그를 가지고 있지 않으면 아무것도 하지 않습니다.
-
-            if (!other.CompareTag("Player"))
-            {
-                return;
-            }
-
-            // DungeonManager가 주입되지 않았으면 로직을 실행할 수 없으므로 중단합니다.
-            if (_dungeonManager == null)
-            {
-                Debug.LogError("[PortalTileController] DungeonManager is not injected!");
-                return;
-            }
-
-            // Tilemap이 주입되지 않았으면 포탈 기능을 사용할 수 없음
-            if (portalTilemap == null || floorTilemap == null)
-            {
-                Debug.LogError("[PortalTileController] Required Tilemaps are not injected!");
-                return;
-            }
-
-            // 플레이어의 충돌체와 가장 가까운 포탈 타일맵 위의 지점을 찾습니다.
-            Vector3 contactPoint = tilemapCollider.ClosestPoint(other.transform.position);
-            // 월드 좌표를 타일맵의 셀 좌표로 변환합니다.
-            Vector3Int initialContactCell = portalTilemap.WorldToCell(contactPoint);
-
-
-            // 플레이어의 충돌 지점 및 그 주변에서 포탈 타일을 찾습니다.
-            if (TryFindNearbyPortalTile(initialContactCell, out Vector3Int portalCellPos))
-            {
-
-                // 찾은 포탈 타일을 사용하여 텔레포트를 시도합니다.
-                TryToFindAndUsePortal(portalCellPos, other);
-            }
-            else
-            {
-                Debug.LogError($"[포탈 디버그] 실패: 충돌 지점 근처에서 포탈 타일을 찾지 못했습니다.");
-            }
-        }
-
-        /// <summary>
-        /// 지정된 위치와 그 주변 8방향을 탐색하여 포탈 타일이 있는지 확인합니다.
-        /// 플레이어의 충돌체가 타일 경계에 걸쳤을 때도 안정적으로 포탈을 감지하기 위함입니다.
-        /// </summary>
-        /// <returns>포탈 타일을 찾았으면 true, 아니면 false를 반환합니다.</returns>
-        private bool TryFindNearbyPortalTile(Vector3Int centerPos, out Vector3Int foundPortalPos)
-        {
-            // 먼저 중앙 위치에 포탈 타일이 있는지 확인합니다.
-            if (portalTilemap.HasTile(centerPos))
-            {
-                foundPortalPos = centerPos;
-                return true;
-            }
-
-            // 중앙에 없다면, 주변 8방향의 이웃 타일들을 정의합니다.
-            Vector3Int[] neighbors = {
-                centerPos + Vector3Int.up, centerPos + Vector3Int.down, centerPos + Vector3Int.left,
-                centerPos + Vector3Int.right, centerPos + new Vector3Int(1, 1, 0), centerPos + new Vector3Int(1, -1, 0),
-                centerPos + new Vector3Int(-1, -1, 0), centerPos + new Vector3Int(-1, 1, 0)
-            };
-
-            // 이웃 타일들을 순회하며 포탈 타일이 있는지 확인합니다.
-            foreach (Vector3Int neighbor in neighbors)
-            {
-                if (portalTilemap.HasTile(neighbor))
-                {
-                    foundPortalPos = neighbor;
-                    return true; // 찾으면 즉시 반환
-                }
-            }
-
-            // 주변 8방향 어디에도 포탈 타일이 없으면 실패를 반환합니다.
-            foundPortalPos = Vector3Int.zero;
-            return false;
-        }
-
-        /// <summary>
-        /// 찾은 포탈 타일 위치를 기반으로 DungeonManager에 등록된 포탈인지 확인하고 텔레포트를 실행합니다.
-        /// 포탈은 보통 3칸으로 이루어져 있으므로, 중심 타일을 찾기 위해 주변을 탐색합니다.
-        /// </summary>
-        private void TryToFindAndUsePortal(Vector3Int position, Collider2D player)
-        {
-            // DungeonManager에는 포탈의 중심 타일만 등록되어 있을 수 있으므로,
-            // 현재 타일과 상하좌우 타일을 모두 확인하여 등록된 포탈 링크가 있는지 찾아봅니다.
-            Vector3Int[] positionsToCheck = {
-                position, position + Vector3Int.left, position + Vector3Int.right,
-                position + Vector3Int.up, position + Vector3Int.down
-            };
-
-            foreach (Vector3Int pos in positionsToCheck)
-            {
-                if (_dungeonManager == null) continue;
-                if (_dungeonManager.TryGetDestination(pos, out Vector3Int destinationPos))
-                {
-
-                    // 목적지를 찾았다면 플레이어를 텔레포트시키고 함수를 종료합니다.
-                    TeleportPlayer(player, destinationPos);
-                    _dungeonManager.SaveCheckpointAtCurrentPlayerPosition(true);
-                    return;
-                }
-            }
-            Debug.LogError($"[포탈 디버그] 실패: DungeonManager에 목적지가 등록된 포탈을 찾지 못했습니다. (검색 위치: {position})");
-        }
-
-        /// <summary>
         /// 플레이어를 목적지 포탈 근처의 안전한 위치로 텔레포트시킵니다.
         /// </summary>
         private void TeleportPlayer(Collider2D player, Vector3Int destinationPortalCell)
         {
+            if (useVisualCenters && _dungeonManager != null &&
+                _dungeonManager.CurrentDungeonData != null && _dungeonManager.CurrentDungeonData.isStage4FinalBoss)
+            {
+                VisualEntrance destination = visualEntrances.Find(entrance => entrance.portalCell == destinationPortalCell);
+                if (destination != null)
+                {
+                    // Arrival and activation share the visual center, without snapping back to a tile center.
+                    player.transform.position = new Vector3(destination.floorCenter.x, destination.floorCenter.y,
+                        player.transform.position.z);
+                    return;
+                }
+            }
             // 먼저 목적지 포탈 앞에 안전하게 스폰될 수 있는 바닥 타일이 있는지 찾아봅니다.
             if (TryFindSpawnPoint(destinationPortalCell, out Vector3Int spawnCell))
             {

@@ -2996,14 +2996,234 @@ Transform:
   m_Children:
   - {fileID: 8875688939018723410}
   - {fileID: 8981513721812481257}
-  - {fileID: 7200001}
-  - {fileID: 7200003}
-  - {fileID: 7200005}
-  - {fileID: 7200007}
-  - {fileID: 7300001}
-  - {fileID: 7300003}
+  - {fileID: 5962310760847338516}
+  - {fileID: 5962310760847338518}
+  - {fileID: 5962310760847338512}
+  - {fileID: 5962310760847338514}
+  - {fileID: 5962310760847233716}
+  - {fileID: 5962310760847233718}
   m_Father: {fileID: 61829081261882344}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7200000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+--- !u!4 &5962310760847338516 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+  m_PrefabInstance: {fileID: 7200000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7200002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+--- !u!4 &5962310760847338518 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+  m_PrefabInstance: {fileID: 7200002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7200004
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_wooden_crate_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+--- !u!4 &5962310760847338512 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+  m_PrefabInstance: {fileID: 7200004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7200006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_wooden_crate_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+--- !u!4 &5962310760847338514 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+  m_PrefabInstance: {fileID: 7200006}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7300000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+--- !u!4 &5962310760847233716 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+  m_PrefabInstance: {fileID: 7300000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7300002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3518636719667191573}
+    m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+--- !u!4 &5962310760847233718 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+  m_PrefabInstance: {fileID: 7300002}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2471632817444095115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3127,224 +3347,4 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6337083117388039669, guid: ba53a5776676ab04caac1e726035986f, type: 3}
   m_PrefabInstance: {fileID: 3122516960737751324}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7200000
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -6.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200001 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-  m_PrefabInstance: {fileID: 7200000}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7200002
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200003 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-  m_PrefabInstance: {fileID: 7200002}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7200004
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -6.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_wooden_crate_3
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
---- !u!4 &7200005 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-  m_PrefabInstance: {fileID: 7200004}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7200006
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_wooden_crate_4
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
---- !u!4 &7200007 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
-  m_PrefabInstance: {fileID: 7200006}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7300000
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_SortingOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300001 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-  m_PrefabInstance: {fileID: 7300000}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7300002
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3518636719667191573}
-    m_Modifications:
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_SortingOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300003 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-  m_PrefabInstance: {fileID: 7300002}
   m_PrefabAsset: {fileID: 0}

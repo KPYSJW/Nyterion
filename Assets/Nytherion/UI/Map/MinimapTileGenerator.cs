@@ -10,7 +10,7 @@ using Nytherion.GamePlay.Characters.Enemy;
 namespace Nytherion.UI.Map
 {
     /// <summary>
-    /// 던전 구조를 기반으로 미니맵 UI를 생성하고 동적 아이콘(플레이어, 적)을 관리합니다.
+    /// 던전의 바닥 윤곽과 포탈, 플레이어, 적을 일정한 확대 비율로 표시합니다.
     /// </summary>
     public class MinimapTileGenerator : MonoBehaviour
     {
@@ -19,23 +19,21 @@ namespace Nytherion.UI.Map
         public RawImage mapImage;
 
         [Header("정적 아이콘 스타일")]
-        [Tooltip("장애물, 포탈 등 고정된 아이콘의 픽셀 크기")]
+        [Tooltip("포탈 아이콘의 픽셀 반경")]
         [Range(1, 10)]
-        public int iconPixelRadius = 2;
+        public int iconPixelRadius = 1;
         [Tooltip("바닥 타일의 색상")]
-        public Color floorColor = new Color(0.15f, 0.15f, 0.15f);
+        public Color floorColor = new Color(0.10f, 0.14f, 0.18f);
         [Tooltip("벽 타일의 색상")]
-        public Color wallColor = new Color(0.4f, 0.4f, 0.4f);
-        [Tooltip("장애물 아이콘의 색상")]
-        public Color obstacleColor = new Color(0.54f, 0.27f, 0.07f);
+        public Color wallColor = new Color(0.40f, 0.48f, 0.56f);
         [Tooltip("포탈 아이콘의 색상")]
-        public Color portalColor = Color.magenta;
+        public Color portalColor = new Color(0.22f, 0.85f, 0.80f);
         [Tooltip("맵의 배경색")]
-        public Color backgroundColor = Color.clear;
+        public Color backgroundColor = new Color(0.025f, 0.035f, 0.055f, 0.94f);
 
         [Header("뷰 설정")]
-        [Tooltip("미니맵에 표시될 방 주변의 여백 크기 (타일 단위)")]
-        public float viewPaddingInTiles = 10f; 
+        [Tooltip("미니맵의 고정 세로 표시 범위 (타일 단위). 작을수록 확대됩니다.")]
+        [Min(8f)] public float viewHeightInTiles = 64f;
 
         [Header("동적 아이콘 프리팹")]
         [Tooltip("플레이어 아이콘으로 사용할 UI 프리팹")]
@@ -52,6 +50,8 @@ namespace Nytherion.UI.Map
         // 플레이어의 현재 방과 방 데이터를 저장하기 위한 변수
         private RoomFirstDungeonGenerator.Room lastPlayerRoom = null;
         private Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> roomFloorData;
+        private Vector2 roomMin;
+        private Vector2 roomMax;
 
         // 동적 아이콘 인스턴스 및 풀
         private RectTransform playerIconInstance;
@@ -80,9 +80,12 @@ namespace Nytherion.UI.Map
             List<RoomFirstDungeonGenerator.Room> allRooms,
             RoomFirstDungeonGenerator.Room startRoom)
         {
+            isInitialized = false;
             if (!ValidateInitializationParameters(visualizer)) return;
 
             this.roomFloorData = roomFloorData;
+            mapImage.raycastTarget = false;
+            Canvas.ForceUpdateCanvases();
 
             // 전체 맵의 경계를 계산합니다.
             CalculateMapBounds(visualizer.floorTilemap, visualizer.wallTilemap);
@@ -93,7 +96,7 @@ namespace Nytherion.UI.Map
             }
 
             // 맵 경계를 기반으로 텍스처를 생성하고 그립니다.
-            CreateMinimapTexture(visualizer.floorTilemap, visualizer.wallTilemap, obstacles, portals);
+            CreateMinimapTexture(visualizer.floorTilemap, portals);
 
             // 플레이어, 적 등 동적 아이콘을 초기화합니다.
             InitializeDynamicIcons();
@@ -104,6 +107,12 @@ namespace Nytherion.UI.Map
                 lastPlayerRoom = startRoom;
                 UpdateMinimapView(startRoom);
             }
+            else
+            {
+                roomMin = roomMax = _dungeonManager != null && _dungeonManager.playerObject != null
+                    ? (Vector2)_dungeonManager.playerObject.transform.position : Vector2.zero;
+            }
+            UpdateViewPosition();
         }
 
         private void LateUpdate()
@@ -119,6 +128,7 @@ namespace Nytherion.UI.Map
             }
 
             // 플레이어와 적 아이콘의 위치를 매 프레임 업데이트합니다.
+            UpdateViewPosition();
             UpdateDynamicIconsPosition();
         }
 
@@ -175,13 +185,15 @@ namespace Nytherion.UI.Map
         }
 
         /// <summary>
-        /// 계산된 맵 경계를 바탕으로 미니맵 텍스처를 생성하고, 바닥, 벽, 장애물, 포탈을 그립니다.
+        /// 바닥과 한 타일 두께의 윤곽, 포탈만 표시합니다.
         /// </summary>
-        private void CreateMinimapTexture(Tilemap floorTilemap, Tilemap wallTilemap, List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles, HashSet<Vector2Int> portals)
+        private void CreateMinimapTexture(Tilemap floorTilemap, HashSet<Vector2Int> portals)
         {
-            minimapTexture = new Texture2D(mapWidth, mapHeight)
+            if (minimapTexture != null) Destroy(minimapTexture);
+            minimapTexture = new Texture2D(mapWidth, mapHeight, TextureFormat.RGBA32, false)
             {
-                filterMode = FilterMode.Point // 픽셀이 뚜렷하게 보이도록 설정
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
             };
 
             Color[] baseLayerPixels = new Color[mapWidth * mapHeight];
@@ -196,23 +208,21 @@ namespace Nytherion.UI.Map
 
                     if (floorTilemap.HasTile(tilePos))
                         baseLayerPixels[pixelIndex] = floorColor;
-                    else if (wallTilemap.HasTile(tilePos))
+                    else if (floorTilemap.HasTile(tilePos + Vector3Int.left) ||
+                             floorTilemap.HasTile(tilePos + Vector3Int.right) ||
+                             floorTilemap.HasTile(tilePos + Vector3Int.up) ||
+                             floorTilemap.HasTile(tilePos + Vector3Int.down))
                         baseLayerPixels[pixelIndex] = wallColor;
                     else
                         baseLayerPixels[pixelIndex] = backgroundColor;
                 }
             }
 
-            // 장애물과 포탈 아이콘을 텍스처에 그립니다.
-            foreach (RoomFirstDungeonGenerator.PlacedObstacleData obstacleData in obstacles)
-            {
-                Vector2Int gridPos = Vector2Int.RoundToInt(obstacleData.worldPosition);
-                DrawStaticIcon(baseLayerPixels, gridPos.x - mapOffset.x, gridPos.y - mapOffset.y, obstacleColor, 1);
-            }
-
+            // 장식물과 파괴형 오브젝트는 생략하고 이동 지점만 강조합니다.
+            if (portals != null)
             foreach (Vector2Int portalPos in portals)
             {
-                DrawStaticIcon(baseLayerPixels, portalPos.x - mapOffset.x, portalPos.y - mapOffset.y, portalColor, 1);
+                DrawStaticIcon(baseLayerPixels, portalPos.x - mapOffset.x, portalPos.y - mapOffset.y, portalColor);
             }
 
             minimapTexture.SetPixels(baseLayerPixels);
@@ -251,6 +261,7 @@ namespace Nytherion.UI.Map
                 playerIconInstance.anchoredPosition = WorldToMinimapPosition(_dungeonManager.playerObject.transform.position);
             }
             UpdateEnemyIcons();
+            if (playerIconInstance != null) playerIconInstance.SetAsLastSibling();
         }
 
         /// <summary>
@@ -264,7 +275,7 @@ namespace Nytherion.UI.Map
             List<EnemyBase> allEnemies = _dungeonManager.AllActiveEnemies;
 
             // 실제로 화면에 보여야 할 활성화된 적의 수를 셉니다.
-            int activeEnemyCount = allEnemies.Count(enemy => enemy != null && enemy.gameObject.activeInHierarchy);
+            int activeEnemyCount = allEnemies.Count(enemy => enemy != null && !enemy.isDead && enemy.gameObject.activeInHierarchy);
 
             // 필요한 만큼 적 아이콘을 풀에서 생성하거나 가져옵니다.
             while (enemyIconPool.Count < activeEnemyCount)
@@ -278,7 +289,7 @@ namespace Nytherion.UI.Map
             // 활성화된 적들의 위치에 아이콘을 배치합니다.
             foreach (EnemyBase enemy in allEnemies)
             {
-                if (enemy != null && enemy.gameObject.activeInHierarchy)
+                if (enemy != null && !enemy.isDead && enemy.gameObject.activeInHierarchy)
                 {
                     if (iconIndex < enemyIconPool.Count)
                     {
@@ -300,10 +311,6 @@ namespace Nytherion.UI.Map
         /// <summary>
         /// 플레이어가 있는 방을 중심으로 미니맵 뷰(보여지는 영역)를 업데이트합니다.
         /// </summary>
-        /// <summary>
-        /// 플레이어가 있는 방을 중심으로 미니맵 뷰(보여지는 영역)를 업데이트합니다.
-        /// 방의 크기에 맞춰 뷰의 크기가 동적으로 조절됩니다.
-        /// </summary>
         private void UpdateMinimapView(RoomFirstDungeonGenerator.Room room)
         {
             if (roomFloorData == null || !roomFloorData.TryGetValue(room, out HashSet<Vector2Int> tilesInRoom) || tilesInRoom.Count == 0)
@@ -321,29 +328,37 @@ namespace Nytherion.UI.Map
                 maxPos.x = Mathf.Max(maxPos.x, tile.x);
                 maxPos.y = Mathf.Max(maxPos.y, tile.y);
             }
-            Vector2 visualCenter = ((Vector2)minPos + (Vector2)maxPos) / 2.0f;
-            float roomWidth = maxPos.x - minPos.x + 1;
-            float roomHeight = maxPos.y - minPos.y + 1;
+            roomMin = minPos;
+            roomMax = (Vector2)maxPos + Vector2.one;
+        }
 
-            // 2. 방이 잘리지 않도록 미니맵 뷰의 크기를 동적으로 계산합니다.
-            float uiAspectRatio = mapImage.rectTransform.rect.width / mapImage.rectTransform.rect.height;
+        private void UpdateViewPosition()
+        {
+            Rect rect = mapImage.rectTransform.rect;
+            if (rect.width <= 0f || rect.height <= 0f || mapWidth <= 0 || mapHeight <= 0) return;
 
-            // 방의 가로 길이를 화면 비율에 맞게 보여주기 위해 필요한 세로 길이를 계산하고,
-            // 실제 방의 세로 길이와 비교하여 더 큰 값을 기준으로 뷰 크기를 정합니다.
-            float requiredHeightForWidth = roomWidth / uiAspectRatio;
-            float viewHeightInTiles = Mathf.Max(roomHeight, requiredHeightForWidth) + viewPaddingInTiles; // 여백 추가
-            float viewWidthInTiles = viewHeightInTiles * uiAspectRatio;
+            float height = Mathf.Max(8f, viewHeightInTiles);
+            float width = height * rect.width / rect.height;
+            Vector2 center = (roomMin + roomMax) * 0.5f;
+            if (_dungeonManager != null && _dungeonManager.playerObject != null)
+            {
+                Vector2 player = _dungeonManager.playerObject.transform.position;
+                // Large rooms scroll at the same scale; small rooms remain centered.
+                // Keep the marker inside the circular mask, including diagonal movement.
+                float halfWidth = Mathf.Max(1f, width * 0.5f - 3f);
+                float halfHeight = Mathf.Max(1f, height * 0.5f - 3f);
+                Vector2 offset = center - player;
+                Vector2 normalizedOffset = new Vector2(offset.x / halfWidth, offset.y / halfHeight);
+                if (normalizedOffset.sqrMagnitude > 1f)
+                {
+                    normalizedOffset.Normalize();
+                    center = player + new Vector2(normalizedOffset.x * halfWidth, normalizedOffset.y * halfHeight);
+                }
+            }
 
-            // 3. RawImage의 uvRect를 조절하여 줌인/줌아웃 및 스크롤 효과를 구현합니다.
-            float uvWidth = viewWidthInTiles / mapWidth;
-            float uvHeight = viewHeightInTiles / mapHeight;
-            float centerX_uv = (visualCenter.x - mapOffset.x + 0.5f) / mapWidth;
-            float centerY_uv = (visualCenter.y - mapOffset.y + 0.5f) / mapHeight;
-
-            float startX = Mathf.Clamp(centerX_uv - (uvWidth / 2f), 0f, 1f - uvWidth);
-            float startY = Mathf.Clamp(centerY_uv - (uvHeight / 2f), 0f, 1f - uvHeight);
-
-            mapImage.uvRect = new Rect(startX, startY, uvWidth, uvHeight);
+            // Clamp wrapping keeps the padded background solid beyond the texture's edges.
+            mapImage.uvRect = new Rect((center.x - width * 0.5f - mapOffset.x) / mapWidth,
+                (center.y - height * 0.5f - mapOffset.y) / mapHeight, width / mapWidth, height / mapHeight);
         }
 
         /// <summary>
@@ -383,6 +398,7 @@ namespace Nytherion.UI.Map
             {
                 for (int y = -radius; y <= radius; y++)
                 {
+                    if (Mathf.Abs(x) + Mathf.Abs(y) > radius) continue;
                     int texX = centerX + x;
                     int texY = centerY + y;
                     // 텍스처 범위를 벗어나지 않는지 확인
@@ -392,6 +408,11 @@ namespace Nytherion.UI.Map
                     }
                 }
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (minimapTexture != null) Destroy(minimapTexture);
         }
     }
 }

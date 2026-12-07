@@ -20,6 +20,7 @@ namespace Nytherion.GamePlay.Characters.Player
         public static event Action<float, float> OnHealthChanged;
         public static event Action<float> OnPlayerDamaged;
         public event Action<float> DamageTaken;
+        public event Action<float, bool, bool> DamageTakenDetailed;
         public static event Action OnPlayerDied;
 
         public float MaxHealth { get; private set; }
@@ -112,6 +113,16 @@ namespace Nytherion.GamePlay.Characters.Player
 
         public void TakeDamage(float amount, Vector2 hitPoint)
         {
+            TakeDamage(amount, hitPoint, false, false);
+        }
+
+        public void TakeDamageOverTime(float amount, bool isCritical = false)
+        {
+            TakeDamage(amount, transform.position, isCritical, true);
+        }
+
+        public void TakeDamage(float amount, Vector2 hitPoint, bool isCritical, bool isDamageOverTime = false)
+        {
             if (IsInvulnerable || amount <= 0f || CurrentHealth <= 0f) return;
 
             PlayerManager owner = GetComponent<PlayerManager>();
@@ -143,6 +154,7 @@ namespace Nytherion.GamePlay.Characters.Player
                 PlayDamageEffect(hitPoint);
                 OnPlayerDamaged?.Invoke(appliedDamage);
                 DamageTaken?.Invoke(appliedDamage);
+                DamageTakenDetailed?.Invoke(appliedDamage, isCritical, isDamageOverTime);
             }
 
             // 받은 데미지 진척도 업데이트

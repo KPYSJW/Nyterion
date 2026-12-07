@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 7118047d0c7c49e88e1deec313858ed7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bdc3924f991040ecb08aa34efef74bb0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -130,29 +130,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tornadoVisual: {fileID: 7100001003}
-  warningMaterial: {fileID: 2100000, guid: 0b1c01953f3b4f1c913b0daf941e0e5f, type: 2}
-  hitRadius: 0.75
+  hitRadius: 1.55
+  hitBottomWidth: 0.72
+  hitTopWidth: 2.3
+  hitHeight: 2.6
+  hitBottomOffset: 0.1
   visualScale: 1
   framesPerSecond: 16
   spawnSprites:
-  - {fileID: 21300000, guid: 7e745cf58e30467a8ceb9ba8d954be40, type: 3}
-  - {fileID: 21300000, guid: 648d9fd3149641d09721c2a6bb113298, type: 3}
-  - {fileID: 21300000, guid: 71bd3c20168744ee8f53cc807cb708ca, type: 3}
-  - {fileID: 21300000, guid: 26562dcdb4fa435ebc5244f3b2a15f26, type: 3}
-  - {fileID: 21300000, guid: cbea6da7fdec448ba59680b9d89437d1, type: 3}
-  - {fileID: 21300000, guid: e567bd7790064f1b912d3b5d92abc8b4, type: 3}
-  - {fileID: 21300000, guid: c97bcc7241514d1abbb85884f4833664, type: 3}
+  - {fileID: 21300000, guid: 91f65fc624654f87b168ea3107c4deac, type: 3}
+  - {fileID: 21300000, guid: 0f7e9509224e4b5ea69b7b99ed207e0a, type: 3}
+  - {fileID: 21300000, guid: 0dbdf658193b4a108d2d956d2bde14d7, type: 3}
+  - {fileID: 21300000, guid: 1643f86964a94fc0966c1344e6cfdf00, type: 3}
+  - {fileID: 21300000, guid: 24e2de6a0c374c2fa3ce1a75e5b8b0c2, type: 3}
+  - {fileID: 21300000, guid: f77ccc311fc140fea2a7568c36d7e504, type: 3}
+  - {fileID: 21300000, guid: 12928ad6568c4a57aa733021c9f7b85e, type: 3}
   loopSprites:
-  - {fileID: 21300000, guid: 7118047d0c7c49e88e1deec313858ed7, type: 3}
-  - {fileID: 21300000, guid: aea220247ce143f3be795bbf9ab54f23, type: 3}
-  - {fileID: 21300000, guid: 0096c6cb2897441883fb9f3e684d0c6d, type: 3}
-  - {fileID: 21300000, guid: 479e264d1ddc4175a2aa9e887426e69c, type: 3}
-  - {fileID: 21300000, guid: 35179d35649844df9d39177e3e8f8d87, type: 3}
+  - {fileID: 21300000, guid: bdc3924f991040ecb08aa34efef74bb0, type: 3}
+  - {fileID: 21300000, guid: cfbf76c887594f888a3aa07727ee02df, type: 3}
+  - {fileID: 21300000, guid: 051e7a28db634c5a93901790cc000d34, type: 3}
+  - {fileID: 21300000, guid: 5335f5bb86144f3cb565d8d22a4610f7, type: 3}
+  - {fileID: 21300000, guid: 26ea81d6e70f4d6fbfbfeff8a65e0690, type: 3}
   dissipateSprites:
-  - {fileID: 21300000, guid: 281a48e5e12542d5a8482c5c6bc96f9e, type: 3}
-  - {fileID: 21300000, guid: 2133ce762d6b4ed78974904b04f88b8f, type: 3}
-  - {fileID: 21300000, guid: 07e38a6fc6b74c228c3bbe37c4205869, type: 3}
-  - {fileID: 21300000, guid: 577c70e065b64584806cee74e08e3d7f, type: 3}
-  - {fileID: 21300000, guid: 0663b4975cf348ea8e99f1defe9ce0f1, type: 3}
-  - {fileID: 21300000, guid: 0e3a6ed418b04c86bd5afa6537837ddd, type: 3}
-  - {fileID: 21300000, guid: 5ad63f5c807a496c82ea25801bdbf00d, type: 3}
+  - {fileID: 21300000, guid: 87e4119c5454491cba2d43c85fefe547, type: 3}
+  - {fileID: 21300000, guid: eda8625c354c4e1e9f8b01b20e8ebcbb, type: 3}
+  - {fileID: 21300000, guid: a691c19822974962913a445e1d622413, type: 3}
+  - {fileID: 21300000, guid: 4fdd0b2de0f0476097a54c9b8f6231c2, type: 3}
+  - {fileID: 21300000, guid: ebd859aac56f49c7a88dcc89b2047c89, type: 3}
+  - {fileID: 21300000, guid: 2c8a6ce1b7054a188bf068244e01d6f2, type: 3}
+  - {fileID: 21300000, guid: 129163770f034ab8956b765beddfb0d6, type: 3}

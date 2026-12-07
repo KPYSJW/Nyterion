@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9500000}
   m_Layer: 9
   m_Name: moss_boulder
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,14 +81,14 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 16, y: 16}
+  m_Size: {x: 1.8309278, y: 1.8309278}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!70 &4592007852875866547
-CapsuleCollider2D:
+--- !u!60 &4592007852875866547
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -119,9 +119,52 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.15}
-  m_Size: {x: 1.4, y: 0.65}
-  m_Direction: 1
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.15625}
+    oldSize: {x: 1.8309278, y: 1.8309278}
+    newSize: {x: 1.8309278, y: 1.8309278}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.17777778, y: 1.2777778}
+      - {x: -0.07777778, y: 1.2777778}
+      - {x: -0.02222222, y: 1.2555555}
+      - {x: 0, y: 1.2222222}
+      - {x: 0.24444444, y: 1.1333333}
+      - {x: 0.25555557, y: 1.1111112}
+      - {x: 0.44444445, y: 1.1}
+      - {x: 0.62222224, y: 1.0111111}
+      - {x: 0.64444447, y: 0.9444444}
+      - {x: 0.6333333, y: 0.56666666}
+      - {x: 0.7111111, y: 0.4}
+      - {x: 0.73333335, y: 0.26666668}
+      - {x: 0.73333335, y: 0.13333333}
+      - {x: 0.65555555, y: -0.04444444}
+      - {x: 0.5555556, y: -0.06666667}
+      - {x: 0.5111111, y: -0.1}
+      - {x: 0.45555556, y: -0.1}
+      - {x: 0.43333334, y: -0.12222222}
+      - {x: 0.1, y: -0.12222222}
+      - {x: -0.07777778, y: -0.11111111}
+      - {x: -0.16666667, y: -0.07777778}
+      - {x: -0.5333333, y: -0.06666667}
+      - {x: -0.5333333, y: -0.03333333}
+      - {x: -0.6333333, y: -0.01111111}
+      - {x: -0.6888889, y: 0.16666667}
+      - {x: -0.7111111, y: 0.17777778}
+      - {x: -0.7222222, y: 0.35555556}
+      - {x: -0.6666667, y: 0.41111112}
+      - {x: -0.6111111, y: 0.5222222}
+      - {x: -0.5333333, y: 0.6}
+      - {x: -0.44444445, y: 1.1111112}
+      - {x: -0.32222223, y: 1.2222222}
+      - {x: -0.24444444, y: 1.2333333}
+  m_UseDelaunayMesh: 0
 --- !u!114 &-5304944184601733769
 MonoBehaviour:
   m_ObjectHideFlags: 0

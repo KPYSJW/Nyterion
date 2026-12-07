@@ -1,5 +1,6 @@
 using Nytherion.Core.Managers;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.GamePlay.Dungeon;
 using Nytherion.Gameplay.Relics.Modules;
 using UnityEngine;
 
@@ -62,6 +63,7 @@ namespace Nytherion.GamePlay.Combat
                 hitRadius * transform.localScale.x, direction, distance);
             foreach (RaycastHit2D hit in hits)
             {
+                if (hit.collider == null || TilemapVisualizer.IsProjectilePassThroughWall(hit.collider)) continue;
                 EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
                 if (enemy != null && enemy == sourceEnemy) continue;
                 if (enemy != null && !enemy.isDead)

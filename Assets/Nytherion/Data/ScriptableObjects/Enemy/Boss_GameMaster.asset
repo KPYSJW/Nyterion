@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: Boss_GameMaster
   enemyPrefab: {fileID: 7692483418629133086, guid: c4597da9adcb4b9eb9495155cba62999, type: 3}
-  maxHealth: 10
+  maxHealth: 500
   moveSpeed: 2
   damageAmount: 0
   detectRange: 20
   combatType: 0
   hybridSwitchDistance: 2.5
-  dropChance: 0
-  goldDropAmount: 0
+  goldDropPrefab: {fileID: 8854808378480643200, guid: baddc35d259de7140b9534d72a150dcd, type: 3}
+  dropChance: 1
+  goldDropAmount: 5

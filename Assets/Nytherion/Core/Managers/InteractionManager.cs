@@ -81,6 +81,7 @@ namespace Nytherion.Core.Managers
             IInteractable target = GetCurrentTarget();
             if (target == null) return null;
             if (target is PortalGateEndpoint || target is VillagePortal) return null;
+            if (target is GachaChest) return "무료 상자 열기";
             switch (target.Type)
             {
                 case InteractableType.ShopDealer: return "상점 열기";

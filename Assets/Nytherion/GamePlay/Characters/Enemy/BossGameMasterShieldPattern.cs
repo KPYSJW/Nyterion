@@ -25,6 +25,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         [SerializeField] private LayerMask wallLayers = (1 << 9) | (1 << 11);
         [Header("Visuals / 이미지")]
         [SerializeField] private Sprite[] shieldFrames, projectileFrames;
+        [SerializeField] private Sprite[] shieldRaiseFrames, shieldBreakFrames, shieldHitFrames;
         [SerializeField] private Material effectMaterial;
         private BossGameMasterEnemy owner;
         private EnemyAIController ai;
@@ -34,7 +35,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private Vector2 savedBodySize, savedBodyOffset;
         private CapsuleDirection2D savedBodyDirection;
         private bool bodySwitched, savedBodyTrigger;
-        private int projectileSortingOrder;
+        private int projectileSortingOrder, shieldHitSortingOrder;
         private readonly List<BossGameMasterHomingProjectile> projectiles = new List<BossGameMasterHomingProjectile>();
         private float beganAt;
         private double damageRemainder;
@@ -44,6 +45,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
             public double Remaining;
         }
         private readonly Queue<CounterVolley> pendingVolleys = new();
+        private sealed class ShieldHitVisual
+        {
+            public SpriteRenderer Renderer;
+            public float BeganAt;
+        }
+        private readonly List<ShieldHitVisual> hitVisuals = new();
+        private float ShieldBreakDuration => shieldBreakFrames != null ?
+            shieldBreakFrames.Length / Mathf.Max(1f, shieldFramesPerSecond) : 0f;
         public BossGameMasterPatternType PatternType => BossGameMasterPatternType.ShieldCounter;
         public bool HasStarted => root != null;
         public bool IsShieldActive => root != null && isActiveAndEnabled && owner != null && owner.isActiveAndEnabled &&
@@ -55,9 +64,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (ai == null) ai = GetComponent<EnemyAIController>();
             if (!isActiveAndEnabled || owner == null || owner.isDead || owner.IsUpgrading || ai == null ||
                 ai.CurrentTarget == null || effectMaterial == null || shieldFrames == null || shieldFrames.Length == 0 ||
-                projectileFrames == null || projectileFrames.Length == 0) return false;
+                projectileFrames == null || projectileFrames.Length == 0 ||
+                shieldRaiseFrames == null || shieldRaiseFrames.Length == 0 ||
+                shieldBreakFrames == null || shieldBreakFrames.Length == 0 ||
+                shieldHitFrames == null || shieldHitFrames.Length == 0) return false;
             foreach (Sprite frame in shieldFrames) if (frame == null) return false;
             foreach (Sprite frame in projectileFrames) if (frame == null) return false;
+            foreach (Sprite frame in shieldRaiseFrames) if (frame == null) return false;
+            foreach (Sprite frame in shieldBreakFrames) if (frame == null) return false;
+            foreach (Sprite frame in shieldHitFrames) if (frame == null) return false;
             return true;
         }
 
@@ -71,10 +86,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             bubble.transform.SetParent(root.transform, false);
             shield = bubble.AddComponent<SpriteRenderer>();
             shield.sharedMaterial = effectMaterial;
-            shield.sprite = shieldFrames[0];
+            shield.sprite = shieldRaiseFrames[0];
             SpriteRenderer body = GetComponent<SpriteRenderer>();
             shield.sortingLayerID = body != null ? body.sortingLayerID : 0;
             shield.sortingOrder = body != null ? body.sortingOrder - 1 : 19;
+            shieldHitSortingOrder = Mathf.Max(shield.sortingOrder, body != null ? body.sortingOrder : 0) + 1;
             projectileSortingOrder = body != null ? body.sortingOrder + 6 : 26;
             SwitchToShieldHitBody();
             UpdateShield();
@@ -140,20 +156,22 @@ namespace Nytherion.GamePlay.Characters.Enemy
             bodySwitched = false;
         }
 
-        private float ShieldHitDiameter => Mathf.Min(shield.sprite.bounds.size.x, shield.sprite.bounds.size.y) *
+        // Keep collision size fixed while the raise and break images change.
+        private float ShieldHitDiameter => Mathf.Min(shieldFrames[0].bounds.size.x, shieldFrames[0].bounds.size.y) *
             Mathf.Max(0.1f, shieldScale) * Mathf.Clamp(shieldHitRadiusRatio, 0.1f, 1f);
 
         // Called after critical/status multipliers, before the shared damage event and health subtraction.
         public float ReceiveDamage(float amount, Vector2? hitPoint = null)
         {
             if (!IsShieldActive || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return amount;
+            Vector2 center = transform.TransformPoint(centerOffset);
+            Vector2 hitDirection = hitPoint.HasValue ? (hitPoint.Value - center).normalized : Vector2.zero;
+            PlayShieldHit(hitDirection);
             damageRemainder += amount;
             double threshold = Mathf.Max(0.01f, damagePerProjectile);
             double count = System.Math.Floor((damageRemainder + threshold * 0.000001) / threshold);
             if (count > 0)
             {
-                Vector2 center = transform.TransformPoint(centerOffset);
-                Vector2 hitDirection = hitPoint.HasValue ? (hitPoint.Value - center).normalized : Vector2.zero;
                 pendingVolleys.Enqueue(new CounterVolley { HitDirection = hitDirection, Remaining = count });
                 damageRemainder = System.Math.Max(0d, damageRemainder - count * threshold);
             }
@@ -163,11 +181,65 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void UpdateShield()
         {
             if (shield == null) return;
-            shield.enabled = IsShieldActive;
             shield.transform.position = transform.TransformPoint(centerOffset);
             shield.transform.localScale = Vector3.one * Mathf.Max(0.1f, shieldScale);
-            shield.sprite = shieldFrames[Mathf.Max(0, Mathf.FloorToInt((Time.time - beganAt) * Mathf.Max(1f, shieldFramesPerSecond))) % shieldFrames.Length];
+            float elapsed = Mathf.Max(0f, Time.time - beganAt);
+            float fps = Mathf.Max(1f, shieldFramesPerSecond);
+            if (IsShieldActive)
+            {
+                shield.enabled = true;
+                int raiseFrame = Mathf.FloorToInt(elapsed * fps);
+                if (raiseFrame < shieldRaiseFrames.Length) shield.sprite = shieldRaiseFrames[raiseFrame];
+                else
+                {
+                    float loopElapsed = Mathf.Max(0f, elapsed - shieldRaiseFrames.Length / fps);
+                    shield.sprite = shieldFrames[Mathf.FloorToInt(loopElapsed * fps) % shieldFrames.Length];
+                }
+            }
+            else
+            {
+                int breakFrame = Mathf.FloorToInt((elapsed - Mathf.Max(0.1f, shieldDuration)) * fps);
+                shield.enabled = breakFrame >= 0 && breakFrame < shieldBreakFrames.Length;
+                if (shield.enabled) shield.sprite = shieldBreakFrames[breakFrame];
+            }
+            UpdateShieldHits();
             UpdateHitBody();
+        }
+
+        private void PlayShieldHit(Vector2 hitDirection)
+        {
+            if (hitDirection.sqrMagnitude < 0.0001f && ai != null && ai.CurrentTarget != null)
+                hitDirection = (Vector2)(ai.CurrentTarget.position - transform.TransformPoint(centerOffset));
+            if (hitDirection.sqrMagnitude < 0.0001f) hitDirection = Vector2.right;
+            ShieldHitVisual effect = hitVisuals.Find(item => !item.Renderer.enabled);
+            if (effect == null)
+            {
+                GameObject node = new GameObject("Shield Hit Overlay");
+                node.transform.SetParent(shield.transform, false);
+                SpriteRenderer renderer = node.AddComponent<SpriteRenderer>();
+                renderer.sharedMaterial = effectMaterial;
+                renderer.sortingLayerID = shield.sortingLayerID;
+                renderer.sortingOrder = shieldHitSortingOrder + hitVisuals.Count;
+                effect = new ShieldHitVisual { Renderer = renderer };
+                hitVisuals.Add(effect);
+            }
+            // Source impact is in the upper-right quadrant (+45 degrees from the center).
+            float rotation = Mathf.Atan2(hitDirection.y, hitDirection.x) * Mathf.Rad2Deg - 45f;
+            effect.Renderer.transform.localRotation = Quaternion.Euler(0f, 0f, rotation);
+            effect.BeganAt = Time.time;
+            effect.Renderer.sprite = shieldHitFrames[0];
+            effect.Renderer.enabled = true;
+        }
+
+        private void UpdateShieldHits()
+        {
+            foreach (ShieldHitVisual effect in hitVisuals)
+            {
+                if (!effect.Renderer.enabled) continue;
+                int frame = Mathf.Max(0, Mathf.FloorToInt((Time.time - effect.BeganAt) * Mathf.Max(1f, shieldFramesPerSecond)));
+                if (frame >= shieldHitFrames.Length) effect.Renderer.enabled = false;
+                else effect.Renderer.sprite = shieldHitFrames[frame];
+            }
         }
 
         private void FireCounter(Vector2 hitDirection)
@@ -204,7 +276,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     if (--volley.Remaining < 1d) pendingVolleys.Dequeue();
                 }
             projectiles.RemoveAll(shot => shot == null || shot.IsFinished);
-            if (IsShieldActive || pendingVolleys.Count > 0 || projectiles.Count > 0) return false;
+            bool playingShieldVisual = Time.time - beganAt < Mathf.Max(0.1f, shieldDuration) + ShieldBreakDuration;
+            if (playingShieldVisual || pendingVolleys.Count > 0 || projectiles.Count > 0 ||
+                hitVisuals.Exists(item => item.Renderer.enabled)) return false;
             Clear();
             return true;
         }
@@ -226,6 +300,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             projectiles.Clear();
             if (root != null) { root.SetActive(false); Destroy(root); }
             root = null; shield = null;
+            hitVisuals.Clear();
             damageRemainder = 0d;
             pendingVolleys.Clear();
         }

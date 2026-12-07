@@ -3,11 +3,18 @@ using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Skills;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
     public sealed class BossGameMasterLinkBeam : MonoBehaviour
     {
+        private const int MinimumSortingOrder = 20;
+        // Shared by connection and rotating patterns, including overlapping batches.
+        private static readonly Dictionary<int, HashSet<int>> activeSortingOrders =
+            new Dictionary<int, HashSet<int>>();
+        private int reservedSortingLayer, reservedSortingOrder;
+        private bool hasSortingOrder;
         private BossGameMasterEnemy owner;
         private Vector2 from, to, tip;
         private float width, launch, damage, damageInterval, animationSpeed, chargeDuration;
@@ -18,6 +25,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private MaterialPropertyBlock properties;
         private Material capMaterial;
         private readonly Collider2D[] hits = new Collider2D[64];
+        private readonly List<RaycastHit2D> obstacleHits = new List<RaycastHit2D>();
         private readonly Dictionary<int, float> nextDamageAt = new Dictionary<int, float>();
         private bool initialized, endRequested;
         private enum Phase { Charging, Starting, Looping, Ending, Finished }
@@ -28,6 +36,46 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private float OffDuration => 4f * 0.06f / animationSpeed;
         public bool IsFinished => !initialized || phase == Phase.Finished;
         public bool CanFire => initialized && phase == Phase.Charging && Time.time - phaseAt >= chargeDuration;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSortingOrders() => activeSortingOrders.Clear();
+
+        private void ConfigureSorting(int layer, int requestedOrder)
+        {
+            if (!activeSortingOrders.TryGetValue(layer, out HashSet<int> used))
+            {
+                used = new HashSet<int>();
+                activeSortingOrders.Add(layer, used);
+            }
+            int first = Mathf.Clamp(requestedOrder, MinimumSortingOrder, short.MaxValue);
+            // Reserve only orders above the player, including when wrapping to a released slot.
+            const int orderCount = short.MaxValue - MinimumSortingOrder + 1;
+            for (int offset = 0; offset < orderCount; offset++)
+            {
+                int candidate = MinimumSortingOrder + (first - MinimumSortingOrder + offset) % orderCount;
+                if (!used.Add(candidate)) continue;
+                reservedSortingLayer = layer;
+                reservedSortingOrder = candidate;
+                hasSortingOrder = true;
+                SortingGroup group = gameObject.AddComponent<SortingGroup>();
+                group.sortAtRoot = true;
+                group.sortingLayerID = layer;
+                group.sortingOrder = candidate;
+                return;
+            }
+            throw new System.InvalidOperationException("No sorting order available for GameMaster beams.");
+        }
+
+        private void ReleaseSortingOrder()
+        {
+            if (!hasSortingOrder) return;
+            if (activeSortingOrders.TryGetValue(reservedSortingLayer, out HashSet<int> used))
+            {
+                used.Remove(reservedSortingOrder);
+                if (used.Count == 0) activeSortingOrders.Remove(reservedSortingLayer);
+            }
+            hasSortingOrder = false;
+        }
 
         public void Initialize(BossGameMasterEnemy source, Vector2 a, Vector2 b, float beamWidth,
             float launchTime, float warningTime, float hitDamage, float tickInterval, float playbackSpeed,
@@ -47,6 +95,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             endRequested = false;
             nextDamageAt.Clear();
             properties = new MaterialPropertyBlock();
+            ConfigureSorting(layer, order);
             line = gameObject.AddComponent<LineRenderer>();
             line.sharedMaterial = material;
             line.positionCount = 2;
@@ -56,9 +105,10 @@ namespace Nytherion.GamePlay.Characters.Enemy
             // The union of the source body frames occupies 14 of 32 rows.
             line.widthMultiplier = width * 32f / 14f;
             line.startColor = line.endColor = Color.white;
-            line.sortingLayerID = layer; line.sortingOrder = order;
-            start = Cap("Laser Start", layer, order + 1);
-            end = Cap("Laser End", layer, order + 1);
+            // Internal order is independent of other beams; the group owns external sorting.
+            line.sortingLayerID = layer; line.sortingOrder = 0;
+            start = Cap("Laser Start", layer, 1);
+            end = Cap("Laser End", layer, 2);
             initialized = true;
             Render();
         }
@@ -152,7 +202,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             float elapsed = Mathf.Max(0f, Time.time - phaseAt);
             bool charging = phase == Phase.Charging;
-            tip = charging ? from : Vector2.Lerp(from, to, Mathf.Clamp01((Time.time - firedAt) / launch));
+            tip = charging ? from : GetRevealedEndpoint();
             line.enabled = end.enabled = !charging;
             line.SetPosition(0, from); line.SetPosition(1, tip);
             properties.Clear();
@@ -170,12 +220,24 @@ namespace Nytherion.GamePlay.Characters.Enemy
             start.transform.localScale = end.transform.localScale = Vector3.one * (width * 32f / 14f);
         }
 
+        private Vector2 GetRevealedEndpoint()
+        {
+            Vector2 revealed = Vector2.Lerp(from, to, Mathf.Clamp01((Time.time - firedAt) / launch));
+            Vector2 delta = revealed - from;
+            float length = delta.magnitude;
+            if (length < 0.0001f) return from;
+            Vector2 direction = delta / length;
+            float blockedLength = CollisionObject.GetBlockedBeamLength(from, direction, length, width,
+                owner != null ? owner.transform : null, obstacleHits);
+            return from + direction * blockedLength;
+        }
+
         private void FixedUpdate()
         {
             if (!initialized || !Alive || endRequested || damage <= 0f ||
                 (phase != Phase.Starting && phase != Phase.Looping)) return;
             // Recompute the currently revealed endpoint at physics time, never damage the unrevealed segment.
-            Vector2 revealed = Vector2.Lerp(from, to, Mathf.Clamp01((Time.time - firedAt) / launch));
+            Vector2 revealed = GetRevealedEndpoint();
             float length = Vector2.Distance(from, revealed);
             if (length < 0.01f) return;
             ContactFilter2D filter = new ContactFilter2D();
@@ -203,8 +265,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             initialized = false;
             phase = Phase.Finished;
             nextDamageAt.Clear();
+            ReleaseSortingOrder();
             gameObject.SetActive(false);
             Destroy(gameObject);
         }
+
+        private void OnDestroy() => ReleaseSortingOrder();
     }
 }

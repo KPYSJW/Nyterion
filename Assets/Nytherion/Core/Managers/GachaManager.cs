@@ -162,6 +162,31 @@ namespace Nytherion.Core.Managers
             return drawnItems;
         }
 
+        public List<ScriptableObject> DrawFreeBossRelics(int count)
+        {
+            var result = new List<ScriptableObject>();
+            if (relicGachaTable == null) return result;
+            for (int i = 0; i < Mathf.Clamp(count, 1, 3); i++)
+            {
+                var item = relicGachaTable.DrawItem(candidate => candidate is RelicData && IsRuntimeAvailable(candidate));
+                if (item == null) return new List<ScriptableObject>();
+                result.Add(item);
+            }
+            return result;
+        }
+
+        public RelicData FindBossRewardRelic(string id)
+        {
+            if (relicGachaTable?.gachaPools == null) return null;
+            foreach (var pool in relicGachaTable.gachaPools)
+            {
+                if (pool?.items == null) continue;
+                foreach (var entry in pool.items)
+                    if (entry.item is RelicData relic && relic.relicName == id) return relic;
+            }
+            return null;
+        }
+
         private void ProcessDrawnItem(ScriptableObject item)
         {
             if (item is WeaponData weapon)

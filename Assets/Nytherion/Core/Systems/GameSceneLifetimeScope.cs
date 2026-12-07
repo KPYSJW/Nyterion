@@ -22,6 +22,7 @@ using UnityEngine.Tilemaps;
 using VContainer;
 using VContainer.Unity;
 using Nytherion.UI;
+using Nytherion.GamePlay.Combat.Presentation;
 public class GameSceneLifetimeScope : LifetimeScope
 {
     [Header("UI References From Scene")]
@@ -84,6 +85,8 @@ public class GameSceneLifetimeScope : LifetimeScope
 
         builder.RegisterEntryPoint<GameSceneInitializer>();
         builder.RegisterEntryPoint<RelicCollectAllController>();
+        builder.RegisterEntryPoint<CombatDamageNumberPresenter>();
+        builder.RegisterEntryPoint<DeathScreenController>();
         builder.RegisterEntryPoint<MilestoneNotificationController>().AsSelf();
 
         if (progressionDebugUI != null)
@@ -375,7 +378,7 @@ public class GameSceneLifetimeScope : LifetimeScope
 
     private void RegisterPlayerSubSystems(IContainerBuilder builder)
     {
-        builder.Register<PlayerHealth>(resolver => resolver.Resolve<PlayerManager>().playerHealth, Lifetime.Singleton);
+        builder.Register<PlayerHealth>(resolver => resolver.Resolve<PlayerManager>().GetComponent<PlayerHealth>(), Lifetime.Singleton);
         builder.Register<PlayerCombat>(resolver => resolver.Resolve<PlayerManager>().PlayerCombat, Lifetime.Singleton);
         builder.Register<PlayerSkillManager>(resolver => resolver.Resolve<PlayerManager>().GetComponent<PlayerSkillManager>(), Lifetime.Singleton);
         builder.Register<PlayerController>(resolver => resolver.Resolve<PlayerManager>().GetComponent<PlayerController>(), Lifetime.Singleton);

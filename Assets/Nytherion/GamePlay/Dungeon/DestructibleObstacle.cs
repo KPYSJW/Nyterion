@@ -1,5 +1,6 @@
 using System.Collections;
 using Nytherion.Core.Interfaces;
+using Nytherion.GamePlay.Items;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Dungeon
@@ -9,6 +10,12 @@ namespace Nytherion.GamePlay.Dungeon
     {
         [SerializeField, Min(1)] private int hitsToBreak = 3;
         [SerializeField] private AnimationClip breakAnimation;
+
+        [Header("Gold Drop")]
+        [SerializeField] private GameObject goldDropPrefab;
+        [SerializeField, Range(0f, 1f)] private float goldDropChance = 1f;
+        [SerializeField, Min(0)] private int minimumGold = 1;
+        [SerializeField, Min(0)] private int maximumGold = 5;
 
         [Header("Hit Flash")]
         [SerializeField] private Color hitColor = Color.red;
@@ -66,6 +73,8 @@ namespace Nytherion.GamePlay.Dungeon
             foreach (Collider2D solidCollider in GetComponentsInChildren<Collider2D>())
                 solidCollider.enabled = false;
 
+            DropGold();
+
             // Keep the breaking sprite visible while removing it from navigation sources.
             foreach (NavMeshPlus.Components.NavMeshModifier modifier in
                 GetComponentsInChildren<NavMeshPlus.Components.NavMeshModifier>())
@@ -77,6 +86,23 @@ namespace Nytherion.GamePlay.Dungeon
                 animator.Play("Base Layer.Break", 0, 0f);
 
             StartCoroutine(FinishBreaking());
+        }
+
+        private void DropGold()
+        {
+            if (goldDropPrefab == null || goldDropChance <= 0f ||
+                (goldDropChance < 1f && Random.value >= goldDropChance)) return;
+            int minimum = Mathf.Clamp(minimumGold, 0, int.MaxValue - 1);
+            int maximum = Mathf.Max(minimum, Mathf.Min(int.MaxValue - 1, maximumGold));
+            int amount = Random.Range(minimum, maximum + 1);
+            if (amount <= 0) return;
+            if (goldDropPrefab.GetComponent<ItemPickup>() == null)
+            {
+                Debug.LogError("Gold drop prefab needs an ItemPickup component.", this);
+                return;
+            }
+            // A sibling survives this prop's debris cleanup and is removed with the dungeon itself.
+            ItemPickup.SpawnGold(goldDropPrefab, transform.position, amount, transform.parent);
         }
 
         private IEnumerator FinishBreaking()

@@ -68,7 +68,7 @@ namespace Nytherion.GamePlay.Skills
             Physics2D.CircleCast(transform.position, data.collisionRadius * size, direction, filter, hits, distance);
             foreach (RaycastHit2D hit in hits)
             {
-                if (hit.collider == null) continue;
+                if (hit.collider == null || Nytherion.GamePlay.Dungeon.TilemapVisualizer.IsProjectilePassThroughWall(hit.collider)) continue;
                 EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
                 if (enemy != null)
                 {

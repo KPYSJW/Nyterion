@@ -1,5 +1,90 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7100001}
+  m_Layer: 0
+  m_Name: Objects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7100001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5962310760847338516}
+  - {fileID: 5962310760847338518}
+  - {fileID: 5962310760847338512}
+  - {fileID: 5962310760847338514}
+  - {fileID: 5962310760847338524}
+  - {fileID: 5962310760847338526}
+  - {fileID: 5962310760847233716}
+  - {fileID: 5962310760847233718}
+  - {fileID: 5962310760847233712}
+  - {fileID: 5962310760847233714}
+  m_Father: {fileID: 61829081261882344}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &194000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 194000001}
+  - component: {fileID: 194000002}
+  m_Layer: 0
+  m_Name: BossRewardSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &194000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 61829081261882344}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &194000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b71d16ef23ac4754832da938b511caa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2311304213159145408
 GameObject:
   m_ObjectHideFlags: 0
@@ -31,6 +116,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 194000001}
   - {fileID: 7802136082256965190}
   - {fileID: 7100001}
   m_Father: {fileID: 0}
@@ -5214,47 +5300,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 423373671c2229d4e864b7a5aa857914, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &7100000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7100001}
-  m_Layer: 0
-  m_Name: Objects
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7100001
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7100000}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7200001}
-  - {fileID: 7200003}
-  - {fileID: 7200005}
-  - {fileID: 7200007}
-  - {fileID: 7200009}
-  - {fileID: 7200011}
-  - {fileID: 7300001}
-  - {fileID: 7300003}
-  - {fileID: 7300005}
-  - {fileID: 7300007}
-  m_Father: {fileID: 61829081261882344}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7200000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5263,6 +5308,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_1
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.5
@@ -5275,16 +5324,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200001 stripped
+--- !u!4 &5962310760847338516 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
   m_PrefabInstance: {fileID: 7200000}
@@ -5297,6 +5342,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_2
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.5
@@ -5309,16 +5358,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200003 stripped
+--- !u!4 &5962310760847338518 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
   m_PrefabInstance: {fileID: 7200002}
@@ -5331,6 +5376,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_3
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.5
@@ -5343,16 +5392,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200005 stripped
+--- !u!4 &5962310760847338512 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
   m_PrefabInstance: {fileID: 7200004}
@@ -5365,6 +5410,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_rune_pillar_4
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.5
@@ -5377,16 +5426,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_rune_pillar_4
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
---- !u!4 &7200007 stripped
+--- !u!4 &5962310760847338514 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
   m_PrefabInstance: {fileID: 7200006}
@@ -5399,6 +5444,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 81336e0f496d469781c13779f22f628a, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_sealed_sarcophagus_5
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 81336e0f496d469781c13779f22f628a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.5
@@ -5411,16 +5460,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 81336e0f496d469781c13779f22f628a, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_sealed_sarcophagus_5
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81336e0f496d469781c13779f22f628a, type: 3}
---- !u!4 &7200009 stripped
+--- !u!4 &5962310760847338524 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 81336e0f496d469781c13779f22f628a, type: 3}
   m_PrefabInstance: {fileID: 7200008}
@@ -5433,6 +5478,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 81336e0f496d469781c13779f22f628a, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_sealed_sarcophagus_6
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 81336e0f496d469781c13779f22f628a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.5
@@ -5445,16 +5494,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 81336e0f496d469781c13779f22f628a, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_sealed_sarcophagus_6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81336e0f496d469781c13779f22f628a, type: 3}
---- !u!4 &7200011 stripped
+--- !u!4 &5962310760847338526 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 81336e0f496d469781c13779f22f628a, type: 3}
   m_PrefabInstance: {fileID: 7200010}
@@ -5467,6 +5512,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_1
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.5
@@ -5478,10 +5527,6 @@ PrefabInstance:
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_1
       objectReference: {fileID: 0}
     - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_SortingOrder
@@ -5496,7 +5541,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300001 stripped
+--- !u!4 &5962310760847233716 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
   m_PrefabInstance: {fileID: 7300000}
@@ -5509,6 +5554,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_2
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5
@@ -5521,10 +5570,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_2
-      objectReference: {fileID: 0}
     - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_SortingOrder
       value: 2
@@ -5538,7 +5583,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300003 stripped
+--- !u!4 &5962310760847233718 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
   m_PrefabInstance: {fileID: 7300002}
@@ -5551,6 +5596,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_3
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.5
@@ -5563,10 +5612,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_3
-      objectReference: {fileID: 0}
     - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_SortingOrder
       value: 2
@@ -5580,7 +5625,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300005 stripped
+--- !u!4 &5962310760847233712 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
   m_PrefabInstance: {fileID: 7300004}
@@ -5593,6 +5638,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7100001}
     m_Modifications:
+    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+      propertyPath: m_Name
+      value: Obstacle_cyan_brazier_4
+      objectReference: {fileID: 0}
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5
@@ -5604,10 +5653,6 @@ PrefabInstance:
     - target: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
-      propertyPath: m_Name
-      value: Obstacle_cyan_brazier_4
       objectReference: {fileID: 0}
     - target: {fileID: 6936917553876205509, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
       propertyPath: m_SortingOrder
@@ -5622,7 +5667,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
---- !u!4 &7300007 stripped
+--- !u!4 &5962310760847233714 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5962310760844931348, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
   m_PrefabInstance: {fileID: 7300006}

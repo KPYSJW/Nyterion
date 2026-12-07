@@ -81,6 +81,14 @@ namespace Nytherion.GamePlay.Relics
         private Vector3 launchTargetOverride;
         private bool isAutoCollecting;
         private Transform autoCollectTarget;
+        private System.Action<RelicData> onCollected;
+        public float LaunchArcHeight => launchArcHeight;
+
+        public void DespawnWithoutCollecting()
+        {
+            onCollected = null;
+            ReturnToPool();
+        }
 
         private void Awake()
         {
@@ -181,8 +189,9 @@ namespace Nytherion.GamePlay.Relics
                    relicPickupDetector != null && relicPickupDetector.IsInPickupRange(player);
         }
 
-        public void Init(RelicData data, Transform player, RelicManager manager)
+        public void Init(RelicData data, Transform player, RelicManager manager, System.Action<RelicData> collected = null)
         {
+            onCollected = collected;
             relicData = data;
             playerTransform = player;
             relicManager = manager;
@@ -565,6 +574,9 @@ namespace Nytherion.GamePlay.Relics
             if (relicManager != null && relicData != null)
             {
                 relicManager.AddNewRelicToStorage(relicData);
+                var callback = onCollected;
+                onCollected = null;
+                callback?.Invoke(relicData);
             }
 
             ReturnToPool();

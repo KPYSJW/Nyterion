@@ -657,7 +657,6 @@ namespace Nytherion.GamePlay.Dungeon
         // 방 정보와 장애물 위치를 기준으로 몬스터 스폰을 실행합니다.
         private void SpawnMonstersInRooms(Dictionary<Vector2Int, Room> roomGrid, List<PlacedObstacleData> obstacles, Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
         {
-            if (dungeonData.isStage4FinalBoss) return;
             SpawnMonsters(roomGrid, obstacles, roomFloorData);
         }
 
@@ -688,6 +687,7 @@ namespace Nytherion.GamePlay.Dungeon
 
             tilemapVisualizer.InstantiateObstacles(obstaclesToPlace);
             tilemapVisualizer.InstantiateSpecialRoomObjects(specialRooms, dungeonData);
+            tilemapVisualizer.RebuildStage4MapOutline();
 
             if (_worldmapController != null && _minimapGenerator != null)
             {
@@ -721,22 +721,25 @@ namespace Nytherion.GamePlay.Dungeon
 
         #region --- 세부 구현 메서드 ---
 
-        // 일반 방의 유효한 바닥 위치에 몬스터를 무작위로 배치합니다.
+        // 일반 스테이지에서는 출구 역할의 보스방에도 몬스터를 준비하고 입장 시 활성화합니다.
         private void SpawnMonsters(Dictionary<Vector2Int, Room> roomGrid, List<PlacedObstacleData> obstacles, Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
         {
             if (dungeonData.dungeonMonsters == null || dungeonData.dungeonMonsters.Count == 0) return;
 
             HashSet<Vector2Int> obstaclePositions = new HashSet<Vector2Int>(obstacles.Select(o => Vector2Int.RoundToInt(o.worldPosition)));
 
-            foreach (Room room in roomGrid.Values.Where(r => r.type == RoomType.Normal && !r.cleared))
+            bool isBossStage = _dungeonManager == null || _dungeonManager.IsBossStage;
+            foreach (Room room in roomGrid.Values.Where(r => !r.cleared &&
+                (r.type == RoomType.Normal || (r.type == RoomType.Boss && !isBossStage))))
             {
                 if (!roomFloorData.TryGetValue(room, out HashSet<Vector2Int> floorTiles)) continue;
 
                 List<Vector2Int> candidatePositions = floorTiles.Where(pos => !obstaclePositions.Contains(pos)).ToList();
                 if (candidatePositions.Count == 0) continue;
 
-                float roomRatio = (float)(room.size.x * room.size.y) / (dungeonData.maxRoomSize.x * dungeonData.maxRoomSize.y);
-                int monsterCount = Mathf.RoundToInt(Mathf.Lerp(1, 5, roomRatio));
+                int minCount = Mathf.Clamp(dungeonData.minMonstersPerRoom, 0, candidatePositions.Count);
+                int maxCount = Mathf.Clamp(dungeonData.maxMonstersPerRoom, minCount, candidatePositions.Count);
+                int monsterCount = minCount == maxCount ? minCount : Random.Range(minCount, maxCount + 1);
 
                 for (int i = 0; i < monsterCount; i++)
                 {

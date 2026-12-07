@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9500000}
   m_Layer: 9
   m_Name: cyan_brazier
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,14 +81,14 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 16, y: 16}
+  m_Size: {x: 2.0022547, y: 2.0022547}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!70 &4592007852875866547
-CapsuleCollider2D:
+--- !u!60 &4592007852875866547
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -120,8 +120,37 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.9, y: 0.65}
-  m_Direction: 1
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.2170045}
+    oldSize: {x: 2.0022547, y: 2.0022547}
+    newSize: {x: 2.0022547, y: 2.0022547}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.11111111, y: 0.7777778}
+      - {x: 0.26666668, y: 0.7777778}
+      - {x: 0.36666667, y: 0.65555555}
+      - {x: 0.36666667, y: 0.6111111}
+      - {x: 0.42222223, y: 0.4888889}
+      - {x: 0.44444445, y: 0.4888889}
+      - {x: 0.5, y: 0.42222223}
+      - {x: 0.5555556, y: 0.21111111}
+      - {x: 0.54444444, y: -0.1}
+      - {x: 0.45555556, y: -0.13333333}
+      - {x: -0.5111111, y: -0.14444444}
+      - {x: -0.54444444, y: -0.1}
+      - {x: -0.54444444, y: -0.05555556}
+      - {x: -0.56666666, y: -0.04444444}
+      - {x: -0.56666666, y: 0.07777778}
+      - {x: -0.44444445, y: 0.33333334}
+      - {x: -0.44444445, y: 0.5111111}
+      - {x: -0.33333334, y: 0.6}
+      - {x: -0.24444444, y: 0.75555557}
+  m_UseDelaunayMesh: 0
 --- !u!114 &-5304944184601733769
 MonoBehaviour:
   m_ObjectHideFlags: 0

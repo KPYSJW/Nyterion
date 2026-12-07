@@ -44,6 +44,34 @@ namespace Nytherion.GamePlay.Dungeon
         private TilemapRenderer hiddenPortalRenderer;
         private bool portalRendererWasEnabled;
         private PortalTileController visualPortalController;
+        private GameObject stage4MapOutline;
+        private Mesh stage4MapOutlineMesh;
+        private static readonly HashSet<Collider2D> projectilePassThroughWalls = new HashSet<Collider2D>();
+        private readonly List<Collider2D> registeredProjectileWalls = new List<Collider2D>();
+
+        public static bool IsProjectilePassThroughWall(Collider2D collider) =>
+            collider != null && projectilePassThroughWalls.Contains(collider);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetProjectileWalls() => projectilePassThroughWalls.Clear();
+
+        private void RefreshProjectileWalls()
+        {
+            ClearProjectileWalls();
+            if (activeTileData == null || !activeTileData.isStage4FinalBoss || wallTilemap == null) return;
+            // Only the transparent boundary tilemap is exempt. Visible obstacle colliders stay unchanged.
+            foreach (Collider2D collider in wallTilemap.GetComponents<Collider2D>())
+            {
+                projectilePassThroughWalls.Add(collider);
+                registeredProjectileWalls.Add(collider);
+            }
+        }
+
+        private void ClearProjectileWalls()
+        {
+            foreach (Collider2D collider in registeredProjectileWalls) projectilePassThroughWalls.Remove(collider);
+            registeredProjectileWalls.Clear();
+        }
 
         private TileBase FloorTile => activeTileData != null && activeTileData.floorTile != null
             ? activeTileData.floorTile : floorTile;
@@ -62,6 +90,7 @@ namespace Nytherion.GamePlay.Dungeon
         public void ApplyDungeonTiles(DungeonData dungeonData)
         {
             activeTileData = dungeonData;
+            RefreshProjectileWalls();
         }
 
 
@@ -75,6 +104,7 @@ namespace Nytherion.GamePlay.Dungeon
             this.floorTilemap = floor;
             this.wallTilemap = wall;
             this.portalTilemap = portal;
+            RefreshProjectileWalls();
         }
 
         public void CreateObjectHolder()
@@ -391,6 +421,7 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void PaintWallsWithRuleTile(IEnumerable<Vector2Int> wallPositions)
         {
+            RefreshProjectileWalls();
             ReleaseWallTileBinding();
             RuleTile tile = WallRuleTile;
             if (tile is FloorAwareWallRuleTile floorAwareTile && wallTilemap != null && floorTilemap != null)
@@ -415,6 +446,8 @@ namespace Nytherion.GamePlay.Dungeon
 
         private void OnDestroy()
         {
+            ClearProjectileWalls();
+            ClearStage4MapOutline();
             ClearPortalVisuals();
             ReleaseWallTileBinding();
             if (createdDecorationTilemap != null)
@@ -459,7 +492,7 @@ namespace Nytherion.GamePlay.Dungeon
             var queue = new Queue<Vector2Int>();
             int entranceIndex = 0;
 
-            // Each contiguous three-cell entrance gets one visual centered on the existing tiles.
+            // Each entrance gets one visual; Stage 4 centers it on the floor strip instead of tile centers.
             while (cells.Count > 0)
             {
                 Vector2Int first = cells.OrderBy(cell => cell.x).ThenBy(cell => cell.y).First();
@@ -536,11 +569,35 @@ namespace Nytherion.GamePlay.Dungeon
                 if (!allOnFloor) continue;
 
                 Vector3 center = sum / entranceCells.Count;
+                if (activeTileData != null && activeTileData.isStage4FinalBoss)
+                    center = CenterStage4PortalOnFloorStrip(center, direction);
                 if (!IsPortalFootprintOnFloor(center, halfSize)) continue;
                 anchor = center;
                 return true;
             }
             return false;
+        }
+
+        private Vector3 CenterStage4PortalOnFloorStrip(Vector3 center, Vector2Int inwardDirection)
+        {
+            Vector3Int cell = floorTilemap.WorldToCell(center);
+            Vector3Int axis = inwardDirection.y != 0 ? Vector3Int.right : Vector3Int.up;
+            Vector3Int[] strip = FindPortalFloorStrip(cell, axis, floorTilemap.HasTile);
+            // Average the two edge-cell centers: even-width entrances can center between tiles.
+            Vector3 midpoint = (floorTilemap.GetCellCenterWorld(strip[0]) +
+                floorTilemap.GetCellCenterWorld(strip[1])) * 0.5f;
+            Vector3 tangent = (floorTilemap.CellToWorld(cell + axis) - floorTilemap.CellToWorld(cell)).normalized;
+            return center + tangent * Vector3.Dot(midpoint - center, tangent);
+        }
+
+        private static Vector3Int[] FindPortalFloorStrip(Vector3Int cell, Vector3Int axis,
+            System.Func<Vector3Int, bool> hasFloor)
+        {
+            Vector3Int first = cell;
+            Vector3Int last = cell;
+            while (hasFloor(first - axis)) first -= axis;
+            while (hasFloor(last + axis)) last += axis;
+            return new[] { first, last };
         }
 
         private bool IsPortalFootprintOnFloor(Vector3 center, Vector2 halfSize)
@@ -623,6 +680,8 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void Clear()
         {
+            ClearProjectileWalls();
+            ClearStage4MapOutline();
             ClearPortalVisuals();
             floorTilemap?.ClearAllTiles();
             wallTilemap?.ClearAllTiles();
@@ -727,6 +786,128 @@ namespace Nytherion.GamePlay.Dungeon
         /// <summary>
         /// 지정된 Tilemap 프리팹을 특정 위치에 그립니다.
         /// </summary>
+        public void RebuildStage4MapOutline()
+        {
+            ClearStage4MapOutline();
+            if (activeTileData == null || !activeTileData.isStage4FinalBoss || floorTilemap == null ||
+                activeTileData.stage4MapOutlineMaterial == null) return;
+
+            var occupied = new HashSet<Vector2Int>();
+            Sprite referenceSprite = null;
+            foreach (Vector3Int cell in floorTilemap.cellBounds.allPositionsWithin)
+            {
+                Sprite sprite = floorTilemap.GetSprite(cell);
+                if (sprite == null || floorTilemap.GetColor(cell).a <= 0f) continue;
+                occupied.Add(new Vector2Int(cell.x, cell.y));
+                if (referenceSprite == null) referenceSprite = sprite;
+            }
+            if (occupied.Count == 0) return;
+
+            HashSet<Vector2Int> exterior = FindStage4ExteriorCells(occupied);
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            float pixelWidth = 1f / Mathf.Max(1f, referenceSprite.pixelsPerUnit);
+            foreach (Vector2Int cell in occupied)
+            {
+                Vector3Int position = new Vector3Int(cell.x, cell.y, 0);
+                Vector3 bottomLeft = floorTilemap.CellToLocal(position);
+                Vector3 bottomRight = floorTilemap.CellToLocal(position + Vector3Int.right);
+                Vector3 topLeft = floorTilemap.CellToLocal(position + Vector3Int.up);
+                Vector3 topRight = floorTilemap.CellToLocal(position + Vector3Int.right + Vector3Int.up);
+                Vector3 right = (bottomRight - bottomLeft).normalized * pixelWidth;
+                Vector3 up = (topLeft - bottomLeft).normalized * pixelWidth;
+                if (exterior.Contains(cell + Vector2Int.up))
+                    AddStage4OutlineEdge(vertices, triangles, topLeft, topRight, up, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.right))
+                    AddStage4OutlineEdge(vertices, triangles, topRight, bottomRight, right, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.down))
+                    AddStage4OutlineEdge(vertices, triangles, bottomRight, bottomLeft, -up, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.left))
+                    AddStage4OutlineEdge(vertices, triangles, bottomLeft, topLeft, -right, pixelWidth);
+            }
+
+            stage4MapOutline = new GameObject("Stage4 Map Outer Outline");
+            stage4MapOutline.layer = floorTilemap.gameObject.layer;
+            stage4MapOutline.transform.SetParent(floorTilemap.transform, false);
+            stage4MapOutlineMesh = new Mesh { name = "Stage4 Map Outer Outline" };
+            if (vertices.Count > ushort.MaxValue)
+                stage4MapOutlineMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            stage4MapOutlineMesh.SetVertices(vertices);
+            stage4MapOutlineMesh.SetTriangles(triangles, 0);
+            stage4MapOutlineMesh.colors = Enumerable.Repeat(Color.white, vertices.Count).ToArray();
+            stage4MapOutlineMesh.uv = new Vector2[vertices.Count];
+            stage4MapOutlineMesh.RecalculateBounds();
+            stage4MapOutline.AddComponent<MeshFilter>().sharedMesh = stage4MapOutlineMesh;
+            MeshRenderer renderer = stage4MapOutline.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = activeTileData.stage4MapOutlineMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            TilemapRenderer floorRenderer = floorTilemap.GetComponent<TilemapRenderer>();
+            renderer.sortingLayerID = floorRenderer != null ? floorRenderer.sortingLayerID : 0;
+            // Draw behind the floor so corner joins never cover the map's artwork.
+            renderer.sortingOrder = floorRenderer != null ? floorRenderer.sortingOrder - 1 : -11;
+        }
+
+        private static HashSet<Vector2Int> FindStage4ExteriorCells(HashSet<Vector2Int> occupied)
+        {
+            var exterior = new HashSet<Vector2Int>();
+            if (occupied.Count == 0) return exterior;
+            int minX = occupied.Min(cell => cell.x) - 1;
+            int maxX = occupied.Max(cell => cell.x) + 1;
+            int minY = occupied.Min(cell => cell.y) - 1;
+            int maxY = occupied.Max(cell => cell.y) + 1;
+            var pending = new Queue<Vector2Int>();
+            Vector2Int first = new Vector2Int(minX, minY);
+            exterior.Add(first);
+            pending.Enqueue(first);
+            Vector2Int[] directions = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+            while (pending.Count > 0)
+            {
+                Vector2Int current = pending.Dequeue();
+                foreach (Vector2Int direction in directions)
+                {
+                    Vector2Int next = current + direction;
+                    if (next.x < minX || next.x > maxX || next.y < minY || next.y > maxY ||
+                        occupied.Contains(next) || !exterior.Add(next)) continue;
+                    pending.Enqueue(next);
+                }
+            }
+            return exterior;
+        }
+
+        private static void AddStage4OutlineEdge(List<Vector3> vertices, List<int> triangles,
+            Vector3 from, Vector3 to, Vector3 outward, float width)
+        {
+            // Extend the ends by one pixel to close outer corner gaps. The floor hides inward overlap.
+            Vector3 extension = (to - from).normalized * width;
+            from -= extension;
+            to += extension;
+            int first = vertices.Count;
+            vertices.Add(from);
+            vertices.Add(to);
+            vertices.Add(to + outward);
+            vertices.Add(from + outward);
+            triangles.Add(first); triangles.Add(first + 1); triangles.Add(first + 2);
+            triangles.Add(first); triangles.Add(first + 2); triangles.Add(first + 3);
+        }
+
+        private void ClearStage4MapOutline()
+        {
+            if (stage4MapOutline != null)
+            {
+                stage4MapOutline.SetActive(false);
+                if (Application.isPlaying) Destroy(stage4MapOutline);
+                else DestroyImmediate(stage4MapOutline);
+            }
+            if (stage4MapOutlineMesh != null)
+            {
+                if (Application.isPlaying) Destroy(stage4MapOutlineMesh);
+                else DestroyImmediate(stage4MapOutlineMesh);
+            }
+            stage4MapOutline = null;
+            stage4MapOutlineMesh = null;
+        }
+
         private void PaintPrefab(Vector2 roomCenter, Tilemap prefabTilemap)
         {
             if (prefabTilemap == null) return;

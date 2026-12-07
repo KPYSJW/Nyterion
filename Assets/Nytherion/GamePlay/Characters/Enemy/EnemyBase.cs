@@ -5,6 +5,7 @@ using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Enemy;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.GamePlay.Items;
 
 
 using UnityEngine;
@@ -427,11 +428,19 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void DropItems()
         {
-            if (enemyData != null && currencyDataManager != null && Random.value <= enemyData.dropChance)
+            if (enemyData == null || enemyData.dropChance <= 0f || enemyData.goldDropAmount <= 0 ||
+                (enemyData.dropChance < 1f && Random.value >= enemyData.dropChance)) return;
+            GameObject prefab = enemyData.goldDropPrefab;
+            if (prefab == null || prefab.GetComponent<ItemPickup>() == null)
             {
-                currencyDataManager.AddCurrency(Core.Enums.CurrencyType.Gold,10);
+                Debug.LogError($"[Enemy Drop] {enemyData.enemyName}: Assign a gold drop prefab with ItemPickup in EnemyData.", this);
+                return;
             }
 
+            DungeonManager dungeon = FindObjectOfType<DungeonManager>();
+            // Coins belong to the dungeon, so returning the dead enemy to its pool cannot remove them.
+            Transform parent = dungeon != null ? dungeon.transform : null;
+            ItemPickup.SpawnGold(prefab, GetFootPosition(), enemyData.goldDropAmount, parent, currencyDataManager);
         }
        /* private void OnCollisionEnter2D(Collision2D collision)
         {

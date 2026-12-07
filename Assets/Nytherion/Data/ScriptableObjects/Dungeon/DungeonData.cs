@@ -43,6 +43,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Header("Stage 4 Final Boss Stage Only")]
         [Tooltip("Use only for Stage 4: Start -> Shop -> Passage -> Boss, with fixed prefab floors and portal links.")]
         public bool isStage4FinalBoss;
+        [Tooltip("Material for the outer Stage 4 map border. Leave null to disable.")]
+        public Material stage4MapOutlineMaterial;
         [Tooltip("Stage 4's long passage. Author its floor Tilemap around local (0, 0), with an Objects child for fixed decorations.")]
         public GameObject stage4PassagePrefab;
         [Min(4), Tooltip("Empty cells between Stage 4 preset bounds. Does not affect procedural stages.")]
@@ -154,6 +156,12 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Header("Monster Settings")]
         [Tooltip("�� �������� ������ �� �ִ� ���� ������ ����Դϴ�.")]
         public List<EnemyData> dungeonMonsters;
+
+        [Tooltip("Minimum monsters per combat room. Set equal to the maximum for a fixed count.")]
+        [Min(0)] public int minMonstersPerRoom = 8;
+
+        [Tooltip("Maximum monsters per combat room, inclusive. Does not affect boss spawns.")]
+        [Min(0)] public int maxMonstersPerRoom = 12;
 
         [Header("Wall Settings")]
         [Tooltip("������ ���� �β� (Ÿ�� ����)�Դϴ�.")]
