@@ -377,7 +377,8 @@ namespace Nytherion.GamePlay.Dungeon
                 result.roomConnections,
                 result.obstacles,
                 result.rooms,
-                result.startRoom
+                result.startRoom,
+                result.portalLinks
             );
 
             RegisterPortalLinks(result.portalLinks);
@@ -661,7 +662,7 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         // 바닥, 벽, 포탈, 장애물, 특수 방 오브젝트를 그리고 지도 UI를 초기화합니다.
-        private void VisualizeDungeon(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom)
+        private void VisualizeDungeon(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom, List<Tuple<Vector2Int, Vector2Int>> portalLinks)
         {
             HashSet<Vector2Int> normalFloorPositions = new HashSet<Vector2Int>(totalFloorPositions);
             List<Room> specialRooms = allRooms.Where(r => r.type != RoomType.Normal).ToList();
@@ -692,7 +693,7 @@ namespace Nytherion.GamePlay.Dungeon
             if (_worldmapController != null && _minimapGenerator != null)
             {
                 _worldmapController.DrawMap(allRooms, roomConnections, dungeonData);
-                _minimapGenerator.InitializeMap(tilemapVisualizer, obstaclesToPlace, portalPositions, roomFloorData, allRooms, startRoom);
+                _minimapGenerator.InitializeMap(tilemapVisualizer, obstaclesToPlace, portalPositions, roomFloorData, allRooms, startRoom, portalLinks);
             }
         }
 

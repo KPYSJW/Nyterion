@@ -63,6 +63,8 @@ namespace Nytherion.GamePlay.Dungeon
         private RoomFirstDungeonGenerator.Room previousPlayerRoom = null;
         private bool hasBossSpawned = false;
         private bool hasExitRoomEncounterStarted;
+        private EnemyBase finalBossDying;
+        private Coroutine finalBossDeathRoutine;
 
         private EventManager _eventManager;
         private SaveLoadManager _saveLoadManager;
@@ -288,6 +290,9 @@ namespace Nytherion.GamePlay.Dungeon
 
         public void ClearDungeonData()
         {
+            if (finalBossDeathRoutine != null) StopCoroutine(finalBossDeathRoutine);
+            finalBossDeathRoutine = null;
+            finalBossDying = null;
             _stageManager?.ClearVictoryPortal();
             foreach (GoldDropPresentation drop in GetComponentsInChildren<GoldDropPresentation>(true))
             {
@@ -494,6 +499,13 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (deadEnemy == null) return;
             RoomFirstDungeonGenerator.Room room = deadEnemy.homeRoom;
+            if (room != null && currentDungeonData != null && currentDungeonData.isStage4FinalBoss &&
+                deadEnemy is BossGameMasterEnemy)
+            {
+                finalBossDying = deadEnemy;
+                if (finalBossDeathRoutine != null) StopCoroutine(finalBossDeathRoutine);
+                finalBossDeathRoutine = StartCoroutine(WaitForFinalBossDeath(room, deadEnemy));
+            }
             if (room != null && !room.cleared && IsRoomCleared(room))
             {
                 room.cleared = true;
@@ -608,15 +620,22 @@ namespace Nytherion.GamePlay.Dungeon
             }
         }
 
+        private IEnumerator WaitForFinalBossDeath(RoomFirstDungeonGenerator.Room room, EnemyBase boss)
+        {
+            while (boss != null && boss.IsDeathPresentationPlaying) yield return null;
+            finalBossDeathRoutine = null;
+            finalBossDying = null;
+            if (currentDungeonData != null && currentDungeonData.isStage4FinalBoss &&
+                AllDungeonRooms != null && AllDungeonRooms.Contains(room)) SpawnBossRoomRewards(room);
+        }
+
         private void SpawnBossRoomRewards(RoomFirstDungeonGenerator.Room room)
         {
             if (_stageManager == null || room == null || !room.cleared) return;
-            if (currentDungeonData != null && currentDungeonData.isStage4FinalBoss)
-            {
-                _stageManager.ReportFinalBossClear();
-                return;
-            }
+            bool finalStage = currentDungeonData != null && currentDungeonData.isStage4FinalBoss;
+            if (finalStage && finalBossDying != null && finalBossDying.IsDeathPresentationPlaying) return;
             _stageManager.SpawnBossPortal(room.center);
+            if (finalStage) return;
             if (_stageManager.HasBossRewardChest) return;
 
             var prefab = _stageManager.BossRewardChestPrefab;

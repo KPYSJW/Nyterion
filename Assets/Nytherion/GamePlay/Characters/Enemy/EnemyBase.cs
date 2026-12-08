@@ -27,6 +27,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         public float CurrentHealth => currentHealth;
         public float MaxHealth { get; private set; }
         public bool isDead { get; private set; } = false;
+        public bool IsDeathPresentationPlaying { get; private set; }
         protected virtual bool HasUnlimitedHealth => false;
         protected virtual float InitialHealth => enemyData != null ? enemyData.maxHealth : 0f;
         protected virtual bool CanReceiveDamage => true;
@@ -157,6 +158,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             MaxHealth = InitialHealth;
             currentHealth = MaxHealth;
             isDead = false;
+            IsDeathPresentationPlaying = false;
             homeRoom = null;
             gameObject.SetActive(true);
             deathDissolve?.ResetState(spriteRenderer);
@@ -277,6 +279,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (isDead) return;
 
             isDead = true;
+            IsDeathPresentationPlaying = true;
             DropItems();
 
             if (aiController != null)
@@ -306,17 +309,26 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 spriteRenderer.color = originalColor;
             }
 
+            PlayDeathPresentation(() =>
+            {
+                IsDeathPresentationPlaying = false;
+                ReturnToPool();
+            });
+        }
+
+        protected virtual void PlayDeathPresentation(System.Action onComplete)
+        {
             if (deathDissolve != null)
             {
                 deathDissolve.Play(
                     spriteRenderer,
                     deathDissolveDuration,
                     deathDissolvePixelSize,
-                    ReturnToPool);
+                    onComplete);
             }
             else
             {
-                ReturnToPool();
+                onComplete?.Invoke();
             }
         }
 

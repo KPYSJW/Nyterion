@@ -6,6 +6,9 @@ using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using VContainer;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.Core.Managers;
+using TMPro;
+using System;
 
 namespace Nytherion.UI.Map
 {
@@ -17,6 +20,7 @@ namespace Nytherion.UI.Map
         [Header("UI 참조")]
         [Tooltip("미니맵 텍스처를 표시할 RawImage UI 컴포넌트")]
         public RawImage mapImage;
+        [SerializeField] private TMP_Text stageLabel;
 
         [Header("정적 아이콘 스타일")]
         [Tooltip("포탈 아이콘의 픽셀 반경")]
@@ -26,8 +30,10 @@ namespace Nytherion.UI.Map
         public Color floorColor = new Color(0.10f, 0.14f, 0.18f);
         [Tooltip("벽 타일의 색상")]
         public Color wallColor = new Color(0.40f, 0.48f, 0.56f);
-        [Tooltip("포탈 아이콘의 색상")]
+        [Tooltip("일반 방으로 이동하는 포탈 색상")]
         public Color portalColor = new Color(0.22f, 0.85f, 0.80f);
+        public Color bossPortalColor = new Color(0.96f, 0.30f, 0.27f);
+        public Color shopPortalColor = new Color(0.98f, 0.76f, 0.22f);
         [Tooltip("맵의 배경색")]
         public Color backgroundColor = new Color(0.025f, 0.035f, 0.055f, 0.94f);
 
@@ -47,11 +53,8 @@ namespace Nytherion.UI.Map
         private int mapWidth, mapHeight; // 텍스처의 전체 너비와 높이
         private bool isInitialized = false;
 
-        // 플레이어의 현재 방과 방 데이터를 저장하기 위한 변수
-        private RoomFirstDungeonGenerator.Room lastPlayerRoom = null;
+        // 포탈 목적지 판별에 사용하는 방별 바닥 데이터
         private Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> roomFloorData;
-        private Vector2 roomMin;
-        private Vector2 roomMax;
 
         // 동적 아이콘 인스턴스 및 풀
         private RectTransform playerIconInstance;
@@ -59,11 +62,16 @@ namespace Nytherion.UI.Map
 
         // 의존성 주입
         private DungeonManager _dungeonManager;
+        private StageManager stageManager;
+        private int displayedChapter = -1;
+        private int displayedStage = -1;
 
         [Inject]
-        public void Construct(DungeonManager dungeonManager = null)
+        public void Construct(DungeonManager dungeonManager = null, StageManager stageManager = null)
         {
             _dungeonManager = dungeonManager;
+            this.stageManager = stageManager;
+            UpdateStageLabel();
             if (dungeonManager == null)
             {
                 Debug.LogWarning("[MinimapTileGenerator] DungeonManager가 주입되지 않았습니다. 미니맵 기능이 작동하지 않습니다.");
@@ -78,7 +86,8 @@ namespace Nytherion.UI.Map
             HashSet<Vector2Int> portals, 
             Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> roomFloorData, 
             List<RoomFirstDungeonGenerator.Room> allRooms,
-            RoomFirstDungeonGenerator.Room startRoom)
+            RoomFirstDungeonGenerator.Room startRoom,
+            List<Tuple<Vector2Int, Vector2Int>> portalLinks = null)
         {
             isInitialized = false;
             if (!ValidateInitializationParameters(visualizer)) return;
@@ -96,40 +105,40 @@ namespace Nytherion.UI.Map
             }
 
             // 맵 경계를 기반으로 텍스처를 생성하고 그립니다.
-            CreateMinimapTexture(visualizer.floorTilemap, portals);
+            CreateMinimapTexture(visualizer.floorTilemap, portals, portalLinks);
 
             // 플레이어, 적 등 동적 아이콘을 초기화합니다.
             InitializeDynamicIcons();
             isInitialized = true;
 
-            if(startRoom != null)
-            {
-                lastPlayerRoom = startRoom;
-                UpdateMinimapView(startRoom);
-            }
-            else
-            {
-                roomMin = roomMax = _dungeonManager != null && _dungeonManager.playerObject != null
-                    ? (Vector2)_dungeonManager.playerObject.transform.position : Vector2.zero;
-            }
             UpdateViewPosition();
         }
 
         private void LateUpdate()
         {
+            UpdateStageLabel();
             if (!isInitialized || _dungeonManager == null || _dungeonManager.playerObject == null) return;
-
-            // 플레이어가 새로운 방에 들어갔는지 확인하여 미니맵 뷰를 업데이트합니다.
-            RoomFirstDungeonGenerator.Room currentPlayerRoom = _dungeonManager.FindCurrentPlayerRoom();
-            if (currentPlayerRoom != null && currentPlayerRoom != lastPlayerRoom)
-            {
-                lastPlayerRoom = currentPlayerRoom;
-                UpdateMinimapView(lastPlayerRoom);
-            }
 
             // 플레이어와 적 아이콘의 위치를 매 프레임 업데이트합니다.
             UpdateViewPosition();
             UpdateDynamicIconsPosition();
+        }
+
+        private void UpdateStageLabel()
+        {
+            if (stageLabel == null) return;
+            var stage = stageManager != null ? stageManager.CurrentStage : null;
+            if (stage == null)
+            {
+                stageLabel.text = string.Empty;
+                displayedChapter = displayedStage = -1;
+                return;
+            }
+            if (displayedChapter == stage.chapterNumber && displayedStage == stage.stageNumber) return;
+
+            displayedChapter = stage.chapterNumber;
+            displayedStage = stage.stageNumber;
+            stageLabel.SetText("Stage {0}-{1}", displayedChapter, displayedStage);
         }
 
         /// <summary>
@@ -187,7 +196,8 @@ namespace Nytherion.UI.Map
         /// <summary>
         /// 바닥과 한 타일 두께의 윤곽, 포탈만 표시합니다.
         /// </summary>
-        private void CreateMinimapTexture(Tilemap floorTilemap, HashSet<Vector2Int> portals)
+        private void CreateMinimapTexture(Tilemap floorTilemap, HashSet<Vector2Int> portals,
+            List<Tuple<Vector2Int, Vector2Int>> portalLinks)
         {
             if (minimapTexture != null) Destroy(minimapTexture);
             minimapTexture = new Texture2D(mapWidth, mapHeight, TextureFormat.RGBA32, false)
@@ -219,10 +229,17 @@ namespace Nytherion.UI.Map
             }
 
             // 장식물과 파괴형 오브젝트는 생략하고 이동 지점만 강조합니다.
+            var destinations = MinimapPortalDestinations.Build(portals, portalLinks, roomFloorData);
             if (portals != null)
             foreach (Vector2Int portalPos in portals)
             {
-                DrawStaticIcon(baseLayerPixels, portalPos.x - mapOffset.x, portalPos.y - mapOffset.y, portalColor);
+                Color color = portalColor;
+                if (destinations.TryGetValue(portalPos, out var destinationType))
+                {
+                    if (destinationType == RoomFirstDungeonGenerator.RoomType.Boss) color = bossPortalColor;
+                    else if (destinationType == RoomFirstDungeonGenerator.RoomType.Shop) color = shopPortalColor;
+                }
+                DrawStaticIcon(baseLayerPixels, portalPos.x - mapOffset.x, portalPos.y - mapOffset.y, color);
             }
 
             minimapTexture.SetPixels(baseLayerPixels);
@@ -309,52 +326,17 @@ namespace Nytherion.UI.Map
         }
 
         /// <summary>
-        /// 플레이어가 있는 방을 중심으로 미니맵 뷰(보여지는 영역)를 업데이트합니다.
+        /// 플레이어를 정중앙에 유지하며 같은 확대 비율로 지도를 스크롤합니다.
         /// </summary>
-        private void UpdateMinimapView(RoomFirstDungeonGenerator.Room room)
-        {
-            if (roomFloorData == null || !roomFloorData.TryGetValue(room, out HashSet<Vector2Int> tilesInRoom) || tilesInRoom.Count == 0)
-            {
-                return;
-            }
-
-            // 1. 방의 경계와 시각적 중심점을 계산합니다.
-            Vector2Int minPos = tilesInRoom.First();
-            Vector2Int maxPos = tilesInRoom.First();
-            foreach (Vector2Int tile in tilesInRoom)
-            {
-                minPos.x = Mathf.Min(minPos.x, tile.x);
-                minPos.y = Mathf.Min(minPos.y, tile.y);
-                maxPos.x = Mathf.Max(maxPos.x, tile.x);
-                maxPos.y = Mathf.Max(maxPos.y, tile.y);
-            }
-            roomMin = minPos;
-            roomMax = (Vector2)maxPos + Vector2.one;
-        }
-
         private void UpdateViewPosition()
         {
+            if (_dungeonManager == null || _dungeonManager.playerObject == null) return;
             Rect rect = mapImage.rectTransform.rect;
             if (rect.width <= 0f || rect.height <= 0f || mapWidth <= 0 || mapHeight <= 0) return;
 
             float height = Mathf.Max(8f, viewHeightInTiles);
             float width = height * rect.width / rect.height;
-            Vector2 center = (roomMin + roomMax) * 0.5f;
-            if (_dungeonManager != null && _dungeonManager.playerObject != null)
-            {
-                Vector2 player = _dungeonManager.playerObject.transform.position;
-                // Large rooms scroll at the same scale; small rooms remain centered.
-                // Keep the marker inside the circular mask, including diagonal movement.
-                float halfWidth = Mathf.Max(1f, width * 0.5f - 3f);
-                float halfHeight = Mathf.Max(1f, height * 0.5f - 3f);
-                Vector2 offset = center - player;
-                Vector2 normalizedOffset = new Vector2(offset.x / halfWidth, offset.y / halfHeight);
-                if (normalizedOffset.sqrMagnitude > 1f)
-                {
-                    normalizedOffset.Normalize();
-                    center = player + new Vector2(normalizedOffset.x * halfWidth, normalizedOffset.y * halfHeight);
-                }
-            }
+            Vector2 center = _dungeonManager.playerObject.transform.position;
 
             // Clamp wrapping keeps the padded background solid beyond the texture's edges.
             mapImage.uvRect = new Rect((center.x - width * 0.5f - mapOffset.x) / mapWidth,
@@ -413,6 +395,73 @@ namespace Nytherion.UI.Map
         private void OnDestroy()
         {
             if (minimapTexture != null) Destroy(minimapTexture);
+        }
+    }
+
+    internal static class MinimapPortalDestinations
+    {
+        private static readonly Vector2Int[] Directions = {
+            new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1)
+        };
+
+        public static Dictionary<Vector2Int, RoomFirstDungeonGenerator.RoomType> Build(
+            HashSet<Vector2Int> portals, IEnumerable<Tuple<Vector2Int, Vector2Int>> links,
+            Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> floors)
+        {
+            var result = new Dictionary<Vector2Int, RoomFirstDungeonGenerator.RoomType>();
+            if (portals == null || links == null || floors == null) return result;
+
+            var pairs = new List<Tuple<Vector2Int, Vector2Int>>();
+            var centers = new HashSet<Vector2Int>();
+            foreach (var pair in links)
+            {
+                if (pair == null) continue;
+                pairs.Add(pair);
+                centers.Add(pair.Item1);
+                centers.Add(pair.Item2);
+            }
+            foreach (var pair in pairs)
+            {
+                var destination = FindRoomType(pair.Item2, floors);
+                if (destination.HasValue) AddStrip(pair.Item1, destination.Value, portals, centers, result);
+                destination = FindRoomType(pair.Item1, floors);
+                if (destination.HasValue) AddStrip(pair.Item2, destination.Value, portals, centers, result);
+            }
+            return result;
+        }
+
+        private static RoomFirstDungeonGenerator.RoomType? FindRoomType(Vector2Int portal,
+            Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> floors)
+        {
+            foreach (var pair in floors)
+                if (pair.Key != null && pair.Value != null && pair.Value.Contains(portal)) return pair.Key.type;
+            // Portal centers are wall cells, one cardinal cell outside their room's floor.
+            foreach (var pair in floors)
+            {
+                if (pair.Key == null || pair.Value == null) continue;
+                foreach (var direction in Directions)
+                    if (pair.Value.Contains(portal + direction)) return pair.Key.type;
+            }
+            return null;
+        }
+
+        private static void AddStrip(Vector2Int center, RoomFirstDungeonGenerator.RoomType type,
+            HashSet<Vector2Int> portals, HashSet<Vector2Int> centers,
+            Dictionary<Vector2Int, RoomFirstDungeonGenerator.RoomType> result)
+        {
+            if (!portals.Contains(center)) return;
+            result[center] = type;
+            // Cover both three-cell and five-cell portals without guessing their width.
+            // Stop at another registered center so touching portals retain their own destination.
+            foreach (var direction in Directions)
+            {
+                var cell = center + direction;
+                while (portals.Contains(cell) && !centers.Contains(cell))
+                {
+                    result[cell] = type;
+                    cell += direction;
+                }
+            }
         }
     }
 }

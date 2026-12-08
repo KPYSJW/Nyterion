@@ -111,6 +111,11 @@ namespace Nytherion.Core.Managers
         /// </summary>
         public void AdvanceToNextStage()
         {
+            if (CurrentStage?.dungeonData != null && CurrentStage.dungeonData.isStage4FinalBoss)
+            {
+                if (activeVictoryPortal != null) ReportFinalBossClear();
+                return;
+            }
             if (CurrentStage.nextStageData == null)
             {
                 Debug.Log("마지막 스테이지 클리어!");
