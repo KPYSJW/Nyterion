@@ -276,6 +276,12 @@ namespace Nytherion.GamePlay.Dungeon
             if (activeTileData == null || floorTilemap == null || floorPositions == null)
                 return;
 
+            if (activeTileData.floorSurfaceStyle != null && activeTileData.floorSurfaceStyle.IsUsable)
+            {
+                PaintStyledFloor(new HashSet<Vector2Int>(floorPositions), portalPositions, obstacles);
+                return;
+            }
+
             FloorDecorationPattern[] patterns = activeTileData.floorDecorations?
                 .Where(pattern => pattern != null && pattern.IsComplete)
                 .ToArray();
@@ -316,6 +322,153 @@ namespace Nytherion.GamePlay.Dungeon
                         break;
                 }
             }
+        }
+
+        private void PaintStyledFloor(HashSet<Vector2Int> floor, IEnumerable<Vector2Int> portals,
+            List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
+        {
+            FloorSurfaceStyle style = activeTileData.floorSurfaceStyle;
+            var baseTiles = style.baseTiles.Where(tile => tile != null).ToArray();
+            var inlays = style.inlayTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            var debris = style.debrisTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            var blocked = GetDecorationBlockedCells(portals, obstacles);
+            var plan = FloorSurfaceLayout.Build(floor, blocked, style.seed, style.debrisDensity);
+            bool slabs = style.slabTiles != null && style.slabTiles.Length == 16 && style.slabTiles.All(tile => tile != null);
+            bool cobbles = style.cobbleTiles != null && style.cobbleTiles.Length == 4 && style.cobbleTiles.All(tile => tile != null);
+            EnsureDecorationTilemap();
+            foreach (var cell in floor)
+            {
+                uint hash = FloorSurfaceLayout.Hash(cell.x, cell.y, (uint)style.seed);
+                float wear = GetFloorPatchNoise((Vector3Int)cell, 3.5f, (uint)style.seed ^ 0xD1B54A35u);
+                TileBase tile = wear < 0.42f ? baseTiles[hash % (uint)baseTiles.Length] : baseTiles[0];
+                float material = GetFloorPatchNoise((Vector3Int)cell, 8f, (uint)style.seed ^ 0x94D049BBu);
+                Color tint = Color.white;
+                if (plan.wallDistances[cell] > 1 && slabs && material < 0.3f)
+                {
+                    tile = style.slabTiles[PositiveRemainder(cell.y, 4) * 4 + PositiveRemainder(cell.x, 4)];
+                    tint = style.materialTint;
+                }
+                else if (plan.wallDistances[cell] > 1 && cobbles && material > 0.68f)
+                {
+                    tile = style.cobbleTiles[PositiveRemainder(cell.y, 2) * 2 + PositiveRemainder(cell.x, 2)];
+                    tint = style.materialTint;
+                }
+                floorTilemap.SetTile((Vector3Int)cell, tile);
+                // Wear sprites carry the same background as the quiet floor. Keep their tint
+                // identical so a tile boundary does not become a visible square around a mark.
+                TintFloorCell(cell, tint);
+            }
+            if (style.pavingTiles != null && style.pavingTiles.Length == 9 && style.pavingTiles.All(tile => tile != null))
+            {
+                foreach (var panel in plan.panels)
+                {
+                    TileBase[] panelTiles = style.pavingTiles;
+                    Color panelTint = style.pavingTint;
+                    int kind = plan.panelKinds.TryGetValue(new Vector2Int(panel.xMin, panel.yMin), out int plannedKind)
+                        ? plannedKind : FloorSurfaceLayout.PanelKind(panel, style.seed);
+                    TileBase[] candidate = kind == 1 || kind == 4 || kind == 5 ? style.ornatePavingTiles : kind == 2 ? style.redCarpetTiles :
+                        kind == 3 ? style.blueCarpetTiles : null;
+                    if (candidate != null && candidate.Length == 9 && candidate.All(tile => tile != null))
+                    {
+                        panelTiles = candidate;
+                        panelTint = kind == 4 || kind == 5 ? style.mosaicTint : kind == 1 ? style.ornatePavingTint :
+                            kind == 2 ? style.redCarpetTint : style.blueCarpetTint;
+                    }
+                    for (int y = panel.yMin; y < panel.yMax; y++)
+                    for (int x = panel.xMin; x < panel.xMax; x++)
+                    {
+                        int column = x == panel.xMin ? 0 : x == panel.xMax - 1 ? 2 : 1;
+                        int row = y == panel.yMin ? 0 : y == panel.yMax - 1 ? 2 : 1;
+                        var cell = new Vector2Int(x, y);
+                        PaintSurfaceDetail(cell, panelTiles[row * 3 + column], panelTint);
+                    }
+                    if (kind == 4 || kind == 5) PaintPatternedInlay(panel, kind, style);
+                    if (inlays.Length > 0 && panelTiles == style.pavingTiles)
+                    {
+                        var center = new Vector2Int(panel.xMin + panel.width / 2, panel.yMin + panel.height / 2);
+                        int index = (int)(FloorSurfaceLayout.Hash(center.x, center.y, (uint)style.seed) % (uint)inlays.Length);
+                        PaintSurfaceDetail(center, inlays[index], style.inlayTint);
+                    }
+                    else if (panelTiles == candidate && (kind == 2 || kind == 3))
+                    {
+                        var emblems = (kind == 2 ? style.redCarpetEmblems : style.blueCarpetEmblems)?
+                            .Where(tile => tile != null).ToArray() ?? new TileBase[0];
+                        if (emblems.Length > 0)
+                        {
+                            var center = new Vector2Int(panel.xMin + panel.width / 2, panel.yMin + panel.height / 2);
+                            int index = (int)(FloorSurfaceLayout.Hash(center.x, center.y, (uint)style.seed) % (uint)emblems.Length);
+                            PaintSurfaceDetail(center, emblems[index], panelTint);
+                        }
+                    }
+                }
+            }
+            if (debris.Length > 0)
+                foreach (var cell in plan.debris)
+                {
+                    int index = (int)(FloorSurfaceLayout.Hash(cell.x, cell.y, (uint)style.seed) % (uint)debris.Length);
+                    PaintSurfaceDetail(cell, debris[index], style.debrisTint);
+                }
+        }
+
+        private static int PositiveRemainder(int value, int divisor) => (value % divisor + divisor) % divisor;
+
+        private void PaintPatternedInlay(RectInt panel, int kind, FloorSurfaceStyle style)
+        {
+            TileBase[] center = kind == 4 ? style.mosaicCenterTiles : style.diamondTiles;
+            if (center == null || center.Length != 4 || center.Any(tile => tile == null)) return;
+            var rosettes = style.mosaicRosetteTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            int centerX = panel.xMin + (panel.width - 2) / 2;
+            int centerY = panel.yMin + (panel.height - 2) / 2;
+            for (int y = panel.yMin + 1; y < panel.yMax - 1; y++)
+            for (int x = panel.xMin + 1; x < panel.xMax - 1; x++)
+            {
+                TileBase tile;
+                if (kind == 5)
+                    tile = center[PositiveRemainder(y - panel.yMin - 1, 2) * 2 + PositiveRemainder(x - panel.xMin - 1, 2)];
+                else if (x >= centerX && x < centerX + 2 && y >= centerY && y < centerY + 2)
+                    tile = center[(y - centerY) * 2 + x - centerX];
+                else if (rosettes.Length > 0)
+                    tile = rosettes[(int)(FloorSurfaceLayout.Hash(x, y, (uint)style.seed) % (uint)rosettes.Length)];
+                else continue;
+                PaintSurfaceDetail(new Vector2Int(x, y), tile, style.mosaicTint);
+            }
+        }
+
+        private void TintFloorCell(Vector2Int cell, Color color)
+        {
+            floorTilemap.RemoveTileFlags((Vector3Int)cell, TileFlags.LockColor);
+            floorTilemap.SetColor((Vector3Int)cell, color);
+        }
+
+        public void PaintWaterPools(IEnumerable<HashSet<Vector2Int>> rooms)
+        {
+            FloorSurfaceStyle style = activeTileData?.floorSurfaceStyle;
+            if (wallTilemap == null || style == null || style.waterPoolChance <= 0f || style.waterTiles == null ||
+                style.waterTiles.Length != 9 || style.waterTiles.Any(tile => tile == null)) return;
+            // A translucent overlay alone cannot block movement: the pool is painted onto the
+            // existing Wall layer with full Grid collider tiles and the wall's Not Walkable modifier.
+            if (style.waterTiles.Any(tile => !(tile is Tile gridTile) || gridTile.colliderType != Tile.ColliderType.Grid))
+            {
+                Debug.LogError("[Floor Water] Pool tiles require Grid colliders.");
+                return;
+            }
+            var water = FloorWaterLayout.SelectPools(rooms, style.seed, style.waterPoolChance);
+            foreach (var cell in water)
+            {
+                int column = !water.Contains(cell + Vector2Int.left) ? 0 : !water.Contains(cell + Vector2Int.right) ? 2 : 1;
+                int row = !water.Contains(cell + Vector2Int.down) ? 0 : !water.Contains(cell + Vector2Int.up) ? 2 : 1;
+                wallTilemap.SetTile((Vector3Int)cell, style.waterTiles[row * 3 + column]);
+            }
+            var collider = wallTilemap.GetComponent<TilemapCollider2D>();
+            if (collider != null && collider.hasTilemapChanges) collider.ProcessTilemapChanges();
+        }
+
+        private void PaintSurfaceDetail(Vector2Int cell, TileBase tile, Color tint)
+        {
+            Vector3Int target = decorationTilemap.WorldToCell(floorTilemap.GetCellCenterWorld((Vector3Int)cell));
+            decorationTilemap.SetTile(target, tile);
+            decorationTilemap.RemoveTileFlags(target, TileFlags.LockColor);
+            decorationTilemap.SetColor(target, tint);
         }
 
         private void EnsureDecorationTilemap()

@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dbe34244b574cc1b832da775b21d60b, type: 3}
+  m_Name: Stage1FloorSurface
+  m_EditorClassIdentifier: 
+  baseTiles:
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: 2060fd6e4e6d4ca8b30f1a11fdf52d41, type: 2}
+  - {fileID: 11400000, guid: 7faa5a1bf8ff45cab1d95d1ff9ebca63, type: 2}
+  - {fileID: 11400000, guid: 5aeba9d5edf543e4b9396665fd7efcf5, type: 2}
+  pavingTiles:
+  - {fileID: 11400000, guid: 66eb296bb95d4eb2865a7b8b408a9d22, type: 2}
+  - {fileID: 11400000, guid: aff077f7a3d540a287564dcc40d520f4, type: 2}
+  - {fileID: 11400000, guid: f958da28d0334cc886f3dcaa283891a0, type: 2}
+  - {fileID: 11400000, guid: 5392cc69ebb64817bda41eecbab379e5, type: 2}
+  - {fileID: 11400000, guid: d8a3b8df49db4d5597ed80237e678bd3, type: 2}
+  - {fileID: 11400000, guid: cf31768a193b445b86c71bd6ece0ad27, type: 2}
+  - {fileID: 11400000, guid: 4e45f55fc8b744ab9dba9890d2f0eebd, type: 2}
+  - {fileID: 11400000, guid: 401fd973055b43c1b276ec3d3cad2f58, type: 2}
+  - {fileID: 11400000, guid: dcfa9a4ba5854982a127d8c0f06d9d8b, type: 2}
+  inlayTiles:
+  - {fileID: 11400000, guid: 55d6ffef08364f598849675172c658c9, type: 2}
+  - {fileID: 11400000, guid: 65f1fff303d8405b81cfcf4a970e76c5, type: 2}
+  debrisTiles:
+  - {fileID: 11400000, guid: f315cad9d31a4fe5aac225ffc62472e7, type: 2}
+  - {fileID: 11400000, guid: 73745fdf44d548c0a5a94e5281e6ad2a, type: 2}
+  - {fileID: 11400000, guid: 4311217f95aa41469ad5cffab9af7232, type: 2}
+  - {fileID: 11400000, guid: 91e0a4becc9248d2990676c2c3c43d8b, type: 2}
+  pavingTint: {r: 0.94, g: 0.96, b: 1, a: 0.55}
+  inlayTint: {r: 0.87, g: 0.91, b: 1, a: 0.7}
+  debrisTint: {r: 0.76, g: 0.8, b: 0.88, a: 1}
+  edgeBrightness: 0.92
+  debrisDensity: 0.14
+  seed: 713
+  ornatePavingTiles:
+  - {fileID: 11400000, guid: 2b3196d592c3429eb542bc3b67e4fa84, type: 2}
+  - {fileID: 11400000, guid: 18ae76cad59c4ab8969372852cbece0e, type: 2}
+  - {fileID: 11400000, guid: 405ef9bb45d54efcb86872507d1dc59b, type: 2}
+  - {fileID: 11400000, guid: e38e0b993e3745b2b68862fe592ba10a, type: 2}
+  - {fileID: 11400000, guid: 888acf8ac14b4755bcfb258bcb13c63f, type: 2}
+  - {fileID: 11400000, guid: f7fb4227cb944e5e9ce253ae9835a3c1, type: 2}
+  - {fileID: 11400000, guid: b634786f18544f9d999839e69c02c66d, type: 2}
+  - {fileID: 11400000, guid: fc01b3dd1ea4466a9d51f1c294c2f60f, type: 2}
+  - {fileID: 11400000, guid: 1f380444a6264a959e7f9ed566d20f64, type: 2}
+  redCarpetTiles:
+  - {fileID: 11400000, guid: 7b5d9fe04f12498d9910f80a808ac0b6, type: 2}
+  - {fileID: 11400000, guid: 0b1cad8226664790858432628d292705, type: 2}
+  - {fileID: 11400000, guid: cf7f6b4772f74e108fa5ef4af2373534, type: 2}
+  - {fileID: 11400000, guid: 87696896980e462bb9e9187c5bffd365, type: 2}
+  - {fileID: 11400000, guid: 98eb0b8a7ef646f686c83888b6895f80, type: 2}
+  - {fileID: 11400000, guid: 3428c92cbb2c49eaa8fc9b25f9aed78a, type: 2}
+  - {fileID: 11400000, guid: b9ea6809cc3442dea6a13475883a2523, type: 2}
+  - {fileID: 11400000, guid: 10cf03755de64be6a04be7af8f145578, type: 2}
+  - {fileID: 11400000, guid: fce33d63cd36427eb40713c117cb3c76, type: 2}
+  blueCarpetTiles:
+  - {fileID: 11400000, guid: e16712012a144d9e94b7b8ef0db7a248, type: 2}
+  - {fileID: 11400000, guid: 9e938501064b4fd38618f14c6e036408, type: 2}
+  - {fileID: 11400000, guid: b569dc1dac484bdf8214e76c42d1a55c, type: 2}
+  - {fileID: 11400000, guid: dc233168484048d78a8f5d43d80647ea, type: 2}
+  - {fileID: 11400000, guid: ec21adea7d0e447f8450bd5209e73a1e, type: 2}
+  - {fileID: 11400000, guid: 8078f2a09e184843825fde570fc0df54, type: 2}
+  - {fileID: 11400000, guid: bc659eb3f30f4c76a215b17175973089, type: 2}
+  - {fileID: 11400000, guid: 3d0e07e8c2ef4f1bb4111d3586abdfdc, type: 2}
+  - {fileID: 11400000, guid: d1904d6668ce40c7b916db6b3184f6d7, type: 2}
+  waterTiles:
+  - {fileID: 11400000, guid: bdb69526f7074495a1d06e62ef7b3485, type: 2}
+  - {fileID: 11400000, guid: 094d803be0754c7190b90e4887a31fdd, type: 2}
+  - {fileID: 11400000, guid: c02f419ac3334010847486a9cb1e1a46, type: 2}
+  - {fileID: 11400000, guid: 2a39db87ee494b9f967978f4c3d9dbb0, type: 2}
+  - {fileID: 11400000, guid: d6f44ecf0ea1437485449b6ac8103dc9, type: 2}
+  - {fileID: 11400000, guid: 57a106ead72d42b6afd1c66d1560d3a1, type: 2}
+  - {fileID: 11400000, guid: 8d175e7e3e9943d1a6d71c5bc807ca58, type: 2}
+  - {fileID: 11400000, guid: ad4aceb4a6da49c0a9972dee46ee6ecb, type: 2}
+  - {fileID: 11400000, guid: f8b40ed37d6640d4935ddff4e097aa61, type: 2}
+  waterPoolChance: 0
+  ornatePavingTint: {r: 0.92, g: 0.95, b: 1, a: 0.85}
+  redCarpetTint: {r: 0.76, g: 0.78, b: 0.84, a: 1}
+  blueCarpetTint: {r: 0.9, g: 0.94, b: 1, a: 1}
+  redCarpetEmblems:
+  - {fileID: 11400000, guid: 269a954b27b44935a0fa20f42a656372, type: 2}
+  - {fileID: 11400000, guid: c34164d41eee4d2fb4975f12e9e9a583, type: 2}
+  - {fileID: 11400000, guid: ce593c9cdc4c4b268a73526dc1b84044, type: 2}
+  blueCarpetEmblems:
+  - {fileID: 11400000, guid: 8cc5b58afacd4b2985c33270d6502df3, type: 2}
+  - {fileID: 11400000, guid: 6b816b342ecf4df781ef918140d55077, type: 2}
+  - {fileID: 11400000, guid: 79cd791ac6ba442f8c28ca821146dd34, type: 2}
+  slabTiles:
+  - {fileID: 11400000, guid: ba2aaf79bc13484e82d0106122fed597, type: 2}
+  - {fileID: 11400000, guid: 07464aabc7ef48b884f4ab6022b23fb3, type: 2}
+  - {fileID: 11400000, guid: 6ae20ba03d1749129b493cd048f59e8c, type: 2}
+  - {fileID: 11400000, guid: 320edb272ac440fa8a7c8677b6956248, type: 2}
+  - {fileID: 11400000, guid: f60618f5527e47698bf28d887ea1efb1, type: 2}
+  - {fileID: 11400000, guid: 5b3bac0ea5694ee4b672b3e25dc1de8c, type: 2}
+  - {fileID: 11400000, guid: 769d66c43fa94f0e90a915028d56ffd3, type: 2}
+  - {fileID: 11400000, guid: b37dd287e3634804ba37024ae84672cb, type: 2}
+  - {fileID: 11400000, guid: 220ff5b536b74685ad21bbf5d51355f0, type: 2}
+  - {fileID: 11400000, guid: 04c345e27af94ba593234f05dd935b95, type: 2}
+  - {fileID: 11400000, guid: 0e89c02e7a3b4ed389b228accc6cbcaf, type: 2}
+  - {fileID: 11400000, guid: 3ac27e8eab154b9b9e295123146e45e2, type: 2}
+  - {fileID: 11400000, guid: de5af50e4ec44dd5ba2a13feb036d224, type: 2}
+  - {fileID: 11400000, guid: 162776e0684a408da534f386a7457315, type: 2}
+  - {fileID: 11400000, guid: 2763ba8f7b3345ec839e0838bee0fd77, type: 2}
+  - {fileID: 11400000, guid: d3c46fb6b5334227a33eb4189f3610dc, type: 2}
+  cobbleTiles:
+  - {fileID: 11400000, guid: 1b53d92bab81471a9024b78e1f56b618, type: 2}
+  - {fileID: 11400000, guid: d10d836a38d84c1fa4cb927f33c8ed50, type: 2}
+  - {fileID: 11400000, guid: 1a8d60c243314a7fb0d464a1babb6006, type: 2}
+  - {fileID: 11400000, guid: 42b8c81e3e1e439295a303bc7b2f19aa, type: 2}
+  mosaicCenterTiles:
+  - {fileID: 11400000, guid: 9120fa42b4a9444f9ec2bf799349e7ee, type: 2}
+  - {fileID: 11400000, guid: d6ce9a5430014fa09f2a549a79ec34be, type: 2}
+  - {fileID: 11400000, guid: 4dc21be514cd4f009833800c9993ca0c, type: 2}
+  - {fileID: 11400000, guid: 389eb2b768c94d72a1094f489a5b74f5, type: 2}
+  mosaicRosetteTiles:
+  - {fileID: 11400000, guid: ed3d2f636daa42f7ad4fe0fc1825eb53, type: 2}
+  - {fileID: 11400000, guid: 14d90dac3c4b4beabbca3b6a82038b29, type: 2}
+  diamondTiles:
+  - {fileID: 11400000, guid: 212b3b265ff243239435a567524a1490, type: 2}
+  - {fileID: 11400000, guid: 42ada74b794840769249a4776fc8e95b, type: 2}
+  - {fileID: 11400000, guid: e559f6aea2e3494f9e93c47cbe5be250, type: 2}
+  - {fileID: 11400000, guid: 40bf4ec362284401a86f0af55929fe3c, type: 2}
+  materialTint: {r: 0.94, g: 0.96, b: 1, a: 1}
+  mosaicTint: {r: 0.9, g: 0.94, b: 1, a: 1}

@@ -55,6 +55,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public TileBase floorTile;
         [Tooltip("Tile variants for normal rooms and corridors. If empty, uses Floor Tile.")]
         public TileBase[] floorTileVariants;
+        [Tooltip("Optional composed floor treatment for ordinary rooms. Authored special rooms keep their own tiles.")]
+        public FloorSurfaceStyle floorSurfaceStyle;
         public RuleTile wallRuleTile;
         public TileBase portalTile;
         [Tooltip("Optional animated visual per portal entrance. Portal tiles keep their existing collision and travel behavior.")]
@@ -98,12 +100,21 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Tooltip("�����ϰ��� �ϴ� ���� �� �����Դϴ�.")]
         public int desiredNumberOfRooms = 15;
         [Tooltip("������ ���� �ּ� ũ�� (����, ���� Ÿ�� ��)�Դϴ�.")]
-        public Vector2Int minRoomSize = new Vector2Int(8, 8);
+        public Vector2Int minRoomSize = new Vector2Int(18, 18);
         [Tooltip("������ ���� �ִ� ũ�� (����, ���� Ÿ�� ��)�Դϴ�.")]
-        public Vector2Int maxRoomSize = new Vector2Int(15, 15);
+        public Vector2Int maxRoomSize = new Vector2Int(22, 22);
         [Tooltip("���� �ܼ��� �簢���� �ƴ�, ���� �簢���� ������ �������� ���·� ������ Ȯ���Դϴ�.")]
         [Range(0, 1)]
         public float compoundRoomChance = 0.7f;
+        [Tooltip("Maximum floor width and height after adding branches to normal combat rooms.")]
+        [Min(8)] public int maxNormalRoomExtent = 34;
+
+        [Header("Combat Room Interior Terrain")]
+        public bool enableRoomInteriorTerrain = true;
+        [Range(0f, 1f)] public float roomInteriorTerrainChance = 0.6f;
+        [Range(3, 6)] public int minimumInteriorPassageWidth = 4;
+        [Range(1, 6)] public int maxInteriorFeatures = 4;
+        [Range(0.05f, 0.35f)] public float maxInteriorRemovedFraction = 0.3f;
 
         [Header("Special Room Settings")]
         [Tooltip("������ ���� ���� �����Դϴ�.")]

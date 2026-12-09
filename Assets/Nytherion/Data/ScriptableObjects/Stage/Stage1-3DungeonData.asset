@@ -19,6 +19,7 @@ MonoBehaviour:
   floorTile: {fileID: 0}
   floorTileVariants:
   - {fileID: 11400000, guid: 82377aaafea58324085c76adb30cb9d3, type: 2}
+  floorSurfaceStyle: {fileID: 11400000, guid: 0c39eb4f799f4b47b74f3a726b601313, type: 2}
   wallRuleTile: {fileID: 11400000, guid: d16925d0659145088a1f97e312c7c1e3, type: 2}
   portalTile: {fileID: 0}
   portalVisualPrefab: {fileID: 5617744718106360532, guid: db783fb4cc93d714565c0ba3378dc88a, type: 3}
@@ -44,9 +45,15 @@ MonoBehaviour:
   shopRoomTile: {fileID: 0}
   itemRoomTile: {fileID: 0}
   desiredNumberOfRooms: 3
-  minRoomSize: {x: 20, y: 20}
-  maxRoomSize: {x: 20, y: 20}
+  minRoomSize: {x: 18, y: 18}
+  maxRoomSize: {x: 22, y: 22}
   compoundRoomChance: 1
+  maxNormalRoomExtent: 34
+  enableRoomInteriorTerrain: 1
+  roomInteriorTerrainChance: 0.6
+  minimumInteriorPassageWidth: 4
+  maxInteriorFeatures: 4
+  maxInteriorRemovedFraction: 0.3
   numberOfShopRooms: 0
   numberOfItemRooms: 0
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: 16ef8e2d0c97480aaa7a32dd4f8935ac, type: 3}

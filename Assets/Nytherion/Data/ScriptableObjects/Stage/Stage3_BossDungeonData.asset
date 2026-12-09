@@ -52,9 +52,15 @@ MonoBehaviour:
   shopRoomTile: {fileID: 0}
   itemRoomTile: {fileID: 0}
   desiredNumberOfRooms: 3
-  minRoomSize: {x: 20, y: 20}
-  maxRoomSize: {x: 20, y: 20}
+  minRoomSize: {x: 18, y: 18}
+  maxRoomSize: {x: 22, y: 22}
   compoundRoomChance: 1
+  maxNormalRoomExtent: 34
+  enableRoomInteriorTerrain: 1
+  roomInteriorTerrainChance: 0.6
+  minimumInteriorPassageWidth: 4
+  maxInteriorFeatures: 4
+  maxInteriorRemovedFraction: 0.3
   numberOfShopRooms: 1
   numberOfItemRooms: 0
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: 6b39e600151605927b240173e5fb4f4d, type: 3}
