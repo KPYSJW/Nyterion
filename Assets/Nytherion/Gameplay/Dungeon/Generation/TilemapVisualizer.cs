@@ -36,6 +36,11 @@ namespace Nytherion.GamePlay.Dungeon
         [SerializeField] private TileBase shopRoomTile;
         [SerializeField] private TileBase itemRoomTile;
 
+        private readonly List<SubdividedDungeonTilemaps.DecorationPlacement> decorationPlacements =
+            new List<SubdividedDungeonTilemaps.DecorationPlacement>();
+        private HashSet<Vector2Int> stage3SurfaceFloor;
+        private HashSet<Vector2Int> stage3SurfaceBlocked;
+        private SubdividedDungeonTilemaps subdividedTilemaps;
         private DungeonData activeTileData;
         private FloorAwareWallRuleTile boundWallTile;
         private Tilemap boundWallTilemap;
@@ -89,6 +94,7 @@ namespace Nytherion.GamePlay.Dungeon
         // Keep Inspector defaults intact so an unassigned tile never inherits a previous stage's override.
         public void ApplyDungeonTiles(DungeonData dungeonData)
         {
+            ClearSubdividedTilemaps();
             activeTileData = dungeonData;
             RefreshProjectileWalls();
         }
@@ -131,7 +137,16 @@ namespace Nytherion.GamePlay.Dungeon
             {
                 if (obstacleData.prefab != null)
                 {
-                    Instantiate(obstacleData.prefab, obstacleData.worldPosition, Quaternion.identity, obstacleHolder);
+                    GameObject instance = Instantiate(obstacleData.prefab, obstacleData.worldPosition, Quaternion.identity, obstacleHolder);
+                    if (activeTileData != null && activeTileData.destructibleObstacles != null &&
+                        activeTileData.destructibleObstacles.Any(definition => definition != null && definition.prefab == obstacleData.prefab))
+                    {
+                        float multiplier = Mathf.Max(0.01f, activeTileData.destructibleObstacleScale);
+                        Vector3 scale = instance.transform.localScale;
+                        instance.transform.localScale = new Vector3(scale.x * multiplier, scale.y * multiplier, scale.z);
+                    }
+                    Nytherion.GamePlay.Rendering.GroundDepthSorting.Attach(instance,
+                        instance.GetComponentInChildren<SpriteRenderer>(), rootIsFoot: true);
                 }
             }
         }
@@ -165,6 +180,9 @@ namespace Nytherion.GamePlay.Dungeon
                     Vector3 localPosition = roomPrefab.transform.InverseTransformPoint(child.position);
                     Vector3 worldPosition = (Vector3)room.center + localPosition;
                    GameObject instance = Instantiate(child.gameObject, worldPosition, child.rotation,obstacleHolder);
+                    if (child.name == "FloorDetails" && dungeonData.tileVisualSubdivisions > 1)
+                        SubdividedDungeonTilemaps.SubdivideDecorationSprites(instance.transform, dungeonData.tileVisualSubdivisions,
+                            dungeonData.floorDecorations);
 
                     var scope = VContainer.Unity.LifetimeScope.Find<GameSceneLifetimeScope>();
                     if (scope != null)
@@ -271,10 +289,21 @@ namespace Nytherion.GamePlay.Dungeon
             IEnumerable<Vector2Int> portalPositions,
             List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
         {
+            decorationPlacements.Clear();
+            stage3SurfaceFloor = null;
+            stage3SurfaceBlocked = null;
             if (decorationTilemap != null)
                 decorationTilemap.ClearAllTiles();
             if (activeTileData == null || floorTilemap == null || floorPositions == null)
                 return;
+
+            if (activeTileData.stage3FloorStyle != null && activeTileData.stage3FloorStyle.IsUsable)
+            {
+                EnsureDecorationTilemap();
+                stage3SurfaceFloor = new HashSet<Vector2Int>(floorPositions);
+                stage3SurfaceBlocked = GetDecorationBlockedCells(portalPositions, obstacles);
+                return;
+            }
 
             if (activeTileData.floorSurfaceStyle != null && activeTileData.floorSurfaceStyle.IsUsable)
             {
@@ -562,6 +591,7 @@ namespace Nytherion.GamePlay.Dungeon
             }
 
             decorationTilemap.SetTiles(positions, pattern.tiles);
+            decorationPlacements.Add(new SubdividedDungeonTilemaps.DecorationPlacement(positions[0], pattern));
             for (int y = 0; y < pattern.size.y; y++)
                 for (int x = 0; x < pattern.size.x; x++)
                     available.Remove(anchor + new Vector2Int(x, y));
@@ -597,8 +627,26 @@ namespace Nytherion.GamePlay.Dungeon
             boundWallTilemap = null;
         }
 
+        public void RebuildSubdividedTilemaps()
+        {
+            ClearSubdividedTilemaps();
+            int subdivisions = activeTileData != null ? activeTileData.tileVisualSubdivisions : 1;
+            if (subdivisions <= 1 || floorTilemap == null || wallTilemap == null) return;
+            subdividedTilemaps = new SubdividedDungeonTilemaps();
+            subdividedTilemaps.Build(floorTilemap, wallTilemap, WallRuleTile, subdivisions,
+                decorationTilemap, decorationPlacements, activeTileData.stage3FloorStyle,
+                stage3SurfaceFloor, stage3SurfaceBlocked);
+        }
+
+        private void ClearSubdividedTilemaps()
+        {
+            subdividedTilemaps?.Dispose();
+            subdividedTilemaps = null;
+        }
+
         private void OnDestroy()
         {
+            ClearSubdividedTilemaps();
             ClearProjectileWalls();
             ClearStage4MapOutline();
             ClearPortalVisuals();
@@ -833,6 +881,10 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void Clear()
         {
+            ClearSubdividedTilemaps();
+            decorationPlacements.Clear();
+            stage3SurfaceFloor = null;
+            stage3SurfaceBlocked = null;
             ClearProjectileWalls();
             ClearStage4MapOutline();
             ClearPortalVisuals();

@@ -128,6 +128,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             {
                 originalColor = spriteRenderer.color;
             }
+            Nytherion.GamePlay.Rendering.GroundDepthSorting.Attach(gameObject, spriteRenderer, groundBodyCollider);
 
             deathDissolve = GetComponent<EnemyDeathDissolve>();
             if (deathDissolve == null)

@@ -30,6 +30,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public GameObject prefab;
         [Tooltip("��ֹ��� �����ϴ� ������ ũ�� (Ÿ�� ����)�Դϴ�.")]
         public Vector2Int size = Vector2Int.one;
+        [Tooltip("Previous saved prefab names that can be replaced by this definition when loading a map.")]
+        public string[] previousPrefabNames;
     }
 
 
@@ -51,12 +53,16 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public int stage4RoomGap = 24;
 
         [Header("Tile Assets")]
+        [Range(1, 2), Tooltip("Visual tiles per logical cell axis. Two keeps the map size while drawing four half-size tiles.")]
+        public int tileVisualSubdivisions = 1;
         [Tooltip("Unassigned tiles use the TilemapVisualizer Inspector defaults.")]
         public TileBase floorTile;
         [Tooltip("Tile variants for normal rooms and corridors. If empty, uses Floor Tile.")]
         public TileBase[] floorTileVariants;
         [Tooltip("Optional composed floor treatment for ordinary rooms. Authored special rooms keep their own tiles.")]
         public FloorSurfaceStyle floorSurfaceStyle;
+        [Tooltip("Optional grass, cracks, stones and intact dark panels on the subdivided Stage 3 visual grid.")]
+        public Stage3FloorStyle stage3FloorStyle;
         public RuleTile wallRuleTile;
         public TileBase portalTile;
         [Tooltip("Optional animated visual per portal entrance. Portal tiles keep their existing collision and travel behavior.")]
@@ -113,6 +119,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public bool enableRoomInteriorTerrain = true;
         [Range(0f, 1f)] public float roomInteriorTerrainChance = 0.6f;
         [Range(3, 6)] public int minimumInteriorPassageWidth = 4;
+        [Tooltip("Zero preserves the existing hole-count distribution; positive values opt into a denser range.")]
+        [Range(0, 6)] public int minInteriorFeatures = 0;
         [Range(1, 6)] public int maxInteriorFeatures = 4;
         [Range(0.05f, 0.35f)] public float maxInteriorRemovedFraction = 0.3f;
 
@@ -142,6 +150,8 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
 
         [Header("Destructible Obstacles")]
         public ObstacleData[] destructibleObstacles;
+        [Min(0.01f), Tooltip("Scale applied to spawned destructible obstacle visuals and colliders. Shared prefab assets stay unchanged.")]
+        public float destructibleObstacleScale = 1f;
         [Min(0)]
         public int minDestructibleObstaclesPerRoom = 2;
         [Min(0)]

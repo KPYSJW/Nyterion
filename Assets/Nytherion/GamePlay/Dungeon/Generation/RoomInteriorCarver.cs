@@ -29,7 +29,8 @@ namespace Nytherion.GamePlay.Dungeon
         // A continuous density field grows one connected floor mass. Two-tile sampling gives
         // stepped contours without introducing isolated one-tile wall pixels.
         public static bool CreateOrganicLayout(HashSet<Vector2Int> floor, int maximumExtent, bool withHoles,
-            int passageWidth, int maximumFeatures, float removedFraction, System.Random random)
+            int passageWidth, int maximumFeatures, float removedFraction, System.Random random,
+            int minimumFeatures = 0)
         {
             if (floor == null || floor.Count == 0 || random == null || maximumExtent < 20) return false;
             RectInt original = BoundsOf(floor);
@@ -71,7 +72,8 @@ namespace Nytherion.GamePlay.Dungeon
                 FillEnclosedPockets(layout);
                 if (layout.Count < Math.Max(240, cells * cells * 4 / 3) || !HasBroadRoutes(layout, passage)) continue;
                 if (!HasIrregularOutline(layout)) continue;
-                if (withHoles && !GrowOrganicIslands(layout, passage, maximumFeatures, removedFraction, random)) continue;
+                if (withHoles && !GrowOrganicIslands(layout, passage, maximumFeatures, removedFraction, random,
+                    minimumFeatures)) continue;
                 if (!DivideOpenAreas(layout, passage, random)) continue;
                 if (!HasIrregularOutline(layout)) continue;
                 if (!HasBroadRoutes(layout, passage)) continue;
@@ -144,12 +146,14 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         private static bool GrowOrganicIslands(HashSet<Vector2Int> floor, int passage, int maximumFeatures,
-            float removedFraction, System.Random random)
+            float removedFraction, System.Random random, int minimumFeatures = 0)
         {
             if (maximumFeatures <= 0) return false;
             int budget = (int)(floor.Count * Math.Max(0.05f, Math.Min(0.35f, removedFraction)));
             RectInt bounds = BoundsOf(floor);
-            int count = Math.Min(maximumFeatures, random.NextDouble() < 0.35 ? 2 : 1);
+            int count = minimumFeatures > 0
+                ? Next(random, Math.Min(minimumFeatures, maximumFeatures), maximumFeatures)
+                : Math.Min(maximumFeatures, random.NextDouble() < 0.35 ? 2 : 1);
             int accepted = 0, removed = 0;
             for (int feature = 0; feature < count; feature++)
             {
@@ -163,7 +167,10 @@ namespace Nytherion.GamePlay.Dungeon
                 if (eligible.Count < 4) break;
                 var seeds = new List<Vector2Int>(eligible);
                 bool placed = false;
-                int preferredSize = Next(random, 5, Math.Min(28, Math.Max(5, (budget - removed) / 4)));
+                // Reserve at least four 2x2 blocks per remaining island in denser layouts.
+                int remainingBudget = budget - removed - (minimumFeatures > 0 ? (count - feature - 1) * 16 : 0);
+                int preferredSize = Next(random, 5, Math.Min(minimumFeatures > 0 ? 14 : 28,
+                    Math.Max(5, remainingBudget / 4)));
                 bool elongated = random.NextDouble() < 0.65;
                 bool horizontal = random.Next(2) == 0;
                 for (int attempt = 0; attempt < 96 && !placed; attempt++)
@@ -392,7 +399,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         public static int Carve(HashSet<Vector2Int> floor, HashSet<Vector2Int> protectedTiles,
             int passageWidth, int maximumFeatures, float removedFraction, System.Random random,
-            HashSet<Vector2Int> reservedPassages)
+            HashSet<Vector2Int> reservedPassages, int minimumFeatures = 0)
         {
             if (floor == null || floor.Count == 0 || random == null || reservedPassages == null) return 0;
             int passage = Math.Max(3, Math.Min(6, passageWidth));
@@ -403,7 +410,9 @@ namespace Nytherion.GamePlay.Dungeon
             var original = new HashSet<Vector2Int>(floor);
             var wideLabels = LabelWideFloor(original, passage);
             var removed = new HashSet<Vector2Int>();
-            int target = Math.Min(maximumFeatures, floor.Count >= 350 ? 2 : 1);
+            int target = minimumFeatures > 0
+                ? Next(random, Math.Min(minimumFeatures, maximumFeatures), maximumFeatures)
+                : Math.Min(maximumFeatures, floor.Count >= 350 ? 2 : 1);
             int accepted = 0;
             int sizeTier = random.Next(3);
             for (int feature = 0; feature < target; feature++)
@@ -413,8 +422,8 @@ namespace Nytherion.GamePlay.Dungeon
                 {
                     // Spend a full retry budget on the chosen tier before falling back.
                     int tier = Math.Max(0, (sizeTier + feature) % 3 - attempt / 96);
-                    int minimum = tier == 2 ? 10 : tier == 1 ? 7 : 4;
-                    int maximum = tier == 2 ? 18 : tier == 1 ? 11 : 6;
+                    int minimum = minimumFeatures > 0 ? 4 : tier == 2 ? 10 : tier == 1 ? 7 : 4;
+                    int maximum = minimumFeatures > 0 ? 8 : tier == 2 ? 18 : tier == 1 ? 11 : 6;
                     int maxWidth = Math.Min(maximum, bounds.width - passage * 2);
                     int maxHeight = Math.Min(maximum, bounds.height - passage * 2);
                     if (maxWidth < minimum || maxHeight < minimum) continue;

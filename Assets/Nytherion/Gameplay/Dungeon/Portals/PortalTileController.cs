@@ -185,7 +185,9 @@ namespace Nytherion.GamePlay.Dungeon
                 return;
             }
 
-            SortingGroup group = player.GetComponent<SortingGroup>();
+            var depthSorting = player.GetComponent<Nytherion.GamePlay.Rendering.GroundDepthSorting>();
+            SortingGroup group = depthSorting != null ? depthSorting.OuterGroup : null;
+            if (group == null) group = player.GetComponent<SortingGroup>();
             if (group == null) group = player.GetComponentInChildren<SortingGroup>(true);
             SpriteRenderer playerImage = player.GetComponent<SpriteRenderer>();
             if (playerImage == null) playerImage = player.GetComponentInChildren<SpriteRenderer>(true);

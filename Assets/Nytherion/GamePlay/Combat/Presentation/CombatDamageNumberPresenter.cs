@@ -52,10 +52,10 @@ namespace Nytherion.GamePlay.Combat.Presentation
 
         private void HandlePlayerDamage(float amount, bool isCritical, bool isDamageOverTime)
         {
-            if (playerHealth != null) Show(playerHealth.transform, amount, isCritical, isDamageOverTime);
+            if (playerHealth != null) Show(playerHealth.transform, amount, isCritical, isDamageOverTime, true);
         }
 
-        private void Show(Transform target, float amount, bool isCritical, bool isDamageOverTime)
+        private void Show(Transform target, float amount, bool isCritical, bool isDamageOverTime, bool isPlayerDamage = false)
         {
             if (target == null || !(amount > 0f) || float.IsInfinity(amount) || settings == null) return;
             Vector3 position = target.position;
@@ -72,7 +72,7 @@ namespace Nytherion.GamePlay.Combat.Presentation
             DamageNumber popup = settings.popupPrefab.Spawn(position + settings.positionOffset, amount);
             popup.enableFollowing = false;
             popup.followedTarget = null;
-            popup.SetColor(settings.GetColor(isCritical, isDamageOverTime));
+            popup.SetColor(isPlayerDamage ? Color.red : settings.GetColor(isCritical, isDamageOverTime));
             popup.SetScale(settings.popupScale);
             // Do not round fractional poison/burn ticks down to a misleading zero.
             popup.digitSettings.decimals = amount < 1f

@@ -91,7 +91,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             // Set the final pose after disabling the animator, before measuring its mesh.
             // A pending attack/idle transition must not replace the sprite on the next frame.
             if (deathPose != null) body.sprite = deathPose;
-            body.color = new Color(0f, 0f, 0f, originalColor.a);
+            body.color = originalColor;
             physicsBody = GetComponent<Rigidbody2D>();
             if (physicsBody != null) { originalSimulated = physicsBody.simulated; physicsBody.simulated = false; }
             foreach (var collider in GetComponentsInChildren<Collider2D>(true))
@@ -204,7 +204,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     else burst.Renderer.sprite = burst.Clip.frames[frame];
                 }
                 float alpha = 1f - Mathf.InverseLerp(length - 0.45f, length, elapsed);
-                body.color = new Color(0f, 0f, 0f, originalColor.a * alpha);
+                Color bodyColor = elapsed < 1.5f ? originalColor : Color.black;
+                bodyColor.a = originalColor.a * alpha;
+                body.color = bodyColor;
                 elapsed += Time.deltaTime;
                 yield return null;
             }

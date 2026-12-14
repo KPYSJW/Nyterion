@@ -62,21 +62,121 @@ MonoBehaviour:
   bossRoomPrefab: {fileID: 2311304213159145408, guid: dd9f7a2792bc4b92a248bd0b71a21307, type: 3}
   bossMonsterData: {fileID: 11400000, guid: 7a7a709344a847d7b73cc7c765ec697c, type: 2}
   indestructibleObstacles:
-  - prefab: {fileID: 5617744718106360532, guid: a829ad48fff841e3bc4ce6f71f8b1a58, type: 3}
-    size: {x: 2, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 81336e0f496d469781c13779f22f628a, type: 3}
-    size: {x: 2, y: 5}
-  - prefab: {fileID: 5617744718106360532, guid: 8c1c2ba04fc941dfb7044240212e4758, type: 3}
+  - prefab: {fileID: 5617744718106360532, guid: c8d0304e137c42a0aad30bba25e242e4, type: 3}
     size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: fca38a4c947847acb244e49b3496fa07, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: c12848de0b2a48e5824613d4cc7b64f7, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: bc68db1b6ab6485faed6e5674323cff1, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 444258f6eadc43519e9ed334658b498c, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 781270e77ea041a6ae9dde5734f28274, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: eb2592e6a24f443baef1c1382c5afe0d, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 5d987222aad54d32af362b23e959b0ae, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 0848a6df5ffc4e909d078a0e9ade1921, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 8c5bb398726e45f3b34b84d75048e276, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 5427eca4568c409a8ddd6f0a1734f996, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 9b8a5eeaaaa0420986a65fb49e4caf69, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 7e00f5af830c43f8952ebdd8650c5a9d, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 0bb3c020291e4fc0a0a36dbf7b6517a4, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 0cf50414fca544e79fe8321f61c2897b, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
+  - prefab: {fileID: 5617744718106360532, guid: 042bab68ab1046b3bf1e65aa5235a4fd, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - rune_pillar
+    - sealed_sarcophagus
+    - cyan_brazier
   minIndestructibleObstaclesPerRoom: 1
   maxIndestructibleObstaclesPerRoom: 2
   destructibleObstacles:
-  - prefab: {fileID: 5617744718106360532, guid: 72ea4cec2b794d3a987040fe174bda3d, type: 3}
+  - prefab: {fileID: 5617744718106360532, guid: 50764f4bd45e417ea6ea0b5fe9d483d1, type: 3}
     size: {x: 1, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 9316f4083c1d4862b86c4f25d0507ccb, type: 3}
+    previousPrefabNames:
+    - wooden_crate
+    - water_urn
+    - water_barrel
+    - DG_Vase_1
+    - DG_Vase_2
+  - prefab: {fileID: 5617744718106360532, guid: fc20162a1810412a8dc76515a7f39bd5, type: 3}
     size: {x: 1, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: c01b5fed94f94e7683ccd846314c02db, type: 3}
-    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - wooden_crate
+    - water_urn
+    - water_barrel
+    - DG_Crate_1
+    - DG_Crate_2
   minDestructibleObstaclesPerRoom: 0
   maxDestructibleObstaclesPerRoom: 7
   minimapRoomColors:

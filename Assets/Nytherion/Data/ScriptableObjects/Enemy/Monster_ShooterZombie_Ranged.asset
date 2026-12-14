@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86eb6d6bf36610744a559b82bdcf58b5, type: 3}
+  m_Name: Monster_ShooterZombie_Ranged
+  m_EditorClassIdentifier: 
+  enemyName: Monster_ShooterZombie_Ranged
+  enemyPrefab: {fileID: 2972098849215482962, guid: 6b273ee7f70013b4d97d3ff190084bdf, type: 3}
+  maxHealth: 30
+  moveSpeed: 2.2
+  damageAmount: 1
+  detectRange: 8
+  combatType: 1
+  hybridSwitchDistance: 2.5
+  goldDropPrefab: {fileID: 8854808378480643200, guid: baddc35d259de7140b9534d72a150dcd, type: 3}
+  dropChance: 1
+  goldDropAmount: 5

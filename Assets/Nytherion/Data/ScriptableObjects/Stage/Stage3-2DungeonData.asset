@@ -16,6 +16,8 @@ MonoBehaviour:
   stage4MapOutlineMaterial: {fileID: 0}
   stage4PassagePrefab: {fileID: 0}
   stage4RoomGap: 24
+  tileVisualSubdivisions: 2
+  stage3FloorStyle: {fileID: 11400000, guid: 64903bfd360399c711306d059305d5f9, type: 2}
   floorTile: {fileID: 0}
   floorTileVariants:
   - {fileID: 11400000, guid: 7a882393e89f48440b79f958a1781b05, type: 2}
@@ -27,9 +29,9 @@ MonoBehaviour:
   stainedFloorTiles:
   - {fileID: 11400000, guid: 8a5ab8ef861d0a54c929d828653681ea, type: 2}
   crackedFloorPatchSize: 4
-  crackedFloorDensity: 0.17
+  crackedFloorDensity: 0
   stainedFloorPatchSize: 6
-  stainedFloorDensity: 0.18
+  stainedFloorDensity: 0
   floorWearSeed: 0
   floorDecorations:
   - {fileID: 11400000, guid: 4e0cb1b6309ad2044987f4208148422a, type: 2}
@@ -69,21 +71,124 @@ MonoBehaviour:
   bossRoomPrefab: {fileID: 2311304213159145408, guid: 10fd9618f6eb8827a1c8fd8bd8e122ce, type: 3}
   bossMonsterData: {fileID: 11400000, guid: 36729b13c6d5401a819756387b9b7c47, type: 2}
   indestructibleObstacles:
-  - prefab: {fileID: 5617744718106360532, guid: 605e4d2f33454181b2b3b3d877172b3f, type: 3}
-    size: {x: 2, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 67bc00ba7c89d29d50a812213f0d7e34, type: 3}
-    size: {x: 2, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 2c3ea518f0a4635819511ac6914f3c6f, type: 3}
+  - prefab: {fileID: 5617744718106360532, guid: b5528fd351eed248002cc97c3d9dae46, type: 3}
     size: {x: 1, y: 1}
-  minIndestructibleObstaclesPerRoom: 1
-  maxIndestructibleObstaclesPerRoom: 2
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 3315f3644df8f7f0bc5f2f6cebef13fa, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: bb77904582405da9b99da1d385abde95, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 74d246d75cf4c537ad5dc1ca1efcea11, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 14d882d5315872930d311a833bbe48e7, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 3d6d4c39f61e58ad954373db1456e754, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 2a8e0bbe13fb540283fede3195c65335, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: ff751ab3bce7083b1d11a1e9390f3480, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 8be1ac0a31d0ceb1117f34205008e198, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 27a7b66799d03dce74b97e902a2862c8, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: cc7bc07777777c8ed0c2da712dd76d72, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 383b060493839777f1d1f2fffdd0c6a0, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 6f33f67d65523f5f3ed2bf875780a1c4, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  - prefab: {fileID: 5617744718106360532, guid: 229510ce291b14f953f6d685a3ecc0f9, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - moss_boulder
+    - hollow_heartwood
+    - thorn_bloom
+    - Stage3_Fixed_Tall_R05_C03
+  minIndestructibleObstaclesPerRoom: 8
+  maxIndestructibleObstaclesPerRoom: 14
+  destructibleObstacleScale: 0.5
   destructibleObstacles:
-  - prefab: {fileID: 5617744718106360532, guid: 61547b0faeb2eb6a95c8a5d8f48ff2fc, type: 3}
+  - prefab: {fileID: 5617744718106360532, guid: 97cc01a1d2b6499ab1dc3fda1715c64a, type: 3}
     size: {x: 1, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 6f8b3d9fc1015e79a1a867c558e60288, type: 3}
+    previousPrefabNames:
+    - moss_clay_urn
+    - vine_supply_crate
+    - dry_thorn_bundle
+    - DG_Vase_1
+    - DG_Vase_3
+  - prefab: {fileID: 5617744718106360532, guid: 6d2de79371d94ce19537e39b4e41edd4, type: 3}
     size: {x: 1, y: 1}
-  - prefab: {fileID: 5617744718106360532, guid: 7e808550d6896bb330185d68eb87a199, type: 3}
-    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - moss_clay_urn
+    - vine_supply_crate
+    - dry_thorn_bundle
+    - DG_Crate_1
+    - DG_Crate_3
   minDestructibleObstaclesPerRoom: 0
   maxDestructibleObstaclesPerRoom: 7
   minimapRoomColors:
