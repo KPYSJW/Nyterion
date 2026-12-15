@@ -44,7 +44,7 @@ MonoBehaviour:
   startRoomTile: {fileID: 0}
   shopRoomTile: {fileID: 0}
   itemRoomTile: {fileID: 0}
-  desiredNumberOfRooms: 3
+  desiredNumberOfRooms: 6
   minRoomSize: {x: 18, y: 18}
   maxRoomSize: {x: 22, y: 22}
   compoundRoomChance: 1
@@ -54,7 +54,7 @@ MonoBehaviour:
   minimumInteriorPassageWidth: 4
   maxInteriorFeatures: 4
   maxInteriorRemovedFraction: 0.3
-  numberOfShopRooms: 0
+  numberOfShopRooms: 1
   numberOfItemRooms: 0
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: 16ef8e2d0c97480aaa7a32dd4f8935ac, type: 3}
   StartRoomPrefab: {fileID: 2311304213159145408, guid: e258abe763c34cb89e83b6d2939a9797, type: 3}
@@ -192,10 +192,14 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   dungeonMonsters:
   - {fileID: 11400000, guid: 291b06cc917da8e41b06980c713ea6a2, type: 2}
-  minMonstersPerRoom: 8
-  maxMonstersPerRoom: 12
+  - {fileID: 11400000, guid: 67a8b6573af53824cb9777a446eca51e, type: 2}
+  - {fileID: 11400000, guid: 13b6a6aa207168649a1cabd842022bd2, type: 2}
+  - {fileID: 11400000, guid: e5ff97f1d39c6bf40a902d78fdd781ce, type: 2}
+  - {fileID: 11400000, guid: 4f7e2949a3ab08747bd5ead0561577d6, type: 2}
+  minMonstersPerRoom: 6
+  maxMonstersPerRoom: 7
   wallThickness: 10
-  roomSpacingMultiplier: 2
+  roomSpacingMultiplier: 1.6
   placementIterations: 50
   maxGenerationAttempts: 200
   victoryPortalPrefab: {fileID: 5617744718106360532, guid: cbdc91c259504ef5bfde458d903cb212, type: 3}

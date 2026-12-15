@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6438329262197145156}
   - component: {fileID: 9010613929249343183}
-  - component: {fileID: 5225948446480968294}
   - component: {fileID: 7142010851307739605}
   - component: {fileID: 338085877611288122}
   - component: {fileID: 8152167696608976595}
@@ -36,7 +35,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8366633763378158099}
@@ -69,13 +68,13 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &5225948446480968294
-BoxCollider2D:
+--- !u!60 &5225948446480968294
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2972098849215482962}
+  m_GameObject: {fileID: 6515857971500684129}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -101,19 +100,43 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.125, y: 0.75}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
+  m_Offset: {x: 0, y: 0}
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.125, y: 1.5}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.4375, y: 3.125}
+      - {x: -0.3125, y: 3.125}
+      - {x: -0.125, y: 2.875}
+      - {x: 0.0625, y: 3.0625}
+      - {x: 0.25, y: 3}
+      - {x: 0.25, y: 2.875}
+      - {x: 0.4375, y: 2.75}
+      - {x: 0.4375, y: 2.5}
+      - {x: 0.6875, y: 2.3125}
+      - {x: 0.6875, y: 2.25}
+      - {x: 0.1875, y: 2.3125}
+      - {x: 0.3125, y: 1.625}
+      - {x: 0.1875, y: 1.75}
+      - {x: -0.0625, y: 1.75}
+      - {x: -0.1875, y: 1.625}
+      - {x: -0.1875, y: 1.875}
+      - {x: -0.0625, y: 1.9375}
+      - {x: -0.125, y: 2.3125}
+      - {x: 0, y: 2.3125}
+      - {x: 0, y: 2.375}
+      - {x: -0.1875, y: 2.375}
+      - {x: -0.375, y: 2.5}
+      - {x: -0.25, y: 2.875}
+      - {x: -0.4375, y: 3}
+    - - {x: -0.375, y: 2.0625}
+      - {x: -0.1875, y: 2}
+      - {x: -0.25, y: 1.8125}
+      - {x: -0.4375, y: 1.8125}
+    - - {x: 0.375, y: 2.0625}
+      - {x: 0.5625, y: 2}
+      - {x: 0.5625, y: 1.8125}
+      - {x: 0.3125, y: 1.875}
+  m_UseDelaunayMesh: 0
 --- !u!195 &7142010851307739605
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -231,7 +254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32c4c5edfac376e45a7cf92b007795b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackRange: 6
+  attackRange: 3
   attackCoolDown: 1.8
   fallbackDamage: 8
   useProjectileVisual: 1
@@ -295,9 +318,10 @@ GameObject:
   - component: {fileID: 7670470409396765446}
   - component: {fileID: 1891414486314112866}
   - component: {fileID: 4515175581484736996}
+  - component: {fileID: 5225948446480968294}
   m_Layer: 3
   m_Name: Visual
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -338,7 +362,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5e70c514d4734162a92a6e867743989d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

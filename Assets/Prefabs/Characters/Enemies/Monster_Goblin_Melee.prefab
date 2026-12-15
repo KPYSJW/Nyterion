@@ -206,6 +206,7 @@ MonoBehaviour:
   whiteFlashDuration: 0.04
   deathDissolveDuration: 1.6
   deathDissolvePixelSize: 3
+  groundBodyCollider: {fileID: 6248118500750698835}
 --- !u!114 &7813974616548920301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,8 +262,8 @@ NavMeshAgent:
   m_BaseOffset: 0.78
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!61 &6248118500750698835
-BoxCollider2D:
+--- !u!60 &6248118500750698835
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -293,19 +294,46 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.08, y: -0.18}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.6, y: 1.8}
-    newSize: {x: 0.95, y: 0.71}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
+  m_Offset: {x: 0, y: 0}
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.88, y: 1.04}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.3, y: 0.33333333}
+      - {x: 0.36666667, y: 0.26666667}
+      - {x: 0.36666667, y: 0.2}
+      - {x: 0.3, y: 0.13333333}
+      - {x: 0.36666667, y: 0.13333333}
+      - {x: 0.4, y: 0.26666667}
+      - {x: 0.46666667, y: 0.2}
+      - {x: 0.46666667, y: 0.03333333}
+      - {x: 0.43333333, y: 0.03333333}
+      - {x: 0.46666667, y: -0.13333333}
+      - {x: 0.43333333, y: -0.13333333}
+      - {x: 0.4, y: -0.3}
+      - {x: 0.36666667, y: -0.3}
+      - {x: 0.4, y: -0.43333333}
+      - {x: 0.33333333, y: -0.5}
+      - {x: 0.26666667, y: -0.5}
+      - {x: 0.26666667, y: -0.56666667}
+      - {x: 0.2, y: -0.63333333}
+      - {x: 0.13333333, y: -0.63333333}
+      - {x: 0.1, y: -0.56666667}
+      - {x: 0.03333333, y: -0.63333333}
+      - {x: -0.03333333, y: -0.63333333}
+      - {x: -0.1, y: -0.56666667}
+      - {x: -0.1, y: -0.5}
+      - {x: -0.23333333, y: -0.5}
+      - {x: -0.33333333, y: -0.4}
+      - {x: -0.33333333, y: -0.26666667}
+      - {x: -0.26666667, y: -0.2}
+      - {x: -0.26666667, y: -0.03333333}
+      - {x: -0.13333333, y: 0.06666667}
+      - {x: -0.03333333, y: 0.06666667}
+      - {x: -0.03333333, y: 0.23333333}
+      - {x: 0.03333333, y: 0.3}
+      - {x: 0.2, y: 0.3}
+      - {x: 0.26666667, y: 0.23333333}
+  m_UseDelaunayMesh: 0
 --- !u!50 &312391992983031709
 Rigidbody2D:
   serializedVersion: 4

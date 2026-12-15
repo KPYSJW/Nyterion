@@ -395,21 +395,23 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 return false;
             }
 
-            if (sharedHitFlashMaterial == null ||
-                sharedHitFlashMaterial.shader != flashShader)
-            {
-                sharedHitFlashMaterial = new Material(flashShader)
-                {
-                    name = "Shared Enemy Hit Flash",
-                    hideFlags = HideFlags.HideAndDontSave
-                };
-            }
-
             materialBeforeHitFlash = spriteRenderer.sharedMaterial;
             spriteRenderer.GetPropertyBlock(hitFlashProperties);
             flashColorBeforeHit = hitFlashProperties.GetColor(FlashColorId);
             flashAmountBeforeHit = hitFlashProperties.GetFloat(FlashAmountId);
-            spriteRenderer.sharedMaterial = sharedHitFlashMaterial;
+            // Compatible materials already support the flash property block. Keep their outline settings.
+            if (materialBeforeHitFlash == null || materialBeforeHitFlash.shader != flashShader)
+            {
+                if (sharedHitFlashMaterial == null || sharedHitFlashMaterial.shader != flashShader)
+                {
+                    sharedHitFlashMaterial = new Material(flashShader)
+                    {
+                        name = "Shared Enemy Hit Flash",
+                        hideFlags = HideFlags.HideAndDontSave
+                    };
+                }
+                spriteRenderer.sharedMaterial = sharedHitFlashMaterial;
+            }
             isHitFlashMaterialApplied = true;
             return true;
         }

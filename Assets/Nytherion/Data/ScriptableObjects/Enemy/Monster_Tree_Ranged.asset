@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: Monster_Tree_Ranged
   enemyPrefab: {fileID: 7794986365766312499, guid: c28a6963d72729f4c98e4be76014341a, type: 3}
-  maxHealth: 0
-  moveSpeed: 0
-  damageAmount: 0
+  maxHealth: 45
+  moveSpeed: 2.2
+  damageAmount: 1
   detectRange: 8
   combatType: 1
   hybridSwitchDistance: 2.5

@@ -132,6 +132,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 3933753335458681159}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  groundBodyCollider: {fileID: 326108144326372626}
 --- !u!114 &7789889103933490251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,8 +206,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &326108144326372626
-BoxCollider2D:
+--- !u!60 &326108144326372626
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -237,19 +238,46 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.06}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.25, y: 1.375}
-    newSize: {x: 2.8666666, y: 1.8666667}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
+  m_Offset: {x: 0, y: 0}
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.84, y: 0.83}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.3, y: 0.3375}
+      - {x: -0.25, y: 0.3125}
+      - {x: -0.275, y: 0.1625}
+      - {x: -0.25, y: 0.1625}
+      - {x: -0.225, y: 0.0375}
+      - {x: -0.2, y: 0.0375}
+      - {x: -0.2, y: 0.1625}
+      - {x: -0.15, y: 0.0875}
+      - {x: 0.075, y: 0.0875}
+      - {x: 0.125, y: 0.1625}
+      - {x: 0.125, y: 0.0625}
+      - {x: 0.2, y: 0.0625}
+      - {x: 0.225, y: 0.1625}
+      - {x: 0.25, y: 0.1625}
+      - {x: 0.25, y: 0.2625}
+      - {x: 0.225, y: 0.2625}
+      - {x: 0.25, y: 0.3375}
+      - {x: 0.375, y: 0.2125}
+      - {x: 0.375, y: -0.0125}
+      - {x: 0.275, y: -0.1125}
+      - {x: 0.25, y: -0.2375}
+      - {x: 0.125, y: -0.3125}
+      - {x: 0.125, y: -0.3875}
+      - {x: 0.075, y: -0.4625}
+      - {x: 0, y: -0.4375}
+      - {x: 0, y: -0.3125}
+      - {x: -0.025, y: -0.3125}
+      - {x: -0.025, y: -0.4375}
+      - {x: -0.1, y: -0.4625}
+      - {x: -0.15, y: -0.3875}
+      - {x: -0.15, y: -0.3125}
+      - {x: -0.275, y: -0.2375}
+      - {x: -0.3, y: -0.1125}
+      - {x: -0.4, y: -0.0125}
+      - {x: -0.4, y: 0.2125}
+  m_UseDelaunayMesh: 0
 --- !u!114 &8077974929845914213
 MonoBehaviour:
   m_ObjectHideFlags: 0

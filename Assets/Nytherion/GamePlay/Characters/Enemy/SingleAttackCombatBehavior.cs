@@ -11,7 +11,6 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private readonly IAttackSelector attackSelector;
 
         private bool waitingForAttackAnimation;
-        private bool waitingForAttackCooldown;
 
         public SingleAttackCombatBehavior(
             IReadOnlyList<IAttackBehavior> attackBehaviors,
@@ -55,17 +54,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     return;
 
                 waitingForAttackAnimation = false;
-                waitingForAttackCooldown = true;
-                enemy.PlayAnimation("Idle");
-                return;
-            }
-
-            if (waitingForAttackCooldown)
-            {
-                if (attack != null && attack.AttackCoolDown < 1f)
-                    return;
-
-                waitingForAttackCooldown = false;
+                // The attack's cooldown still gates re-entry while chasing continues.
                 enemy.TransitionToState(enemy.chaseState);
                 return;
             }
@@ -78,8 +67,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
             if (!attack.TryAttack(enemy.CurrentTarget))
             {
-                waitingForAttackCooldown = true;
-                enemy.PlayAnimation("Idle");
+                enemy.TransitionToState(enemy.chaseState);
                 return;
             }
 
@@ -89,13 +77,13 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void ExitAttackState(EnemyAIController enemy)
         {
+            waitingForAttackAnimation = false;
             enemy.ClearForcedFacingDirection();
         }
 
         public void ResetForReuse()
         {
             waitingForAttackAnimation = false;
-            waitingForAttackCooldown = false;
         }
 
         private IAttackBehavior SelectAttack(EnemyAIController enemy)

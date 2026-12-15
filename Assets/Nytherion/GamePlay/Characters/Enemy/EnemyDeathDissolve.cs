@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
@@ -24,6 +25,40 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private static Material sharedDissolveMaterial;
         private static Material sharedFragmentMaterial;
+        private static ShaderVariantCollection warmupVariants;
+        private static bool isPrewarmed;
+        private static readonly Dictionary<Sprite, Vector4> UvRects = new();
+
+        // Run behind the loading screen, not on the first killing hit.
+        public static IEnumerator Prewarm()
+        {
+            if (isPrewarmed) yield break;
+            if (sharedDissolveMaterial == null)
+                yield return Resources.LoadAsync<Shader>(ShaderResourcePath);
+            if (!TryGetDissolveMaterial(out Material material)) yield break;
+
+            warmupVariants = new ShaderVariantCollection
+            {
+                name = "Enemy death dissolve warmup",
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            // The 2D shader has four independent light keywords and an instancing variant.
+            var keywords = new List<string>(5);
+            for (int mask = 0; mask < 16; mask++)
+            {
+                keywords.Clear();
+                for (int light = 0; light < 4; light++)
+                    if ((mask & (1 << light)) != 0) keywords.Add("USE_SHAPE_LIGHT_TYPE_" + light);
+                warmupVariants.Add(new ShaderVariantCollection.ShaderVariant(
+                    material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
+                keywords.Add("INSTANCING_ON");
+                warmupVariants.Add(new ShaderVariantCollection.ShaderVariant(
+                    material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
+                if ((mask & 3) == 3) yield return null;
+            }
+            warmupVariants.WarmUp();
+            isPrewarmed = true;
+        }
 
         private readonly List<ColliderState> colliderStates = new();
         private MaterialPropertyBlock dissolveProperties;
@@ -363,19 +398,25 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private static Vector4 CalculateUvRect(Sprite sprite)
         {
-            if (sprite == null || sprite.uv == null || sprite.uv.Length == 0)
+            if (sprite == null)
+                return new Vector4(0f, 0f, 1f, 1f);
+            if (UvRects.TryGetValue(sprite, out Vector4 cached)) return cached;
+            Vector2[] uvs = sprite.uv;
+            if (uvs == null || uvs.Length == 0)
                 return new Vector4(0f, 0f, 1f, 1f);
 
-            Vector2 minimum = sprite.uv[0];
-            Vector2 maximum = sprite.uv[0];
-            foreach (Vector2 uv in sprite.uv)
+            Vector2 minimum = uvs[0];
+            Vector2 maximum = uvs[0];
+            foreach (Vector2 uv in uvs)
             {
                 minimum = Vector2.Min(minimum, uv);
                 maximum = Vector2.Max(maximum, uv);
             }
 
             Vector2 size = maximum - minimum;
-            return new Vector4(minimum.x, minimum.y, size.x, size.y);
+            Vector4 result = new Vector4(minimum.x, minimum.y, size.x, size.y);
+            UvRects.Add(sprite, result);
+            return result;
         }
 
         private void SetDissolveAmount(float amount)

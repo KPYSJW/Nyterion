@@ -80,7 +80,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4879393ba86a114ba9397635cff039b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  knockbackSpeed: 4
+  knockbackSpeed: 8
   knockbackDuration: 0.15
   knockbackOrigin: {fileID: 9077623586599416010}
 --- !u!1 &4013926926114487139
@@ -95,9 +95,10 @@ GameObject:
   - component: {fileID: 8697748039473090900}
   - component: {fileID: 8207089532548572814}
   - component: {fileID: 4563425890180191076}
+  - component: {fileID: 6456199039352441928}
   m_Layer: 3
   m_Name: Visual
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,7 +140,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5e70c514d4734162a92a6e867743989d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -218,7 +219,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9077623586599416010}
   - component: {fileID: 8968258295770588342}
-  - component: {fileID: 6456199039352441928}
   - component: {fileID: 3660795145954999729}
   - component: {fileID: 1126215662040179421}
   - component: {fileID: 2341237432171162625}
@@ -278,13 +278,13 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &6456199039352441928
-BoxCollider2D:
+--- !u!60 &6456199039352441928
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4496899931130043236}
+  m_GameObject: {fileID: 4013926926114487139}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -310,19 +310,35 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0625, y: 0.6875}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
+  m_Offset: {x: 0, y: 0}
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.6875, y: 1.375}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.21875, y: 2.125}
+      - {x: 0.40625, y: 2.125}
+      - {x: 0.53125, y: 2}
+      - {x: 0.46875, y: 1.5625}
+      - {x: 0.15625, y: 1.4375}
+      - {x: 0.28125, y: 0.75}
+      - {x: 0.15625, y: 0.875}
+      - {x: -0.09375, y: 0.875}
+      - {x: -0.09375, y: 0.75}
+      - {x: -0.71875, y: 0.75}
+      - {x: -0.78125, y: 1.625}
+      - {x: -0.53125, y: 1.6875}
+      - {x: -0.53125, y: 1.75}
+      - {x: -0.28125, y: 1.75}
+      - {x: -0.34375, y: 1.9375}
+    - - {x: 0.46875, y: 1.25}
+      - {x: 0.65625, y: 1.25}
+      - {x: 0.90625, y: 1}
+      - {x: 0.78125, y: 0.875}
+      - {x: 0.59375, y: 1.0625}
+      - {x: 0.53125, y: 1.0625}
+      - {x: 0.53125, y: 0.9375}
+      - {x: 0.34375, y: 0.9375}
+      - {x: 0.28125, y: 1.125}
+  m_UseDelaunayMesh: 0
 --- !u!195 &3660795145954999729
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -463,7 +479,7 @@ MonoBehaviour:
   attackCoolDown: 0.1
   fallbackDamage: 8
   useProjectileVisual: 1
-  projectilePrefab: {fileID: 2281237070976107017, guid: bd34183cb4bb7a447985b033cdb6b7c9, type: 3}
+  projectilePrefab: {fileID: 3992640720173600841, guid: 24b7484febca4355940985c4db44b45d, type: 3}
   projectileSpeed: 8
   projectileRotationOffsetDegrees: 0
   firePoint: {fileID: 8058279282673891493}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Nytherion.Core.Managers;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Rendering;
@@ -120,6 +121,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         public bool CanInteractWithPortal(Vector3Int portalCell, Transform interactor)
         {
+            if (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning) return false;
             if (!isActiveAndEnabled || !useVisualCenters || _dungeonManager == null ||
                 floorTilemap == null || portalTilemap == null || tilemapCollider == null ||
                 !tilemapCollider.isActiveAndEnabled || !tilemapCollider.isTrigger) return false;
@@ -139,8 +141,16 @@ namespace Nytherion.GamePlay.Dungeon
             if (player == null || !CanInteractWithPortal(portalCell, player.transform) ||
                 !_dungeonManager.TryGetDestination(portalCell, out Vector3Int destination)) return;
 
-            TeleportPlayer(player.GetComponent<Collider2D>(), destination);
-            _dungeonManager.SaveCheckpointAtCurrentPlayerPosition(true);
+            System.Action move = () =>
+            {
+                if (this == null || player == null || _dungeonManager == null) return;
+                TeleportPlayer(player.GetComponent<Collider2D>(), destination);
+                _dungeonManager.SaveCheckpointAtCurrentPlayerPosition(true);
+            };
+            if (SceneTransitionManager.Instance != null)
+                SceneTransitionManager.Instance.TransitionRoom(move);
+            else
+                move();
         }
         private void UpdateVisualPresence(GameObject player, bool canTravel)
         {

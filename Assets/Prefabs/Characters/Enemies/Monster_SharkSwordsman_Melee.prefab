@@ -90,7 +90,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6767454681571764977}
   - component: {fileID: 8850793050927701522}
-  - component: {fileID: 7947293283951820344}
   - component: {fileID: 4894453361310923527}
   - component: {fileID: 5762904465573523117}
   - component: {fileID: 3383715478949295830}
@@ -99,6 +98,7 @@ GameObject:
   - component: {fileID: 5683550442344496491}
   - component: {fileID: 1438340206382169463}
   - component: {fileID: 5009404773934930087}
+  - component: {fileID: 91030000000001}
   m_Layer: 3
   m_Name: Monster_SharkSwordsman_Melee
   m_TagString: Enemy
@@ -116,7 +116,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 943363779981311481}
@@ -149,13 +149,13 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &7947293283951820344
-BoxCollider2D:
+--- !u!60 &7947293283951820344
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6798631758711024959}
+  m_GameObject: {fileID: 8451568580300497539}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -181,19 +181,45 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.21875, y: 1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
+  m_Offset: {x: 0, y: 0}
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 2.4375, y: 2}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.25, y: 3.625}
+      - {x: 0.125, y: 3.25}
+      - {x: 0.3125, y: 3.1875}
+      - {x: 0.6875, y: 3.3125}
+      - {x: 1, y: 3.4375}
+      - {x: 1.25, y: 3.4375}
+      - {x: 1.4375, y: 3.25}
+      - {x: 1.4375, y: 3.0625}
+      - {x: 1.25, y: 2.875}
+      - {x: 1, y: 2.6875}
+      - {x: 0.8125, y: 2.5625}
+      - {x: 0.625, y: 2.4375}
+      - {x: 0.4375, y: 2.3125}
+      - {x: 0.1875, y: 2.1875}
+      - {x: 0.1875, y: 2}
+      - {x: 0.125, y: 1.8125}
+      - {x: 0.125, y: 1.625}
+      - {x: -0.3125, y: 1.625}
+      - {x: -0.3125, y: 1.8125}
+      - {x: -0.5, y: 1.8125}
+      - {x: -0.6875, y: 1.875}
+      - {x: -0.6875, y: 2}
+      - {x: -0.8125, y: 2.125}
+      - {x: -0.9375, y: 2.3125}
+      - {x: -1, y: 2.4375}
+      - {x: -0.75, y: 2.25}
+      - {x: -0.625, y: 2.125}
+      - {x: -0.5, y: 2.1875}
+      - {x: -0.4375, y: 2.4375}
+      - {x: -0.3125, y: 2.25}
+      - {x: -0.3125, y: 2.625}
+      - {x: -0.25, y: 2.75}
+      - {x: -0.1875, y: 3}
+      - {x: -0.125, y: 3.25}
+  m_UseDelaunayMesh: 0
 --- !u!195 &4894453361310923527
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -316,6 +342,7 @@ MonoBehaviour:
   fallbackDamage: 10
   meleeAttackCollider: {fileID: 2153053172078466565}
   attackRangeCollider: {fileID: 2078487820575966573}
+  aimRangeAtTarget: 1
   attackStartRadiusRatio: 1
 --- !u!114 &5009404773934930087
 MonoBehaviour:
@@ -332,6 +359,8 @@ MonoBehaviour:
   melee: {fileID: 1438340206382169463}
   ranged: {fileID: 0}
   useCombo: 1
+  secondAttackThrust: {fileID: 91030000000001}
+  firstAttackFollowUpTime: 0.35
   recoveryDuration: 1.2
 --- !u!1 &8451568580300497539
 GameObject:
@@ -343,11 +372,12 @@ GameObject:
   m_Component:
   - component: {fileID: 943363779981311481}
   - component: {fileID: 3614405992125932069}
+  - component: {fileID: 7947293283951820344}
   - component: {fileID: 2563046609258760817}
   - component: {fileID: 5397237218169188692}
   m_Layer: 3
   m_Name: Visual
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -388,7 +418,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5e70c514d4734162a92a6e867743989d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -457,3 +487,22 @@ MonoBehaviour:
   rangedAttackBehavior: {fileID: 0}
   frogJumpMovement: {fileID: 0}
   bagBarrageCombatBehavior: {fileID: 0}
+--- !u!114 &91030000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6798631758711024959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e881e8da5d7489a83caf0c3e2915e1b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  startDelay: 0.16666667
+  distance: 2
+  duration: 0.08
+  wallPadding: 0.03
+  blockingLayers:
+    serializedVersion: 2
+    m_Bits: 10752

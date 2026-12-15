@@ -241,7 +241,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             RollMovementJumpCount();
             enemyAIController?.SetMovementAllowed(false);
             landingAttack?.DeactivateCollider();
-            HideAttackRangePreview();
+            HideAttackRangePreview(false);
 
             if (animator != null)
             {
@@ -260,8 +260,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
             RestoreAttackAirborneState();
             RestoreAgentSettings();
             hasLandingPosition = false;
-            HideAttackRangePreview();
+            HideAttackRangePreview(false);
             landingAttack?.DeactivateCollider();
+        }
+
+        private void OnDestroy()
+        {
+            // A preview detached during a jump is not destroyed with its owner.
+            if (attackRangePreview != null && attackRangePreview.transform.parent == null)
+                Destroy(attackRangePreview);
         }
 
         public void ResetForReuse()
@@ -279,7 +286,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             currentJumpType = JumpType.Movement;
             RollMovementJumpCount();
             landingAttack?.ResetForReuse();
-            attackRangePreview?.SetActive(false);
+            HideAttackRangePreview();
             landingEffect?.SetActive(false);
 
             if (animator != null)
@@ -840,7 +847,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             attackRangePreview.SetActive(true);
         }
 
-        private void HideAttackRangePreview()
+        private void HideAttackRangePreview(bool restoreParent = true)
         {
             if (attackRangePreview == null)
             {
@@ -849,7 +856,10 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
             attackRangePreview.SetActive(false);
 
-            if (previewOriginalParent != null)
+            // OnEnable/OnDisable run while Unity is changing the owner's hierarchy state.
+            // Restore during reuse preparation or normal gameplay instead.
+            if (restoreParent && previewOriginalParent != null &&
+                attackRangePreview.transform.parent != previewOriginalParent)
             {
                 attackRangePreview.transform.SetParent(previewOriginalParent, false);
             }

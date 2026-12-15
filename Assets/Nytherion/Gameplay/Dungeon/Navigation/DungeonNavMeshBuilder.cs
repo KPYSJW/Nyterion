@@ -39,7 +39,11 @@ public class DungeonNavMeshBuilder : MonoBehaviour
         try
         {
             yield return null;
-            yield return new WaitForFixedUpdate();
+            // Loading transitions pause simulation; FixedUpdate does not run at timeScale zero.
+            if (Time.timeScale > 0f)
+                yield return new WaitForFixedUpdate();
+            else
+                yield return null;
             yield return new WaitForEndOfFrame();
             Physics2D.SyncTransforms();
             BuildNavMeshes();

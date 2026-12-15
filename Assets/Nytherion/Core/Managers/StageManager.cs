@@ -111,6 +111,7 @@ namespace Nytherion.Core.Managers
         /// </summary>
         public void AdvanceToNextStage()
         {
+            if (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning) return;
             if (CurrentStage?.dungeonData != null && CurrentStage.dungeonData.isStage4FinalBoss)
             {
                 if (activeVictoryPortal != null) ReportFinalBossClear();
