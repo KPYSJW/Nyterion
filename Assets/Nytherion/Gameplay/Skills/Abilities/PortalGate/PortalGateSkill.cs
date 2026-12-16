@@ -104,6 +104,7 @@ namespace Nytherion.GamePlay.Skills
             Physics2D.SyncTransforms();
             nextTraversalAt = Time.time + Mathf.Max(0.1f, data.traversalDelay);
             RemainingTraversals--;
+            Sounds.PlayImpact();
             if (RemainingTraversals <= 0) ClosePair();
             return true;
         }

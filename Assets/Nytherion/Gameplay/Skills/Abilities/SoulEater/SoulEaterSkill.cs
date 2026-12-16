@@ -47,6 +47,7 @@ namespace Nytherion.GamePlay.Skills
                     
                     float totalDamage = ApplySkillDamage(skillData.damage + permanentBonusDamage);
                     
+                    projectile.Sounds = Sounds;
                     projectile.Initialize(totalDamage, speed, skillData.range, poolTag, OnEnemyKilled);
                     PlayCastEffect(spawnPosition, EffectSizeMultiplier, projectileInstance.GetComponent<SpriteRenderer>());
                 }

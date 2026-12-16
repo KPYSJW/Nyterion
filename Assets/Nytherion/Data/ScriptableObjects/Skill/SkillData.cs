@@ -49,6 +49,13 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Header("Skill Prefab")]
         public GameObject skillPrefab;
 
+        [Header("스킬 효과음")]
+        public AudioClip castSound;
+        [Range(0f, 1f)] public float castSoundVolume = 0.7f;
+        [Tooltip("적중, 착탄, 방어 또는 게이트 통과 시 재생합니다.")]
+        public AudioClip impactSound;
+        [Range(0f, 1f)] public float impactSoundVolume = 0.5f;
+
         [Header("Unlock Settings")]
         [Tooltip("이 스킬을 해금하기 위해 필요한 마일스톤 ID (비어있으면 기본 해금)")]
         public string unlockMilestoneID;

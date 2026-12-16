@@ -14,6 +14,7 @@ namespace Nytherion.GamePlay.Skills
         private readonly SpriteRenderer[] blades = new SpriteRenderer[3];
         private readonly List<DivineSwordHitEffect> hitEffects = new List<DivineSwordHitEffect>();
         private SpriteRenderer flash;
+        internal SkillAudio Sounds { private get; set; }
         private DivineSwordSkillData data;
         private Vector3 target;
         private float elapsed, damage, size;
@@ -77,6 +78,7 @@ namespace Nytherion.GamePlay.Skills
                 // 큰 deltaTime에도 3프레임과 섬광을 한 번 표시한 뒤 다음 프레임으로 진행합니다.
                 elapsed = 2f / fps;
                 impacted = true;
+                if (Sounds != null) Sounds.PlayImpact();
                 UpdateVisual();
                 ApplyDamage();
                 return;

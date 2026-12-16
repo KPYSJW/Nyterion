@@ -26,6 +26,7 @@ namespace Nytherion.GamePlay.Skills
         private readonly List<IDamageable> damageTargets = new List<IDamageable>();
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
+        internal SkillAudio Sounds { private get; set; }
         private PyroTankSkillData data;
         private Collider2D targetCollider;
         private Transform target;
@@ -332,6 +333,7 @@ namespace Nytherion.GamePlay.Skills
         {
             if (hasExploded || data == null) return;
             hasExploded = true;
+            if (Sounds != null) Sounds.PlayImpact();
             ResetJumpVisual();
             body.velocity = Vector2.zero;
             transform.position = new Vector3(body.position.x, body.position.y - 0.2f, transform.position.z);

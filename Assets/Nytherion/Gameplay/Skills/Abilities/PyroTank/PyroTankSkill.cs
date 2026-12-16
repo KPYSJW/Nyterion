@@ -26,6 +26,7 @@ namespace Nytherion.GamePlay.Skills
             if (tank == null)
             {
                 tank = Instantiate(data.tankPrefab, position, Quaternion.identity);
+                tank.Sounds = Sounds;
                 tanks.Add(tank);
             }
             tank.Begin(data, position, aimDirection, EffectSizeMultiplier, SkillDamageMultiplier,

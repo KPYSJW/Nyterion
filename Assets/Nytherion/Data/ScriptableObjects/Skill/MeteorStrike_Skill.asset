@@ -29,6 +29,10 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 2eaac90482922a741904bacc2c0275be, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 5855128319438904853, guid: e80e977e29bdf6743b8057c45e53e2cf, type: 3}
+  castSound: {fileID: 8300000, guid: 45bf5a810b0e4a259183f6dfd8ce8113, type: 3}
+  castSoundVolume: 0.7
+  impactSound: {fileID: 8300000, guid: 436aa469867841b59ce259caa98d31f0, type: 3}
+  impactSoundVolume: 0.42
   unlockMilestoneID: milestone_untouchable
   damagePerLevel: 20
   strikeInterval: 0.12

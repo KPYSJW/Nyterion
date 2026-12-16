@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Nytherion.Core.Data;
 using Nytherion.Data.ScriptableObjects.Skill;
 using Nytherion.GamePlay.Characters.Player;
 using UnityEngine;
@@ -12,7 +11,6 @@ namespace Nytherion.GamePlay.Skills
         private readonly List<FireballProjectile> projectiles = new List<FireballProjectile>();
         private readonly List<CastEffect> castEffects = new List<CastEffect>();
         private readonly List<RaycastHit2D> launchHits = new List<RaycastHit2D>();
-        private AudioSource castAudio;
 
         private sealed class CastEffect
         {
@@ -50,7 +48,6 @@ namespace Nytherion.GamePlay.Skills
             float size = EffectSizeMultiplier;
             origin = GetLaunchPosition(data, origin, direction, size);
             PlayCastEffect(data, origin, size);
-            PlayCastSound(data);
             bool homing = skills != null && skills.DebugFireballHoming;
             float spreadAngle = Mathf.Clamp(data.projectileSpreadAngle, 0f, 180f);
             for (int i = 0; i < count; i++)
@@ -59,6 +56,7 @@ namespace Nytherion.GamePlay.Skills
                 if (projectile == null)
                 {
                     projectile = Instantiate(data.projectilePrefab);
+                    projectile.Sounds = Sounds;
                     projectiles.Add(projectile);
                 }
                 float offset = count == 1 ? 0f : Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, i / (float)(count - 1));
@@ -68,24 +66,6 @@ namespace Nytherion.GamePlay.Skills
                     skills != null ? skills.DebugFireballHomingTurnSpeed : 180f,
                     skills != null ? skills.DebugFireballHomingStraightTime : 0f);
             }
-        }
-
-        private void PlayCastSound(FireballSkillData data)
-        {
-            if (data.castSound == null || data.castSoundVolume <= 0f) return;
-            if (castAudio == null)
-            {
-                castAudio = gameObject.AddComponent<AudioSource>();
-                castAudio.playOnAwake = false;
-                castAudio.loop = false;
-                castAudio.spatialBlend = 0f;
-                castAudio.dopplerLevel = 0f;
-                castAudio.reverbZoneMix = 0f;
-            }
-
-            // 추가 투사체 수와 관계없이 한 번의 시전에 한 번만 재생합니다.
-            castAudio.volume = UserSettings.GetSfxVolume();
-            castAudio.PlayOneShot(data.castSound, Mathf.Clamp01(data.castSoundVolume));
         }
 
         private Vector3 GetLaunchPosition(FireballSkillData data, Vector3 origin, Vector2 direction, float size)
@@ -133,7 +113,6 @@ namespace Nytherion.GamePlay.Skills
 
         private void Update()
         {
-            if (castAudio != null && castAudio.isPlaying) castAudio.volume = UserSettings.GetSfxVolume();
             FireballSkillData data = skillData as FireballSkillData;
             foreach (CastEffect effect in castEffects)
             {
@@ -153,7 +132,6 @@ namespace Nytherion.GamePlay.Skills
 
         private void OnDisable()
         {
-            if (castAudio != null) castAudio.Stop();
             foreach (FireballProjectile projectile in projectiles)
                 if (projectile != null) projectile.gameObject.SetActive(false);
             foreach (CastEffect effect in castEffects)

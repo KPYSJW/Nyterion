@@ -201,6 +201,7 @@ namespace Nytherion.GamePlay.Skills
                 if (hit.distance > allowed + Skin * 1.1f) continue;
                 EnemyBase enemy = hit.collider != null ? hit.collider.GetComponentInParent<EnemyBase>() : null;
                 if (enemy == null || enemy.isDead || !damaged.Add(enemy)) continue;
+                Sounds.PlayImpact();
                 enemy.TakeDamage(damage);
                 if (enemy.isDead || !enemy.gameObject.activeInHierarchy || IsBoss(enemy)) continue;
                 EnemyMovementLock movementLock = enemy.GetComponent<EnemyMovementLock>();

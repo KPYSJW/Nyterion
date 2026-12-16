@@ -146,6 +146,7 @@ namespace Nytherion.GamePlay.Skills
                 // 씬 전환·장착 해제와 함께 회수하고, 플레이어 이동이나 반전은 전달하지 않습니다.
                 root.transform.SetParent(transform, false);
                 effect = root.AddComponent<DivineSwordImpact>();
+                effect.Sounds = Sounds;
                 effects.Add(effect);
             }
             effect.Begin(activeData, enemy.transform.position, castDamage, castSize, body, enemy);

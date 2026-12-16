@@ -41,6 +41,7 @@ namespace Nytherion.GamePlay.Skills
             if (gate == null)
             {
                 gate = Instantiate(data.gatePrefab);
+                gate.Sounds = Sounds;
                 gates.Add(gate);
             }
             gate.Begin(data, caster, direction);

@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using Nytherion.Core.Managers;
-using Nytherion.GamePlay.Characters.Player;
 
 namespace Nytherion.GamePlay.Skills
 {
@@ -110,7 +109,7 @@ namespace Nytherion.GamePlay.Skills
             // 두 번째 충전을 사용해도 이미 진행 중인 첫 번째 회복은 초기화하지 않습니다.
             if (float.IsPositiveInfinity(nextRechargeTime))
                 nextRechargeTime = Time.time + GetCooldownTime();
-            caster.GetComponentInParent<PlayerSkillManager>()?.NotifySkillUsed(this);
+            NotifySkillUsed();
             return true;
         }
 
