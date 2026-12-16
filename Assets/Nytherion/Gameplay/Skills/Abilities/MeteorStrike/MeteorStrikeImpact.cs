@@ -8,6 +8,7 @@ namespace Nytherion.GamePlay.Skills
     [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
     public sealed class MeteorStrikeImpact : MonoBehaviour
     {
+        internal SkillAudio Sounds { private get; set; }
         private Animator animator;
         private SpriteRenderer spriteRenderer;
         private EnemyBase target;
@@ -77,6 +78,7 @@ namespace Nytherion.GamePlay.Skills
             transform.position = destination - Vector3.up * yOffset;
             expiresAt = Time.time + 2f;
             animator.SetTrigger("Explode");
+            if (Sounds != null) Sounds.PlayImpact();
         }
 
         // 기존 운석 애니메이션의 이벤트 이름을 유지합니다.

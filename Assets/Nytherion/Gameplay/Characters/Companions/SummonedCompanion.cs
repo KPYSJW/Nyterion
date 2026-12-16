@@ -54,11 +54,6 @@ namespace Nytherion.GamePlay.Characters.Companions
 
         [Header("애니메이션")]
         [SerializeField] private string walkingBoolParam = "IsWalking";
-        [SerializeField] private string jumpTriggerParam;
-        [SerializeField] private float jumpInterval = 0.3f;
-        [SerializeField] private bool moveOnlyDuringJumpAnimation;
-        [SerializeField] private float jumpMovementDistance = 1f;
-        [SerializeField] private float jumpMovementDuration = 0.06666667f;
         [SerializeField] private string attackTriggerParam = "Attack1";
         [SerializeField] private string alternateAttackTriggerParam = "Attack2";
 
@@ -75,17 +70,11 @@ namespace Nytherion.GamePlay.Characters.Companions
         protected int level;
         private bool isInitialized;
         private bool isMoving;
-        private bool isJumpMovementActive;
-        private bool isJumpAnimationActive;
-        private Vector2 jumpMovementStartPosition;
-        private Vector2 jumpMovementDestination;
-        private float jumpMovementStartTime;
         private bool isAlternateAttackNext;
         private bool hasLoggedMissingPool;
         private float currentSpeed;
         protected float attackFreezeTimer;
         protected float nextAttackTime;
-        private float nextJumpTime;
         private Vector3 targetPosition;
         private float movementStopDistance;
         private float followSide = -1f;
@@ -152,7 +141,6 @@ namespace Nytherion.GamePlay.Characters.Companions
             currentSpeed = 0f;
             attackFreezeTimer = 0f;
             nextAttackTime = Time.time;
-            nextJumpTime = Time.time;
             OnInitialized();
         }
 
@@ -217,21 +205,10 @@ namespace Nytherion.GamePlay.Characters.Companions
                 return;
             }
 
-            if (!isMoving || (moveOnlyDuringJumpAnimation && !isJumpMovementActive))
+            if (!isMoving)
             {
                 companionRigidbody.velocity = Vector2.zero;
                 currentSpeed = 0f;
-                return;
-            }
-
-            if (moveOnlyDuringJumpAnimation)
-            {
-                float elapsed = Mathf.Max(0f, Time.time - jumpMovementStartTime);
-                float progress = Mathf.Clamp01(elapsed / Mathf.Max(0.001f, jumpMovementDuration));
-                companionRigidbody.MovePosition(Vector2.Lerp(
-                    jumpMovementStartPosition,
-                    jumpMovementDestination,
-                    progress));
                 return;
             }
 
@@ -362,78 +339,15 @@ namespace Nytherion.GamePlay.Characters.Companions
             SetMoving(shouldMove && attackFreezeTimer <= 0f);
         }
 
-        /// <summary>
-        /// Jump 애니메이션의 이동 시작 프레임 Animation Event에서 호출합니다.
-        /// </summary>
-        public void BeginJumpMovement()
-        {
-            if (moveOnlyDuringJumpAnimation && isMoving)
-            {
-                isJumpMovementActive = true;
-                jumpMovementStartTime = Time.time;
-                jumpMovementStartPosition = companionRigidbody.position;
-
-                Vector2 direction = (Vector2)targetPosition - jumpMovementStartPosition;
-                float moveDistance = Mathf.Min(direction.magnitude, Mathf.Max(0f, jumpMovementDistance));
-                jumpMovementDestination = moveDistance > 0.001f
-                    ? jumpMovementStartPosition + direction.normalized * moveDistance
-                    : jumpMovementStartPosition;
-            }
-        }
-
-        /// <summary>
-        /// Jump 애니메이션의 착지 프레임 Animation Event에서 호출합니다.
-        /// </summary>
-        public void EndJumpMovement()
-        {
-            if (moveOnlyDuringJumpAnimation && isJumpMovementActive && companionRigidbody != null)
-            {
-                companionRigidbody.position = jumpMovementDestination;
-            }
-
-            isJumpMovementActive = false;
-            isJumpAnimationActive = false;
-            if (companionRigidbody != null)
-            {
-                companionRigidbody.velocity = Vector2.zero;
-            }
-        }
-
         protected void SetMoving(bool shouldMove)
         {
             if (isMoving == shouldMove)
             {
-                if (shouldMove && Time.time >= nextJumpTime && !isJumpAnimationActive)
-                {
-                    TriggerJumpAnimation();
-                    nextJumpTime = Time.time + Mathf.Max(0.01f, jumpInterval);
-                }
                 return;
             }
 
             isMoving = shouldMove;
             SetAnimationBool(walkingBoolParam, isMoving);
-            if (!isMoving)
-            {
-                isJumpMovementActive = false;
-            }
-            if (isMoving)
-            {
-                TriggerJumpAnimation();
-                nextJumpTime = Time.time + Mathf.Max(0.01f, jumpInterval);
-            }
-        }
-
-        private void TriggerJumpAnimation()
-        {
-            if (string.IsNullOrEmpty(jumpTriggerParam) || isJumpAnimationActive)
-            {
-                return;
-            }
-
-            isJumpMovementActive = false;
-            isJumpAnimationActive = moveOnlyDuringJumpAnimation;
-            TriggerAnimation(jumpTriggerParam);
         }
 
         private void UpdateFlip(Transform combatTarget)

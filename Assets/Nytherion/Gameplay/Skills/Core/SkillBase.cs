@@ -14,6 +14,16 @@ namespace Nytherion.GamePlay.Skills
         /// <summary> 스킬의 기본 정보와 능력치를 담고 있는 데이터/// </summary>
         public SkillData skillData;
 
+        private SkillAudio skillAudio;
+        protected SkillAudio Sounds => skillAudio != null ? skillAudio :
+            skillAudio = gameObject.AddComponent<SkillAudio>();
+
+        protected void NotifySkillUsed()
+        {
+            if (skillData.castSound != null) Sounds.PlayCast();
+            ManaOwner?.NotifySkillUsed(this);
+        }
+
         /// <summary>현재 지속 버프가 실제로 적용 중인지 HUD에 알립니다.</summary>
         public virtual bool IsBuffActive => false;
 
@@ -135,7 +145,7 @@ namespace Nytherion.GamePlay.Skills
             {
                 Activate();
                 lastUseTime = Time.time;
-                ManaOwner?.NotifySkillUsed(this);
+                NotifySkillUsed();
                 return true;
             }
             return false;

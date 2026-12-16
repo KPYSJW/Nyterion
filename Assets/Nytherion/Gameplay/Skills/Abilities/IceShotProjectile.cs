@@ -11,6 +11,7 @@ namespace Nytherion.GamePlay.Skills
     public class IceShotProjectile : MonoBehaviour
     {
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
+        internal SkillAudio Sounds { private get; set; }
         private IceShotSkillData data;
         private SpriteRenderer spriteRenderer;
         private Vector2 direction;
@@ -69,6 +70,7 @@ namespace Nytherion.GamePlay.Skills
                 if (enemy != null)
                 {
                     if (!enemy.isActiveAndEnabled || enemy.isDead) continue;
+                    if (Sounds != null) Sounds.PlayImpact();
                     ((IDamageable)enemy).TakeDamage(damage);
                     if (!enemy.isDead && enemy.isActiveAndEnabled && enemy.TryGetComponent(out StatusEffectManager status))
                         status.ApplyEffect(new IceEffect(5f));

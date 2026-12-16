@@ -91,6 +91,7 @@ namespace Nytherion.GamePlay.Skills
                 {
                     // 큰 deltaTime에도 착탄 판정은 한 번만 발생합니다.
                     drop.impacted = true;
+                    Sounds.PlayImpact();
                     drop.renderer.transform.position = drop.targetPosition;
                     ApplyImpact(drop);
                 }
