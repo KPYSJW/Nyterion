@@ -26,6 +26,10 @@ MonoBehaviour:
   range: 0
   icon: {fileID: 21300000, guid: 13491f54166fa30459fb0ef7ac507a4d, type: 3}
   skillPrefab: {fileID: 5634327670023341512, guid: 4cbbe8eb92c987d44a491b231f5a737e, type: 3}
+  castSound: {fileID: 8300000, guid: b18ba5c51d0c46eb8c7b479d5e973638, type: 3}
+  castSoundVolume: 0.61
+  impactSound: {fileID: 8300000, guid: 846865e98163468fbe1bbc825733f356, type: 3}
+  impactSoundVolume: 0.57
   unlockMilestoneID: 
   fallDuration: 0.35
   fallHeight: 4

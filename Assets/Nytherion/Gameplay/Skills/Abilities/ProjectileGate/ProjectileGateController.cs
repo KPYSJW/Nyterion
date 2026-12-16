@@ -14,6 +14,7 @@ namespace Nytherion.GamePlay.Skills
         [SerializeField] private Transform beamVisual;
         [SerializeField] private Animator beamAnimator;
 
+        internal SkillAudio Sounds { private get; set; }
         private ProjectileGateSkillData data;
         private Transform owner;
         private float expiresAt;
@@ -147,6 +148,7 @@ namespace Nytherion.GamePlay.Skills
                 spawned++;
             }
             if (spawned == 0) return false;
+            if (Sounds != null) Sounds.PlayImpact();
             PlayEntryEffect(source.transform.position, direction);
             source.ReturnToPool();
             return true;

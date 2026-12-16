@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackMode: 0
-  testPattern: 0
+  testPattern: 2
   testBasicAttackCount: 3
   attackInterval: 1.1
   patternCooldown: 8
@@ -427,7 +427,7 @@ MonoBehaviour:
   activeDuration: 12
   damageInterval: 0.5
   hazardPrefab: {fileID: 1140000500, guid: fcde5a047ff640b2af5e3e0210729c55, type: 3}
-  tornadoRadius: 0.75
+  tornadoRadius: 1.55
   minimumSpacing: 3
   wallClearance: 0.15
   damageMultiplier: 1

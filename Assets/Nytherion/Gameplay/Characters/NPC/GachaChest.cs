@@ -8,11 +8,71 @@ using VContainer;
 using VContainer.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using Nytherion.Core.Data;
 
 namespace Nytherion.GamePlay.Characters.NPC
 {
-    public class GachaChest : MonoBehaviour
+    public class GachaChest : MonoBehaviour, IConditionalInteractable
     {
+        private bool isBossReward;
+        private DungeonMapSaveData rewardSave;
+        private System.Action saveReward;
+        private readonly List<DroppedRelic> rewardDrops = new List<DroppedRelic>();
+        public InteractableType Type => InteractableType.None;
+
+        public void ConfigureBossReward(DungeonMapSaveData map, System.Action save)
+        {
+            isBossReward = true;
+            rewardSave = map;
+            rewardSave.pendingBossRewardRelics ??= new List<string>();
+            saveReward = save;
+            gameObject.layer = LayerMask.NameToLayer("Interactable");
+            var trigger = GetComponent<CircleCollider2D>();
+            if (trigger == null) trigger = gameObject.AddComponent<CircleCollider2D>();
+            trigger.isTrigger = true;
+            trigger.radius = 0.6f;
+        }
+
+        public bool CanInteract(Transform interactor) => interactor != null && isActiveAndEnabled && isBossReward && rewardSave != null &&
+            !rewardSave.bossRewardChestOpened && !isAnimating && interactor == playerTransform &&
+            Time.timeScale > 0f && !UIPanelBase.IsAnyPanelOpen &&
+            ((Vector2)(interactor.position - transform.position)).sqrMagnitude <= interactionDistance * interactionDistance;
+
+        public void Interact()
+        {
+            if (CanInteract(playerTransform)) TryPerformGacha(1);
+        }
+
+        // Covers the full landing circle, upward flight arc and the dropped icon's margin in world units.
+        public Vector2 RewardAreaHalfSize
+        {
+            get
+            {
+                var drop = droppedRelicPrefab != null ? droppedRelicPrefab.GetComponent<DroppedRelic>() : null;
+                float radius = relicMaxLandingRadius + (drop != null ? drop.LaunchArcHeight : 0.75f) + 0.5f;
+                Vector2 halfSize = Vector2.one * radius;
+                var image = GetComponent<SpriteRenderer>();
+                if (image != null && image.sprite != null)
+                {
+                    Vector3 size = Vector3.Scale(image.sprite.bounds.size, image.transform.lossyScale);
+                    halfSize = Vector2.Max(halfSize, new Vector2(Mathf.Abs(size.x), Mathf.Abs(size.y)) * 0.5f);
+                }
+                if (openingEffectRenderer != null && openingEffectFrames != null)
+                {
+                    Vector3 scale = openingEffectRenderer.transform.lossyScale;
+                    Vector3 offset = openingEffectRenderer.transform.position - transform.position;
+                    foreach (var frame in openingEffectFrames)
+                    {
+                        if (frame == null) continue;
+                        Vector3 size = Vector3.Scale(frame.bounds.size, scale);
+                        halfSize = Vector2.Max(halfSize, new Vector2(
+                            Mathf.Abs(size.x) * 0.5f + Mathf.Abs(offset.x),
+                            Mathf.Abs(size.y) * 0.5f + Mathf.Abs(offset.y)));
+                    }
+                }
+                return halfSize;
+            }
+        }
         private static readonly HashSet<GachaChest> activeChests = new HashSet<GachaChest>();
         private static int lastInputFrame = -1;
         private static GachaChest inputTarget;
@@ -21,6 +81,9 @@ namespace Nytherion.GamePlay.Characters.NPC
         private void OnDisable()
         {
             activeChests.Remove(this);
+            foreach (var drop in rewardDrops)
+                if (drop != null) drop.DespawnWithoutCollecting();
+            rewardDrops.Clear();
             if (openingEffectRoutine != null)
             {
                 StopCoroutine(openingEffectRoutine);
@@ -40,7 +103,7 @@ namespace Nytherion.GamePlay.Characters.NPC
             float closestDistance = float.MaxValue;
             foreach (GachaChest chest in activeChests)
             {
-                if (chest == null || !chest.isActiveAndEnabled || chest.isAnimating || chest.playerTransform != player)
+                if (chest == null || chest.isBossReward || !chest.isActiveAndEnabled || chest.isAnimating || chest.playerTransform != player)
                     continue;
                 float distance = ((Vector2)(player.position - chest.transform.position)).sqrMagnitude;
                 if (distance > chest.interactionDistance * chest.interactionDistance || distance >= closestDistance)
@@ -149,10 +212,25 @@ namespace Nytherion.GamePlay.Characters.NPC
             {
                 animator = GetComponent<Animator>();
             }
+            if (isBossReward && rewardSave.bossRewardChestOpened && gachaManager != null)
+            {
+                if (animator != null && animator.HasState(0, Animator.StringToHash("Base Layer.Open")))
+                {
+                    animator.Play("Base Layer.Open", 0, 1f);
+                    animator.Update(0f);
+                }
+                foreach (string id in rewardSave.pendingBossRewardRelics)
+                {
+                    var relic = gachaManager.FindBossRewardRelic(id);
+                    if (relic != null) pendingDrawnItems.Add(relic);
+                }
+                SpawnPendingRelics();
+            }
         }
 
         private void Update()
         {
+            if (isBossReward) return;
             if (playerTransform == null) return;
 
             // 플레이어와의 거리를 체크하여 범위 내에 있는지 판단
@@ -177,9 +255,9 @@ namespace Nytherion.GamePlay.Characters.NPC
 
         private void TryPerformGacha(int count)
         {
-            if (isAnimating) return;
+            if (isAnimating || (isBossReward && rewardSave.bossRewardChestOpened)) return;
 
-            if (gachaManager == null || currencyDataManager == null || relicManager == null || playerTransform == null)
+            if (gachaManager == null || (!isBossReward && currencyDataManager == null) || relicManager == null || playerTransform == null)
             {
                 Debug.LogError("[GachaChest] 필수 컴포넌트가 누락되어 가챠를 실행할 수 없습니다.");
                 return;
@@ -212,8 +290,9 @@ namespace Nytherion.GamePlay.Characters.NPC
         {
 
             // 1. 토큰 보유량 검사 (10회 시 10개 검사 필수)
-            int currentToken = currencyDataManager.GetCurrency(CurrencyType.Token);
-            if (currentToken < count)
+            if (isBossReward && rewardSave.bossRewardChestOpened) return false;
+            int currentToken = isBossReward ? 0 : currencyDataManager.GetCurrency(CurrencyType.Token);
+            if (!isBossReward && currentToken < count)
             {
                 Debug.LogWarning($"[GachaChest] 토큰 부족! 필요 토큰: {count}, 보유 토큰: {currentToken}");
                 uiAudioManager?.RequestUISound(UISoundType.Error);
@@ -221,7 +300,9 @@ namespace Nytherion.GamePlay.Characters.NPC
             }
 
             // 2. 가챠 생성 (TryDrawItemsOnly는 실제 인벤토리에 넣지 않고 목록만 뽑아 토큰을 뺌)
-            pendingDrawnItems = gachaManager.TryDrawItemsOnly(GachaType.Relic, count);
+            pendingDrawnItems = isBossReward
+                ? gachaManager.DrawFreeBossRelics(Random.Range(1, 4))
+                : gachaManager.TryDrawItemsOnly(GachaType.Relic, count);
             if (pendingDrawnItems == null || pendingDrawnItems.Count == 0)
             {
                 Debug.LogWarning("[GachaChest] 가챠 풀 에러 또는 생성된 아이템 없음.");
@@ -230,6 +311,13 @@ namespace Nytherion.GamePlay.Characters.NPC
             }
 
             isAnimating = true;
+            if (isBossReward)
+            {
+                rewardSave.bossRewardChestOpened = true;
+                foreach (var item in pendingDrawnItems)
+                    if (item is RelicData relic) rewardSave.pendingBossRewardRelics.Add(relic.relicName);
+                saveReward?.Invoke();
+            }
 
             // 3. 상자 열림 애니메이션 재생
             if (animator != null)
@@ -321,6 +409,11 @@ namespace Nytherion.GamePlay.Characters.NPC
 
         private IEnumerator CloseSequenceRoutine()
         {
+            if (isBossReward)
+            {
+                isAnimating = false;
+                yield break;
+            }
             if (closeDelay > 0f)
             {
                 yield return new WaitForSeconds(closeDelay);
@@ -347,6 +440,7 @@ namespace Nytherion.GamePlay.Characters.NPC
                 if (relicManager != null)
                 {
                     relicManager.AddNewRelicToStorage(relicData);
+                    CompleteBossReward(relicData);
                 }
                 return;
             }
@@ -362,6 +456,7 @@ namespace Nytherion.GamePlay.Characters.NPC
             {
                 Debug.LogError("[GachaChest] 드롭 유물 풀에서 오브젝트를 가져오지 못했습니다. 유물을 보관함에 추가합니다.");
                 relicManager?.AddNewRelicToStorage(relicData);
+                if (relicManager != null) CompleteBossReward(relicData);
                 return;
             }
 
@@ -370,7 +465,12 @@ namespace Nytherion.GamePlay.Characters.NPC
             {
                 dropped.SetPool(objectPoolManager, objectPoolManager != null ? droppedRelicPrefab.name : null);
                 dropped.SetLaunchTarget(landingPosition);
-                dropped.Init(relicData, playerTransform, relicManager);
+                dropped.Init(relicData, playerTransform, relicManager, isBossReward ? (System.Action<RelicData>)(relic =>
+                {
+                    rewardDrops.Remove(dropped);
+                    CompleteBossReward(relic);
+                }) : null);
+                if (isBossReward) rewardDrops.Add(dropped);
                 reservedLandingPositions.Add(landingPosition);
             }
             else
@@ -387,8 +487,30 @@ namespace Nytherion.GamePlay.Characters.NPC
                 if (relicManager != null)
                 {
                     relicManager.AddNewRelicToStorage(relicData);
+                    CompleteBossReward(relicData);
                 }
             }
+        }
+
+        public void ClaimPendingBossRewardsBeforeLeaving()
+        {
+            if (!isBossReward || rewardSave == null || gachaManager == null || relicManager == null) return;
+            foreach (string id in new List<string>(rewardSave.pendingBossRewardRelics))
+            {
+                var relic = gachaManager.FindBossRewardRelic(id);
+                if (relic == null) continue;
+                relicManager.AddNewRelicToStorage(relic);
+                rewardSave.pendingBossRewardRelics.Remove(id);
+            }
+            pendingDrawnItems.Clear();
+            saveReward?.Invoke();
+        }
+
+        private void CompleteBossReward(RelicData relic)
+        {
+            if (!isBossReward || rewardSave == null) return;
+            rewardSave.pendingBossRewardRelics.Remove(relic.relicName);
+            saveReward?.Invoke();
         }
 
         private Vector2 FindAvailableLandingPosition(List<Vector2> reservedLandingPositions, float angleOffset)

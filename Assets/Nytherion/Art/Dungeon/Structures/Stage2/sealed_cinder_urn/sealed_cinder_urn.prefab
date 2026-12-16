@@ -82,7 +82,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 16, y: 16}
+  m_Size: {x: 1.1365188, y: 1.1365188}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -174,3 +174,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitsToBreak: 3
   breakAnimation: {fileID: 7400000, guid: df9aa528a7d946828a3e888c0584c25b, type: 2}
+  goldDropPrefab: {fileID: 8854808378480643200, guid: baddc35d259de7140b9534d72a150dcd, type: 3}
+  goldDropChance: 1
+  minimumGold: 1
+  maximumGold: 5
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashDuration: 0.08
+  hitFlashStrength: 0.9
+  hitFlashHoldDuration: 0.03

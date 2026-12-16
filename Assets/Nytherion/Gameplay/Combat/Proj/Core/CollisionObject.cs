@@ -187,6 +187,33 @@ namespace Nytherion.GamePlay.Combat
             return false;
         }
 
+        // Visible stage props block every beam, independently of its damage target layers.
+        public static float GetBlockedBeamLength(Vector2 origin, Vector2 direction, float length,
+            float width, Transform owner, List<RaycastHit2D> hits)
+        {
+            if (length <= 0f) return 0f;
+            hits.Clear();
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            Physics2D.BoxCast(origin, new Vector2(0.001f, Mathf.Max(0.001f, width)), angle,
+                direction, filter, hits, length);
+            int blockingLayers = LayerMask.GetMask("Wall", "Obstacle");
+            foreach (RaycastHit2D hit in hits)
+            {
+                Collider2D collider = hit.collider;
+                if (collider == null || TilemapVisualizer.IsProjectilePassThroughWall(collider) ||
+                    (owner != null && collider.transform.IsChildOf(owner))) continue;
+                for (Transform current = collider.transform; current != null; current = current.parent)
+                {
+                    if (!current.CompareTag("Wall") && (blockingLayers & (1 << current.gameObject.layer)) == 0)
+                        continue;
+                    length = Mathf.Min(length, hit.distance);
+                    break;
+                }
+            }
+            return length;
+        }
+
         private void FixedUpdate()
         {
             Vector2 position = transform.position;
@@ -212,6 +239,7 @@ namespace Nytherion.GamePlay.Combat
         {
             // 같은 물리 틱에 여러 충돌체가 진입해도 이미 반환된 탄은 피해를 주지 않습니다.
             if (hasReturnedToPool || !gameObject.activeInHierarchy) return;
+            if (TilemapVisualizer.IsProjectilePassThroughWall(collision)) return;
             if (collision.TryGetComponent(out ProjectileGateController gate))
             {
                 gate.TryConvert(this);
@@ -311,7 +339,8 @@ namespace Nytherion.GamePlay.Combat
                     if (effect is MonoBehaviour mb && !mb.enabled) continue;
 
                     bool modifierSurvives = effect.OnHit(collision);
-                    if (modifierSurvives)
+                    // Walls allow a successful bounce, but never straight-through piercing.
+                    if (modifierSurvives && (!isWall || effect is BounceModifier || effect is ReflectionBounceModifier))
                     {
                         shouldSurvive = true;
                     }

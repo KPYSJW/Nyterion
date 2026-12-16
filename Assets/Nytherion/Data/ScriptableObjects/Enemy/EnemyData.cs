@@ -34,7 +34,8 @@ namespace Nytherion.Data.ScriptableObjects.Enemy
         public float hybridSwitchDistance = 2.5f;
 
         [Header("Drop")]
+        public GameObject goldDropPrefab;
         [Range(0f, 1f)] public float dropChance;
-        public int goldDropAmount;
+        [Min(0)] public int goldDropAmount;
     }
 }

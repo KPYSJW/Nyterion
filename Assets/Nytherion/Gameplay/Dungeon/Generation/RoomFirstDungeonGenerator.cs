@@ -17,6 +17,9 @@ namespace Nytherion.GamePlay.Dungeon
 {
     public class RoomFirstDungeonGenerator : AbstractDungeonGenerator
     {
+        private readonly HashSet<Vector2Int> interiorTerrainPassages = new HashSet<Vector2Int>();
+        private readonly HashSet<Room> roomsWithInteriorTerrain = new HashSet<Room>();
+        private readonly HashSet<Room> roomsWithOrganicTerrain = new HashSet<Room>();
         #region 내부 구조체, 열거형, 클래스
 
         public struct PlacedObstacleData
@@ -213,6 +216,10 @@ namespace Nytherion.GamePlay.Dungeon
         // 방 배치, 바닥, 포탈, 장애물, 벽 데이터를 생성해 던전 빌드 결과를 만듭니다.
         private IEnumerator BuildNewDungeon(Action<DungeonBuildResult> onComplete)
         {
+            interiorTerrainPassages.Clear();
+            roomsWithInteriorTerrain.Clear();
+            roomsWithOrganicTerrain.Clear();
+            dungeonNavMeshBuilder?.BeginDungeonBuild();
             _dungeonManager?.ClearDungeonData();
             tilemapVisualizer.Clear();
 
@@ -236,12 +243,17 @@ namespace Nytherion.GamePlay.Dungeon
 
             (Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> totalFloorPositions) = CreateAllFloors(roomGrid);
 
+            CompactCombatRoomOutlines(roomFloorData, totalFloorPositions);
+
             (HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<Tuple<Vector2Int, Vector2Int>> portalLinks) =
                 ConnectRoomsAndCreatePortals(roomGrid, roomFloorData, totalFloorPositions);
 
+            CarveRoomInteriors(roomFloorData, totalFloorPositions, portalPositions);
+
+            HashSet<Vector2Int> wallPositions = NormalizeGeneratedWalls(roomFloorData, totalFloorPositions);
+
             List<PlacedObstacleData> obstacles = PlaceObstaclesInRooms(roomFloorData, portalPositions, totalFloorPositions);
 
-            HashSet<Vector2Int> wallPositions = WallGenerator.FindWalls(totalFloorPositions, dungeonData.wallThickness);
             List<Room> rooms = roomGrid.Values.ToList();
             AssignRoomIds(rooms);
 
@@ -366,6 +378,7 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (result == null) yield break;
 
+            dungeonNavMeshBuilder?.BeginDungeonBuild();
             _dungeonManager?.ClearDungeonData();
             tilemapVisualizer.Clear();
             tilemapVisualizer.ApplyDungeonTiles(dungeonData);
@@ -377,7 +390,8 @@ namespace Nytherion.GamePlay.Dungeon
                 result.roomConnections,
                 result.obstacles,
                 result.rooms,
-                result.startRoom
+                result.startRoom,
+                result.portalLinks
             );
 
             RegisterPortalLinks(result.portalLinks);
@@ -558,7 +572,8 @@ namespace Nytherion.GamePlay.Dungeon
 
             foreach (ObstacleSaveData obstacleData in data.obstacles)
             {
-                GameObject prefab = FindObstaclePrefabById(obstacleData.prefabId);
+                GameObject prefab = FindObstaclePrefabById(obstacleData.prefabId,
+                    new Vector2Int(Mathf.FloorToInt(obstacleData.x), Mathf.FloorToInt(obstacleData.y)));
                 if (prefab == null) continue;
 
                 result.obstacles.Add(new PlacedObstacleData
@@ -572,7 +587,7 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         // 저장된 장애물 prefabId와 일치하는 장애물 프리팹을 던전 데이터에서 찾습니다.
-        private GameObject FindObstaclePrefabById(string prefabId)
+        private GameObject FindObstaclePrefabById(string prefabId, Vector2Int position)
         {
             if (string.IsNullOrEmpty(prefabId) || dungeonData == null)
                 return null;
@@ -583,6 +598,14 @@ namespace Nytherion.GamePlay.Dungeon
                     return obstacle.prefab;
             }
 
+            ObstacleData[] replacements = dungeonData.AllObstacles
+                .Where(obstacle => obstacle?.prefab != null && obstacle.previousPrefabNames != null &&
+                    obstacle.previousPrefabNames.Contains(prefabId)).ToArray();
+            if (replacements != null && replacements.Length > 0)
+            {
+                uint hash = FloorSurfaceLayout.Hash(position.x, position.y, 0x6D2B79F5u);
+                return replacements[hash % (uint)replacements.Length].prefab;
+            }
             return null;
         }
 
@@ -648,6 +671,48 @@ namespace Nytherion.GamePlay.Dungeon
             return (roomFloorData, totalFloorPositions);
         }
 
+        private void CompactCombatRoomOutlines(Dictionary<Room, HashSet<Vector2Int>> floors,
+            HashSet<Vector2Int> totalFloor)
+        {
+            if (!dungeonData.enableRoomInteriorTerrain || dungeonData.isStage4FinalBoss) return;
+            foreach (var pair in floors)
+                if (pair.Key.type == RoomType.Normal && !roomsWithOrganicTerrain.Contains(pair.Key))
+                    RoomInteriorCarver.CompactOutline(pair.Value, dungeonData.minimumInteriorPassageWidth);
+            totalFloor.Clear();
+            foreach (var floor in floors.Values) totalFloor.UnionWith(floor);
+        }
+
+        private void CarveRoomInteriors(Dictionary<Room, HashSet<Vector2Int>> floors,
+            HashSet<Vector2Int> totalFloor, HashSet<Vector2Int> portals)
+        {
+            if (!dungeonData.enableRoomInteriorTerrain || dungeonData.isStage4FinalBoss) return;
+            int passage = Mathf.Clamp(dungeonData.minimumInteriorPassageWidth, 3, 6);
+            var protectedTiles = new HashSet<Vector2Int>();
+            var sharedFloor = new HashSet<Vector2Int>();
+            foreach (var floor in floors.Values)
+            foreach (var tile in floor)
+                if (!sharedFloor.Add(tile)) protectedTiles.Add(tile);
+            foreach (var portal in portals)
+            for (int y = -passage; y <= passage; y++)
+            for (int x = -passage; x <= passage; x++) protectedTiles.Add(portal + new Vector2Int(x, y));
+
+            foreach (var pair in floors)
+            {
+                if (roomsWithOrganicTerrain.Contains(pair.Key))
+                {
+                    RoomInteriorCarver.ReserveOrganicPassages(pair.Value, interiorTerrainPassages);
+                    continue;
+                }
+                if (pair.Key.type != RoomType.Normal || !roomsWithInteriorTerrain.Contains(pair.Key)) continue;
+                RoomInteriorCarver.Carve(pair.Value, protectedTiles, passage,
+                    dungeonData.maxInteriorFeatures, dungeonData.maxInteriorRemovedFraction,
+                    new System.Random(Random.Range(0, int.MaxValue)), interiorTerrainPassages,
+                    dungeonData.minInteriorFeatures);
+            }
+            totalFloor.Clear();
+            foreach (var floor in floors.Values) totalFloor.UnionWith(floor);
+        }
+
         // 방별 바닥 정보와 포탈 위치를 고려해 장애물 배치 데이터를 생성합니다.
         private List<PlacedObstacleData> PlaceObstaclesInRooms(Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, HashSet<Vector2Int> totalFloorPositions)
         {
@@ -657,13 +722,15 @@ namespace Nytherion.GamePlay.Dungeon
         // 방 정보와 장애물 위치를 기준으로 몬스터 스폰을 실행합니다.
         private void SpawnMonstersInRooms(Dictionary<Vector2Int, Room> roomGrid, List<PlacedObstacleData> obstacles, Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
         {
-            if (dungeonData.isStage4FinalBoss) return;
             SpawnMonsters(roomGrid, obstacles, roomFloorData);
         }
 
         // 바닥, 벽, 포탈, 장애물, 특수 방 오브젝트를 그리고 지도 UI를 초기화합니다.
-        private void VisualizeDungeon(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom)
+        private void VisualizeDungeon(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom, List<Tuple<Vector2Int, Vector2Int>> portalLinks)
         {
+            HashSet<Vector2Int> allWallPositions = dungeonData.isStage4FinalBoss
+                ? WallGenerator.FindWalls(totalFloorPositions, dungeonData.wallThickness)
+                : NormalizeGeneratedWalls(roomFloorData, totalFloorPositions);
             HashSet<Vector2Int> normalFloorPositions = new HashSet<Vector2Int>(totalFloorPositions);
             List<Room> specialRooms = allRooms.Where(r => r.type != RoomType.Normal).ToList();
             foreach (Room specialRoom in specialRooms)
@@ -676,23 +743,37 @@ namespace Nytherion.GamePlay.Dungeon
             tilemapVisualizer.PaintFloorTiles(normalFloorPositions);
 
             tilemapVisualizer.PaintSpecialRoomFloors(specialRooms, dungeonData, roomFloorData);
+            if (!dungeonData.isStage4FinalBoss)
+            {
+                // Authored prefab tiles do not include cells added by the final wall repair.
+                foreach (var pair in roomFloorData)
+                {
+                    var missing = new HashSet<Vector2Int>();
+                    foreach (var cell in pair.Value)
+                        if (!tilemapVisualizer.floorTilemap.HasTile(new Vector3Int(cell.x, cell.y, 0))) missing.Add(cell);
+                    if (missing.Count > 0)
+                        tilemapVisualizer.PaintTiles(missing, tilemapVisualizer.floorTilemap,
+                            tilemapVisualizer.GetTileForRoomType(pair.Key.type));
+                }
+            }
             tilemapVisualizer.PaintPortals(portalPositions);
 
-            HashSet<Vector2Int> allWallPositions = WallGenerator.FindWalls(totalFloorPositions, dungeonData.wallThickness);
-            if (!dungeonData.isStage4FinalBoss)
-                RemoveThinWalls(totalFloorPositions, allWallPositions, tilemapVisualizer, roomFloorData);
-
             tilemapVisualizer.PaintWallsWithRuleTile(allWallPositions);
+            if (!dungeonData.isStage4FinalBoss)
+                tilemapVisualizer.PaintWaterPools(roomFloorData.Where(pair => pair.Key.type == RoomType.Normal)
+                    .Select(pair => pair.Value));
             if (!dungeonData.isStage4FinalBoss)
                 tilemapVisualizer.PaintFloorDecorations(normalFloorPositions, portalPositions, obstaclesToPlace);
 
             tilemapVisualizer.InstantiateObstacles(obstaclesToPlace);
             tilemapVisualizer.InstantiateSpecialRoomObjects(specialRooms, dungeonData);
+            tilemapVisualizer.RebuildStage4MapOutline();
+            tilemapVisualizer.RebuildSubdividedTilemaps();
 
             if (_worldmapController != null && _minimapGenerator != null)
             {
                 _worldmapController.DrawMap(allRooms, roomConnections, dungeonData);
-                _minimapGenerator.InitializeMap(tilemapVisualizer, obstaclesToPlace, portalPositions, roomFloorData, allRooms, startRoom);
+                _minimapGenerator.InitializeMap(tilemapVisualizer, obstaclesToPlace, portalPositions, roomFloorData, allRooms, startRoom, portalLinks);
             }
         }
 
@@ -721,22 +802,25 @@ namespace Nytherion.GamePlay.Dungeon
 
         #region --- 세부 구현 메서드 ---
 
-        // 일반 방의 유효한 바닥 위치에 몬스터를 무작위로 배치합니다.
+        // 일반 스테이지에서는 출구 역할의 보스방에도 몬스터를 준비하고 입장 시 활성화합니다.
         private void SpawnMonsters(Dictionary<Vector2Int, Room> roomGrid, List<PlacedObstacleData> obstacles, Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
         {
             if (dungeonData.dungeonMonsters == null || dungeonData.dungeonMonsters.Count == 0) return;
 
             HashSet<Vector2Int> obstaclePositions = new HashSet<Vector2Int>(obstacles.Select(o => Vector2Int.RoundToInt(o.worldPosition)));
 
-            foreach (Room room in roomGrid.Values.Where(r => r.type == RoomType.Normal && !r.cleared))
+            bool isBossStage = _dungeonManager == null || _dungeonManager.IsBossStage;
+            foreach (Room room in roomGrid.Values.Where(r => !r.cleared &&
+                (r.type == RoomType.Normal || (r.type == RoomType.Boss && !isBossStage))))
             {
                 if (!roomFloorData.TryGetValue(room, out HashSet<Vector2Int> floorTiles)) continue;
 
                 List<Vector2Int> candidatePositions = floorTiles.Where(pos => !obstaclePositions.Contains(pos)).ToList();
                 if (candidatePositions.Count == 0) continue;
 
-                float roomRatio = (float)(room.size.x * room.size.y) / (dungeonData.maxRoomSize.x * dungeonData.maxRoomSize.y);
-                int monsterCount = Mathf.RoundToInt(Mathf.Lerp(1, 5, roomRatio));
+                int minCount = Mathf.Clamp(dungeonData.minMonstersPerRoom, 0, candidatePositions.Count);
+                int maxCount = Mathf.Clamp(dungeonData.maxMonstersPerRoom, minCount, candidatePositions.Count);
+                int monsterCount = minCount == maxCount ? minCount : Random.Range(minCount, maxCount + 1);
 
                 for (int i = 0; i < monsterCount; i++)
                 {
@@ -1012,18 +1096,23 @@ namespace Nytherion.GamePlay.Dungeon
             }
 
 
-            HashSet<Vector2Int> reservedCells = new HashSet<Vector2Int>();
+            HashSet<Vector2Int> reservedCells = new HashSet<Vector2Int>(interiorTerrainPassages);
             foreach (KeyValuePair<Room, HashSet<Vector2Int>> roomData in roomFloorData)
             {
                 if (roomData.Key.type != RoomType.Normal) continue;
 
                 HashSet<Vector2Int> candidatePositions = new HashSet<Vector2Int>(roomData.Value);
+                var distribution = new ObstacleDistribution(roomData.Value, candidatePositions.Where(cell =>
+                    !reservedCells.Contains(cell) && !allWallPositions.Contains(cell) &&
+                    !portalExclusionZone.Contains(cell)));
                 PlaceObstacleGroup(dungeonData.indestructibleObstacles,
                     dungeonData.minIndestructibleObstaclesPerRoom, dungeonData.maxIndestructibleObstaclesPerRoom,
-                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone, obstaclesToPlace);
+                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone,
+                    obstaclesToPlace, distribution);
                 PlaceObstacleGroup(dungeonData.destructibleObstacles,
                     dungeonData.minDestructibleObstaclesPerRoom, dungeonData.maxDestructibleObstaclesPerRoom,
-                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone, obstaclesToPlace);
+                    roomData.Value, candidatePositions, reservedCells, allWallPositions, portalExclusionZone,
+                    obstaclesToPlace, distribution);
             }
             return obstaclesToPlace;
         }
@@ -1034,7 +1123,8 @@ namespace Nytherion.GamePlay.Dungeon
             ObstacleData[] definitions, int minimum, int maximum,
             HashSet<Vector2Int> roomFloor, HashSet<Vector2Int> candidatePositions,
             HashSet<Vector2Int> reservedCells, HashSet<Vector2Int> wallPositions,
-            HashSet<Vector2Int> portalExclusionZone, List<PlacedObstacleData> obstaclesToPlace)
+            HashSet<Vector2Int> portalExclusionZone, List<PlacedObstacleData> obstaclesToPlace,
+            ObstacleDistribution distribution)
         {
             if (definitions == null || candidatePositions.Count == 0) return;
             ObstacleData[] validDefinitions = definitions.Where(definition => definition?.prefab != null).ToArray();
@@ -1045,43 +1135,53 @@ namespace Nytherion.GamePlay.Dungeon
             int numberOfObstacles = Random.Range(minimum, maximum + 1);
             for (int i = 0; i < numberOfObstacles && candidatePositions.Count > 0; i++)
             {
-                ObstacleData selectedObstacleData = validDefinitions[Random.Range(0, validDefinitions.Length)];
-                Vector2Int obstacleSize = Vector2Int.Max(Vector2Int.one, selectedObstacleData.size);
-                int marginX = Mathf.CeilToInt((obstacleSize.x - 1) / 2.0f);
-                int marginY = Mathf.CeilToInt((obstacleSize.y - 1) / 2.0f);
-
-                List<Vector2Int> validPlacementSpots = new List<Vector2Int>();
-                foreach (Vector2Int potentialCenter in candidatePositions)
+                var untriedDefinitions = new List<ObstacleData>(validDefinitions);
+                // Definitions with the same footprint share the search result for this placement.
+                var footprintSpots = new Dictionary<Vector2Int, List<Vector2Int>>();
+                bool placed = false;
+                while (untriedDefinitions.Count > 0)
                 {
-                    bool isSafe = true;
-                    for (int x = -marginX; x <= marginX; x++)
+                    int definitionIndex = Random.Range(0, untriedDefinitions.Count);
+                    ObstacleData selectedObstacleData = untriedDefinitions[definitionIndex];
+                    untriedDefinitions.RemoveAt(definitionIndex);
+                    Vector2Int obstacleSize = Vector2Int.Max(Vector2Int.one, selectedObstacleData.size);
+                    int marginX = Mathf.CeilToInt((obstacleSize.x - 1) / 2.0f);
+                    int marginY = Mathf.CeilToInt((obstacleSize.y - 1) / 2.0f);
+                    var footprint = new Vector2Int(marginX, marginY);
+
+                    if (!footprintSpots.TryGetValue(footprint, out List<Vector2Int> validPlacementSpots))
                     {
-                        for (int y = -marginY; y <= marginY; y++)
+                        validPlacementSpots = new List<Vector2Int>();
+                        foreach (Vector2Int potentialCenter in candidatePositions)
                         {
-                            Vector2Int checkPos = potentialCenter + new Vector2Int(x, y);
-                            if (wallPositions.Contains(checkPos) || portalExclusionZone.Contains(checkPos) || !roomFloor.Contains(checkPos) || reservedCells.Contains(checkPos))
+                            bool isSafe = true;
+                            for (int x = -marginX; x <= marginX && isSafe; x++)
                             {
-                                isSafe = false;
-                                break;
+                                for (int y = -marginY; y <= marginY; y++)
+                                {
+                                    Vector2Int checkPos = potentialCenter + new Vector2Int(x, y);
+                                    if (wallPositions.Contains(checkPos) || portalExclusionZone.Contains(checkPos) ||
+                                        !roomFloor.Contains(checkPos) || reservedCells.Contains(checkPos))
+                                    {
+                                        isSafe = false;
+                                        break;
+                                    }
+                                }
                             }
+                            if (isSafe) validPlacementSpots.Add(potentialCenter);
                         }
-                        if (!isSafe) break;
+                        footprintSpots.Add(footprint, validPlacementSpots);
                     }
 
-                    if (isSafe)
-                    {
-                        validPlacementSpots.Add(potentialCenter);
-                    }
-                }
-
-                if (validPlacementSpots.Count > 0)
-                {
-                    Vector2Int placementCenter = validPlacementSpots[Random.Range(0, validPlacementSpots.Count)];
+                    if (validPlacementSpots.Count == 0) continue;
+                    Vector2Int placementCenter = distribution.Choose(validPlacementSpots,
+                        count => Random.Range(0, count));
                     obstaclesToPlace.Add(new PlacedObstacleData
                     {
                         prefab = selectedObstacleData.prefab,
                         worldPosition = (Vector2)placementCenter + new Vector2(0.5f, 0.5f)
                     });
+                    distribution.Register(placementCenter);
 
                     int exclusionMarginX = marginX + 1;
                     int exclusionMarginY = marginY + 1;
@@ -1094,7 +1194,11 @@ namespace Nytherion.GamePlay.Dungeon
                             reservedCells.Add(reservedCell);
                         }
                     }
+                    placed = true;
+                    break;
                 }
+                // Stop only after every definition has been checked against the remaining room.
+                if (!placed) break;
             }
         }
 
@@ -1559,6 +1663,25 @@ namespace Nytherion.GamePlay.Dungeon
         // 기본 사각형 방에 가지 형태의 추가 영역을 붙여 복합형 방을 만듭니다.
         private HashSet<Vector2Int> CreateCompoundRoom(Room room, int offset)
         {
+            if (room.type == RoomType.Normal && dungeonData.enableRoomInteriorTerrain)
+            {
+                bool hasInterior = Random.value < dungeonData.roomInteriorTerrainChance;
+                if (hasInterior) roomsWithInteriorTerrain.Add(room);
+                var combatFloor = CreateRectangularFloor(room.Bounds, offset);
+                if (Random.value < dungeonData.compoundRoomChance)
+                {
+                    var layoutRandom = new System.Random(Random.Range(0, int.MaxValue));
+                    if (RoomInteriorCarver.CreateOrganicLayout(combatFloor, dungeonData.maxNormalRoomExtent,
+                        hasInterior, dungeonData.minimumInteriorPassageWidth, dungeonData.maxInteriorFeatures,
+                        dungeonData.maxInteriorRemovedFraction, layoutRandom, dungeonData.minInteriorFeatures))
+                        roomsWithOrganicTerrain.Add(room);
+                    else
+                        RoomInteriorCarver.AddBroadExtensions(combatFloor, Random.Range(2, 5),
+                            dungeonData.maxNormalRoomExtent, layoutRandom);
+                }
+                if (!roomsWithOrganicTerrain.Contains(room)) RoomInteriorCarver.FillEnclosedPockets(combatFloor);
+                return combatFloor;
+            }
             if (Random.value > dungeonData.compoundRoomChance)
                 return CreateRectangularFloor(room.Bounds, offset);
 
@@ -1567,7 +1690,7 @@ namespace Nytherion.GamePlay.Dungeon
 
             floor.UnionWith(CreateRectangularFloor(mainBounds, offset));
 
-            int numberOfBranches = Random.Range(2, 4);
+            int numberOfBranches = room.type == RoomType.Normal ? Random.Range(0, 2) : Random.Range(2, 4);
 
             for (int i = 0; i < numberOfBranches; i++)
             {
@@ -1598,6 +1721,10 @@ namespace Nytherion.GamePlay.Dungeon
          0);
 
                 BoundsInt newRect = new BoundsInt(newRectCenter - new Vector3Int(width / 2, height / 2, 0), new Vector3Int(width, height, 1));
+
+                if (room.type == RoomType.Normal && !RoomInteriorCarver.CanAddWithinExtent(floor,
+                    new RectInt(newRect.xMin, newRect.yMin, newRect.size.x, newRect.size.y), dungeonData.maxNormalRoomExtent))
+                    continue;
 
                 floor.UnionWith(CreateRectangularFloor(newRect, 0));
             }
@@ -1649,74 +1776,46 @@ namespace Nytherion.GamePlay.Dungeon
             return floor;
         }
 
-        // 바닥 사이에 한 칸만 남은 벽을 보정합니다. 두 칸 이상의 벽/용암은 유지합니다.
-        private void RemoveThinWalls(
-    HashSet<Vector2Int> allFloorPositions,
-    HashSet<Vector2Int> allWallPositions,
-    TilemapVisualizer visualizer,
-    Dictionary<Room, HashSet<Vector2Int>> roomFloorData)
+        // Normalize topology before painting, obstacle placement and NavMesh baking.
+        private HashSet<Vector2Int> NormalizeGeneratedWalls(Dictionary<Room, HashSet<Vector2Int>> floors,
+            HashSet<Vector2Int> totalFloor)
         {
-            Dictionary<Vector2Int, Room> tileToRoomMap = new Dictionary<Vector2Int, Room>();
-            foreach (KeyValuePair<Room, HashSet<Vector2Int>> entry in roomFloorData)
+            var owners = new Dictionary<Vector2Int, Room>();
+            foreach (var pair in floors)
+            foreach (var cell in pair.Value) owners[cell] = pair.Key;
+            while (true)
             {
-                foreach (Vector2Int tilePos in entry.Value)
+                var walls = WallGenerator.FindWalls(totalFloor, Mathf.Max(2, dungeonData.wallThickness));
+                var added = WallThicknessNormalizer.Normalize(totalFloor, walls);
+                if (added.Count == 0) return walls;
+                var pending = new HashSet<Vector2Int>(added);
+                while (pending.Count > 0)
                 {
-                    tileToRoomMap[tilePos] = entry.Key;
-                }
-            }
-
-            Dictionary<Room, HashSet<Vector2Int>> wallsToConvertByRoom = new Dictionary<Room, HashSet<Vector2Int>>();
-            HashSet<Vector2Int> totalWallsToConvert = new HashSet<Vector2Int>();
-
-            foreach (Vector2Int wallPos in new List<Vector2Int>(allWallPositions))
-            {
-                if (totalWallsToConvert.Contains(wallPos)) continue;
-
-                Room adjacentRoom = null;
-                foreach (Vector2Int dir in WallGenerator.Direction2D.cardinalDirectionsList)
-                {
-                    if (tileToRoomMap.TryGetValue(wallPos + dir, out Room room))
+                    var assigned = new List<Vector2Int>();
+                    foreach (var cell in pending)
                     {
-                        adjacentRoom = room;
-                        break;
+                        Room owner = null;
+                        foreach (var direction in WallGenerator.Direction2D.cardinalDirectionsList)
+                        {
+                            if (!owners.TryGetValue(cell + direction, out Room neighbor)) continue;
+                            if (owner == null || neighbor.type == RoomType.Normal) owner = neighbor;
+                        }
+                        if (owner == null) continue;
+                        floors[owner].Add(cell);
+                        owners[cell] = owner;
+                        assigned.Add(cell);
                     }
+                    if (assigned.Count == 0)
+                        throw new InvalidOperationException("Wall repair created a disconnected floor patch.");
+                    pending.ExceptWith(assigned);
                 }
-                if (adjacentRoom == null) continue;
-
-                Action<Vector2Int> addWall = (pos) =>
+                int margin = Mathf.Clamp(dungeonData.minimumInteriorPassageWidth, 3, 6);
+                foreach (var cell in added)
+                for (int y = -margin; y <= margin; y++)
+                for (int x = -margin; x <= margin; x++)
                 {
-                    if (!wallsToConvertByRoom.ContainsKey(adjacentRoom))
-                    {
-                        wallsToConvertByRoom[adjacentRoom] = new HashSet<Vector2Int>();
-                    }
-                    wallsToConvertByRoom[adjacentRoom].Add(pos);
-                    totalWallsToConvert.Add(pos);
-                };
-
-                if (allFloorPositions.Contains(wallPos + Vector2Int.up) && allFloorPositions.Contains(wallPos + Vector2Int.down))
-                {
-                    addWall(wallPos); continue;
-                }
-                if (allFloorPositions.Contains(wallPos + Vector2Int.left) && allFloorPositions.Contains(wallPos + Vector2Int.right))
-                {
-                    addWall(wallPos); continue;
-                }
-
-            }
-
-            if (totalWallsToConvert.Count > 0)
-            {
-                allWallPositions.ExceptWith(totalWallsToConvert);
-                allFloorPositions.UnionWith(totalWallsToConvert);
-
-                foreach (KeyValuePair<Room, HashSet<Vector2Int>> entry in wallsToConvertByRoom)
-                {
-                    Room room = entry.Key;
-                    HashSet<Vector2Int> positions = entry.Value;
-
-                    TileBase tileToUse = visualizer.GetTileForRoomType(room.type);
-
-                    visualizer.PaintTiles(positions, visualizer.floorTilemap, tileToUse);
+                    var neighbor = cell + new Vector2Int(x, y);
+                    if (totalFloor.Contains(neighbor)) interiorTerrainPassages.Add(neighbor);
                 }
             }
         }

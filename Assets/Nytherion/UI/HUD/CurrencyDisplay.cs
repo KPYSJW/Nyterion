@@ -21,6 +21,10 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
     [SerializeField] private bool useThousandsSeparator = false;
     private CurrencyDataManager currencyDataManager;
     private WaitForSeconds updateWait = new WaitForSeconds(0.1f);
+    private bool pendingUpdate;
+    private int pendingAmount;
+    private bool hasDisplayedAmount;
+    private int lastDisplayedAmount;
     
     [Inject]
     public void Construct(CurrencyDataManager currencyManager)
@@ -37,6 +41,7 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
 
         if (currencyDataManager != null)
         {
+            currencyDataManager.OnDataChanged -= OnCurrencyDataChanged;
             currencyDataManager.OnDataChanged += OnCurrencyDataChanged;
 
             int currentAmount = currencyDataManager.GetCurrency(type);
@@ -77,8 +82,15 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
     {
         if (data.currencyType == this.type)
         {
-            UpdateUI(data.newAmount);
+            UpdateAmount(data.newAmount);
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (!pendingUpdate) return;
+        pendingUpdate = false;
+        UpdateUI(currencyDataManager != null ? currencyDataManager.GetCurrency(type) : pendingAmount);
     }
 
     private void UpdateUI(int amount)
@@ -88,6 +100,7 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
             Debug.LogError($"[CurrencyDisplay] {gameObject.name} - amountText가 null입니다!");
             return;
         }
+        if (hasDisplayedAmount && lastDisplayedAmount == amount) return;
 
         string formattedAmount;
         if (useThousandsSeparator)
@@ -101,11 +114,14 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
 
         string newText = prefix + formattedAmount + suffix;
         amountText.text = newText;
+        lastDisplayedAmount = amount;
+        hasDisplayedAmount = true;
     }
 
     public void UpdateAmount(int amount)
     {
-        UpdateUI(amount);
+        pendingAmount = amount;
+        pendingUpdate = true;
     }
 
     public void ShowGainEffect(int amount)
@@ -135,6 +151,7 @@ public class CurrencyDisplay : MonoBehaviour, IInitializable
         }
 
         type = newType;
+        hasDisplayedAmount = false;
 
         if (currencyDataManager != null)
         {

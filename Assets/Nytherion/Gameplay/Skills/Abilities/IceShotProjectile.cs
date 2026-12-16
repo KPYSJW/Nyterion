@@ -11,6 +11,7 @@ namespace Nytherion.GamePlay.Skills
     public class IceShotProjectile : MonoBehaviour
     {
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
+        internal SkillAudio Sounds { private get; set; }
         private IceShotSkillData data;
         private SpriteRenderer spriteRenderer;
         private Vector2 direction;
@@ -64,11 +65,12 @@ namespace Nytherion.GamePlay.Skills
             Physics2D.CircleCast(transform.position, data.collisionRadius * size, direction, filter, hits, distance);
             foreach (RaycastHit2D hit in hits)
             {
-                if (hit.collider == null) continue;
+                if (hit.collider == null || Nytherion.GamePlay.Dungeon.TilemapVisualizer.IsProjectilePassThroughWall(hit.collider)) continue;
                 EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
                 if (enemy != null)
                 {
                     if (!enemy.isActiveAndEnabled || enemy.isDead) continue;
+                    if (Sounds != null) Sounds.PlayImpact();
                     ((IDamageable)enemy).TakeDamage(damage);
                     if (!enemy.isDead && enemy.isActiveAndEnabled && enemy.TryGetComponent(out StatusEffectManager status))
                         status.ApplyEffect(new IceEffect(5f));

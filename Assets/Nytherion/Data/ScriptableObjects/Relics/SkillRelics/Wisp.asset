@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: Wisp
+  m_EditorClassIdentifier: 
+  relicName: Wisp
+  koreanName: "\uC704\uC2B5"
+  englishName: Wisp
+  description_KR: "\uC8FC\uAE30\uC801\uC73C\uB85C \uAC00\uAE4C\uC6B4 \uC801\uC744
+    \uD0C0\uACA9\uD558\uB294 \uC704\uC2B5\uC744 \uC18C\uD658\uD569\uB2C8\uB2E4."
+  description_EN: Summons a wisp that periodically strikes a nearby enemy.
+  Image: {fileID: 1307887082, guid: 4e45f6bc9182f494fb8ca23dd248cc79, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  effectModules:
+  - description_KR: "\uC8FC\uAE30\uC801\uC73C\uB85C \uAC00\uAE4C\uC6B4 \uC801\uC744
+      \uD0C0\uACA9\uD558\uB294 \uC704\uC2B5\uC744 \uC18C\uD658\uD569\uB2C8\uB2E4."
+    description_EN: Summons a wisp that periodically strikes a nearby enemy.
+    condition:
+      rid: 4304072425869672448
+    effects:
+    - rid: 4304072425869672449
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: SummonedCreatureSeries
+  synergySetBonusData: {fileID: 11400000, guid: c8dd4f60b0b84dbda16774328e1a99ff, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4304072425869672448
+      type: {class: AlwaysTrueCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 4304072425869672449
+      type: {class: SummonedCompanionRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        companionPrefab: {fileID: 6074097373946731236, guid: 6159485cc592e374b83472aec9f05a74, type: 3}
+        spawnOffset: {x: -1.2, y: 0.6, z: 0}

@@ -1,0 +1,486 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 742e9e1339086c94b85fd539b07b2450, type: 3}
+  m_Name: Stage2-1DungeonData
+  m_EditorClassIdentifier: 
+  isStage4FinalBoss: 0
+  stage4MapOutlineMaterial: {fileID: 0}
+  stage4PassagePrefab: {fileID: 0}
+  stage4RoomGap: 24
+  floorTile: {fileID: 0}
+  floorTileVariants:
+  - {fileID: 11400000, guid: 843db1ef20ccd8249a6160b14f51d5c0, type: 2}
+  wallRuleTile: {fileID: 11400000, guid: 7c79597a5c7a485488e9c5dd270f6b3b, type: 2}
+  portalTile: {fileID: 0}
+  portalVisualPrefab: {fileID: 5617744718106360532, guid: 6060277c26a055b48103b29a658009ad, type: 3}
+  crackedFloorTiles:
+  - {fileID: 11400000, guid: ebd6cdd93ffa4ed4e9ab01da0892a7e5, type: 2}
+  stainedFloorTiles:
+  - {fileID: 11400000, guid: 65fa4df8e1f94c74882253f802be4d13, type: 2}
+  crackedFloorPatchSize: 4
+  crackedFloorDensity: 0.17
+  stainedFloorPatchSize: 6
+  stainedFloorDensity: 0.18
+  floorWearSeed: 0
+  floorDecorations:
+  - {fileID: 11400000, guid: 1eed5e4b6797cf5911304c663862ea37, type: 2}
+  - {fileID: 11400000, guid: eb755eec8cb249d5bfb50f1c140bf28f, type: 2}
+  - {fileID: 11400000, guid: 967d3bbdd0d3f53d4bad87345efd5bf9, type: 2}
+  - {fileID: 11400000, guid: 8eedf1792dc7bca45862aeba08ca6718, type: 2}
+  - {fileID: 11400000, guid: 954a5753526b2a24b000997354ccffe7, type: 2}
+  - {fileID: 11400000, guid: 9d7dfca022205512d2068fc82e2e75cc, type: 2}
+  - {fileID: 11400000, guid: 55026d99ede5cbda335a3f6ab312f4dc, type: 2}
+  - {fileID: 11400000, guid: 5261e7293c4fbad43216877b4a456277, type: 2}
+  - {fileID: 11400000, guid: 7e71715df2373a8fa8702fea411f48f0, type: 2}
+  - {fileID: 11400000, guid: 53cb3060d8bbc2af2615782f44704d11, type: 2}
+  - {fileID: 11400000, guid: 489f9daf3302f4c55799bab57511ff51, type: 2}
+  - {fileID: 11400000, guid: 3934b04d90c0d421565300a819aa76a8, type: 2}
+  floorDecorationChance: 0.045
+  floorDecorationSeed: 0
+  startRoomTile: {fileID: 0}
+  shopRoomTile: {fileID: 0}
+  itemRoomTile: {fileID: 0}
+  desiredNumberOfRooms: 7
+  minRoomSize: {x: 18, y: 18}
+  maxRoomSize: {x: 22, y: 22}
+  compoundRoomChance: 1
+  maxNormalRoomExtent: 34
+  enableRoomInteriorTerrain: 1
+  roomInteriorTerrainChance: 1
+  minimumInteriorPassageWidth: 4
+  minInteriorFeatures: 2
+  maxInteriorFeatures: 4
+  maxInteriorRemovedFraction: 0.35
+  numberOfShopRooms: 1
+  numberOfItemRooms: 0
+  ShopRoomPrefab: {fileID: 2311304213159145408, guid: c5d6dea887f642c29227fc341ec295cf, type: 3}
+  StartRoomPrefab: {fileID: 2311304213159145408, guid: 13ec0cadc91c40b88528c06ca1ca73cb, type: 3}
+  ItemRoomPrefab: {fileID: 2311304213159145408, guid: ecf4718509ffaf846be5b10b50f93dca, type: 3}
+  bossRoomPrefab: {fileID: 2311304213159145408, guid: 4273a7de25fe4fcbbfc4fb7137004753, type: 3}
+  bossMonsterData: {fileID: 11400000, guid: 36729b13c6d5401a819756387b9b7c47, type: 2}
+  indestructibleObstacles:
+  - prefab: {fileID: 5617744718106360532, guid: b249b32303d577248f49d6e0cc2fdf68, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: c9cba9aca9c4a823a35d7de3d800c3ec, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 17dd4656b28d3a4bb0cbd85a69b8350a, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 18316f2d4de45b634c73ae594f02f402, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 97eb3788d9de5bf970179fc11abcd16a, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 6ffbb91d59439252ffbfd7835f4ac4a4, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 649cdbd525854b7cce8456d048306955, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: a6499ddb8d6a39a6d646851e05879241, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: ceaf2faebd19e218621a4fd8819f6a66, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 2cd538670140d61d5e08080c86cd30ca, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: b2e3733b6b5d5243ea02da3a28b580cf, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 030c026c920fba34d2ab4f8c850c00a1, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 79eab0499ef606faf5270682a29e894c, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: a9dbd7eb9d1c8e4e8bb5fd282973a866, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 40c07504b91b1416e125804ba1461431, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 326ce14060a97c4405eac0ad164f77a1, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: e037143524d114fd93069d7c777ef611, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 6153c99a354310ed4bc53453ff10fb65, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: ec77f2f45ef9047b1cb1a62f0791f2dd, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: ec39e78c8e4b2d0989b22bc7397afdca, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 8bef99b8c7f770a7e3e1b66b3b17218d, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 81c909f434b1492a437f5ab131d89af8, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 44e46b82041b3b453625eb877d865a06, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 57e0841c378c36f81be19367274d4339, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: c82984f0e0e66e5e5c3af9977d31264e, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 126b84ac4dff34990ac4e05e4b3d6b52, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 2a43d72b77c5c6afc3afae6f0f877042, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: ce94788175b30f187f1d2016f0658cdb, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 3dfcc70b615939b96c7ff0cdc6fa74ad, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: bcf08edab838d68562d9e7b75f24dc04, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 1e4e4dc9baa3d8ec28d0de4bf76df5d7, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: d42c79b7404b4a0accb525efd8f7512e, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 29c751c33af277f1c40a28987d604b23, type: 3}
+    size: {x: 2, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  - prefab: {fileID: 5617744718106360532, guid: 01f725d82bab8112f3ab5ef52d38210b, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - basalt_runepillar
+    - chained_iron_orb
+    - demon_crystal_grasp
+    - ember_brazier
+    - forge_altar
+    - horned_vent
+    - infernal_winged_idol
+    - sealed_flame_throne
+  minIndestructibleObstaclesPerRoom: 6
+  maxIndestructibleObstaclesPerRoom: 10
+  destructibleObstacles:
+  - prefab: {fileID: 5617744718106360532, guid: 3c1576c9fb544e20bdab9928ab314cee, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - charred_crate
+    - sealed_cinder_urn
+    - ironbound_barrel
+    - DG_Vase_2
+    - DG_Vase_3
+  - prefab: {fileID: 5617744718106360532, guid: 973e03472a4b443c95a6b641573e7105, type: 3}
+    size: {x: 1, y: 1}
+    previousPrefabNames:
+    - charred_crate
+    - sealed_cinder_urn
+    - ironbound_barrel
+    - DG_Crate_2
+    - DG_Crate_3
+  minDestructibleObstaclesPerRoom: 0
+  maxDestructibleObstaclesPerRoom: 7
+  minimapRoomColors:
+  - type: 1
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - type: 2
+    color: {r: 1, g: 0, b: 0, a: 1}
+  - type: 3
+    color: {r: 0, g: 0.15722227, b: 1, a: 1}
+  - type: 4
+    color: {r: 0.16368961, g: 1, b: 0, a: 1}
+  - type: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  dungeonMonsters:
+  - {fileID: 11400000, guid: a6e2723f0e22fc14185c02b3b07e542b, type: 2}
+  - {fileID: 11400000, guid: 035b57949ddea3242a65b627c444c4b4, type: 2}
+  minMonstersPerRoom: 6
+  maxMonstersPerRoom: 7
+  wallThickness: 10
+  roomSpacingMultiplier: 1.6
+  placementIterations: 50
+  maxGenerationAttempts: 200
+  victoryPortalPrefab: {fileID: 5617744718106360532, guid: cbdc91c259504ef5bfde458d903cb212, type: 3}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 
 namespace Nytherion.GamePlay.Combat
@@ -144,6 +145,12 @@ namespace Nytherion.GamePlay.Combat
             if (!SystemInfo.supportsAsyncGPUReadback ||
                 (sprite.packed && sprite.packingRotation != SpritePackingRotation.None)) return;
 
+            Texture2D texture = sprite.texture;
+            // Compressed or unsupported sources cannot be read back, even with RGBA32 as the destination.
+            // Leave the cached entry unready so callers use their existing body-bounds fallback.
+            if (texture == null || GraphicsFormatUtility.IsCompressedFormat(texture.graphicsFormat) ||
+                !SystemInfo.IsFormatSupported(texture.graphicsFormat, FormatUsage.ReadPixels)) return;
+
             try
             {
                 Rect rect = sprite.textureRect;
@@ -154,7 +161,7 @@ namespace Nytherion.GamePlay.Combat
                 float pivotY = sprite.pivot.y;
                 float pixelsPerUnit = sprite.pixelsPerUnit;
                 pixels.pending = true;
-                AsyncGPUReadback.Request(sprite.texture, 0, Mathf.RoundToInt(rect.x), width,
+                AsyncGPUReadback.Request(texture, 0, Mathf.RoundToInt(rect.x), width,
                     Mathf.RoundToInt(rect.y), height, 0, 1, TextureFormat.RGBA32, request =>
                     {
                         pixels.pending = false;

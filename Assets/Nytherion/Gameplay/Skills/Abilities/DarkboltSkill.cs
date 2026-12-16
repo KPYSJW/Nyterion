@@ -52,6 +52,7 @@ namespace Nytherion.GamePlay.Skills
                 if (projectile == null)
                 {
                     projectile = Instantiate(data.projectilePrefab);
+                    projectile.Sounds = Sounds;
                     projectiles.Add(projectile);
                 }
                 float offset = count == 1 ? 0f : Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, i / (float)(count - 1));

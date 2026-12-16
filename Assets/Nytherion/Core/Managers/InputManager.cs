@@ -31,6 +31,7 @@ namespace Nytherion.Core.Managers
         public bool Dash { get; private set; }
         public bool IsControlPressed { get; private set; }
         public bool IsShiftPressed { get; private set; }
+        public bool PlayerControlsEnabled => playerActions != null && playerActions.Player.enabled;
 
         public event Action onAttackDown;
 
@@ -73,7 +74,8 @@ namespace Nytherion.Core.Managers
             playerActions.UI.Enable();
             playerActions.UI.Pause.performed += ctx =>
             {
-                OnPausePressed?.Invoke();
+                if (SceneTransitionManager.Instance == null || !SceneTransitionManager.Instance.IsTransitioning)
+                    OnPausePressed?.Invoke();
             };
             playerActions.Player.Move.performed += ctx =>
             {

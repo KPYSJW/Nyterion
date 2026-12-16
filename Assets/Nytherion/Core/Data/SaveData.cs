@@ -100,6 +100,8 @@ namespace Nytherion.Core.Data
         public float lastSafeY;
         public bool portalsUnlocked;
         public bool hasBossSpawned;
+        public bool bossRewardChestOpened;
+        public List<string> pendingBossRewardRelics = new();
         public List<DungeonRoomSaveData> rooms = new();
         public List<Vector2IntSaveData> wallTiles = new();
         public List<Vector2IntSaveData> portalTiles = new();

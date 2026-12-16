@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using NavMeshPlus.Components;
 using NavMeshPlus.Extensions;
 public class DungeonNavMeshBuilder : MonoBehaviour
@@ -11,6 +12,13 @@ public class DungeonNavMeshBuilder : MonoBehaviour
     [SerializeField] private NavMeshSurface largeNavMeshSurface;
     [SerializeField] private NavMeshSurface bossNavMeshSurface;
     [SerializeField] private CollectSources2d collectSources2D;
+    [SerializeField, Min(0f)] private float runtimeRebuildDelay = 0.1f;
+
+    private Coroutine runtimeUpdate;
+    private bool rebuildRequested;
+    private bool buildingDungeon;
+    private AsyncOperation activeOperation;
+    private NavMeshData activeData;
 
     private void Reset()
     {
@@ -21,21 +29,26 @@ public class DungeonNavMeshBuilder : MonoBehaviour
 
     public IEnumerator RebuildNavMeshCoroutine()
     {
+        BeginDungeonBuild();
         if(navMeshSurface==null)
         {
+            buildingDungeon = false;
             Debug.LogError("[DungeonNavMeshBuilder] NavMeshSurface reference is missing.");
             yield break;
         }
-
-        Debug.Log("[DungeonNavMeshBuilder] Rebuild start");
-        yield return null;
-        yield return new WaitForFixedUpdate();
-        yield return new WaitForEndOfFrame();
-        Physics2D.SyncTransforms();
-        BuildNavMeshes();
-        var triangulation = UnityEngine.AI.NavMesh.CalculateTriangulation();
-    Debug.Log($"[DungeonNavMeshBuilder] NavMesh verts={triangulation.vertices.Length}, tris={triangulation.indices.Length / 3}");
-
+        try
+        {
+            yield return null;
+            // Loading transitions pause simulation; FixedUpdate does not run at timeScale zero.
+            if (Time.timeScale > 0f)
+                yield return new WaitForFixedUpdate();
+            else
+                yield return null;
+            yield return new WaitForEndOfFrame();
+            Physics2D.SyncTransforms();
+            BuildNavMeshes();
+        }
+        finally { buildingDungeon = false; }
     }
 
     public void RebuildNow()
@@ -45,26 +58,96 @@ public class DungeonNavMeshBuilder : MonoBehaviour
             Debug.LogError("[DungeonNavMeshBuilder] NavMeshSurface reference is missing.");
             return;
         }
-        Physics2D.SyncTransforms();
-        BuildNavMeshes();
+        BeginDungeonBuild();
+        try
+        {
+            Physics2D.SyncTransforms();
+            BuildNavMeshes();
+        }
+        finally { buildingDungeon = false; }
+    }
+
+    public void BeginDungeonBuild()
+    {
+        CancelPendingUpdates();
+        buildingDungeon = true;
+    }
+
+    public void RequestRebuild()
+    {
+        if (!isActiveAndEnabled || buildingDungeon || navMeshSurface == null) return;
+        rebuildRequested = true;
+        if (runtimeUpdate == null) runtimeUpdate = StartCoroutine(UpdateRuntimeNavMeshes());
+    }
+
+    private IEnumerator UpdateRuntimeNavMeshes()
+    {
+        try
+        {
+            while (rebuildRequested)
+            {
+                // All breaks in this window share a single batch. Requests during a build
+                // remain dirty and trigger another batch after the in-flight operation finishes.
+                yield return new WaitForSecondsRealtime(Mathf.Max(0f, runtimeRebuildDelay));
+                rebuildRequested = false;
+                Physics2D.SyncTransforms();
+                foreach (NavMeshSurface surface in GetActiveSurfaces())
+                {
+                    // Source collection is synchronous even for an async bake. Spread it
+                    // across frames instead of collecting all five agent types in one frame.
+                    yield return null;
+                    if (surface == null || !surface.isActiveAndEnabled) continue;
+                    surface.hideEditorLogs = true;
+                    activeOperation = surface.navMeshData != null
+                        ? surface.UpdateNavMesh(surface.navMeshData)
+                        : surface.BuildNavMeshAsync();
+                    activeData = surface.navMeshData;
+                    if (activeOperation != null) yield return activeOperation;
+                    activeOperation = null;
+                    activeData = null;
+                }
+            }
+        }
+        finally
+        {
+            runtimeUpdate = null;
+            activeOperation = null;
+            activeData = null;
+        }
+    }
+
+    private List<NavMeshSurface> GetActiveSurfaces()
+    {
+        var surfaces = new List<NavMeshSurface>();
+        var unique = new HashSet<NavMeshSurface>();
+        foreach (var surface in new[] { navMeshSurface, batNavMeshSurface, mediumNavMeshSurface, largeNavMeshSurface, bossNavMeshSurface })
+            if (surface != null && surface.isActiveAndEnabled && unique.Add(surface)) surfaces.Add(surface);
+        return surfaces;
     }
 
     private void BuildNavMeshes()
     {
-        // Build each size group's navigation once, even if a slot is repeated.
-        var builtSurfaces = new HashSet<NavMeshSurface>();
-        BuildSurface(navMeshSurface, builtSurfaces);
-        BuildSurface(batNavMeshSurface, builtSurfaces);
-        BuildSurface(mediumNavMeshSurface, builtSurfaces);
-        BuildSurface(largeNavMeshSurface, builtSurfaces);
-        BuildSurface(bossNavMeshSurface, builtSurfaces);
+        foreach (var surface in GetActiveSurfaces())
+        {
+            surface.hideEditorLogs = true;
+            surface.BuildNavMesh();
+        }
     }
 
-    private static void BuildSurface(NavMeshSurface surface, HashSet<NavMeshSurface> builtSurfaces)
+    private void CancelPendingUpdates()
     {
-        if (surface == null || !surface.isActiveAndEnabled || !builtSurfaces.Add(surface))
-            return;
+        rebuildRequested = false;
+        if (activeData != null && activeOperation != null && !activeOperation.isDone)
+            NavMeshBuilder.Cancel(activeData);
+        if (runtimeUpdate != null) StopCoroutine(runtimeUpdate);
+        runtimeUpdate = null;
+        activeOperation = null;
+        activeData = null;
+    }
 
-        surface.BuildNavMesh();
+    private void OnDisable()
+    {
+        CancelPendingUpdates();
+        buildingDungeon = false;
     }
 }

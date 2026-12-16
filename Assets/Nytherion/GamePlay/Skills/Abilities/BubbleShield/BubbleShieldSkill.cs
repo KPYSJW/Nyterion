@@ -63,6 +63,7 @@ namespace Nytherion.GamePlay.Skills
 
         private void PlayHitEffect(Vector2 hitPoint)
         {
+            Sounds.PlayImpact();
             if (activeData.hitEffectPrefab == null || shieldRenderer == null ||
                 (Phase != ShieldPhase.Summon && Phase != ShieldPhase.Sustained)) return;
             FollowOwner();

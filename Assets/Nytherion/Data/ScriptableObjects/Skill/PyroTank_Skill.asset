@@ -26,6 +26,10 @@ MonoBehaviour:
   range: 4
   icon: {fileID: 21300000, guid: 64723e6225b2c194e8fda2b0635e9f0e, type: 3}
   skillPrefab: {fileID: 7010546102535087563, guid: 64d688983a822bd4f9ee784a460d4b25, type: 3}
+  castSound: {fileID: 8300000, guid: 87ddaacf422d459aa456dc5b84912ce0, type: 3}
+  castSoundVolume: 0.65
+  impactSound: {fileID: 8300000, guid: 9cbe9276918f437fb888bb8acbb25fbe, type: 3}
+  impactSoundVolume: 0.64
   unlockMilestoneID: 
   spawnForwardOffset: 0.55
   jumpDistance: 1

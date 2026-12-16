@@ -1,6 +1,7 @@
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.GamePlay.Dungeon;
 using System;
 using UnityEngine;
 
@@ -24,6 +25,7 @@ public class SoulEaterProj : MonoBehaviour
     private string poolTag;
     private Vector3 startPosition;
     private bool isInitialized = false;
+    internal SkillAudio Sounds { private get; set; }
     private Action onKillCallback;
 
     private void Awake()
@@ -73,6 +75,7 @@ public class SoulEaterProj : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!isInitialized || isImpact) return;
+        if (TilemapVisualizer.IsProjectilePassThroughWall(other)) return;
         if (other.CompareTag("Player") || other.CompareTag("Weapon"))
         {
             return;
@@ -97,6 +100,7 @@ public class SoulEaterProj : MonoBehaviour
             }
 
             BeginImpact();
+            if (Sounds != null) Sounds.PlayImpact();
             damageable.TakeDamage(damage);
 
             if (enemy != null && !wasDead && enemy.isDead)
@@ -147,6 +151,7 @@ public class SoulEaterProj : MonoBehaviour
         isImpact = false;
         elapsed = 0f;
         onKillCallback = null;
+        Sounds = null;
         if (hitCollider != null) hitCollider.enabled = false;
     }
 

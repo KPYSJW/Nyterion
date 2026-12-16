@@ -25,6 +25,10 @@ MonoBehaviour:
   range: 3
   icon: {fileID: 21300000, guid: 1b542cb1259e4decaa593f586c332740, type: 3}
   skillPrefab: {fileID: 5355363650030601184, guid: 5c9b5d3bbef8ae74f8ee8ab5a403e5b7, type: 3}
+  castSound: {fileID: 8300000, guid: 75bbf4af906a4a58aea4d40ad16a184a, type: 3}
+  castSoundVolume: 0.56
+  impactSound: {fileID: 8300000, guid: 1d50b97d60d14a7c84b770ad4c1bfdce, type: 3}
+  impactSoundVolume: 0.3
   unlockMilestoneID: 
   cooldownReductionPerLevel: 1
   minimumCooldown: 2

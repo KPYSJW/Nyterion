@@ -1,6 +1,7 @@
 using UnityEngine;
 using Nytherion.Core.Interfaces;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.GamePlay.Characters.Enemy;
 using System.Collections.Generic;
 
 namespace Nytherion.GamePlay.Combat
@@ -53,6 +54,9 @@ namespace Nytherion.GamePlay.Combat
                     HitObstacle(obstacle, hit.collider);
                     continue;
                 }
+                // A pillar has a solid body and an attack trigger; count it once per swing.
+                if (target is BossWitchIcePillarHazard pillar &&
+                    (!pillar.CanTakeHit || !pillar.IsAttackHitbox(hit.collider) || !hitTargets.Add(pillar))) continue;
                 if (target != null)
                 {
                     DealAttackDamage(target, weaponData.damage * EffectiveDamageMultiplier,

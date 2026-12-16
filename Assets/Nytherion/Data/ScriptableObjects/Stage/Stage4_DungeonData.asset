@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Stage4_DungeonData
   m_EditorClassIdentifier: 
   isStage4FinalBoss: 1
+  stage4MapOutlineMaterial: {fileID: 2100000, guid: 51ff244b99e74fee8734ca157128d8ba, type: 2}
   stage4PassagePrefab: {fileID: 2311304213159145408, guid: 7058b55aaa90a7eaddbf1e3fadbd0a79, type: 3}
   stage4RoomGap: 24
   floorTile: {fileID: 11400000, guid: b3813ea7668cedf3327c74fe8e1e183d, type: 2}
@@ -62,8 +63,10 @@ MonoBehaviour:
   - type: 0
     color: {r: 1, g: 1, b: 1, a: 1}
   dungeonMonsters: []
+  minMonstersPerRoom: 8
+  maxMonstersPerRoom: 12
   wallThickness: 2
   roomSpacingMultiplier: 2
   placementIterations: 50
   maxGenerationAttempts: 200
-  victoryPortalPrefab: {fileID: 7692483418629133086, guid: 1c4a0d2897d8c53429317d5f90b902b6, type: 3}
+  victoryPortalPrefab: {fileID: 5617744718106360532, guid: 34650e438b0e4327a078ba07885c5be6, type: 3}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86eb6d6bf36610744a559b82bdcf58b5, type: 3}
+  m_Name: Monster_SwordFish_Melee
+  m_EditorClassIdentifier: 
+  enemyName: Monster_SwordFish_Melee
+  enemyPrefab: {fileID: 8320145307183870161, guid: 679455005fab7cd479047c2e0cc1619f, type: 3}
+  maxHealth: 30
+  moveSpeed: 2.2
+  damageAmount: 1
+  detectRange: 8
+  combatType: 0
+  hybridSwitchDistance: 2.5
+  goldDropPrefab: {fileID: 8854808378480643200, guid: baddc35d259de7140b9534d72a150dcd, type: 3}
+  dropChance: 1
+  goldDropAmount: 5

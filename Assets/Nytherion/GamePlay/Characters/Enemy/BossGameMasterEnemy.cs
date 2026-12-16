@@ -5,6 +5,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(BossGameMasterIdleBehavior))]
+    [RequireComponent(typeof(BossGameMasterDeathSequence))]
     public sealed class BossGameMasterEnemy : EnemyBase
     {
         [Header("Upgrade / 강화")]
@@ -18,6 +19,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private Animator animator;
         private SpriteRenderer visual;
         private BossGameMasterShieldPattern shield;
+        private BossGameMasterDeathSequence deathSequence;
         private MaterialPropertyBlock outlineProperties;
         private float startingHealth;
         private bool initialized, upgradeAttempted, upgraded, upgrading;
@@ -37,12 +39,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (animator == null) animator = GetComponent<Animator>();
             if (visual == null) visual = GetComponent<SpriteRenderer>();
             if (aiController == null) aiController = GetComponent<EnemyAIController>();
+            if (deathSequence == null) deathSequence = GetComponent<BossGameMasterDeathSequence>();
         }
 
         public override void Initialize(EnemyData data)
         {
             if (data == null) return;
             CachePhaseComponents();
+            deathSequence?.ResetForReuse();
             initialized = upgradeAttempted = upgraded = upgrading = false;
             startingHealth = Mathf.Max(1f, data.maxHealth);
             movement.PrepareNavigationAlignment();
@@ -50,6 +54,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
             base.Initialize(data);
             ApplyOutline(false);
             initialized = true;
+        }
+
+        protected override void PlayDeathPresentation(System.Action onComplete)
+        {
+            ApplyOutline(false);
+            if (deathSequence != null && deathSequence.HasEffects)
+                deathSequence.Play(BodyRenderer, onComplete);
+            else base.PlayDeathPresentation(onComplete);
         }
 
         private void Update()

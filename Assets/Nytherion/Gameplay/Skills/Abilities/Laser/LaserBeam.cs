@@ -1,5 +1,6 @@
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
+using Nytherion.GamePlay.Combat;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,8 +26,17 @@ public class LaserBeam : MonoBehaviour
     private float stateTimer = 0f;
     private float nextTickTime = 0f;
     
-    private HashSet<IDamageable> targetsInRange = new HashSet<IDamageable>();
-    private List<IDamageable> deadTargetsList = new List<IDamageable>();
+    private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+    private readonly List<Collider2D> damageHits = new List<Collider2D>();
+    private readonly List<RaycastHit2D> obstacleHits = new List<RaycastHit2D>();
+    private SpriteRenderer beamRenderer;
+    private Vector3 originalScale;
+
+    private void Awake()
+    {
+        originalScale = transform.localScale;
+        beamRenderer = GetComponent<SpriteRenderer>();
+    }
     
     public void Initialize(Transform caster, Transform firePoint, float damage, float fireDuration, float tickRate, string poolTag)
     {
@@ -37,8 +47,9 @@ public class LaserBeam : MonoBehaviour
         this.tickRate = tickRate;
         this.poolTag = poolTag;
         
-        targetsInRange.Clear();
-        deadTargetsList.Clear();
+        hitTargets.Clear();
+        damageHits.Clear();
+        transform.localScale = originalScale;
         hitBox.enabled = false;
         
         ChangeState(LaserState.Charging);
@@ -49,6 +60,7 @@ public class LaserBeam : MonoBehaviour
         if (currentState == LaserState.None) return;
         
         UpdatePositionAndRotation();
+        if (currentState == LaserState.None) return;
         
         if (animator == null) return;
         
@@ -143,43 +155,43 @@ public class LaserBeam : MonoBehaviour
         }
     }
     
-    private void OnTriggerEnter2D(Collider2D other)
+    private void LateUpdate()
     {
-        if (currentState != LaserState.Firing) return;
-        
-        if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
-        {
-            targetsInRange.Add(damageable);
-        }
+        if (currentState != LaserState.None) UpdateBeamGeometry();
     }
-    
-    private void OnTriggerExit2D(Collider2D other)
+
+    private void UpdateBeamGeometry()
     {
-        if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
-        {
-            targetsInRange.Remove(damageable);
-        }
+        float localLength = hitBox.offset.x + hitBox.size.x * 0.5f;
+        if (beamRenderer != null && beamRenderer.sprite != null)
+            localLength = Mathf.Max(localLength, beamRenderer.sprite.bounds.max.x);
+        float parentScaleX = transform.parent != null ? Mathf.Abs(transform.parent.lossyScale.x) : 1f;
+        float parentScaleY = transform.parent != null ? Mathf.Abs(transform.parent.lossyScale.y) : 1f;
+        float length = Mathf.Max(0.001f, localLength * Mathf.Abs(originalScale.x) * parentScaleX);
+        float width = hitBox.size.y * Mathf.Abs(originalScale.y) * parentScaleY;
+        float blockedLength = CollisionObject.GetBlockedBeamLength(transform.position, transform.right,
+            length, width, caster, obstacleHits);
+        transform.localScale = new Vector3(originalScale.x * blockedLength / length,
+            originalScale.y, originalScale.z);
     }
     
     private void DealTickDamage()
     {
-        deadTargetsList.Clear();
-        
-        foreach (var target in targetsInRange)
+        UpdateBeamGeometry();
+        if (Mathf.Abs(transform.localScale.x) < 0.00001f) return;
+        damageHits.Clear();
+        hitTargets.Clear();
+        ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
+        Vector2 scale = transform.lossyScale;
+        Vector2 size = Vector2.Scale(hitBox.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+        Physics2D.OverlapBox(transform.TransformPoint(hitBox.offset), size, transform.eulerAngles.z,
+            filter, damageHits);
+        foreach (Collider2D hit in damageHits)
         {
-            if (target != null && target is MonoBehaviour mb && mb.gameObject.activeInHierarchy)
-            {
+            if (hit == null || (caster != null && hit.transform.IsChildOf(caster))) continue;
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            if (target is MonoBehaviour mb && mb.isActiveAndEnabled && hitTargets.Add(target))
                 target.TakeDamage(damage);
-            }
-            else
-            {
-                deadTargetsList.Add(target);
-            }
-        }
-        
-        foreach (var dead in deadTargetsList)
-        {
-            targetsInRange.Remove(dead);
         }
     }
     
@@ -187,7 +199,8 @@ public class LaserBeam : MonoBehaviour
     {
         currentState = LaserState.None;
         hitBox.enabled = false;
-        targetsInRange.Clear();
+        hitTargets.Clear();
+        transform.localScale = originalScale;
         
         if (ObjectPoolManager.Instance != null && !string.IsNullOrEmpty(poolTag))
         {

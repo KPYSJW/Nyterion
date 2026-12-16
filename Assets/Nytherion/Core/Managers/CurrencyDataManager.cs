@@ -23,6 +23,7 @@ namespace Nytherion.Core.Managers
         private Dictionary<CurrencyType, int> currencies;
 
         private SaveLoadManager saveLoadManager;
+        private RelicManager cachedRelicManager;
 
         private bool isLoadingFromSave = false;
 
@@ -73,55 +74,56 @@ namespace Nytherion.Core.Managers
 
             if (applyRelicBonuses && currencyType == CurrencyType.Gold && !isLoadingFromSave)
             {
-                RelicManager relicManager = UnityEngine.Object.FindObjectOfType<RelicManager>();
+                if (cachedRelicManager == null)
+                    cachedRelicManager = UnityEngine.Object.FindObjectOfType<RelicManager>();
+                RelicManager relicManager = cachedRelicManager;
                 if (relicManager != null)
                 {
-                    // 1. 구멍 난 주머니 (TornPouch) 효과: 골드 획득 시 10% 확률로 획득량 2배
+                    RelicBlock tornPouch = null;
+                    RelicBlock treasureMap = null;
+                    RelicBlock luckyCoin = null;
                     foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
                     {
                         RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "TornPouch" && !block.SourceData.isDisabled)
+                        if (block == null || block.SourceData == null || block.SourceData.isDisabled) continue;
+                        switch (block.RelicId)
                         {
-                            if (UnityEngine.Random.Range(0, 100) < 10)
-                            {
-                                amount *= 2;
-                                Debug.Log("[CurrencyDataManager] 구멍 난 주머니(TornPouch) 효과 발동! 획득 골드 2배!");
+                            case "TornPouch": if (tornPouch == null) tornPouch = block; break;
+                            case "TreasureMap": if (treasureMap == null) treasureMap = block; break;
+                            case "LuckyCoin": if (luckyCoin == null) luckyCoin = block; break;
+                        }
+                    }
+                    // 1. 구멍 난 주머니 (TornPouch) 효과: 골드 획득 시 10% 확률로 획득량 2배
+                    if (tornPouch != null)
+                    {
+                        if (UnityEngine.Random.Range(0, 100) < 10)
+                        {
+                            amount *= 2;
+                            if (GameManager.IsVerboseLogging()) Debug.Log("[CurrencyDataManager] 구멍 난 주머니(TornPouch) 효과 발동! 획득 골드 2배!");
 
-                                ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                                if (progressionManager != null)
-                                {
-                                    progressionManager.ProcessAction(ProgressionType.TornPouchTrigger, 1);
-                                }
+                            ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
+                            if (progressionManager != null)
+                            {
+                                progressionManager.ProcessAction(ProgressionType.TornPouchTrigger, 1);
                             }
-                            break;
                         }
                     }
 
                     // 2. 보물지도 (TreasureMap) 효과: 골드 획득 시 고정 추가 획득 (+5, 레벨당 +2)
-                    foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
+                    if (treasureMap != null)
                     {
-                        RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "TreasureMap" && !block.SourceData.isDisabled)
-                        {
-                            int extraGold = 5 + (block.SourceData.level - 1) * 2;
-                            amount += extraGold;
-                            Debug.Log($"[CurrencyDataManager] 보물지도(TreasureMap) 효과 발동! 골드 +{extraGold} 추가 획득!");
-                            break;
-                        }
+                        int extraGold = 5 + (treasureMap.SourceData.level - 1) * 2;
+                        amount += extraGold;
+                        if (GameManager.IsVerboseLogging()) Debug.Log($"[CurrencyDataManager] 보물지도(TreasureMap) 효과 발동! 골드 +{extraGold} 추가 획득!");
                     }
 
                     // 3. 행운의 주화 (LuckyCoin) 효과: 모든 골드 획득량 퍼센트 증가 (+25%, 레벨당 +5%)
-                    foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
+                    if (luckyCoin != null)
                     {
-                        RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "LuckyCoin" && !block.SourceData.isDisabled)
-                        {
-                            float goldBonus = 0.25f + (block.SourceData.level - 1) * 0.05f;
-                            float multiplier = 1f + Mathf.Min(goldBonus, 0.5f);
-                            amount = Mathf.RoundToInt(amount * multiplier);
-                            Debug.Log($"[CurrencyDataManager] 행운의 주화(LuckyCoin) 효과 발동! 획득 골드 {multiplier * 100}%로 증가!");
-                            break;
-                        }
+                        float goldBonus = 0.25f + (luckyCoin.SourceData.level - 1) * 0.05f;
+                        float multiplier = 1f + Mathf.Min(goldBonus, 0.5f);
+                        amount = Mathf.RoundToInt(amount * multiplier);
+                        if (GameManager.IsVerboseLogging()) Debug.Log($"[CurrencyDataManager] 행운의 주화(LuckyCoin) 효과 발동! 획득 골드 {multiplier * 100}%로 증가!");
                     }
                 }
             }
@@ -142,7 +144,7 @@ namespace Nytherion.Core.Managers
 
             if (saveLoadManager != null && !isLoadingFromSave)
             {
-                saveLoadManager.SaveGame();
+                saveLoadManager.RequestDeferredSave();
             }
             return true;
         }

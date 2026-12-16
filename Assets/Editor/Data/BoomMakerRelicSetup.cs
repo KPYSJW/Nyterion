@@ -481,7 +481,6 @@ namespace Nytherion.Editor
             SetFloat(serializedCompanion, "weaponDamageRatio", 0.8f);
             SetFloat(serializedCompanion, "damageRatioPerLevel", 0.15f);
             SetString(serializedCompanion, "walkingBoolParam", "IsWalking");
-            SetString(serializedCompanion, "jumpTriggerParam", string.Empty);
             SetString(serializedCompanion, "attackTriggerParam", "SummonExplosiveRobot");
             SetString(serializedCompanion, "alternateAttackTriggerParam", string.Empty);
             SetObjectReference(serializedCompanion, "explosiveRobotPrefab", explosiveRobotPrefab);

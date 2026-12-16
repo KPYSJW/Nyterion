@@ -82,6 +82,7 @@ namespace Nytherion.GamePlay.Skills
                 if (impact == null)
                 {
                     impact = Instantiate(data.impactPrefab);
+                    impact.Sounds = Sounds;
                     impacts.Add(impact);
                 }
                 impact.Begin(data, target, damage, size);

@@ -454,7 +454,6 @@ namespace Nytherion.Editor
             SetFloat(serializedCompanion, "weaponDamageRatio", 0.65f);
             SetFloat(serializedCompanion, "damageRatioPerLevel", 0.12f);
             SetString(serializedCompanion, "walkingBoolParam", "IsWalking");
-            SetString(serializedCompanion, "jumpTriggerParam", string.Empty);
             SetString(serializedCompanion, "attackTriggerParam", "Roll");
             SetString(serializedCompanion, "alternateAttackTriggerParam", string.Empty);
 

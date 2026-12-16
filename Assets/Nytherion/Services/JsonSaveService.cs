@@ -33,6 +33,8 @@ namespace Nytherion.Services
     {
         private const string SaveFileName = "nytherion_savedata.json";
         private readonly string savePath;
+        private static readonly Dictionary<string, object> fileGates = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+        private readonly object fileGate;
         public string LastError { get; private set; }
 
         public JsonSaveService() : this(Path.Combine(Application.persistentDataPath, SaveFileName)) { }
@@ -41,9 +43,20 @@ namespace Nytherion.Services
         public JsonSaveService(string savePath)
         {
             this.savePath = Path.GetFullPath(savePath);
+            lock (fileGates)
+            {
+                if (!fileGates.TryGetValue(this.savePath, out object gate))
+                    fileGates.Add(this.savePath, gate = new object());
+                fileGate = gate;
+            }
         }
 
         public bool Save(SaveData data)
+        {
+            lock (fileGate) return SaveInternal(data);
+        }
+
+        private bool SaveInternal(SaveData data)
         {
             LastError = null;
             string temporaryPath = savePath + ".tmp";
@@ -106,6 +119,11 @@ namespace Nytherion.Services
         }
 
         public SaveLoadResult LoadWithResult()
+        {
+            lock (fileGate) return LoadInternal();
+        }
+
+        private SaveLoadResult LoadInternal()
         {
             SaveLoadResult primary = ReadFile(savePath);
             if (primary.IsSuccess || primary.Status == SaveLoadStatus.ReadError) return primary;
@@ -245,6 +263,11 @@ namespace Nytherion.Services
         }
 
         public void DeleteSaveData()
+        {
+            lock (fileGate) DeleteSaveDataInternal();
+        }
+
+        private void DeleteSaveDataInternal()
         {
             // 백업이 남으면 다음 로드에서 복구되므로 명시적 세이브 삭제 시 함께 삭제합니다.
             foreach (string path in new[] { savePath, savePath + ".bak", savePath + ".tmp" })

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Nytherion.Core.Interfaces;
+using Nytherion.GamePlay.Characters.Enemy;
 
 namespace Nytherion.GamePlay.Combat
 {
@@ -22,7 +23,7 @@ namespace Nytherion.GamePlay.Combat
         private bool hasHit = false;
 
         private Dictionary<IDamageable, Collider2D> targetsInRange = new Dictionary<IDamageable, Collider2D>();
-        private List<IDamageable> removeList = new List<IDamageable>();
+        private readonly List<IDamageable> tickTargets = new List<IDamageable>();
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -33,7 +34,7 @@ namespace Nytherion.GamePlay.Combat
         {
             hasHit = false;
             targetsInRange.Clear();
-            removeList.Clear();
+            tickTargets.Clear();
             lifeTimer = lifeTime;
             tickTimer = tickRate;
         }
@@ -60,13 +61,22 @@ namespace Nytherion.GamePlay.Combat
 
         private void DealTickDamage()
         {
-            removeList.Clear();
-
-            foreach (var entry in targetsInRange)
+            tickTargets.Clear();
+            // Damage can synchronously disable colliders and change targetsInRange.
+            // Copy keys into a reusable buffer before invoking any target callbacks.
+            foreach (IDamageable target in targetsInRange.Keys)
             {
-                IDamageable target = entry.Key;
-                Collider2D targetCollider = entry.Value;
-                if (target != null && target is MonoBehaviour mb && mb.gameObject.activeInHierarchy &&
+                tickTargets.Add(target);
+            }
+
+            for (int i = 0; i < tickTargets.Count; i++)
+            {
+                if (!isActiveAndEnabled) break;
+                IDamageable target = tickTargets[i];
+                // A previous hit may have killed this target or moved it out of range.
+                if (!targetsInRange.TryGetValue(target, out Collider2D targetCollider)) continue;
+                if (target is MonoBehaviour mb && mb != null && mb.gameObject.activeInHierarchy &&
+                    !(mb is EnemyBase enemy && enemy.isDead) &&
                     targetCollider != null && targetCollider.isActiveAndEnabled)
                 {
                     // 처치로 적이 비활성화되기 전에 현재 탄환과의 접촉 위치를 보관합니다.
@@ -79,14 +89,10 @@ namespace Nytherion.GamePlay.Combat
                 }
                 else
                 {
-                    removeList.Add(target);
+                    targetsInRange.Remove(target);
                 }
             }
-
-            foreach (var t in removeList)
-            {
-                targetsInRange.Remove(t);
-            }
+            tickTargets.Clear();
         }
         public bool OnHit(Collider2D targetCollider)
         {
