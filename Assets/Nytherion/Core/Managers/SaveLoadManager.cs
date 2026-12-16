@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using VContainer;
 using Nytherion.Core.Systems;
 using Nytherion.UI.Skill;
+using System.Threading.Tasks;
 
 namespace Nytherion.Core.Managers
 {
@@ -31,6 +32,11 @@ namespace Nytherion.Core.Managers
         private const float SAVE_COOLDOWN = 1f; // 저장 간 최소 간격
         private bool isSaveBlocked = false;
         private float lastAutoSaveAttemptTime = float.NegativeInfinity;
+        private bool deferredSaveRequested;
+        private float firstDeferredSaveRequestTime;
+        private float lastDeferredSaveRequestTime;
+        private float lastDeferredSaveAttemptTime = float.NegativeInfinity;
+        private Task<bool> pendingSave;
 
         public bool IsSaveBlocked => isSaveBlocked;
         public bool HasLoadedData => hasLoadedData;
@@ -149,14 +155,20 @@ namespace Nytherion.Core.Managers
 
         private void Update()
         {
+            CompletePendingSave(false);
             if (!isInitializationComplete || preventAutoSave || isSaveBlocked) return;
+
+            if (deferredSaveRequested && pendingSave == null && !isLoadingData && hasLoadedData &&
+                Time.unscaledTime >= GetDeferredSaveDueTime(firstDeferredSaveRequestTime,
+                    lastDeferredSaveRequestTime, lastSaveTime, lastDeferredSaveAttemptTime))
+                StartDeferredSave();
 
             // 실패 시 성공 시각을 갱신하지 않되, 매 프레임 파일 쓰기를 재시도하지 않습니다.
             if (hasLoadedData && !isLoadingData && Time.unscaledTime - lastSaveTime >= autoSaveInterval &&
                 Time.unscaledTime - lastAutoSaveAttemptTime >= SAVE_COOLDOWN)
             {
                 lastAutoSaveAttemptTime = Time.unscaledTime;
-                SaveGame();
+                RequestDeferredSave();
             }
         }
 
@@ -208,27 +220,113 @@ namespace Nytherion.Core.Managers
             SaveGameInternal(true);
         }
 
+        public void RequestDeferredSave()
+        {
+            if (isLoadingData || preventAutoSave || isSaveBlocked || !hasLoadedData) return;
+            float now = Time.unscaledTime;
+            if (!deferredSaveRequested) firstDeferredSaveRequestTime = now;
+            lastDeferredSaveRequestTime = now;
+            deferredSaveRequested = true;
+        }
+
+        public static float GetDeferredSaveDueTime(float firstRequest, float lastRequest,
+            float lastSuccessfulSave, float lastAttempt)
+        {
+            // Wait for a short pickup burst, but do not postpone indefinitely during continuous looting.
+            float due = Mathf.Min(firstRequest + 1f, lastRequest + 0.2f);
+            return Mathf.Max(due, Mathf.Max(lastSuccessfulSave + SAVE_COOLDOWN, lastAttempt + SAVE_COOLDOWN));
+        }
+
+        private SaveData CaptureSaveSnapshot(out SaveData collected)
+        {
+            CollectSaveableEntities();
+            if (saveableEntities == null || saveableEntities.Count == 0)
+            {
+                collected = null;
+                return null;
+            }
+            // PopulateSaveData may clear lists or attach live progression state. Isolate both sides.
+            collected = SaveSnapshotCopy.Copy(CurrentSaveData);
+            foreach (ISaveable entity in saveableEntities)
+                if (entity != null) entity.PopulateSaveData(collected);
+            return SaveSnapshotCopy.Copy(collected);
+        }
+
+        private void StartDeferredSave()
+        {
+            if (Application.isEditor && !Application.isPlaying) return;
+            lastDeferredSaveAttemptTime = Time.unscaledTime;
+            try
+            {
+                SaveData snapshot = CaptureSaveSnapshot(out SaveData collected);
+                if (snapshot == null) return;
+                deferredSaveRequested = false;
+                // Keep runtime checkpoints current; the worker receives a separate immutable graph.
+                saveData = collected;
+                JsonSaveService service = saveService;
+                // The installed Unity JSON serializer marks ToJson/FromJson as ThreadSafe.
+                // Only detached save DTOs are used here; scene/manager access stays on the main thread.
+                pendingSave = Task.Run(() => service.Save(snapshot));
+            }
+            catch (System.Exception exception)
+            {
+                if (!deferredSaveRequested) firstDeferredSaveRequestTime = Time.unscaledTime;
+                lastDeferredSaveRequestTime = Time.unscaledTime;
+                deferredSaveRequested = true;
+                LastError = exception.Message;
+                Debug.LogError($"[SaveLoadManager] 지연 저장 준비 실패: {LastError}");
+            }
+        }
+
+        private void CompletePendingSave(bool wait)
+        {
+            if (pendingSave == null || (!wait && !pendingSave.IsCompleted)) return;
+            try
+            {
+                if (pendingSave.GetAwaiter().GetResult())
+                {
+                    lastSaveTime = Time.unscaledTime;
+                    LastError = null;
+                }
+                else
+                {
+                    LastError = saveService.LastError;
+                    if (!deferredSaveRequested) firstDeferredSaveRequestTime = Time.unscaledTime;
+                    lastDeferredSaveRequestTime = Time.unscaledTime;
+                    deferredSaveRequested = true;
+                }
+            }
+            catch (System.Exception exception)
+            {
+                LastError = exception.Message;
+                if (!deferredSaveRequested) firstDeferredSaveRequestTime = Time.unscaledTime;
+                lastDeferredSaveRequestTime = Time.unscaledTime;
+                deferredSaveRequested = true;
+            }
+            finally { pendingSave = null; }
+        }
+
         private void SaveGameInternal(bool ignoreCooldown)
         {
             if (isLoadingData || preventAutoSave || isSaveBlocked || !hasLoadedData) return;
-            if (!ignoreCooldown && Time.unscaledTime - lastSaveTime < SAVE_COOLDOWN) return;
+            CompletePendingSave(ignoreCooldown);
+            if (!ignoreCooldown && (pendingSave != null || Time.unscaledTime - lastSaveTime < SAVE_COOLDOWN))
+            {
+                RequestDeferredSave();
+                return;
+            }
             if (Application.isEditor && !Application.isPlaying) return;
-
-            CollectSaveableEntities();
-            if (saveableEntities == null || saveableEntities.Count == 0) return;
 
             try
             {
                 // 씬 밖 퀵슬롯과 던전이 직접 기록한 맵을 보존하고, 수집 실패로 기존 상태를 훼손하지 않습니다.
-                SaveData snapshot = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(CurrentSaveData));
-                foreach (ISaveable entity in saveableEntities)
-                {
-                    if (entity != null) entity.PopulateSaveData(snapshot);
-                }
+                SaveData snapshot = CaptureSaveSnapshot(out SaveData collected);
+                if (snapshot == null) return;
 
                 if (saveService.Save(snapshot))
                 {
-                    saveData = snapshot;
+                    saveData = collected;
+                    deferredSaveRequested = false;
                     lastSaveTime = Time.unscaledTime;
                     LastError = null;
                 }
@@ -262,6 +360,8 @@ namespace Nytherion.Core.Managers
         private void LoadGameInternal()
         {
             if (isLoadingData) return;
+            CompletePendingSave(true);
+            deferredSaveRequested = false;
             CollectSaveableEntities();
             if (saveableEntities == null || saveableEntities.Count == 0)
             {
@@ -381,6 +481,8 @@ namespace Nytherion.Core.Managers
 
         protected override void OnDestroy()
         {
+            // Finish already-captured file work without resolving managers while the scope is tearing down.
+            CompletePendingSave(true);
             // 종료 저장은 OnApplicationQuit에서 처리한다. 스코프 파괴 중 Resolve하면
             // 이미 제거된 매니저가 다시 생성될 수 있으므로 여기서는 저장하지 않는다.
             base.OnDestroy();

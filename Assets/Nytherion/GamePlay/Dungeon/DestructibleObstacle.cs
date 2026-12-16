@@ -1,5 +1,6 @@
 using System.Collections;
 using Nytherion.Core.Interfaces;
+using Nytherion.GamePlay.Items;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Dungeon
@@ -9,6 +10,13 @@ namespace Nytherion.GamePlay.Dungeon
     {
         [SerializeField, Min(1)] private int hitsToBreak = 3;
         [SerializeField] private AnimationClip breakAnimation;
+        [SerializeField] private AnimationClip hitAnimation;
+
+        [Header("Gold Drop")]
+        [SerializeField] private GameObject goldDropPrefab;
+        [SerializeField, Range(0f, 1f)] private float goldDropChance = 1f;
+        [SerializeField, Min(0)] private int minimumGold = 1;
+        [SerializeField, Min(0)] private int maximumGold = 5;
 
         [Header("Hit Flash")]
         [SerializeField] private Color hitColor = Color.red;
@@ -51,9 +59,13 @@ namespace Nytherion.GamePlay.Dungeon
         public void RegisterHit()
         {
             if (IsBroken) return;
-            PlayHitFlash();
             RemainingHits = Mathf.Max(0, RemainingHits - 1);
-            if (RemainingHits > 0) return;
+            if (RemainingHits > 0)
+            {
+                if (!PlayAuthoredHitAnimation()) PlayHitFlash();
+                return;
+            }
+            if (hitAnimation == null) PlayHitFlash();
 
             IsBroken = true;
             dungeonManager = GetComponentInParent<DungeonManager>();
@@ -65,6 +77,8 @@ namespace Nytherion.GamePlay.Dungeon
             }
             foreach (Collider2D solidCollider in GetComponentsInChildren<Collider2D>())
                 solidCollider.enabled = false;
+
+            DropGold();
 
             // Keep the breaking sprite visible while removing it from navigation sources.
             foreach (NavMeshPlus.Components.NavMeshModifier modifier in
@@ -79,12 +93,41 @@ namespace Nytherion.GamePlay.Dungeon
             StartCoroutine(FinishBreaking());
         }
 
+        private bool PlayAuthoredHitAnimation()
+        {
+            if (hitAnimation == null) return false;
+            Animator animator = GetComponent<Animator>();
+            if (animator == null || !animator.isActiveAndEnabled ||
+                !animator.HasState(0, Animator.StringToHash("Base Layer.Hit"))) return false;
+            // Hit returns to Idle through its exit-time transition. A lethal hit goes directly to Break.
+            animator.Play("Base Layer.Hit", 0, 0f);
+            return true;
+        }
+
+        private void DropGold()
+        {
+            if (goldDropPrefab == null || goldDropChance <= 0f ||
+                (goldDropChance < 1f && Random.value >= goldDropChance)) return;
+            int minimum = Mathf.Clamp(minimumGold, 0, int.MaxValue - 1);
+            int maximum = Mathf.Max(minimum, Mathf.Min(int.MaxValue - 1, maximumGold));
+            int amount = Random.Range(minimum, maximum + 1);
+            if (amount <= 0) return;
+            if (goldDropPrefab.GetComponent<ItemPickup>() == null)
+            {
+                Debug.LogError("Gold drop prefab needs an ItemPickup component.", this);
+                return;
+            }
+            // A sibling survives this prop's debris cleanup and is removed with the dungeon itself.
+            ItemPickup.SpawnGold(goldDropPrefab, transform.position, amount,
+                Nytherion.GamePlay.Rendering.GroundDepthSorting.LogicalParent(transform));
+        }
+
         private IEnumerator FinishBreaking()
         {
-            // Rebuild after disabled colliders have left the physics/navigation source lists.
+            // Queue one shared async update after disabled colliders leave the source lists.
             yield return null;
             DungeonNavMeshBuilder builder = FindObjectOfType<DungeonNavMeshBuilder>();
-            if (builder != null) builder.RebuildNow();
+            if (builder != null) builder.RequestRebuild();
 
             if (breakAnimation != null && breakAnimation.length > 0f)
                 yield return new WaitForSeconds(breakAnimation.length);

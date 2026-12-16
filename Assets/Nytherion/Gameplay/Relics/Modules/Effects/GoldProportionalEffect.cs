@@ -29,6 +29,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         private CurrencyDataManager cachedCurrencyManager;
         private List<StatModifier> appliedModifiers = new List<StatModifier>();
         private bool isUpdating = false;
+        private float lastAppliedDamage = float.NaN;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
         {
@@ -69,38 +70,44 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (cachedPlayerManager == null || cachedCurrencyManager == null) return;
             if (isUpdating) return;
 
-            isUpdating = true;
-
             int currentGold = cachedCurrencyManager.GetGold();
-            int units = currentGold / goldUnit;
+            int units = currentGold / Mathf.Max(1, goldUnit);
             float damageIncrease = units * damagePerUnit;
+            damageIncrease = Mathf.Min(damageIncrease, maxDamageIncrease);
+            if (!float.IsNaN(lastAppliedDamage) && Mathf.Approximately(lastAppliedDamage, damageIncrease)) return;
 
-            if (damageIncrease >= maxDamageIncrease)
+            isUpdating = true;
+            try
             {
-                damageIncrease = maxDamageIncrease;
 
-                ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                if (progressionManager != null)
+                if (damageIncrease >= maxDamageIncrease)
                 {
-                    progressionManager.ProcessAction(ProgressionType.MaxGoldSnoutBuff, 1);
+                    damageIncrease = maxDamageIncrease;
+
+                    ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
+                    if (progressionManager != null)
+                    {
+                        progressionManager.ProcessAction(ProgressionType.MaxGoldSnoutBuff, 1);
+                    }
                 }
+
+                ClearModifiers();
+
+                StatModifier rangedMod = new StatModifier
+                {
+                    stat = StatType.RangedDamage,
+                    value = damageIncrease,
+                    valuePerLevel = 0f,
+                    isPercentage = false
+                };
+
+                appliedModifiers.Add(rangedMod);
+
+                cachedPlayerManager.AddTemporaryStatModifier(rangedMod);
+                lastAppliedDamage = damageIncrease;
+
             }
-
-            ClearModifiers();
-
-            StatModifier rangedMod = new StatModifier
-            {
-                stat = StatType.RangedDamage,
-                value = damageIncrease,
-                valuePerLevel = 0f,
-                isPercentage = false
-            };
-
-            appliedModifiers.Add(rangedMod);
-
-            cachedPlayerManager.AddTemporaryStatModifier(rangedMod);
-
-            isUpdating = false;
+            finally { isUpdating = false; }
         }
 
         private void ClearModifiers()
@@ -112,6 +119,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 cachedPlayerManager.RemoveTemporaryStatModifier(modifier);
             }
             appliedModifiers.Clear();
+            lastAppliedDamage = float.NaN;
         }
     }
 }

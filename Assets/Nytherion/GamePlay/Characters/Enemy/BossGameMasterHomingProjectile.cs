@@ -1,6 +1,7 @@
 using Nytherion.Core.Systems;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
+using Nytherion.GamePlay.Dungeon;
 using Nytherion.GamePlay.Skills;
 using UnityEngine;
 
@@ -101,7 +102,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
             visual.sprite = frames[Mathf.FloorToInt((Time.time - bornAt) * fps) % frames.Length];
         }
 
-        private bool IsWall(Collider2D hit) => hit.CompareTag(Tags.Wall) || (wallLayers.value & (1 << hit.gameObject.layer)) != 0;
+        private bool IsWall(Collider2D hit) => !TilemapVisualizer.IsProjectilePassThroughWall(hit) &&
+            (hit.CompareTag(Tags.Wall) || (wallLayers.value & (1 << hit.gameObject.layer)) != 0);
 
         private bool TryHit(Collider2D hit, Vector2 point)
         {

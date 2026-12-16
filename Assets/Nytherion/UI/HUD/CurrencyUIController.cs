@@ -27,6 +27,8 @@ namespace Nytherion.UI.Controllers
 
         // UI 컴포넌트 매핑
         private Dictionary<CurrencyType, CurrencyDisplay> currencyUIMap;
+        private Dictionary<CurrencyType, CurrencyChangeData> pendingChanges = new Dictionary<CurrencyType, CurrencyChangeData>();
+        private Dictionary<CurrencyType, CurrencyChangeData> flushingChanges = new Dictionary<CurrencyType, CurrencyChangeData>();
 
         [Inject]
         public void Construct(CurrencyDataManager currencyDataManager, EventManager eventManager, GameSceneUIRefs uiRefs)
@@ -90,17 +92,38 @@ namespace Nytherion.UI.Controllers
         {
             if (!isInitialized) return;
 
-            // 해당 통화 UI 업데이트
-            UpdateCurrencyUI(changeData.currencyType, changeData.newAmount);
-
-            // UI 업데이트 애니메이션 (변경량 표시)
-            if (changeData.changeAmount != 0)
+            if (pendingChanges.TryGetValue(changeData.currencyType, out CurrencyChangeData previous))
             {
-                ShowCurrencyChangeEffect(changeData);
+                changeData.oldAmount = previous.oldAmount;
+                changeData.changeAmount += previous.changeAmount;
+                changeData.isSilent &= previous.isSilent;
             }
+            pendingChanges[changeData.currencyType] = changeData;
+        }
 
-            // 통화 UI 업데이트 이벤트 발송
-            TriggerCurrencyUIUpdate(changeData);
+        private void LateUpdate()
+        {
+            if (!isInitialized || pendingChanges.Count == 0) return;
+            Dictionary<CurrencyType, CurrencyChangeData> swap = flushingChanges;
+            flushingChanges = pendingChanges;
+            pendingChanges = swap;
+            try
+            {
+                foreach (CurrencyChangeData queued in flushingChanges.Values)
+                {
+                    if (!isInitialized) break;
+                    CurrencyChangeData changeData = queued;
+                    changeData.newAmount = currencyDataManager.GetCurrency(changeData.currencyType);
+
+                    UpdateCurrencyUI(changeData.currencyType, changeData.newAmount);
+
+                    if (changeData.changeAmount != 0 && !changeData.isSilent)
+                        ShowCurrencyChangeEffect(changeData);
+
+                    TriggerCurrencyUIUpdate(changeData);
+                }
+            }
+            finally { flushingChanges.Clear(); }
         }
 
         private void UpdateCurrencyUI(CurrencyType currencyType, int newAmount)
@@ -254,6 +277,7 @@ namespace Nytherion.UI.Controllers
 
         public void Dispose()
         {
+            pendingChanges.Clear();
             if (currencyDataManager != null)
             {
                 currencyDataManager.OnDataChanged -= HandleCurrencyDataChanged;

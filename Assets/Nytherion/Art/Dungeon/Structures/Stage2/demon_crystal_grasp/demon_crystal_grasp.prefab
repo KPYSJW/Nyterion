@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9500000}
   m_Layer: 9
   m_Name: demon_crystal_grasp
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 16, y: 16}
+  m_Size: {x: 1.459155, y: 1.459155}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -120,17 +120,41 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.09350064}
+    oldSize: {x: 1.459155, y: 1.459155}
+    newSize: {x: 1.459155, y: 1.459155}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.53568075, y: -0.0115493}
-      - {x: -0.42723005, y: 0.21849765}
-      - {x: -0.33849765, y: 0.30394366}
-      - {x: 0.40093897, y: 0.30065728}
-      - {x: 0.53568075, y: -0.01483568}
-      - {x: 0.53568075, y: -0.11671362}
-      - {x: 0.53239437, y: -0.12}
-      - {x: -0.53568075, y: -0.11671362}
+    - - {x: 0.22222222, y: 0.8333333}
+      - {x: 0.34444445, y: 0.8333333}
+      - {x: 0.5111111, y: 0.75555557}
+      - {x: 0.5222222, y: 0.46666667}
+      - {x: 0.43333334, y: 0.32222223}
+      - {x: 0.43333334, y: 0.22222222}
+      - {x: 0.54444444, y: 0.15555556}
+      - {x: 0.54444444, y: -0.05555556}
+      - {x: 0.4888889, y: -0.1}
+      - {x: 0.42222223, y: -0.1}
+      - {x: 0.4, y: -0.12222222}
+      - {x: -0.37777779, y: -0.12222222}
+      - {x: -0.44444445, y: -0.04444444}
+      - {x: -0.44444445, y: 0.02222222}
+      - {x: -0.31111112, y: 0.14444444}
+      - {x: -0.25555557, y: 0.24444444}
+      - {x: -0.25555557, y: 0.31111112}
+      - {x: -0.3, y: 0.37777779}
+      - {x: -0.3, y: 0.6}
+      - {x: -0.21111111, y: 0.7}
+      - {x: -0.07777778, y: 0.7888889}
+      - {x: 0, y: 0.8111111}
+      - {x: 0.16666667, y: 0.8111111}
+  m_UseDelaunayMesh: 0
 --- !u!114 &-5304944184601733769
 MonoBehaviour:
   m_ObjectHideFlags: 0

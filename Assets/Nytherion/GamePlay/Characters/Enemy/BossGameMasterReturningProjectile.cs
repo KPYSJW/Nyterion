@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Nytherion.Core.Systems;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
+using Nytherion.GamePlay.Dungeon;
 using Nytherion.GamePlay.Skills;
 using UnityEngine;
 
@@ -79,7 +80,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 }
                 else if (phase == Phase.OutwardStop)
                 {
-                    // Reverse 4 -> 0 has finished: return immediately, with no stationary wait stage.
+                    // Preserve the existing turnaround timing independently of the looping visual.
                     phaseAt += StartDuration;
                     phase = Phase.ReturnStart;
                     damaged.Clear();
@@ -99,10 +100,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void Render()
         {
-            int frame = Mathf.Max(0, Mathf.FloorToInt((Time.time - phaseAt) * fps));
-            if (phase == Phase.OutwardLoop || phase == Phase.ReturnLoop) frame = 5 + frame % (frames.Length - 5);
-            else if (phase == Phase.OutwardStop || phase == Phase.ReturnStop) frame = 4 - Mathf.Min(frame, 4);
-            else frame = Mathf.Min(frame, 4);
+            // Arcane frames are one continuous loop, including outbound and return travel.
+            int frame = Mathf.Max(0, Mathf.FloorToInt((Time.time - began) * fps)) % frames.Length;
             visual.sprite = frames[frame];
         }
 
@@ -127,7 +126,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
             Render();
         }
 
-        private bool IsWall(Collider2D hit) => hit.CompareTag(Tags.Wall) || (wallLayers.value & (1 << hit.gameObject.layer)) != 0;
+        private bool IsWall(Collider2D hit) => !TilemapVisualizer.IsProjectilePassThroughWall(hit) &&
+            (hit.CompareTag(Tags.Wall) || (wallLayers.value & (1 << hit.gameObject.layer)) != 0);
 
         private void ExtendReturnLifetime()
         {

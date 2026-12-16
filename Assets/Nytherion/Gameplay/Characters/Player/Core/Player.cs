@@ -23,6 +23,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
             playerCombat = GetComponent<PlayerCombat>();
             playerHealth = GetComponent<PlayerHealth>();
+            Nytherion.GamePlay.Rendering.GroundDepthSorting.Attach(gameObject);
         }
 
     }

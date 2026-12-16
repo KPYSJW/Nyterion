@@ -36,6 +36,11 @@ namespace Nytherion.GamePlay.Dungeon
         [SerializeField] private TileBase shopRoomTile;
         [SerializeField] private TileBase itemRoomTile;
 
+        private readonly List<SubdividedDungeonTilemaps.DecorationPlacement> decorationPlacements =
+            new List<SubdividedDungeonTilemaps.DecorationPlacement>();
+        private HashSet<Vector2Int> stage3SurfaceFloor;
+        private HashSet<Vector2Int> stage3SurfaceBlocked;
+        private SubdividedDungeonTilemaps subdividedTilemaps;
         private DungeonData activeTileData;
         private FloorAwareWallRuleTile boundWallTile;
         private Tilemap boundWallTilemap;
@@ -44,6 +49,34 @@ namespace Nytherion.GamePlay.Dungeon
         private TilemapRenderer hiddenPortalRenderer;
         private bool portalRendererWasEnabled;
         private PortalTileController visualPortalController;
+        private GameObject stage4MapOutline;
+        private Mesh stage4MapOutlineMesh;
+        private static readonly HashSet<Collider2D> projectilePassThroughWalls = new HashSet<Collider2D>();
+        private readonly List<Collider2D> registeredProjectileWalls = new List<Collider2D>();
+
+        public static bool IsProjectilePassThroughWall(Collider2D collider) =>
+            collider != null && projectilePassThroughWalls.Contains(collider);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetProjectileWalls() => projectilePassThroughWalls.Clear();
+
+        private void RefreshProjectileWalls()
+        {
+            ClearProjectileWalls();
+            if (activeTileData == null || !activeTileData.isStage4FinalBoss || wallTilemap == null) return;
+            // Only the transparent boundary tilemap is exempt. Visible obstacle colliders stay unchanged.
+            foreach (Collider2D collider in wallTilemap.GetComponents<Collider2D>())
+            {
+                projectilePassThroughWalls.Add(collider);
+                registeredProjectileWalls.Add(collider);
+            }
+        }
+
+        private void ClearProjectileWalls()
+        {
+            foreach (Collider2D collider in registeredProjectileWalls) projectilePassThroughWalls.Remove(collider);
+            registeredProjectileWalls.Clear();
+        }
 
         private TileBase FloorTile => activeTileData != null && activeTileData.floorTile != null
             ? activeTileData.floorTile : floorTile;
@@ -61,7 +94,9 @@ namespace Nytherion.GamePlay.Dungeon
         // Keep Inspector defaults intact so an unassigned tile never inherits a previous stage's override.
         public void ApplyDungeonTiles(DungeonData dungeonData)
         {
+            ClearSubdividedTilemaps();
             activeTileData = dungeonData;
+            RefreshProjectileWalls();
         }
 
 
@@ -75,6 +110,7 @@ namespace Nytherion.GamePlay.Dungeon
             this.floorTilemap = floor;
             this.wallTilemap = wall;
             this.portalTilemap = portal;
+            RefreshProjectileWalls();
         }
 
         public void CreateObjectHolder()
@@ -101,7 +137,16 @@ namespace Nytherion.GamePlay.Dungeon
             {
                 if (obstacleData.prefab != null)
                 {
-                    Instantiate(obstacleData.prefab, obstacleData.worldPosition, Quaternion.identity, obstacleHolder);
+                    GameObject instance = Instantiate(obstacleData.prefab, obstacleData.worldPosition, Quaternion.identity, obstacleHolder);
+                    if (activeTileData != null && activeTileData.destructibleObstacles != null &&
+                        activeTileData.destructibleObstacles.Any(definition => definition != null && definition.prefab == obstacleData.prefab))
+                    {
+                        float multiplier = Mathf.Max(0.01f, activeTileData.destructibleObstacleScale);
+                        Vector3 scale = instance.transform.localScale;
+                        instance.transform.localScale = new Vector3(scale.x * multiplier, scale.y * multiplier, scale.z);
+                    }
+                    Nytherion.GamePlay.Rendering.GroundDepthSorting.Attach(instance,
+                        instance.GetComponentInChildren<SpriteRenderer>(), rootIsFoot: true);
                 }
             }
         }
@@ -135,6 +180,9 @@ namespace Nytherion.GamePlay.Dungeon
                     Vector3 localPosition = roomPrefab.transform.InverseTransformPoint(child.position);
                     Vector3 worldPosition = (Vector3)room.center + localPosition;
                    GameObject instance = Instantiate(child.gameObject, worldPosition, child.rotation,obstacleHolder);
+                    if (child.name == "FloorDetails" && dungeonData.tileVisualSubdivisions > 1)
+                        SubdividedDungeonTilemaps.SubdivideDecorationSprites(instance.transform, dungeonData.tileVisualSubdivisions,
+                            dungeonData.floorDecorations);
 
                     var scope = VContainer.Unity.LifetimeScope.Find<GameSceneLifetimeScope>();
                     if (scope != null)
@@ -241,10 +289,27 @@ namespace Nytherion.GamePlay.Dungeon
             IEnumerable<Vector2Int> portalPositions,
             List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
         {
+            decorationPlacements.Clear();
+            stage3SurfaceFloor = null;
+            stage3SurfaceBlocked = null;
             if (decorationTilemap != null)
                 decorationTilemap.ClearAllTiles();
             if (activeTileData == null || floorTilemap == null || floorPositions == null)
                 return;
+
+            if (activeTileData.stage3FloorStyle != null && activeTileData.stage3FloorStyle.IsUsable)
+            {
+                EnsureDecorationTilemap();
+                stage3SurfaceFloor = new HashSet<Vector2Int>(floorPositions);
+                stage3SurfaceBlocked = GetDecorationBlockedCells(portalPositions, obstacles);
+                return;
+            }
+
+            if (activeTileData.floorSurfaceStyle != null && activeTileData.floorSurfaceStyle.IsUsable)
+            {
+                PaintStyledFloor(new HashSet<Vector2Int>(floorPositions), portalPositions, obstacles);
+                return;
+            }
 
             FloorDecorationPattern[] patterns = activeTileData.floorDecorations?
                 .Where(pattern => pattern != null && pattern.IsComplete)
@@ -286,6 +351,153 @@ namespace Nytherion.GamePlay.Dungeon
                         break;
                 }
             }
+        }
+
+        private void PaintStyledFloor(HashSet<Vector2Int> floor, IEnumerable<Vector2Int> portals,
+            List<RoomFirstDungeonGenerator.PlacedObstacleData> obstacles)
+        {
+            FloorSurfaceStyle style = activeTileData.floorSurfaceStyle;
+            var baseTiles = style.baseTiles.Where(tile => tile != null).ToArray();
+            var inlays = style.inlayTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            var debris = style.debrisTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            var blocked = GetDecorationBlockedCells(portals, obstacles);
+            var plan = FloorSurfaceLayout.Build(floor, blocked, style.seed, style.debrisDensity);
+            bool slabs = style.slabTiles != null && style.slabTiles.Length == 16 && style.slabTiles.All(tile => tile != null);
+            bool cobbles = style.cobbleTiles != null && style.cobbleTiles.Length == 4 && style.cobbleTiles.All(tile => tile != null);
+            EnsureDecorationTilemap();
+            foreach (var cell in floor)
+            {
+                uint hash = FloorSurfaceLayout.Hash(cell.x, cell.y, (uint)style.seed);
+                float wear = GetFloorPatchNoise((Vector3Int)cell, 3.5f, (uint)style.seed ^ 0xD1B54A35u);
+                TileBase tile = wear < 0.42f ? baseTiles[hash % (uint)baseTiles.Length] : baseTiles[0];
+                float material = GetFloorPatchNoise((Vector3Int)cell, 8f, (uint)style.seed ^ 0x94D049BBu);
+                Color tint = Color.white;
+                if (plan.wallDistances[cell] > 1 && slabs && material < 0.3f)
+                {
+                    tile = style.slabTiles[PositiveRemainder(cell.y, 4) * 4 + PositiveRemainder(cell.x, 4)];
+                    tint = style.materialTint;
+                }
+                else if (plan.wallDistances[cell] > 1 && cobbles && material > 0.68f)
+                {
+                    tile = style.cobbleTiles[PositiveRemainder(cell.y, 2) * 2 + PositiveRemainder(cell.x, 2)];
+                    tint = style.materialTint;
+                }
+                floorTilemap.SetTile((Vector3Int)cell, tile);
+                // Wear sprites carry the same background as the quiet floor. Keep their tint
+                // identical so a tile boundary does not become a visible square around a mark.
+                TintFloorCell(cell, tint);
+            }
+            if (style.pavingTiles != null && style.pavingTiles.Length == 9 && style.pavingTiles.All(tile => tile != null))
+            {
+                foreach (var panel in plan.panels)
+                {
+                    TileBase[] panelTiles = style.pavingTiles;
+                    Color panelTint = style.pavingTint;
+                    int kind = plan.panelKinds.TryGetValue(new Vector2Int(panel.xMin, panel.yMin), out int plannedKind)
+                        ? plannedKind : FloorSurfaceLayout.PanelKind(panel, style.seed);
+                    TileBase[] candidate = kind == 1 || kind == 4 || kind == 5 ? style.ornatePavingTiles : kind == 2 ? style.redCarpetTiles :
+                        kind == 3 ? style.blueCarpetTiles : null;
+                    if (candidate != null && candidate.Length == 9 && candidate.All(tile => tile != null))
+                    {
+                        panelTiles = candidate;
+                        panelTint = kind == 4 || kind == 5 ? style.mosaicTint : kind == 1 ? style.ornatePavingTint :
+                            kind == 2 ? style.redCarpetTint : style.blueCarpetTint;
+                    }
+                    for (int y = panel.yMin; y < panel.yMax; y++)
+                    for (int x = panel.xMin; x < panel.xMax; x++)
+                    {
+                        int column = x == panel.xMin ? 0 : x == panel.xMax - 1 ? 2 : 1;
+                        int row = y == panel.yMin ? 0 : y == panel.yMax - 1 ? 2 : 1;
+                        var cell = new Vector2Int(x, y);
+                        PaintSurfaceDetail(cell, panelTiles[row * 3 + column], panelTint);
+                    }
+                    if (kind == 4 || kind == 5) PaintPatternedInlay(panel, kind, style);
+                    if (inlays.Length > 0 && panelTiles == style.pavingTiles)
+                    {
+                        var center = new Vector2Int(panel.xMin + panel.width / 2, panel.yMin + panel.height / 2);
+                        int index = (int)(FloorSurfaceLayout.Hash(center.x, center.y, (uint)style.seed) % (uint)inlays.Length);
+                        PaintSurfaceDetail(center, inlays[index], style.inlayTint);
+                    }
+                    else if (panelTiles == candidate && (kind == 2 || kind == 3))
+                    {
+                        var emblems = (kind == 2 ? style.redCarpetEmblems : style.blueCarpetEmblems)?
+                            .Where(tile => tile != null).ToArray() ?? new TileBase[0];
+                        if (emblems.Length > 0)
+                        {
+                            var center = new Vector2Int(panel.xMin + panel.width / 2, panel.yMin + panel.height / 2);
+                            int index = (int)(FloorSurfaceLayout.Hash(center.x, center.y, (uint)style.seed) % (uint)emblems.Length);
+                            PaintSurfaceDetail(center, emblems[index], panelTint);
+                        }
+                    }
+                }
+            }
+            if (debris.Length > 0)
+                foreach (var cell in plan.debris)
+                {
+                    int index = (int)(FloorSurfaceLayout.Hash(cell.x, cell.y, (uint)style.seed) % (uint)debris.Length);
+                    PaintSurfaceDetail(cell, debris[index], style.debrisTint);
+                }
+        }
+
+        private static int PositiveRemainder(int value, int divisor) => (value % divisor + divisor) % divisor;
+
+        private void PaintPatternedInlay(RectInt panel, int kind, FloorSurfaceStyle style)
+        {
+            TileBase[] center = kind == 4 ? style.mosaicCenterTiles : style.diamondTiles;
+            if (center == null || center.Length != 4 || center.Any(tile => tile == null)) return;
+            var rosettes = style.mosaicRosetteTiles?.Where(tile => tile != null).ToArray() ?? new TileBase[0];
+            int centerX = panel.xMin + (panel.width - 2) / 2;
+            int centerY = panel.yMin + (panel.height - 2) / 2;
+            for (int y = panel.yMin + 1; y < panel.yMax - 1; y++)
+            for (int x = panel.xMin + 1; x < panel.xMax - 1; x++)
+            {
+                TileBase tile;
+                if (kind == 5)
+                    tile = center[PositiveRemainder(y - panel.yMin - 1, 2) * 2 + PositiveRemainder(x - panel.xMin - 1, 2)];
+                else if (x >= centerX && x < centerX + 2 && y >= centerY && y < centerY + 2)
+                    tile = center[(y - centerY) * 2 + x - centerX];
+                else if (rosettes.Length > 0)
+                    tile = rosettes[(int)(FloorSurfaceLayout.Hash(x, y, (uint)style.seed) % (uint)rosettes.Length)];
+                else continue;
+                PaintSurfaceDetail(new Vector2Int(x, y), tile, style.mosaicTint);
+            }
+        }
+
+        private void TintFloorCell(Vector2Int cell, Color color)
+        {
+            floorTilemap.RemoveTileFlags((Vector3Int)cell, TileFlags.LockColor);
+            floorTilemap.SetColor((Vector3Int)cell, color);
+        }
+
+        public void PaintWaterPools(IEnumerable<HashSet<Vector2Int>> rooms)
+        {
+            FloorSurfaceStyle style = activeTileData?.floorSurfaceStyle;
+            if (wallTilemap == null || style == null || style.waterPoolChance <= 0f || style.waterTiles == null ||
+                style.waterTiles.Length != 9 || style.waterTiles.Any(tile => tile == null)) return;
+            // A translucent overlay alone cannot block movement: the pool is painted onto the
+            // existing Wall layer with full Grid collider tiles and the wall's Not Walkable modifier.
+            if (style.waterTiles.Any(tile => !(tile is Tile gridTile) || gridTile.colliderType != Tile.ColliderType.Grid))
+            {
+                Debug.LogError("[Floor Water] Pool tiles require Grid colliders.");
+                return;
+            }
+            var water = FloorWaterLayout.SelectPools(rooms, style.seed, style.waterPoolChance);
+            foreach (var cell in water)
+            {
+                int column = !water.Contains(cell + Vector2Int.left) ? 0 : !water.Contains(cell + Vector2Int.right) ? 2 : 1;
+                int row = !water.Contains(cell + Vector2Int.down) ? 0 : !water.Contains(cell + Vector2Int.up) ? 2 : 1;
+                wallTilemap.SetTile((Vector3Int)cell, style.waterTiles[row * 3 + column]);
+            }
+            var collider = wallTilemap.GetComponent<TilemapCollider2D>();
+            if (collider != null && collider.hasTilemapChanges) collider.ProcessTilemapChanges();
+        }
+
+        private void PaintSurfaceDetail(Vector2Int cell, TileBase tile, Color tint)
+        {
+            Vector3Int target = decorationTilemap.WorldToCell(floorTilemap.GetCellCenterWorld((Vector3Int)cell));
+            decorationTilemap.SetTile(target, tile);
+            decorationTilemap.RemoveTileFlags(target, TileFlags.LockColor);
+            decorationTilemap.SetColor(target, tint);
         }
 
         private void EnsureDecorationTilemap()
@@ -379,6 +591,7 @@ namespace Nytherion.GamePlay.Dungeon
             }
 
             decorationTilemap.SetTiles(positions, pattern.tiles);
+            decorationPlacements.Add(new SubdividedDungeonTilemaps.DecorationPlacement(positions[0], pattern));
             for (int y = 0; y < pattern.size.y; y++)
                 for (int x = 0; x < pattern.size.x; x++)
                     available.Remove(anchor + new Vector2Int(x, y));
@@ -391,6 +604,7 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void PaintWallsWithRuleTile(IEnumerable<Vector2Int> wallPositions)
         {
+            RefreshProjectileWalls();
             ReleaseWallTileBinding();
             RuleTile tile = WallRuleTile;
             if (tile is FloorAwareWallRuleTile floorAwareTile && wallTilemap != null && floorTilemap != null)
@@ -413,8 +627,28 @@ namespace Nytherion.GamePlay.Dungeon
             boundWallTilemap = null;
         }
 
+        public void RebuildSubdividedTilemaps()
+        {
+            ClearSubdividedTilemaps();
+            int subdivisions = activeTileData != null ? activeTileData.tileVisualSubdivisions : 1;
+            if (subdivisions <= 1 || floorTilemap == null || wallTilemap == null) return;
+            subdividedTilemaps = new SubdividedDungeonTilemaps();
+            subdividedTilemaps.Build(floorTilemap, wallTilemap, WallRuleTile, subdivisions,
+                decorationTilemap, decorationPlacements, activeTileData.stage3FloorStyle,
+                stage3SurfaceFloor, stage3SurfaceBlocked);
+        }
+
+        private void ClearSubdividedTilemaps()
+        {
+            subdividedTilemaps?.Dispose();
+            subdividedTilemaps = null;
+        }
+
         private void OnDestroy()
         {
+            ClearSubdividedTilemaps();
+            ClearProjectileWalls();
+            ClearStage4MapOutline();
             ClearPortalVisuals();
             ReleaseWallTileBinding();
             if (createdDecorationTilemap != null)
@@ -459,7 +693,7 @@ namespace Nytherion.GamePlay.Dungeon
             var queue = new Queue<Vector2Int>();
             int entranceIndex = 0;
 
-            // Each contiguous three-cell entrance gets one visual centered on the existing tiles.
+            // Each entrance gets one visual; Stage 4 centers it on the floor strip instead of tile centers.
             while (cells.Count > 0)
             {
                 Vector2Int first = cells.OrderBy(cell => cell.x).ThenBy(cell => cell.y).First();
@@ -536,11 +770,35 @@ namespace Nytherion.GamePlay.Dungeon
                 if (!allOnFloor) continue;
 
                 Vector3 center = sum / entranceCells.Count;
+                if (activeTileData != null && activeTileData.isStage4FinalBoss)
+                    center = CenterStage4PortalOnFloorStrip(center, direction);
                 if (!IsPortalFootprintOnFloor(center, halfSize)) continue;
                 anchor = center;
                 return true;
             }
             return false;
+        }
+
+        private Vector3 CenterStage4PortalOnFloorStrip(Vector3 center, Vector2Int inwardDirection)
+        {
+            Vector3Int cell = floorTilemap.WorldToCell(center);
+            Vector3Int axis = inwardDirection.y != 0 ? Vector3Int.right : Vector3Int.up;
+            Vector3Int[] strip = FindPortalFloorStrip(cell, axis, floorTilemap.HasTile);
+            // Average the two edge-cell centers: even-width entrances can center between tiles.
+            Vector3 midpoint = (floorTilemap.GetCellCenterWorld(strip[0]) +
+                floorTilemap.GetCellCenterWorld(strip[1])) * 0.5f;
+            Vector3 tangent = (floorTilemap.CellToWorld(cell + axis) - floorTilemap.CellToWorld(cell)).normalized;
+            return center + tangent * Vector3.Dot(midpoint - center, tangent);
+        }
+
+        private static Vector3Int[] FindPortalFloorStrip(Vector3Int cell, Vector3Int axis,
+            System.Func<Vector3Int, bool> hasFloor)
+        {
+            Vector3Int first = cell;
+            Vector3Int last = cell;
+            while (hasFloor(first - axis)) first -= axis;
+            while (hasFloor(last + axis)) last += axis;
+            return new[] { first, last };
         }
 
         private bool IsPortalFootprintOnFloor(Vector3 center, Vector2 halfSize)
@@ -623,6 +881,12 @@ namespace Nytherion.GamePlay.Dungeon
         /// </summary>
         public void Clear()
         {
+            ClearSubdividedTilemaps();
+            decorationPlacements.Clear();
+            stage3SurfaceFloor = null;
+            stage3SurfaceBlocked = null;
+            ClearProjectileWalls();
+            ClearStage4MapOutline();
             ClearPortalVisuals();
             floorTilemap?.ClearAllTiles();
             wallTilemap?.ClearAllTiles();
@@ -727,6 +991,128 @@ namespace Nytherion.GamePlay.Dungeon
         /// <summary>
         /// 지정된 Tilemap 프리팹을 특정 위치에 그립니다.
         /// </summary>
+        public void RebuildStage4MapOutline()
+        {
+            ClearStage4MapOutline();
+            if (activeTileData == null || !activeTileData.isStage4FinalBoss || floorTilemap == null ||
+                activeTileData.stage4MapOutlineMaterial == null) return;
+
+            var occupied = new HashSet<Vector2Int>();
+            Sprite referenceSprite = null;
+            foreach (Vector3Int cell in floorTilemap.cellBounds.allPositionsWithin)
+            {
+                Sprite sprite = floorTilemap.GetSprite(cell);
+                if (sprite == null || floorTilemap.GetColor(cell).a <= 0f) continue;
+                occupied.Add(new Vector2Int(cell.x, cell.y));
+                if (referenceSprite == null) referenceSprite = sprite;
+            }
+            if (occupied.Count == 0) return;
+
+            HashSet<Vector2Int> exterior = FindStage4ExteriorCells(occupied);
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            float pixelWidth = 1f / Mathf.Max(1f, referenceSprite.pixelsPerUnit);
+            foreach (Vector2Int cell in occupied)
+            {
+                Vector3Int position = new Vector3Int(cell.x, cell.y, 0);
+                Vector3 bottomLeft = floorTilemap.CellToLocal(position);
+                Vector3 bottomRight = floorTilemap.CellToLocal(position + Vector3Int.right);
+                Vector3 topLeft = floorTilemap.CellToLocal(position + Vector3Int.up);
+                Vector3 topRight = floorTilemap.CellToLocal(position + Vector3Int.right + Vector3Int.up);
+                Vector3 right = (bottomRight - bottomLeft).normalized * pixelWidth;
+                Vector3 up = (topLeft - bottomLeft).normalized * pixelWidth;
+                if (exterior.Contains(cell + Vector2Int.up))
+                    AddStage4OutlineEdge(vertices, triangles, topLeft, topRight, up, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.right))
+                    AddStage4OutlineEdge(vertices, triangles, topRight, bottomRight, right, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.down))
+                    AddStage4OutlineEdge(vertices, triangles, bottomRight, bottomLeft, -up, pixelWidth);
+                if (exterior.Contains(cell + Vector2Int.left))
+                    AddStage4OutlineEdge(vertices, triangles, bottomLeft, topLeft, -right, pixelWidth);
+            }
+
+            stage4MapOutline = new GameObject("Stage4 Map Outer Outline");
+            stage4MapOutline.layer = floorTilemap.gameObject.layer;
+            stage4MapOutline.transform.SetParent(floorTilemap.transform, false);
+            stage4MapOutlineMesh = new Mesh { name = "Stage4 Map Outer Outline" };
+            if (vertices.Count > ushort.MaxValue)
+                stage4MapOutlineMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            stage4MapOutlineMesh.SetVertices(vertices);
+            stage4MapOutlineMesh.SetTriangles(triangles, 0);
+            stage4MapOutlineMesh.colors = Enumerable.Repeat(Color.white, vertices.Count).ToArray();
+            stage4MapOutlineMesh.uv = new Vector2[vertices.Count];
+            stage4MapOutlineMesh.RecalculateBounds();
+            stage4MapOutline.AddComponent<MeshFilter>().sharedMesh = stage4MapOutlineMesh;
+            MeshRenderer renderer = stage4MapOutline.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = activeTileData.stage4MapOutlineMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            TilemapRenderer floorRenderer = floorTilemap.GetComponent<TilemapRenderer>();
+            renderer.sortingLayerID = floorRenderer != null ? floorRenderer.sortingLayerID : 0;
+            // Draw behind the floor so corner joins never cover the map's artwork.
+            renderer.sortingOrder = floorRenderer != null ? floorRenderer.sortingOrder - 1 : -11;
+        }
+
+        private static HashSet<Vector2Int> FindStage4ExteriorCells(HashSet<Vector2Int> occupied)
+        {
+            var exterior = new HashSet<Vector2Int>();
+            if (occupied.Count == 0) return exterior;
+            int minX = occupied.Min(cell => cell.x) - 1;
+            int maxX = occupied.Max(cell => cell.x) + 1;
+            int minY = occupied.Min(cell => cell.y) - 1;
+            int maxY = occupied.Max(cell => cell.y) + 1;
+            var pending = new Queue<Vector2Int>();
+            Vector2Int first = new Vector2Int(minX, minY);
+            exterior.Add(first);
+            pending.Enqueue(first);
+            Vector2Int[] directions = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+            while (pending.Count > 0)
+            {
+                Vector2Int current = pending.Dequeue();
+                foreach (Vector2Int direction in directions)
+                {
+                    Vector2Int next = current + direction;
+                    if (next.x < minX || next.x > maxX || next.y < minY || next.y > maxY ||
+                        occupied.Contains(next) || !exterior.Add(next)) continue;
+                    pending.Enqueue(next);
+                }
+            }
+            return exterior;
+        }
+
+        private static void AddStage4OutlineEdge(List<Vector3> vertices, List<int> triangles,
+            Vector3 from, Vector3 to, Vector3 outward, float width)
+        {
+            // Extend the ends by one pixel to close outer corner gaps. The floor hides inward overlap.
+            Vector3 extension = (to - from).normalized * width;
+            from -= extension;
+            to += extension;
+            int first = vertices.Count;
+            vertices.Add(from);
+            vertices.Add(to);
+            vertices.Add(to + outward);
+            vertices.Add(from + outward);
+            triangles.Add(first); triangles.Add(first + 1); triangles.Add(first + 2);
+            triangles.Add(first); triangles.Add(first + 2); triangles.Add(first + 3);
+        }
+
+        private void ClearStage4MapOutline()
+        {
+            if (stage4MapOutline != null)
+            {
+                stage4MapOutline.SetActive(false);
+                if (Application.isPlaying) Destroy(stage4MapOutline);
+                else DestroyImmediate(stage4MapOutline);
+            }
+            if (stage4MapOutlineMesh != null)
+            {
+                if (Application.isPlaying) Destroy(stage4MapOutlineMesh);
+                else DestroyImmediate(stage4MapOutlineMesh);
+            }
+            stage4MapOutline = null;
+            stage4MapOutlineMesh = null;
+        }
+
         private void PaintPrefab(Vector2 roomCenter, Tilemap prefabTilemap)
         {
             if (prefabTilemap == null) return;

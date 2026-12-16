@@ -133,10 +133,20 @@ MonoBehaviour:
   warningMaterial: {fileID: 2100000, guid: 0b1c01953f3b4f1c913b0daf941e0e5f, type: 2}
   framesPerSecond: 24
   hitRadius: 0.85
-  blockingRadius: 0.65
   visualScale: 0.75
   knockbackSpeed: 10
   knockbackDuration: 0.25
+  hitsToBreak: 3
+  attackHitOutline:
+  - {x: -0.9, y: 0.15}
+  - {x: 0.85, y: 0.23}
+  - {x: 0.73, y: 2.42}
+  - {x: 0.46, y: 2.15}
+  - {x: -0.38, y: 1}
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashDuration: 0.08
+  hitFlashStrength: 0.9
+  hitFlashHoldDuration: 0.03
   riseSprites:
   - {fileID: 21300000, guid: 2c28b65b2e654cf086a96061b167f280, type: 3}
   - {fileID: 21300000, guid: d5dc9817fc8043a8ac5b9aed8fc310e4, type: 3}

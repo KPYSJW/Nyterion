@@ -15,6 +15,7 @@ using VContainer;
 using Nytherion.GamePlay.Relics;
 using Nytherion.Core.Systems;
 using Nytherion.Core.Enums;
+using Nytherion.GamePlay.Items;
 
 namespace Nytherion.GamePlay.Dungeon
 {
@@ -61,6 +62,9 @@ namespace Nytherion.GamePlay.Dungeon
         public event System.Action<RoomFirstDungeonGenerator.Room, RoomFirstDungeonGenerator.Room> PlayerEnteredRoom;
         private RoomFirstDungeonGenerator.Room previousPlayerRoom = null;
         private bool hasBossSpawned = false;
+        private bool hasExitRoomEncounterStarted;
+        private EnemyBase finalBossDying;
+        private Coroutine finalBossDeathRoutine;
 
         private EventManager _eventManager;
         private SaveLoadManager _saveLoadManager;
@@ -71,6 +75,10 @@ namespace Nytherion.GamePlay.Dungeon
         public StageManager _stageManager;
         private DungeonData currentDungeonData;
         public DungeonData CurrentDungeonData => currentDungeonData;
+        public bool IsBossStage => _stageManager?.CurrentStage?.isBossStage ?? true;
+        public bool IsDungeonReady { get; private set; }
+        public bool GenerationFailed { get; private set; }
+        private bool isGenerating;
         private bool isBossIntroPlaying = false;
         private BossHealthBarUI bossHealthBar;
         private Tilemap floorTilemap;
@@ -186,6 +194,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private void Awake()
         {
+            RoomFirstDungeonGenerator.OnDungeonGenerated += SpawnPlayerAtStart;
             if (portalTilemap != null)
             {
                 portalCollider = portalTilemap.GetComponent<TilemapCollider2D>();
@@ -199,7 +208,6 @@ namespace Nytherion.GamePlay.Dungeon
             {
                 _eventManager.RegisterEnemyDeathListener(HandleEnemyDeath);
             }
-            RoomFirstDungeonGenerator.OnDungeonGenerated += SpawnPlayerAtStart;
 
             if (_inputManager != null)
             {
@@ -226,6 +234,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private void Update()
         {
+            if (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning) return;
             if (playerObject == null || AllDungeonRooms == null || AllDungeonRooms.Count == 0) return;
             RoomFirstDungeonGenerator.Room detectedRoom = FindCurrentPlayerRoom();
             if (detectedRoom != null && detectedRoom != currentPlayerRoom)
@@ -238,8 +247,32 @@ namespace Nytherion.GamePlay.Dungeon
 
         public void StartDungeonGeneration()
         {
-            if (!RefreshDungeonDataFromStage())
+            if (isGenerating) return;
+            SceneTransitionManager transitions = SceneTransitionManager.Instance;
+            if (transitions != null && !transitions.IsTransitioning)
+            {
+                transitions.LoadDungeon(this, BeginDungeonGeneration, !IsDungeonReady);
                 return;
+            }
+            BeginDungeonGeneration();
+        }
+
+        private void BeginDungeonGeneration()
+        {
+            IsDungeonReady = false;
+            GenerationFailed = false;
+            if (!RefreshDungeonDataFromStage())
+            {
+                GenerationFailed = true;
+                return;
+            }
+            if (roomFirstDungeonGenerator == null)
+            {
+                GenerationFailed = true;
+                Debug.LogError("[DungeonManager] Dungeon generator is missing.");
+                return;
+            }
+            isGenerating = true;
 
             DungeonMapSaveData savedMap = _saveLoadManager?.CurrentSaveData?.dungeonMapData;
 
@@ -285,6 +318,16 @@ namespace Nytherion.GamePlay.Dungeon
 
         public void ClearDungeonData()
         {
+            IsDungeonReady = false;
+            if (finalBossDeathRoutine != null) StopCoroutine(finalBossDeathRoutine);
+            finalBossDeathRoutine = null;
+            finalBossDying = null;
+            _stageManager?.ClearVictoryPortal();
+            foreach (GoldDropPresentation drop in GetComponentsInChildren<GoldDropPresentation>(true))
+            {
+                drop.gameObject.SetActive(false);
+                Destroy(drop.gameObject);
+            }
             if (bossHealthBar != null)
                 bossHealthBar.Show(null);
 
@@ -295,6 +338,7 @@ namespace Nytherion.GamePlay.Dungeon
             currentPlayerRoom = null;
             previousPlayerRoom = null;
             hasBossSpawned = false;
+            hasExitRoomEncounterStarted = false;
         }
 
         #endregion
@@ -357,7 +401,8 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (room == null) return true;
             if (room.cleared) return true;
-            if (room.type == RoomFirstDungeonGenerator.RoomType.Boss && !hasBossSpawned)
+            if (room.type == RoomFirstDungeonGenerator.RoomType.Boss &&
+                (IsBossStage ? !hasBossSpawned : !hasExitRoomEncounterStarted))
                 return false;
 
             if (room.type == RoomFirstDungeonGenerator.RoomType.Start ||
@@ -370,7 +415,8 @@ namespace Nytherion.GamePlay.Dungeon
             return room.enemies.All(monster => monster == null || monster.isDead);
         }
 
-        public void SaveDungeonCheckpoint(RoomFirstDungeonGenerator.Room room, Vector2 playerPosition, bool forceSave)
+        public void SaveDungeonCheckpoint(RoomFirstDungeonGenerator.Room room, Vector2 playerPosition, bool forceSave,
+            bool deferDiskSave = false)
         {
             DungeonMapSaveData mapData = _saveLoadManager?.CurrentSaveData?.dungeonMapData;
             if (mapData == null || !mapData.hasMap || room == null)
@@ -387,7 +433,12 @@ namespace Nytherion.GamePlay.Dungeon
 
             UpdateRoomStatesInSaveData(mapData);
 
-            if (forceSave)
+            if (deferDiskSave)
+            {
+                // The checkpoint above is immediately current; avoid snapshot/IO on the killing-hit frame.
+                _saveLoadManager?.RequestDeferredSave();
+            }
+            else if (forceSave)
             {
                 _saveLoadManager?.ForceSaveGame();
             }
@@ -461,21 +512,39 @@ namespace Nytherion.GamePlay.Dungeon
             if (playerObject == null || startRoom == null)
                 return;
 
+            // Cleared exit rooms have no enemies to trigger another death callback after loading.
+            RoomFirstDungeonGenerator.Room clearedExitRoom = AllDungeonRooms?.FirstOrDefault(
+                room => room.type == RoomFirstDungeonGenerator.RoomType.Boss && room.cleared);
+            if (clearedExitRoom != null)
+                SpawnBossRoomRewards(clearedExitRoom);
+
             DungeonMapSaveData mapData = _saveLoadManager?.CurrentSaveData?.dungeonMapData;
             if (mapData != null && mapData.hasCheckpoint)
             {
                 playerObject.transform.position = new Vector2(mapData.lastSafeX, mapData.lastSafeY);
-                hasBossSpawned = mapData.hasBossSpawned;
-                return;
+                // Living bosses are not serialized; an unfinished encounter must spawn its boss again.
+                hasBossSpawned = IsBossStage && clearedExitRoom != null;
             }
-
-            playerObject.transform.position = startRoom.center;
+            else
+            {
+                playerObject.transform.position = startRoom.center;
+            }
+            isGenerating = false;
+            IsDungeonReady = true;
         }
 
         private void HandleEnemyDeath(EnemyBase deadEnemy)
         {
+            if (deadEnemy == null) return;
             RoomFirstDungeonGenerator.Room room = deadEnemy.homeRoom;
-            if (room != null && IsRoomCleared(room))
+            if (room != null && currentDungeonData != null && currentDungeonData.isStage4FinalBoss &&
+                deadEnemy is BossGameMasterEnemy)
+            {
+                finalBossDying = deadEnemy;
+                if (finalBossDeathRoutine != null) StopCoroutine(finalBossDeathRoutine);
+                finalBossDeathRoutine = StartCoroutine(WaitForFinalBossDeath(room, deadEnemy));
+            }
+            if (room != null && !room.cleared && IsRoomCleared(room))
             {
                 room.cleared = true;
 
@@ -530,7 +599,7 @@ namespace Nytherion.GamePlay.Dungeon
 
                 if (room.type == RoomFirstDungeonGenerator.RoomType.Boss)
                 {
-                    _stageManager?.SpawnBossPortal(deadEnemy.transform.position);
+                    SpawnBossRoomRewards(room);
                     UnlockPortals();
                 }
                 else
@@ -538,7 +607,8 @@ namespace Nytherion.GamePlay.Dungeon
                     UnlockPortals();
                 }
 
-                SaveDungeonCheckpoint(room, playerObject != null ? playerObject.transform.position : room.center, true);
+                SaveDungeonCheckpoint(room, playerObject != null ? playerObject.transform.position : room.center,
+                    false, deferDiskSave: true);
             }
         }
 
@@ -547,6 +617,13 @@ namespace Nytherion.GamePlay.Dungeon
             PlayerEnteredRoom?.Invoke(newRoom, oldRoom);
             oldRoom?.DeactivateEnemies();
             newRoom.visited = true;
+            if (newRoom.type == RoomFirstDungeonGenerator.RoomType.Boss && !IsBossStage && !newRoom.cleared)
+            {
+                // Do not grant a free clear when the monster list is empty because of invalid spawn settings.
+                hasExitRoomEncounterStarted |= newRoom.enemies.Any(enemy => enemy != null && !enemy.isDead);
+                if (!hasExitRoomEncounterStarted)
+                    Debug.LogError("[Exit Room] No monsters were prepared for this non-boss stage. Check DungeonData.dungeonMonsters and the room's NavMesh.");
+            }
             newRoom?.ActivateEnemies();
 
             // 네잎클로버 전투 내 대쉬 초기화 횟수 리셋
@@ -559,7 +636,8 @@ namespace Nytherion.GamePlay.Dungeon
                 }
             }
 
-            if (newRoom.type == RoomFirstDungeonGenerator.RoomType.Boss && !hasBossSpawned)
+            if (newRoom.type == RoomFirstDungeonGenerator.RoomType.Boss && IsBossStage &&
+                !newRoom.cleared && !hasBossSpawned)
             {
                 if (!isBossIntroPlaying)
                 {
@@ -575,8 +653,46 @@ namespace Nytherion.GamePlay.Dungeon
             else
             {
                 UnlockPortals();
+                if (newRoom.type == RoomFirstDungeonGenerator.RoomType.Boss && newRoom.cleared)
+                    SpawnBossRoomRewards(newRoom);
                 SaveDungeonCheckpoint(newRoom, playerObject != null ? playerObject.transform.position : newRoom.center, true);
             }
+        }
+
+        private IEnumerator WaitForFinalBossDeath(RoomFirstDungeonGenerator.Room room, EnemyBase boss)
+        {
+            while (boss != null && boss.IsDeathPresentationPlaying) yield return null;
+            finalBossDeathRoutine = null;
+            finalBossDying = null;
+            if (currentDungeonData != null && currentDungeonData.isStage4FinalBoss &&
+                AllDungeonRooms != null && AllDungeonRooms.Contains(room)) SpawnBossRoomRewards(room);
+        }
+
+        private void SpawnBossRoomRewards(RoomFirstDungeonGenerator.Room room)
+        {
+            if (_stageManager == null || room == null || !room.cleared) return;
+            bool finalStage = currentDungeonData != null && currentDungeonData.isStage4FinalBoss;
+            if (finalStage && finalBossDying != null && finalBossDying.IsDeathPresentationPlaying) return;
+            _stageManager.SpawnBossPortal(room.center);
+            if (finalStage) return;
+            if (_stageManager.HasBossRewardChest) return;
+
+            var prefab = _stageManager.BossRewardChestPrefab;
+            var map = _saveLoadManager?.CurrentSaveData?.dungeonMapData;
+            if (prefab == null || map == null) return;
+
+            var roomPrefab = currentDungeonData != null ? currentDungeonData.bossRoomPrefab : null;
+            var marker = roomPrefab != null ? roomPrefab.GetComponentInChildren<BossRewardSpawnPoint>(true) : null;
+            if (marker == null)
+            {
+                Debug.LogError("[Boss Reward] Boss room prefab needs a BossRewardSpawnPoint.");
+                return;
+            }
+
+            // Read the prefab on every spawn, including checkpoint loads. Never rotate towards an entrance.
+            Vector2 offset = roomPrefab.transform.InverseTransformPoint(marker.transform.position);
+            Vector2 position = room.center + offset;
+            _stageManager.SpawnBossRewardChest(position, map, () => SaveDungeonRoomStates(true));
         }
 
         private IEnumerator PlayBossIntroAndSpawn(RoomFirstDungeonGenerator.Room bossRoom)
@@ -772,6 +888,7 @@ namespace Nytherion.GamePlay.Dungeon
 
         private EnemyBase SpawnBoss(RoomFirstDungeonGenerator.Room bossRoom)
         {
+            if (!IsBossStage || bossRoom == null || bossRoom.cleared) return null;
             DungeonData dungeonData = currentDungeonData;
             if (dungeonData.bossMonsterData == null)
             {

@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoInitializeOnAwake: 1
   pools:
-  - tag: Frog
+  - tag: Monster_Frog_Melee
     prefab: {fileID: 6406644339438500767, guid: 8d651861435092749ba2c150c8722f4b, type: 3}
     size: 50
   - tag: Player_SoulEater
@@ -97,29 +97,47 @@ MonoBehaviour:
   - tag: IcicleHitVFX
     prefab: {fileID: 8242796725191159463, guid: c499398c197697d42ada936fbdee7862, type: 3}
     size: 40
-  - tag: Knight
+  - tag: Monster_Knight_Melee
     prefab: {fileID: 280546291285116296, guid: cc17836ce7c3fe4439b01ca88e18e382, type: 3}
     size: 40
-  - tag: Tree_melee
+  - tag: Monster_Tree_Melee
     prefab: {fileID: 6670211975182853297, guid: c1c5505522bf1e540b1ca3ca6dd7d1f8, type: 3}
     size: 30
-  - tag: Bat_melee
+  - tag: Monster_Bat_Melee
     prefab: {fileID: 923678225021840792, guid: ae579fd3953b5194291d40830a558a97, type: 3}
     size: 30
-  - tag: Goblin
+  - tag: Monster_Goblin_Melee
     prefab: {fileID: 8336639199447205642, guid: 993fbc763c3623140954305b5aad2567, type: 3}
     size: 30
-  - tag: Tree_ranged
+  - tag: Monster_Tree_Ranged
     prefab: {fileID: 7794986365766312499, guid: c28a6963d72729f4c98e4be76014341a, type: 3}
     size: 30
-  - tag: Bat_ranged
+  - tag: Monster_Bat_Ranged
     prefab: {fileID: 4562823674490834522, guid: 9598dba6b8cd76e4893c64732476678f, type: 3}
     size: 30
-  - tag: Mushroom_ranged
+  - tag: Monster_Mushroom_Ranged
     prefab: {fileID: 8385926958590961589, guid: ca4e9f30d13dc344b8b32787457549f4, type: 3}
     size: 30
-  - tag: Bag_ranged
+  - tag: Monster_Bag_Ranged
     prefab: {fileID: 5986761678656965167, guid: 2c7fbadb91405c14baa8c7d7cd6ef01c, type: 3}
+    size: 30
+  - tag: Monster_Eel_Ranged
+    prefab: {fileID: 4829476083017162952, guid: 43e02ad50689c234ea94050be5044370, type: 3}
+    size: 30
+  - tag: Monster_SwordFish_Melee
+    prefab: {fileID: 8320145307183870161, guid: 679455005fab7cd479047c2e0cc1619f, type: 3}
+    size: 30
+  - tag: Monster_SharkSwordsman_Melee
+    prefab: {fileID: 6798631758711024959, guid: c5f45f6186df4494d9b06b3479832db4, type: 3}
+    size: 30
+  - tag: Monster_PoliceZombie_Hybrid
+    prefab: {fileID: 4496899931130043236, guid: b7f0986b581e3734b9557076b559c293, type: 3}
+    size: 30
+  - tag: Monster_ShooterZombie_Ranged
+    prefab: {fileID: 2972098849215482962, guid: 6b273ee7f70013b4d97d3ff190084bdf, type: 3}
+    size: 30
+  - tag: Monster_SwordsmanZombie_Melee
+    prefab: {fileID: 5335568880933385498, guid: 8b67ed653a222d046a3add72852a46b2, type: 3}
     size: 30
   - tag: Boss_Knight
     prefab: {fileID: 6005206889974843037, guid: 3c00dc98d379ccc4bb780d16110c8500, type: 3}

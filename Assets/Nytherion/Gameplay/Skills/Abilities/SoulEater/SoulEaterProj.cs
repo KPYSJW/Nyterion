@@ -1,6 +1,7 @@
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.GamePlay.Dungeon;
 using System;
 using UnityEngine;
 
@@ -74,6 +75,7 @@ public class SoulEaterProj : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!isInitialized || isImpact) return;
+        if (TilemapVisualizer.IsProjectilePassThroughWall(other)) return;
         if (other.CompareTag("Player") || other.CompareTag("Weapon"))
         {
             return;

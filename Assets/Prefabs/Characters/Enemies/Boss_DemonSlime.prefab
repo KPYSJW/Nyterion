@@ -164,8 +164,8 @@ MonoBehaviour:
   groundHitRadiusRatio: 0.5
   deathDissolveDuration: 0.5
   deathDissolvePixelSize: 5
-  slimeHealth: 10
-  demonHealth: 100
+  slimeHealth: 250
+  demonHealth: 750
   slimeController: {fileID: 9100000, guid: f26116c1cdd446f49439f68c6699618f, type: 2}
   demonController: {fileID: 9100000, guid: 737683693ef1419b856a3cd38e17a267, type: 2}
   slimeBodySize: {x: 0.65, y: 0.65}

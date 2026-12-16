@@ -5,6 +5,7 @@ using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Enemy;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.GamePlay.Items;
 
 
 using UnityEngine;
@@ -26,6 +27,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         public float CurrentHealth => currentHealth;
         public float MaxHealth { get; private set; }
         public bool isDead { get; private set; } = false;
+        public bool IsDeathPresentationPlaying { get; private set; }
         protected virtual bool HasUnlimitedHealth => false;
         protected virtual float InitialHealth => enemyData != null ? enemyData.maxHealth : 0f;
         protected virtual bool CanReceiveDamage => true;
@@ -126,6 +128,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             {
                 originalColor = spriteRenderer.color;
             }
+            Nytherion.GamePlay.Rendering.GroundDepthSorting.Attach(gameObject, spriteRenderer, groundBodyCollider);
 
             deathDissolve = GetComponent<EnemyDeathDissolve>();
             if (deathDissolve == null)
@@ -156,6 +159,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             MaxHealth = InitialHealth;
             currentHealth = MaxHealth;
             isDead = false;
+            IsDeathPresentationPlaying = false;
             homeRoom = null;
             gameObject.SetActive(true);
             deathDissolve?.ResetState(spriteRenderer);
@@ -276,6 +280,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (isDead) return;
 
             isDead = true;
+            IsDeathPresentationPlaying = true;
             DropItems();
 
             if (aiController != null)
@@ -305,17 +310,26 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 spriteRenderer.color = originalColor;
             }
 
+            PlayDeathPresentation(() =>
+            {
+                IsDeathPresentationPlaying = false;
+                ReturnToPool();
+            });
+        }
+
+        protected virtual void PlayDeathPresentation(System.Action onComplete)
+        {
             if (deathDissolve != null)
             {
                 deathDissolve.Play(
                     spriteRenderer,
                     deathDissolveDuration,
                     deathDissolvePixelSize,
-                    ReturnToPool);
+                    onComplete);
             }
             else
             {
-                ReturnToPool();
+                onComplete?.Invoke();
             }
         }
 
@@ -381,21 +395,23 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 return false;
             }
 
-            if (sharedHitFlashMaterial == null ||
-                sharedHitFlashMaterial.shader != flashShader)
-            {
-                sharedHitFlashMaterial = new Material(flashShader)
-                {
-                    name = "Shared Enemy Hit Flash",
-                    hideFlags = HideFlags.HideAndDontSave
-                };
-            }
-
             materialBeforeHitFlash = spriteRenderer.sharedMaterial;
             spriteRenderer.GetPropertyBlock(hitFlashProperties);
             flashColorBeforeHit = hitFlashProperties.GetColor(FlashColorId);
             flashAmountBeforeHit = hitFlashProperties.GetFloat(FlashAmountId);
-            spriteRenderer.sharedMaterial = sharedHitFlashMaterial;
+            // Compatible materials already support the flash property block. Keep their outline settings.
+            if (materialBeforeHitFlash == null || materialBeforeHitFlash.shader != flashShader)
+            {
+                if (sharedHitFlashMaterial == null || sharedHitFlashMaterial.shader != flashShader)
+                {
+                    sharedHitFlashMaterial = new Material(flashShader)
+                    {
+                        name = "Shared Enemy Hit Flash",
+                        hideFlags = HideFlags.HideAndDontSave
+                    };
+                }
+                spriteRenderer.sharedMaterial = sharedHitFlashMaterial;
+            }
             isHitFlashMaterialApplied = true;
             return true;
         }
@@ -427,11 +443,19 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void DropItems()
         {
-            if (enemyData != null && currencyDataManager != null && Random.value <= enemyData.dropChance)
+            if (enemyData == null || enemyData.dropChance <= 0f || enemyData.goldDropAmount <= 0 ||
+                (enemyData.dropChance < 1f && Random.value >= enemyData.dropChance)) return;
+            GameObject prefab = enemyData.goldDropPrefab;
+            if (prefab == null || prefab.GetComponent<ItemPickup>() == null)
             {
-                currencyDataManager.AddCurrency(Core.Enums.CurrencyType.Gold,10);
+                Debug.LogError($"[Enemy Drop] {enemyData.enemyName}: Assign a gold drop prefab with ItemPickup in EnemyData.", this);
+                return;
             }
 
+            DungeonManager dungeon = FindObjectOfType<DungeonManager>();
+            // Coins belong to the dungeon, so returning the dead enemy to its pool cannot remove them.
+            Transform parent = dungeon != null ? dungeon.transform : null;
+            ItemPickup.SpawnGold(prefab, GetFootPosition(), enemyData.goldDropAmount, parent, currencyDataManager);
         }
        /* private void OnCollisionEnter2D(Collision2D collision)
         {

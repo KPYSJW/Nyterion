@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9500000}
   m_Layer: 9
   m_Name: sealed_sarcophagus
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 16, y: 16}
+  m_Size: {x: 2.0022547, y: 2.0022547}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -120,26 +120,34 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.16970721}
+    oldSize: {x: 2.0022547, y: 2.0022547}
+    newSize: {x: 2.0022547, y: 2.0022547}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.45095829, y: 1.00405862}
-      - {x: -0.4464487, y: 1.16189402}
-      - {x: -0.39233371, y: 1.2746336}
-      - {x: -0.26155581, y: 1.40992108}
-      - {x: 0.26606539, y: 1.40992108}
-      - {x: 0.39233371, y: 1.2746336}
-      - {x: 0.45095829, y: 1.15287486}
-      - {x: 0.45095829, y: 0.2464487}
-      - {x: 0.40135287, y: 0.00293123}
-      - {x: 0.36076663, y: -0.15490417}
+    - - {x: -0.45095828, y: 1.0040586}
+      - {x: -0.4464487, y: 1.161894}
+      - {x: -0.39233372, y: 1.2746336}
+      - {x: -0.26155582, y: 1.409921}
+      - {x: 0.2660654, y: 1.409921}
+      - {x: 0.39233372, y: 1.2746336}
+      - {x: 0.45095828, y: 1.1528748}
+      - {x: 0.45095828, y: 0.2464487}
+      - {x: 0.40135288, y: 0.00293123}
+      - {x: 0.36076662, y: -0.15490417}
       - {x: 0.3156708, y: -0.19549042}
-      - {x: 0.29763247, y: -0.2}
-      - {x: -0.30665163, y: -0.2}
+      - {x: 0.29763246, y: -0.2}
+      - {x: -0.30665162, y: -0.2}
       - {x: -0.3156708, y: -0.19549042}
       - {x: -0.35625705, y: -0.15039459}
-      - {x: -0.40135287, y: -0.00608794}
-      - {x: -0.45095829, y: 0.25095829}
+      - {x: -0.40135288, y: -0.00608794}
+      - {x: -0.45095828, y: 0.2509583}
   m_UseDelaunayMesh: 0
 --- !u!114 &-5304944184601733769
 MonoBehaviour:
