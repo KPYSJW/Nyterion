@@ -86,6 +86,11 @@ namespace Nytherion.Editor
             {
                 case "skill_rift": return "균열 마법 책";
                 case "skill_holy_sword": return "신성검 마법 책";
+                case "skill_healing_spring": return "치유의 샘 마법 책";
+                case "skill_armor_break": return "방어 파괴 마법 책";
+                case "skill_rapier_flurry": return "연속 찌르기 마법 책";
+                case "skill_tidal_wave": return "해일 마법 책";
+                case "skill_water_prison": return "물감옥 마법 책";
                 case "skill_shield_bash": return "실드 배쉬 마법 책";
                 case "skill_blackhole": return "블랙홀 마법 책";
                 case "skill_bubble_shield": return "비눗방울";
@@ -106,6 +111,26 @@ namespace Nytherion.Editor
         {
             switch (skill.skillID)
             {
+                case "skill_healing_spring":
+                    korean = "위에 서 있으면 체력을 회복하는 치유의 샘 스킬을 얻는다.";
+                    english = "Grants Healing Spring, which restores health while you stand in it.";
+                    return;
+                case "skill_armor_break":
+                    korean = "적이 받는 피해를 증가시키는 방어 파괴 스킬을 얻는다.";
+                    english = "Grants Armor Break, which increases the damage an enemy takes.";
+                    return;
+                case "skill_rapier_flurry":
+                    korean = "전방의 적을 연속으로 찌르는 스킬을 얻는다.";
+                    english = "Grants Rapier Flurry, which repeatedly thrusts at enemies ahead.";
+                    return;
+                case "skill_tidal_wave":
+                    korean = "파도로 적을 공격하는 해일 스킬을 얻는다.";
+                    english = "Grants Tidal Wave, which strikes enemies with waves.";
+                    return;
+                case "skill_water_prison":
+                    korean = "주변 적을 가두는 물감옥 스킬을 얻는다.";
+                    english = "Grants Water Prison, which traps nearby enemies in water spheres.";
+                    return;
                 case "skill_shield_bash":
                     korean = "실드를 앞세워 적을 밀쳐내고 피해를 주는 돌진 스킬을 얻는다.";
                     english = "Grants a shield bash skill that charges forward, pushing and damaging enemies.";

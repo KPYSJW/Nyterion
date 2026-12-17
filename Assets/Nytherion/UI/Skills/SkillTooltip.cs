@@ -1,6 +1,8 @@
 using Nytherion.Core.Utils;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Skill;
+using Nytherion.GamePlay.Characters.Player;
+using Nytherion.GamePlay.Skills;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -124,6 +126,36 @@ namespace Nytherion.UI.Skill
                     divineSword.GetDamage(level) * damageMultiplier, divineSword.impactRadius, divineSword.duration,
                     divineSword.strikeInterval, divineSword.GetTargetCount(player != null && player.currentPlayerData != null
                         ? player.currentPlayerData.extraProjectiles : 0f), cooldown);
+            if (currentSkill is ArmorBreakSkillData armorBreak)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.armor_break_stats",
+                    "기본 피해  {0}\n받는 피해 증가  {1}%\n지속시간  {2}초\n사거리  {3}\n쿨타임  {4}초",
+                    "Base damage  {0}\nDamage taken  +{1}%\nDuration  {2}s\nRange  {3}\nCooldown  {4}s",
+                    armorBreak.GetDamage(level) * damageMultiplier, armorBreak.damageTakenBonus * 100f,
+                    armorBreak.duration, armorBreak.range, cooldown);
+            if (currentSkill is RapierFlurrySkillData flurry)
+            {
+                var skills = player != null ? player.GetComponent<PlayerSkillManager>() : null;
+                bool enhanced = flurry.IsEnhanced(level, skills != null ? skills.DebugRapierEnhanced : null);
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.rapier_flurry_stats",
+                    "타격당 피해  {0}\n최대 타격 수  {1}회\n쿨타임  {2}초",
+                    "Damage per hit  {0}\nMax hits  {1}\nCooldown  {2}s",
+                    flurry.GetDamage(level) * damageMultiplier, RapierFlurrySkill.GetHitCount(enhanced), cooldown);
+            }
+            if (currentSkill is TidalWaveSkillData wave)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.tidal_wave_stats",
+                    "파도당 피해  {0}\n파도 수  {1}개\n쿨타임  {2}초",
+                    "Damage per wave  {0}\nWaves  {1}\nCooldown  {2}s",
+                    wave.damage * damageMultiplier, wave.GetWaveCount(level), cooldown);
+            if (currentSkill is HealingSpringSkillData spring)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.healing_spring_rate",
+                    "초당 회복량  {0}\n지속시간  {1}초\n쿨타임  {2}초",
+                    "Healing per second  {0}\nDuration  {1}s\nCooldown  {2}s",
+                    spring.GetHealingPerSecond(level), spring.duration, cooldown);
+            if (currentSkill is WaterPrisonSkillData prison)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.water_prison_stats",
+                    "감금 시간  {0}초\n범위  {1}\n쿨타임  {2}초",
+                    "Duration  {0}s\nRange  {1}\nCooldown  {2}s",
+                    WaterPrisonSkillData.Duration, prison.range, cooldown);
             if (currentSkill is ShadowBindSkillData shadowBind)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.shadow_bind_stats",
                     "속박 시간  {0}초\n범위  {1}\n쿨타임  {2}초",

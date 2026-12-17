@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d44898830693483b908a566e24acb928, type: 3}
+  m_Name: HealingSpring_Skill
+  m_EditorClassIdentifier:
+  skillID: skill_healing_spring
+  isDisabled: 0
+  skillType: 33
+  skillName: "치유의 샘"
+  description: "샘 위에 서 있으면 주기적으로 체력을 회복합니다."
+  skillLevel: 1
+  exp: 0
+  coolDown: 20
+  manaCost: 20
+  damage: 0
+  range: 0.875
+  icon: {fileID: 100000001, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  buffIcon: {fileID: 0}
+  skillPrefab: {fileID: 173267292811277316, guid: 45992778de804ee68a66f0b23acb8fbd, type: 3}
+  duration: 8
+  healingPaddingPixels: 3
+  extraBottomPaddingPixels: 3
+  playerCheckRadius: 0.2
+  baseHealingPerSecond: 3
+  healingPerLevel: 1
+  frames:
+  - {fileID: 100000001, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000002, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000003, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000004, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000005, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000006, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000007, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000008, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000009, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000010, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000011, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000012, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000013, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000014, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000015, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  - {fileID: 100000016, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
+  framesPerSecond: 12
+  healingFrames:
+  - {fileID: 110000001, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000002, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000003, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000004, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000005, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000006, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000007, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000008, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000009, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000010, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000011, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000012, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000013, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000014, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000015, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000016, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000017, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000018, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000019, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000020, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000021, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000022, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000023, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  - {fileID: 110000024, guid: e3dda55b808d4393a81dc1596b4c27e1, type: 3}
+  healingFramesPerSecond: 24

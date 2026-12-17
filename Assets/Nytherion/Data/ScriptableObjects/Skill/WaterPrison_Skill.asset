@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2e1b458c7c4c70a8c825dddc726d4a, type: 3}
+  m_Name: WaterPrison_Skill
+  m_EditorClassIdentifier:
+  skillID: skill_water_prison
+  isDisabled: 0
+  skillType: 31
+  skillName: "물감옥"
+  description: "주변 적들을 물감옥에 가둡니다."
+  skillLevel: 1
+  exp: 0
+  coolDown: 60
+  manaCost: 20
+  damage: 0
+  range: 6
+  icon: {fileID: 165164967, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  buffIcon: {fileID: 0}
+  skillPrefab: {fileID: 173267292811277316, guid: 2f0f6b52da0846c8a644d9834e7b8d5e, type: 3}
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4104
+  frames:
+  - {fileID: 165164967, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 92007682, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 196749265, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 9783162, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 217969503, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 37129934, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 82048037, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  - {fileID: 120627261, guid: 1c0f73ee197141aba8e99b0fe955efc9, type: 3}
+  burstFrames:
+  - {fileID: 140571915, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  - {fileID: 224697887, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  - {fileID: 47906155, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  - {fileID: 147879106, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  - {fileID: 36915465, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  - {fileID: 135540019, guid: 21f60784eab14515aa07d9f63871a46d, type: 3}
+  burstFramesPerSecond: 18
+  liftHeight: 0.3

@@ -440,6 +440,10 @@ namespace Nytherion.GamePlay.Combat
                 {
                     multiplier *= curse.DamageMultiplier;
                 }
+                else if (activeEffects[i] is ArmorBreakEffect armorBreak)
+                {
+                    multiplier *= armorBreak.DamageMultiplier;
+                }
             }
             return multiplier;
         }

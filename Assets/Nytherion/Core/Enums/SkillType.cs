@@ -32,6 +32,11 @@ namespace Nytherion.Core.Enums
         Rift,
         ShadowBind,
         HolySword,
-        ShieldBash
+        ShieldBash,
+        WaterPrison,
+        TidalWave,
+        HealingSpring,
+        RapierFlurry,
+        ArmorBreak
     }
 }

@@ -117,6 +117,11 @@ namespace Nytherion.Editor.Localization
             new Dictionary<string, (string, string)>
             {
                 ["skill_shadow_bind"] = ("어둠의 속박", "Shadow Bind"),
+                ["skill_healing_spring"] = ("치유의 샘", "Healing Spring"),
+                ["skill_armor_break"] = ("방어 파괴", "Armor Break"),
+                ["skill_rapier_flurry"] = ("연속 찌르기", "Rapier Flurry"),
+                ["skill_tidal_wave"] = ("해일", "Tidal Wave"),
+                ["skill_water_prison"] = ("물감옥", "Water Prison"),
                 ["skill_shield_bash"] = ("실드 배쉬", "Shield Bash"),
                 ["skill_holy_sword"] = ("신성검", "Divine Sword"),
                 ["skill_bubble_shield"] = ("비눗방울", "Bubble Shield"),
@@ -141,6 +146,11 @@ namespace Nytherion.Editor.Localization
             new Dictionary<string, string>
             {
                 ["skill_shadow_bind"] = "주변의 어둠 상태인 적들을 속박합니다.",
+                ["skill_healing_spring"] = "샘 위에 서 있으면 주기적으로 체력을 회복합니다.",
+                ["skill_armor_break"] = "적의 방어를 무너뜨려 받는 피해를 증가시킵니다.",
+                ["skill_rapier_flurry"] = "전방 부채꼴 범위의 적을 연속으로 찌릅니다.",
+                ["skill_tidal_wave"] = "가까운 적에게 파도를 일으켜 피해를 줍니다.",
+                ["skill_water_prison"] = "주변 적들을 물감옥에 가둡니다.",
                 ["skill_shield_bash"] = "실드를 앞세워 돌진하며 적을 밀쳐내고 피해를 줍니다.",
                 ["skill_holy_sword"] = "일정 시간 동안 화면 안의 적에게 주기적으로 성검을 떨어뜨립니다.",
                 ["skill_poison_drop"] = "독방울을 떨어뜨려 범위 안의 적에게 피해와 독 효과를 부여합니다.",
@@ -164,6 +174,11 @@ namespace Nytherion.Editor.Localization
             new Dictionary<string, string>
             {
                 ["skill_shadow_bind"] = "Bind nearby enemies affected by Darkness.",
+                ["skill_healing_spring"] = "Periodically restore health while standing in the spring.",
+                ["skill_armor_break"] = "Break an enemy’s defenses to increase the damage it takes.",
+                ["skill_rapier_flurry"] = "Repeatedly thrust at enemies in a cone ahead.",
+                ["skill_tidal_wave"] = "Strike the nearest enemy with waves.",
+                ["skill_water_prison"] = "Trap nearby enemies in water spheres.",
                 ["skill_shield_bash"] = "Charge forward with a shield, pushing and damaging enemies.",
                 ["skill_holy_sword"] = "Periodically drop holy swords on enemies in camera view for a duration.",
                 ["skill_poison_drop"] = "Drops a poison glob that damages and poisons enemies in an area.",

@@ -90,6 +90,8 @@ namespace Nytherion.GamePlay.Characters.Player
         public float DebugCooldownReduction { get; private set; }
         public bool DebugFireballHoming { get; private set; }
         public bool DebugIceShotHoming { get; private set; }
+        // null이면 실제 스킬 레벨을 따릅니다. 테스트 상태는 저장하지 않습니다.
+        public bool? DebugRapierEnhanced { get; set; }
         public bool DebugThunderboltHoming { get; private set; }
         public float DebugFireballHomingTurnSpeed { get; private set; } = 180f;
         public float DebugFireballHomingStraightTime { get; private set; } = 0f;

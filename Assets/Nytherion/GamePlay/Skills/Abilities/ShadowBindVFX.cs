@@ -79,7 +79,7 @@ namespace Nytherion.GamePlay.Skills
         {
             if (body != null && target != null && !target.isDead && target.gameObject.activeInHierarchy && body.sprite != null)
             {
-                Bounds bounds = GetVisibleBodyBounds(body);
+                Bounds bounds = HolyVisibleSpriteBounds.GetWorldBounds(body);
                 lastPosition = new Vector3(bounds.center.x, bounds.min.y, body.transform.position.z);
                 // 가로·세로 중 더 큰 배율로 몸체를 감싸며 메인·바닥 이미지 비율은 유지합니다.
                 bodyScale = Mathf.Max(bounds.size.x / Mathf.Max(0.01f, data.nativeVisualSize.x),
@@ -108,20 +108,6 @@ namespace Nytherion.GamePlay.Skills
                 groundVisual.sortingOrder = bodySortingOrder - 1;
                 groundVisual.enabled = inFront && data.groundSprite != null;
             }
-        }
-
-        private static Bounds GetVisibleBodyBounds(SpriteRenderer source)
-        {
-            Bounds local = HolyVisibleSpriteBounds.GetLocalBounds(source.sprite);
-            Vector3 center = local.center;
-            if (source.flipX) center.x = -center.x;
-            if (source.flipY) center.y = -center.y;
-            Bounds world = new Bounds(source.transform.TransformPoint(center), Vector3.zero);
-            for (int i = 0; i < 4; i++)
-                world.Encapsulate(source.transform.TransformPoint(center + new Vector3(
-                    (i % 2 == 0 ? -1f : 1f) * local.extents.x,
-                    (i < 2 ? -1f : 1f) * local.extents.y, 0f)));
-            return world;
         }
 
         private static float SafeScale(float value) => Mathf.Abs(value) < 0.001f ? 0.001f : value;
