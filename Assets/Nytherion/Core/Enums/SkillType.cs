@@ -37,6 +37,7 @@ namespace Nytherion.Core.Enums
         TidalWave,
         HealingSpring,
         RapierFlurry,
-        ArmorBreak
+        ArmorBreak,
+        CrossSlash
     }
 }

@@ -1,4 +1,5 @@
 using Nytherion.GamePlay.Combat;
+using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.Core.Managers;
 using UnityEngine;
 using Nytherion.Data.ScriptableObjects.Weapons;
@@ -30,6 +31,9 @@ namespace Nytherion.GamePlay.Characters.Player
         [SerializeField] private float aimAngleLimit = 45f; // 중심각 기준 좌우 45도 (합 90도 부채꼴)
 
         public WeaponBase currentWeapon;
+        private AimOutline aimOutline;
+        private Vector2 FireDirection => currentWeapon is CrimsonLotusWeapon laser
+            ? laser.CurrentFireDirection : (Vector2)weaponPoint.right;
         public Vector2 LastAttackDirection { get; private set; } = Vector2.right;
 
         public event System.Action<WeaponBase> OnWeaponEquipped;
@@ -120,6 +124,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void Awake()
         {
+            aimOutline = new AimOutline();
             playerManager = GetComponent<PlayerManager>();
             playerController = GetComponent<PlayerController>();
             playerSpriteRenderer = GetComponent<SpriteRenderer>();
@@ -345,9 +350,26 @@ namespace Nytherion.GamePlay.Characters.Player
             }
         }
 
+        private Vector2 AimDirection => isGenericChargeReleased ? genericChargeDirection : FireDirection;
+
+        public EnemyBase GetAimedEnemy()
+        {
+            if (aimOutline == null || weaponPoint == null || currentWeapon == null ||
+                !currentWeapon.isActiveAndEnabled || Time.timeScale == 0f) return null;
+            return aimOutline.FindTarget(currentWeapon, AimDirection);
+        }
+
         private void LateUpdate()
         {
             UpdateWeaponSortingOrder();
+            if (inputManager == null || weaponPoint == null || currentWeapon == null ||
+                !currentWeapon.isActiveAndEnabled || Time.timeScale == 0f)
+            {
+                aimOutline.Hide();
+                return;
+            }
+
+            aimOutline.Update(currentWeapon, AimDirection);
         }
 
         private void UpdateWeaponSortingOrder()
@@ -461,9 +483,7 @@ namespace Nytherion.GamePlay.Characters.Player
             {
                 playerController?.NotifyCombatActivity();
                 currentWeapon.ResetGenericChargeMultiplier();
-                Vector2 fireDirection = currentWeapon is CrimsonLotusWeapon laserWeapon
-                    ? laserWeapon.CurrentFireDirection
-                    : (Vector2)weaponPoint.right;
+                Vector2 fireDirection = FireDirection;
                 Vector2 mouseScreenPos = inputManager.MousePosition;
                 Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 0f));
                 targetWorldPos.z = 0f;
@@ -530,8 +550,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
             // Update 사이에 버튼을 놓아도 실제 누른 시간으로 일반/차징을 구분합니다.
             UpdateGenericChargeProgress(Time.time - genericChargePressStartedAt);
-            genericChargeDirection = currentWeapon is CrimsonLotusWeapon laserWeapon
-                ? laserWeapon.CurrentFireDirection : (Vector2)weaponPoint.right;
+            genericChargeDirection = FireDirection;
             Vector2 mouseScreenPos = inputManager.MousePosition;
             genericChargeTarget = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 0f));
             genericChargeTarget.z = 0f;
@@ -635,9 +654,15 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void OnDisable()
         {
+            aimOutline?.Hide();
             isAttackHeld = false;
             CancelGenericCharge();
             UnsubscribeAttackInput();
+        }
+
+        private void OnDestroy()
+        {
+            aimOutline?.Dispose();
         }
     }
 }

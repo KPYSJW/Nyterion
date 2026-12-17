@@ -126,6 +126,11 @@ namespace Nytherion.UI.Skill
                     divineSword.GetDamage(level) * damageMultiplier, divineSword.impactRadius, divineSword.duration,
                     divineSword.strikeInterval, divineSword.GetTargetCount(player != null && player.currentPlayerData != null
                         ? player.currentPlayerData.extraProjectiles : 0f), cooldown);
+            if (currentSkill is CrossSlashSkillData slash)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.cross_slash_stats",
+                    "타격당 피해  {0}\n타격 수  2회\n쿨타임  {1}초",
+                    "Damage per hit  {0}\nHits  2\nCooldown  {1}s",
+                    slash.GetDamage(level) * damageMultiplier, cooldown);
             if (currentSkill is ArmorBreakSkillData armorBreak)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.armor_break_stats",
                     "기본 피해  {0}\n받는 피해 증가  {1}%\n지속시간  {2}초\n사거리  {3}\n쿨타임  {4}초",
