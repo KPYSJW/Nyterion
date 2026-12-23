@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Fulmen
   koreanName: "\uD480\uBA58"
-  description_KR: "\uACF5\uACA9 \uC2DC \uBC88\uAC1C \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD558\uB294
-    \uC18C\uD658\uBB3C \uC0DD\uC131"
-  description_EN: Summons a companion that fires lightning projectiles when you attack.
+  description_KR: "공격 후 3초 동안 적 사이로 전이되는 번개를 발사하는 소환물 생성"
+  description_EN: Summons a companion that fires chain lightning for 3 seconds after each attack you make.
   Image: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
   rarity: 3
   level: 1
@@ -60,6 +59,7 @@ MonoBehaviour:
     - rid: 7025403621137746615
       type: {class: FulmenRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
+        lightningEffectPrefab: {fileID: 6856125335028078497, guid: 49e4afd1439a0e148a3ec68f9931dc41, type: 3}
         companionSprite: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
         localOffset: {x: 0.35, y: 0.3, z: 0}
         companionScale: {x: 0.32, y: 0.32, z: 0.32}

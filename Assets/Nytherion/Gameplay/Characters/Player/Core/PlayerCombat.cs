@@ -356,7 +356,23 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             if (aimOutline == null || weaponPoint == null || currentWeapon == null ||
                 !currentWeapon.isActiveAndEnabled || Time.timeScale == 0f) return null;
+            var data = currentWeapon.weaponData;
+            if (data != null && data.usePlayerCircleSpawn && data.hasHomingProjectiles)
+            {
+                if (inputManager == null || Camera.main == null) return null;
+                Vector3 cursor = isGenericChargeReleased ? genericChargeTarget :
+                    Camera.main.ScreenToWorldPoint(inputManager.MousePosition);
+                Collider2D hit = GetAimedHomingTarget(cursor);
+                return hit != null ? hit.GetComponentInParent<EnemyBase>() : null;
+            }
             return aimOutline.FindTarget(currentWeapon, AimDirection);
+        }
+
+        internal Collider2D GetAimedHomingTarget(Vector2 cursor)
+        {
+            // 고정 자세 무기는 총구 회전 대신 실제 마우스 위치로 조준합니다.
+            Vector2 origin = transform.position;
+            return aimOutline?.FindBody(origin, cursor - origin, Mathf.Infinity, cursor);
         }
 
         private void LateUpdate()
@@ -369,7 +385,7 @@ namespace Nytherion.GamePlay.Characters.Player
                 return;
             }
 
-            aimOutline.Update(currentWeapon, AimDirection);
+            aimOutline.Update(GetAimedEnemy());
         }
 
         private void UpdateWeaponSortingOrder()

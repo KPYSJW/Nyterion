@@ -41,7 +41,7 @@ namespace Nytherion.GamePlay.Combat
         }
 
         public static void PlayHitEffect(GameObject effectPrefab, Vector3 position, float chargePercent = 0f, Vector3? direction = null,
-            bool alignToDirection = false, Transform contactTarget = null)
+            bool alignToDirection = false, Transform contactTarget = null, float? fixedScale = null)
         {
             if (effectPrefab == null) return;
 
@@ -49,7 +49,7 @@ namespace Nytherion.GamePlay.Combat
             // 최대 차징(chargePercent=1) 시 1.0 ~ 1.4
             float minScale = Mathf.Lerp(0.6f, 1.0f, chargePercent);
             float maxScale = Mathf.Lerp(1.0f, 1.4f, chargePercent);
-            float randomScale = Random.Range(minScale, maxScale);
+            float randomScale = fixedScale ?? Random.Range(minScale, maxScale);
             
             Quaternion targetRotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
             if (alignToDirection && direction.HasValue && ((Vector2)direction.Value).sqrMagnitude > 0.000001f)

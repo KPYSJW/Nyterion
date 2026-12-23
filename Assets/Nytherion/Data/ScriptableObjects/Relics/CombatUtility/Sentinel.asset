@@ -10,13 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
-  m_Name: CatEyes
+  m_Name: Sentinel
   m_EditorClassIdentifier: 
-  relicName: CatEyes
-  koreanName: "\uACE0\uC591\uC774 \uB208"
-  description_KR: "\uACF5\uACA9 \uC2DC \uC77C\uBC18 \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD558\uB294
-    \uC18C\uD658\uBB3C \uC0DD\uC131"
-  description_EN: Summons a companion that fires normal projectiles when you attack.
+  relicName: Sentinel
+  koreanName: 감시자
+  englishName: Sentinel
+  description_KR: "\uACF5\uACA9 \uD6C4 3\uCD08 \uB3D9\uC548 \uACE0\uC18D \uC9C1\uC120
+    \uD22C\uC0AC\uCCB4\uB97C \uC5F0\uC0AC\uD558\uB294 \uC18C\uD658\uBB3C \uC0DD\uC131"
+  description_EN: Summons a companion that rapidly fires straight shots for 3 seconds
+    after each attack you make.
   Image: {fileID: 21300000, guid: daffafd6edf9be14b84d6519c9e85831, type: 3}
   rarity: 3
   level: 1
@@ -58,7 +60,7 @@ MonoBehaviour:
     - rid: -2
       type: {class: , ns: , asm: }
     - rid: 4130249087503114321
-      type: {class: CatEyesRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      type: {class: SentinelRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         companionSprite: {fileID: 21300000, guid: daffafd6edf9be14b84d6519c9e85831, type: 3}
         localOffset: {x: 0.35, y: 0.3, z: 0}

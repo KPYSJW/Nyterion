@@ -136,6 +136,7 @@ namespace Nytherion.UI.Controllers
             else
             {
                 relicGridUI?.CancelActiveDrag();
+                relicGridUI?.CloseStorageFilter();
                 relicGridUI?.CloseDismantle();
                 inputManager.EnableMovement();
             }

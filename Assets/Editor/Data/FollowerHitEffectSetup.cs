@@ -40,10 +40,10 @@ namespace Nytherion.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
 
-            foreach (string name in new[] { "CatEye", "Venenus", "Glacia", "Malleus", "Daemon", "Lumen", "Ignis", "Fulmen" })
+            foreach (string name in new[] { "Sentinel", "Venenus", "Glacia", "Malleus", "Daemon", "Lumen", "Ignis", "Fulmen" })
             {
-                string projectile = Combat + "Proj/" + (name == "CatEye" ? "CatEyes" : name) + "Proj.prefab";
-                bool directional = name == "CatEye" || name == "Venenus";
+                string projectile = Combat + "Proj/" + name + "Proj.prefab";
+                bool directional = name == "Sentinel" || name == "Venenus";
                 string sheet = Art + name + "_Hit.png";
                 AssetDatabase.ImportAsset(sheet, ImportAssetOptions.ForceSynchronousImport);
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(sheet);
@@ -134,7 +134,9 @@ namespace Nytherion.Editor
                 if (!exists) SceneManager.MoveGameObjectToScene(root, preview);
                 if (!root.TryGetComponent(out SpriteRenderer renderer)) renderer = root.AddComponent<SpriteRenderer>();
                 renderer.sortingOrder = WeaponVFXHelper.HitEffectSortingOrder;
-                renderer.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+                renderer.sharedMaterial = name == "Fulmen" || name == "Lumen"
+                    ? AssetDatabase.LoadAssetAtPath<Material>(Art + name + "Palette.mat")
+                    : AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
                 if (!root.TryGetComponent(out Animator animator)) animator = root.AddComponent<Animator>();
                 animator.runtimeAnimatorController = controller;
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;

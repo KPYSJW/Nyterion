@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7065046155421467281}
   - component: {fileID: 93852580006628874}
   m_Layer: 0
-  m_Name: CatEyesProj
+  m_Name: SentinelProj
   m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -109,7 +109,7 @@ MonoBehaviour:
   playHitEffectOnWall: 0
   alignHitEffectToIncomingDirection: 1
   isChainDamage: 0
-  poolTag: CatEyesProj
+  poolTag: SentinelProj
 --- !u!50 &7065046155421467279
 Rigidbody2D:
   serializedVersion: 4
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 918a39a27d46bf049bfec2c3abd1d51a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  poolTag: CatEyesProj
+  poolTag: SentinelProj
   returnDelay: 1.5
 --- !u!114 &93852580006628874
 MonoBehaviour:

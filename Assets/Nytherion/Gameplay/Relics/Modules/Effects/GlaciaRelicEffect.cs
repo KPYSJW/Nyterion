@@ -5,12 +5,11 @@ using Nytherion.Core.Utils;
 
 namespace Nytherion.Gameplay.Relics.Modules
 {
-    /// <summary>
-    /// 글레이시아 전용 설정입니다. 플레이어가 공격하면 얼음 투사체를 발사합니다.
-    /// </summary>
+    /// <summary>전투 중 부채꼴로 얼음 파편을 발사합니다.</summary>
     [Serializable, RelicDisplayName("글레이시아 소환물 공격")]
     public sealed class GlaciaRelicEffect : FollowerAttackRelicEffectBase
     {
+        internal override FollowerAttackPattern Pattern => FollowerAttackPattern.Fan;
         protected override string CompanionObjectName => "Glacia Companion";
 
         protected override void AddProjectileTraits(List<EquipmentTrait> traits)

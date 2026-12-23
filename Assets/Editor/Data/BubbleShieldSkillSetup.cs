@@ -250,9 +250,9 @@ namespace Nytherion.Editor
             {
                 relic = ScriptableObject.CreateInstance<RelicData>();
                 relic.relicName = "Relic of Bubble Shield";
-                relic.koreanName = "비눗방울";
+                relic.koreanName = RelicDescriptionSetup.GetSkillRelicName(data);
                 RelicDescriptionSetup.GetSkillDescriptions(data, out relic.description_KR, out relic.description_EN);
-                relic.Image = data.icon;
+                relic.Image = Require<Sprite>("Assets/Nytherion/Art/Relics/Sprites/SkillRelicS/Relic_BubbleShield.png");
                 relic.rarity = Rarity.Rare;
                 relic.effectModules = new List<RelicEffectModule>
                 { new RelicEffectModule { effects = new List<RelicEffectBase> { new GrantSkillEffect { skillData = data } } } };
@@ -271,7 +271,8 @@ namespace Nytherion.Editor
             SetTranslation(LocalizationTables.UI, "ui.skill_tooltip.bubble_shield_stats",
                 "실드량  {0}\n지속시간  {1}초\n쿨타임  {2}초", "Shield  {0}\nDuration  {1}s\nCooldown  {2}s", true);
             const string relicName = "Relic of Bubble Shield";
-            SetTranslation(LocalizationTables.Relics, LocalizationKeys.RelicName(relicName), "버블 실드 각인", "Bubble Shield Inscription");
+            SetTranslation(LocalizationTables.Relics, LocalizationKeys.RelicName(relicName),
+                RelicDescriptionSetup.GetSkillRelicName(data), "Bubble Shield Inscription");
             SetTranslation(LocalizationTables.Relics, LocalizationKeys.RelicDescription(relicName),
                 "피해를 흡수하는 버블 실드 스킬 획득", "Grants a bubble shield skill that absorbs damage.");
         }

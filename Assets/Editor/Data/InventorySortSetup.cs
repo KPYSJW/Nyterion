@@ -27,7 +27,7 @@ namespace Nytherion.Editor
     public static class InventorySortSetup
     {
         private const string Output = "output/inventory-sort";
-        private const string SpritePath = "Assets/Nytherion/Art/UI/Inventory/SortButton.png";
+        private const string SpritePath = "Assets/Nytherion/Art/UI/Inventory/InventorySortButton.png";
         private const string PendingPlay = "Nytherion.InventorySort.VerifyPlay";
         private static readonly string[] ScenePaths = { "Assets/Scenes/GameScene.unity" };
         private static double playReadyAt;
@@ -108,7 +108,6 @@ namespace Nytherion.Editor
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
-            importer.spritePixelsPerUnit = 100f;
             importer.SaveAndReimport();
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);
             Require(sprite != null, "정렬 버튼 스프라이트");

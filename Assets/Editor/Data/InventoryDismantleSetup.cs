@@ -28,6 +28,7 @@ namespace Nytherion.Editor
     public static class InventoryDismantleSetup
     {
         private const string Output = "output/inventory-dismantle";
+        private const string SalvageSpritePath = "Assets/Nytherion/Art/UI/Inventory/InventorySalvageButton.png";
         private const string RoundedSpritePath = "Assets/Nytherion/Art/UI/Inventory/DismantleScrollRounded.png";
         private static double playReadyAt;
         static InventoryDismantleSetup()
@@ -308,8 +309,7 @@ namespace Nytherion.Editor
                 RectTransform dismantleRect = (RectTransform)dismantle.transform;
                 Image sortImage = sort.GetComponent<Image>();
                 Image dismantleImage = dismantle.GetComponent<Image>();
-                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
-                    "Assets/Nytherion/Art/UI/Inventory/SalvageButton.png");
+                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SalvageSpritePath);
                 Require(sortImage.sprite != null && sprite != null && sprite.rect.size == sortImage.sprite.rect.size,
                     "정렬·분해 스프라이트의 원본 크기 일치");
                 Require(sortRect.parent == dismantleRect.parent, "버튼의 부모 배율 일치");
@@ -746,7 +746,12 @@ namespace Nytherion.Editor
             panel.Find("Scroll/Viewport/EmptyHint").GetComponent<TMP_Text>().color = new Color(0.46f, 0.34f, 0.25f);
             foreach (string name in new[] { "DismantleButton", "ResetButton" })
                 panel.Find(name).GetComponent<Image>().color = new Color(0.45f, 0.31f, 0.2f);
-            refs.InventoryDismantleButton.GetComponent<Image>().color = new Color(0.45f, 0.31f, 0.2f);
+            Image toggleImage = refs.InventoryDismantleButton.GetComponent<Image>();
+            toggleImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SalvageSpritePath);
+            Require(toggleImage.sprite != null, "분해 버튼 스프라이트");
+            toggleImage.color = Color.white;
+            toggleImage.preserveAspect = true;
+            toggleImage.transform.Find("Label")?.gameObject.SetActive(false);
             (refs.InventoryDismantleButton.transform as RectTransform).anchoredPosition = new Vector2(-126f, -28f);
         }
 

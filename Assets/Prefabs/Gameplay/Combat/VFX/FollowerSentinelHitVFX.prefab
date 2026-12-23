@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 695132762578929673}
   - component: {fileID: 5311085080987462318}
   m_Layer: 0
-  m_Name: FollowerCatEyeHitVFX
+  m_Name: FollowerSentinelHitVFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed1fca1ac4de4496bc478b0ccfe3ae11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  poolTag: FollowerCatEyeHitVFX
+  poolTag: FollowerSentinelHitVFX
   animationStates: []
   useUprightTravelDirection: 1
   additionalContactInsetPixels: 0

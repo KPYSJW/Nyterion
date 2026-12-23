@@ -16,11 +16,11 @@ namespace Nytherion.Editor
         [MenuItem("Nytherion/동반 유물 발사 효과 설정")]
         public static void Apply()
         {
-            foreach (string name in new[] { "CatEye", "Venenus", "Glacia", "Malleus", "Daemon", "Lumen", "Ignis", "Fulmen" })
+            foreach (string name in new[] { "Sentinel", "Venenus", "Glacia", "Malleus", "Daemon", "Lumen", "Ignis", "Fulmen" })
             {
-                string path = Prefabs + (name == "CatEye" ? "CatEyes" : name) + "Proj.prefab";
+                string path = Prefabs + name + "Proj.prefab";
                 Sprite[] cast = Slice(name + "_Cast", 10, 24, out _);
-                int count = name == "CatEye" || name == "Venenus" ? 16 : name == "Glacia" ? 20 : 32;
+                int count = name == "Sentinel" || name == "Venenus" ? 16 : name == "Glacia" ? 20 : 32;
                 int pivot = count == 16 ? 16 : name == "Glacia" ? 96 : name == "Malleus" ? 116 : 80;
                 Sprite[] flight = Slice(name + "_Flight", count, pivot, out Sprite[] launch);
 
@@ -132,7 +132,7 @@ namespace Nytherion.Editor
             return sheet switch
             {
                 "Daemon_Cast" => 0.75f,
-                "CatEye_Flight" => 2f,
+                "Sentinel_Flight" => 2f,
                 "Venenus_Flight" => 0.6f,
                 "Glacia_Flight" => 0.97f,
                 "Malleus_Flight" => 0.71f,

@@ -60,10 +60,15 @@ namespace Nytherion.UI.Components
                 Mathf.Round(screenRect.center.y - displaySize.y * 0.5f));
             RectTransform rect = image.rectTransform;
             Rect adjusted = image.GetPixelAdjustedRect();
-            Vector2 originalMin = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(adjusted.min));
-            Vector2 originalMax = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(adjusted.max));
-            Vector2 originalSize = originalMax - originalMin;
-            if (originalSize.x <= 0f || originalSize.y <= 0f) return;
+            if (adjusted.width <= 0f || adjusted.height <= 0f) return;
+            // 픽셀 반올림으로 가로와 세로가 달라져도 Image가 비율을 맞춘 영역을 기준으로 계산한다.
+            if (image.preserveAspect)
+            {
+                float fit = Mathf.Min(adjusted.width / logicalSize.x, adjusted.height / logicalSize.y);
+                Vector2 fittedSize = logicalSize * fit;
+                adjusted.position += Vector2.Scale(adjusted.size - fittedSize, rect.pivot);
+                adjusted.size = fittedSize;
+            }
             // 실제 그림이 정수 배율로 커지거나 작아진 만큼 클릭 경계도 함께 맞춘다.
             Vector2 unitsPerPixel = new Vector2(rect.rect.width / screenRect.width, rect.rect.height / screenRect.height);
             Vector2 max = min + displaySize;
@@ -75,9 +80,8 @@ namespace Nytherion.UI.Components
             for (int i = 0; i < vertices.currentVertCount; i++)
             {
                 vertices.PopulateUIVertex(ref vertex, i);
-                Vector2 screen = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(vertex.position));
-                Vector2 normalized = new Vector2((screen.x - originalMin.x) / originalSize.x,
-                    (screen.y - originalMin.y) / originalSize.y);
+                Vector2 normalized = new Vector2((vertex.position.x - adjusted.xMin) / adjusted.width,
+                    (vertex.position.y - adjusted.yMin) / adjusted.height);
                 Vector2 aligned = min + Vector2.Scale(normalized, displaySize);
                 if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, aligned, camera, out Vector2 local)) return;
                 vertex.position = new Vector3(local.x, local.y, vertex.position.z);

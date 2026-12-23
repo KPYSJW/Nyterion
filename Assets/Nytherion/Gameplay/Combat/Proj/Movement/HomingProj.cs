@@ -163,6 +163,29 @@ namespace Nytherion.GamePlay.Combat
             rb.rotation = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg + rotationOffset;
         }
 
+        internal static bool IsInView(Camera camera, Collider2D body)
+        {
+            if (camera == null || (camera.cullingMask & (1 << body.gameObject.layer)) == 0) return false;
+            Vector3 view = camera.WorldToViewportPoint(body.bounds.center);
+            return view.z >= camera.nearClipPlane && view.z <= camera.farClipPlane &&
+                   view.x >= 0f && view.x <= 1f && view.y >= 0f && view.y <= 1f;
+        }
+
+        internal static Collider2D FindClosestEnemyOnScreen(Vector2 origin)
+        {
+            Camera camera = Camera.main;
+            if (camera == null) return null;
+
+            // 직교 카메라의 화면 전체를 검색하고 거리는 가까운 순서를 정할 때만 사용합니다.
+            float height = camera.orthographicSize * 2f;
+            Vector2 size = new Vector2(height * camera.aspect, height);
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
+            filter.SetLayerMask(LayerMask.GetMask("Enemy"));
+            homingBuffer.Clear();
+            Physics2D.OverlapBox(camera.transform.position, size, camera.transform.eulerAngles.z, filter, homingBuffer);
+            return SelectClosestEnemy(origin, Mathf.Infinity, camera);
+        }
+
         public static Collider2D FindClosestEnemy(Vector2 origin, float radius, LayerMask layers = default)
         {
             if (radius <= 0f) return null;
@@ -170,10 +193,15 @@ namespace Nytherion.GamePlay.Combat
             ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
             filter.SetLayerMask(layers);
             homingBuffer.Clear();
-            int hitCount = Physics2D.OverlapCircle(origin, radius, filter, homingBuffer);
+            Physics2D.OverlapCircle(origin, radius, filter, homingBuffer);
+            return SelectClosestEnemy(origin, radius * radius, null);
+        }
+
+        private static Collider2D SelectClosestEnemy(Vector2 origin, float maxDistanceSqr, Camera camera)
+        {
             float closestDistanceSqr = float.PositiveInfinity;
             Collider2D closest = null;
-            for (int i = 0; i < hitCount; i++)
+            for (int i = 0; i < homingBuffer.Count; i++)
             {
                 Collider2D hit = homingBuffer[i];
                 MonoBehaviour damageable = hit != null ? hit.GetComponentInParent<IDamageable>() as MonoBehaviour : null;
@@ -181,7 +209,8 @@ namespace Nytherion.GamePlay.Combat
                 // 자식 감지용 트리거를 목표로 삼지 않고 실제 적 몸체를 선택합니다.
                 if (hit.isTrigger && hit.transform != damageable.transform) continue;
                 float distanceSqr = ((Vector2)hit.bounds.center - origin).sqrMagnitude;
-                if (distanceSqr > radius * radius || distanceSqr >= closestDistanceSqr) continue;
+                if (distanceSqr > maxDistanceSqr || distanceSqr >= closestDistanceSqr) continue;
+                if (camera != null && !IsInView(camera, hit)) continue;
                 closestDistanceSqr = distanceSqr;
                 closest = hit;
             }

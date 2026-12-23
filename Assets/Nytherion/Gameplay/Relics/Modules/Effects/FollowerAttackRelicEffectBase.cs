@@ -12,7 +12,7 @@ using UnityEngine;
 namespace Nytherion.Gameplay.Relics.Modules
 {
     /// <summary>
-    /// 플레이어 주변에서 부유하며 공격에 맞춰 투사체를 발사하는 동반 유물 효과의 공통 기반 클래스.
+    /// 플레이어 주변에서 부유하며 전투 중 독립적으로 투사체를 발사하는 동반 유물 효과의 공통 기반 클래스.
     /// </summary>
     [Serializable]
     public abstract class FollowerAttackRelicEffectBase : RelicEffectBase
@@ -65,7 +65,12 @@ namespace Nytherion.Gameplay.Relics.Modules
         private FloatingFollowerVisual companionVisual;
         private int currentLevel;
         private bool hasLoggedMissingProjectile;
+        private const float CombatDuration = 3f;
+        private float combatUntil;
         private float nextAttackTime;
+        private float nextSearchTime;
+        private readonly List<Collider2D> candidates = new List<Collider2D>(32);
+        internal abstract FollowerAttackPattern Pattern { get; }
 
         protected virtual string CompanionObjectName => "Follower Attack Companion";
 
@@ -119,8 +124,13 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             SpriteRenderer companionRenderer = companionObject.AddComponent<SpriteRenderer>();
             companionRenderer.sprite = companionSprite;
+            if (projectilePrefab != null && projectilePrefab.TryGetComponent(out SpriteRenderer projectileSprite) &&
+                projectileSprite.sharedMaterial != null && projectileSprite.sharedMaterial.HasProperty("_FollowerPalette"))
+                companionRenderer.sharedMaterial = projectileSprite.sharedMaterial;
 
             companionVisual = companionObject.AddComponent<FloatingFollowerVisual>();
+            companionVisual.FaceAttackDirection = this is SentinelRelicEffect;
+            companionVisual.TickAttack = TickAttack;
             companionVisual.Initialize(
                 playerController,
                 playerRenderer,
@@ -146,20 +156,35 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private void HandlePlayerAttack(Vector2 direction, Vector3 targetPosition)
         {
-            if (projectilePrefab == null || ObjectPoolManager.Instance == null || direction.sqrMagnitude <= 0.0001f)
+            if (Time.time >= combatUntil) nextSearchTime = 0f;
+            combatUntil = Time.time + CombatDuration;
+        }
+
+        private void TickAttack()
+        {
+            float now = Time.time;
+            if (now >= combatUntil || now < nextAttackTime || now < nextSearchTime ||
+                Time.timeScale <= 0f || cachedPlayerCombat == null || !cachedPlayerCombat.isActiveAndEnabled ||
+                cachedPlayerCombat.currentWeapon == null) return;
+
+            nextSearchTime = now + 0.1f;
+            if (projectilePrefab == null || ObjectPoolManager.Instance == null)
             {
                 LogMissingProjectileConfiguration();
                 return;
             }
 
-            if (Time.time < nextAttackTime)
-            {
-                return;
-            }
+            Vector2 origin = companionObject.transform.position;
+            float range = Pattern == FollowerAttackPattern.Boomerang
+                ? FollowerProjectilePattern.ReturnDistance : Mathf.Min(10f, projectileSpeed * projectileLifetime);
+            Collider2D target = FollowerProjectilePattern.FindTarget(
+                candidates, origin, range, cachedPlayerCombat.GetAimedEnemy());
+            if (target == null) return;
 
-            nextAttackTime = Time.time + Mathf.Max(0.1f, attackInterval);
-
-            Vector2 normalizedDirection = direction.normalized;
+            Vector2 offset = (Vector2)target.bounds.center - origin;
+            Vector2 normalizedDirection = offset.sqrMagnitude > 0.0001f ? offset.normalized : Vector2.right;
+            companionVisual.FaceTarget(offset.x);
+            nextAttackTime = now + Mathf.Max(0.1f, attackInterval);
             if (companionVisual != null && projectilePrefab.TryGetComponent(out FollowerProjectileVisual visual))
             {
                 // 다중 발사도 동반체에서는 한 번만 연출합니다.
@@ -168,8 +193,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             FollowerAttackSetBonusRuntime setBonus = cachedPlayerManager != null
                 ? cachedPlayerManager.GetComponent<FollowerAttackSetBonusRuntime>()
                 : null;
-            int projectileCount = 1 + (setBonus != null ? setBonus.AdditionalProjectileCount : 0);
-            float spreadAngle = setBonus != null ? setBonus.AdditionalProjectileSpreadAngle : 0f;
+            int baseCount = Pattern == FollowerAttackPattern.Fan ? 3 : 1;
+            int projectileCount = baseCount + (setBonus != null ? setBonus.AdditionalProjectileCount : 0);
+            float spreadAngle = baseCount > 1 ? 15f : setBonus != null ? setBonus.AdditionalProjectileSpreadAngle : 0f;
 
             for (int projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++)
             {
@@ -179,12 +205,12 @@ namespace Nytherion.Gameplay.Relics.Modules
                 Vector2 projectileDirection =
                     (Quaternion.AngleAxis(spreadOffset, Vector3.forward) * (Vector3)normalizedDirection).normalized;
                 FireProjectile(
-                    projectileDirection,
+                    projectileDirection, target,
                     setBonus != null ? setBonus.DamageMultiplier : 1f);
             }
         }
 
-        private void FireProjectile(Vector2 direction, float setDamageMultiplier)
+        private void FireProjectile(Vector2 direction, Collider2D target, float setDamageMultiplier)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Vector3 spawnPosition = companionObject != null
@@ -242,7 +268,17 @@ namespace Nytherion.Gameplay.Relics.Modules
                     traits,
                     0f,
                     hitEffect,
-                    modifiers);
+                    modifiers, disableBounce: Pattern == FollowerAttackPattern.Boomerang ||
+                        Pattern == FollowerAttackPattern.Ricochet);
+                collisionObject.SetProjectileOwner(cachedPlayerManager.transform);
+                collisionObject.ConfigureObstacleCollision(CollisionObject.ObstacleMask);
+                if (Pattern != FollowerAttackPattern.Straight && Pattern != FollowerAttackPattern.Fan &&
+                    Pattern != FollowerAttackPattern.Homing)
+                {
+                    if (!projectile.TryGetComponent(out FollowerProjectilePattern pattern))
+                        pattern = projectile.AddComponent<FollowerProjectilePattern>();
+                    pattern.Begin(collisionObject, Pattern, projectileSpeed, (this as FulmenRelicEffect)?.lightningEffectPrefab);
+                }
                 collisionObject.effectSizeMultiplier = size;
             }
 
@@ -259,19 +295,25 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
 
             bool shouldUseHoming = weaponData != null && weaponData.hasHomingProjectiles;
-            shouldUseHoming |= modifiers.HasProjectileHoming;
+            shouldUseHoming |= modifiers.HasProjectileHoming || Pattern == FollowerAttackPattern.Homing;
+            // 부채꼴이 한 점으로 모이지 않도록 각 파편의 발사 방향을 유지합니다.
+            if (Pattern == FollowerAttackPattern.Fan || Pattern == FollowerAttackPattern.Boomerang ||
+                Pattern == FollowerAttackPattern.Ricochet)
+                shouldUseHoming = false;
             if (!projectile.TryGetComponent(out HomingProj homingProjectile) && shouldUseHoming)
             {
                 homingProjectile = projectile.AddComponent<HomingProj>();
             }
             if (homingProjectile != null)
             {
-                homingProjectile.SetHomingEnabled(shouldUseHoming, projectileSpeed);
+                homingProjectile.Initialize(shouldUseHoming, projectileSpeed, direction, target, 360f, 0.05f, 0f);
             }
 
+            float lifetime = Pattern == FollowerAttackPattern.Boomerang || Pattern == FollowerAttackPattern.Ricochet
+                ? Mathf.Max(4f, projectileLifetime) : projectileLifetime;
             if (projectile.TryGetComponent(out AutoReturnToPool autoReturnToPool))
             {
-                autoReturnToPool.InitializeDelay(projectileLifetime);
+                autoReturnToPool.InitializeDelay(lifetime);
             }
             else
             {
@@ -280,7 +322,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                     timedReturn = projectile.AddComponent<TimedCompanionProjectileReturn>();
                 }
 
-                timedReturn.Begin(projectilePrefab.name, projectileLifetime);
+                timedReturn.Begin(projectilePrefab.name, lifetime);
             }
         }
 
@@ -313,6 +355,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 cachedPlayerCombat.OnPlayerAttack -= HandlePlayerAttack;
             }
 
+            if (companionVisual != null) companionVisual.TickAttack = null;
             if (companionObject != null)
             {
                 UnityEngine.Object.Destroy(companionObject);
@@ -324,7 +367,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             companionVisual = null;
             currentLevel = 0;
             hasLoggedMissingProjectile = false;
-            nextAttackTime = 0f;
+            combatUntil = nextAttackTime = nextSearchTime = 0f;
+            candidates.Clear();
         }
     }
 
@@ -353,6 +397,15 @@ namespace Nytherion.Gameplay.Relics.Modules
         private Sprite[] castFrames;
         private float castStartTime;
 
+        internal bool FaceAttackDirection { get; set; }
+
+        internal void FaceTarget(float horizontalOffset)
+        {
+            // 원본은 왼쪽을 바라봅니다. 수직 사격과 대기 중에는 마지막 방향을 유지합니다.
+            if (FaceAttackDirection && Mathf.Abs(horizontalOffset) > 0.0001f)
+                spriteRenderer.flipX = horizontalOffset > 0f;
+        }
+
         public void PlayCast(Sprite[] frames, Vector2 direction)
         {
             if (frames == null || frames.Length == 0)
@@ -362,6 +415,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 castRenderer = new GameObject("Cast").AddComponent<SpriteRenderer>();
                 castRenderer.transform.SetParent(transform, false);
+                castRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
                 castRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
                 castRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
             }
@@ -411,9 +465,12 @@ namespace Nytherion.Gameplay.Relics.Modules
             UpdatePosition();
         }
 
+        internal Action TickAttack;
+
         private void LateUpdate()
         {
             UpdatePosition();
+            TickAttack?.Invoke();
             if (castFrames == null)
                 return;
 
@@ -447,6 +504,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                 Mathf.Cos(orbitAngle) * currentOrbitRadius,
                 orbitCenterY + (Mathf.Sin(orbitAngle) * currentOrbitRadius * orbitVerticalRatio) + floatingOffset,
                 orbitCenterZ);
+
+            if (FaceAttackDirection) return;
 
             bool isFacingRight = playerSpriteRenderer != null
                 ? !playerSpriteRenderer.flipX

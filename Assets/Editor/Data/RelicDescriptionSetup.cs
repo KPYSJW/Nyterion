@@ -27,14 +27,14 @@ namespace Nytherion.Editor
                 ["Mossy Stone"] = ("최대 체력 +45 (레벨당 +9).", "Max health +45 (+9 per level)."),
                 ["Wraith Stone"] = ("저주받은 적 처치 시 반경 3 안의 저주받지 않은 적에게 남은 저주 전파 (레벨당 반경 +0.25).", "When a cursed enemy dies, spread its remaining curse to uncursed enemies within 3 units (+0.25 radius per level)."),
                 ["OrbOfGrudge"] = ("저주 장비 장착 시 공격력 +15% (레벨당 +5%p).", "With Cursed equipment, attack +15% (+5pp per level)."),
-                ["CatEyes"] = ("공격 시 일반 투사체를 발사하는 소환물 생성", "Summons a companion that fires normal projectiles when you attack."),
-                ["Daemon"] = ("공격 시 마성 투사체를 발사하는 소환물 생성", "Summons a companion that fires demonic projectiles when you attack."),
-                ["Fulmen"] = ("공격 시 번개 투사체를 발사하는 소환물 생성", "Summons a companion that fires lightning projectiles when you attack."),
-                ["Glacia"] = ("공격 시 얼음 투사체를 발사하는 소환물 생성", "Summons a companion that fires ice projectiles when you attack."),
-                ["Ignis"] = ("공격 시 화염 투사체를 발사하는 소환물 생성", "Summons a companion that fires fire projectiles when you attack."),
-                ["Lumen"] = ("공격 시 신성 투사체를 발사하는 소환물 생성", "Summons a companion that fires holy projectiles when you attack."),
-                ["Malleus"] = ("공격 시 저주 투사체를 발사하는 소환물 생성", "Summons a companion that fires cursed projectiles when you attack."),
-                ["Venenus"] = ("공격 시 독 투사체를 발사하는 소환물 생성", "Summons a companion that fires poison projectiles when you attack."),
+                ["Sentinel"] = ("공격 후 3초 동안 고속 직선 투사체를 연사하는 소환물 생성", "Summons a companion that rapidly fires straight shots for 3 seconds after each attack you make."),
+                ["Daemon"] = ("공격 후 3초 동안 적을 추적하는 마성 투사체를 발사하는 소환물 생성", "Summons a companion that fires homing demonic shots for 3 seconds after each attack you make."),
+                ["Fulmen"] = ("공격 후 3초 동안 적 사이로 전이되는 번개를 발사하는 소환물 생성", "Summons a companion that fires chain lightning for 3 seconds after each attack you make."),
+                ["Glacia"] = ("공격 후 3초 동안 부채꼴로 얼음 파편을 발사하는 소환물 생성", "Summons a companion that fires a fan of ice shards for 3 seconds after each attack you make."),
+                ["Ignis"] = ("공격 후 3초 동안 적중 시 폭발하는 화염탄을 발사하는 소환물 생성", "Summons a companion that fires explosive fireballs for 3 seconds after each attack you make."),
+                ["Lumen"] = ("공격 후 3초 동안 적을 관통하는 빛의 투사체를 발사하는 소환물 생성", "Summons a companion that fires piercing bolts of light for 3 seconds after each attack you make."),
+                ["Malleus"] = ("공격 후 3초 동안 돌아오는 저주 투사체를 발사하는 소환물 생성", "Summons a companion that throws cursed boomerangs for 3 seconds after each attack you make."),
+                ["Venenus"] = ("공격 후 3초 동안 적 사이를 튕기는 독 투사체를 발사하는 소환물 생성", "Summons a companion that fires poison shots that ricochet between enemies for 3 seconds after each attack you make."),
                 ["BoomMaker"] = ("적을 추적하는 폭발 로봇을 내보내는 폭탄마 소환", "Summons BoomMaker to deploy robots that chase enemies and explode."),
                 ["Comrade Blast"] = ("장착 중 가까운 적에게 미사일을 발사하는 블래스트 소환", "While equipped, summons Blast to fire missiles at nearby enemies."),
                 ["Opapa"] = ("장착 중 적을 관통하고 벽에서 튕기는 오파파 소환", "While equipped, summons Opapa to pierce enemies and bounce off walls."),
@@ -93,7 +93,7 @@ namespace Nytherion.Editor
                 case "skill_water_prison": return "물감옥 마법 책";
                 case "skill_shield_bash": return "실드 배쉬 마법 책";
                 case "skill_blackhole": return "블랙홀 마법 책";
-                case "skill_bubble_shield": return "비눗방울";
+                case "skill_bubble_shield": return "비눗방울 마법 책";
                 case "skill_chain_ignition": return "연쇄 점화 마법 책";
                 case "skill_decoy": return "허수아비 마법 책";
                 case "skill_fire_bolt": return "파이어볼 마법 책";

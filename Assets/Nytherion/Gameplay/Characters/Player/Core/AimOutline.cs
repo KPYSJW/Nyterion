@@ -10,16 +10,14 @@ namespace Nytherion.GamePlay.Characters.Player
     {
         private static readonly Vector3[] Offsets = { Vector3.left, Vector3.right, Vector3.up, Vector3.down };
         private static readonly int OutlineEnabled = Shader.PropertyToID("_OutlineEnabled");
-        private static readonly int ObstacleMask = LayerMask.GetMask("Wall", "Obstacle");
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(16);
         private readonly SpriteRenderer[] edges = new SpriteRenderer[4];
         private MaterialPropertyBlock properties;
         private Material silhouette;
         private GameObject root;
 
-        public void Update(WeaponBase weapon, Vector2 direction)
+        public void Update(EnemyBase target)
         {
-            EnemyBase target = FindTarget(weapon, direction);
             SpriteRenderer body = target != null ? target.BodyRenderer : null;
             if (body == null || !body.enabled || !body.gameObject.activeInHierarchy ||
                 !body.isVisible || body.sprite == null || body.color.a <= 0f ||
@@ -73,7 +71,15 @@ namespace Nytherion.GamePlay.Characters.Player
             }
             else return null;
 
-            if (distance <= 0f) return null;
+            Collider2D hit = FindBody(origin, direction, distance);
+            return hit != null ? hit.GetComponentInParent<EnemyBase>() : null;
+        }
+
+        public Collider2D FindBody(Vector2 origin, Vector2 direction, float distance, Vector2? cursor = null)
+        {
+            if (distance <= 0f || direction.sqrMagnitude < 0.0001f) return null;
+            Collider2D first = null;
+            Camera camera = cursor.HasValue ? Camera.main : null;
             var filter = new ContactFilter2D { useTriggers = true };
             Physics2D.Raycast(origin, direction, filter, hits, distance);
             // 가까운 충돌부터 검사하되 감지용 트리거와 사망한 적은 건너뜁니다.
@@ -83,14 +89,19 @@ namespace Nytherion.GamePlay.Characters.Player
                 for (Transform t = collider.transform; t != null; t = t.parent)
                 {
                     if (t.CompareTag("Wall") || (!collider.isTrigger &&
-                        (ObstacleMask & (1 << t.gameObject.layer)) != 0)) return null;
+                        (CollisionObject.ObstacleMask & (1 << t.gameObject.layer)) != 0)) return first;
                 }
                 if (!CollisionObject.IsEnemyCollider(collider)) continue;
                 EnemyBase enemy = collider.GetComponentInParent<EnemyBase>();
-                if (enemy != null && !enemy.isDead && enemy.isActiveAndEnabled)
-                    return enemy;
+                if (enemy == null || enemy.isDead || !enemy.isActiveAndEnabled) continue;
+                if (!cursor.HasValue) return collider;
+                // 커서 너머로 연장된 조준선이 화면 밖의 적을 먼저 잡지 않도록 합니다.
+                if (!HomingProj.IsInView(camera, collider)) continue;
+                // 유도탄은 조준선 위의 적 중 커서가 직접 가리키는 적을 우선합니다.
+                if (collider.OverlapPoint(cursor.Value)) return collider;
+                if (first == null) first = collider;
             }
-            return null;
+            return first;
         }
 
         private bool HasPatternOutline(SpriteRenderer body)

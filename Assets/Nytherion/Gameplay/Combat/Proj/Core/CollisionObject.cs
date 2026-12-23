@@ -13,6 +13,9 @@ namespace Nytherion.GamePlay.Combat
 {
     public class CollisionObject : MonoBehaviour
     {
+        private static int? obstacleMask;
+        internal static int ObstacleMask => obstacleMask ??= LayerMask.GetMask("Wall", "Obstacle");
+
         [HideInInspector] public float damage;
         [HideInInspector] public float chargePercent = 0f;
         [HideInInspector] public float effectSizeMultiplier = 1f;
@@ -45,6 +48,7 @@ namespace Nytherion.GamePlay.Combat
         private LayerMask obstacleCollisionLayers;
         private bool useObstacleCollision;
         private bool hasReturnedToPool;
+        internal FollowerProjectilePattern FollowerPattern { get; set; }
         private Transform projectileOwner;
         private Vector2 previousGatePosition;
         private List<RaycastHit2D> gateHits;
@@ -104,6 +108,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void OnEnable()
         {
+            FollowerPattern = null;
             projectileOwner = null;
             HasPassedProjectileGate = false;
             previousGatePosition = transform.position;
@@ -222,6 +227,9 @@ namespace Nytherion.GamePlay.Combat
                 ReferenceEquals(collision.GetComponentInParent<IDamageable>(), extraProjectileSourceTarget)) return;
             if (isEnemy && bounceModifier.enabled && bounceModifier.ShouldIgnoreHit(collision)) return;
 
+            if (isEnemy && FollowerPattern != null &&
+                !FollowerPattern.RegisterHit(collision.GetComponentInParent<IDamageable>())) return;
+
             if (isEnemy || isWall)
             {
                 // 처치로 충돌체가 비활성화되기 전에 타격 연출 기준점을 보관합니다.
@@ -250,45 +258,24 @@ namespace Nytherion.GamePlay.Combat
                     if (TryGetComponent(out HomingProj homingProjectile))
                         homingProjectile.StopTrackingHitTarget(target);
 
-                    if (target != null && traits != null &&
-                        collision.GetComponentInParent<StatusEffectManager>() is StatusEffectManager effectManager)
-                    {
-                        for (int i = 0; i < traits.Count; i++)
-                        {
-                            switch (traits[i])
-                            {
-                                case EquipmentTrait.Fire:
-                                    effectManager.ApplyEffect(new FireEffect(Mathf.Max(1f, damage * 0.2f), 5f));
-                                    break;
-                                case EquipmentTrait.Curse:
-                                    effectManager.ApplyEffect(new CurseEffect(1.1f, 5f));
-                                    break;
-                                case EquipmentTrait.Ice:
-                                    effectManager.ApplyEffect(new IceEffect(5f));
-                                    break;
-                                case EquipmentTrait.Lightning:
-                                    effectManager.ApplyEffect(new LightningEffect(5f));
-                                    break;
-                                case EquipmentTrait.Holy:
-                                    effectManager.ApplyEffect(new HolyEffect(5f));
-                                    break;
-                                case EquipmentTrait.Demonic:
-                                    effectManager.ApplyEffect(new DemonicEffect(5f));
-                                    break;
-                                case EquipmentTrait.Poison:
-                                    effectManager.ApplyEffect(new PoisonEffect(3f, 5f));
-                                    break;
-                            }
-                        }
-                    }
-
+                    ApplyHitEffects(collision, target, damage);
                 }
 
                 // 적과 벽은 동일한 타격 이펙트를 사용하며, 미지정 시 헬퍼가 재생을 생략합니다.
-                WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectHitPoint, chargePercent,
-                    incomingDirection, alignHitEffectToIncomingDirection, hitContactTarget);
+                if (!isEnemy || FollowerPattern == null || !FollowerPattern.IsExplosion)
+                    WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectHitPoint, chargePercent,
+                        incomingDirection, alignHitEffectToIncomingDirection, hitContactTarget);
 
                 bool shouldSurvive = false;
+                if (FollowerPattern != null)
+                {
+                    shouldSurvive = FollowerPattern.OnImpact(isEnemy, CurrentHitCenter);
+                    if (FollowerPattern.ControlsFlight)
+                    {
+                        if (!shouldSurvive) ReturnToPool();
+                        return;
+                    }
+                }
                 bool bounced = false;
                 for (int i = 0; i < projModifiers.Count; i++)
                 {
@@ -312,6 +299,41 @@ namespace Nytherion.GamePlay.Combat
                 if (!shouldSurvive)
                 {
                     ReturnToPool();
+                }
+            }
+        }
+
+        internal void ApplyHitEffects(Collider2D collision, IDamageable target, float hitDamage)
+        {
+            if (target != null && traits != null &&
+                collision.GetComponentInParent<StatusEffectManager>() is StatusEffectManager effectManager)
+            {
+                for (int i = 0; i < traits.Count; i++)
+                {
+                    switch (traits[i])
+                    {
+                        case EquipmentTrait.Fire:
+                            effectManager.ApplyEffect(new FireEffect(Mathf.Max(1f, hitDamage * 0.2f), 5f));
+                            break;
+                        case EquipmentTrait.Curse:
+                            effectManager.ApplyEffect(new CurseEffect(1.1f, 5f));
+                            break;
+                        case EquipmentTrait.Ice:
+                            effectManager.ApplyEffect(new IceEffect(5f));
+                            break;
+                        case EquipmentTrait.Lightning:
+                            effectManager.ApplyEffect(new LightningEffect(5f));
+                            break;
+                        case EquipmentTrait.Holy:
+                            effectManager.ApplyEffect(new HolyEffect(5f));
+                            break;
+                        case EquipmentTrait.Demonic:
+                            effectManager.ApplyEffect(new DemonicEffect(5f));
+                            break;
+                        case EquipmentTrait.Poison:
+                            effectManager.ApplyEffect(new PoisonEffect(3f, 5f));
+                            break;
+                    }
                 }
             }
         }

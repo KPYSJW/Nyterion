@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b4af8bdc915b84d44bfc3990334385bf
+guid: 614cccc767852cb45998bd27ae697a1d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -97,190 +97,211 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CatEye_Hit_0
+      name: Sentinel_Cast_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7946fac14cb3bb741a3a36018ad961dc
-      internalID: 161124018
+      spriteID: d73a8feeb0b56944ca324ca31734a96b
+      internalID: 668475199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_1
+      name: Sentinel_Cast_01
       rect:
         serializedVersion: 2
         x: 48
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6615c1d58cb361b4baa530a25345b48a
-      internalID: -1902282252
+      spriteID: b85024bc44515954caf22478509f64e3
+      internalID: -1177154430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_2
+      name: Sentinel_Cast_02
       rect:
         serializedVersion: 2
         x: 96
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1487b76c675f8454abe379dd78f60a30
-      internalID: -1029333882
+      spriteID: ccd924591463a5a4986fbc9d1fa464e4
+      internalID: -109919167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_3
+      name: Sentinel_Cast_03
       rect:
         serializedVersion: 2
         x: 144
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2116ae52a7c9f348abc72b6802ad9bb
-      internalID: 1252635923
+      spriteID: 639daedae9f855d499d58b25fce775b9
+      internalID: 2101369770
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_4
+      name: Sentinel_Cast_04
       rect:
         serializedVersion: 2
         x: 192
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 670b9a81d7492cf48b545096becb2ac8
-      internalID: -218727816
+      spriteID: d283198edfabe1e47ac8219aec156441
+      internalID: 238669417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_5
+      name: Sentinel_Cast_05
       rect:
         serializedVersion: 2
         x: 240
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62700c8aea0c0c447a8b7cb58e77654c
-      internalID: -1454606893
+      spriteID: 0782a21a14c55794d956db0999ccc634
+      internalID: -890152903
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_6
+      name: Sentinel_Cast_06
       rect:
         serializedVersion: 2
         x: 288
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 177cf0ed90b6f9d44a4137089a59c627
-      internalID: 351748265
+      spriteID: b0eff02d0c7180244874556f6e593a72
+      internalID: 59108029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_7
+      name: Sentinel_Cast_07
       rect:
         serializedVersion: 2
         x: 336
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d03a94e394da5a4a9ca534dd4c41cd1
-      internalID: -120575788
+      spriteID: 01754cbccf5d9794ab537513ce2e45a4
+      internalID: -378169310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CatEye_Hit_8
+      name: Sentinel_Cast_08
       rect:
         serializedVersion: 2
         x: 384
         y: 0
         width: 48
         height: 48
-      alignment: 0
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f7982fdeb6ce0f489266aecc11bc240
-      internalID: -126937739
+      spriteID: 9522d0a256c87b44bbcd2c8f7b513457
+      internalID: -1198950232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sentinel_Cast_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f01af761c48858b4d9758f0d78ef2a15
+      internalID: 95113921
       vertices: []
       indices: 
       edges: []
@@ -296,15 +317,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      CatEye_Hit_0: 161124018
-      CatEye_Hit_1: -1902282252
-      CatEye_Hit_2: -1029333882
-      CatEye_Hit_3: 1252635923
-      CatEye_Hit_4: -218727816
-      CatEye_Hit_5: -1454606893
-      CatEye_Hit_6: 351748265
-      CatEye_Hit_7: -120575788
-      CatEye_Hit_8: -126937739
+      Sentinel_Cast_00: 668475199
+      Sentinel_Cast_01: -1177154430
+      Sentinel_Cast_02: -109919167
+      Sentinel_Cast_03: 2101369770
+      Sentinel_Cast_04: 238669417
+      Sentinel_Cast_05: -890152903
+      Sentinel_Cast_06: 59108029
+      Sentinel_Cast_07: -378169310
+      Sentinel_Cast_08: -1198950232
+      Sentinel_Cast_09: 95113921
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

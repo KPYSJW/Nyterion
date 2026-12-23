@@ -60,6 +60,7 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private Button previousPageButton;
         [SerializeField] private Button nextPageButton;
         [SerializeField] private Button storageSortButton;
+        [SerializeField] private RelicStorageFilterArt storageFilterArt;
         [SerializeField] private TextMeshProUGUI pageText;
 
         [Header("장착 유물 수")]
@@ -83,6 +84,7 @@ namespace Nytherion.UI.RelicBoard
         private Coroutine refreshRoutine;
         private int storagePage;
         private int storagePageCount = 1;
+        private RelicStorageFilter storageFilter;
         private sealed class PreviewGizmo
         {
             public GameObject prefab;
@@ -150,6 +152,7 @@ namespace Nytherion.UI.RelicBoard
 
         private void OnDisable()
         {
+            storageFilter?.Close();
             CancelActiveDrag();
             CloseDismantle();
             if (refreshRoutine != null) StopCoroutine(refreshRoutine);
@@ -176,10 +179,8 @@ namespace Nytherion.UI.RelicBoard
 
             ClearAllVisuals();
 
-            List<RelicBlock> storageBlocks = relicManager.GetStorageBlocks()
-                .Where(block => block != null && block.SourceData != null && block.SourceData.IsRuntimeAvailable &&
-                    !relicManager.IsStagedForDismantle(block))
-                .ToList();
+            List<RelicBlock> storageBlocks = relicManager.GetStorageBlocks().Where(IsStorageVisible).ToList();
+            storageFilter?.UpdateCaption();
             storagePageCount = Mathf.Max(1, Mathf.CeilToInt(storageBlocks.Count / (float)StorageSlotsPerPage));
             storagePage = Mathf.Clamp(storagePage, 0, storagePageCount - 1);
 
@@ -388,6 +389,7 @@ namespace Nytherion.UI.RelicBoard
         }
 
         public void CloseDismantle() => dismantlePanel?.Close();
+        public void CloseStorageFilter() => storageFilter?.Close();
 
         private void CreateBlockOnGrid(RelicBlock blockData, Vector2Int position)
         {
@@ -439,6 +441,22 @@ namespace Nytherion.UI.RelicBoard
             nextPageButton.onClick.AddListener(ShowNextStoragePage);
             storageSortButton.onClick.RemoveListener(SortStorage);
             storageSortButton.onClick.AddListener(SortStorage);
+            storageFilter ??= new RelicStorageFilter(paginationRoot, pageText.font, storageFilterArt, relicManager, OnFilterChanged);
+        }
+
+        internal bool IsStorageVisible(RelicBlock block)
+        {
+            return block?.SourceData != null && block.SourceData.IsRuntimeAvailable &&
+                   !relicManager.IsStagedForDismantle(block) &&
+                   (storageFilter == null || storageFilter.Matches(block.SourceData.synergySetBonusData));
+        }
+
+        private void OnFilterChanged()
+        {
+            storagePage = 0;
+            tooltip?.Hide();
+            HandleRelicStateChanged();
+            dismantlePanel?.Refresh();
         }
 
         private void ShowPreviousStoragePage() => ChangeStoragePage(-1);
@@ -472,10 +490,7 @@ namespace Nytherion.UI.RelicBoard
                 if (target.transform.IsChildOf(storageSlots[i].transform))
                 {
                     List<RelicBlock> blocks = relicManager.GetStorageBlocks().ToList();
-                    List<RelicBlock> visibleBlocks = blocks
-                        .Where(block => block != null && block.SourceData != null && block.SourceData.IsRuntimeAvailable &&
-                            !relicManager.IsStagedForDismantle(block))
-                        .ToList();
+                    List<RelicBlock> visibleBlocks = blocks.Where(IsStorageVisible).ToList();
                     int visibleIndex = storagePage * StorageSlotsPerPage + i;
                     storageIndex = visibleIndex < visibleBlocks.Count
                         ? blocks.IndexOf(visibleBlocks[visibleIndex]) : blocks.Count;
