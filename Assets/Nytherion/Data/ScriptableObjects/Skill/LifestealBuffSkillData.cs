@@ -17,5 +17,11 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Min(1f)] public float activationFramesPerSecond = 16f;
         [Min(0.01f)] public float activationScale = 0.75f;
         public Vector2 activationFeetOffset;
+
+        [Header("버프 지속 중 플레이어 이펙트")]
+        public Shader buffShader;
+        public Sprite[] buffFrames;
+        [Min(1f)] public float buffFramesPerSecond = 16f;
+        [Min(0.01f)] public float buffScale = 1f;
     }
 }

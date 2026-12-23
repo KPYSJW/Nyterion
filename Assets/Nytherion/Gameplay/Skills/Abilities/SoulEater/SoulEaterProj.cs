@@ -9,6 +9,7 @@ namespace Nytherion.GamePlay.Skills
 public class SoulEaterProj : MonoBehaviour
 {
     [Header("영혼 이펙트")]
+    [SerializeField] private Sprite[] launchFrames;
     [SerializeField] private Sprite[] flightFrames;
     [SerializeField] private Sprite[] hitFrames;
     [SerializeField, Min(1f)] private float animationFps = 12f;
@@ -45,7 +46,18 @@ public class SoulEaterProj : MonoBehaviour
         isImpact = false;
         isInitialized = true;
         hitCollider.enabled = true;
-        if (flightFrames != null && flightFrames.Length > 0) spriteRenderer.sprite = flightFrames[0];
+        // 왼쪽을 향할 때 회전으로 뒤집힌 그림만 보정한다.
+        spriteRenderer.flipY = transform.right.x < 0f;
+        SetFlightFrame(0);
+    }
+
+    private void SetFlightFrame(int frame)
+    {
+        // 발사 직후에는 이동한 만큼만 꼬리가 보이는 프레임을 사용한다.
+        if (launchFrames != null && frame < launchFrames.Length)
+            spriteRenderer.sprite = launchFrames[frame];
+        else if (flightFrames != null && flightFrames.Length > 0)
+            spriteRenderer.sprite = flightFrames[frame % flightFrames.Length];
     }
 
     void Update()
@@ -60,8 +72,7 @@ public class SoulEaterProj : MonoBehaviour
             else spriteRenderer.sprite = hitFrames[frame];
             return;
         }
-        if (flightFrames != null && flightFrames.Length > 0)
-            spriteRenderer.sprite = flightFrames[frame % flightFrames.Length];
+        SetFlightFrame(frame);
 
         transform.Translate(Vector3.right * (speed * Time.deltaTime));
 
@@ -97,7 +108,7 @@ public class SoulEaterProj : MonoBehaviour
                 if (enemy.BodyRenderer != null) bodyHeight = Mathf.Max(0.3f, enemy.BodyRenderer.bounds.size.y);
             }
 
-            BeginImpact();
+            BeginImpact(other);
             if (Sounds != null) Sounds.PlayImpact();
             damageable.TakeDamage(damage);
 
@@ -114,7 +125,7 @@ public class SoulEaterProj : MonoBehaviour
         }
         else if (other.CompareTag("Wall"))
         {
-            BeginImpact();
+            BeginImpact(other);
             hitValidTarget = true;
         }
 
@@ -124,11 +135,15 @@ public class SoulEaterProj : MonoBehaviour
         }
     }
 
-    private void BeginImpact()
+    private void BeginImpact(Collider2D target)
     {
         isImpact = true;
         elapsed = 0f;
+        // 충돌체를 끄기 전에 대상 표면의 접촉점을 구한다.
+        var contact = hitCollider.Distance(target);
+        Vector2 point = contact.isValid ? contact.pointB : target.ClosestPoint(transform.position);
         hitCollider.enabled = false;
+        transform.position = new Vector3(point.x, point.y, transform.position.z);
         if (hitFrames != null && hitFrames.Length > 0) spriteRenderer.sprite = hitFrames[0];
     }
 

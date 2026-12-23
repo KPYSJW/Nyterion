@@ -45,9 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillData: {fileID: 11400000, guid: 6539e447c211ffe43bced76a52c64e04, type: 2}
-  speed: 4
+  speed: 5
   poolTag: Player_SoulEater
-  damageIncreaseOnKill: 1
   castFrames:
   - {fileID: 21300000, guid: f20a9850e4d04789a22ea0de1c34593d, type: 3}
   - {fileID: 21300001, guid: f20a9850e4d04789a22ea0de1c34593d, type: 3}
@@ -56,3 +55,4 @@ MonoBehaviour:
   - {fileID: 21300004, guid: f20a9850e4d04789a22ea0de1c34593d, type: 3}
   castFps: 14
   castVisualScale: 0.3
+  damageIncreaseOnKill: 1

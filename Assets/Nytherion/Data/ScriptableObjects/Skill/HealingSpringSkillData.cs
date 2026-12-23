@@ -7,6 +7,8 @@ namespace Nytherion.Data.ScriptableObjects.Skill
     public sealed class HealingSpringSkillData : SkillData
     {
         [Min(0.1f)] public float duration = 8f;
+        [Tooltip("발밑에서 시전 이펙트와 샘을 위로 이동할 거리입니다. 원본 픽셀 기준입니다.")]
+        public float spawnOffsetYPixels = 4f;
         [Tooltip("수면의 가로·세로 반경에 더할 여유 폭입니다. 원본 픽셀 기준입니다.")]
         [Min(0f)] public float healingPaddingPixels = 3f;
         [Tooltip("샘 중심 아래쪽의 세로 반경에만 추가할 원본 픽셀 수입니다.")]
@@ -17,6 +19,10 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Min(0)] public int healingPerLevel = 1;
         public Sprite[] frames;
         [Min(1f)] public float framesPerSecond = 12f;
+
+        [Header("샘 생성 전 시전 이펙트")]
+        public Sprite[] castFrames;
+        [Min(1f)] public float castFramesPerSecond = 16f;
 
         [Header("플레이어 회복 이펙트")]
         public Sprite[] healingFrames;

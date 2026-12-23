@@ -1,0 +1,928 @@
+fileFormatVersion: 2
+guid: ebab3098ceaf7c04e968a0d64955478b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32.989689
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glacia_Flight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66583746c37029f41a8cf0e679fa2c81
+      internalID: 136821976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_01
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ac857e92503f4e408542695c4f013e6
+      internalID: 1961062224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_02
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 885fb24f887359b4bbabf23046b78441
+      internalID: 1205967995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_03
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cd0174cc0a1805408f580a0cab4f2a5
+      internalID: 579675498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_04
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d4f4f498a624443a274430a90d8d66
+      internalID: 966473899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_05
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 872485fbe72b94b47bd03035e7b13e10
+      internalID: -1087741637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_06
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa5dcbf6e4ae2334491174b8f38988d2
+      internalID: 1358788102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_07
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ac52b4a90613cf4b9d0fb406d1e4931
+      internalID: -670885675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_08
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74608e8e8de9219458978ace61ea9c4e
+      internalID: -1521511060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_09
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5c0f2f942f7036499c983427c55533d
+      internalID: 576491625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_10
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6592b73cd392114fa98915c2c79f97f
+      internalID: 605688119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_11
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 259a3e082b582964d94fd2f76c1f1e6e
+      internalID: -458541913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_12
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 470e4b65a085a054da64a67810e5c77f
+      internalID: 2025173502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_13
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1cbbf601d6f77149bfddb8805ecbf6e
+      internalID: -1083306128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_14
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9465db0c4b5701e41b0d425bbde52aee
+      internalID: 1986091863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_15
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a6dadfe74e7f04b8b4871945755a0c
+      internalID: 1584830887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_16
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7789cf6b72a7294ba17404b102c78c0
+      internalID: 1428759634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_17
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6be0439701c4a1458221a9ccc10bf01
+      internalID: 1737902616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_18
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dd120dfe1f8c11449e1f84c4a3b3711
+      internalID: -1911213410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_19
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 0
+        width: 112
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85714287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbe61abab6046614e9bc6d46648c5d9c
+      internalID: 1736636327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_00
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f3e9db8a962524990149bb8dfba405
+      internalID: -219094059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_01
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 0
+        width: 37
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5675676, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4d3e222c6ae4cf4499bdba06cf42efe
+      internalID: -1841574889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_02
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 42
+        height: 32
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8348bfe4c7388ca45a4a53b19aaf1951
+      internalID: 1821055508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_03
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.65217394, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80dc93129643969438ca5f8689412d77
+      internalID: 24353582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_04
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 0
+        width: 51
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6862745, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b111ad31036ac845b5778898e43976a
+      internalID: 379200461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_05
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 56
+        height: 32
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47fe04dbeccb29e419b79c366761d483
+      internalID: -1100243999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_06
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 0
+        width: 61
+        height: 32
+      alignment: 9
+      pivot: {x: 0.73770493, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ca0cb0fb5fd13749aadb1695226c67e
+      internalID: -893865103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_07
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 0
+        width: 66
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75757575, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d73b29ab447bab4cba6475bf248b635
+      internalID: -611513636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_08
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 0
+        width: 70
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7714286, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5a24ca357eb59a4dbb559238606614c
+      internalID: 31256496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_09
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 0
+        width: 75
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7866667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05e18320941becd439476d4ac4a6a575
+      internalID: -634924078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_10
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 80
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 227f93e44655ee74e8024510bd7b7b72
+      internalID: 2146484211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_11
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 0
+        width: 85
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8117647, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97356b424a5f54c4685ebe95b7b3c408
+      internalID: 1563086196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_12
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 0
+        width: 90
+        height: 32
+      alignment: 9
+      pivot: {x: 0.82222223, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f224d00aa3799b34ea0408bf9e961a02
+      internalID: -1767250362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_13
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 0
+        width: 95
+        height: 32
+      alignment: 9
+      pivot: {x: 0.83157897, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81812a4411de97d41affbe28217359cb
+      internalID: 399759286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_14
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 0
+        width: 99
+        height: 32
+      alignment: 9
+      pivot: {x: 0.83838385, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc3f9501a879a8c4289b54053ee21d78
+      internalID: -542480956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_15
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 0
+        width: 104
+        height: 32
+      alignment: 9
+      pivot: {x: 0.84615386, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b567e788cd50f941aa21517aaa3109f
+      internalID: 1295223010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glacia_Flight_Launch_16
+      rect:
+        serializedVersion: 2
+        x: 1795
+        y: 0
+        width: 109
+        height: 32
+      alignment: 9
+      pivot: {x: 0.853211, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 008e64dfb03442a439646e7ba7d37dcb
+      internalID: 882418326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Glacia_Flight_00: 136821976
+      Glacia_Flight_01: 1961062224
+      Glacia_Flight_02: 1205967995
+      Glacia_Flight_03: 579675498
+      Glacia_Flight_04: 966473899
+      Glacia_Flight_05: -1087741637
+      Glacia_Flight_06: 1358788102
+      Glacia_Flight_07: -670885675
+      Glacia_Flight_08: -1521511060
+      Glacia_Flight_09: 576491625
+      Glacia_Flight_10: 605688119
+      Glacia_Flight_11: -458541913
+      Glacia_Flight_12: 2025173502
+      Glacia_Flight_13: -1083306128
+      Glacia_Flight_14: 1986091863
+      Glacia_Flight_15: 1584830887
+      Glacia_Flight_16: 1428759634
+      Glacia_Flight_17: 1737902616
+      Glacia_Flight_18: -1911213410
+      Glacia_Flight_19: 1736636327
+      Glacia_Flight_Launch_00: -219094059
+      Glacia_Flight_Launch_01: -1841574889
+      Glacia_Flight_Launch_02: 1821055508
+      Glacia_Flight_Launch_03: 24353582
+      Glacia_Flight_Launch_04: 379200461
+      Glacia_Flight_Launch_05: -1100243999
+      Glacia_Flight_Launch_06: -893865103
+      Glacia_Flight_Launch_07: -611513636
+      Glacia_Flight_Launch_08: 31256496
+      Glacia_Flight_Launch_09: -634924078
+      Glacia_Flight_Launch_10: 2146484211
+      Glacia_Flight_Launch_11: 1563086196
+      Glacia_Flight_Launch_12: -1767250362
+      Glacia_Flight_Launch_13: 399759286
+      Glacia_Flight_Launch_14: -542480956
+      Glacia_Flight_Launch_15: 1295223010
+      Glacia_Flight_Launch_16: 882418326
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

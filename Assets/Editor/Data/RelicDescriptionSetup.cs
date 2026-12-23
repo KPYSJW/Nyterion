@@ -35,7 +35,7 @@ namespace Nytherion.Editor
                 ["Lumen"] = ("공격 시 신성 투사체를 발사하는 소환물 생성", "Summons a companion that fires holy projectiles when you attack."),
                 ["Malleus"] = ("공격 시 저주 투사체를 발사하는 소환물 생성", "Summons a companion that fires cursed projectiles when you attack."),
                 ["Venenus"] = ("공격 시 독 투사체를 발사하는 소환물 생성", "Summons a companion that fires poison projectiles when you attack."),
-                ["BoomMaker"] = ("적을 추적하는 폭발 로봇을 내보내는 BoomMaker 소환", "Summons BoomMaker to deploy robots that chase enemies and explode."),
+                ["BoomMaker"] = ("적을 추적하는 폭발 로봇을 내보내는 폭탄마 소환", "Summons BoomMaker to deploy robots that chase enemies and explode."),
                 ["Comrade Blast"] = ("장착 중 가까운 적에게 미사일을 발사하는 블래스트 소환", "While equipped, summons Blast to fire missiles at nearby enemies."),
                 ["Opapa"] = ("장착 중 적을 관통하고 벽에서 튕기는 오파파 소환", "While equipped, summons Opapa to pierce enemies and bounce off walls."),
                 ["Frog"] = ("푸른 슬라임을 소환합니다.", "Summons a blue slime."),

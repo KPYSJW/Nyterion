@@ -11,31 +11,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47f374264ad54550acfb8860e9dbf0d4, type: 3}
   m_Name: TidalWave_Skill
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   skillID: skill_tidal_wave
   isDisabled: 0
   skillType: 32
-  skillName: "해일"
-  description: "가까운 적에게 파도를 일으켜 피해를 줍니다."
+  skillName: "\uD574\uC77C"
+  description: "\uAC00\uAE4C\uC6B4 \uC801\uC5D0\uAC8C \uD30C\uB3C4\uB97C \uC77C\uC73C\uCF1C
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
   coolDown: 12
   manaCost: 20
   damage: 50
   range: 24
-  icon: {fileID: 100000004, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
+  icon: {fileID: 21300000, guid: 0087611e85fd448eadecd45dc521f953, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 173267292811277316, guid: a0f5aa4ac33e4f5cb763bd6e248645e5, type: 3}
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 4104
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 2560
-  travelDistance: 4
-  rightOffset: 0.7
-  enemySpriteBoundsSource: {fileID: 11400000, guid: e80703e69205d0046a865081dc1dd907, type: 2}
-  framesPerSecond: 16
+  castSound: {fileID: 0}
+  castSoundVolume: 0.7
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
+  unlockMilestoneID: 
   frames:
   - {fileID: 100000000, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
   - {fileID: 100000001, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
@@ -53,3 +49,13 @@ MonoBehaviour:
   - {fileID: 100000013, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
   - {fileID: 100000014, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
   - {fileID: 100000015, guid: e1be2f92eb464080b946aca8cc051e20, type: 3}
+  framesPerSecond: 16
+  travelDistance: 4
+  rightOffset: 0.1
+  enemySpriteBoundsSource: {fileID: 11400000, guid: e80703e69205d0046a865081dc1dd907, type: 2}
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 2560
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4104

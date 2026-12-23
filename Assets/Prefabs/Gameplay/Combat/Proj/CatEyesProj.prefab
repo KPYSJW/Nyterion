@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7065046155421467279}
   - component: {fileID: 7065046155421467280}
   - component: {fileID: 7065046155421467281}
+  - component: {fileID: 93852580006628874}
   m_Layer: 0
   m_Name: CatEyesProj
   m_TagString: Weapon
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: daffafd6edf9be14b84d6519c9e85831, type: 3}
+  m_Sprite: {fileID: 916707911, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -102,8 +103,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 0
   chargePercent: 0
+  effectSizeMultiplier: 1
   traits: 
-  hitEffectPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 8218509159537586159, guid: 7953e50a31b45d240a5a6d5d3e1a7fb3, type: 3}
+  playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 1
+  isChainDamage: 0
   poolTag: CatEyesProj
 --- !u!50 &7065046155421467279
 Rigidbody2D:
@@ -181,3 +186,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   poolTag: CatEyesProj
   returnDelay: 1.5
+--- !u!114 &93852580006628874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7065046155421467275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9390bbca5d2b20b46a9de3369b3089f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  castFrames:
+  - {fileID: 668475199, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: -1177154430, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: -109919167, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: 2101369770, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: 238669417, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: -890152903, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: 59108029, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: -378169310, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: -1198950232, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  - {fileID: 95113921, guid: 614cccc767852cb45998bd27ae697a1d, type: 3}
+  launchFrames: []
+  flightFrames:
+  - {fileID: 916707911, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -440717412, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -289019234, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: 1857999605, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -356797638, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -1499811881, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -2090400341, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -2137772182, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -1994041108, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -2075103055, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: 716424140, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -215390667, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: 1038562614, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: 12823837, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: 232055097, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  - {fileID: -1209766088, guid: 6f254da2b3e785f469547bd896b4fc69, type: 3}
+  framesPerSecond: 25

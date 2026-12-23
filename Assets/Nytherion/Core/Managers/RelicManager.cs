@@ -285,9 +285,10 @@ namespace Nytherion.Core.Managers
             }
 
 
+            // 획득 목록에서 빠진 유물도 기존 세이브에서는 복원한다.
             foreach (var relic in relicDatabaseSO.allRelics)
             {
-                if (relic != null && relic.IsRuntimeAvailable && !relicDatabase.ContainsKey(relic.relicName))
+                if (relic != null && !relic.isDisabled && !relicDatabase.ContainsKey(relic.relicName))
                 {
                     relicDatabase.Add(relic.relicName, relic);
                 }
@@ -548,6 +549,7 @@ namespace Nytherion.Core.Managers
                 if (relicDatabase.TryGetValue(relicId, out RelicData originalData))
                 {
                     var instanceData = Instantiate(originalData);
+                    instanceData.saveOnly = false;
                     var newBlock = new RelicBlock(instanceData);
                     newBlock.SetRotationState(savedBlock.rotationState);
 

@@ -278,7 +278,9 @@ namespace Nytherion.Data.ScriptableObjects.Relics
         public int level = 1;
         [Tooltip("활성화하면 가챠, 보관함 로드 및 테스트용 전체 지급 대상에서 제외됩니다.")]
         public bool isDisabled = false;
-        public bool IsRuntimeAvailable => !isDisabled;
+        [Tooltip("기존 세이브의 보유분만 복원하고 신규 획득 대상에서 제외합니다.")]
+        public bool saveOnly;
+        public bool IsRuntimeAvailable => !isDisabled && !saveOnly;
 
         [Header("복합 효과 및 조건 모듈")]
         public List<RelicEffectModule> effectModules = new List<RelicEffectModule>();

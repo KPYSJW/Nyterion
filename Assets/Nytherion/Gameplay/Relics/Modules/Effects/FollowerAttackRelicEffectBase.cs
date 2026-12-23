@@ -62,6 +62,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         private PlayerManager cachedPlayerManager;
         private PlayerCombat cachedPlayerCombat;
         private GameObject companionObject;
+        private FloatingFollowerVisual companionVisual;
         private int currentLevel;
         private bool hasLoggedMissingProjectile;
         private float nextAttackTime;
@@ -119,8 +120,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             SpriteRenderer companionRenderer = companionObject.AddComponent<SpriteRenderer>();
             companionRenderer.sprite = companionSprite;
 
-            FloatingFollowerVisual companion = companionObject.AddComponent<FloatingFollowerVisual>();
-            companion.Initialize(
+            companionVisual = companionObject.AddComponent<FloatingFollowerVisual>();
+            companionVisual.Initialize(
                 playerController,
                 playerRenderer,
                 localOffset,
@@ -159,6 +160,11 @@ namespace Nytherion.Gameplay.Relics.Modules
             nextAttackTime = Time.time + Mathf.Max(0.1f, attackInterval);
 
             Vector2 normalizedDirection = direction.normalized;
+            if (companionVisual != null && projectilePrefab.TryGetComponent(out FollowerProjectileVisual visual))
+            {
+                // 다중 발사도 동반체에서는 한 번만 연출합니다.
+                companionVisual.PlayCast(visual.CastFrames, normalizedDirection);
+            }
             FollowerAttackSetBonusRuntime setBonus = cachedPlayerManager != null
                 ? cachedPlayerManager.GetComponent<FollowerAttackSetBonusRuntime>()
                 : null;
@@ -225,12 +231,17 @@ namespace Nytherion.Gameplay.Relics.Modules
                 AddProjectileTraits(traits);
 
                 collisionObject.poolTag = projectilePrefab.name;
-                collisionObject.hitEffectPrefab = weaponData != null ? weaponData.hitEffectPrefab : null;
+                // 풀에 남은 이전 무기의 효과 대신 동반체 프리팹의 전용 효과를 우선합니다.
+                GameObject hitEffect = projectilePrefab.TryGetComponent(out CollisionObject template)
+                    ? template.hitEffectPrefab : null;
+                if (hitEffect == null && weaponData != null)
+                    hitEffect = weaponData.hitEffectPrefab;
+                collisionObject.hitEffectPrefab = hitEffect;
                 collisionObject.Configure(
                     GetProjectileDamage(currentWeapon) * setDamageMultiplier,
                     traits,
                     0f,
-                    weaponData != null ? weaponData.hitEffectPrefab : null,
+                    hitEffect,
                     modifiers);
                 collisionObject.effectSizeMultiplier = size;
             }
@@ -310,6 +321,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             cachedPlayerManager = null;
             cachedPlayerCombat = null;
             companionObject = null;
+            companionVisual = null;
             currentLevel = 0;
             hasLoggedMissingProjectile = false;
             nextAttackTime = 0f;
@@ -337,6 +349,33 @@ namespace Nytherion.Gameplay.Relics.Modules
         private float orbitDirection;
         private float orbitRadiusPhase;
         private SpriteRenderer spriteRenderer;
+        private SpriteRenderer castRenderer;
+        private Sprite[] castFrames;
+        private float castStartTime;
+
+        public void PlayCast(Sprite[] frames, Vector2 direction)
+        {
+            if (frames == null || frames.Length == 0)
+                return;
+
+            if (castRenderer == null)
+            {
+                castRenderer = new GameObject("Cast").AddComponent<SpriteRenderer>();
+                castRenderer.transform.SetParent(transform, false);
+                castRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                castRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
+            }
+
+            castRenderer.transform.right = direction;
+            // 투사체 생성 위치와 별개로 발사 연출을 동반체 가장자리에서 띄웁니다.
+            const float castGapPixels = 8f;
+            Sprite sprite = spriteRenderer.sprite;
+            float offset = sprite != null ? (sprite.rect.width * 0.5f + castGapPixels) / sprite.pixelsPerUnit : 0f;
+            castRenderer.transform.localPosition = castRenderer.transform.localRotation * (Vector3.right * offset);
+            castFrames = frames;
+            castStartTime = Time.time;
+            castRenderer.sprite = frames[0];
+        }
 
         public void Initialize(
             PlayerController owner,
@@ -375,6 +414,19 @@ namespace Nytherion.Gameplay.Relics.Modules
         private void LateUpdate()
         {
             UpdatePosition();
+            if (castFrames == null)
+                return;
+
+            int index = Mathf.FloorToInt((Time.time - castStartTime) * 25f);
+            if (index < castFrames.Length)
+            {
+                castRenderer.sprite = castFrames[index];
+            }
+            else
+            {
+                castRenderer.sprite = null;
+                castFrames = null;
+            }
         }
 
         private void UpdatePosition()

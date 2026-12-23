@@ -24,8 +24,8 @@ namespace Nytherion.Editor
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string SpriteRoot = "Assets/Nytherion/Art/Relics/Sprites/";
         private static readonly string[] Ids = { "BlueFish", "BlueApple", "Stardust", "ManaCrystal", "BottledDawn", "PollutedPlant", "Astril", "WraithKey" };
-        private static readonly string[] Names = { "청어", "청색 사과", "별빛가루", "자수정", "별칩이 담긴 병", "오염된 식물", "아스트릴", "망령의 열쇠" };
-        private static readonly string[] English = { "Blue Fish", "Blue Apple", "Stardust", "Amethyst", "Bottled Star Chips", "Polluted Plant", "Astril", "Wraith Key" };
+        private static readonly string[] Names = { "청어", "청색 사과", "별빛가루", "자수정", "별이 담긴 병", "오염된 식물", "아스트릴", "망령의 열쇠" };
+        private static readonly string[] English = { "Blue Fish", "Blue Apple", "Stardust", "Amethyst", "Star in a Bottle", "Polluted Plant", "Astril", "Wraith Key" };
         private static readonly string[] Icons = { "BlueFish", "BlueApple", "ManaRelic03", "ManaRelic04", "ManaRelic05", "PollutedPlant", "Astril", "WraithKey" };
         private static readonly Rarity[] Rarities = { Rarity.Common, Rarity.Uncommon, Rarity.Rare, Rarity.Rare, Rarity.Epic, Rarity.Uncommon, Rarity.Rare, Rarity.Epic };
         private static readonly float[] Capacity = { 20f, 0f, 15f, 50f, 0f, -20f, 25f, 0.3f };
@@ -53,7 +53,7 @@ namespace Nytherion.Editor
                         EditorUtility.SetDirty(relic);
                     }
                     AssetDatabase.SaveAssets();
-                    File.WriteAllText(Output + "/names.txt", "PASS 자수정 / 별칩이 담긴 병 표시 이름 변경, 기존 ID·효과·아이콘 유지");
+                    File.WriteAllText(Output + "/names.txt", "PASS 자수정 / 별이 담긴 병 표시 이름 변경, 기존 ID·효과·아이콘 유지");
                 }
                 catch (Exception error) { File.WriteAllText(Output + "/names.txt", "FAIL " + error); Debug.LogException(error); }
                 return;
