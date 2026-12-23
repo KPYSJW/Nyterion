@@ -17,7 +17,7 @@ namespace Nytherion.GamePlay.Skills
         private float sparkleStartedAt;
         private PlayerHealth health;
         private Collider2D body;
-        private float startedAt;
+        private float castStartedAt;
         private int healsPerSecond;
         private int processedTicks;
 
@@ -42,6 +42,9 @@ namespace Nytherion.GamePlay.Skills
 
             foreach (Sprite frame in data.frames)
                 if (frame == null) return false;
+            if (data.castFrames != null)
+                foreach (Sprite frame in data.castFrames)
+                    if (frame == null) return false;
 
             return caster.TryGetComponent(out health) && health.CurrentHealth > 0f &&
                    caster.TryGetComponent(out body);
@@ -62,10 +65,11 @@ namespace Nytherion.GamePlay.Skills
                 spring.sortingOrder = GroundOrder;
             }
 
-            spring.transform.position = FootPosition();
-            spring.sprite = data.frames[0];
-            spring.transform.localScale = Vector3.one * (data.range * spring.sprite.pixelsPerUnit / SurfaceRadiusX);
-            startedAt = Time.time;
+            float offsetY = data.spawnOffsetYPixels / data.frames[0].pixelsPerUnit;
+            spring.transform.position = FootPosition() + Vector3.up * offsetY;
+            spring.sprite = data.castFrames != null && data.castFrames.Length > 0 ? data.castFrames[0] : data.frames[0];
+            spring.transform.localScale = Vector3.one * (data.range * data.frames[0].pixelsPerUnit / SurfaceRadiusX);
+            castStartedAt = Time.time;
             playerSprite = caster.GetComponent<SpriteRenderer>();
             if (sparkles != null) sparkles.enabled = false;
             var owner = SkillOwner;
@@ -84,7 +88,20 @@ namespace Nytherion.GamePlay.Skills
             }
 
             var data = (HealingSpringSkillData)skillData;
-            float elapsed = Time.time - startedAt;
+            float elapsed = Time.time - castStartedAt;
+            if (data.castFrames != null && data.castFrames.Length > 0)
+            {
+                float fps = Mathf.Max(1f, data.castFramesPerSecond);
+                int frame = Mathf.FloorToInt(elapsed * fps);
+                if (frame < data.castFrames.Length)
+                {
+                    spring.sprite = data.castFrames[frame];
+                    return;
+                }
+
+                // 시전 연출이 끝난 순간부터 샘의 지속시간과 회복 횟수를 계산합니다.
+                elapsed -= data.castFrames.Length / fps;
+            }
             spring.sprite = data.frames[Mathf.FloorToInt(elapsed * data.framesPerSecond) % data.frames.Length];
             Vector2 offset = body.bounds.center - spring.transform.position;
             float unitsPerPixel = data.range / SurfaceRadiusX;
