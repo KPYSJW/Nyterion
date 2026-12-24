@@ -38,10 +38,11 @@ namespace Nytherion.GamePlay.Skills
 
         protected override void Activate()
         {
+            int level = CurrentSkillLevel;
             foreach (StatusEffectManager statuses in targets)
             {
                 statuses.ConfigureCombatContext(SkillOwner);
-                statuses.ApplyEffect(new WaterPrisonEffect((WaterPrisonSkillData)skillData));
+                statuses.ApplyEffect(new WaterPrisonEffect((WaterPrisonSkillData)skillData, level));
             }
             targets.Clear();
         }

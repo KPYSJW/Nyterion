@@ -26,6 +26,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("레벨업 시 비율 증가량")]
         public float ratioPerLevel = 0.1f;
 
+        [Tooltip("대상 스탯에 퍼센트 보정으로 적용할지 여부")]
+        public bool targetIsPercentage = false;
+
         private PlayerManager cachedPlayerManager;
         private int currentLevel;
         private StatModifier currentModifier;
@@ -84,7 +87,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 stat = targetStat,
                 value = targetValueIncrease,
                 valuePerLevel = 0f,
-                isPercentage = false
+                isPercentage = targetIsPercentage
             };
 
             cachedPlayerManager.AddTemporaryStatModifier(currentModifier);
@@ -106,6 +109,10 @@ namespace Nytherion.Gameplay.Relics.Modules
                 case StatType.DashCooldown: return data.dashCooldown;
                 case StatType.ExtraProjectiles: return data.extraProjectiles;
                 case StatType.ProjectileSize: return data.projectileSizeMultiplier;
+                case StatType.MaxMana: return data.maxMana;
+                case StatType.ManaRegenPerSecond: return data.manaRegenPerSecond;
+                case StatType.SkillDamage: return data.skillDamageMultiplier;
+                case StatType.SkillCooldown: return data.skillCooldownMultiplier;
                 default: return 0f;
             }
         }

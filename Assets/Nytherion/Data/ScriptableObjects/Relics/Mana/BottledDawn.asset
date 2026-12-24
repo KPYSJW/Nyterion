@@ -15,9 +15,8 @@ MonoBehaviour:
   relicName: BottledDawn
   koreanName: "별이 담긴 병"
   englishName: Star in a Bottle
-  description_KR: "\uCD08\uB2F9 \uB9C8\uB098 \uD68C\uBCF5 +2 (\uB808\uBCA8\uB2F9
-    +0.4)"
-  description_EN: Mana Regen +2/sec (+0.4 per level)
+  description_KR: "\ucd08\ub2f9 \ub9c8\ub098 \ud68c\ubcf5 +1.2 (\ub808\ubca8\ub2f9 +0.2). \ud604\uc7ac \ub9c8\ub098 50% \uc774\uc0c1\uc774\uba74 \uc2a4\ud0ac \ub9c8\ub098 \uc18c\ubaa8 +30%, \uc2a4\ud0ac \ud53c\ud574 +35% (\ub808\ubca8\ub2f9 +7%p). 50% \ubbf8\ub9cc\uc774\uba74 \ub9c8\ub098 \ud68c\ubcf5 -35%."
+  description_EN: "Mana Regen +1.2/sec (+0.2/lv). At 50%+ mana: Skill Mana Cost +30%, Skill Damage +35% (+7pp/lv). Below 50% mana: Mana Regen -35%."
   Image: {fileID: 21300000, guid: 94561880f426a1047963af3b933ad78e, type: 3}
   rarity: 3
   level: 1
@@ -29,6 +28,7 @@ MonoBehaviour:
       rid: -2
     effects:
     - rid: 1314306264876711940
+    - rid: 1314306264876711941
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
   shape:
@@ -55,8 +55,8 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 18
-    value: 2
-    valuePerLevel: 0.4
+    value: 1.2
+    valuePerLevel: 0.2
     isPercentage: 0
   references:
     version: 2
@@ -68,6 +68,14 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 18
-          value: 2
-          valuePerLevel: 0.4
+          value: 1.2
+          valuePerLevel: 0.2
           isPercentage: 0
+    - rid: 1314306264876711941
+      type: {class: ManaThresholdStanceEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        manaThresholdRatio: 0.5
+        highManaCostMultiplier: 1.3
+        highManaSkillDamageBonus: 0.35
+        highManaSkillDamageBonusPerLevel: 0.07
+        lowManaRegenPenalty: 0.35

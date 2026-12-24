@@ -6,6 +6,9 @@ namespace Nytherion.Data.ScriptableObjects.Skill
     public sealed class WaterPrisonSkillData : SkillData
     {
         public const float Duration = 2f;
+        [Min(0f)] public float durationPerLevel = 1f / 6f;
+        public float GetDuration(int level) => Duration + durationPerLevel * Mathf.Max(0, level - 1);
+
         public LayerMask targetLayers;
         public Sprite[] frames;
         public Sprite[] burstFrames;

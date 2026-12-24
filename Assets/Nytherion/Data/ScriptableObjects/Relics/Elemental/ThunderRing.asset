@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: ThunderRing
+  m_EditorClassIdentifier:
+  relicName: ThunderRing
+  koreanName: "\ub1cc\uc804\uc758 \uace0\ub9ac"
+  englishName: "Thunder Ring"
+  description_KR: "\uc804\uae30 \uc7a5\ube44 \uc7a5\ucc29 \uc2dc \ub300\uc2dc \ucda9\uaca9\ud30c\ub97c \ubc1c\ub3d9\ud558\uace0, \uc801\uc911 4\ud68c\ub9c8\ub2e4 4\ucd08\uac04 \uacf5\uaca9 \uc18d\ub3c4 +35% (\ub808\ubca8\ub2f9 +5%p), \uce58\uba85\ud0c0 \ud655\ub960 +15%p."
+  description_EN: "With Lightning gear, dashing triggers a shockwave and every 4 hits grant +35% (+5pp/lv) Attack Speed and +15pp Crit Chance for 4s."
+  Image: {fileID: 21300000, guid: e505a009b1c24d3e8f4a5b6c7d8e9f09, type: 3}
+  rarity: 4
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 1000
+    effects:
+    - rid: 1001
+    - rid: 1002
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 3
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: StormArcherSeries
+  synergySetBonusData: {fileID: 11400000, guid: 2b58d07a0be049d0ae64c7aad4390f1a, type: 2}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: EquipmentTraitCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        requiredTrait: 5
+    - rid: 1001
+      type: {class: DashShockwaveEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        radius: 3.5
+        baseDamage: 18
+        moveSpeedRatio: 3
+        levelScalingRatio: 0.25
+    - rid: 1002
+      type: {class: HitCountStatBuffEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        requiredHits: 4
+        durationSeconds: 4
+        buffModifiers:
+        - stat: 6
+          value: 0.35
+          valuePerLevel: 0.05
+          isPercentage: 1
+        - stat: 13
+          value: 0.15
+          valuePerLevel: 0
+          isPercentage: 0

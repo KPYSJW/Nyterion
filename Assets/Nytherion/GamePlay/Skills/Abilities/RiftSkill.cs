@@ -40,8 +40,9 @@ namespace Nytherion.GamePlay.Skills
                 slash = Instantiate(data.slashPrefab);
                 slashes.Add(slash);
             }
-            slash.Begin(data, caster, targetPosition, castRotation, ApplySkillDamage(data.damage),
-                ApplySkillDamage(data.fieldDamage), EffectSizeMultiplier);
+            float multiplier = data.GetBaseDamageMultiplier(CurrentSkillLevel) * SkillDamageMultiplier;
+            slash.Begin(data, caster, targetPosition, castRotation, data.damage * multiplier,
+                data.fieldDamage * multiplier, EffectSizeMultiplier);
         }
 
         private void OnDisable()

@@ -4,6 +4,8 @@ using Nytherion.Core.Utils;
 
 namespace Nytherion.Data.ScriptableObjects.Skill
 {
+    public enum SkillCategory { None, MagicBolt }
+
     [CreateAssetMenu(fileName = "NewSkillData", menuName = "Data/Skill")]
     public class SkillData : ScriptableObject
     {
@@ -17,6 +19,16 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Header("Skill Type")]
         public SkillType skillType;
 
+        public SkillCategory Category => skillType switch
+        {
+            SkillType.Fireball or SkillType.IceShot or SkillType.MagicMissile or SkillType.LightBolt
+                or SkillType.DarkBolt or SkillType.Thunderbolt or SkillType.SoulEater => SkillCategory.MagicBolt,
+            _ => SkillCategory.None
+        };
+
+        public int GetManaCost(int boltDiscount) =>
+            Mathf.Max(0, manaCost - (Category == SkillCategory.MagicBolt ? boltDiscount : 0));
+
         [Header("Skill Info")]
         public string skillName;
         [TextArea(3, 5)] 
@@ -26,17 +38,21 @@ namespace Nytherion.Data.ScriptableObjects.Skill
             LocalizationKeys.SkillName(skillID),
             skillName,
             skillName);
-        public string Description => LocalizationText.Get(
+        public string Description => GetDescription(0);
+        public string GetDescription(int boltDiscount) => LocalizationText.Get(
             LocalizationTables.Skills,
             LocalizationKeys.SkillDescription(skillID),
             description,
             description) + "\n" + LocalizationText.Get(LocalizationTables.UI,
-                "ui.skill.mana_cost", "마나 : [{0}]", "Mana : [{0}]", Mathf.Max(0, manaCost));
+                "ui.skill.mana_cost", "마나 : [{0}]", "Mana : [{0}]", GetManaCost(boltDiscount));
         public int skillLevel;
         public int exp;
         public float coolDown;
         [Min(0)] public int manaCost;
         public float damage;
+        [Min(0f), Tooltip("레벨당 기본 피해 증가율입니다. 0.1이면 레벨마다 기본 피해의 10%를 더합니다.")]
+        public float baseDamageGrowthPerLevel;
+        public float GetBaseDamageMultiplier(int level) => 1f + baseDamageGrowthPerLevel * Mathf.Max(0, level - 1);
         public float range;
 
         [Header("Skill Icon")]

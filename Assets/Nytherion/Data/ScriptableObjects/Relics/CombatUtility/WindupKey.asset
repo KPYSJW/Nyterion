@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: WindupKey
+  m_EditorClassIdentifier:
+  relicName: WindupKey
+  koreanName: "\ud0dc\uc5fd"
+  englishName: "Windup Key"
+  description_KR: "\ud604\uc7ac \uccb4\ub825\uc774 30% \uc774\ud558\uac00 \ub418\uba74 25\ucd08\ub9c8\ub2e4 \ucd5c\ub300 \uccb4\ub825\uc758 25% (\ub808\ubca8\ub2f9 +4%p)\ub97c \uc989\uc2dc \ud68c\ubcf5\ud55c\ub2e4."
+  description_EN: "When HP drops to 30% or below, instantly heal 25% (+4pp/lv) of Max HP (25s cooldown)."
+  Image: {fileID: 21300000, guid: e101a006b1c24d3e8f4a5b6c7d8e9f06, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: LowHealthBurstHealEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        triggerHealthRatio: 0.3
+        healMaxHealthRatio: 0.25
+        healMaxHealthRatioPerLevel: 0.04
+        cooldownSeconds: 25

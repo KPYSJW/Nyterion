@@ -231,12 +231,14 @@ namespace Nytherion.GamePlay.Skills
             if (isBuffActive && playerHealth != null && lifestealData != null)
             {
                 // 스킬 레벨에 따른 최종 흡혈 비율 계산
-                float finalHealRatio = lifestealData.healRatio + (lifestealData.healRatioPerLevel * Mathf.Max(0, lifestealData.skillLevel - 1));
+                PlayerManager player = SkillOwner;
+                int level = player != null ? player.GetSkillLevel(lifestealData) : Mathf.Max(1, lifestealData.skillLevel);
+                float finalHealRatio = lifestealData.healRatio + lifestealData.healRatioPerLevel * Mathf.Max(0, level - 1);
                 float healAmount = damageAmount * finalHealRatio;
 
                 // 플레이어 체력 회복
                 playerHealth.Heal(healAmount);
-                Debug.Log($"[LifestealBuffSkill] 흡혈 효과 발생: {healAmount} 회복 (비율: {finalHealRatio * 100}%, 스킬레벨: {lifestealData.skillLevel})");
+                Debug.Log($"[LifestealBuffSkill] 흡혈 효과 발생: {healAmount} 회복 (비율: {finalHealRatio * 100}%, 스킬레벨: {level})");
             }
         }
 

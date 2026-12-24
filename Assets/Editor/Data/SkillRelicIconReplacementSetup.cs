@@ -30,7 +30,7 @@ namespace Nytherion.Editor
 
         private static readonly Entry[] Entries =
         {
-            new Entry { relic = "GravityStone", icon = "SkillRelicBlackhole", id = "DenseStone", korean = "응축된 돌", english = "Dense Stone", stat = StatType.MaxMana, value = 20, growth = 5, rarity = Rarity.Common, descriptionKr = "최대 마나 +20 (레벨당 +5)", descriptionEn = "Max Mana +20 (+5 per level)" },
+            new Entry { relic = "GravityStone", icon = "SkillRelicBlackhole", id = "DenseStone", korean = "응축된 돌", english = "Dense Stone", stat = StatType.SkillCooldown, value = -0.04f, growth = -0.01f, percentage = true, rarity = Rarity.Common, descriptionKr = "스킬 쿨타임 -4% (레벨당 -1%p)", descriptionEn = "Skill cooldown -4% (-1pp per level)" },
             new Entry { relic = "Relic_Decoy", icon = "SkillRelicDecoy" },
             new Entry { relic = "Meteorite", icon = "SkillRelicMeteor", id = "FallenStar", korean = "떨어진 별", english = "Fallen Star", stat = StatType.SkillDamage, value = 0.15f, growth = 0.05f, rarity = Rarity.Rare, descriptionKr = "스킬 피해 +15% (레벨당 +5%p)", descriptionEn = "Skill damage +15% (+5pp per level)" },
             new Entry { relic = "ScrollofShadowClone", icon = "SkillRelicShadowClone", id = "ShadowScript", korean = "그림자 비급", english = "Shadow Script", stat = StatType.CritChance, value = 0.04f, growth = 0.01f, rarity = Rarity.Rare, descriptionKr = "치명타 확률 +4%p (레벨당 +1%p)", descriptionEn = "Critical chance +4pp (+1pp per level)" },

@@ -29,7 +29,8 @@ namespace Nytherion.GamePlay.Skills
                 tank.Sounds = Sounds;
                 tanks.Add(tank);
             }
-            tank.Begin(data, position, aimDirection, EffectSizeMultiplier, SkillDamageMultiplier,
+            tank.Begin(data, position, aimDirection, EffectSizeMultiplier,
+                data.GetBaseDamageMultiplier(CurrentSkillLevel) * SkillDamageMultiplier,
                 caster != null ? caster : transform);
         }
 

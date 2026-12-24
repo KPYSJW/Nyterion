@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: StarWhale
+  m_EditorClassIdentifier:
+  relicName: StarWhale
+  koreanName: "\ubcc4\uace0\ub798"
+  englishName: "Star Whale"
+  description_KR: "\ucd5c\ub300 \ub9c8\ub098 +40 (\ub808\ubca8\ub2f9 +10). \ud604\uc7ac \ub9c8\ub098\uac00 25% \uc774\ud558\uac00 \ub418\uba74 20\ucd08\ub9c8\ub2e4 \ucd5c\ub300 \ub9c8\ub098\uc758 30% (\ub808\ubca8\ub2f9 +5%p) \uc989\uc2dc \ud68c\ubcf5."
+  description_EN: "Max Mana +40 (+10/lv). When mana drops to 25% or below, instantly restore 30% (+5pp/lv) of Max Mana (20s cooldown)."
+  Image: {fileID: 21300000, guid: 954546a119ab4146a6de65ea372233b3, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - condition:
+      rid: -2
+    effects:
+    - rid: 1001
+    - rid: 1002
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId:
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 17
+          value: 40
+          valuePerLevel: 10
+          isPercentage: 0
+    - rid: 1002
+      type: {class: LowManaBurstRecoveryEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        triggerManaRatio: 0.25
+        restoreMaxManaRatio: 0.3
+        restoreMaxManaRatioPerLevel: 0.05
+        cooldownSeconds: 20

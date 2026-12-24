@@ -43,7 +43,7 @@ namespace Nytherion.GamePlay.Skills
             }
 
             // 최종 데미지 계산 : 기본 데미지 비율 + (레벨업 당 증가하는 비율 * (현재 스킬 레벨 - 1))
-            float finalDamageRatio = cloneData.baseDamageRatio + (cloneData.damageRatioPerLevel * Mathf.Max(0, cloneData.skillLevel - 1));
+            float finalDamageRatio = cloneData.GetDamageRatio(CurrentSkillLevel);
 
             // 분신 시각 효과 활성화 및 초기화 
             currentClone.ActivateVisuals();

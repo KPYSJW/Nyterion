@@ -12,8 +12,10 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Tooltip("지속 시간")]
         public float duration = 10f;
         [Tooltip("기본 데미지 비율 (예: 0.3 = 30%)")]
-        public float baseDamageRatio = 0.3f;
+        public float baseDamageRatio = 0.45f;
         [Tooltip("스킬 레벨업 당 증가하는 데미지 비율")]
         public float damageRatioPerLevel = 0.05f;
+
+        public float GetDamageRatio(int level) => baseDamageRatio + damageRatioPerLevel * Mathf.Max(0, level - 1);
     }
 }

@@ -18,10 +18,10 @@ namespace Nytherion.GamePlay.Combat
         private bool burstStarted;
         private int appliedFrame;
 
-        public WaterPrisonEffect(WaterPrisonSkillData data)
+        public WaterPrisonEffect(WaterPrisonSkillData data, int level = 1)
         {
             this.data = data;
-            Duration = WaterPrisonSkillData.Duration;
+            Duration = data.GetDuration(level);
         }
 
         public override void OnApply()
@@ -53,6 +53,11 @@ namespace Nytherion.GamePlay.Combat
             }
             bubble.enabled = true;
             OnUpdate(0f);
+        }
+
+        public override void OnStack(StatusEffect newEffect)
+        {
+            if (newEffect is WaterPrisonEffect next) ModifyDuration(next.Duration);
         }
 
         public override void ResetDuration()

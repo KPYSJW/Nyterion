@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: PrismShard
+  m_EditorClassIdentifier:
+  relicName: PrismShard
+  koreanName: "\uc2ec\ud574 \uc9c4\uc8fc"
+  englishName: "Abyssal Pearl"
+  description_KR: "\ub9c8\ud0c4\uc774 \uc8fc\ubcc0 \uc801\uc5d0\uac8c \ucd5c\ub300 3\ud68c \ud295\uae30\uba70 \ud295\uae38 \ub54c\ub9c8\ub2e4 \ud53c\ud574\uac00 20% \uac10\uc18c\ud55c\ub2e4."
+  description_EN: "Magic bolts bounce to nearby enemies up to 3 times, losing 20% damage per bounce."
+  Image: {fileID: 21300000, guid: 023bc2efcdf2467aaa328c1a5f06d957, type: 3}
+  rarity: 2
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 3
+    bounceDamageLoss: 0.2
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId:
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds: []

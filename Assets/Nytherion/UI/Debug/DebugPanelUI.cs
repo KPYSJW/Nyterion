@@ -986,8 +986,8 @@ namespace Nytherion.UI.Test
                 (EquipmentTrait.Lightning, "전격"),
                 (EquipmentTrait.Poison, "독"),
                 (EquipmentTrait.Curse, "저주"),
-                (EquipmentTrait.Holy, "신성"),
-                (EquipmentTrait.Demonic, "마성")
+                (EquipmentTrait.Holy, "빛"),
+                (EquipmentTrait.Demonic, "어둠")
             };
             foreach (var entry in traits)
             {

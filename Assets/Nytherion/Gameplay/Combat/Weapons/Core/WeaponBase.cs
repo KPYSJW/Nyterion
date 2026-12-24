@@ -35,7 +35,9 @@ namespace Nytherion.GamePlay.Combat
         public float damageMultiplier = 1.0f;
         private float genericChargeDamageMultiplier = 1.0f;
 
-        protected float EffectiveDamageMultiplier => damageMultiplier * genericChargeDamageMultiplier;
+        // 무기별 충전 배율이 바뀌어도 분신의 피해 비율은 유지합니다.
+        internal float CloneDamageRatio { get; set; } = 1f;
+        protected float EffectiveDamageMultiplier => damageMultiplier * genericChargeDamageMultiplier * CloneDamageRatio;
         public float CurrentDamageMultiplier => EffectiveDamageMultiplier;
 
         /// <summary>공격 연출과 실제 피해 판정에 함께 적용할 효과 크기입니다.</summary>

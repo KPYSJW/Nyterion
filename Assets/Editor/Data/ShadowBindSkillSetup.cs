@@ -108,7 +108,7 @@ namespace Nytherion.Editor
                 data.manaCost = 20;
                 data.damage = 0f;
                 data.range = 6f;
-                data.bindDuration = 3f;
+                data.bindDuration = 2f;
                 data.targetLayers = LayerMask.GetMask("Enemy");
                 AssetDatabase.CreateAsset(data, DataPath);
             }

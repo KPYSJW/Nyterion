@@ -19,7 +19,9 @@ namespace Nytherion.GamePlay.Skills
         private float damage, size, flightTime, animationTime;
         private bool impacting;
 
-        public void Begin(DarkboltSkillData skill, Vector3 origin, Vector2 aim, float castDamage, float castSize)
+        private readonly MagicBoltFlight flight = new MagicBoltFlight();
+
+        internal void Begin(MagicBoltCast cast, DarkboltSkillData skill, Vector3 origin, Vector2 aim, float castDamage, float castSize)
         {
             data = skill;
             direction = aim.normalized;
@@ -28,6 +30,7 @@ namespace Nytherion.GamePlay.Skills
             flightTime = 0f;
             animationTime = 0f;
             impacting = false;
+            flight.Begin(cast, origin, direction);
             transform.SetPositionAndRotation(origin, Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg));
             transform.localScale = Vector3.one * (size * Mathf.Max(0.01f, data.projectileVisualScale));
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
@@ -55,6 +58,7 @@ namespace Nytherion.GamePlay.Skills
             spriteRenderer.sprite = data.projectileFrames[Mathf.FloorToInt(animationTime * data.projectileFps) % data.projectileFrames.Length];
             float remaining = Mathf.Max(0f, data.projectileLifetime - flightTime);
             float stepTime = Mathf.Min(Time.deltaTime, remaining);
+            flight.Steer(transform, ref direction, stepTime);
             float distance = Mathf.Max(0f, data.speed) * stepTime;
             ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
             filter.SetLayerMask(data.collisionLayers);
@@ -66,9 +70,16 @@ namespace Nytherion.GamePlay.Skills
                 EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
                 if (enemy != null)
                 {
-                    if (!enemy.isActiveAndEnabled || enemy.isDead) continue;
+                    if (!flight.TryHit(enemy)) continue;
                     if (Sounds != null) Sounds.PlayImpact();
                     ((IDamageable)enemy).TakeDamage(damage);
+                    BoltHit result = flight.Resolve(hit.centroid, transform, ref direction, ref damage);
+                    if (result == BoltHit.Pierce) continue;
+                    if (result == BoltHit.Bounce)
+                    {
+                        flightTime += stepTime;
+                        return;
+                    }
                     StartImpact(hit.point);
                     return;
                 }

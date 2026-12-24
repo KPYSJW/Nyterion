@@ -42,6 +42,7 @@ namespace Nytherion.GamePlay.Skills
                 GetComponentInParent<PlayerSkillManager>();
             int extra = player != null && player.currentPlayerData != null
                 ? Mathf.Max(0, Mathf.FloorToInt(player.currentPlayerData.extraProjectiles)) : 0;
+            var boltCast = CreateBoltCast();
             int count = 1 + extra;
             float centerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             float damage = ApplySkillDamage(data.GetDamage(level));
@@ -61,7 +62,7 @@ namespace Nytherion.GamePlay.Skills
                 float offset = count == 1 ? 0f : Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, i / (float)(count - 1));
                 float radians = (centerAngle + offset) * Mathf.Deg2Rad;
                 Vector2 launchDirection = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
-                projectile.Begin(data, origin, launchDirection, damage, size,
+                projectile.Begin(boltCast, data, origin, launchDirection, damage, size,
                     skills != null && skills.DebugIceShotHoming,
                     skills != null ? skills.DebugFireballHomingTurnSpeed : 180f,
                     skills != null ? skills.DebugFireballHomingStraightTime : 0f);

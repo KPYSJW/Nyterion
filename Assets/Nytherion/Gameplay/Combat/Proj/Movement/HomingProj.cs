@@ -186,7 +186,8 @@ namespace Nytherion.GamePlay.Combat
             return SelectClosestEnemy(origin, Mathf.Infinity, camera);
         }
 
-        public static Collider2D FindClosestEnemy(Vector2 origin, float radius, LayerMask layers = default)
+        public static Collider2D FindClosestEnemy(Vector2 origin, float radius, LayerMask layers = default,
+            HashSet<EnemyBase> excluded = null)
         {
             if (radius <= 0f) return null;
             if (layers.value == 0) layers = LayerMask.GetMask("Enemy");
@@ -194,10 +195,10 @@ namespace Nytherion.GamePlay.Combat
             filter.SetLayerMask(layers);
             homingBuffer.Clear();
             Physics2D.OverlapCircle(origin, radius, filter, homingBuffer);
-            return SelectClosestEnemy(origin, radius * radius, null);
+            return SelectClosestEnemy(origin, radius * radius, null, excluded);
         }
 
-        private static Collider2D SelectClosestEnemy(Vector2 origin, float maxDistanceSqr, Camera camera)
+        private static Collider2D SelectClosestEnemy(Vector2 origin, float maxDistanceSqr, Camera camera, HashSet<EnemyBase> excluded = null)
         {
             float closestDistanceSqr = float.PositiveInfinity;
             Collider2D closest = null;
@@ -206,6 +207,7 @@ namespace Nytherion.GamePlay.Combat
                 Collider2D hit = homingBuffer[i];
                 MonoBehaviour damageable = hit != null ? hit.GetComponentInParent<IDamageable>() as MonoBehaviour : null;
                 if (!IsAlive(hit, damageable)) continue;
+                if (excluded != null && (!(damageable is EnemyBase enemy) || excluded.Contains(enemy))) continue;
                 // 자식 감지용 트리거를 목표로 삼지 않고 실제 적 몸체를 선택합니다.
                 if (hit.isTrigger && hit.transform != damageable.transform) continue;
                 float distanceSqr = ((Vector2)hit.bounds.center - origin).sqrMagnitude;

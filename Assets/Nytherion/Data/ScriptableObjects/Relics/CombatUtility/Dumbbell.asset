@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: Dumbbell
+  m_EditorClassIdentifier:
+  relicName: Dumbbell
+  koreanName: "\uc544\ub839"
+  englishName: "Dumbbell"
+  description_KR: "\ucd5c\ub300 \uccb4\ub825 +50 (\ub808\ubca8\ub2f9 +10). \ucd5c\ub300 \uccb4\ub825 100\ub2f9 \uc6d0\uac70\ub9ac \uacf5\uaca9\ub825 +5 (\ub808\ubca8\ub2f9 +1)."
+  description_EN: "Max Health +50 (+10/lv). Grants +5 (+1/lv) Ranged Damage per 100 Max Health."
+  Image: {fileID: 21300000, guid: e101a003b1c24d3e8f4a5b6c7d8e9f03, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1001
+    - rid: 1002
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: GuardianSeries
+  synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 0
+          value: 50
+          valuePerLevel: 10
+          isPercentage: 0
+    - rid: 1002
+      type: {class: ProportionalStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        sourceStat: 0
+        targetStat: 4
+        ratio: 0.05
+        ratioPerLevel: 0.01
+        targetIsPercentage: 0

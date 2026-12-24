@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: CrimsonCore
+  m_EditorClassIdentifier:
+  relicName: CrimsonCore
+  koreanName: "\ub3d9\ub825 \ud050\ube0c"
+  englishName: "Power Cube"
+  description_KR: "\ub300\uc2dc\ud560 \ub54c\ub9c8\ub2e4 \ucda9\uc804\uc744 \uc5bb\ub294\ub2e4 (\ucd5c\ub300 3\uc911\ucca9). \ub2e4\uc74c \uc9c1\uc811 \ud0c0\uaca9 \uc2dc \uc911\ucca9\ub2f9 +35% (\ub808\ubca8\ub2f9 +5%p) \ucd94\uac00 \ud53c\ud574."
+  description_EN: "Dashing grants a charge (max 3). Next direct hit deals +35% (+5pp/lv) bonus damage per stack."
+  Image: {fileID: 21300000, guid: e202a002b1c24d3e8f4a5b6c7d8e9f02, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: MobileWarriorSeries
+  synergySetBonusData: {fileID: 11400000, guid: 7b3d90ce1f2c4e4ebab8c9f534f67823, type: 2}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: DashChargeNextHitEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        maxStacks: 3
+        bonusDamageRatioPerStack: 0.35
+        bonusDamageRatioPerLevel: 0.05

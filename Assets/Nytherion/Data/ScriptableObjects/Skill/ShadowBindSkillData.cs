@@ -7,7 +7,10 @@ namespace Nytherion.Data.ScriptableObjects.Skill
     public sealed class ShadowBindSkillData : SkillData
     {
         [Header("속박")]
-        [Min(0.01f)] public float bindDuration = 3f;
+        [Min(0.01f)] public float bindDuration = 2f;
+        [Min(0f)] public float bindDurationPerLevel = 1f / 6f;
+        public float GetBindDuration(int level) => bindDuration + bindDurationPerLevel * Mathf.Max(0, level - 1);
+
         public LayerMask targetLayers;
 
         [Header("속박 연출")]
