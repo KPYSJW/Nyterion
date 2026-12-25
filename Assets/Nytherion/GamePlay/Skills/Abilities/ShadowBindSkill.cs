@@ -44,11 +44,12 @@ namespace Nytherion.GamePlay.Skills
         {
             ShadowBindSkillData data = (ShadowBindSkillData)skillData;
             CollectTargets(data);
+            int level = CurrentSkillLevel;
             foreach (EnemyBase enemy in targets)
             {
                 StatusEffectManager statuses = enemy.GetComponent<StatusEffectManager>();
                 statuses.ConfigureCombatContext(SkillOwner);
-                statuses.ApplyEffect(new ShadowBindEffect(data, SkillOwner != null ? SkillOwner.ObjectPool : null));
+                statuses.ApplyEffect(new ShadowBindEffect(data, SkillOwner != null ? SkillOwner.ObjectPool : null, level));
             }
         }
     }

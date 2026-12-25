@@ -285,9 +285,10 @@ namespace Nytherion.Core.Managers
             }
 
 
+            // 획득 목록에서 빠진 유물도 기존 세이브에서는 복원한다.
             foreach (var relic in relicDatabaseSO.allRelics)
             {
-                if (relic != null && relic.IsRuntimeAvailable && !relicDatabase.ContainsKey(relic.relicName))
+                if (relic != null && !relic.isDisabled && !relicDatabase.ContainsKey(relic.relicName))
                 {
                     relicDatabase.Add(relic.relicName, relic);
                 }
@@ -330,7 +331,7 @@ namespace Nytherion.Core.Managers
             return true;
         }
 
-        public int StageForDismantleUpToRarity(Rarity maxRarity)
+        public int StageForDismantleUpToRarity(Rarity maxRarity, Predicate<RelicBlock> filter = null)
         {
             if (!IsInitialized || dismantleRewards == null || currentlyDraggedBlock != null ||
                 maxRarity < Rarity.Common || maxRarity > Rarity.Legendary) return 0;
@@ -339,7 +340,8 @@ namespace Nytherion.Core.Managers
             {
                 if (block?.SourceData != null && block.SourceData.IsRuntimeAvailable &&
                     block.SourceData.rarity >= Rarity.Common && block.SourceData.rarity <= maxRarity &&
-                    !placedBlockPositions.ContainsKey(block.BlockId) && dismantleBlockIds.Add(block.BlockId)) added++;
+                    (filter == null || filter(block)) && !placedBlockPositions.ContainsKey(block.BlockId) &&
+                    dismantleBlockIds.Add(block.BlockId)) added++;
             }
             if (added > 0) OnRelicStateChanged?.Invoke();
             return added;
@@ -545,9 +547,11 @@ namespace Nytherion.Core.Managers
                 // 이름 변경 전 저장된 유물도 현재 ID로 복원합니다.
                 string relicId = savedBlock.relicId == "ChargeRelic" ? "ManaCharger" : savedBlock.relicId;
                 if (relicId == "Grimoire") relicId = "OrbOfGrudge";
+                if (relicId == "CatEyes") relicId = "Sentinel";
                 if (relicDatabase.TryGetValue(relicId, out RelicData originalData))
                 {
                     var instanceData = Instantiate(originalData);
+                    instanceData.saveOnly = false;
                     var newBlock = new RelicBlock(instanceData);
                     newBlock.SetRotationState(savedBlock.rotationState);
 

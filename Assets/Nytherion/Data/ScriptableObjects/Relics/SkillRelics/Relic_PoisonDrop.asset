@@ -17,10 +17,11 @@ MonoBehaviour:
   englishName: Poison Drop Magic Book
   description_KR: "\uB3C5\uBC29\uC6B8 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
   description_EN: Grants the Poison Drop skill.
-  Image: {fileID: 21300000, guid: 13491f54166fa30459fb0ef7ac507a4d, type: 3}
+  Image: {fileID: 21300000, guid: 1334a160287843d4a763484497ba6ff0, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +31,19 @@ MonoBehaviour:
     - rid: 4790878058620649473
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0

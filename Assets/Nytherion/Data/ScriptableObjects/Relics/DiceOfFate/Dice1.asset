@@ -15,12 +15,8 @@ MonoBehaviour:
   relicName: First Pip
   koreanName: "\uC8FC\uC0AC\uC704 1"
   englishName: Dice 1
-  description_KR: "\uCE58\uBA85\uD0C0 \uD655\uB960 +4%p (\uB808\uBCA8\uB2F9 +1%p)\n\uCD94\uAC00
-    \uD53C\uD574: 2\uC138\uD2B8 -10~20% / 4\uC138\uD2B8 0~40% / 6\uC138\uD2B8 20~60%"
-  description_EN: 'Critical chance +4pp (+1pp per level).
-
-    Bonus damage: 2 dice
-    -10% to +20% / 4 dice 0% to +40% / 6 dice +20% to +60%.'
+  description_KR: "• 치명타 확률 +4% (레벨당 +1%)\n[운명의 주사위 세트]\n• 2/4/6세트: 직격 피해 -10~+20% / 0~+40% / +20~+60%"
+  description_EN: "• Crit Chance +4% (+1% / Lv)\n[Dice of Fate Set]\n• 2/4/6pc: Direct hit -10~+20% / 0~+40% / +20~+60%"
   Image: {fileID: 21300000, guid: 7482d8313ebfc7a42a6a48d8a9f4f880, type: 3}
   rarity: 2
   level: 1
@@ -54,4 +50,4 @@ MonoBehaviour:
         - stat: 13
           value: 0.04
           valuePerLevel: 0.01
-          isPercentage: 1
+          isPercentage: 0

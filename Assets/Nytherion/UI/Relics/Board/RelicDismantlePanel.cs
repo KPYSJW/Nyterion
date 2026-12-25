@@ -122,7 +122,7 @@ namespace Nytherion.UI.RelicBoard
         public void StageByRarity()
         {
             if (!IsOpen) return;
-            int added = manager.StageForDismantleUpToRarity((Rarity)maxRarityDropdown.value);
+            int added = manager.StageForDismantleUpToRarity((Rarity)maxRarityDropdown.value, gridUI.IsStorageVisible);
             tooltip?.Hide();
             audioManager?.RequestUISound(added > 0 ? UISoundType.Place : UISoundType.Error);
         }
@@ -130,7 +130,7 @@ namespace Nytherion.UI.RelicBoard
         private void OnRarityChanged(int _) => Refresh();
         private void OnCurrencyChanged(CurrencyChangeData _) => Refresh();
 
-        private void Refresh()
+        internal void Refresh()
         {
             if (!IsOpen || manager == null) return;
             foreach (GameObject slot in slots)
@@ -152,7 +152,7 @@ namespace Nytherion.UI.RelicBoard
             emptyHint.SetActive(blocks.Count == 0);
             Rarity maxRarity = (Rarity)maxRarityDropdown.value;
             bulkStageButton.interactable = manager.GetStorageBlocks().Any(block =>
-                block?.SourceData != null && block.SourceData.IsRuntimeAvailable && !manager.IsStagedForDismantle(block) &&
+                gridUI.IsStorageVisible(block) &&
                 block.SourceData.rarity >= Rarity.Common && block.SourceData.rarity <= maxRarity);
         }
 

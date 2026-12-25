@@ -47,7 +47,7 @@ namespace Nytherion.GamePlay.Skills
             if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
             direction.Normalize();
             size = EffectSizeMultiplier;
-            damage = ApplySkillDamage(Data.damage);
+            damage = ApplySkillDamage(Data.damage * Data.GetBaseDamageMultiplier(CurrentSkillLevel));
             elapsed = 0f;
             smokePosition = caster.position;
             blocked = false;

@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Sacramentals
   koreanName: "\uC131\uBB3C"
-  description_KR: "\uC2E0\uC131 \uC7A5\uBE44 \uC7A5\uCC29 \uC2DC \uC62C\uC2A4\uD0EF
-    +4%. "
-  description_EN: 'When Holy equipment is active, all stats +4%. '
+  description_KR: "[빛 장비]\n• 모든 능력치 +6% (레벨당 +1.5%)"
+  description_EN: "[Light Gear]\n• All Stats +6% (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: ccfb8ed0df93f164d8a8e1dccecb4a7f, type: 3}
   rarity: 2
   level: 1
@@ -56,6 +55,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 15
-          value: 0.04
-          valuePerLevel: 0.01
+          value: 0.06
+          valuePerLevel: 0.015
           isPercentage: 1

@@ -73,7 +73,7 @@ namespace Nytherion.GamePlay.Combat
 
             // RangedWeapon의 FireProjectiles를 호출하여 투사체를 발사
             // 기본 발사 개수는 1개이며, 추가 투사체 각인 등이 있다면 내부 로직에 의해 자동으로 증가
-            FireProjectiles(direction, 1, chargePercent: genericChargePercent);
+            FireProjectiles(direction, 1, chargePercent: genericChargePercent, aimPoint: targetPosition);
             
             lastAttackTime = Time.time;
             

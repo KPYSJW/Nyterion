@@ -51,15 +51,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private IEnemyCombatBehavior combatBehavior;
 
         private bool movementAllowed = true;
-        private EnemyMovementLock movementLock;
-        private bool CanMove
-        {
-            get
-            {
-                if (movementLock == null) movementLock = GetComponent<EnemyMovementLock>();
-                return movementAllowed && (movementLock == null || !movementLock.IsLocked);
-            }
-        }
+        internal EnemyMovementLock MovementLock { get; set; }
+        private bool CanMove => movementAllowed && (MovementLock == null || !MovementLock.IsLocked);
         private bool isUpdatingState;
         private bool hasPendingDestination;
         private Vector3 pendingDestination;
@@ -120,6 +113,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void Update()
         {
+            if (MovementLock != null && MovementLock.IsSuspended) return;
             isUpdatingState = true;
             try
             {

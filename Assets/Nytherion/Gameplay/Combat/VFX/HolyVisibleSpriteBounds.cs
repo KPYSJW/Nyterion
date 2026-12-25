@@ -34,6 +34,22 @@ namespace Nytherion.GamePlay.Combat
             return bounds;
         }
 
+        public static Bounds GetWorldBounds(SpriteRenderer source) =>
+            GetWorldBounds(source, GetLocalBounds(source.sprite));
+
+        public static Bounds GetWorldBounds(SpriteRenderer source, Bounds local)
+        {
+            Vector3 center = local.center;
+            if (source.flipX) center.x = -center.x;
+            if (source.flipY) center.y = -center.y;
+            Bounds world = new Bounds(source.transform.TransformPoint(center), Vector3.zero);
+            for (int i = 0; i < 4; i++)
+                world.Encapsulate(source.transform.TransformPoint(center + new Vector3(
+                    (i % 2 == 0 ? -1f : 1f) * local.extents.x,
+                    (i < 2 ? -1f : 1f) * local.extents.y, 0f)));
+            return world;
+        }
+
         private static Bounds GetFallbackBounds(Sprite sprite)
         {
             Bounds result = default;

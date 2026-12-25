@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Gold Coin
   koreanName: "\uD669\uAE08 \uB3D9\uC804"
-  description_KR: "\uBCF4\uC720 \uACE8\uB4DC 100\uB2F9 \uACF5\uACA9\uB825 +2 . "
-  description_EN: '+2 Attack per 100 gold '
+  description_KR: "[보유 골드 비례]\n• 100골드당 공격력 +2% (최대 +24%)"
+  description_EN: "[Gold Scaling]\n• Attack +2% per 100 Gold held (max +24%)"
   Image: {fileID: 21300000, guid: c56a8938273e104408b2aca6af5a2184, type: 3}
   rarity: 3
   level: 1
@@ -56,5 +56,6 @@ MonoBehaviour:
       type: {class: GoldProportionalEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         goldUnit: 100
-        damagePerUnit: 2
-        maxDamageIncrease: 10
+        damagePerUnit: 0.02
+        maxDamageIncrease: 0.24
+          isPercentage: 1

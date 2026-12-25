@@ -23,7 +23,7 @@ namespace Nytherion.GamePlay.Skills
         private Animator playerAnimator;       // 본체의 애니메이터
         private SpriteRenderer playerSprite;   // 본체의 스프라이트
         private WeaponBase cloneWeapon;        // 분신이 현재 장착 중인 복제된 무기
-        private float currentDamageRatio = 0.3f; // 본체 대비 데미지 비율
+        private float currentDamageRatio; // 시전 시 전달받은 본체 대비 데미지 비율
 
         private SpriteRenderer[] allCloneSprites; // 분신 하위의 모든 스프라이트 캐싱용
 
@@ -90,6 +90,7 @@ namespace Nytherion.GamePlay.Skills
 
             playerCombat = combat;
             currentDamageRatio = damageRatio;
+            if (cloneWeapon != null) cloneWeapon.CloneDamageRatio = currentDamageRatio;
 
             // 플레이어의 애니메이터 컨트롤러와 위치를 동기화 
             if (playerCombat != null)
@@ -221,7 +222,8 @@ namespace Nytherion.GamePlay.Skills
                 cloneWeapon.transform.localRotation = Quaternion.identity;
 
                 // 분신의 데미지 패널티 적용
-                cloneWeapon.damageMultiplier = currentDamageRatio;
+                cloneWeapon.damageMultiplier = 1f;
+                cloneWeapon.CloneDamageRatio = currentDamageRatio;
 
                 cloneWeapon.Initialize(playerWeapon.weaponData);
 

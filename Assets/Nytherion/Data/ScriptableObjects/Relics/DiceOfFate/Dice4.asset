@@ -15,12 +15,8 @@ MonoBehaviour:
   relicName: Fourth Pip
   koreanName: "\uC8FC\uC0AC\uC704 4"
   englishName: Dice 4
-  description_KR: "\uC6D0\uAC70\uB9AC \uACF5\uACA9\uB825 +3 (\uB808\uBCA8\uB2F9 +1)\n\uCD94\uAC00
-    \uD53C\uD574: 2\uC138\uD2B8 -10~20% / 4\uC138\uD2B8 0~40% / 6\uC138\uD2B8 20~60%"
-  description_EN: 'Ranged attack +3 (+1 per level).
-
-    Bonus damage: 2 dice -10%
-    to +20% / 4 dice 0% to +40% / 6 dice +20% to +60%.'
+  description_KR: "• 공격력 +12% (레벨당 +2.5%)\n[운명의 주사위 세트]\n• 2/4/6세트: 직격 피해 -10~+20% / 0~+40% / +20~+60%"
+  description_EN: "• Attack +12% (+2.5% / Lv)\n[Dice of Fate Set]\n• 2/4/6pc: Direct hit -10~+20% / 0~+40% / +20~+60%"
   Image: {fileID: 21300000, guid: d2250b6a7e932e746bb3e863c9265709, type: 3}
   rarity: 2
   level: 1
@@ -52,6 +48,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 4
-          value: 3
-          valuePerLevel: 1
-          isPercentage: 0
+          value: 0.12
+          valuePerLevel: 0.025
+          isPercentage: 1

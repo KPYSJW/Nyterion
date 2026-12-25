@@ -54,7 +54,7 @@ namespace Nytherion.GamePlay.Skills
             if (entrance == null) entrance = Instantiate(data.portalPrefab);
             if (exit == null) exit = Instantiate(data.portalPrefab);
             RemainingTraversals = Mathf.Max(1, data.maxTraversals);
-            expiresAt = Time.time + Mathf.Max(0.1f, data.lifetime);
+            expiresAt = Time.time + Mathf.Max(0.1f, data.GetLifetime(CurrentSkillLevel));
             nextTraversalAt = Time.time;
             entrance.Begin(this, data, caster.position);
             exit.Begin(this, data, preparedDestination);

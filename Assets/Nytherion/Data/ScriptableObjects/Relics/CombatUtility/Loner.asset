@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Loner
   koreanName: "\uC678\uD1A8\uC774"
-  description_KR: "\uC778\uC811\uD55C \uC720\uBB3C\uC774 \uC5C6\uC73C\uBA74 \uC62C\uC2A4\uD0EF
-    +5%. "
-  description_EN: 'If no adjacent relics, all stats +5%. '
+  description_KR: "[인접 유물 없음]\n• 모든 능력치 +8% (레벨당 +2%)"
+  description_EN: "[No Adjacent Relics]\n• All Stats +8% (+2% / Lv)"
   Image: {fileID: 21300000, guid: 9af93a38a1d58d34b96c1ee47c4b8db1, type: 3}
   rarity: 1
   level: 1
@@ -56,7 +55,7 @@ MonoBehaviour:
       type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         statModifiers:
-        - stat: 13
-          value: 0.05
+        - stat: 15
+          value: 0.08
           valuePerLevel: 0.02
           isPercentage: 1

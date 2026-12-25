@@ -1,6 +1,8 @@
 using Nytherion.Core.Utils;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Skill;
+using Nytherion.GamePlay.Characters.Player;
+using Nytherion.GamePlay.Skills;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -106,7 +108,9 @@ namespace Nytherion.UI.Skill
             float damageMultiplier = player != null && player.currentPlayerData != null ? Mathf.Max(0f, player.currentPlayerData.skillDamageMultiplier) : 1f;
             float cooldownMultiplier = player != null && player.currentPlayerData != null ? Mathf.Max(0f, player.currentPlayerData.skillCooldownMultiplier) : 1f;
             float cooldown = (currentSkill is ProjectileGateSkillData gateData ? gateData.GetCooldown(level) : currentSkill.coolDown) * cooldownMultiplier;
-            nameText.text = currentSkill.DisplayName;
+            nameText.text = currentSkill.Category == SkillCategory.MagicBolt
+                ? LocalizationText.Get(LocalizationTables.UI, "ui.skill.magic_bolt", "[마탄] {0}", "[Magic Bolt] {0}", currentSkill.DisplayName)
+                : currentSkill.DisplayName;
             skillIcon.sprite = currentSkill.icon;
             skillIcon.gameObject.SetActive(currentSkill.icon != null);
             for (int i = 0; i < levelIcons.Length; i++)
@@ -116,7 +120,12 @@ namespace Nytherion.UI.Skill
             statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.stats",
                 "피해  {0}\n쿨타임  {1}초",
                 "Damage  {0}\nCooldown  {1}s",
-                currentSkill.damage * damageMultiplier, cooldown);
+                currentSkill.damage * currentSkill.GetBaseDamageMultiplier(level) * damageMultiplier, cooldown);
+            if (currentSkill is ShadowCloneSkillData clone)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.shadow_clone_stats",
+                    "분신 피해 비율  {0}%\n지속시간  {1}초\n쿨타임  {2}초",
+                    "Clone damage  {0}%\nDuration  {1}s\nCooldown  {2}s",
+                    clone.GetDamageRatio(level) * damageMultiplier * 100f, clone.duration, cooldown);
             if (currentSkill is DivineSwordSkillData divineSword)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.holy_sword_stats",
                     "피해  {0}\n타격 반경  {1}\n지속시간  {2}초\n타격 간격  {3}초\n동시 대상  {4}명\n대상  카메라 화면 안의 적\n쿨타임  {5}초",
@@ -124,16 +133,52 @@ namespace Nytherion.UI.Skill
                     divineSword.GetDamage(level) * damageMultiplier, divineSword.impactRadius, divineSword.duration,
                     divineSword.strikeInterval, divineSword.GetTargetCount(player != null && player.currentPlayerData != null
                         ? player.currentPlayerData.extraProjectiles : 0f), cooldown);
+            if (currentSkill is CrossSlashSkillData slash)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.cross_slash_stats",
+                    "타격당 피해  {0}\n타격 수  2회\n쿨타임  {1}초",
+                    "Damage per hit  {0}\nHits  2\nCooldown  {1}s",
+                    slash.GetDamage(level) * damageMultiplier, cooldown);
+            if (currentSkill is ArmorBreakSkillData armorBreak)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.armor_break_stats",
+                    "기본 피해  {0}\n받는 피해 증가  {1}%\n지속시간  {2}초\n사거리  {3}\n쿨타임  {4}초",
+                    "Base damage  {0}\nDamage taken  +{1}%\nDuration  {2}s\nRange  {3}\nCooldown  {4}s",
+                    armorBreak.GetDamage(level) * damageMultiplier, armorBreak.damageTakenBonus * 100f,
+                    armorBreak.duration, armorBreak.range, cooldown);
+            if (currentSkill is RapierFlurrySkillData flurry)
+            {
+                var skills = player != null ? player.GetComponent<PlayerSkillManager>() : null;
+                bool enhanced = flurry.IsEnhanced(level, skills != null ? skills.DebugRapierEnhanced : null);
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.rapier_flurry_stats",
+                    "타격당 피해  {0}\n최대 타격 수  {1}회\n쿨타임  {2}초",
+                    "Damage per hit  {0}\nMax hits  {1}\nCooldown  {2}s",
+                    flurry.GetDamage(level) * damageMultiplier, RapierFlurrySkill.GetHitCount(enhanced), cooldown);
+            }
+            if (currentSkill is TidalWaveSkillData wave)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.tidal_wave_stats",
+                    "파도당 피해  {0}\n파도 수  {1}개\n쿨타임  {2}초",
+                    "Damage per wave  {0}\nWaves  {1}\nCooldown  {2}s",
+                    wave.damage * damageMultiplier, wave.GetWaveCount(level), cooldown);
+            if (currentSkill is HealingSpringSkillData spring)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.healing_spring_rate",
+                    "초당 회복량  {0}\n지속시간  {1}초\n쿨타임  {2}초",
+                    "Healing per second  {0}\nDuration  {1}s\nCooldown  {2}s",
+                    spring.GetHealingPerSecond(level), spring.duration, cooldown);
+            if (currentSkill is WaterPrisonSkillData prison)
+                statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.water_prison_stats",
+                    "감금 시간  {0}초\n범위  {1}\n쿨타임  {2}초",
+                    "Duration  {0}s\nRange  {1}\nCooldown  {2}s",
+                    prison.GetDuration(level).ToString("0.##"), prison.range, cooldown);
             if (currentSkill is ShadowBindSkillData shadowBind)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.shadow_bind_stats",
                     "속박 시간  {0}초\n범위  {1}\n쿨타임  {2}초",
                     "Bind duration  {0}s\nRange  {1}\nCooldown  {2}s",
-                    shadowBind.bindDuration, shadowBind.range, cooldown);
+                    shadowBind.GetBindDuration(level).ToString("0.##"), shadowBind.range, cooldown);
             if (currentSkill is RiftSkillData rift)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.rift_stats",
                     "참격 피해  {0}\n균열 피해  {1} / {2}초\n지속시간  {3}초\n쿨타임  {4}초",
                     "Slash damage  {0}\nRift damage  {1} / {2}s\nDuration  {3}s\nCooldown  {4}s",
-                    rift.damage * damageMultiplier, rift.fieldDamage * damageMultiplier,
+                    rift.damage * rift.GetBaseDamageMultiplier(level) * damageMultiplier,
+                    rift.fieldDamage * rift.GetBaseDamageMultiplier(level) * damageMultiplier,
                     rift.fieldTickInterval, rift.fieldDuration, cooldown);
             if (currentSkill is MeteorStrikeSkillData meteor)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.meteor_strike_stats",
@@ -144,7 +189,7 @@ namespace Nytherion.UI.Skill
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.portal_screen_stats",
                     "쿨타임  {0}초\n지속시간  {1}초\n이용 횟수  {2}회 (공유)\n생성 위치  카메라 화면 가장자리",
                     "Cooldown  {0}s\nDuration  {1}s\nShared trips  {2}\nPlacement  Camera edge",
-                    cooldown, portal.lifetime, portal.maxTraversals);
+                    cooldown, portal.GetLifetime(level), portal.maxTraversals);
             if (currentSkill is DecoySkillData decoy)
                 statsText.text = LocalizationText.Get(LocalizationTables.UI, "ui.skill_tooltip.decoy_stats",
                     "내구도  {0}\n지속시간  {1}초\n유인 반경  {2}\n쿨타임  {3}초",
@@ -155,7 +200,9 @@ namespace Nytherion.UI.Skill
                     "실드량  {0}\n지속시간  {1}초\n쿨타임  {2}초",
                     "Shield  {0}\nDuration  {1}s\nCooldown  {2}s",
                     shield.GetShield(level), shield.duration, cooldown);
-            descriptionText.text = currentSkill.Description;
+            int discount = player != null && player.playerRelicManager != null
+                ? player.playerRelicManager.CombatModifiers.MagicBolt.manaDiscount : 0;
+            descriptionText.text = currentSkill.GetDescription(discount);
 
             // 내용이 길어지면 능력치와 설명이 겹치지 않도록 아래로 확장한다.
             RectTransform rect = (RectTransform)transform;

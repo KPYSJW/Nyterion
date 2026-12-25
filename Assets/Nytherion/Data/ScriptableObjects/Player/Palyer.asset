@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   maxMana: 100
-  manaRegenPerSecond: 1
+  manaRegenPerSecond: 5
   skillDamageMultiplier: 1
   skillCooldownMultiplier: 1
   moveSpeed: 5
   meleeDamage: 1
-  rangedDamage: 1
+  rangedDamage: 0
   meleeSpeed: 1
   rangedSpeed: 1
   dashSpeed: 10
-  dashDuration: 0.4
+  dashDuration: 0.25
   dashDistance: 2
-  dashCooldown: 1
+  dashCooldown: 1.1
   defense: 0
   extraProjectiles: 0
   projectileSizeMultiplier: 1

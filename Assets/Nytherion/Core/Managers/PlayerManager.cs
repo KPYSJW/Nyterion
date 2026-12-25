@@ -246,6 +246,30 @@ namespace Nytherion.Core.Managers
 
         private List<StatModifier> temporaryModifiers = new List<StatModifier>();
         private bool debugGuaranteedCritical;
+        private WeaponData appliedRangedWeaponData;
+        private float cachedNonWeaponFlatRangedDamage;
+        private float cachedRangedDamagePercentMultiplier = 1f;
+
+        /// <summary>
+        /// 장착된 무기의 기본 피해에 플레이어 공격력 보정(고정·퍼센트)을 반영한 최종 배율을 반환합니다.
+        /// 수동 테스트 씬 등 EquipmentDataManager를 거치지 않은 무기에도 동일 보정을 적용합니다.
+        /// </summary>
+        public float GetWeaponDamageMultiplier(WeaponData weapon)
+        {
+            if (weapon == null || weapon.damage <= 0f || currentPlayerData == null)
+            {
+                return 1f;
+            }
+
+            if (appliedRangedWeaponData == weapon)
+            {
+                return Mathf.Max(0f, currentPlayerData.rangedDamage / weapon.damage);
+            }
+
+            float baseRanged = basePlayerData != null ? basePlayerData.rangedDamage : 0f;
+            float effectiveDamage = (baseRanged + weapon.damage + cachedNonWeaponFlatRangedDamage) * cachedRangedDamagePercentMultiplier;
+            return Mathf.Max(0f, effectiveDamage / weapon.damage);
+        }
 
         public void SetDebugGuaranteedCritical(bool active)
         {
@@ -300,6 +324,7 @@ namespace Nytherion.Core.Managers
             }
 
             List<StatModifier> allModifiers = new List<StatModifier>();
+            appliedRangedWeaponData = null;
 
             if (equipmentDataManager != null)
             {
@@ -309,6 +334,7 @@ namespace Nytherion.Core.Managers
                     {
                         if (equippedItem is WeaponData weaponData && weaponData.IsRuntimeAvailable)
                         {
+                            appliedRangedWeaponData = weaponData;
                             allModifiers.Add(new StatModifier { stat = StatType.RangedDamage, value = weaponData.damage, isPercentage = false });
                         }
 
@@ -355,12 +381,14 @@ namespace Nytherion.Core.Managers
             }
 
             // 고정 수치 먼저 적용
+            float nonWeaponFlatRangedDamage = 0f;
             foreach (var mod in allModifiers)
             {
                 if (!mod.isPercentage)
                 {
                     if (mod.stat == StatType.All)
                     {
+                        nonWeaponFlatRangedDamage += mod.value;
                         foreach (StatType st in Enum.GetValues(typeof(StatType)))
                         {
                             if (st != StatType.All) ApplyModifierToPlayer(st, mod.value, false);
@@ -368,10 +396,19 @@ namespace Nytherion.Core.Managers
                     }
                     else
                     {
+                        if (mod.stat == StatType.RangedDamage)
+                        {
+                            nonWeaponFlatRangedDamage += mod.value;
+                        }
                         ApplyModifierToPlayer(mod.stat, mod.value, false);
                     }
                 }
             }
+            if (appliedRangedWeaponData != null)
+            {
+                nonWeaponFlatRangedDamage -= appliedRangedWeaponData.damage;
+            }
+            cachedNonWeaponFlatRangedDamage = nonWeaponFlatRangedDamage;
 
             // 퍼센트 증가치 합산 후 적용
             Dictionary<StatType, float> percentageSums = new Dictionary<StatType, float>();
@@ -408,6 +445,9 @@ namespace Nytherion.Core.Managers
                 }
             }
 
+            float rangedPctSum = (percentageSums.ContainsKey(StatType.RangedDamage) ? percentageSums[StatType.RangedDamage] : 0f) + allStatsPercentage;
+            cachedRangedDamagePercentMultiplier = Mathf.Max(0f, 1f + rangedPctSum);
+
             // 테스트 중에도 장비 변경이나 능력치 재계산 후 치명타 확률을 정확히 100%로 유지한다.
             if (debugGuaranteedCritical) currentPlayerData.critChance = 1f;
 
@@ -417,9 +457,22 @@ namespace Nytherion.Core.Managers
                 currentPlayerData.maxHealth = 50f;
             }
 
-            if (playerHealth != null) playerHealth.UpdateMaxHealth(currentPlayerData.maxHealth);
+            // 밸런스 및 물리 안정성을 위한 스탯 안전 상한·하한(Hard Cap) 적용
+            currentPlayerData.maxHealth = Mathf.Max(1f, currentPlayerData.maxHealth);
             currentPlayerData.maxMana = Mathf.Max(0f, currentPlayerData.maxMana);
             currentPlayerData.manaRegenPerSecond = Mathf.Max(0f, currentPlayerData.manaRegenPerSecond);
+            currentPlayerData.rangedDamage = Mathf.Max(0f, currentPlayerData.rangedDamage);
+            currentPlayerData.rangedSpeed = Mathf.Clamp(currentPlayerData.rangedSpeed, 0.1f, 3.0f);
+            currentPlayerData.skillDamageMultiplier = Mathf.Max(0f, currentPlayerData.skillDamageMultiplier);
+            currentPlayerData.skillCooldownMultiplier = Mathf.Clamp(currentPlayerData.skillCooldownMultiplier, 0.35f, 3.0f);
+            currentPlayerData.critChance = Mathf.Clamp01(currentPlayerData.critChance);
+            currentPlayerData.critDamageMultiplier = Mathf.Max(1f, currentPlayerData.critDamageMultiplier);
+            currentPlayerData.lifesteal = Mathf.Clamp(currentPlayerData.lifesteal, 0f, 0.2f);
+            currentPlayerData.chargeTimeReduction = Mathf.Clamp(currentPlayerData.chargeTimeReduction, 0f, 0.75f);
+            currentPlayerData.extraProjectiles = Mathf.Clamp(currentPlayerData.extraProjectiles, 0f, 5f);
+            currentPlayerData.dashCooldown = Mathf.Max(0.2f, currentPlayerData.dashCooldown);
+
+            if (playerHealth != null) playerHealth.UpdateMaxHealth(currentPlayerData.maxHealth);
             GetComponent<PlayerSkillManager>()?.UpdateManaStats(currentPlayerData.maxMana, currentPlayerData.manaRegenPerSecond);
 
             // 이동 속도 및 대시 속도 최대치 상한선(Safety Cap) 적용하여 물리 엔진 오작동 방지

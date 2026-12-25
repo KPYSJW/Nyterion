@@ -94,6 +94,15 @@ namespace Nytherion.GamePlay.Skills
             ? caster.GetComponentInParent<Nytherion.Core.Managers.PlayerManager>()
             : GetComponentInParent<Nytherion.Core.Managers.PlayerManager>();
 
+        protected int CurrentSkillLevel
+        {
+            get
+            {
+                var owner = SkillOwner;
+                return owner != null ? owner.GetSkillLevel(skillData) : Mathf.Max(1, skillData.skillLevel);
+            }
+        }
+
         protected float SkillDamageMultiplier => SkillOwner != null && SkillOwner.currentPlayerData != null
             ? Mathf.Max(0f, SkillOwner.currentPlayerData.skillDamageMultiplier) : 1f;
 
@@ -128,11 +137,83 @@ namespace Nytherion.GamePlay.Skills
         private PlayerSkillManager ManaOwner => caster != null
             ? caster.GetComponentInParent<PlayerSkillManager>() : GetComponentInParent<PlayerSkillManager>();
 
-        protected bool HasRequiredMana() => skillData != null && (skillData.manaCost <= 0 ||
-            (ManaOwner != null && ManaOwner.HasMana(skillData.manaCost)));
+        private Nytherion.Data.ScriptableObjects.Relics.MagicBoltBonus BoltBonus
+        {
+            get
+            {
+                if (skillData == null || skillData.Category != SkillCategory.MagicBolt) return default;
+                var owner = SkillOwner;
+                return owner != null && owner.playerRelicManager != null
+                    ? owner.playerRelicManager.CombatModifiers.MagicBolt : default;
+            }
+        }
 
-        protected bool TrySpendMana() => skillData != null && (skillData.manaCost <= 0 ||
-            (ManaOwner != null && ManaOwner.TrySpendMana(skillData.manaCost)));
+        private MagicBoltCast activeBoltCast;
+
+        internal MagicBoltCast CreateBoltCast() => activeBoltCast ?? new MagicBoltCast(BoltBonus, ManaOwner);
+
+        private void ExecuteWithSharedBoltCast(MagicBoltCast sharedCast)
+        {
+            MagicBoltCast previous = activeBoltCast;
+            activeBoltCast = sharedCast;
+            try
+            {
+                Activate();
+            }
+            finally
+            {
+                activeBoltCast = previous;
+            }
+        }
+
+        private System.Collections.IEnumerator DelayedDoubleCastRoutine(MagicBoltCast sharedCast, float delay)
+        {
+            if (delay > 0f)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+
+            if (!isActiveAndEnabled || skillData == null || !skillData.IsRuntimeAvailable)
+            {
+                yield break;
+            }
+
+            PlayerHealth health = caster != null
+                ? caster.GetComponentInParent<PlayerHealth>()
+                : GetComponentInParent<PlayerHealth>();
+            if (health != null && health.CurrentHealth <= 0f)
+            {
+                yield break;
+            }
+
+            if (skillData.castSound != null)
+            {
+                Sounds.PlayCast();
+            }
+
+            ExecuteWithSharedBoltCast(sharedCast);
+        }
+
+        private int GetEffectiveManaCost()
+        {
+            if (skillData == null) return 0;
+            int baseCost = skillData.GetManaCost(BoltBonus.manaDiscount);
+            return ManaOwner != null ? ManaOwner.GetAdjustedManaCost(baseCost) : baseCost;
+        }
+
+        protected bool HasRequiredMana()
+        {
+            if (skillData == null) return false;
+            int cost = GetEffectiveManaCost();
+            return cost == 0 || (ManaOwner != null && ManaOwner.HasMana(cost));
+        }
+
+        protected bool TrySpendMana()
+        {
+            if (skillData == null) return false;
+            int cost = GetEffectiveManaCost();
+            return cost == 0 || (ManaOwner != null && ManaOwner.TrySpendMana(cost));
+        }
 
         /// <summary>
         /// 실제 스킬의 효과나 로직이 구현되는 메서드
@@ -140,15 +221,42 @@ namespace Nytherion.GamePlay.Skills
         /// <returns>스킬 사용 성공 여부</returns>
         public virtual bool TryUse()
         {
-
-            if (CanUse() && TrySpendMana())
+            if (!CanUse())
             {
-                Activate();
+                return false;
+            }
+
+            int spentCost = GetEffectiveManaCost();
+            if (spentCost > 0 && (ManaOwner == null || !ManaOwner.TrySpendMana(spentCost)))
+            {
+                return false;
+            }
+
+            Nytherion.Data.ScriptableObjects.Relics.MagicBoltBonus bonus = BoltBonus;
+            bool isDoubleCastBolt = skillData != null &&
+                skillData.Category == SkillCategory.MagicBolt &&
+                bonus.doubleCast;
+
+            if (isDoubleCastBolt)
+            {
+                MagicBoltCast sharedCast = new MagicBoltCast(bonus, ManaOwner);
+                ExecuteWithSharedBoltCast(sharedCast);
                 lastUseTime = Time.time;
                 NotifySkillUsed();
+
+                int extraCost = Mathf.RoundToInt(spentCost * Mathf.Max(0f, bonus.doubleCastManaRatio));
+                if (extraCost == 0 || (ManaOwner != null && ManaOwner.TrySpendMana(extraCost)))
+                {
+                    StartCoroutine(DelayedDoubleCastRoutine(sharedCast, bonus.doubleCastDelay));
+                }
+
                 return true;
             }
-            return false;
+
+            Activate();
+            lastUseTime = Time.time;
+            NotifySkillUsed();
+            return true;
         }
 
         /// <summary>

@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Relic_ProjectileGate
   m_EditorClassIdentifier: 
   relicName: Relic of Projectile Gate
-  koreanName: "\ubd84\uad11 \uac8c\uc774\ud2b8"
-  description_KR: "\ud22c\uc0ac\uccb4\ub97c \ubd84\uc5f4\uc2dc\ud0a4\ub294 \ubd84\uad11 \uac8c\uc774\ud2b8 \uc2a4\ud0ac\uc744 \uc5bb\ub294\ub2e4."
-  description_EN: "Grants a gate skill that splits projectiles."
-  Image: {fileID: 21300000, guid: e163ea6d63064344791862b8b80618b4, type: 3}
+  koreanName: "\uBD84\uC5F4 \uB9C8\uBC95 \uCC45"
+  englishName: 
+  description_KR: "\uD22C\uC0AC\uCCB4\uB97C \uBD84\uC5F4\uC2DC\uD0A4\uB294 \uBD84\uAD11
+    \uAC8C\uC774\uD2B8 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
+  description_EN: Grants a gate skill that splits projectiles.
+  Image: {fileID: 21300000, guid: d3b9548508d4492e83c5a0d458bf6881, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +32,22 @@ MonoBehaviour:
     - rid: 1314306021917196288
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -44,7 +61,6 @@ MonoBehaviour:
   - offset: {x: 0, y: 4}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 

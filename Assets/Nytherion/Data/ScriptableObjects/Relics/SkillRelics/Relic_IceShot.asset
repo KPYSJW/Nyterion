@@ -17,11 +17,12 @@ MonoBehaviour:
   englishName: Ice Shot Magic Book
   description_KR: "\uC801\uC5D0\uAC8C \uD53C\uD574\uC640 \uBE59\uACB0\uC744 \uC8FC\uB294
     \uC544\uC774\uC2A4\uC0F7 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
-  description_EN: "Grants an ice shot skill that damages and chills enemies."
+  description_EN: Grants an ice shot skill that damages and chills enemies.
   Image: {fileID: 21300000, guid: 85e7ac47af43cdf4b86efe73ee1f133a, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -31,8 +32,22 @@ MonoBehaviour:
     - rid: 1314306302675517440
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -46,7 +61,6 @@ MonoBehaviour:
   - offset: {x: 1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 

@@ -17,12 +17,23 @@ namespace Nytherion.GamePlay.Combat
         private RigidbodyConstraints2D previousConstraints;
         private bool previousUpdatePosition;
         private Vector3 anchor;
+        private object liftSource;
+        private float liftHeight;
+        public bool IsSuspended => liftSource != null;
+
+        public void SetLift(object source, float height)
+        {
+            if (!sources.Contains(source)) return;
+            liftSource = source;
+            liftHeight = height;
+        }
 
         public void Acquire(object source)
         {
             if (source == null || !sources.Add(source) || sources.Count != 1) return;
             anchor = transform.position;
             ai = GetComponent<EnemyAIController>();
+            if (ai != null) ai.MovementLock = this;
             agent = GetComponent<NavMeshAgent>();
             body = GetComponent<Rigidbody2D>();
             ai?.StopMovement();
@@ -41,8 +52,9 @@ namespace Nytherion.GamePlay.Combat
 
         public void Release(object source)
         {
-            if (!sources.Remove(source) || IsLocked) return;
-            RestoreMovement();
+            if (!sources.Remove(source)) return;
+            if (source == liftSource) ResetLift();
+            if (!IsLocked) RestoreMovement();
         }
 
         // 다른 속박이 함께 걸려 있으면 강제 이동으로 위치 고정을 풀지 않습니다.
@@ -50,9 +62,7 @@ namespace Nytherion.GamePlay.Combat
         {
             if (sources.Count != 1 || !sources.Contains(source)) return false;
             anchor += (Vector3)displacement;
-            transform.position = anchor;
-            if (body != null) { body.position = anchor; body.velocity = Vector2.zero; }
-            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.nextPosition = anchor;
+            PinPosition();
             return true;
         }
 
@@ -60,9 +70,23 @@ namespace Nytherion.GamePlay.Combat
         {
             if (!IsLocked) return;
             ai?.StopMovement();
+            PinPosition();
+        }
+
+        private void ResetLift()
+        {
+            liftSource = null;
+            liftHeight = 0f;
+            PinPosition();
+        }
+
+        private void PinPosition()
+        {
             // 점프·비행 등 자체 이동과 물리 밀림도 렌더링 전에 같은 위치에 고정합니다.
-            transform.position = anchor;
-            if (body != null) { body.position = anchor; body.velocity = Vector2.zero; }
+            Vector3 position = anchor + Vector3.up * liftHeight;
+            transform.position = position;
+            if (body != null) { body.position = position; body.velocity = Vector2.zero; }
+            // 경로 탐색은 공중 위치가 아닌 착지 지점을 기준으로 유지합니다.
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.nextPosition = anchor;
         }
 
@@ -74,6 +98,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void OnDisable()
         {
+            if (IsSuspended) ResetLift();
             if (IsLocked) RestoreMovement();
             sources.Clear();
         }

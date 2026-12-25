@@ -194,6 +194,8 @@ namespace Nytherion.GamePlay.Combat
                         chargePercent,
                         weaponData.hitEffectPrefab,
                         currentSnapshot);
+                    if (weaponData.usePlayerCircleSpawn && weaponData.hasHomingProjectiles)
+                        collisionObj.ConfigureObstacleCollision(CollisionObject.ObstacleMask);
                 }
             }
 
@@ -226,7 +228,8 @@ namespace Nytherion.GamePlay.Combat
             int baseCount,
             float spreadAngle = 15f,
             float chargePercent = 0f,
-            float projectileDamageMultiplier = 1f)
+            float projectileDamageMultiplier = 1f,
+            Vector2? aimPoint = null)
         {
             // 충전 시작 직후 놓은 공격도 지연 발사에서 전용 투사체 선택을 유지합니다.
             if (isFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
@@ -263,7 +266,14 @@ namespace Nytherion.GamePlay.Combat
                 // 한 발사 묶음의 목표를 한 번 선택하고 모든 탄이 같은 목표를 향해 출발합니다.
                 Vector3 origin = useCircleSpawn ? playerManager.transform.position : firePoint.position;
                 origin.z = 0f;
-                Collider2D target = HomingProj.FindClosestEnemy(origin, weaponData.homingSearchRadius);
+                Collider2D target;
+                if (useCircleSpawn && weaponData.hasHomingProjectiles)
+                {
+                    target = aimPoint.HasValue && playerManager.PlayerCombat != null
+                        ? playerManager.PlayerCombat.GetAimedHomingTarget(aimPoint.Value) : null;
+                    if (target == null) target = HomingProj.FindClosestEnemyOnScreen(origin);
+                }
+                else target = HomingProj.FindClosestEnemy(origin, weaponData.homingSearchRadius);
                 Vector2 basis = target != null
                     ? (Vector2)target.bounds.center - (Vector2)origin
                     : direction;
@@ -297,9 +307,14 @@ namespace Nytherion.GamePlay.Combat
                         float pointAngle = pointIndex * (Mathf.PI * 2f / pointCount);
                         float radius = Mathf.Max(0.01f, weaponData.playerCircleSpawnRadius);
                         spawnPos += new Vector3(Mathf.Cos(pointAngle), Mathf.Sin(pointAngle), 0f) * radius;
-                        // 적 유무와 관계없이 바깥 방향으로 출발한 뒤 기존 유도 대기 시간을 적용합니다.
-                        Vector2 outward = spawnPos - origin;
-                        launchAngle = Mathf.Atan2(outward.y, outward.x) * Mathf.Rad2Deg;
+                        // 표적이 없으면 각 생성 지점에서 커서로 직접 발사해 구조물도 맞힐 수 있게 합니다.
+                        Vector2 launch = spawnPos - origin;
+                        if (target == null && aimPoint.HasValue)
+                        {
+                            launch = aimPoint.Value - (Vector2)spawnPos;
+                            if (launch.sqrMagnitude < 0.0001f) launch = spawnPos - origin;
+                        }
+                        launchAngle = Mathf.Atan2(launch.y, launch.x) * Mathf.Rad2Deg;
                     }
                     float offset = 0f;
                     if (useLaunchAngles && totalCount > 1 && !useCircleSpawn)

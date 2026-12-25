@@ -15,10 +15,10 @@ MonoBehaviour:
   relicName: WraithKey
   koreanName: "\uB9DD\uB839\uC758 \uC5F4\uC1E0"
   englishName: Wraith Key
-  description_KR: "\uCD5C\uB300 \uB9C8\uB098 +30% (\uB808\uBCA8\uB2F9 +5%)"
-  description_EN: Max Mana +30% (+5% per level)
+  description_KR: "• 최대 마나 +15% (레벨당 +3%)"
+  description_EN: "• Max Mana +15% (+3% / Lv)"
   Image: {fileID: 21300000, guid: 63cfd20d4c0a23544a8efa6e61248cd7, type: 3}
-  rarity: 3
+  rarity: 2
   level: 1
   isDisabled: 0
   effectModules:
@@ -33,29 +33,26 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   influenceZones:
-  - offset: {x: -1, y: 1}
-    type: 1
-    levelAmount: 2
-  - offset: {x: -2, y: 2}
+  - offset: {x: 0, y: 1}
     type: 1
     levelAmount: 1
-  - offset: {x: 1, y: -1}
+  - offset: {x: 1, y: 0}
     type: 1
     levelAmount: 1
-  - offset: {x: 2, y: -2}
+  - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
+  preserveCustomInfluenceZones: 0
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 17
-    value: 0.3
-    valuePerLevel: 0.05
+    value: 0.15
+    valuePerLevel: 0.03
     isPercentage: 1
   references:
     version: 2
@@ -67,6 +64,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 17
-          value: 0.3
-          valuePerLevel: 0.05
+          value: 0.15
+          valuePerLevel: 0.03
           isPercentage: 1
