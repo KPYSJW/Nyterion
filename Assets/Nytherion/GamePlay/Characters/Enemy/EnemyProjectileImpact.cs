@@ -20,8 +20,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             if (impacted) return;
             DecoyDummy dummy = other.GetComponentInParent<DecoyDummy>();
+            var crystal = other.GetComponentInParent<Nytherion.GamePlay.Dungeon.CrystalDefenseEncounter>();
             if (!other.CompareTag(Tags.Wall) && other.GetComponentInParent<PlayerHealth>() == null &&
-                (dummy == null || !dummy.IsAlive)) return;
+                (dummy == null || !dummy.IsAlive) && (crystal == null || !crystal.IsDefending)) return;
             impacted = true;
             if (impactPrefab == null) return;
             GameObject effect = Instantiate(impactPrefab, transform.position, transform.rotation);

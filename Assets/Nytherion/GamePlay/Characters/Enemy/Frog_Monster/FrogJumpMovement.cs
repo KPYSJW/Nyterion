@@ -1,6 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using Nytherion.Data.ScriptableObjects.Enemy;
 using Nytherion.GamePlay.Combat.Behaviors;
+using Nytherion.GamePlay.Dungeon;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -71,12 +73,30 @@ namespace Nytherion.GamePlay.Characters.Enemy
         [SerializeField] private AnimationCurve jumpMoveCurve;
 
         private NavMeshPath jumpPath;
+        private ContactFilter2D jumpObstacleFilter;
+        private readonly List<Collider2D> jumpObstacleHits = new List<Collider2D>(8);
+        private static readonly Vector2[] LandingSearchDirections =
+        {
+            Vector2.up, Vector2.right, Vector2.down, Vector2.left,
+            new Vector2(0.70710678f, 0.70710678f), new Vector2(0.70710678f, -0.70710678f),
+            new Vector2(-0.70710678f, -0.70710678f), new Vector2(-0.70710678f, 0.70710678f),
+            new Vector2(0.9238795f, 0.3826834f), new Vector2(0.9238795f, -0.3826834f),
+            new Vector2(-0.9238795f, 0.3826834f), new Vector2(-0.9238795f, -0.3826834f),
+            new Vector2(0.3826834f, 0.9238795f), new Vector2(0.3826834f, -0.9238795f),
+            new Vector2(-0.3826834f, 0.9238795f), new Vector2(-0.3826834f, -0.9238795f)
+        };
+        private DungeonManager dungeonManager;
+        private Vector2 groundedBodyCenterOffset;
+        private Vector2 groundedBodySize;
+        private Vector3 directTakeoffOnMesh;
+        private Vector3 directLandingOnMesh;
         private Vector3[] jumpCorners;
         private float totalJumpPathLength;
         private float jumpStartTime;
         private bool originalAgentUpdatePosition;
         private ObstacleAvoidanceType originalAvoidanceType;
         private bool isJumping;
+        private bool isDirectAttackJump;
         private Vector3 currentLandingPosition;
         private Vector3 currentPathLandingPosition;
         private Vector3 landingSeparationOffset;
@@ -115,6 +135,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void Awake()
         {
             jumpPath = new NavMeshPath();
+            jumpObstacleFilter.SetLayerMask(LayerMask.GetMask("Wall", "Obstacle", "PlayerOnlyObstacle"));
+            jumpObstacleFilter.useTriggers = false;
 
             if (jumpMoveCurve == null || jumpMoveCurve.length == 0)
             {
@@ -302,27 +324,43 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 ? attackJumpDistance
                 : movementJumpDistance;
 
-            if (!TryGetLandingPosition(jumpDistance, out Vector3 desiredLandingPosition))
+            NavMeshAgent agent = enemyAIController != null ? enemyAIController.agent : null;
+            Vector3 desiredLandingPosition;
+            Vector3 landingPosition;
+            Vector3[] calculatedCorners;
+            bool directAttack = currentJumpType == JumpType.Attack;
+            if (directAttack)
             {
-                CancelJumpStart();
-                return;
+                if (!TryGetDirectAttackLanding(agent, jumpDistance, out desiredLandingPosition))
+                {
+                    CancelJumpStart();
+                    currentJumpType = JumpType.Movement;
+                    remainingMovementJumps = Mathf.Max(1, remainingMovementJumps);
+                    PlayCurrentJumpAnimation();
+                    return;
+                }
+
+                landingPosition = desiredLandingPosition;
+                calculatedCorners = new[] { transform.position, landingPosition };
+            }
+            else
+            {
+                if (!TryGetLandingPosition(jumpDistance, out desiredLandingPosition))
+                {
+                    CancelJumpStart();
+                    return;
+                }
+
+                landingPosition = FindOffsetLandingPosition(desiredLandingPosition);
+                if (!agent.CalculatePath(desiredLandingPosition, jumpPath) ||
+                    jumpPath.status != NavMeshPathStatus.PathComplete)
+                {
+                    CancelJumpStart();
+                    return;
+                }
+                calculatedCorners = jumpPath.corners;
             }
 
-            Vector3 landingPosition = FindOffsetLandingPosition(
-                desiredLandingPosition);
-
-            NavMeshAgent agent = enemyAIController.agent;
-
-            // 공중에서는 원래 목표 경로를 함께 사용하고, 착지 직전에만
-            // 분산 위치로 부드럽게 벌어진다.
-            if (!agent.CalculatePath(desiredLandingPosition, jumpPath) ||
-                jumpPath.status != NavMeshPathStatus.PathComplete)
-            {
-                CancelJumpStart();
-                return;
-            }
-
-            Vector3[] calculatedCorners = jumpPath.corners;
             float travelDistance = GetPathLength(calculatedCorners);
             if (calculatedCorners == null ||
                 calculatedCorners.Length < 2 ||
@@ -348,6 +386,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             totalJumpPathLength = travelDistance;
             jumpStartTime = Time.time;
             isJumping = true;
+            isDirectAttackJump = directAttack;
             currentLandingPosition = landingPosition;
             currentPathLandingPosition = desiredLandingPosition;
             landingSeparationOffset =
@@ -372,6 +411,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void CancelJumpStart()
         {
             isJumping = false;
+            isDirectAttackJump = false;
             hasLandingPosition = false;
             jumpCorners = null;
             totalJumpPathLength = 0f;
@@ -444,45 +484,71 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 }
 
                 NavMeshAgent agent = enemyAIController.agent;
-                if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+                if (!isDirectAttackJump && agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
                 {
                     agent.nextPosition = position;
                 }
             }
         }
 
-        private void RestoreAgentSettings()
+        private bool RestoreAgentSettings(bool completedLanding = false)
         {
             if (!isJumping || enemyAIController == null || enemyAIController.agent == null)
             {
-                return;
+                return false;
             }
 
             NavMeshAgent agent = enemyAIController.agent;
             Vector3 currentPosition = transform.position;
+            bool landingSucceeded = completedLanding;
 
-            if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+            if (agent.isActiveAndEnabled && (isDirectAttackJump || agent.isOnNavMesh))
             {
-                agent.nextPosition = currentPosition;
+                if (isDirectAttackJump)
+                {
+                    // Keep the agent at takeoff during the jump, then bind it to the landing surface.
+                    if (!completedLanding || !agent.Warp(directLandingOnMesh))
+                    {
+                        landingSucceeded = false;
+                        currentPosition = jumpCorners[0];
+                        agent.Warp(directTakeoffOnMesh);
+                    }
+                    ApplyJumpPosition(currentPosition);
+                }
+                else
+                {
+                    agent.nextPosition = currentPosition;
+                    agent.Warp(currentPosition);
+                }
                 agent.updatePosition = originalAgentUpdatePosition;
-                agent.Warp(currentPosition);
-                agent.isStopped = true;
-                agent.ResetPath();
-                agent.velocity = Vector3.zero;
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = true;
+                    agent.ResetPath();
+                    agent.velocity = Vector3.zero;
+                }
             }
             else
             {
+                landingSucceeded = false;
+                if (isDirectAttackJump)
+                {
+                    currentPosition = jumpCorners[0];
+                    ApplyJumpPosition(currentPosition);
+                }
                 agent.updatePosition = originalAgentUpdatePosition;
             }
 
             agent.obstacleAvoidanceType = originalAvoidanceType;
 
             isJumping = false;
+            isDirectAttackJump = false;
             jumpCorners = null;
             totalJumpPathLength = 0f;
             jumpStartTime = 0f;
             currentPathLandingPosition = currentPosition;
             landingSeparationOffset = Vector3.zero;
+            return landingSucceeded;
         }
 
         private void BeginAttackAirborneState()
@@ -605,6 +671,97 @@ namespace Nytherion.GamePlay.Characters.Enemy
             attackAirborneStateActive = false;
         }
 
+        private bool TryGetDirectAttackLanding(NavMeshAgent agent, float jumpDistance, out Vector3 landingPosition)
+        {
+            landingPosition = transform.position;
+            if (agent == null || !agent.isOnNavMesh || enemyAIController.CurrentTarget == null ||
+                bodyCollider == null || !bodyCollider.enabled)
+                return false;
+
+            Vector2 takeoff = transform.position;
+            Vector2 target = enemyAIController.CurrentTarget.position;
+            if (jumpDistance <= 0.001f || (target - takeoff).sqrMagnitude <= 0.000001f)
+                return false;
+
+            if (dungeonManager == null) dungeonManager = FindObjectOfType<DungeonManager>();
+            if (dungeonManager == null) return false;
+            var room = dungeonManager.FindRoomAt(Vector2Int.FloorToInt(takeoff));
+            if (room == null || dungeonManager.FindRoomAt(Vector2Int.FloorToInt(target)) != room)
+                return false;
+
+            // Reuse the grounded footprint at landing, even while the sprite and collider are raised.
+            Bounds bodyBounds = bodyCollider.bounds;
+            groundedBodyCenterOffset = bodyBounds.center - transform.position;
+            groundedBodySize = bodyBounds.size;
+            NavMeshQueryFilter filter = GetNavMeshFilter(agent);
+            if (!NavMesh.SamplePosition(agent.nextPosition, out NavMeshHit takeoffHit,
+                    Mathf.Max(1f, Mathf.Abs(agent.baseOffset) + 0.25f), filter))
+                return false;
+
+            Vector2 goal = takeoff + Vector2.ClampMagnitude(target - takeoff, jumpDistance);
+            float goalToTargetSquared = (target - goal).sqrMagnitude;
+            float bestDistanceSquared = float.PositiveInfinity;
+            Vector3 bestPoint = default;
+            const float scanStep = 0.5f;
+            const float sampleRadius = 0.3f;
+
+            void ConsiderLanding(Vector2 sample)
+            {
+                float sampleLimit = jumpDistance + sampleRadius;
+                if ((sample - takeoff).sqrMagnitude > sampleLimit * sampleLimit)
+                    return;
+
+                var navQuery = new Vector3(sample.x, sample.y, takeoffHit.position.z);
+                if (!NavMesh.SamplePosition(navQuery, out NavMeshHit hit, sampleRadius, filter))
+                    return;
+
+                Vector2 point = hit.position;
+                float distanceFromTargetSquared = (target - point).sqrMagnitude;
+                float distanceFromTakeoffSquared = (takeoff - point).sqrMagnitude;
+                if (distanceFromTargetSquared >= bestDistanceSquared ||
+                    distanceFromTakeoffSquared <= 0.000001f ||
+                    distanceFromTakeoffSquared > (jumpDistance + 0.001f) * (jumpDistance + 0.001f) ||
+                    dungeonManager.FindRoomAt(Vector2Int.FloorToInt(point)) != room ||
+                    !IsLandingClear(hit.position))
+                    return;
+
+                bestDistanceSquared = distanceFromTargetSquared;
+                bestPoint = hit.position;
+            }
+
+            ConsiderLanding(goal);
+            float maximumSearchRadius = (goal - takeoff).magnitude + jumpDistance;
+            for (float radius = scanStep * 0.5f; radius <= maximumSearchRadius + sampleRadius; radius += scanStep)
+            {
+                // Beyond this ring, even a projected point cannot beat the current candidate.
+                float minimumOffset = Mathf.Max(0f, radius - sampleRadius);
+                if (bestDistanceSquared <= goalToTargetSquared + minimumOffset * minimumOffset + 0.000001f)
+                    break;
+
+                foreach (Vector2 direction in LandingSearchDirections)
+                    ConsiderLanding(goal + direction * radius);
+            }
+
+            if (float.IsPositiveInfinity(bestDistanceSquared)) return false;
+            directTakeoffOnMesh = agent.nextPosition;
+            directLandingOnMesh = bestPoint;
+            landingPosition = new Vector3(bestPoint.x, bestPoint.y, transform.position.z);
+            return true;
+        }
+
+        private bool IsLandingClear(Vector3 position)
+        {
+            if (bodyCollider == null || !bodyCollider.enabled) return false;
+            Vector2 center = (Vector2)position + groundedBodyCenterOffset;
+            return Physics2D.OverlapBox(center, groundedBodySize, 0f, jumpObstacleFilter, jumpObstacleHits) == 0;
+        }
+
+        private static NavMeshQueryFilter GetNavMeshFilter(NavMeshAgent agent) => new NavMeshQueryFilter
+        {
+            agentTypeID = agent.agentTypeID,
+            areaMask = agent.areaMask
+        };
+
         private bool TryGetLandingPosition(
             float jumpDistance,
             out Vector3 landingPosition)
@@ -683,11 +840,12 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 Mathf.Sin(angle),
                 0f) * radius;
 
+            NavMeshQueryFilter filter = GetNavMeshFilter(agent);
             if (!NavMesh.SamplePosition(
                     desiredPosition + offset,
                     out NavMeshHit navMeshHit,
                     maximumLandingOffset,
-                    agent.areaMask))
+                    filter))
             {
                 return desiredPosition;
             }
@@ -697,7 +855,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     desiredPosition,
                     candidate,
                     out _,
-                    agent.areaMask) ||
+                    filter) ||
                 !agent.CalculatePath(candidate, jumpPath) ||
                 jumpPath.status != NavMeshPathStatus.PathComplete)
             {
@@ -709,18 +867,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
         // Run 애니메이션의 착지 프레임에서 호출
        public void FrogLand()
         {
-            bool completedMovementJump =
-                currentJumpType == JumpType.Movement &&
-                isJumping &&
-                hasLandingPosition;
+            UpdateAttackAirborneVisual(1f);
+            bool completedLanding = isJumping && hasLandingPosition &&
+                (!isDirectAttackJump || IsLandingClear(currentLandingPosition));
 
             // 수동 경로 이동의 마지막 값을 빨간 원과 동일한 착륙 위치로 확정한다.
-            if (isJumping && hasLandingPosition)
+            if (completedLanding)
             {
                 ApplyJumpPosition(currentLandingPosition);
             }
-
-            UpdateAttackAirborneVisual(1f);
 
             hasLandingPosition = false;
             HideAttackRangePreview();
@@ -730,16 +885,16 @@ namespace Nytherion.GamePlay.Characters.Enemy
             enemyAIController?.SetMovementAllowed(false);
 
             // 현재 위치에서 Agent 내부 좌표만 동기화하고 자동 위치 제어를 복구한다.
-            RestoreAgentSettings();
+            bool landed = RestoreAgentSettings(completedLanding);
 
-            if (completedMovementJump)
+            if (landed && currentJumpType == JumpType.Movement)
             {
                 remainingMovementJumps = Mathf.Max(
                     0,
                     remainingMovementJumps - 1);
             }
 
-            if (currentJumpType == JumpType.Attack)
+            if (landed && currentJumpType == JumpType.Attack)
             {
                 landingAttack?.ActivateCollider();
                 PlayLandingEffect();

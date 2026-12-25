@@ -9,6 +9,13 @@ namespace Nytherion.GamePlay.Combat
     {
         public static bool TryDamage(Collider2D collider, float damage, Vector2 hitPoint)
         {
+            var crystal = collider.GetComponentInParent<Nytherion.GamePlay.Dungeon.CrystalDefenseEncounter>();
+            if (crystal != null)
+            {
+                if (!crystal.IsDefending) return false;
+                crystal.TakeDamage(damage);
+                return true;
+            }
             DecoyDummy dummy = collider.GetComponentInParent<DecoyDummy>();
             if (dummy != null)
             {

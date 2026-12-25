@@ -436,7 +436,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6406644339438500767}
   m_Enabled: 0
-  m_AgentTypeID: 0
+  m_AgentTypeID: -641862301
   m_Radius: 0.3
   m_Speed: 3.5
   m_Acceleration: 8
@@ -485,7 +485,7 @@ MonoBehaviour:
   movementCooldownDuration: 1
   movementHopIdleDuration: 0.2
   movementJumpDistance: 1.5
-  attackJumpDistance: 4
+  attackJumpDistance: 6
   maximumLandingOffset: 0.3
   landingSeparationStartRatio: 0.75
   attackRangePreview: {fileID: 1890039025637439136}
@@ -502,8 +502,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!58 &3815081093183209759
-CircleCollider2D:
+--- !u!60 &3815081093183209759
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -534,9 +534,42 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.52}
-  serializedVersion: 2
-  m_Radius: 0.33
+  m_Offset: {x: 0, y: 0}
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.36666667, y: -0.23333333}
+      - {x: -0.3, y: -0.23333333}
+      - {x: -0.23333333, y: -0.3}
+      - {x: -0.2, y: -0.43333333}
+      - {x: -0.03333333, y: -0.3}
+      - {x: 0.1, y: -0.3}
+      - {x: 0.23333333, y: -0.4}
+      - {x: 0.33333333, y: -0.26666667}
+      - {x: 0.4, y: -0.26666667}
+      - {x: 0.46666667, y: -0.36666667}
+      - {x: 0.46666667, y: -0.46666667}
+      - {x: 0.5, y: -0.46666667}
+      - {x: 0.5, y: -0.7}
+      - {x: 0.56666667, y: -0.66666667}
+      - {x: 0.6, y: -0.73333333}
+      - {x: 0.53333333, y: -0.8}
+      - {x: 0.43333333, y: -0.8}
+      - {x: 0.4, y: -0.6}
+      - {x: 0.33333333, y: -0.5}
+      - {x: 0.36666667, y: -0.73333333}
+      - {x: 0.3, y: -0.8}
+      - {x: -0.16666667, y: -0.8}
+      - {x: -0.33333333, y: -0.53333333}
+      - {x: -0.33333333, y: -0.63333333}
+      - {x: -0.36666667, y: -0.63333333}
+      - {x: -0.33333333, y: -0.76666667}
+      - {x: -0.5, y: -0.8}
+      - {x: -0.56666667, y: -0.7}
+      - {x: -0.53333333, y: -0.66666667}
+      - {x: -0.46666667, y: -0.7}
+      - {x: -0.43333333, y: -0.33333333}
+  m_UseDelaunayMesh: 0
 --- !u!1 &9041305298369495639
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ namespace Nytherion.Core.Enums
         GachaNPC,
         RelicAltar,
         ShopDealer,
-        BossPortal
+        BossPortal,
+        CrystalDefense
     }
 }

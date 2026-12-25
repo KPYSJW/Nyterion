@@ -127,6 +127,44 @@ namespace Nytherion.Core.Data
         public bool visited;
         public bool cleared;
         public List<Vector2IntSaveData> floorTiles = new();
+        public CrystalDefenseSaveData crystalDefense;
+    }
+
+    [Serializable]
+    public class CrystalDefenseSaveData
+    {
+        public bool started;
+        public bool finished;
+        public bool failed;
+        public bool bonusEarned;
+        public bool rewardGranted;
+        public float health;
+        public float maxHealth;
+        public float elapsed;
+        public float duration;
+        public int nextWave;
+        public int nextWaveEnemy;
+        public CurrencyType rewardCurrency;
+        public int baseReward;
+        public int bonusReward;
+        public List<CrystalDefenseWaveSaveData> waves = new();
+        public List<CrystalDefenseEnemySaveData> enemies = new();
+    }
+
+    [Serializable]
+    public class CrystalDefenseWaveSaveData
+    {
+        public float time;
+        public List<string> monsters = new();
+    }
+
+    [Serializable]
+    public class CrystalDefenseEnemySaveData
+    {
+        public string enemyName;
+        public float health;
+        public float x;
+        public float y;
     }
 
     [Serializable]
