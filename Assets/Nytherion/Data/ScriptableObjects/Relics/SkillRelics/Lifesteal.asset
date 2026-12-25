@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Lifesteal
   m_EditorClassIdentifier: 
   relicName: Lifesteal
-  koreanName: "\ud761\ud608\ub9c8"
-  description_KR: "\uacf5\uaca9 \ud53c\ud574\ub85c \uccb4\ub825\uc744 \ud68c\ubcf5\ud558\ub294 \uc0dd\uba85\ub825 \ud761\uc218 \uc2a4\ud0ac\uc744 \uc5bb\ub294\ub2e4."
-  description_EN: "Grants a lifesteal skill that restores health by dealing damage."
-  Image: {fileID: 21300000, guid: 277ee38f9483dfa43abab5ec944ea163, type: 3}
+  koreanName: "\uD608\uC561\uC774 \uB2F4\uAE34 \uBCD1"
+  englishName: Blood Vial
+  description_KR: "\uACF5\uACA9 \uD53C\uD574\uB85C \uCCB4\uB825\uC744 \uD68C\uBCF5\uD558\uB294
+    \uC0DD\uBA85\uB825 \uD761\uC218 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
+  description_EN: Grants a lifesteal skill that restores health by dealing damage.
+  Image: {fileID: 21300000, guid: d51f42639e0a49679db24b94678b8df0, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +32,22 @@ MonoBehaviour:
     - rid: 2313383513706201104
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -47,7 +64,6 @@ MonoBehaviour:
   - offset: {x: 1, y: 1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 

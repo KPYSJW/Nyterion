@@ -14,11 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Hourglass
   koreanName: "\uBAA8\uB798\uC2DC\uACC4"
-  description_KR: "\uB300\uC2DC \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 -0.3
-    (\uB808\uBCA8\uB2F9 -0.05), \uCE58\uBA85\uD0C0 \uD655\uB960 +15% (\uB808\uBCA8\uB2F9
-    +3%)"
-  description_EN: A fragment of an hourglass with warped time, reducing dash cooldown
-    and attack charge time.
+  description_KR: "• 대시 쿨타임 -0.15초 (레벨당 -0.025초)\n• 치명타 확률 +5% (레벨당 +1%)"
+  description_EN: "• Dash Cooldown -0.15s (-0.025s / Lv)\n• Crit Chance +5% (+1% / Lv)"
   Image: {fileID: 21300000, guid: 009962b771081a741a8f54329fdd8586, type: 3}
   rarity: 0
   level: 1
@@ -48,13 +45,13 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 9
-    value: -0.3
-    valuePerLevel: -0.05
+    value: -0.15
+    valuePerLevel: -0.025
     isPercentage: 0
   - stat: 13
-    value: 0.15
-    valuePerLevel: 0.03
-    isPercentage: 1
+    value: 0.05
+    valuePerLevel: 0.01
+    isPercentage: 0
   references:
     version: 2
     RefIds:
@@ -65,10 +62,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 9
-          value: -0.3
-          valuePerLevel: -0.05
+          value: -0.15
+          valuePerLevel: -0.025
           isPercentage: 0
         - stat: 13
-          value: 0.15
-          valuePerLevel: 0.03
-          isPercentage: 1
+          value: 0.05
+          valuePerLevel: 0.01
+          isPercentage: 0

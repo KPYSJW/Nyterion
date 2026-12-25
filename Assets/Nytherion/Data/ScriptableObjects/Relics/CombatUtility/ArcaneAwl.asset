@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: ArcaneAwl
+  m_EditorClassIdentifier:
+  relicName: ArcaneAwl
+  koreanName: "\ud654\uc5fc\uc218\uc758 \uac08\uae30"
+  englishName: "Flame Beast's Mane"
+  description_KR: "[마탄 강화]\n• 마탄이 적을 최대 2회 관통"
+  description_EN: "[Magic Bolt]\n• Pierces up to 2 enemies"
+  Image: {fileID: 21300000, guid: c77b77e2c481411285ba1a7ab803e886, type: 3}
+  rarity: 2
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 2
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId:
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds: []

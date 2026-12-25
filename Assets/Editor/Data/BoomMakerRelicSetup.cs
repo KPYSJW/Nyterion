@@ -504,7 +504,8 @@ namespace Nytherion.Editor
 
             relic.name = "BoomMaker";
             relic.relicName = "BoomMaker";
-            relic.koreanName = "BoomMaker";
+            relic.koreanName = "화약 정령 표본";
+            relic.englishName = "Gunpowder Spirit Specimen";
             RelicDescriptionSetup.ApplyDescription(relic);
             relic.Image = icon;
             relic.rarity = Rarity.Epic;

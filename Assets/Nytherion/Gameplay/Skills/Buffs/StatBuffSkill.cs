@@ -131,12 +131,13 @@ namespace Nytherion.GamePlay.Skills
             if (!isBuffApplied)
             {
                 appliedModifiers.Clear();
+                int level = CurrentSkillLevel;
 
                 // 데이터에 정의된 모든 스탯 버프를 순회하며 최종 버프 값을 계산하여 적용
                 foreach (StatModifier modifier in statBuffData.statModifiers)
                 {
                     // 스킬 레벨에 비례하여 증가치 계산
-                    float finalValue = modifier.value + (modifier.valuePerLevel * Mathf.Max(0, playerManager.GetSkillLevel(statBuffData) - 1));
+                    float finalValue = modifier.value + (modifier.valuePerLevel * Mathf.Max(0, level - 1));
                     
                     // 적용할 모디파이어 인스턴스 생성
                     StatModifier scaledModifier = new StatModifier {
@@ -151,7 +152,7 @@ namespace Nytherion.GamePlay.Skills
                     playerManager.AddTemporaryStatModifier(scaledModifier);
                 }
                 isBuffApplied = true;
-                Debug.Log($"[StatBuffSkill] 스탯 버프 활성화! (지속시간: {statBuffData.buffDuration}초, 스킬레벨: {statBuffData.skillLevel})");
+                Debug.Log($"[StatBuffSkill] 스탯 버프 활성화! (지속시간: {statBuffData.buffDuration}초, 스킬레벨: {level})");
             }
             else
             {

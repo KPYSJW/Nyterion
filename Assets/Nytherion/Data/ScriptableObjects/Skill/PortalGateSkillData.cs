@@ -18,6 +18,9 @@ namespace Nytherion.Data.ScriptableObjects.Skill
 
         [Header("포탈 이용")]
         [Min(0.1f)] public float lifetime = 15f;
+        [Min(0f)] public float lifetimePerLevel = 1f;
+        public float GetLifetime(int level) => lifetime + lifetimePerLevel * Mathf.Max(0, level - 1);
+
         [Tooltip("두 포탈이 공유하는 총 순간이동 횟수입니다. 성공한 이동만 차감합니다.")]
         [Min(1)] public int maxTraversals = 6;
         [Min(0.1f)] public float interactionRadius = 0.6f;

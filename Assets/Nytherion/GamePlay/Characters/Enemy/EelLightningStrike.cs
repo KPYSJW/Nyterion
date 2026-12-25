@@ -124,9 +124,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             {
                 DecoyDummy dummy = hit.GetComponentInParent<DecoyDummy>();
                 PlayerHealth player = dummy == null ? hit.GetComponentInParent<PlayerHealth>() : null;
+                var crystal = hit.GetComponentInParent<Nytherion.GamePlay.Dungeon.CrystalDefenseEncounter>();
                 if (dummy != null && !dummy.IsAlive) continue;
-                if (dummy == null && player == null) continue;
-                int id = dummy != null ? dummy.GetInstanceID() : player.GetInstanceID();
+                if (dummy == null && player == null && (crystal == null || !crystal.IsDefending)) continue;
+                int id = crystal != null ? crystal.GetInstanceID() :
+                    dummy != null ? dummy.GetInstanceID() : player.GetInstanceID();
                 if (damaged.Add(id))
                     EnemyAttackTarget.TryDamage(hit, impactDamage, hit.ClosestPoint(impactCenter));
             }

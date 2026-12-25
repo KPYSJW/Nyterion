@@ -17,10 +17,11 @@ MonoBehaviour:
   englishName: Fire Storm Magic Book
   description_KR: "\uD30C\uC774\uC5B4 \uC2A4\uD1B0 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
   description_EN: Grants the Fire Storm skill.
-  Image: {fileID: 21300000, guid: d2272d4152ffa384f976c34a618e4e15, type: 3}
+  Image: {fileID: 21300000, guid: 6641cd6be88b45e1bbe6559cd276068a, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +31,19 @@ MonoBehaviour:
     - rid: 4790878058620649472
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0

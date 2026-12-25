@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Crimson Leaf
   koreanName: "\uBD89\uC740 \uC78E\uC0AC\uADC0"
-  description_KR: "\uD761\uD608 +3% (\uB808\uBCA8\uB2F9 +1%)"
-  description_EN: The sharp tooth of a beast. Absorbs a very small amount of life
-    when attacking.
+  description_KR: "• 흡혈 +2.5% (레벨당 +0.5%)"
+  description_EN: "• Lifesteal +2.5% (+0.5% / Lv)"
   Image: {fileID: 21300000, guid: 4848d38a5cd7a8a48b9c8ea86d3aa491, type: 3}
   rarity: 1
   level: 1
@@ -43,9 +42,9 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 11
-    value: 0.03
-    valuePerLevel: 0.01
-    isPercentage: 1
+    value: 0.025
+    valuePerLevel: 0.005
+    isPercentage: 0
   references:
     version: 2
     RefIds:
@@ -56,6 +55,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 11
-          value: 0.03
-          valuePerLevel: 0.01
-          isPercentage: 1
+          value: 0.025
+          valuePerLevel: 0.005
+          isPercentage: 0

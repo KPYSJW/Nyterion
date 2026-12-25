@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: FossilClam
   m_EditorClassIdentifier: 
   relicName: Fossil Clam
-  koreanName: "\ud654\uc11d\uc870\uac1c"
-  description_KR: "\ucd94\uac00 \ud22c\uc0ac\uccb4\ub97c \ubc1c\uc0ac\ud558\ub294 \ub2e4\uc911 \uc0ac\uaca9 \uc2a4\ud0ac\uc744 \uc5bb\ub294\ub2e4."
-  description_EN: "Grants a multi shot skill that fires extra projectiles."
+  koreanName: "\uD654\uC11D\uC870\uAC1C"
+  englishName: 
+  description_KR: "\uCD94\uAC00 \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD558\uB294
+    \uB2E4\uC911 \uC0AC\uACA9 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
+  description_EN: Grants a multi shot skill that fires extra projectiles.
   Image: {fileID: 21300000, guid: bc3c0c78e6b8ae5489adcb9af4f85980, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +32,22 @@ MonoBehaviour:
     - rid: 2313383513706201106
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -47,7 +64,6 @@ MonoBehaviour:
   - offset: {x: 0, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: TrickshotEngineerSeries
   synergySetBonusData: {fileID: 11400000, guid: 37f8c0c11e534f409d420d1de6d5cb90, type: 2}
   unlockMilestoneID: 

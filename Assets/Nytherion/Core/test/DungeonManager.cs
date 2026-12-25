@@ -22,7 +22,7 @@ namespace Nytherion.GamePlay.Dungeon
     /// <summary>
     /// 생성된 던전의 전반적인 상태와 로직을 관리하는 중앙 관리자 클래스입니다.
     /// </summary>
-    public class DungeonManager : MonoBehaviour
+    public class DungeonManager : MonoBehaviour, Nytherion.Core.Interfaces.ISaveable
     {
         #region Public 프로퍼티
 
@@ -314,11 +314,28 @@ namespace Nytherion.GamePlay.Dungeon
         public void SetRoomFloorData(Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> newFloorData)
         {
             roomFloorData = newFloorData;
+            foreach (var pair in newFloorData)
+            {
+                if (pair.Key.type != RoomFirstDungeonGenerator.RoomType.Crystal) continue;
+                var crystal = new GameObject($"CrystalDefense_{pair.Key.id}");
+                crystal.transform.SetParent(transform, false);
+                crystal.transform.position = pair.Key.center;
+                pair.Key.crystalDefense = crystal.AddComponent<CrystalDefenseEncounter>();
+                pair.Key.crystalDefense.Initialize(this, pair.Key, pair.Value,
+                    currentDungeonData ?? roomFirstDungeonGenerator.dungeonData);
+            }
         }
 
         public void ClearDungeonData()
         {
             IsDungeonReady = false;
+            if (AllDungeonRooms != null)
+                foreach (var room in AllDungeonRooms)
+                    if (room.crystalDefense != null)
+                    {
+                        room.crystalDefense.Shutdown();
+                        Destroy(room.crystalDefense.gameObject);
+                    }
             if (finalBossDeathRoutine != null) StopCoroutine(finalBossDeathRoutine);
             finalBossDeathRoutine = null;
             finalBossDying = null;
@@ -401,6 +418,7 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (room == null) return true;
             if (room.cleared) return true;
+            if (room.type == RoomFirstDungeonGenerator.RoomType.Crystal) return false;
             if (room.type == RoomFirstDungeonGenerator.RoomType.Boss &&
                 (IsBossStage ? !hasBossSpawned : !hasExitRoomEncounterStarted))
                 return false;
@@ -494,8 +512,49 @@ namespace Nytherion.GamePlay.Dungeon
                 {
                     roomData.visited = room.visited;
                     roomData.cleared = room.cleared;
+                    if (room.crystalDefense != null)
+                        roomData.crystalDefense = room.crystalDefense.CaptureState();
                 }
             }
+        }
+
+        public void PopulateSaveData(SaveData saveData)
+        {
+            if (IsDungeonReady && saveData?.dungeonMapData?.hasMap == true)
+                UpdateRoomStatesInSaveData(saveData.dungeonMapData);
+        }
+
+        public void LoadFromSaveData(SaveData saveData)
+        {
+            // Room state is restored together with its generated floor and NavMesh.
+        }
+
+        public void BeginCrystalDefense(RoomFirstDungeonGenerator.Room room)
+        {
+            if (room != currentPlayerRoom) return;
+            LockPortals();
+            SaveDungeonCheckpoint(room, playerObject.transform.position, true);
+        }
+
+        public void FinishCrystalDefense(RoomFirstDungeonGenerator.Room room)
+        {
+            room.cleared = true;
+            if (room == currentPlayerRoom) UnlockPortals();
+            SaveDungeonCheckpoint(room, playerObject != null ? playerObject.transform.position : room.center,
+                false, deferDiskSave: true);
+        }
+
+        public void RequestCrystalDefenseSave()
+        {
+            // PopulateSaveData captures the latest encounter state when the queued save runs.
+            _saveLoadManager?.RequestDeferredSave();
+        }
+
+        public bool GrantCrystalReward(CurrencyType currency, int amount)
+        {
+            if (amount <= 0) return true;
+            var manager = DataLifetimeScope.Instance?.GetDataManager<CurrencyDataManager>();
+            return manager != null && manager.AddCurrency(currency, amount);
         }
 
         #endregion
@@ -537,6 +596,11 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (deadEnemy == null) return;
             RoomFirstDungeonGenerator.Room room = deadEnemy.homeRoom;
+            if (room?.crystalDefense != null)
+            {
+                room.crystalDefense.OnEnemyDefeated();
+                return;
+            }
             if (room != null && currentDungeonData != null && currentDungeonData.isStage4FinalBoss &&
                 deadEnemy is BossGameMasterEnemy)
             {
@@ -617,6 +681,12 @@ namespace Nytherion.GamePlay.Dungeon
             PlayerEnteredRoom?.Invoke(newRoom, oldRoom);
             oldRoom?.DeactivateEnemies();
             newRoom.visited = true;
+            if (newRoom.crystalDefense != null && !newRoom.crystalDefense.HasStarted)
+            {
+                UnlockPortals();
+                SaveDungeonCheckpoint(newRoom, playerObject.transform.position, true);
+                return;
+            }
             if (newRoom.type == RoomFirstDungeonGenerator.RoomType.Boss && !IsBossStage && !newRoom.cleared)
             {
                 // Do not grant a free clear when the monster list is empty because of invalid spawn settings.

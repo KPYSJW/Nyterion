@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Light's Grace
   koreanName: "\uBE5B\uC758 \uC740\uCD1D"
-  description_KR: "\uC2E0\uC131 \uC7A5\uBE44 \uC7A5\uCC29 \uC2DC \uD53C\uD761 +5%,
-    \uCD5C\uB300 \uCCB4\uB825 +30, \uC2E0\uC131 \uD53C\uD574 +25% \uC99D\uAC00."
-  description_EN: When Holy equipment is active, lifesteal +5%, max HP +30, Holy
-    damage +25%.
+  description_KR: "[빛 장비]\n• 공격력 +12% (레벨당 +2.5%)\n• 최대 체력 +20 (레벨당 +4)\n• 흡혈 +2.5% (레벨당 +0.5%)"
+  description_EN: "[Light Gear]\n• Attack +12% (+2.5% / Lv)\n• Max Health +20 (+4 / Lv)\n• Lifesteal +2.5% (+0.5% / Lv)"
   Image: {fileID: 21300000, guid: ce439f174a4476448b28d130dc44aa06, type: 3}
   rarity: 1
   level: 1
@@ -54,14 +52,14 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 11
-          value: 0.05
-          valuePerLevel: 0.015
-          isPercentage: 1
+          value: 0.025
+          valuePerLevel: 0.005
+          isPercentage: 0
         - stat: 0
-          value: 30
-          valuePerLevel: 8
+          value: 20
+          valuePerLevel: 4
           isPercentage: 0
         - stat: 4
-          value: 0.25
-          valuePerLevel: 0.08
+          value: 0.12
+          valuePerLevel: 0.025
           isPercentage: 1

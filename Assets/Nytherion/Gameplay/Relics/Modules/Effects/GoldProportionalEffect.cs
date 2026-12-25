@@ -25,6 +25,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("최대 공격력 증가 수치")]
         public float maxDamageIncrease = 10f;
 
+        [Tooltip("공격력 증가치를 퍼센트 보정으로 적용할지 여부")]
+        public bool isPercentage = false;
+
         private PlayerManager cachedPlayerManager;
         private CurrencyDataManager cachedCurrencyManager;
         private List<StatModifier> appliedModifiers = new List<StatModifier>();
@@ -98,7 +101,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                     stat = StatType.RangedDamage,
                     value = damageIncrease,
                     valuePerLevel = 0f,
-                    isPercentage = false
+                    isPercentage = isPercentage
                 };
 
                 appliedModifiers.Add(rangedMod);

@@ -18,10 +18,12 @@ namespace Nytherion.GamePlay.Combat
         public bool HasProjectilePiercing { get; }
         public bool HasProjectileBounce { get; }
         public bool HasProjectileHoming { get; }
+        public MagicBoltBonus MagicBolt { get; }
 
         private CombatModifierSnapshot(Dictionary<string, int> activeRelicLevels, bool hasProjectileHoming,
-            bool hasProjectilePiercing, bool debugProjectileBounce = false)
+            bool hasProjectilePiercing, bool debugProjectileBounce = false, MagicBoltBonus magicBolt = default)
         {
+            MagicBolt = magicBolt;
             this.activeRelicLevels = activeRelicLevels;
             HasProjectilePiercing = hasProjectilePiercing || IsAnyActive("Piercing", "관통", "TangledYarn", "꼬인 실타래");
             HasProjectileBounce = debugProjectileBounce ||
@@ -32,6 +34,7 @@ namespace Nytherion.GamePlay.Combat
         public static CombatModifierSnapshot Create(IReadOnlyList<RelicData> relics, bool debugProjectileBounce = false)
         {
             Dictionary<string, int> levels = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            MagicBoltBonus magicBolt = default;
             bool hasProjectileHoming = false;
             bool hasProjectilePiercing = false;
             if (relics != null)
@@ -44,12 +47,13 @@ namespace Nytherion.GamePlay.Combat
                     AddLevel(levels, relic.name, relic.level);
                     AddLevel(levels, relic.relicName, relic.level);
                     AddLevel(levels, relic.koreanName, relic.level);
+                    magicBolt.Include(relic.magicBolt, relic.level);
                     hasProjectileHoming |= relic.grantsProjectileHoming;
                     hasProjectilePiercing |= relic.grantsProjectilePiercing;
                 }
             }
 
-            return new CombatModifierSnapshot(levels, hasProjectileHoming, hasProjectilePiercing, debugProjectileBounce);
+            return new CombatModifierSnapshot(levels, hasProjectileHoming, hasProjectilePiercing, debugProjectileBounce, magicBolt);
         }
 
         public bool IsActive(string relicId)

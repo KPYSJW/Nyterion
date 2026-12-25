@@ -19,9 +19,9 @@ MonoBehaviour:
   description: "\uC8FC\uBCC0\uC5D0 \uC5F0\uC18D \uD654\uC5FC \uD3ED\uBC1C \uBC1C\uC0DD"
   skillLevel: 1
   exp: 0
-  coolDown: 1
-  manaCost: 15
-  damage: 10
+  coolDown: 4.5
+  manaCost: 16
+  damage: 16
   range: 3
   icon: {fileID: 21300000, guid: 0b630b6168034c66af1d1a75e89de141, type: 3}
   skillPrefab: {fileID: 321789389180959963, guid: 54952d672c03eab46af707e65eeba278, type: 3}
@@ -29,7 +29,7 @@ MonoBehaviour:
   castCenterOffset: {x: 0, y: 0}
   baseProjectileCount: 1
   levelsPerProjectile: 2
-  damagePerLevel: 2
+  damagePerLevel: 3
   directionTieAngle: 2
   firstRingRadius: 1
   waveInterval: 0.2

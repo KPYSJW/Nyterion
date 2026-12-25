@@ -86,6 +86,7 @@ namespace Nytherion.Core.Managers
             {
                 case InteractableType.ShopDealer: return "상점 열기";
                 case InteractableType.RelicAltar: return "유물 관리";
+                case InteractableType.CrystalDefense: return "수정 방어 시작";
                 default: return "상호작용";
             }
         }

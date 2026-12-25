@@ -28,6 +28,39 @@ namespace Nytherion.GamePlay.Characters.Player
         public float CurrentMana { get; private set; } = 100f;
         public event System.Action<float, float> ManaChanged;
         public event System.Action<SkillBase> SkillUsed;
+        public event System.Action ManaSpent;
+
+        private readonly List<float> manaCostMultipliers = new List<float>();
+
+        public float ManaCostMultiplier
+        {
+            get
+            {
+                float mult = 1f;
+                for (int i = 0; i < manaCostMultipliers.Count; i++)
+                {
+                    mult *= manaCostMultipliers[i];
+                }
+                return Mathf.Max(0f, mult);
+            }
+        }
+
+        public void AddManaCostMultiplier(float multiplier)
+        {
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier < 0f) return;
+            manaCostMultipliers.Add(multiplier);
+        }
+
+        public void RemoveManaCostMultiplier(float multiplier)
+        {
+            manaCostMultipliers.Remove(multiplier);
+        }
+
+        public int GetAdjustedManaCost(int baseCost)
+        {
+            if (baseCost <= 0) return 0;
+            return Mathf.Max(0, Mathf.RoundToInt(baseCost * ManaCostMultiplier));
+        }
 
         internal void NotifySkillUsed(SkillBase skill) => SkillUsed?.Invoke(skill);
         private float manaRegenPerSecond = 1f;
@@ -66,6 +99,7 @@ namespace Nytherion.GamePlay.Characters.Player
             if (cost <= 0f || DebugInfiniteMana) return true;
             CurrentMana -= cost;
             ManaChanged?.Invoke(CurrentMana, MaxMana);
+            ManaSpent?.Invoke();
             return true;
         }
 
@@ -90,6 +124,8 @@ namespace Nytherion.GamePlay.Characters.Player
         public float DebugCooldownReduction { get; private set; }
         public bool DebugFireballHoming { get; private set; }
         public bool DebugIceShotHoming { get; private set; }
+        // null이면 실제 스킬 레벨을 따릅니다. 테스트 상태는 저장하지 않습니다.
+        public bool? DebugRapierEnhanced { get; set; }
         public bool DebugThunderboltHoming { get; private set; }
         public float DebugFireballHomingTurnSpeed { get; private set; } = 180f;
         public float DebugFireballHomingStraightTime { get; private set; } = 0f;

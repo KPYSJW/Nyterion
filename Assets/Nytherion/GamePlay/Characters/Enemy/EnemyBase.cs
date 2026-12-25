@@ -25,6 +25,10 @@ namespace Nytherion.GamePlay.Characters.Enemy
         public EnemyData enemyData;
         private float currentHealth;
         public float CurrentHealth => currentHealth;
+        public void RestoreEncounterHealth(float health)
+        {
+            if (!isDead) currentHealth = Mathf.Clamp(health, 0.01f, MaxHealth);
+        }
         public float MaxHealth { get; private set; }
         public bool isDead { get; private set; } = false;
         public bool IsDeathPresentationPlaying { get; private set; }

@@ -98,6 +98,8 @@ namespace Nytherion.Core.Managers
 
         private void CollectGameSceneISaveableEntities()
         {
+            var dungeon = FindObjectOfType<Nytherion.GamePlay.Dungeon.DungeonManager>();
+            if (dungeon != null) saveableEntities.Add(dungeon);
             string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
 
             var gameSceneScope = FindObjectOfType<GameSceneLifetimeScope>();

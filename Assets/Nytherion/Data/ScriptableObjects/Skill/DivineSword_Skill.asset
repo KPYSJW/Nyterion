@@ -20,9 +20,9 @@ MonoBehaviour:
     \uC801\uC5D0\uAC8C \uC8FC\uAE30\uC801\uC73C\uB85C \uC131\uAC80\uC744 \uB5A8\uC5B4\uB728\uB9BD\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
-  coolDown: 5
-  manaCost: 15
-  damage: 20
+  coolDown: 18
+  manaCost: 30
+  damage: 28
   range: 0
   icon: {fileID: 21300000, guid: fac5ebda9dba17642a53d1213540903c, type: 3}
   buffIcon: {fileID: -1687119844, guid: 47e502d87e0a8e84790a633ba77aaff5, type: 3}
@@ -5315,12 +5315,12 @@ MonoBehaviour:
     bounds:
       m_Center: {x: 0, y: -0.015625, z: 0}
       m_Extent: {x: 0.375, y: 0.203125, z: 0}
-  damagePerLevel: 3
+  damagePerLevel: 5
   targetLayers:
     serializedVersion: 2
     m_Bits: 8
-  duration: 20
-  strikeInterval: 4
+  duration: 16
+  strikeInterval: 3.2
   targetRadius: 6
   activationFrames:
   - {fileID: 1098795990, guid: 2c7b0b01a97ad0b459c1025c6bfb39a7, type: 3}

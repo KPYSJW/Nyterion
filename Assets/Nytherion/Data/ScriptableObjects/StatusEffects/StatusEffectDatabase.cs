@@ -11,6 +11,7 @@ namespace Nytherion.Data.ScriptableObjects
         public Sprite lightningIcon;
         public Sprite poisonIcon;
         public Sprite curseIcon;
+        public Sprite armorBreakIcon;
         public Sprite holyIcon;
         public Sprite demonicIcon;
 
@@ -46,6 +47,7 @@ namespace Nytherion.Data.ScriptableObjects
                 case "Lightning": return lightningIcon;
                 case "Poison": return poisonIcon;
                 case "Curse": return curseIcon;
+                case "ArmorBreak": return armorBreakIcon;
                 case "Holy": return holyIcon;
                 case "Demonic": return demonicIcon;
                 default: return null;

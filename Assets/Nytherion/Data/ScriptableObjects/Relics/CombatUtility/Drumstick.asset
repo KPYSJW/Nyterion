@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: Drumstick
+  m_EditorClassIdentifier:
+  relicName: Drumstick
+  koreanName: "\ub2ed\ub2e4\ub9ac"
+  englishName: "Drumstick"
+  description_KR: "[적 처치 시]\n• 최대 체력 +0.3 영구 증가 (최대 +45, 레벨당 한도 +8)"
+  description_EN: "[On Kill]\n• Max Health +0.3 (max +45, +8 cap / Lv)"
+  Image: {fileID: 21300000, guid: e202a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
+  rarity: 1
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: 1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: KillCountGrowthStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetStat: 0
+        valuePerKill: 0.3
+        maxBonusBase: 45
+        maxBonusPerLevel: 8
+        isPercentage: 0

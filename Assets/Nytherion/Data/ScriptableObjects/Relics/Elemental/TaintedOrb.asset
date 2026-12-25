@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: TaintedOrb
+  m_EditorClassIdentifier:
+  relicName: TaintedOrb
+  koreanName: "\uc624\uc5fc\ub41c \uad6c\uc2ac"
+  englishName: "Tainted Orb"
+  description_KR: "[저주 장비 · 적중 5회마다 4초간]\n• 공격력 +25% (레벨당 +4%)\n• 치명타 확률 +10%"
+  description_EN: "[Curse Gear · 4s Every 5 Hits]\n• Attack +25% (+4% / Lv)\n• Crit Chance +10%"
+  Image: {fileID: 21300000, guid: e505a003b1c24d3e8f4a5b6c7d8e9f03, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 1000
+    effects:
+    - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: EquipmentTraitCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        requiredTrait: 2
+    - rid: 1001
+      type: {class: HitCountStatBuffEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        requiredHits: 5
+        durationSeconds: 4
+        buffModifiers:
+        - stat: 4
+          value: 0.25
+          valuePerLevel: 0.04
+          isPercentage: 1
+        - stat: 13
+          value: 0.1
+          valuePerLevel: 0
+          isPercentage: 0

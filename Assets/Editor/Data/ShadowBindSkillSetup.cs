@@ -108,7 +108,7 @@ namespace Nytherion.Editor
                 data.manaCost = 20;
                 data.damage = 0f;
                 data.range = 6f;
-                data.bindDuration = 3f;
+                data.bindDuration = 2f;
                 data.targetLayers = LayerMask.GetMask("Enemy");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
@@ -128,8 +128,8 @@ namespace Nytherion.Editor
             {
                 relic = ScriptableObject.CreateInstance<RelicData>();
                 relic.relicName = "Relic of Shadow Bind";
-                relic.englishName = "Shadow Bind";
-                relic.koreanName = "어둠의 속박";
+                relic.koreanName = "어둠의 속박 마법 책";
+                relic.englishName = "Shadow Bind Magic Book";
                 RelicDescriptionSetup.GetSkillDescriptions(data, out relic.description_KR, out relic.description_EN);
                 relic.Image = frames[3];
                 relic.rarity = Rarity.Common;

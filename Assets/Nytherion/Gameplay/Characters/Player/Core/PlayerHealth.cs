@@ -31,9 +31,84 @@ namespace Nytherion.GamePlay.Characters.Player
         public Sprite ShieldBarSprite { get; private set; }
         public event Action<float, float> ShieldChanged;
         public event Action<Vector2> ShieldHit;
+        public event Action<float> Overhealed;
         private UnityEngine.Object shieldSource;
 
-        public bool IsInvulnerable { get; private set; }
+        private readonly System.Collections.Generic.List<float> healMultipliers =
+            new System.Collections.Generic.List<float>();
+
+        public void AddHealMultiplier(float multiplier)
+        {
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier < 0f) return;
+            healMultipliers.Add(multiplier);
+        }
+
+        public void RemoveHealMultiplier(float multiplier)
+        {
+            healMultipliers.Remove(multiplier);
+        }
+
+        public void AddShield(float amount, float cap, UnityEngine.Object source, Sprite barSprite = null)
+        {
+            if (CurrentHealth <= 0f || amount <= 0f || cap <= 0f || source == null) return;
+            float nextShield = Mathf.Min(cap, CurrentShield + amount);
+            if (nextShield <= CurrentShield) return;
+            shieldSource = source;
+            if (barSprite != null) ShieldBarSprite = barSprite;
+            CurrentShield = nextShield;
+            MaxShield = Mathf.Max(MaxShield, cap);
+            ShieldChanged?.Invoke(CurrentShield, MaxShield);
+        }
+
+        public bool IsInvulnerable => isManualInvulnerable || Time.time < timedInvulnerableUntil;
+        private bool isManualInvulnerable;
+        private float timedInvulnerableUntil = -Mathf.Infinity;
+
+        private readonly System.Collections.Generic.List<float> incomingDamageMultipliers =
+            new System.Collections.Generic.List<float>();
+        private readonly System.Collections.Generic.List<Func<float, Vector2, bool>> damageBlockers =
+            new System.Collections.Generic.List<Func<float, Vector2, bool>>();
+        private readonly System.Collections.Generic.List<Func<bool>> deathPreventers =
+            new System.Collections.Generic.List<Func<bool>>();
+
+        public void GrantTemporaryInvulnerability(float seconds)
+        {
+            if (float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0f) return;
+            timedInvulnerableUntil = Mathf.Max(timedInvulnerableUntil, Time.time + seconds);
+        }
+
+        public void AddIncomingDamageMultiplier(float multiplier)
+        {
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier < 0f) return;
+            incomingDamageMultipliers.Add(multiplier);
+        }
+
+        public void RemoveIncomingDamageMultiplier(float multiplier)
+        {
+            incomingDamageMultipliers.Remove(multiplier);
+        }
+
+        public void RegisterDamageBlocker(Func<float, Vector2, bool> blocker)
+        {
+            if (blocker != null && !damageBlockers.Contains(blocker))
+                damageBlockers.Add(blocker);
+        }
+
+        public void UnregisterDamageBlocker(Func<float, Vector2, bool> blocker)
+        {
+            if (blocker != null) damageBlockers.Remove(blocker);
+        }
+
+        public void RegisterDeathPreventer(Func<bool> preventer)
+        {
+            if (preventer != null && !deathPreventers.Contains(preventer))
+                deathPreventers.Add(preventer);
+        }
+
+        public void UnregisterDeathPreventer(Func<bool> preventer)
+        {
+            if (preventer != null) deathPreventers.Remove(preventer);
+        }
 
         [Header("Hit Flash")]
         [SerializeField] private SpriteRenderer spriteRenderer;
@@ -78,13 +153,14 @@ namespace Nytherion.GamePlay.Characters.Player
             ClearShield();
             MaxHealth = health;
             CurrentHealth = MaxHealth;
-            IsInvulnerable = false;
+            isManualInvulnerable = false;
+            timedInvulnerableUntil = -Mathf.Infinity;
             OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
         }
 
         public void SetInvulnerable(bool value)
         {
-            IsInvulnerable = value;
+            isManualInvulnerable = value;
         }
 
         public void ApplyShield(float amount, UnityEngine.Object source, Sprite barSprite = null)
@@ -125,10 +201,25 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             if (IsInvulnerable || amount <= 0f || CurrentHealth <= 0f) return;
 
+            for (int i = 0; i < damageBlockers.Count; i++)
+            {
+                if (damageBlockers[i] != null && damageBlockers[i](amount, hitPoint))
+                {
+                    GetComponent<PlayerController>()?.NotifyCombatActivity();
+                    return;
+                }
+            }
+
             PlayerManager owner = GetComponent<PlayerManager>();
             float defense = owner != null && owner.currentPlayerData != null ? owner.currentPlayerData.defense : 0f;
             // 방어력 100은 피해를 절반으로 줄이며, 음수 방어력은 같은 곡선으로 피해를 늘립니다.
             amount *= defense >= 0f ? 100f / (100f + defense) : 2f - 100f / (100f - defense);
+
+            for (int i = 0; i < incomingDamageMultipliers.Count; i++)
+            {
+                amount *= incomingDamageMultipliers[i];
+            }
+            if (amount <= 0f) return;
 
             float absorbed = Mathf.Min(CurrentShield, amount);
             if (absorbed > 0f)
@@ -162,14 +253,41 @@ namespace Nytherion.GamePlay.Characters.Player
 
             if (CurrentHealth <= 0)
             {
+                for (int i = 0; i < deathPreventers.Count; i++)
+                {
+                    if (deathPreventers[i] != null && deathPreventers[i]())
+                    {
+                        return;
+                    }
+                }
                 Die();
             }
         }
 
         public void Heal(float amount)
         {
-            CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
-            OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+            if (float.IsNaN(amount) || float.IsInfinity(amount) || amount <= 0f || CurrentHealth <= 0f) return;
+
+            for (int i = 0; i < healMultipliers.Count; i++)
+            {
+                amount *= healMultipliers[i];
+            }
+            if (amount <= 0f) return;
+
+            float missing = Mathf.Max(0f, MaxHealth - CurrentHealth);
+            float applied = Mathf.Min(amount, missing);
+            float overflow = amount - applied;
+
+            if (applied > 0f)
+            {
+                CurrentHealth += applied;
+                OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+            }
+
+            if (overflow > 0f)
+            {
+                Overhealed?.Invoke(overflow);
+            }
         }
         public void UpdateMaxHealth(float newMaxHealth)
         {

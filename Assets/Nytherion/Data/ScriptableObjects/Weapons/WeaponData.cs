@@ -180,40 +180,40 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             float damageMultiplier = 1f;
             float cooldownMultiplier = 1f;
 
-            int minPrice = 135;
-            int maxPrice = 165;
+            int minPrice = 140;
+            int maxPrice = 160;
 
             switch (targetRarity)
             {
                 case Rarity.Common:
                     damageMultiplier = 1.0f;
                     cooldownMultiplier = 1.0f;
-                    minPrice = 135;
-                    maxPrice = 165;
+                    minPrice = 140;
+                    maxPrice = 160;
                     break;
                 case Rarity.Uncommon:
                     damageMultiplier = 1.2f;
-                    cooldownMultiplier = 0.9f;
-                    minPrice = 270;
-                    maxPrice = 330;
+                    cooldownMultiplier = 0.92f;
+                    minPrice = 260;
+                    maxPrice = 300;
                     break;
                 case Rarity.Rare:
                     damageMultiplier = 1.5f;
-                    cooldownMultiplier = 0.8f;
-                    minPrice = 540;
-                    maxPrice = 660;
+                    cooldownMultiplier = 0.85f;
+                    minPrice = 480;
+                    maxPrice = 560;
                     break;
                 case Rarity.Epic:
-                    damageMultiplier = 2.0f;
-                    cooldownMultiplier = 0.7f;
-                    minPrice = 1080;
-                    maxPrice = 1320;
+                    damageMultiplier = 1.95f;
+                    cooldownMultiplier = 0.78f;
+                    minPrice = 900;
+                    maxPrice = 1050;
                     break;
                 case Rarity.Legendary:
-                    damageMultiplier = 3.0f;
-                    cooldownMultiplier = 0.5f;
-                    minPrice = 2250;
-                    maxPrice = 2750;
+                    damageMultiplier = 2.5f;
+                    cooldownMultiplier = 0.70f;
+                    minPrice = 1600;
+                    maxPrice = 1850;
                     break;
             }
 

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Laurel Sprig
   koreanName: "\uC6D4\uACC4\uC218 \uAC00\uC9C0"
-  description_KR: "\uCE58\uBA85\uD0C0 \uD655\uB960 +5%p (\uB808\uBCA8\uB2F9 +1%p)"
-  description_EN: "Critical hit chance +5 percentage points (+1 percentage point per level)."
+  description_KR: "• 치명타 확률 +5% (레벨당 +1%)"
+  description_EN: "• Crit Chance +5% (+1% / Lv)"
   Image: {fileID: 21300000, guid: 652e5238deb680547a71c34c1dcbc799, type: 3}
   rarity: 2
   level: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   - stat: 13
     value: 0.05
     valuePerLevel: 0.01
-    isPercentage: 1
+    isPercentage: 0
   references:
     version: 2
     RefIds:
@@ -60,4 +60,4 @@ MonoBehaviour:
         - stat: 13
           value: 0.05
           valuePerLevel: 0.01
-          isPercentage: 1
+          isPercentage: 0

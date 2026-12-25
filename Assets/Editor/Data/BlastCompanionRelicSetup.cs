@@ -354,7 +354,8 @@ namespace Nytherion.Editor
 
             relic.name = "ComradeBlast";
             relic.relicName = "Comrade Blast";
-            relic.koreanName = "블래스트";
+            relic.koreanName = "포격 정령 캡슐";
+            relic.englishName = "Artillery Spirit Capsule";
             RelicDescriptionSetup.ApplyDescription(relic);
             relic.Image = icon;
             relic.rarity = Rarity.Epic;

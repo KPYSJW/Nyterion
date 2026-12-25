@@ -1,0 +1,1280 @@
+fileFormatVersion: 2
+guid: 97d7bd7539a4bf043be82aaa757b8fb5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 45.070423
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Malleus_Flight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c90a98f0eea6854db8ec875fd2eb780
+      internalID: 422942448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_01
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc42ed3b28d58564db42f7e45cdc417e
+      internalID: 504600885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_02
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a8625234111ba4aaa1b261e653d04a
+      internalID: 9917019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_03
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b76ae3b56fdb649898e629ee332060
+      internalID: 1862508496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_04
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bdb0ab379e57a74f9183a523c830e67
+      internalID: -11416752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_05
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415a46e10a3c8904ea83f533f7ebc39a
+      internalID: -207027507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_06
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc6225795d8c5f3499edcfd49237f0a4
+      internalID: -547411400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_07
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff8be2d987adedb4fac34c79ef1da252
+      internalID: 1135832030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_08
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46f46914e4bc3f14485e86bcc3b43d9b
+      internalID: 1277152290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_09
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e931981fbcbf6a44fa46bdc234000eae
+      internalID: -162658099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_10
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93c0f2deec25e3a41901a80573754c52
+      internalID: -360991087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_11
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2068c17b1e895a43ba992c06ad91f05
+      internalID: -1270092364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_12
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f00c4fee01a77a48812b6f1d4107977
+      internalID: -927199118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_13
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4b21936d7b189147a63d9827236d120
+      internalID: 395399648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_14
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8413baadb01dc1748b98efb54ae7fe9e
+      internalID: 904580695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_15
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a031dd95c1bd1d479162cb8757ad52c
+      internalID: 1448542735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_16
+      rect:
+        serializedVersion: 2
+        x: 2176
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 199ef88c16bddf441906e75be9ef03d4
+      internalID: -1947807897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_17
+      rect:
+        serializedVersion: 2
+        x: 2312
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54fb3ec2f49dbe64b81e8cda128fa129
+      internalID: -1874234376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_18
+      rect:
+        serializedVersion: 2
+        x: 2448
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 153d6b0cf6208c546b3f15a7af2561f4
+      internalID: 833177142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_19
+      rect:
+        serializedVersion: 2
+        x: 2584
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbe8bebe671cb76449256ff1bf645373
+      internalID: 1329183254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_20
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aaad32b1c64c3947824547321039a2c
+      internalID: 1957732969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_21
+      rect:
+        serializedVersion: 2
+        x: 2856
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b0f6badd6ca3e24089e617fde6b230a
+      internalID: 910174098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_22
+      rect:
+        serializedVersion: 2
+        x: 2992
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df76efba04bf36459af5dc3e61779d7
+      internalID: -67440138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_23
+      rect:
+        serializedVersion: 2
+        x: 3128
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56dc0f0d3f104294aa2e2a4c84687215
+      internalID: -2027264568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_24
+      rect:
+        serializedVersion: 2
+        x: 3264
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed902e692fc9bb45b5c0c8e50b4ec00
+      internalID: -286548973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_25
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42594c5e5ca4c584bb0c777aeefb039e
+      internalID: -685738176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_26
+      rect:
+        serializedVersion: 2
+        x: 3536
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a282ac996e8d9d34dadf4b3b0c734ac8
+      internalID: 1586065605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_27
+      rect:
+        serializedVersion: 2
+        x: 3672
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9379437f5000f0844a6391c126673166
+      internalID: -633641962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_28
+      rect:
+        serializedVersion: 2
+        x: 3808
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca90bb3b67284a4f9da7948fe104262
+      internalID: -237964041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_29
+      rect:
+        serializedVersion: 2
+        x: 3944
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4bc88876288a0e4bb02435fef00499f
+      internalID: -633871535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_30
+      rect:
+        serializedVersion: 2
+        x: 4080
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 335256bf0bf062d48a9dddaa72229f9b
+      internalID: -1148232048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_31
+      rect:
+        serializedVersion: 2
+        x: 4216
+        y: 0
+        width: 136
+        height: 32
+      alignment: 9
+      pivot: {x: 0.85294116, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58728dd15f2dac449e41a045fc7ec4a
+      internalID: -1473427697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_00
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 36
+        height: 32
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01cd63f4c795fa7458e189ef357e0b5c
+      internalID: 425178678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_01
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 0
+        width: 41
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5121951, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a52307e7654d0a419a7ec33b5458564
+      internalID: 764064723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_02
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 672edbbb68600bf41972bc68740ae2d8
+      internalID: 795969330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_03
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 0
+        width: 50
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c3f2dab53c608f4f97b3d6d3b996db9
+      internalID: 2024517145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_04
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 0
+        width: 55
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6363636, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62d32900f656484182d2098be8a30ab
+      internalID: -1605634687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_05
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 0
+        width: 60
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d43b5620fd93e684e9c5ad91f6b1d762
+      internalID: 899368527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_06
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 0
+        width: 65
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6923077, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd27cecd55a134e4abf641cd1fa33f4c
+      internalID: -436672491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_07
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 0
+        width: 70
+        height: 32
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24fc481965256ad4c9f728168c47474a
+      internalID: 1035297480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_08
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 0
+        width: 74
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7297297, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b93467718af7be48a4fa57d6b48dd78
+      internalID: 204402153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_09
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 0
+        width: 79
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7468355, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cba451f8903e2a49b6dc44027b90585
+      internalID: -283408958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_10
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 0
+        width: 84
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7619048, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f3bcca671116041bfa75452372982d
+      internalID: -123070691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_11
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 0
+        width: 89
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7752809, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 621fbb9fb4320e34890ecf3ee5da3467
+      internalID: 477605883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_12
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 0
+        width: 94
+        height: 32
+      alignment: 9
+      pivot: {x: 0.78723407, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a013e465cc93ae44991c33cbe85bc40e
+      internalID: 1689928109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_13
+      rect:
+        serializedVersion: 2
+        x: 1805
+        y: 0
+        width: 99
+        height: 32
+      alignment: 9
+      pivot: {x: 0.7979798, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d735a77d21c09428cbf6a14a24561f
+      internalID: 1105564475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_14
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 0
+        width: 103
+        height: 32
+      alignment: 9
+      pivot: {x: 0.80582523, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c174cec8421d8274c83c2f9a1c0e03a5
+      internalID: 1710808085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_15
+      rect:
+        serializedVersion: 2
+        x: 2068
+        y: 0
+        width: 108
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8148148, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9673fe6e790e7a42aaa553dc4315e80
+      internalID: 1198600163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_16
+      rect:
+        serializedVersion: 2
+        x: 2199
+        y: 0
+        width: 113
+        height: 32
+      alignment: 9
+      pivot: {x: 0.82300884, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e94006fd24b7624f8373994188e4ec0
+      internalID: 171550122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_17
+      rect:
+        serializedVersion: 2
+        x: 2330
+        y: 0
+        width: 118
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8305085, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f3dd5835ca1244192122bc17220cb7
+      internalID: 111837507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_18
+      rect:
+        serializedVersion: 2
+        x: 2461
+        y: 0
+        width: 123
+        height: 32
+      alignment: 9
+      pivot: {x: 0.83739835, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7cb1382f91cf4844b3beed0b65001b0
+      internalID: -339119249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_19
+      rect:
+        serializedVersion: 2
+        x: 2593
+        y: 0
+        width: 127
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8425197, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d462425adf47ac44bc34ee2b10765d9
+      internalID: 1961800548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Malleus_Flight_Launch_20
+      rect:
+        serializedVersion: 2
+        x: 2724
+        y: 0
+        width: 132
+        height: 32
+      alignment: 9
+      pivot: {x: 0.8484849, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f282cbba69fa609479b855d40e2b3159
+      internalID: 1443141966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Malleus_Flight_00: 422942448
+      Malleus_Flight_01: 504600885
+      Malleus_Flight_02: 9917019
+      Malleus_Flight_03: 1862508496
+      Malleus_Flight_04: -11416752
+      Malleus_Flight_05: -207027507
+      Malleus_Flight_06: -547411400
+      Malleus_Flight_07: 1135832030
+      Malleus_Flight_08: 1277152290
+      Malleus_Flight_09: -162658099
+      Malleus_Flight_10: -360991087
+      Malleus_Flight_11: -1270092364
+      Malleus_Flight_12: -927199118
+      Malleus_Flight_13: 395399648
+      Malleus_Flight_14: 904580695
+      Malleus_Flight_15: 1448542735
+      Malleus_Flight_16: -1947807897
+      Malleus_Flight_17: -1874234376
+      Malleus_Flight_18: 833177142
+      Malleus_Flight_19: 1329183254
+      Malleus_Flight_20: 1957732969
+      Malleus_Flight_21: 910174098
+      Malleus_Flight_22: -67440138
+      Malleus_Flight_23: -2027264568
+      Malleus_Flight_24: -286548973
+      Malleus_Flight_25: -685738176
+      Malleus_Flight_26: 1586065605
+      Malleus_Flight_27: -633641962
+      Malleus_Flight_28: -237964041
+      Malleus_Flight_29: -633871535
+      Malleus_Flight_30: -1148232048
+      Malleus_Flight_31: -1473427697
+      Malleus_Flight_Launch_00: 425178678
+      Malleus_Flight_Launch_01: 764064723
+      Malleus_Flight_Launch_02: 795969330
+      Malleus_Flight_Launch_03: 2024517145
+      Malleus_Flight_Launch_04: -1605634687
+      Malleus_Flight_Launch_05: 899368527
+      Malleus_Flight_Launch_06: -436672491
+      Malleus_Flight_Launch_07: 1035297480
+      Malleus_Flight_Launch_08: 204402153
+      Malleus_Flight_Launch_09: -283408958
+      Malleus_Flight_Launch_10: -123070691
+      Malleus_Flight_Launch_11: 477605883
+      Malleus_Flight_Launch_12: 1689928109
+      Malleus_Flight_Launch_13: 1105564475
+      Malleus_Flight_Launch_14: 1710808085
+      Malleus_Flight_Launch_15: 1198600163
+      Malleus_Flight_Launch_16: 171550122
+      Malleus_Flight_Launch_17: 111837507
+      Malleus_Flight_Launch_18: -339119249
+      Malleus_Flight_Launch_19: 1961800548
+      Malleus_Flight_Launch_20: 1443141966
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

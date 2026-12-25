@@ -15,12 +15,13 @@ MonoBehaviour:
   relicName: TrainingEffigy
   koreanName: "\uC218\uB828\uC6A9 \uD5C8\uC218\uC544\uBE44"
   englishName: Training Effigy
-  description_KR: "\uBC29\uC5B4\uB825 +3 (\uB808\uBCA8\uB2F9 +1)"
-  description_EN: Defense +3 (+1 per level)
-  Image: {fileID: -1722056694, guid: 1c3f4c136415d984097357642c154743, type: 3}
+  description_KR: "• 방어력 +3 (레벨당 +1)"
+  description_EN: "• Defense +3 (+1 / Lv)"
+  Image: {fileID: 21300000, guid: 57211131a69c4426b3610f99b504b566, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 1
   effectModules:
   - description_KR: 
     description_EN: 

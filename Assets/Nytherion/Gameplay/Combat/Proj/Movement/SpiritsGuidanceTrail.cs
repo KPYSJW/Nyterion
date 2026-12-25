@@ -29,6 +29,7 @@ namespace Nytherion.GamePlay.Combat
         private float frameTimer;
         private bool worldSpaceTrail;
         private Vector3 previousPosition;
+        private readonly ProjectileTrailPath path = new ProjectileTrailPath();
 
         private void OnEnable()
         {
@@ -61,6 +62,7 @@ namespace Nytherion.GamePlay.Combat
             previousPosition = transform.position;
             if (!worldSpaceTrail)
             {
+                path.Reset(previousPosition);
                 ApplyFrames();
                 for (int i = 0; i < visibleCount; i++) trailRenderers[i].enabled = isActiveAndEnabled;
             }
@@ -77,13 +79,17 @@ namespace Nytherion.GamePlay.Combat
             int steps = Mathf.FloorToInt(frameTimer / interval);
             frameTimer -= steps * interval;
             animationPhase = (animationPhase + steps) % FrameCount;
-            ApplyFrames();
         }
 
         private void LateUpdate()
         {
             if (variant < 0 || projectileRenderer == null) return;
             if (worldSpaceTrail) UpdateWorldTrail();
+            else
+            {
+                path.Record(transform.position);
+                ApplyFrames();
+            }
             for (int i = 0; i < visibleCount; i++)
             {
                 trailRenderers[i].sortingLayerID = projectileRenderer.sortingLayerID;
@@ -176,6 +182,7 @@ namespace Nytherion.GamePlay.Combat
                 int frame = Mathf.Min(Mathf.FloorToInt(progress * FrameCount), FrameCount - 1);
                 float scale = trailScale * Mathf.Lerp(0.65f, 0.4f, progress);
                 SpriteRenderer renderer = trailRenderers[i];
+                renderer.transform.localRotation = Quaternion.identity;
                 renderer.sprite = trailSprites[firstFrame + frame];
                 renderer.transform.localScale = Vector3.one * scale;
                 // 시트의 각 조각은 프레임마다 중심이 달라 월드 위치에서 보정합니다.
@@ -197,7 +204,22 @@ namespace Nytherion.GamePlay.Combat
             // 그림 중심을 기준으로 확대하고 투사체에 가까운 쪽을 기준으로 간격을 조정합니다.
             Vector2 frameCenter = new Vector2((12.5f - 6f * frame) / 32f, -0.5f / 32f);
             float spacingOffset = -6f * frame / 32f * (trailSpacing - 1f);
-            renderer.transform.localPosition = localOffset + frameCenter * (1f - trailScale) + Vector2.right * spacingOffset;
+            Vector2 center = localOffset + frameCenter + Vector2.right * spacingOffset;
+            float distance = -center.x * transform.lossyScale.x;
+            Transform piece = renderer.transform;
+            if (distance > 0f && path.IsCurved(distance))
+            {
+                Vector2 point = path.Sample(distance, out Vector2 forward);
+                piece.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(forward.y, forward.x) * Mathf.Rad2Deg);
+                Vector3 offset = Vector2.up * center.y - frameCenter * trailScale;
+                piece.position = new Vector3(point.x, point.y, transform.position.z)
+                    + piece.rotation * Vector3.Scale(offset, transform.lossyScale);
+            }
+            else
+            {
+                piece.localRotation = Quaternion.identity;
+                piece.localPosition = center - frameCenter * trailScale;
+            }
         }
     }
 }

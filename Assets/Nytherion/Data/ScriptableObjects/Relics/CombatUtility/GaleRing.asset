@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: GaleRing
+  m_EditorClassIdentifier:
+  relicName: GaleRing
+  koreanName: "\uc9c8\ud48d\uc758 \uace0\ub9ac"
+  englishName: "Gale Ring"
+  description_KR: "• 대시 쿨타임 -15% (레벨당 -2%)\n[대시 시]\n• 주변에 이동 속도 비례 충격파 피해\n• 3초간 치명타 확률 +15% (레벨당 +2%)"
+  description_EN: "• Dash Cooldown -15% (-2% / Lv)\n[On Dash]\n• Release shockwave scaling with Move Speed\n• Crit Chance +15% for 3s (+2% / Lv)"
+  Image: {fileID: 21300000, guid: e303a002b1c24d3e8f4a5b6c7d8e9f02, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1001
+    - rid: 1002
+    - rid: 1003
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: MobileWarriorSeries
+  synergySetBonusData: {fileID: 11400000, guid: 7b3d90ce1f2c4e4ebab8c9f534f67823, type: 2}
+  unlockMilestoneID:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 9
+          value: -0.15
+          valuePerLevel: -0.02
+          isPercentage: 1
+    - rid: 1002
+      type: {class: DashShockwaveEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        radius: 3.5
+        baseDamage: 12
+        moveSpeedRatio: 2.5
+        levelScalingRatio: 0.2
+    - rid: 1003
+      type: {class: TemporaryStatBuffOnDashEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        duration: 3
+        statModifiers:
+        - stat: 13
+          value: 0.15
+          valuePerLevel: 0.02
+          isPercentage: 0

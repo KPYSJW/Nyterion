@@ -19,12 +19,12 @@ namespace Nytherion.GamePlay.Combat
         private EnemyMovementLock movementLock;
         private ShadowBindVFX visual;
 
-        public ShadowBindEffect(ShadowBindSkillData skill, ObjectPoolManager effectPool)
+        public ShadowBindEffect(ShadowBindSkillData skill, ObjectPoolManager effectPool, int level = 1)
         {
             data = skill;
             pool = effectPool;
             openingDuration = skill.OpeningDuration;
-            Duration = openingDuration + Mathf.Max(0.01f, skill.bindDuration);
+            Duration = openingDuration + Mathf.Max(0.01f, skill.GetBindDuration(level));
         }
 
         public override void OnApply()
@@ -54,7 +54,7 @@ namespace Nytherion.GamePlay.Combat
             if (!(newEffect is ShadowBindEffect next)) return;
             // 이미 속박 중이면 등장 연출을 반복하지 않고 유지 시간만 갱신합니다.
             openingDuration = IsBinding ? 0f : next.openingDuration;
-            ModifyDuration(openingDuration + Mathf.Max(0.01f, next.data.bindDuration));
+            ModifyDuration(openingDuration + Mathf.Max(0.01f, next.Duration - next.openingDuration));
         }
 
         public override void OnRemove()

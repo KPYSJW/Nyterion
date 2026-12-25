@@ -20,8 +20,8 @@ MonoBehaviour:
     \uC0DD\uC131\uD569\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
-  coolDown: 20
-  manaCost: 30
+  coolDown: 18
+  manaCost: 28
   damage: 0
   range: 0
   icon: {fileID: 21300000, guid: 92dbb8aff0cc4d8295a0473b53fb36df, type: 3}
@@ -31,8 +31,8 @@ MonoBehaviour:
   impactSound: {fileID: 8300000, guid: 152289a86f484cffb70edf0e77e93c2b, type: 3}
   impactSoundVolume: 0.46
   unlockMilestoneID: 
-  baseShield: 100
-  shieldPerLevel: 25
+  baseShield: 35
+  shieldPerLevel: 10
   duration: 8
   summonFrames:
   - {fileID: 490712321, guid: 0b0ad4d105bac7c459a6df9edd264996, type: 3}

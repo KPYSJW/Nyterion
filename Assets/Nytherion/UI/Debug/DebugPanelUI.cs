@@ -73,6 +73,7 @@ namespace Nytherion.UI.Test
         private ILocalizationService localizationService;
         private Button languageToggleButton;
         private Button infiniteManaButton;
+        private Button rapierButton;
         private Button fireballHomingButton;
         private Button iceShotHomingButton;
         private Button thunderboltHomingButton;
@@ -224,6 +225,7 @@ namespace Nytherion.UI.Test
                 skills?.SetDebugFireballHoming(false);
                 skills?.SetDebugIceShotHoming(false);
                 skills?.SetDebugThunderboltHoming(false);
+                if (skills != null) skills.DebugRapierEnhanced = null;
                 skills?.ResetDebugFireballHomingSettings();
             }
             if (localizationService != null)
@@ -249,6 +251,7 @@ namespace Nytherion.UI.Test
                 RefreshAttackTraitButtonLabels();
                 RefreshFireballHomingButton();
                 RefreshInfiniteManaButton();
+                RefreshRapierButton();
                 UpdateStatusText("디버그 패널 활성화됨");
                 // 패널이 열릴 때 게임 시간 정지 (선택 사항)
                 // Time.timeScale = 0f;
@@ -792,6 +795,8 @@ namespace Nytherion.UI.Test
             CreateAttackTraitButtons();
             AddCategoryButton("스킬", "RestoreDebugManaButton", "마나 즉시 최대 회복", RestoreDebugMana);
             infiniteManaButton = AddCategoryButton("스킬", "DebugInfiniteManaButton", "", ToggleDebugInfiniteMana);
+            rapierButton = AddCategoryButton("스킬", "DebugRapierButton", "", CycleRapierMode);
+            RefreshRapierButton();
             RefreshInfiniteManaButton();
             fireballHomingButton = AddCategoryButton("스킬", "DebugFireballHomingButton", "", ToggleDebugFireballHoming);
             iceShotHomingButton = AddCategoryButton("스킬", "DebugIceShotHomingButton", "", ToggleDebugIceShotHoming);
@@ -981,8 +986,8 @@ namespace Nytherion.UI.Test
                 (EquipmentTrait.Lightning, "전격"),
                 (EquipmentTrait.Poison, "독"),
                 (EquipmentTrait.Curse, "저주"),
-                (EquipmentTrait.Holy, "신성"),
-                (EquipmentTrait.Demonic, "마성")
+                (EquipmentTrait.Holy, "빛"),
+                (EquipmentTrait.Demonic, "어둠")
             };
             foreach (var entry in traits)
             {
@@ -992,6 +997,33 @@ namespace Nytherion.UI.Test
             }
             AddCategoryButton("공격 속성", "ResetDebugAttackTraitsButton", "테스트 공격 속성 초기화", ResetDebugAttackTraits);
             RefreshAttackTraitButtonLabels();
+        }
+
+        private void CycleRapierMode()
+        {
+            var skills = playerManager != null ? playerManager.GetComponent<PlayerSkillManager>() : null;
+            if (skills == null)
+            {
+                UpdateStatusText("플레이어 스킬 기능이 아직 준비되지 않았습니다.");
+                return;
+            }
+            skills.DebugRapierEnhanced = skills.DebugRapierEnhanced switch
+            {
+                null => true,
+                true => false,
+                false => null
+            };
+            RefreshRapierButton();
+            UpdateStatusText("연속 찌르기 설정은 다음 시전부터 적용됩니다. 자동으로 두면 스킬 레벨을 따릅니다.");
+        }
+
+        private void RefreshRapierButton()
+        {
+            if (rapierButton == null) return;
+            var skills = playerManager != null ? playerManager.GetComponent<PlayerSkillManager>() : null;
+            bool? mode = skills != null ? skills.DebugRapierEnhanced : null;
+            string label = mode == true ? "8연타 강제" : mode == false ? "4연타 강제" : "자동";
+            SetButtonLabel(rapierButton, $"[{label}] 연속 찌르기");
         }
 
         public void ToggleDebugFireballHoming()

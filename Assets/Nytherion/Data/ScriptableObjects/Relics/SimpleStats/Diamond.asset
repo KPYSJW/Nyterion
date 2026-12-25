@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Diamond
   koreanName: "\uB2E4\uC774\uC544\uBAAC\uB4DC"
-  description_KR: "\uBC29\uC5B4\uB825 +2 (\uB808\uBCA8\uB2F9 +0.5), \uCD5C\uB300
-    \uCCB4\uB825 +10 (\uB808\uBCA8\uB2F9 +2)"
-  description_EN: Slightly increases defense and maximum health.
+  description_KR: "• 최대 체력 +25 (레벨당 +5)\n• 방어력 +7 (레벨당 +1.5)"
+  description_EN: "• Max Health +25 (+5 / Lv)\n• Defense +7 (+1.5 / Lv)"
   Image: {fileID: 21300000, guid: 036d24b6ace43b7428f77ad80e5b58bc, type: 3}
   rarity: 1
   level: 1
@@ -44,12 +43,12 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 1
-    value: 2
-    valuePerLevel: 0.5
+    value: 7
+    valuePerLevel: 1.5
     isPercentage: 0
   - stat: 0
-    value: 10
-    valuePerLevel: 2
+    value: 25
+    valuePerLevel: 5
     isPercentage: 0
   references:
     version: 2
@@ -61,10 +60,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 1
-          value: 2
-          valuePerLevel: 0.5
+          value: 7
+          valuePerLevel: 1.5
           isPercentage: 0
         - stat: 0
-          value: 10
-          valuePerLevel: 2
+          value: 25
+          valuePerLevel: 5
           isPercentage: 0

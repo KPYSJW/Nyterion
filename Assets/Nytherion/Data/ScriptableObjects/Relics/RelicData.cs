@@ -9,6 +9,64 @@ using Nytherion.Core.Utils;
 namespace Nytherion.Data.ScriptableObjects.Relics
 {
     [System.Serializable]
+    public struct MagicBoltBonus
+    {
+        [Min(0)] public int pierces;
+        [Min(0)] public int bounces;
+        [Range(0f, 1f)] public float bounceDamageLoss;
+        public bool homing;
+        [Min(0)] public int manaDiscount;
+        [Min(0)] public int manaPerHit;
+        [Min(0)] public int manaPerCastCap;
+        public bool doubleCast;
+        [Range(0f, 2f)] public float doubleCastManaRatio;
+        [Range(0f, 1f)] public float doubleCastManaRatioReductionPerLevel;
+        [Range(0f, 1f)] public float doubleCastMinManaRatio;
+        [Min(0f)] public float doubleCastDelay;
+
+        public float GetEffectiveDoubleCastManaRatio(int relicLevel)
+        {
+            int levelSteps = Mathf.Max(0, relicLevel - 1);
+            float reduced = doubleCastManaRatio - doubleCastManaRatioReductionPerLevel * levelSteps;
+            return Mathf.Max(doubleCastMinManaRatio, reduced);
+        }
+
+        public void Include(MagicBoltBonus other, int otherLevel = 1)
+        {
+            pierces = Mathf.Max(pierces, other.pierces);
+            if (other.bounces > bounces)
+            {
+                bounces = other.bounces;
+                bounceDamageLoss = other.bounceDamageLoss;
+            }
+            homing |= other.homing;
+            manaDiscount = Mathf.Max(manaDiscount, other.manaDiscount);
+            manaPerHit = Mathf.Max(manaPerHit, other.manaPerHit);
+            manaPerCastCap = Mathf.Max(manaPerCastCap, other.manaPerCastCap);
+
+            if (other.doubleCast)
+            {
+                float otherRatio = other.GetEffectiveDoubleCastManaRatio(otherLevel);
+                if (!doubleCast)
+                {
+                    doubleCast = true;
+                    doubleCastManaRatio = otherRatio;
+                    doubleCastMinManaRatio = other.doubleCastMinManaRatio;
+                    doubleCastDelay = other.doubleCastDelay;
+                }
+                else
+                {
+                    doubleCastManaRatio = Mathf.Min(doubleCastManaRatio, otherRatio);
+                    doubleCastMinManaRatio = Mathf.Min(doubleCastMinManaRatio, other.doubleCastMinManaRatio);
+                    doubleCastDelay = other.doubleCastDelay > 0f && doubleCastDelay > 0f
+                        ? Mathf.Min(doubleCastDelay, other.doubleCastDelay)
+                        : Mathf.Max(doubleCastDelay, other.doubleCastDelay);
+                }
+            }
+        }
+    }
+
+    [System.Serializable]
     public class InfluenceZone
     {
         [Tooltip("유물 위치(0,0)로부터의 상대 위치입니다. 모든 영향 칸과 유물을 포함하는 영역은 최대 5×5입니다.")]
@@ -278,7 +336,9 @@ namespace Nytherion.Data.ScriptableObjects.Relics
         public int level = 1;
         [Tooltip("활성화하면 가챠, 보관함 로드 및 테스트용 전체 지급 대상에서 제외됩니다.")]
         public bool isDisabled = false;
-        public bool IsRuntimeAvailable => !isDisabled;
+        [Tooltip("기존 세이브의 보유분만 복원하고 신규 획득 대상에서 제외합니다.")]
+        public bool saveOnly;
+        public bool IsRuntimeAvailable => !isDisabled && !saveOnly;
 
         [Header("복합 효과 및 조건 모듈")]
         public List<RelicEffectModule> effectModules = new List<RelicEffectModule>();
@@ -289,6 +349,9 @@ namespace Nytherion.Data.ScriptableObjects.Relics
 
         [Tooltip("활성화 중인 동안 원거리 투사체가 적을 관통합니다.")]
         public bool grantsProjectilePiercing;
+
+        [Header("마탄 전용 보정")]
+        public MagicBoltBonus magicBolt;
 
         [Header("각인 모양 (1x1 고정)")]
         public List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };

@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: Relic_ShadowBind
   m_EditorClassIdentifier: 
   relicName: Relic of Shadow Bind
-  koreanName: "\uC5B4\uB460\uC758 \uC18D\uBC15"
-  englishName: 
+  koreanName: "\uC5B4\uB460\uC758 \uC18D\uBC15 \uB9C8\uBC95 \uCC45"
+  englishName: Shadow Bind Magic Book
   description_KR: "\uC5B4\uB460\uC758 \uC18D\uBC15 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
   description_EN: Grants the Shadow Bind skill.
-  Image: {fileID: 1898521940, guid: 17acdd0ae64741944bc7605c76554970, type: 3}
+  Image: {fileID: 21300000, guid: 852a36dfe5724cfb80df96bb4e7eb457, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +31,19 @@ MonoBehaviour:
     - rid: 4790878419600539648
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0

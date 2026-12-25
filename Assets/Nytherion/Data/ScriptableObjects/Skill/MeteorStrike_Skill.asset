@@ -22,9 +22,9 @@ MonoBehaviour:
     \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
-  coolDown: 1
-  manaCost: 60
-  damage: 120
+  coolDown: 18
+  manaCost: 45
+  damage: 110
   range: 10
   icon: {fileID: 21300000, guid: 2eaac90482922a741904bacc2c0275be, type: 3}
   buffIcon: {fileID: 0}
@@ -34,7 +34,7 @@ MonoBehaviour:
   impactSound: {fileID: 8300000, guid: 436aa469867841b59ce259caa98d31f0, type: 3}
   impactSoundVolume: 0.42
   unlockMilestoneID: milestone_untouchable
-  damagePerLevel: 20
+  damagePerLevel: 22
   strikeInterval: 0.12
   targetLayers:
     serializedVersion: 2

@@ -41,7 +41,7 @@ namespace Nytherion.GamePlay.Dungeon
             public Room startRoom;
         }
 
-        public enum RoomType { Normal, Start, Boss, Shop, Item, Stage4Passage }
+        public enum RoomType { Normal, Start, Boss, Shop, Item, Stage4Passage, Crystal }
 
         public class Room
         {
@@ -54,6 +54,8 @@ namespace Nytherion.GamePlay.Dungeon
             public Vector2? bossSpawnPoint;
             public bool visited;
             public bool cleared;
+            public CrystalDefenseSaveData crystalState;
+            public CrystalDefenseEncounter crystalDefense;
             public BoundsInt Bounds => new BoundsInt(Vector3Int.RoundToInt(center - (Vector2)size / 2), (Vector3Int)size);
 
             // 방의 그리드 위치와 크기를 받아 기본 방 데이터를 생성합니다.
@@ -442,7 +444,9 @@ namespace Nytherion.GamePlay.Dungeon
                     bossSpawnX = room.bossSpawnPoint?.x ?? 0f,
                     bossSpawnY = room.bossSpawnPoint?.y ?? 0f,
                     visited = room.visited,
-                    cleared = room.cleared
+                    cleared = room.cleared,
+                    crystalDefense = room.crystalDefense != null
+                        ? room.crystalDefense.CaptureState() : room.crystalState
                 };
 
                 foreach (Vector2Int tile in result.roomFloorData[room])
@@ -527,6 +531,7 @@ namespace Nytherion.GamePlay.Dungeon
                 room.type = Enum.Parse<RoomType>(roomData.roomType);
                 room.visited = roomData.visited;
                 room.cleared = roomData.cleared;
+                room.crystalState = roomData.crystalDefense;
 
                 if (roomData.hasBossSpawnPoint)
                     room.bossSpawnPoint = new Vector2(roomData.bossSpawnX, roomData.bossSpawnY);
@@ -658,7 +663,21 @@ namespace Nytherion.GamePlay.Dungeon
         private Room DesignateSpecialRooms(Dictionary<Vector2Int, Room> roomGrid)
         {
             Dictionary<Vector2Int, int> gridConnectionCount = CalculateGridConnections(roomGrid.Keys.ToList());
-            return DesignateAllSpecialRooms(roomGrid, gridConnectionCount);
+            Room startRoom = DesignateAllSpecialRooms(roomGrid, gridConnectionCount);
+            int requestedCount = Mathf.Max(0, dungeonData.numberOfCrystalRooms);
+            if (requestedCount == 0) return startRoom;
+
+            List<Room> candidates = roomGrid.Values
+                .Where(room => room.type == RoomType.Normal)
+                .OrderBy(room => Random.value).ToList();
+            int count = Mathf.Min(requestedCount, candidates.Count);
+            for (int i = 0; i < count; i++)
+                candidates[i].type = RoomType.Crystal;
+
+            if (count < requestedCount)
+                Debug.LogWarning($"수정 방을 {requestedCount}개 요청했지만 남은 일반 방이 부족하여 {count}개만 배치합니다.");
+
+            return startRoom;
         }
 
         // 모든 방의 바닥 타일과 전체 바닥 타일 집합을 생성합니다.
@@ -1633,6 +1652,10 @@ namespace Nytherion.GamePlay.Dungeon
                         roomFloor = CreateRectangularFloor(room.Bounds, offset);
                     }
                     //추후 오브젝트 추가
+                }
+                else if (room.type == RoomType.Crystal)
+                {
+                    roomFloor = CreateRectangularFloor(room.Bounds, offset);
                 }
                 else
                 {

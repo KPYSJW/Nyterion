@@ -45,10 +45,10 @@ namespace Nytherion.GamePlay.Skills
                     projectileInstance.SetActive(true);
                     projectileInstance.transform.localScale *= EffectSizeMultiplier;
                     
-                    float totalDamage = ApplySkillDamage(skillData.damage + permanentBonusDamage);
+                    float totalDamage = ApplySkillDamage(skillData.damage * skillData.GetBaseDamageMultiplier(CurrentSkillLevel) + permanentBonusDamage);
                     
                     projectile.Sounds = Sounds;
-                    projectile.Initialize(totalDamage, speed, skillData.range, poolTag, OnEnemyKilled);
+                    projectile.Initialize(CreateBoltCast(), totalDamage, speed, skillData.range, poolTag, OnEnemyKilled);
                     PlayCastEffect(spawnPosition, EffectSizeMultiplier, projectileInstance.GetComponent<SpriteRenderer>());
                 }
                 else

@@ -2,6 +2,7 @@
 
 using Nytherion.Data.ScriptableObjects.Enemy;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.Core.Enums;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -129,6 +130,25 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         public int numberOfShopRooms = 1;
         [Tooltip("������ ������ ���� �����Դϴ�.")]
         public int numberOfItemRooms = 2;
+
+        [Min(0), Tooltip("수정 방 개수입니다. 기존 특수방 배정 후 남은 일반 방에서 통로 수에 관계없이 무작위로 선택합니다. 0이면 생성하지 않습니다.")]
+        public int numberOfCrystalRooms = 0;
+
+        [Header("Crystal Defense")]
+        public Sprite crystalSprite;
+        [Min(1f)] public float crystalMaxHealth = 100f;
+        [Min(0f)] public float crystalStartCountdown = 3f;
+        [Min(1f)] public float crystalDefenseDuration = 30f;
+        [Min(0.5f)] public float crystalSpawnInterval = 5f;
+        [Min(0.5f), Tooltip("마지막 스폰 이후 추가 보상을 노릴 수 있는 시간입니다.")]
+        public float crystalFinalSpawnLeadTime = 5f;
+        [Min(1)] public int crystalFirstWaveCount = 2;
+        [Min(1)] public int crystalLastWaveCount = 6;
+        [Min(0f)] public float crystalPlayerEngageDistance = 2.5f;
+        [Range(0f, 1f)] public float crystalBreakPlayerDamageFraction = 0.2f;
+        public CurrencyType crystalRewardCurrency = CurrencyType.Gold;
+        [Min(0)] public int crystalBaseReward = 30;
+        [Min(0)] public int crystalBonusReward = 20;
 
         [Header("Prefabricated Rooms")]
         [Tooltip("���� ������ ���� Ÿ�ϸ� �������Դϴ�. �������� ������ �Ϲ� ��ó�� �����˴ϴ�.")]

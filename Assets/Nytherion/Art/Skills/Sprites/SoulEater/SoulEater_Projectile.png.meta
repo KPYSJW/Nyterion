@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 32
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: SoulEater_Projectile_02
       rect:
         serializedVersion: 2
-        x: 32
+        x: 96
         y: 32
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: SoulEater_Projectile_03
       rect:
         serializedVersion: 2
-        x: 64
+        x: 192
         y: 32
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: SoulEater_Projectile_04
       rect:
         serializedVersion: 2
-        x: 96
+        x: 288
         y: 32
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: SoulEater_Projectile_05
       rect:
         serializedVersion: 2
-        x: 128
+        x: 384
         y: 32
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -207,10 +207,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: SoulEater_Projectile_07
       rect:
         serializedVersion: 2
-        x: 32
+        x: 96
         y: 0
-        width: 32
+        width: 96
         height: 32
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.833333333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,7 +247,7 @@ TextureImporter:
       name: SoulEater_Projectile_08
       rect:
         serializedVersion: 2
-        x: 64
+        x: 256
         y: 0
         width: 32
         height: 32
@@ -268,7 +268,7 @@ TextureImporter:
       name: SoulEater_Projectile_09
       rect:
         serializedVersion: 2
-        x: 96
+        x: 352
         y: 0
         width: 32
         height: 32
@@ -289,7 +289,7 @@ TextureImporter:
       name: SoulEater_Projectile_10
       rect:
         serializedVersion: 2
-        x: 128
+        x: 448
         y: 0
         width: 32
         height: 32
@@ -306,13 +306,139 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feb2ddf2f3724c7abd5e0fd81b082b60
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_02
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 32
+        width: 43
+        height: 32
+      alignment: 9
+      pivot: {x: 0.627906977, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3d65b7b97c460fb1ee357a2d435355
+      internalID: 21300011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_03
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 32
+        width: 53
+        height: 32
+      alignment: 9
+      pivot: {x: 0.698113208, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5471fdbf694d482386e36e4bde531f2a
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_04
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 32
+        width: 64
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 286c78d2798d4a19a536c464a752d33c
+      internalID: 21300013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_05
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 32
+        width: 75
+        height: 32
+      alignment: 9
+      pivot: {x: 0.786666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ffddc5435d449c4bc3026fcc33e6ac0
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoulEater_Projectile_Launch_06
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 85
+        height: 32
+      alignment: 9
+      pivot: {x: 0.811764706, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79728c5fab36429c952e69a7a1b127fb
+      internalID: 21300015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
     spriteID: e3e80b20902540e2abc2336ba569a70f
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
@@ -327,6 +453,12 @@ TextureImporter:
       SoulEater_Projectile_08: 21300007
       SoulEater_Projectile_09: 21300008
       SoulEater_Projectile_10: 21300009
+      SoulEater_Projectile_Launch_01: 21300010
+      SoulEater_Projectile_Launch_02: 21300011
+      SoulEater_Projectile_Launch_03: 21300012
+      SoulEater_Projectile_Launch_04: 21300013
+      SoulEater_Projectile_Launch_05: 21300014
+      SoulEater_Projectile_Launch_06: 21300015
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

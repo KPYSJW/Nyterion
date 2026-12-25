@@ -19,12 +19,20 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private bool hasForcedFacingDirection;
         private Vector2 forcedFacingDirection;
         public Transform player;
+        public Nytherion.GamePlay.Dungeon.CrystalDefenseEncounter DefenseCrystal { get; set; }
         private readonly List<Nytherion.GamePlay.Skills.DecoyDummy> decoys = new();
         public Transform CurrentTarget
         {
             get
             {
                 Transform target = player;
+                if (DefenseCrystal != null && DefenseCrystal.IsDefending)
+                {
+                    float engageDistance = DefenseCrystal.PlayerEngageDistance;
+                    if (player == null || (player.position - transform.position).sqrMagnitude >
+                        engageDistance * engageDistance)
+                        target = DefenseCrystal.transform;
+                }
                 float nearest = Mathf.Infinity;
                 for (int i = decoys.Count - 1; i >= 0; i--)
                 {
@@ -51,15 +59,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private IEnemyCombatBehavior combatBehavior;
 
         private bool movementAllowed = true;
-        private EnemyMovementLock movementLock;
-        private bool CanMove
-        {
-            get
-            {
-                if (movementLock == null) movementLock = GetComponent<EnemyMovementLock>();
-                return movementAllowed && (movementLock == null || !movementLock.IsLocked);
-            }
-        }
+        internal EnemyMovementLock MovementLock { get; set; }
+        private bool CanMove => movementAllowed && (MovementLock == null || !MovementLock.IsLocked);
         private bool isUpdatingState;
         private bool hasPendingDestination;
         private Vector3 pendingDestination;
@@ -120,6 +121,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void Update()
         {
+            if (MovementLock != null && MovementLock.IsSuspended) return;
             isUpdatingState = true;
             try
             {
@@ -418,6 +420,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void ResetForReuse(EnemyData data)
         {
+            DefenseCrystal = null;
             decoys.Clear();
             if (player == null)
             {
@@ -541,6 +544,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void PrepareForPoolReturn()
         {
+            DefenseCrystal = null;
             decoys.Clear();
             if (currentState != null)
             {

@@ -30,8 +30,8 @@ namespace Nytherion.Editor
 
         private static readonly Entry[] Entries =
         {
-            new Entry { relic = "GravityStone", icon = "SkillRelicBlackhole", id = "DenseStone", korean = "응축된 돌", english = "Dense Stone", stat = StatType.MaxMana, value = 20, growth = 5, rarity = Rarity.Common, descriptionKr = "최대 마나 +20 (레벨당 +5)", descriptionEn = "Max Mana +20 (+5 per level)" },
-            new Entry { relic = "Relic_Decoy", icon = "SkillRelicDecoy", id = "TrainingEffigy", korean = "수련용 허수아비", english = "Training Effigy", stat = StatType.Defense, value = 3, growth = 1, rarity = Rarity.Common, descriptionKr = "방어력 +3 (레벨당 +1)", descriptionEn = "Defense +3 (+1 per level)" },
+            new Entry { relic = "GravityStone", icon = "SkillRelicBlackhole", id = "DenseStone", korean = "응축된 돌", english = "Dense Stone", stat = StatType.SkillCooldown, value = -0.04f, growth = -0.01f, percentage = true, rarity = Rarity.Common, descriptionKr = "스킬 쿨타임 -4% (레벨당 -1%p)", descriptionEn = "Skill cooldown -4% (-1pp per level)" },
+            new Entry { relic = "Relic_Decoy", icon = "SkillRelicDecoy" },
             new Entry { relic = "Meteorite", icon = "SkillRelicMeteor", id = "FallenStar", korean = "떨어진 별", english = "Fallen Star", stat = StatType.SkillDamage, value = 0.15f, growth = 0.05f, rarity = Rarity.Rare, descriptionKr = "스킬 피해 +15% (레벨당 +5%p)", descriptionEn = "Skill damage +15% (+5pp per level)" },
             new Entry { relic = "ScrollofShadowClone", icon = "SkillRelicShadowClone", id = "ShadowScript", korean = "그림자 비급", english = "Shadow Script", stat = StatType.CritChance, value = 0.04f, growth = 0.01f, rarity = Rarity.Rare, descriptionKr = "치명타 확률 +4%p (레벨당 +1%p)", descriptionEn = "Critical chance +4pp (+1pp per level)" },
             new Entry { relic = "Rooti", icon = "SkillRelicRooti", id = "SproutCharm", korean = "새싹 부적", english = "Sprout Charm", stat = StatType.MaxHealth, value = 30, growth = 6, rarity = Rarity.Uncommon, descriptionKr = "최대 체력 +30 (레벨당 +6)", descriptionEn = "Max health +30 (+6 per level)" },
@@ -90,6 +90,13 @@ namespace Nytherion.Editor
                     "스킬 유물 또는 기존 아이콘 누락: " + entry.relic);
                 Sprite newIcon = ManaRelicSetup.ImportSprite(entry.icon);
                 Require(newIcon != null, "새 아이콘 누락: " + entry.icon);
+                if (string.IsNullOrEmpty(entry.id))
+                {
+                    skillRelic.Image = newIcon;
+                    EditorUtility.SetDirty(skillRelic);
+                    continue;
+                }
+
                 string path = folder + "/" + entry.id + ".asset";
                 SimpleStatRelicData relic = AssetDatabase.LoadAssetAtPath<SimpleStatRelicData>(path);
                 if (relic == null)
@@ -125,7 +132,7 @@ namespace Nytherion.Editor
             }
             EditorUtility.SetDirty(database);
             AssetDatabase.SaveAssets();
-            File.WriteAllText(Output + "/result.txt", "PASS 스킬 유물 아이콘 6개, 기존 아이콘 능력치 유물 6개, 유물 DB와 가챠 연결");
+            File.WriteAllText(Output + "/result.txt", "PASS 스킬 유물 아이콘 6개, 기존 아이콘 능력치 유물 5개, 유물 DB와 가챠 연결");
         }
 
         private static void Require(bool condition, string message)

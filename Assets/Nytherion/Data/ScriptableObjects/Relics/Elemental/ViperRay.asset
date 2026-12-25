@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Viper Ray
   koreanName: "\uB9F9\uB3C5\uAC00\uC624\uB9AC"
-  description_KR: "\uB3C5 \uD53C\uD574 +25% \uC99D\uAC00, \uB3C5 \uC9C0\uC18D \uC2DC\uAC04
-    +30%, \uD53C\uD574 \uC8FC\uAE30 -10% \uB2E8\uCD95."
-  description_EN: Poison damage +25%, Poison status duration +30%, Poison damage
-    interval shortened by 10%.
+  description_KR: "[독 장비]\n• 공격력 +16% (레벨당 +3%)\n• 독 지속 시간 +30%"
+  description_EN: "[Poison Gear]\n• Attack +16% (+3% / Lv)\n• Poison duration +30%"
   Image: {fileID: 21300000, guid: 1b361797ad5c5d145bd29c2018ac3c17, type: 3}
   rarity: 2
   level: 1
@@ -58,6 +56,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 4
-          value: 0.25
-          valuePerLevel: 0.08
+          value: 0.16
+          valuePerLevel: 0.03
           isPercentage: 1

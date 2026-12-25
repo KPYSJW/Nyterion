@@ -117,8 +117,8 @@ namespace Nytherion.Editor
             {
                 relic = ScriptableObject.CreateInstance<RelicData>();
                 relic.relicName = "Wisp";
-                relic.koreanName = "위습";
-                relic.englishName = "Wisp";
+                relic.koreanName = "정령의 오카리나";
+                relic.englishName = "Spirit Ocarina";
                 relic.description_KR = "주기적으로 가까운 적을 타격하는 위습을 소환합니다.";
                 relic.description_EN = "Summons a wisp that periodically strikes a nearby enemy.";
                 relic.rarity = Rarity.Epic;
