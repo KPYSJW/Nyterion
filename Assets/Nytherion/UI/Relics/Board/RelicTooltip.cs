@@ -15,9 +15,14 @@ namespace Nytherion.UI.RelicBoard
     public class RelicTooltip : MonoBehaviour
 {
     private const int EffectBadgesPerRow = 2;
-    private const float EffectBadgeHeight = 40f;
-    private const float EffectBadgeMinimumWidth = 56f;
+    private const float EffectBadgeHeight = 48f;
+    private const float EffectBadgeMinimumWidth = 64f;
     private const float EffectBadgeMaximumWidth = 176f;
+    private const float EffectBadgeHorizontalBuffer = 8f;
+    private const float EffectBadgePixelSnap = 4f;
+    private const int EffectBadgeMinimumHorizontalPadding = 16;
+    private const int EffectBadgeMinimumVerticalPadding = 8;
+    private const float EffectBadgeMinFontSize = 11f;
     private const float EffectBadgeHorizontalSpacing = 8f;
     private const float EffectBadgeVerticalSpacing = 8f;
     private const int LevelIconCount = RelicBlock.MaxLevel;
@@ -136,6 +141,7 @@ namespace Nytherion.UI.RelicBoard
         InitializeItemImage();
         InitializeLevelIcons();
         InitializeEffectBadgeViews();
+        InitializeDescriptionTypography();
         CacheEffectBadgeLayout();
         Hide();
     }
@@ -263,7 +269,7 @@ namespace Nytherion.UI.RelicBoard
         namePosition.y = hasSetBadge ? nameBasePositionY : -95f;
         nameText.rectTransform.anchoredPosition = namePosition;
         descriptionText.color = Color.white;
-        descriptionText.text = block.SourceData.Description;
+        descriptionText.text = RelicDescriptionFormatter.Format(block.SourceData.Description);
 
         UpdateInfluenceGrid(block);
 
@@ -303,6 +309,37 @@ namespace Nytherion.UI.RelicBoard
     private void OnTemporaryLanguageChanged()
     {
         OnLocaleChanged(null);
+    }
+
+    private void InitializeDescriptionTypography()
+    {
+        if (nameText != null)
+        {
+            float baseNameFontSize = nameText.fontSize > 0f ? nameText.fontSize : 28f;
+            nameText.enableWordWrapping = false;
+            nameText.overflowMode = TextOverflowModes.Ellipsis;
+            nameText.enableAutoSizing = true;
+            nameText.fontSizeMax = baseNameFontSize;
+            nameText.fontSizeMin = Mathf.Min(14f, baseNameFontSize);
+        }
+
+        if (descriptionText == null) return;
+
+        descriptionText.alignment = TextAlignmentOptions.TopLeft;
+        descriptionText.enableWordWrapping = true;
+        descriptionText.richText = true;
+        descriptionText.lineSpacing = 10f;
+        descriptionText.paragraphSpacing = 6f;
+
+        if (descriptionText.margin == Vector4.zero)
+        {
+            descriptionText.margin = new Vector4(6f, 4f, 6f, 4f);
+        }
+
+        float baseFontSize = descriptionText.fontSize > 0f ? descriptionText.fontSize : 22f;
+        descriptionText.enableAutoSizing = true;
+        descriptionText.fontSizeMax = baseFontSize;
+        descriptionText.fontSizeMin = Mathf.Max(14f, baseFontSize - 6f);
     }
 
     private void InitializeItemImage()
@@ -733,6 +770,7 @@ namespace Nytherion.UI.RelicBoard
             {
                 fallbackView.Background.color = badges[0].BackgroundColor;
                 fallbackView.Text.color = badges[0].TextColor;
+                FitSingleBadge(fallbackView, GetAvailableBadgeRowWidth());
             }
             fallbackView.Root.SetActive(badges.Count > 0);
             return;
@@ -816,33 +854,92 @@ namespace Nytherion.UI.RelicBoard
         }
     }
 
-    private void LayoutEffectBadges(int badgeCount)
+    private float GetAvailableBadgeRowWidth()
     {
-        float[] badgeWidths = new float[badgeCount];
-        for (int i = 0; i < badgeCount; i++)
+        float availableWidth = descriptionBaseSize.x > 0f ? descriptionBaseSize.x : 280f;
+        if (rectTransform != null && rectTransform.rect.width > 0f)
         {
-            EffectBadgeView view = effectBadgeViews[i];
-            HorizontalLayoutGroup badgeLayout = view.Root.GetComponent<HorizontalLayoutGroup>();
-            float horizontalPadding = badgeLayout != null ? badgeLayout.padding.horizontal : 0f;
-            float preferredTextWidth = view.Text.GetPreferredValues(view.Text.text).x;
-            badgeWidths[i] = Mathf.Clamp(
-                Mathf.Ceil(preferredTextWidth + horizontalPadding),
-                EffectBadgeMinimumWidth,
-                EffectBadgeMaximumWidth);
+            availableWidth = Mathf.Min(availableWidth, Mathf.Max(EffectBadgeMaximumWidth, rectTransform.rect.width - 24f));
         }
 
+        return Mathf.Max(EffectBadgeMaximumWidth, availableWidth);
+    }
+
+    private float FitSingleBadge(EffectBadgeView view, float maxBadgeWidth)
+    {
+        HorizontalLayoutGroup badgeLayout = view.Root.GetComponent<HorizontalLayoutGroup>();
+        float horizontalPadding = EffectBadgeMinimumHorizontalPadding * 2f;
+        if (badgeLayout != null)
+        {
+            if (badgeLayout.padding.left < EffectBadgeMinimumHorizontalPadding)
+                badgeLayout.padding.left = EffectBadgeMinimumHorizontalPadding;
+            if (badgeLayout.padding.right < EffectBadgeMinimumHorizontalPadding)
+                badgeLayout.padding.right = EffectBadgeMinimumHorizontalPadding;
+            if (badgeLayout.padding.top < EffectBadgeMinimumVerticalPadding)
+                badgeLayout.padding.top = EffectBadgeMinimumVerticalPadding;
+            if (badgeLayout.padding.bottom < EffectBadgeMinimumVerticalPadding)
+                badgeLayout.padding.bottom = EffectBadgeMinimumVerticalPadding;
+            horizontalPadding = badgeLayout.padding.horizontal;
+            badgeLayout.childControlWidth = true;
+            badgeLayout.childForceExpandWidth = true;
+        }
+
+        // 언어 전환 후에도 원래 폰트 크기 기준으로 텍스트 너비를 정확히 재측정합니다.
+        view.Text.enableWordWrapping = false;
+        view.Text.enableAutoSizing = false;
+        view.Text.fontSize = view.BaseFontSize;
+        view.Text.alignment = TextAlignmentOptions.Center;
+        view.Text.ForceMeshUpdate(true, true);
+
+        float preferredTextWidth = view.Text.GetPreferredValues(view.Text.text).x;
+        float clampedMaxWidth = Mathf.Max(
+            EffectBadgeMinimumWidth,
+            Mathf.Floor(maxBadgeWidth / EffectBadgePixelSnap) * EffectBadgePixelSnap);
+        float rawWidth = preferredTextWidth + horizontalPadding + EffectBadgeHorizontalBuffer;
+        float snappedWidth = Mathf.Ceil(rawWidth / EffectBadgePixelSnap) * EffectBadgePixelSnap;
+        float badgeWidth = Mathf.Clamp(snappedWidth, EffectBadgeMinimumWidth, clampedMaxWidth);
+
+        view.RectTransform.sizeDelta = new Vector2(badgeWidth, EffectBadgeHeight);
+
+        if (badgeLayout == null)
+        {
+            float innerWidth = Mathf.Max(16f, badgeWidth - horizontalPadding);
+            view.Text.rectTransform.sizeDelta = new Vector2(innerWidth, view.Text.rectTransform.sizeDelta.y);
+        }
+
+        // 최대 폭에 닿는 매우 긴 이름은 배지 안에서만 자동 축소해 배경 밖으로 넘치지 않게 합니다.
+        view.Text.enableAutoSizing = true;
+        view.Text.fontSizeMax = view.BaseFontSize;
+        view.Text.fontSizeMin = Mathf.Min(EffectBadgeMinFontSize, view.BaseFontSize);
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(view.RectTransform);
+        view.Text.ForceMeshUpdate(true, true);
+        return badgeWidth;
+    }
+
+    private void LayoutEffectBadges(int badgeCount)
+    {
         int rowCount = Mathf.CeilToInt(badgeCount / (float)EffectBadgesPerRow);
+        float availableRowWidth = GetAvailableBadgeRowWidth();
+        float[] badgeWidths = new float[badgeCount];
         float widestRow = 0f;
 
         for (int row = 0; row < rowCount; row++)
         {
             int firstIndex = row * EffectBadgesPerRow;
             int rowItemCount = Mathf.Min(EffectBadgesPerRow, badgeCount - firstIndex);
-            float rowWidth = 0f;
+            float maxBadgeWidth = rowItemCount == 1
+                ? availableRowWidth
+                : Mathf.Max(
+                    EffectBadgeMinimumWidth,
+                    (availableRowWidth - EffectBadgeHorizontalSpacing * (rowItemCount - 1)) / rowItemCount);
 
+            float rowWidth = 0f;
             for (int column = 0; column < rowItemCount; column++)
             {
-                rowWidth += badgeWidths[firstIndex + column];
+                int badgeIndex = firstIndex + column;
+                badgeWidths[badgeIndex] = FitSingleBadge(effectBadgeViews[badgeIndex], maxBadgeWidth);
+                rowWidth += badgeWidths[badgeIndex];
             }
             rowWidth += EffectBadgeHorizontalSpacing * (rowItemCount - 1);
             widestRow = Mathf.Max(widestRow, rowWidth);
@@ -857,9 +954,8 @@ namespace Nytherion.UI.RelicBoard
                 badgeRectTransform.anchorMin = new Vector2(0.5f, 1f);
                 badgeRectTransform.anchorMax = new Vector2(0.5f, 1f);
                 badgeRectTransform.pivot = new Vector2(0.5f, 1f);
-                badgeRectTransform.sizeDelta = new Vector2(badgeWidth, EffectBadgeHeight);
                 badgeRectTransform.anchoredPosition = new Vector2(
-                    currentX + badgeWidth * 0.5f,
+                    Mathf.Round(currentX + badgeWidth * 0.5f),
                     -row * (EffectBadgeHeight + EffectBadgeVerticalSpacing));
 
                 LayoutRebuilder.ForceRebuildLayoutImmediate(badgeRectTransform);
@@ -899,6 +995,7 @@ namespace Nytherion.UI.RelicBoard
         public RectTransform RectTransform { get; }
         public Image Background { get; }
         public TextMeshProUGUI Text { get; }
+        public float BaseFontSize { get; }
 
         public EffectBadgeView(GameObject root, Image background, TextMeshProUGUI text)
         {
@@ -906,6 +1003,7 @@ namespace Nytherion.UI.RelicBoard
             RectTransform = root.transform as RectTransform;
             Background = background;
             Text = text;
+            BaseFontSize = text != null && text.fontSize > 0f ? text.fontSize : 20f;
         }
     }
 

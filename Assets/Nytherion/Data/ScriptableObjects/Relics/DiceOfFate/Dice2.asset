@@ -15,12 +15,8 @@ MonoBehaviour:
   relicName: Second Pip
   koreanName: "\uC8FC\uC0AC\uC704 2"
   englishName: Dice 2
-  description_KR: "\uCE58\uBA85\uD0C0 \uD53C\uD574 +15% (\uB808\uBCA8\uB2F9 +4%)\n\uCD94\uAC00
-    \uD53C\uD574: 2\uC138\uD2B8 -10~20% / 4\uC138\uD2B8 0~40% / 6\uC138\uD2B8 20~60%"
-  description_EN: 'Critical damage +15% (+4% per level).
-
-    Bonus damage: 2 dice
-    -10% to +20% / 4 dice 0% to +40% / 6 dice +20% to +60%.'
+  description_KR: "• 치명타 피해 +15% (레벨당 +4%)\n[운명의 주사위 세트]\n• 2/4/6세트: 직격 피해 -10~+20% / 0~+40% / +20~+60%"
+  description_EN: "• Crit Damage +15% (+4% / Lv)\n[Dice of Fate Set]\n• 2/4/6pc: Direct hit -10~+20% / 0~+40% / +20~+60%"
   Image: {fileID: 21300000, guid: 0b5c1e98419099f44a506fe77db5bbdc, type: 3}
   rarity: 2
   level: 1
@@ -54,4 +50,4 @@ MonoBehaviour:
         - stat: 14
           value: 0.15
           valuePerLevel: 0.04
-          isPercentage: 1
+          isPercentage: 0

@@ -11,16 +11,18 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: Relic_ArmorBreak
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: Relic of Armor Break
-  koreanName: "방어 파괴 마법 책"
+  koreanName: "\uBC29\uC5B4 \uD30C\uAD34 \uB9C8\uBC95 \uCC45"
   englishName: Armor Break Magic Book
-  description_KR: "적이 받는 피해를 증가시키는 방어 파괴 스킬을 얻는다."
+  description_KR: "\uC801\uC774 \uBC1B\uB294 \uD53C\uD574\uB97C \uC99D\uAC00\uC2DC\uD0A4\uB294
+    \uBC29\uC5B4 \uD30C\uAD34 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
   description_EN: Grants Armor Break, which increases the damage an enemy takes.
   Image: {fileID: 21300000, guid: a942c5c74a86485fa0051eeebe67e8f7, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +32,19 @@ MonoBehaviour:
     - rid: 1128525044813730886
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0

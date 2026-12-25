@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Ice Cream
   koreanName: "\uC544\uC774\uC2A4\uD06C\uB9BC"
-  description_KR: "\uBE59\uACB0 \uC7A5\uBE44 \uC7A5\uCC29 \uC2DC \uBC29\uC5B4\uB825
-    +10, \uBE59\uACB0 \uD53C\uD574 +25% \uC99D\uAC00."
-  description_EN: When Ice equipment is active, defense +10, Ice damage +25%.
+  description_KR: "[냉기 장비]\n• 공격력 +10% (레벨당 +2%)\n• 방어력 +6 (레벨당 +1.5)"
+  description_EN: "[Ice Gear]\n• Attack +10% (+2% / Lv)\n• Defense +6 (+1.5 / Lv)"
   Image: {fileID: 21300000, guid: bd789a921663a434d983a3dcc261dd32, type: 3}
   rarity: 0
   level: 1
@@ -57,10 +56,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 1
-          value: 10
-          valuePerLevel: 3
+          value: 6
+          valuePerLevel: 1.5
           isPercentage: 0
         - stat: 4
-          value: 0.25
-          valuePerLevel: 0.08
+          value: 0.1
+          valuePerLevel: 0.02
           isPercentage: 1

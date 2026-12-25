@@ -19,14 +19,14 @@ MonoBehaviour:
   description: "조준한 적을 교차로 두 번 벱니다."
   skillLevel: 1
   exp: 0
-  coolDown: 5
-  manaCost: 10
-  damage: 20
+  coolDown: 6
+  manaCost: 18
+  damage: 28
   range: 0
   icon: {fileID: 21300000, guid: 48bd3ddda3e84bcdbe9116c6f49cdea9, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 173267292811277316, guid: 8be12a641f1f4327a751d82ca225ec0e, type: 3}
-  damagePerLevel: 3
+  damagePerLevel: 5
   framesPerSecond: 16
   attackWidth: 1.875
   impactWidth: 2

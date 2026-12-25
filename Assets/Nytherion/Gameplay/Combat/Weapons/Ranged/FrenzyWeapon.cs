@@ -78,7 +78,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
                 StopAllCoroutines();
                 damageMultiplier = 1f;
             }
-            if (attackState.IsFiring && (!wasFiring || now - lastProjectileFireTime >= weaponData.cooldown))
+            if (attackState.IsFiring && (!wasFiring || now - lastProjectileFireTime >= EffectiveCooldown))
                 FireShot(true);
         }
 

@@ -158,7 +158,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
                     weaponRenderer.sortingLayerID, WeaponVFXHelper.BackgroundBeamSortingOrder - 1);
             }
             if (!damageDue) return;
-            nextDamageAt = Time.time + Mathf.Max(0.02f, weaponData.cooldown);
+            nextDamageAt = Time.time + EffectiveCooldown;
             DealStreamDamage();
         }
 

@@ -15,11 +15,8 @@ MonoBehaviour:
   relicName: RitualDagger
   koreanName: "\uC758\uC2DD\uC6A9 \uB2E8\uAC80"
   englishName: Ritual Dagger
-  description_KR: "\uCD5C\uB300 \uCCB4\uB825 -20%. \uC801 \uCC98\uCE58\uB2F9 \uACF5\uACA9\uB825
-    +0.5%(\uCD5C\uB300 +50%, \uB808\uBCA8\uB2F9 \uC0C1\uD55C +10%p), \uC0DD\uBA85\uB825
-    \uD761\uC218 +0.1%p(\uCD5C\uB300 +10%p, \uB808\uBCA8\uB2F9 \uC0C1\uD55C +2.5%p)."
-  description_EN: Max Health -20%. Each kill grants +0.5% Attack (cap +50%, +10%p
-    per level) and +0.1%p Lifesteal (cap +10%p, +2.5%p per level).
+  description_KR: "• 최대 체력 -20%\n[적 처치 시]\n• 공격력 +0.35% (최대 +30%, 레벨당 한도 +5%)\n• 흡혈 +0.05% (최대 +6%, 레벨당 한도 +1.5%)"
+  description_EN: "• Max Health -20%\n[On Kill]\n• Attack +0.35% (max +30%, +5% cap / Lv)\n• Lifesteal +0.05% (max +6%, +1.5% cap / Lv)"
   Image: {fileID: 21300000, guid: 2d7114440c008e744aed13f364bec1e4, type: 3}
   rarity: 3
   level: 1
@@ -74,15 +71,15 @@ MonoBehaviour:
       type: {class: KillCountGrowthStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetStat: 4
-        valuePerKill: 0.005
-        maxBonusBase: 0.5
-        maxBonusPerLevel: 0.1
+        valuePerKill: 0.0035
+        maxBonusBase: 0.3
+        maxBonusPerLevel: 0.05
         isPercentage: 1
     - rid: 1314306264876711960
       type: {class: KillCountGrowthStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetStat: 11
-        valuePerKill: 0.001
-        maxBonusBase: 0.1
-        maxBonusPerLevel: 0.025
+        valuePerKill: 0.0005
+        maxBonusBase: 0.06
+        maxBonusPerLevel: 0.015
         isPercentage: 0

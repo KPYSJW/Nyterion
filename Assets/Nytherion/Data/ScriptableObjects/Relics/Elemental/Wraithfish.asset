@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Wraithfish
   koreanName: "\uB9DD\uB839\uC5B4"
-  description_KR: "\uC800\uC8FC \uD53C\uD574 \uC99D\uAC00\uB7C9 +25%p \uCD94\uAC00
-    \uC99D\uAC00, \uC800\uC8FC \uD53C\uD574 +25% \uC99D\uAC00."
-  description_EN: Curse damage amplifies by an additional +25%p, Curse damage +25%.
+  description_KR: "[저주 장비]\n• 공격력 +16% (레벨당 +3%)\n• 저주 피해 증폭 +25%"
+  description_EN: "[Curse Gear]\n• Attack +16% (+3% / Lv)\n• Curse damage amplification +25%"
   Image: {fileID: 21300000, guid: 7d2ea051e945cbe45bdbf2ab9acb2bee, type: 3}
   rarity: 2
   level: 1
@@ -56,6 +55,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 4
-          value: 0.25
-          valuePerLevel: 0.08
+          value: 0.16
+          valuePerLevel: 0.03
           isPercentage: 1

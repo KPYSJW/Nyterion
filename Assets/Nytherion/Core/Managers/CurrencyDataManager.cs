@@ -17,8 +17,8 @@ namespace Nytherion.Core.Managers
     public class CurrencyDataManager : BaseManager, IDataManager, ICurrencyDataNotifier
     {
         [Header("Currency Settings")]
-        [SerializeField] private int initialGold = 1000;
-        [SerializeField] private int initialTokens = 10;
+        [SerializeField] private int initialGold = 100;
+        [SerializeField] private int initialTokens = 3;
 
         private Dictionary<CurrencyType, int> currencies;
 

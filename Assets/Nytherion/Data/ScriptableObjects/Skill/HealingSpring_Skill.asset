@@ -19,8 +19,8 @@ MonoBehaviour:
   description: "샘 위에 서 있으면 주기적으로 체력을 회복합니다."
   skillLevel: 1
   exp: 0
-  coolDown: 20
-  manaCost: 20
+  coolDown: 22
+  manaCost: 26
   damage: 0
   range: 0.875
   icon: {fileID: 21300000, guid: abc0c335cd5a4e7cbe1bfe453365d950, type: 3}
@@ -31,8 +31,8 @@ MonoBehaviour:
   healingPaddingPixels: 3
   extraBottomPaddingPixels: 3
   playerCheckRadius: 0.2
-  baseHealingPerSecond: 3
-  healingPerLevel: 1
+  baseHealingPerSecond: 3.5
+  healingPerLevel: 0.75
   frames:
   - {fileID: 100000001, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
   - {fileID: 100000002, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}

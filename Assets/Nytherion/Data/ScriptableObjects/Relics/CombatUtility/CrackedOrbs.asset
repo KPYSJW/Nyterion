@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Cracked Orbs
   koreanName: "\uAE68\uC9C4 \uAD6C\uC2AC"
-  description_KR: "\uC5B4\uB460 \uC7A5\uBE44 \uC7A5\uCC29 \uC2DC \uADFC/\uC6D0\uACF5
-    +6. "
-  description_EN: "When Dark equipment is active, Atk +6. "
+  description_KR: "[어둠 장비]\n• 공격력 +12% (레벨당 +2.5%)"
+  description_EN: "[Dark Gear]\n• Attack +12% (+2.5% / Lv)"
   Image: {fileID: 21300000, guid: 53e4299de8861094bb4181568b1111af, type: 3}
   rarity: 1
   level: 1
@@ -53,6 +52,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 4
-          value: 6
-          valuePerLevel: 2
-          isPercentage: 0
+          value: 0.12
+          valuePerLevel: 0.025
+          isPercentage: 1

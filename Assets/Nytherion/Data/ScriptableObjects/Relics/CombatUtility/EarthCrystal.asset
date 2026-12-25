@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: EarthCrystal
   koreanName: "\ub300\uc9c0\uc758 \uacb0\uc815"
   englishName: "Earth Crystal"
-  description_KR: "\ucd5c\ub300 \uccb4\ub825 +40 (\ub808\ubca8\ub2f9 +8), \ubc29\uc5b4\ub825 +12 (\ub808\ubca8\ub2f9 +2.5)."
-  description_EN: "Max Health +40 (+8/lv) and Defense +12 (+2.5/lv)."
+  description_KR: "• 최대 체력 +35 (레벨당 +6)\n• 방어력 +12 (레벨당 +2)"
+  description_EN: "• Max Health +35 (+6 / Lv)\n• Defense +12 (+2 / Lv)"
   Image: {fileID: 21300000, guid: e505a010b1c24d3e8f4a5b6c7d8e9f10, type: 3}
   rarity: 3
   level: 1
@@ -63,10 +63,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 0
-          value: 40
-          valuePerLevel: 8
+          value: 35
+          valuePerLevel: 6
           isPercentage: 0
         - stat: 1
           value: 12
-          valuePerLevel: 2.5
+          valuePerLevel: 2
           isPercentage: 0

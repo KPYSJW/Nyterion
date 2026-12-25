@@ -15,12 +15,14 @@ MonoBehaviour:
   relicName: Relic of Fire Bolt
   koreanName: "\uD30C\uC774\uC5B4\uBCFC \uB9C8\uBC95 \uCC45"
   englishName: Fireball Magic Book
-  description_KR: "\uc801\uc5d0\uac8c \ud53c\ud574\uc640 \ud654\uc0c1\uc744 \uc8fc\ub294 \ud30c\uc774\uc5b4\ubcfc \uc2a4\ud0ac\uc744 \uc5bb\ub294\ub2e4."
-  description_EN: "Grants a fireball skill that damages and burns enemies."
+  description_KR: "\uC801\uC5D0\uAC8C \uD53C\uD574\uC640 \uD654\uC0C1\uC744 \uC8FC\uB294
+    \uD30C\uC774\uC5B4\uBCFC \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
+  description_EN: Grants a fireball skill that damages and burns enemies.
   Image: {fileID: 21300000, guid: 0fd71a75a33a41a7a327630e2bc4753e, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +32,22 @@ MonoBehaviour:
     - rid: 1314306287687958534
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,7 +61,6 @@ MonoBehaviour:
   - offset: {x: 0, y: 4}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 

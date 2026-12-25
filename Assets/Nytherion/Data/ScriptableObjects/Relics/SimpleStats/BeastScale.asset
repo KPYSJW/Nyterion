@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Beast Scale
   koreanName: "\uAD34\uC218\uC758 \uBE44\uB298"
-  description_KR: "\ud53c\uaca9 \uc2dc 4\ucd08 \ub3d9\uc548 \ubc29\uc5b4\ub825 +3 (\ub808\ubca8\ub2f9 +1), \ucd5c\ub300 3\uc911\ucca9. \uc7ac\ubc1c\ub3d9 \uc2dc \uc9c0\uc18d \uc2dc\uac04 \uac31\uc2e0."
-  description_EN: "Taking damage grants +3 defense for 4 seconds (+1 per level), up to 3 stacks. Repeated triggers refresh the duration."
+  description_KR: "[피격 시 · 4초간]\n• 방어력 +3 (레벨당 +1, 최대 3중첩)"
+  description_EN: "[On Hit Taken · 4s]\n• Defense +3 (+1 / Lv, max 3 stacks)"
   Image: {fileID: 21300000, guid: 7dbcbddcc245d08438dc5cf6af546391, type: 3}
   rarity: 0
   level: 1

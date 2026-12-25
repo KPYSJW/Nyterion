@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Relic_PyroTank
   m_EditorClassIdentifier: 
   relicName: Relic of Pyro Tank
-  koreanName: "폭열 전차 마법 책"
-  description_KR: "\uc801\uc5d0\uac8c \ub3cc\uc9c4\ud574 \ud3ed\ubc1c\ud558\ub294 \ud3ed\uc5f4 \uc804\ucc28 \uc2a4\ud0ac\uc744 \uc5bb\ub294\ub2e4."
-  description_EN: "Grants a tank skill that charges at enemies and explodes."
+  koreanName: "\uD3ED\uC5F4 \uC804\uCC28 \uB9C8\uBC95 \uCC45"
+  englishName: 
+  description_KR: "\uC801\uC5D0\uAC8C \uB3CC\uC9C4\uD574 \uD3ED\uBC1C\uD558\uB294
+    \uD3ED\uC5F4 \uC804\uCC28 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
+  description_EN: Grants a tank skill that charges at enemies and explodes.
   Image: {fileID: 21300000, guid: 781f6824a13f43fd8c0b302daa43a76c, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +32,22 @@ MonoBehaviour:
     - rid: 7227149965484097536
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -44,7 +61,6 @@ MonoBehaviour:
   - offset: {x: 0, y: 4}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 

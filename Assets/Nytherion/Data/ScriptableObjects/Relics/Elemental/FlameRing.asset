@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: FlameRing
   koreanName: "\ubd88\uaf43 \ubc18\uc9c0"
   englishName: "Flame Ring"
-  description_KR: "\ud654\uc5fc \uc7a5\ube44 \uc7a5\ucc29 \uc2dc \uce58\uba85\ud0c0 \ud655\ub960 +8%p (\ub808\ubca8\ub2f9 +1.5%p), \uce58\uba85\ud0c0 \ud53c\ud574 +20% (\ub808\ubca8\ub2f9 +4%)."
-  description_EN: "With Fire gear, Crit Chance +8pp (+1.5pp/lv) and Crit Damage +20% (+4%/lv)."
+  description_KR: "[화염 장비]\n• 치명타 확률 +8% (레벨당 +1.5%)\n• 치명타 피해 +20% (레벨당 +4%)"
+  description_EN: "[Fire Gear]\n• Crit Chance +8% (+1.5% / Lv)\n• Crit Damage +20% (+4% / Lv)"
   Image: {fileID: 21300000, guid: e404a001b1c24d3e8f4a5b6c7d8e9f01, type: 3}
   rarity: 2
   level: 1
@@ -68,4 +68,4 @@ MonoBehaviour:
         - stat: 14
           value: 0.2
           valuePerLevel: 0.04
-          isPercentage: 1
+          isPercentage: 0

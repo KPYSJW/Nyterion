@@ -26,14 +26,16 @@ namespace Nytherion.Core.Managers
         private StageManager stageManager;
         private int rerollCount = 0;
 
+        private static readonly int[] ChapterBaseRerollCosts = { 80, 160, 300, 500 };
+
         public int CurrentRerollCost
         {
             get
             {
                 int currentChapter = stageManager != null && stageManager.CurrentStage != null ? stageManager.CurrentStage.chapterNumber : 1;
-                int chapterIndex = Mathf.Clamp(currentChapter - 1, 0, 3);
-                int baseCost = 100 * (int)Mathf.Pow(2, chapterIndex);
-                int increment = 50 * (int)Mathf.Pow(2, chapterIndex);
+                int chapterIndex = Mathf.Clamp(currentChapter - 1, 0, ChapterBaseRerollCosts.Length - 1);
+                int baseCost = ChapterBaseRerollCosts[chapterIndex];
+                int increment = baseCost / 2;
                 return baseCost + (rerollCount * increment);
             }
         }

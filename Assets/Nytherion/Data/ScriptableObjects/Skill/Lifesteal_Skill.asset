@@ -20,8 +20,8 @@ MonoBehaviour:
     \uC99D\uAC00 "
   skillLevel: 0
   exp: 0
-  coolDown: 30
-  manaCost: 25
+  coolDown: 22
+  manaCost: 26
   damage: 0
   range: 0
   icon: {fileID: 21300000, guid: 277ee38f9483dfa43abab5ec944ea163, type: 3}
@@ -30,9 +30,9 @@ MonoBehaviour:
   castSound: {fileID: 8300000, guid: c926f3ed4fd64e36a2b2a35303afb1d4, type: 3}
   castSoundVolume: 0.72
   unlockMilestoneID: 
-  buffDuration: 10
-  healRatio: 0.025
-  healRatioPerLevel: 0.025
+  buffDuration: 8
+  healRatio: 0.04
+  healRatioPerLevel: 0.015
   activationFrames:
   - {fileID: 21300000, guid: f003184e0e3d46298e24e4a9cdd8b568, type: 3}
   - {fileID: 21300002, guid: f003184e0e3d46298e24e4a9cdd8b568, type: 3}

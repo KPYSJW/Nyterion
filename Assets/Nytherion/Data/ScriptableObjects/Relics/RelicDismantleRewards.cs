@@ -7,11 +7,11 @@ namespace Nytherion.Data.ScriptableObjects.Relics
     public class RelicDismantleRewards : ScriptableObject
     {
         [Header("등급별 분해 골드")]
-        [Min(0)] public int commonGold = 105;
-        [Min(0)] public int uncommonGold = 210;
-        [Min(0)] public int rareGold = 420;
-        [Min(0)] public int epicGold = 840;
-        [Min(0)] public int legendaryGold = 1750;
+        [Min(0)] public int commonGold = 60;
+        [Min(0)] public int uncommonGold = 120;
+        [Min(0)] public int rareGold = 250;
+        [Min(0)] public int epicGold = 500;
+        [Min(0)] public int legendaryGold = 950;
 
         public int GetGold(Rarity rarity)
         {

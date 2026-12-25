@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: Dumbbell
   koreanName: "\uc544\ub839"
   englishName: "Dumbbell"
-  description_KR: "\ucd5c\ub300 \uccb4\ub825 +50 (\ub808\ubca8\ub2f9 +10). \ucd5c\ub300 \uccb4\ub825 100\ub2f9 \uc6d0\uac70\ub9ac \uacf5\uaca9\ub825 +5 (\ub808\ubca8\ub2f9 +1)."
-  description_EN: "Max Health +50 (+10/lv). Grants +5 (+1/lv) Ranged Damage per 100 Max Health."
+  description_KR: "• 최대 체력 +40 (레벨당 +7)\n• 최대 체력 100당 공격력 +8% (레벨당 +1.5%)"
+  description_EN: "• Max Health +40 (+7 / Lv)\n• Attack +8% per 100 Max Health (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: e101a003b1c24d3e8f4a5b6c7d8e9f03, type: 3}
   rarity: 3
   level: 1
@@ -64,14 +64,14 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 0
-          value: 50
-          valuePerLevel: 10
+          value: 40
+          valuePerLevel: 7
           isPercentage: 0
     - rid: 1002
       type: {class: ProportionalStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         sourceStat: 0
         targetStat: 4
-        ratio: 0.05
-        ratioPerLevel: 0.01
-        targetIsPercentage: 0
+        ratio: 0.0008
+        ratioPerLevel: 0.00015
+        targetIsPercentage: 1

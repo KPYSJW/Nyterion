@@ -11,16 +11,18 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: Relic_RapierFlurry
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: Relic of Rapier Flurry
-  koreanName: "연속 찌르기 마법 책"
+  koreanName: "\uC5F0\uC18D \uCC0C\uB974\uAE30 \uB9C8\uBC95 \uCC45"
   englishName: Rapier Flurry Magic Book
-  description_KR: "전방의 적을 연속으로 찌르는 스킬을 얻는다."
+  description_KR: "\uC804\uBC29\uC758 \uC801\uC744 \uC5F0\uC18D\uC73C\uB85C \uCC0C\uB974\uB294
+    \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
   description_EN: Grants Rapier Flurry, which repeatedly thrusts at enemies ahead.
   Image: {fileID: 21300000, guid: 1182d8d58da643848aee696f1c787b98, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +32,19 @@ MonoBehaviour:
     - rid: 1128525044813730886
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0

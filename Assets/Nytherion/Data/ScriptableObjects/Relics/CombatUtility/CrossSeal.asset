@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: CrossSeal
   koreanName: "\uc2ed\uc790 \ube14\ub85d"
   englishName: "Cross Block"
-  description_KR: "\uc0c1\ud558\uc88c\uc6b0\uc5d0 \uc778\uc811\ud55c \uc720\ubb3c 1\uac1c\ub2f9 \ubaa8\ub4e0 \ub2a5\ub825\uce58 +3% (\ub808\ubca8\ub2f9 +0.5%p)."
-  description_EN: "Grants +3% (+0.5pp/lv) All Stats for each orthogonally adjacent relic."
+  description_KR: "[상하좌우 인접 유물당]\n• 모든 능력치 +2.5% (레벨당 +0.5%)"
+  description_EN: "[Per Adjacent Relic]\n• All Stats +2.5% (+0.5% / Lv)"
   Image: {fileID: 21300000, guid: e202a003b1c24d3e8f4a5b6c7d8e9f03, type: 3}
   rarity: 3
   level: 1
@@ -62,6 +62,6 @@ MonoBehaviour:
       type: {class: AdjacentRelicsStatEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetStat: 15
-        bonusPerAdjacent: 0.03
+        bonusPerAdjacent: 0.025
         bonusPerAdjacentPerLevel: 0.005
         isPercentage: 1

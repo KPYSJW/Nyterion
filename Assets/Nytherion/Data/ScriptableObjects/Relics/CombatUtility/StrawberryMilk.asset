@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: StrawberryMilk
   koreanName: "\ub538\uae30 \uc6b0\uc720"
   englishName: "Strawberry Milk"
-  description_KR: "\ucd5c\ub300 \uccb4\ub825 +25 (\ub808\ubca8\ub2f9 +5). 5\ucd08\ub9c8\ub2e4 \uccb4\ub825\uc744 3 \ud68c\ubcf5\ud55c\ub2e4. (\ub808\ubca8\ub2f9 +1)"
-  description_EN: "Max Health +25 (+5/lv). Restores 3 HP (+1/lv) every 5 seconds."
+  description_KR: "• 최대 체력 +20 (레벨당 +4)\n• 5초마다 체력 +3 회복 (레벨당 +1)"
+  description_EN: "• Max Health +20 (+4 / Lv)\n• Restore +3 Health every 5s (+1 / Lv)"
   Image: {fileID: 21300000, guid: e101a001b1c24d3e8f4a5b6c7d8e9f01, type: 3}
   rarity: 1
   level: 1
@@ -58,8 +58,8 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 0
-          value: 25
-          valuePerLevel: 5
+          value: 20
+          valuePerLevel: 4
           isPercentage: 0
     - rid: 1002
       type: {class: PeriodicRecoveryEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}

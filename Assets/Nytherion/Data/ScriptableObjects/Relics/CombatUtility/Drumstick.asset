@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: Drumstick
   koreanName: "\ub2ed\ub2e4\ub9ac"
   englishName: "Drumstick"
-  description_KR: "\uc801 \ucc98\uce58\ub2f9 \ucd5c\ub300 \uccb4\ub825 +0.5 \uc99d\uac00 (\ucd5c\ub300 +80, \ub808\ubca8\ub2f9 \ud55c\ub3c4 +15)."
-  description_EN: "Gain +0.5 Max Health per enemy kill (max +80, +15 cap per level)."
+  description_KR: "[적 처치 시]\n• 최대 체력 +0.3 영구 증가 (최대 +45, 레벨당 한도 +8)"
+  description_EN: "[On Kill]\n• Max Health +0.3 (max +45, +8 cap / Lv)"
   Image: {fileID: 21300000, guid: e202a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
   rarity: 1
   level: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
       type: {class: KillCountGrowthStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetStat: 0
-        valuePerKill: 0.5
-        maxBonusBase: 80
-        maxBonusPerLevel: 15
+        valuePerKill: 0.3
+        maxBonusBase: 45
+        maxBonusPerLevel: 8
         isPercentage: 0

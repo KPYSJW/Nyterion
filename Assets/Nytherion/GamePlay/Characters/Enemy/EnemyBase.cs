@@ -427,9 +427,10 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void DropItems()
         {
-            if (enemyData != null && currencyDataManager != null && Random.value <= enemyData.dropChance)
+            if (enemyData != null && currencyDataManager != null &&
+                enemyData.goldDropAmount > 0 && Random.value <= enemyData.dropChance)
             {
-                currencyDataManager.AddCurrency(Core.Enums.CurrencyType.Gold,10);
+                currencyDataManager.AddCurrency(Core.Enums.CurrencyType.Gold, enemyData.goldDropAmount);
             }
 
         }

@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: OceanEssence
   koreanName: "\ubc14\ub2e4\uc758 \uc815\uc218"
   englishName: "Ocean Essence"
-  description_KR: "\ucd08\ub2f9 \ub9c8\ub098 \ud68c\ubcf5\ub7c9 +50% (\ub808\ubca8\ub2f9 +10%p)"
-  description_EN: "Mana regeneration +50% (+10 percentage points per level)"
+  description_KR: "• 마나 회복 +25% (레벨당 +5%)"
+  description_EN: "• Mana Regen +25% (+5% / Lv)"
   Image: {fileID: 21300000, guid: fdacb6a25394491c947acc414ac1572f, type: 3}
   rarity: 2
   level: 1
@@ -56,6 +56,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 18
-          value: 0.5
-          valuePerLevel: 0.1
+          value: 0.25
+          valuePerLevel: 0.05
           isPercentage: 1

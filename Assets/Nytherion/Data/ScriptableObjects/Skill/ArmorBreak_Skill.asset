@@ -20,8 +20,8 @@ MonoBehaviour:
   skillLevel: 1
   exp: 0
   coolDown: 8
-  manaCost: 15
-  damage: 40
+  manaCost: 20
+  damage: 45
   range: 8
   icon: {fileID: 21300000, guid: d5e7f53c51ae4395b0a651f0327b9cbc, type: 3}
   buffIcon: {fileID: 0}
@@ -29,7 +29,7 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 4104
-  damagePerLevel: 5
+  damagePerLevel: 8
   duration: 5
   damageTakenBonus: 0.25
   framesPerSecond: 20

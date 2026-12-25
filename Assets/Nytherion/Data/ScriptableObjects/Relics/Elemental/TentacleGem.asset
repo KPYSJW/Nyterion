@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: TentacleGem
   koreanName: "\ucd09\uc218 \ubcf4\uc11d"
   englishName: "Tentacle Gem"
-  description_KR: "\uc800\uc8fc \uc7a5\ube44 \uc7a5\ucc29 \uc2dc \uc801 \ucc98\uce58\ub2f9 \uc6d0\uac70\ub9ac \uacf5\uaca9\ub825 +0.5 \uc99d\uac00 (\ucd5c\ub300 +50, \ub808\ubca8\ub2f9 \ud55c\ub3c4 +10)."
-  description_EN: "With Curse gear, gain +0.5 Ranged Damage per enemy kill (max +50, +10 cap per level)."
+  description_KR: "[저주 장비 · 적 처치 시]\n• 공격력 +0.35% (최대 +35%, 레벨당 한도 +5%)"
+  description_EN: "[Curse Gear · On Kill]\n• Attack +0.35% (max +35%, +5% cap / Lv)"
   Image: {fileID: 21300000, guid: e505a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
   rarity: 3
   level: 1
@@ -64,7 +64,7 @@ MonoBehaviour:
       type: {class: KillCountGrowthStatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetStat: 4
-        valuePerKill: 0.5
-        maxBonusBase: 50
-        maxBonusPerLevel: 10
-        isPercentage: 0
+        valuePerKill: 0.0035
+        maxBonusBase: 0.35
+        maxBonusPerLevel: 0.05
+        isPercentage: 1

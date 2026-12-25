@@ -20,9 +20,9 @@ MonoBehaviour:
     \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
-  coolDown: 1
-  manaCost: 10
-  damage: 10
+  coolDown: 2.5
+  manaCost: 12
+  damage: 24
   range: 12
   icon: {fileID: 21300000, guid: 6f40e6f779e344218d2cf81db42564a6, type: 3}
   skillPrefab: {fileID: 5300384103703289168, guid: ebd93e1b6730414cbd3f4bd1deabafc2, type: 3}
@@ -60,7 +60,7 @@ MonoBehaviour:
   collisionRadius: 0.25
   projectileFps: 12
   hitFps: 21
-  damagePerLevel: 2
+  damagePerLevel: 4.5
   collisionLayers:
     serializedVersion: 2
     m_Bits: 2568

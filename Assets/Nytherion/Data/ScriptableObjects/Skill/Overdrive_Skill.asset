@@ -20,8 +20,8 @@ MonoBehaviour:
     \uB300\uC2DC \uC18D\uB3C4 \uC99D\uAC00"
   skillLevel: 1
   exp: 0
-  coolDown: 25
-  manaCost: 40
+  coolDown: 20
+  manaCost: 32
   damage: 0
   range: 0
   icon: {fileID: 21300000, guid: 6cf5c84ea61cae748bdd3db9f032f00c, type: 3}
@@ -30,7 +30,7 @@ MonoBehaviour:
   castSound: {fileID: 8300000, guid: 9f8085cd43bd4a108ea89aacd7a9e605, type: 3}
   castSoundVolume: 0.71
   unlockMilestoneID: milestone_giant_slayer
-  buffDuration: 10
+  buffDuration: 8
   statModifiers:
   - stat: 4
     value: 0.2

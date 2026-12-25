@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Vanguard Shield
   koreanName: "\uC120\uBD09\uC7A5\uC758 \uBC29\uD328"
-  description_KR: "\uBC29\uC5B4\uB825 +15 (\uB808\uBCA8\uB2F9 +3), \uCD5C\uB300 \uCCB4\uB825
-    +60 (\uB808\uBCA8\uB2F9 +10)"
-  description_EN: A heavy battlefield shield engraving, granting immense defense
-    and health.
+  description_KR: "• 방어력 +14 (레벨당 +2.5)\n• 최대 체력 +35 (레벨당 +6)"
+  description_EN: "• Defense +14 (+2.5 / Lv)\n• Max Health +35 (+6 / Lv)"
   Image: {fileID: 21300000, guid: 134bb7a238023d043a3d6129be61ddcc, type: 3}
   rarity: 2
   level: 1
@@ -48,12 +46,12 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 1
-    value: 15
-    valuePerLevel: 3
+    value: 14
+    valuePerLevel: 2.5
     isPercentage: 0
   - stat: 0
-    value: 60
-    valuePerLevel: 10
+    value: 35
+    valuePerLevel: 6
     isPercentage: 0
   references:
     version: 2
@@ -65,10 +63,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 1
-          value: 15
-          valuePerLevel: 3
+          value: 14
+          valuePerLevel: 2.5
           isPercentage: 0
         - stat: 0
-          value: 60
-          valuePerLevel: 10
+          value: 35
+          valuePerLevel: 6
           isPercentage: 0
