@@ -444,6 +444,11 @@ namespace Nytherion.GamePlay.Combat
                 {
                     multiplier *= armorBreak.DamageMultiplier;
                 }
+                else if (activeEffects[i] is DemonicEffect demonic)
+                {
+                    // 적에게는 방어력 수치가 없으므로 방어 감소를 받는 피해 증가로 적용합니다.
+                    multiplier *= 1f + demonic.DefenseReduction;
+                }
             }
             return multiplier;
         }
@@ -485,19 +490,6 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
             return modifier;
-        }
-
-        public float GetDefenseMultiplier()
-        {
-            float multiplier = 1.0f;
-            for (int i = 0; i < activeEffects.Count; i++)
-            {
-                if (activeEffects[i] is DemonicEffect demonic)
-                {
-                    multiplier *= (1f - demonic.DefenseReduction);
-                }
-            }
-            return multiplier;
         }
 
         public bool HasEffect(string effectId)
