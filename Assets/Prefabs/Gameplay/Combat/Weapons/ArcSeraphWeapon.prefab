@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8340302543433849024}
   - component: {fileID: 8517608539626778849}
   m_Layer: 0
-  m_Name: ArcaneDartWeapon
+  m_Name: ArcSeraphWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
   damageMultiplier: 1
   animator: {fileID: 8340302543433849024}
   firePoint: {fileID: 4288061520210801657}
-  projectilePoolTag: ArcaneDartProj
+  projectilePoolTag: ArcSeraphProj
   extraProjectileMode: 0
   burstInterval: 0.05
   parallelSpacing: 0.5

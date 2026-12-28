@@ -13,18 +13,18 @@ using UnityEngine.SceneManagement;
 namespace Nytherion.Editor
 {
     [InitializeOnLoad]
-    public static class ArcaneDartHitEffectSetup
+    public static class ArcSeraphHitEffectSetup
     {
         private const string Output = "output/arcane-dart-hit";
-        private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/ArcaneDart/ArcaneDartHit.png";
-        private const string ClipPath = "Assets/Nytherion/Art/Combat/VFX/Animations/ArcaneDartHit.anim";
-        private const string ControllerPath = "Assets/Nytherion/Art/Combat/VFX/Animations/ArcaneDartHit.controller";
-        private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ArcaneDartHitVFX.prefab";
-        private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcaneDart.asset";
-        private const string ProjectilePath = "Assets/Prefabs/Gameplay/Combat/Proj/ArcaneDartProj.prefab";
+        private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/ArcSeraph/ArcSeraphHit.png";
+        private const string ClipPath = "Assets/Nytherion/Art/Combat/VFX/Animations/ArcSeraphHit.anim";
+        private const string ControllerPath = "Assets/Nytherion/Art/Combat/VFX/Animations/ArcSeraphHit.controller";
+        private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ArcSeraphHitVFX.prefab";
+        private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset";
+        private const string ProjectilePath = "Assets/Prefabs/Gameplay/Combat/Proj/ArcSeraphProj.prefab";
         private const float Fps = 12f;
 
-        static ArcaneDartHitEffectSetup() => EditorApplication.update += ProcessRequest;
+        static ArcSeraphHitEffectSetup() => EditorApplication.update += ProcessRequest;
 
         private static void ProcessRequest()
         {
@@ -39,7 +39,7 @@ namespace Nytherion.Editor
             }
         }
 
-        [MenuItem("Tools/Nytherion/ArcaneDart/타격 애니메이션 연결")]
+        [MenuItem("Tools/Nytherion/ArcSeraph/타격 애니메이션 연결")]
         public static void Apply()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -70,7 +70,7 @@ namespace Nytherion.Editor
             AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath);
             if (clip == null)
             {
-                clip = new AnimationClip { name = "ArcaneDartHit" };
+                clip = new AnimationClip { name = "ArcSeraphHit" };
                 AssetDatabase.CreateAsset(clip, ClipPath);
             }
             clip.frameRate = Fps;
@@ -106,7 +106,7 @@ namespace Nytherion.Editor
 
             GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Scene preview = EditorSceneManager.NewPreviewScene();
-            GameObject root = existing != null ? PrefabUtility.LoadPrefabContents(PrefabPath) : new GameObject("ArcaneDartHitVFX");
+            GameObject root = existing != null ? PrefabUtility.LoadPrefabContents(PrefabPath) : new GameObject("ArcSeraphHitVFX");
             if (existing == null) SceneManager.MoveGameObjectToScene(root, preview);
             GameObject prefab;
             try
@@ -125,7 +125,7 @@ namespace Nytherion.Editor
                 var pooled = root.GetComponent<PooledVFXAnimationEvent>();
                 if (pooled == null) pooled = root.AddComponent<PooledVFXAnimationEvent>();
                 var serialized = new SerializedObject(pooled);
-                serialized.FindProperty("poolTag").stringValue = "ArcaneDartHitVFX";
+                serialized.FindProperty("poolTag").stringValue = "ArcSeraphHitVFX";
                 serialized.FindProperty("animationStates").arraySize = 0;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 for (int i = 0; i < frames.Length; i++)
@@ -164,12 +164,12 @@ namespace Nytherion.Editor
                 "PASS 192×64 원본 / 64×64 3프레임 / 타격점 피벗 / Point / 12fps / 0.25초 단발\n" +
                 "PASS 전 프레임 샘플링 / Animator·무기·탄환 참조 / 풀 반환 이벤트\n" +
                 "PASS 탄환의 역방향으로 타격 효과 오른쪽 축 정렬 활성화\n");
-            Debug.Log("[ArcaneDartHitEffectSetup] 비전 화살 타격 애니메이션 연결 및 검증 완료");
+            Debug.Log("[ArcSeraphHitEffectSetup] 아크 세라프 타격 애니메이션 연결 및 검증 완료");
         }
 
         private static void Require(bool condition, string detail)
         {
-            if (!condition) throw new InvalidOperationException("비전 화살 타격 검증 실패: " + detail);
+            if (!condition) throw new InvalidOperationException("아크 세라프 타격 검증 실패: " + detail);
         }
     }
 }

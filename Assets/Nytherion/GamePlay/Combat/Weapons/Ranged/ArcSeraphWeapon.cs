@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace Nytherion.GamePlay.Combat.Weapons
 {
-    public class ArcaneDartWeapon : ChargeableRangedWeapon
+    public class ArcSeraphWeapon : ChargeableRangedWeapon
     {
-        [Header("ArcaneDart Charge Settings")]
+        [Header("ArcSeraph Charge Settings")]
         [SerializeField, Min(2)] private int minimumChargedArrowCount = 3;
         [SerializeField, Min(2)] private int maximumChargedArrowCount = 5;
         [SerializeField, Min(0f)] private float minimumSpreadAngle = 20f;

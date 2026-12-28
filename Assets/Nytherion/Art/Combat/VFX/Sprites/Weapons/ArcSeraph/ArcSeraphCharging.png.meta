@@ -1,19 +1,31 @@
 fileFormatVersion: 2
-guid: d512115b632c03146815677000523f0f
+guid: e5bd90968d454387abb4777f094cd5bb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -123184889
-    second: ArcaneDartMuzzleFlash_0
+      213: 21300701
+    second: ArcSeraphCharging_0
   - first:
-      213: 207269834
-    second: ArcaneDartMuzzleFlash_1
+      213: 21300702
+    second: ArcSeraphCharging_1
   - first:
-      213: 792961469
-    second: ArcaneDartMuzzleFlash_2
+      213: 21300703
+    second: ArcSeraphCharging_2
   - first:
-      213: -607379766
-    second: ArcaneDartMuzzleFlash_3
+      213: 21300704
+    second: ArcSeraphCharging_3
+  - first:
+      213: 21300705
+    second: ArcSeraphCharging_4
+  - first:
+      213: 21300706
+    second: ArcSeraphCharging_5
+  - first:
+      213: 8843169307635439600
+    second: ArcSeraphCharging_6
+  - first:
+      213: 21300807
+    second: ArcSeraphCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,8 +70,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0.22, y: 0.5}
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -109,85 +121,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ArcaneDartMuzzleFlash_0
+      name: ArcSeraphCharging_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 48
         height: 48
-      alignment: 9
-      pivot: {x: 0.22, y: 0.5}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b8d60ea3d9d4c8babed2517cdcfea69
-      internalID: -123184889
+      spriteID: 16c77545128b4adbbbcd338290b3190c
+      internalID: 21300701
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ArcaneDartMuzzleFlash_1
+      name: ArcSeraphCharging_1
       rect:
         serializedVersion: 2
         x: 48
         y: 0
         width: 48
         height: 48
-      alignment: 9
-      pivot: {x: 0.22, y: 0.5}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e58d6e7bf47c4151b5d3b32c3c67e4e3
-      internalID: 207269834
+      spriteID: 42ada37a9f7e483aa65172d396d25868
+      internalID: 21300702
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ArcaneDartMuzzleFlash_2
+      name: ArcSeraphCharging_2
       rect:
         serializedVersion: 2
         x: 96
         y: 0
         width: 48
         height: 48
-      alignment: 9
-      pivot: {x: 0.22, y: 0.5}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22dd8386a11942c98001ee57e060ee7e
-      internalID: 792961469
+      spriteID: 4b8cfcdfb970491986a71eacf3cc367e
+      internalID: 21300703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ArcaneDartMuzzleFlash_3
+      name: ArcSeraphCharging_3
       rect:
         serializedVersion: 2
         x: 144
         y: 0
         width: 48
         height: 48
-      alignment: 9
-      pivot: {x: 0.22, y: 0.5}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3908ca6e16c454eb0b4f659b9b29633
-      internalID: -607379766
+      spriteID: 7d2e0524b2b84431a83606c4a9d38d9e
+      internalID: 21300704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcSeraphCharging_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f697490067ec43169f40e6ed564df82c
+      internalID: 21300705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcSeraphCharging_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4046b24b45d44d13b6048b8e212eb0f8
+      internalID: 21300706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcSeraphCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d48cd38f04a4e899f0a3b3f1dd7bf4f
+      internalID: 8843169307635439600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcSeraphCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f6896116bb549a0baba41017215a343
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -195,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: ff30871108614ba99981c2ed9f121ed0
+    spriteID: 31609ff7ca404b13a5909e5215e0f4c6
     internalID: 0
     vertices: []
     indices: 
@@ -203,10 +299,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      ArcaneDartMuzzleFlash_0: -123184889
-      ArcaneDartMuzzleFlash_1: 207269834
-      ArcaneDartMuzzleFlash_2: 792961469
-      ArcaneDartMuzzleFlash_3: -607379766
+      ArcSeraphCharging_0: 21300701
+      ArcSeraphCharging_1: 21300702
+      ArcSeraphCharging_2: 21300703
+      ArcSeraphCharging_3: 21300704
+      ArcSeraphCharging_4: 21300705
+      ArcSeraphCharging_5: 21300706
+      ArcSeraphCharging_6: 8843169307635439600
+      ArcSeraphCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
