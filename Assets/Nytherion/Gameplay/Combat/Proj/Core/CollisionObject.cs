@@ -461,6 +461,7 @@ namespace Nytherion.GamePlay.Combat
                 Vector2 direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
                 GameObject extra = ObjectPoolManager.Instance.SpawnFromPool(poolTag, origin, Quaternion.Euler(0f, 0f, angle));
                 if (extra == null) continue;
+                ProjectileRarityVisual.Copy(this, extra);
                 // 난반사 추가 탄환은 원본 탄환과 구분되도록 작게 표시합니다.
                 extra.transform.localScale *= effectSizeMultiplier * 0.6f;
                 if (extra.TryGetComponent(out IProj projectile)) projectile.SetSpeed(projectileSpeed);

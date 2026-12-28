@@ -65,6 +65,18 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1453523852295367759, guid: 5b4064264cfa50342b19e873092d595e, type: 3}
   chargedProjectilePrefab: {fileID: 1453523852295367759, guid: fbf8881db0ba41998c3e82f4773f6883, type: 3}
   projectileAnimationVariants: []
+  rarityProjectileAnimators:
+  - {fileID: 9100000, guid: 38c2f8ccb8944b9fac98ae7cd19ebfa7, type: 2}
+  - {fileID: 9100000, guid: 08dfa7eeb73b4f3cbbe54d8bbc7a4c2c, type: 2}
+  - {fileID: 9100000, guid: 4397b3b5d361478092a3f775065f9e21, type: 2}
+  - {fileID: 9100000, guid: 046c3e458c234b9c937f5d60ad95b739, type: 2}
+  - {fileID: 9100000, guid: 440e1c147bb04ebc874fb2fc935e64aa, type: 2}
+  rarityChargedProjectileAnimators:
+  - {fileID: 9100000, guid: ae861248cc9b4109a01ed49d68e941a8, type: 2}
+  - {fileID: 9100000, guid: a5bd714a8a4140b8b9d8cdc30603cbf4, type: 2}
+  - {fileID: 9100000, guid: ef6b247035a445a0b8c2edca9b79d752, type: 2}
+  - {fileID: 9100000, guid: c849c79c69de424ebd1a8be77f110132, type: 2}
+  - {fileID: 9100000, guid: a520810b63084067b7ce36da1b7efaeb, type: 2}
   projectileStartEffectVariants: []
   projectileSpeed: 10
   projectileRotationOffset: 0

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -7217963601664113774}
   - component: {fileID: -8684584048268849633}
   - component: {fileID: 4417350926618273045}
+  - component: {fileID: 6120384751938264417}
   m_Layer: 0
   m_Name: ArcSeraphProj
   m_TagString: Untagged
@@ -202,3 +203,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6120384751938264417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453523852295367759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

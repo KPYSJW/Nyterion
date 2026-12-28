@@ -118,6 +118,10 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public GameObject chargedProjectilePrefab;
         [Tooltip("발사된 투사체마다 순환할 애니메이터입니다. 비어 있으면 프리팹의 애니메이션을 사용합니다.")]
         public RuntimeAnimatorController[] projectileAnimationVariants;
+        [Tooltip("등급별 일반 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
+        public RuntimeAnimatorController[] rarityProjectileAnimators;
+        [Tooltip("등급별 차징 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
+        public RuntimeAnimatorController[] rarityChargedProjectileAnimators;
         [Tooltip("투사체 이미지와 같은 순서로 연결할 시작 이펙트입니다. 원형 발사 시 이펙트를 한 번 재생한 뒤 대응하는 탄을 발사합니다.")]
         public GameObject[] projectileStartEffectVariants;
         public float projectileSpeed = 10f;
@@ -211,6 +215,14 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
             visual = default;
             return false;
+        }
+
+        /// <summary>현재 등급의 투사체 외형을 반환합니다. 지정하지 않은 무기나 등급은 null입니다.</summary>
+        public RuntimeAnimatorController GetRarityProjectileAnimator(bool charged)
+        {
+            RuntimeAnimatorController[] animators = charged ? rarityChargedProjectileAnimators : rarityProjectileAnimators;
+            int index = (int)rarity;
+            return animators != null && index >= 0 && index < animators.Length ? animators[index] : null;
         }
 
         public override void ApplyRarityStats(Rarity targetRarity)

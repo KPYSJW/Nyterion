@@ -122,6 +122,8 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
 
+            ProjectileRarityVisual.Apply(projectile, weaponData, useChargedProjectile);
+
             Vector2 normalizedDir = GetProjectileDirection(direction).normalized;
             float angle = Mathf.Atan2(normalizedDir.y, normalizedDir.x) * Mathf.Rad2Deg;
             if (weaponData != null)
