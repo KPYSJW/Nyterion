@@ -865,6 +865,340 @@ MonoBehaviour:
       set: 1
   comboResetTime: 0.6
   dashAttackWindow: 0.35
+  flurrySteps:
+  - name: "\uc30d\uac80 \ud314\ucc0c"
+    poses:
+    - angle: 12
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: 8
+      secondFlip: 1
+    - angle: 12
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: -4
+      secondFlip: 1
+    - angle: 12
+      reach: 14
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: -8
+      secondFlip: 1
+    - angle: 12
+      reach: 8
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: 20
+      secondFlip: 1
+    - angle: 4
+      reach: -4
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: 20
+      secondFlip: 1
+    - angle: 4
+      reach: -8
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: 14
+      secondFlip: 1
+    - angle: 4
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -8
+      secondReach: 8
+      secondFlip: 1
+    - angle: 4
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: -4
+      secondFlip: 1
+    - angle: 4
+      reach: 14
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: -8
+      secondFlip: 1
+    effects:
+    - tick: 0
+      offset: {x: 37.61, y: 3.74}
+      angle: 12
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    - tick: 3
+      offset: {x: 37.82, y: -2.51}
+      angle: -8
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    - tick: 6
+      offset: {x: 37.96, y: 1.26}
+      angle: 4
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    hits:
+    - tick: 0
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    - tick: 3
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    - tick: 6
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 0
+    - tick: 3
+      set: 0
+    - tick: 6
+      set: 0
+  - name: "\uc30d\uac80 \ud314\ucc0c"
+    poses:
+    - angle: 4
+      reach: 8
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: 20
+      secondFlip: 1
+    - angle: 17
+      reach: -4
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: 20
+      secondFlip: 1
+    - angle: 17
+      reach: -8
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: 14
+      secondFlip: 1
+    - angle: 17
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -16
+      secondReach: 8
+      secondFlip: 1
+    - angle: 17
+      reach: 20
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: -4
+      secondFlip: 1
+    - angle: 17
+      reach: 14
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: -8
+      secondFlip: 1
+    - angle: 17
+      reach: 8
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: 20
+      secondFlip: 1
+    - angle: 12
+      reach: -4
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: 20
+      secondFlip: 1
+    - angle: 12
+      reach: -8
+      flip: 0
+      grip: 21
+      secondAngle: -3
+      secondReach: 14
+      secondFlip: 1
+    effects:
+    - tick: 0
+      offset: {x: 37.30, y: -4.96}
+      angle: -16
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    - tick: 3
+      offset: {x: 37.21, y: 5.26}
+      angle: 17
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    - tick: 6
+      offset: {x: 37.98, y: -0.94}
+      angle: -3
+      frames:
+      - {fileID: 720510101, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510102, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510103, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510104, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      - {fileID: 720510105, guid: f93b28d0942854d58b805ba3c19b8ead, type: 3}
+      epicFrames:
+      - {fileID: 720510101, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510102, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510103, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510104, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      - {fileID: 720510105, guid: 36f230549b4553f8946473dd6d56fbe1, type: 3}
+      legendaryFrames:
+      - {fileID: 720510101, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510102, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510103, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510104, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+      - {fileID: 720510105, guid: bd42a5a01e905a82b86f9c09f3c89d68, type: 3}
+    hits:
+    - tick: 0
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    - tick: 3
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    - tick: 6
+      activeTicks: 2
+      damageRatio: 0.45
+      shape: 1
+      range: 62
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 36
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 0
+    - tick: 3
+      set: 0
+    - tick: 6
+      set: 0
+  flurryTicksPerStab: 3
+  flurryReleaseTime: 0.18
+  flurryDamagePerLevel: 0.05
+  flurryVolume: 0.6
+  flurryHitEffectScale: 0.7
   idlePose:
     angle: 30
     reach: 4

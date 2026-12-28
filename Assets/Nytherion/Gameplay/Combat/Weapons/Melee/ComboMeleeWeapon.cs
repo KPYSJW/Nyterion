@@ -24,6 +24,7 @@ namespace Nytherion.GamePlay.Combat
         private const string ConstantSpinRelicId = "BrokenFan";
         private const float SpinLingerTime = 0.05f;
         private const string LockedStepRelicId = "SpearSash";
+        private const string FlurryRelicId = "FlurryBracelet";
 
         [Serializable]
         public struct Pose
@@ -47,6 +48,8 @@ namespace Nytherion.GamePlay.Combat
             [Min(0)] public int tick;
             [Tooltip("조준 방향 기준 위치(픽셀)")]
             public Vector2 offset;
+            [Tooltip("조준 방향을 0도로 둔 이펙트 각도")]
+            public float angle;
             [Tooltip("일반, 고급, 희귀 등급의 프레임입니다. 한 틱에 한 장씩 보여 줍니다.")]
             public Sprite[] frames;
             public Sprite[] epicFrames;
@@ -130,6 +133,20 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("유물 레벨이 2, 4, 6이 될 때마다 피해 비율에 더하는 값입니다. 0.4면 공격력의 40%씩 늘어납니다.")]
         [SerializeField, Min(0f)] private float lockedStepDamagePerLevel = 0.4f;
 
+        [Header("쌍검 팔찌 유물")]
+        [Tooltip("유물을 장착하고 공격을 누르고 있거나 연타하는 동안 차례로 반복하는 연속 찌르기입니다. 비워 두면 이 무기에는 유물이 적용되지 않습니다.")]
+        [SerializeField] private Step[] flurrySteps;
+        [Tooltip("찌르기 한 번의 길이(틱)입니다. 찌르기가 끝날 때마다 조준을 다시 맞추고, 공격을 멈췄는지 확인합니다.")]
+        [SerializeField, Min(1)] private int flurryTicksPerStab = 3;
+        [Tooltip("마지막으로 공격을 누른 뒤 이 시간 안에 다시 누르면 찌르기가 끊기지 않습니다.")]
+        [SerializeField, Range(0f, 1f)] private float flurryReleaseTime = 0.18f;
+        [Tooltip("유물 레벨이 1 오를 때마다 타격당 피해 비율에 더하는 값입니다. 0.05면 공격력의 5%씩 늘어납니다.")]
+        [SerializeField, Min(0f)] private float flurryDamagePerLevel = 0.05f;
+        [Tooltip("연속 찌르기의 휘두르기 소리 배율")]
+        [SerializeField, Range(0f, 1f)] private float flurryVolume = 0.6f;
+        [Tooltip("연속 찌르기의 타격 이펙트 크기")]
+        [SerializeField, Min(0.1f)] private float flurryHitEffectScale = 0.7f;
+
         [Header("선풍기 유물")]
         [Tooltip("유물을 장착하고 공격을 누르고 있거나 연타하는 동안 반복하는 회전입니다. 비워 두면 이 무기에는 유물이 적용되지 않습니다. 자세의 수가 타격 주기를 정합니다.")]
         [SerializeField] private Step constantSpinStep;
@@ -204,6 +221,7 @@ namespace Nytherion.GamePlay.Combat
 
         private Sprite[] effectFrames;
         private Vector2 effectOffset;
+        private float effectAngle;
         private float effectTime;
         private bool effectLoops;
         private float spinCarryTime;
@@ -212,6 +230,23 @@ namespace Nytherion.GamePlay.Combat
         private float constantSpinBonus;
         private float lockedStepBonus;
         private float bladeWorldAngle;
+        private bool isFlurrying;
+        private int nextFlurryIndex;
+        private float flurryCarryTime;
+        private float flurryBonus;
+        private readonly List<StabEffect> stabEffects = new List<StabEffect>();
+
+        /// <summary>연속 찌르기에서 서로 겹쳐 보이는 찌르기 이펙트 하나입니다.</summary>
+        private sealed class StabEffect
+        {
+            public SpriteRenderer renderer;
+            public Sprite[] frames;
+            public Vector2 offset;
+            public float angle;
+            public float mirror;
+            public float size;
+            public float time;
+        }
 
         // 분신이 복제한 무기는 이미지가 꺼져 있으므로 피해만 주고 그림과 소리는 내지 않습니다.
         private bool IsVisible => weaponRenderer != null && weaponRenderer.enabled;
@@ -238,6 +273,11 @@ namespace Nytherion.GamePlay.Combat
             HasPoses(comboSteps[lockedStepIndex]) && playerManager != null && playerManager.playerRelicManager != null
             ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(LockedStepRelicId) : 0;
 
+        /// <summary>쌍검 팔찌 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int FlurryLevel => flurrySteps != null && flurrySteps.Length > 0 &&
+            playerManager != null && playerManager.playerRelicManager != null
+            ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(FlurryRelicId) : 0;
+
         private bool IsConstantSpinning => currentStep != null && currentStep == constantSpinStep;
 
         // 한 주기가 끝나고 다음 주기가 시작되기 전의 한 프레임에도 회전을 멈추지 않습니다.
@@ -246,11 +286,14 @@ namespace Nytherion.GamePlay.Combat
         // 분신의 무기는 버튼 상태를 받지 않으므로 시작한 주기를 끝까지 돕니다.
         private bool KeepsSpinning => !IsVisible || IsAttackHeld || Time.time - LastAttackPressTime < constantSpinReleaseTime;
 
-        public override bool WantsAutoAttack => currentStep == null && weaponData != null && IsVisible &&
-            KeepsSpinning && ConstantSpinLevel > 0;
+        // 분신의 무기는 버튼 상태를 받지 않으므로 시작한 묶음을 끝까지 찌릅니다.
+        private bool KeepsFlurrying => !IsVisible || IsAttackHeld || Time.time - LastAttackPressTime < flurryReleaseTime;
 
-        // 선풍기 유물을 장착한 동안에는 마나 차저의 차징 공격을 쓸 수 없습니다.
-        public override bool SupportsGenericCharging => ConstantSpinLevel <= 0;
+        public override bool WantsAutoAttack => currentStep == null && weaponData != null && IsVisible &&
+            ((KeepsSpinning && ConstantSpinLevel > 0) || (KeepsFlurrying && FlurryLevel > 0));
+
+        // 누르는 동안 이어지는 공격과 겹치므로, 선풍기나 쌍검 팔찌를 장착한 동안에는 마나 차저의 차징 공격을 쓸 수 없습니다.
+        public override bool SupportsGenericCharging => ConstantSpinLevel <= 0 && FlurryLevel <= 0;
 
         public override bool CanAttack()
         {
@@ -277,6 +320,13 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
 
+            int flurryLevel = FlurryLevel;
+            if (flurryLevel > 0)
+            {
+                BeginFlurry(direction, flurryLevel);
+                return;
+            }
+
             int lockedStepLevel = LockedStepLevel;
             if (lockedStepLevel > 0)
             {
@@ -298,7 +348,21 @@ namespace Nytherion.GamePlay.Combat
 
         public override void AutoAttack(Vector2 direction, Vector3 targetPosition)
         {
-            if (WantsAutoAttack) BeginStep(constantSpinStep, direction);
+            if (!WantsAutoAttack) return;
+            if (ConstantSpinLevel > 0) BeginStep(constantSpinStep, direction);
+            else BeginFlurry(direction, FlurryLevel);
+        }
+
+        private void BeginFlurry(Vector2 direction, int level)
+        {
+            float carryTime = flurryCarryTime;
+            nextStepIndex = 0;
+            nextFlurryIndex %= flurrySteps.Length;
+            BeginStep(flurrySteps[nextFlurryIndex], direction);
+            nextFlurryIndex++;
+            isFlurrying = currentStep != null;
+            stepTime = carryTime;
+            flurryBonus = flurryDamagePerLevel * Mathf.Max(0, level - 1);
         }
 
         public override void AttackEnd() { }
@@ -353,6 +417,9 @@ namespace Nytherion.GamePlay.Combat
             }
             spinCarryTime = 0f;
             lockedStepBonus = 0f;
+            isFlurrying = false;
+            flurryCarryTime = 0f;
+            flurryBonus = 0f;
         }
 
         private float GetRaritySize()
@@ -373,6 +440,7 @@ namespace Nytherion.GamePlay.Combat
 
             DrawWeapon();
             DrawEffect(Time.deltaTime * pace);
+            DrawStabEffects(Time.deltaTime * pace);
         }
 
         private void AdvanceStep(float deltaTime)
@@ -390,6 +458,16 @@ namespace Nytherion.GamePlay.Combat
                     spinLinger = 0f;
                     EndStep();
                     return;
+                }
+                if (isFlurrying && processedTick > 0 && processedTick % flurryTicksPerStab == 0)
+                {
+                    // 공격을 멈췄으면 지금 찌르기까지만 하고 끝냅니다.
+                    if (!KeepsFlurrying)
+                    {
+                        EndStep();
+                        return;
+                    }
+                    AimNextStab();
                 }
                 ProcessTick(processedTick);
                 if (currentStep == null) return; // 타격 이벤트로 무기가 꺼진 경우
@@ -409,6 +487,10 @@ namespace Nytherion.GamePlay.Combat
                 {
                     shownPose = currentStep.poses[lastTick];
                     spinCarryTime = 0f;
+                    // 남은 시간을 다음 묶음으로 넘겨 찌르는 간격을 일정하게 유지합니다.
+                    if (isFlurrying && KeepsFlurrying)
+                        flurryCarryTime = Mathf.Min(stepTime - currentStep.poses.Length * TickTime + deltaTime,
+                            flurryTicksPerStab * TickTime);
                 }
                 EndStep();
                 return;
@@ -417,10 +499,20 @@ namespace Nytherion.GamePlay.Combat
             stepTime += deltaTime;
         }
 
+        /// <summary>연속으로 찌르는 동안 조준을 따라가도록 찌르기마다 방향을 다시 정합니다.</summary>
+        private void AimNextStab()
+        {
+            Transform aimPoint = transform.parent;
+            if (aimPoint == null) return;
+            swingAngle = aimPoint.eulerAngles.z;
+            swingMirror = aimPoint.localScale.y < 0f ? -1f : 1f;
+        }
+
         private void EndStep()
         {
             stepStartPose = shownPose;
             currentStep = null;
+            isFlurrying = false;
             recoverElapsed = 0f;
             lastStepEndTime = Time.time;
         }
@@ -473,7 +565,7 @@ namespace Nytherion.GamePlay.Combat
                 // 앞선 타격으로 파괴되거나 꺼진 대상은 건너뜁니다.
                 if (target == null || !target.enabled || !target.gameObject.activeInHierarchy) continue;
                 if (hit.shape == HitShape.Arc && !IsInsideArc(hit, origin, target)) continue;
-                TryHit(target, origin, damageAtStart * (hit.damageRatio + lockedStepBonus + (IsConstantSpinning ? constantSpinBonus : 0f)));
+                TryHit(target, origin, damageAtStart * (hit.damageRatio + lockedStepBonus + flurryBonus + (IsConstantSpinning ? constantSpinBonus : 0f)));
             }
             Array.Clear(overlapBuffer, 0, count);
         }
@@ -541,7 +633,8 @@ namespace Nytherion.GamePlay.Combat
 
             if (weaponData != null)
                 WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, effectPoint,
-                    direction: hitPoint - origin, fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : 1f);
+                    direction: hitPoint - origin,
+                    fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : isFlurrying ? flurryHitEffectScale : 1f);
         }
 
         private static bool IsBehindWall(Vector2 origin, Vector2 point, Collider2D target)
@@ -557,7 +650,7 @@ namespace Nytherion.GamePlay.Combat
             if (swingSounds == null || set < 0 || set >= swingSounds.Length) return;
             AudioClip[] clips = swingSounds[set].clips;
             if (clips == null || clips.Length == 0) return;
-            float volume = swingSounds[set].volume * (IsConstantSpinning ? constantSpinVolume : 1f);
+            float volume = swingSounds[set].volume * (IsConstantSpinning ? constantSpinVolume : isFlurrying ? flurryVolume : 1f);
             PlayWeaponSound(clips[UnityEngine.Random.Range(0, clips.Length)], volume);
         }
 
@@ -669,11 +762,17 @@ namespace Nytherion.GamePlay.Combat
         private void StartEffect(EffectCue cue)
         {
             if (!IsVisible) return;
+            if (isFlurrying)
+            {
+                StartStabEffect(cue);
+                return;
+            }
             bool keepLoop = IsConstantSpinning && effectLoops && effectFrames != null;
             effectLoops = IsConstantSpinning;
             if (keepLoop) return;
             effectFrames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
             effectOffset = cue.offset;
+            effectAngle = cue.angle;
             effectTime = 0f;
         }
 
@@ -709,8 +808,56 @@ namespace Nytherion.GamePlay.Combat
 
             Vector2 offset = new Vector2(effectOffset.x, effectOffset.y * swingMirror) * (sizeAtStart / PixelsPerUnit);
             Vector2 position = HandPosition + (Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * offset);
-            Place(effectRenderer.transform, position, swingAngle, sizeAtStart, swingMirror);
+            Place(effectRenderer.transform, position, swingAngle + effectAngle * swingMirror, sizeAtStart, swingMirror);
             effectTime += deltaTime;
+        }
+
+        /// <summary>앞선 찌르기의 잔상이 끊기지 않도록 찌르기마다 이펙트를 따로 재생합니다.</summary>
+        private void StartStabEffect(EffectCue cue)
+        {
+            StabEffect stab = null;
+            foreach (StabEffect item in stabEffects)
+            {
+                if (item.frames != null) continue;
+                stab = item;
+                break;
+            }
+            if (stab == null)
+            {
+                stab = new StabEffect { renderer = CreateRenderer("StabEffect") };
+                stabEffects.Add(stab);
+            }
+            stab.frames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
+            stab.mirror = swingMirror;
+            stab.size = sizeAtStart;
+            stab.angle = swingAngle + cue.angle * swingMirror;
+            stab.offset = Quaternion.Euler(0f, 0f, swingAngle) *
+                (new Vector2(cue.offset.x, cue.offset.y * swingMirror) * (sizeAtStart / PixelsPerUnit));
+            stab.time = 0f;
+        }
+
+        private void DrawStabEffects(float deltaTime)
+        {
+            foreach (StabEffect stab in stabEffects)
+            {
+                if (stab.frames == null) continue;
+                int frame = Mathf.FloorToInt(stab.time / TickTime);
+                if (frame >= stab.frames.Length || !IsVisible)
+                {
+                    stab.frames = null;
+                    stab.renderer.enabled = false;
+                    continue;
+                }
+
+                stab.renderer.enabled = true;
+                stab.renderer.sprite = stab.frames[frame];
+                stab.renderer.sortingLayerID = weaponRenderer.sortingLayerID;
+                stab.renderer.sortingOrder = (ownerRenderer != null
+                    ? Mathf.Max(weaponRenderer.sortingOrder, ownerRenderer.sortingOrder)
+                    : weaponRenderer.sortingOrder) + 2;
+                Place(stab.renderer.transform, HandPosition + stab.offset, stab.angle, stab.size, stab.mirror);
+                stab.time += deltaTime;
+            }
         }
 
         private SpriteRenderer CreateRenderer(string objectName)
@@ -727,6 +874,8 @@ namespace Nytherion.GamePlay.Combat
         private void OnDisable()
         {
             currentStep = null;
+            isFlurrying = false;
+            flurryCarryTime = 0f;
             effectFrames = null;
             effectLoops = false;
             spinCarryTime = 0f;
@@ -738,10 +887,17 @@ namespace Nytherion.GamePlay.Combat
             recoverElapsed = recoverTime;
             if (secondRenderer != null) secondRenderer.enabled = false;
             if (effectRenderer != null) effectRenderer.enabled = false;
+            foreach (StabEffect stab in stabEffects)
+            {
+                stab.frames = null;
+                if (stab.renderer != null) stab.renderer.enabled = false;
+            }
         }
 
         private void OnDestroy()
         {
+            foreach (StabEffect stab in stabEffects)
+                if (stab.renderer != null) Destroy(stab.renderer.gameObject);
             if (secondRenderer != null) Destroy(secondRenderer.gameObject);
             if (effectRenderer != null) Destroy(effectRenderer.gameObject);
         }
