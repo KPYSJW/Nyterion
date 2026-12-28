@@ -27,14 +27,14 @@ namespace Nytherion.GamePlay.Combat
 
         public override void ApplyRelicModifiers(CombatModifierSnapshot modifiers)
         {
-            int level = modifiers.GetActiveLevel("Demonic Pact");
+            int level = modifiers.GetActiveLevel("Fiend Scripture");
             if (level > 0)
             {
                 ApplyBonuses(level, 0.1f, 0.03f, 0.2f, 0.05f);
                 return;
             }
 
-            level = modifiers.GetActiveLevel("Horn of the Abyss");
+            level = modifiers.GetActiveLevel("Demon Talon");
             if (level > 0)
             {
                 ApplyBonuses(level, 0.15f, 0.04f, 0.3f, 0.07f);

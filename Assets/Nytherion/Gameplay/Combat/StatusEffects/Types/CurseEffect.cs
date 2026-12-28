@@ -42,7 +42,7 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
 
-            level = modifiers.GetActiveLevel("Cursed Crown");
+            level = modifiers.GetActiveLevel("Wraithfish");
             if (level > 0)
             {
                 damageMultiplier += 0.25f + (level - 1) * 0.05f;

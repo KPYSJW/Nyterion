@@ -41,16 +41,16 @@ namespace Nytherion.GamePlay.Combat
         public override void ApplyRelicModifiers(CombatModifierSnapshot modifiers)
         {
             float durationMultiplier = 1f;
-            int venomHourglassLevel = modifiers.GetActiveLevel("Venom Hourglass");
-            if (venomHourglassLevel > 0)
+            int chaliceLevel = modifiers.GetActiveLevel("Poisoned Chalice");
+            if (chaliceLevel > 0)
             {
-                durationMultiplier += 0.5f + (venomHourglassLevel - 1) * 0.1f;
+                durationMultiplier += 0.5f + (chaliceLevel - 1) * 0.1f;
             }
 
-            int hydraLevel = modifiers.GetActiveLevel("Hydra's Fang");
-            if (hydraLevel > 0)
+            int viperRayLevel = modifiers.GetActiveLevel("Viper Ray");
+            if (viperRayLevel > 0)
             {
-                durationMultiplier += 0.3f + (hydraLevel - 1) * 0.05f;
+                durationMultiplier += 0.3f + (viperRayLevel - 1) * 0.05f;
             }
 
             if (durationMultiplier > 1f)
@@ -63,11 +63,6 @@ namespace Nytherion.GamePlay.Combat
             {
                 float reduction = 0.3f + (catalystLevel - 1) * 0.05f;
                 tickInterval = 1f * (1f - Mathf.Clamp(reduction, 0f, 0.6f));
-            }
-            else if (hydraLevel > 0)
-            {
-                float reduction = 0.1f + (hydraLevel - 1) * 0.02f;
-                tickInterval = 1f * (1f - Mathf.Clamp(reduction, 0f, 0.3f));
             }
         }
 

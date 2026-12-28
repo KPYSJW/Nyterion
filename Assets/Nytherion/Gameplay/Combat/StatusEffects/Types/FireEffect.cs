@@ -37,14 +37,14 @@ namespace Nytherion.GamePlay.Combat
 
         public override void ApplyRelicModifiers(CombatModifierSnapshot modifiers)
         {
-            int durationLevel = modifiers.GetActiveLevel("Sulphur Hourglass");
+            int durationLevel = modifiers.GetActiveLevel("Pyro Essence");
             if (durationLevel > 0)
             {
                 float durationMultiplier = 1.5f + (durationLevel - 1) * 0.1f;
                 ModifyDuration(Duration * durationMultiplier);
             }
 
-            int catalystLevel = modifiers.GetActiveLevel("Thermal Catalyst");
+            int catalystLevel = modifiers.GetActiveLevel("Fire Pepper");
             if (catalystLevel > 0)
             {
                 float reduction = 0.3f + (catalystLevel - 1) * 0.05f;
