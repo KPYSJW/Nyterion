@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: cdbe23b8a0dc4b9eb44364f60f405d15
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 21300001
+    second: IcicleCharging_0
+  - first:
+      213: 21300002
+    second: IcicleCharging_1
+  - first:
+      213: 21300003
+    second: IcicleCharging_2
+  - first:
+      213: 21300004
+    second: IcicleCharging_3
+  - first:
+      213: 21300005
+    second: IcicleCharging_4
+  - first:
+      213: 5397454197435914096
+    second: IcicleCharging_5
+  - first:
+      213: 21300806
+    second: IcicleCharging_6
+  - first:
+      213: 21300807
+    second: IcicleCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +126,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +135,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d3038f4bc664024b2e01de2054c6980
+      spriteID: 2043d476cc5e44a6a7a433371489aaaf
       internalID: 21300001
       vertices: []
       indices: 
@@ -121,10 +145,10 @@ TextureImporter:
       name: IcicleCharging_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a10efe2e9668446ea58d9d2e83bff258
+      spriteID: fdb239370c56431a9b4e96d699692cab
       internalID: 21300002
       vertices: []
       indices: 
@@ -142,10 +166,10 @@ TextureImporter:
       name: IcicleCharging_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +177,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de2cd66f84e64f5caff2c7d9d0cade4c
+      spriteID: 3890c4f5196e4029b79c4b0419516087
       internalID: 21300003
       vertices: []
       indices: 
@@ -163,10 +187,10 @@ TextureImporter:
       name: IcicleCharging_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +198,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d60eee76ae8746a5afa3a79834ba9ac5
+      spriteID: 07ba8eadb58840eab9d0d49cd08ef1c7
       internalID: 21300004
       vertices: []
       indices: 
@@ -184,10 +208,10 @@ TextureImporter:
       name: IcicleCharging_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,8 +219,71 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d5d49273d8446b59bd897a485af3948
+      spriteID: cbcf802c2c684c99b70aee13f7dcac13
       internalID: 21300005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IcicleCharging_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81aa9aace582462b96076fd881518aa8
+      internalID: 5397454197435914096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IcicleCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3820fd746af94f699bc5d06df5e3a93a
+      internalID: 21300806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IcicleCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f03ff62b2947c293c6d9bf45345d57
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -204,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: c267bf78c6f64742997c8370faa61fc6
+    spriteID: 58ee406f35c14861ae73430c9b3cabaf
     internalID: 0
     vertices: []
     indices: 
@@ -217,6 +304,9 @@ TextureImporter:
       IcicleCharging_2: 21300003
       IcicleCharging_3: 21300004
       IcicleCharging_4: 21300005
+      IcicleCharging_5: 5397454197435914096
+      IcicleCharging_6: 21300806
+      IcicleCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: f7d65726-da95-4b60-b152-3620b453d87c
   itemName_KR: "\uBC88\uAC1C\uBD80\uB974\uBBF8"
   itemName_EN: Stormbringer
-  icon: {fileID: 21300000, guid: beb2add37e3771842aed50872c9acc04, type: 3}
+  icon: {fileID: 21300000, guid: fd9dc813c47020a49b8a48bf45187d46, type: 3}
   description_KR: 
   description_EN: 
   isStackable: 0
@@ -29,11 +29,28 @@ MonoBehaviour:
   iconRotationOffset: 0
   iconSlotScale: 2
   inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
   damage: 14
   range: 6
   cooldown: 0.75
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: ca75fa904d8110345ba81244471e5d7a, type: 3}
+  weaponSprite: {fileID: 21300000, guid: cace1d1eeb5620a4eb1579e6643df17b, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: cace1d1eeb5620a4eb1579e6643df17b, type: 3}
+    icon: {fileID: 21300000, guid: fd9dc813c47020a49b8a48bf45187d46, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: adb195901b7175e4ca3a93a885e66edb, type: 3}
+    icon: {fileID: 21300000, guid: cedc2583c93a56940b6a638878fec6d9, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: e230bca0e6744184bb24533f4a21ca47, type: 3}
+    icon: {fileID: 21300000, guid: e3d288d22c5189545aee7becd2dcc56c, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 012ab1b7ad6996d4e8c616a2d2d2535e, type: 3}
+    icon: {fileID: 21300000, guid: 9193788e076e6f84886600cc13899088, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 853a85c1caa5b544d9d34682bc587afe, type: 3}
+    icon: {fileID: 21300000, guid: 9a8117eedfc2179439301a1333e42a15, type: 3}
   firePointOffset: {x: 0.15, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0.4, y: -0.14, z: 0}
@@ -43,18 +60,25 @@ MonoBehaviour:
   useStaffRecoil: 1
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: 700c5eab698ea094f926443b4b13a6be, type: 3}
   fireEffectPrefab: {fileID: 2481715742899601625, guid: fd196b9f3efb77d4f80487a175008d00, type: 3}
-  chargeEffectPrefab: {fileID: 6875144641795958832, guid: 0cbd923996677e44d905155d2351e565, type: 3}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: 7c672cae1c0a4af5bad6ed60808d8ff8, type: 3}
+  chargeEffectPrefab: {fileID: 6645847367225884104, guid: 6b21d5391f304ee68caca057955912e7, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: afbb96e26a3161147abedb56799e7831, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.58
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 3778041586713616541, guid: 717df3b1cd0d8aa42a07507be34a2d98, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 5
   projectileRotationOffset: 0
   extraProjectileMode: 1
   maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
   hasHomingProjectiles: 0
   usePlayerCircleSpawn: 0
   playerCircleSpawnRadius: 0.65

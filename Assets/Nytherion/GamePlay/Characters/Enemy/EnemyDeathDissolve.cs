@@ -25,11 +25,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private static Material sharedDissolveMaterial;
         private static Material sharedFragmentMaterial;
-        private static ShaderVariantCollection warmupVariants;
+        private static readonly List<ShaderVariantCollection> WarmupBatches = new();
         private static bool isPrewarmed;
         private static readonly Dictionary<Sprite, Vector4> UvRects = new();
 
-        // Run behind the loading screen, not on the first killing hit.
+        // Run behind the loading screen in small frame-sliced batches, not in one blocking call.
         public static IEnumerator Prewarm()
         {
             if (isPrewarmed) yield break;
@@ -37,26 +37,31 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 yield return Resources.LoadAsync<Shader>(ShaderResourcePath);
             if (!TryGetDissolveMaterial(out Material material)) yield break;
 
-            warmupVariants = new ShaderVariantCollection
-            {
-                name = "Enemy death dissolve warmup",
-                hideFlags = HideFlags.HideAndDontSave
-            };
             // The 2D shader has four independent light keywords and an instancing variant.
             var keywords = new List<string>(5);
-            for (int mask = 0; mask < 16; mask++)
+            for (int mask = 0; mask < 16; mask += 2)
             {
-                keywords.Clear();
-                for (int light = 0; light < 4; light++)
-                    if ((mask & (1 << light)) != 0) keywords.Add("USE_SHAPE_LIGHT_TYPE_" + light);
-                warmupVariants.Add(new ShaderVariantCollection.ShaderVariant(
-                    material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
-                keywords.Add("INSTANCING_ON");
-                warmupVariants.Add(new ShaderVariantCollection.ShaderVariant(
-                    material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
-                if ((mask & 3) == 3) yield return null;
+                var batch = new ShaderVariantCollection
+                {
+                    name = $"Enemy death dissolve warmup {mask}",
+                    hideFlags = HideFlags.HideAndDontSave
+                };
+                for (int offset = 0; offset < 2 && mask + offset < 16; offset++)
+                {
+                    int currentMask = mask + offset;
+                    keywords.Clear();
+                    for (int light = 0; light < 4; light++)
+                        if ((currentMask & (1 << light)) != 0) keywords.Add("USE_SHAPE_LIGHT_TYPE_" + light);
+                    batch.Add(new ShaderVariantCollection.ShaderVariant(
+                        material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
+                    keywords.Add("INSTANCING_ON");
+                    batch.Add(new ShaderVariantCollection.ShaderVariant(
+                        material.shader, PassType.ScriptableRenderPipeline, keywords.ToArray()));
+                }
+                WarmupBatches.Add(batch);
+                batch.WarmUp();
+                yield return null;
             }
-            warmupVariants.WarmUp();
             isPrewarmed = true;
         }
 

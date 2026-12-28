@@ -15,8 +15,14 @@ namespace Nytherion.UI.Components
         private float sizeMultiplier = 1f;
         private readonly Vector3[] corners = new Vector3[4];
         private const float Padding = 8f;
+        private const float WeaponPadding = 6f;
         private const float DisplayScale = 2f;
+        // 무기 아이콘 공통 배율을 정하는 기준 그림 크기(원본 픽셀)이다. 대다수 무기(40~54px)가 슬롯에 균형 있게 차도록 맞춘다.
+        private const float WeaponReferenceArtSize = 52f;
+        private const string SharpBilinearShaderName = "Nytherion/UI/PixelArtSharpBilinear";
         private static readonly Dictionary<Sprite, Rect> VisibleRects = new Dictionary<Sprite, Rect>();
+        private static Material sharpBilinearMaterial;
+        private static bool sharpBilinearLookupDone;
 
         public static void Apply(Image image, RectTransform slot, float iconScale = 1f, bool fitVisibleBounds = false,
             float sizeMultiplier = 1f)
@@ -59,18 +65,27 @@ namespace Nytherion.UI.Components
             float fit = Mathf.Min(available.x / sourceSize.x, available.y / sourceSize.y);
             Rect visibleRect = GetVisibleRect(image.sprite);
             float visibleFit = Mathf.Min(available.x / visibleRect.width, available.y / visibleRect.height);
-            // 정렬된 기본 배율을 두 배로 키워 투명 여백이 있는 장비도 크게 표시한다.
-            float pixelScale = fit >= 1f ? Mathf.Floor(fit + 0.0001f) : 1f / Mathf.Ceil(1f / fit);
-            pixelScale *= DisplayScale;
-            // 투명 여백을 제외한 그림만 제한해 기존 확대 크기를 최대한 유지한다.
-            pixelScale = Mathf.Min(pixelScale * iconScale, visibleFit);
-            // 개별 확대를 요청한 장비는 정수 배율 내림으로 확대 효과가 사라지지 않게 한다.
-            if (pixelScale >= 1f && iconScale <= 1f) pixelScale = Mathf.Floor(pixelScale + 0.0001f);
-            // 무기는 PNG 여백이나 화면 배율의 정수 내림에 따라 작아지지 않게 실제 그림으로 맞춘다.
-            // 명시적으로 축소한 장비와 비무기 아이템은 기존 픽셀 배율을 유지한다.
-            if (fitVisibleBounds && iconScale >= 1f) pixelScale = visibleFit;
-            // 기존 무기별 크기 보정 뒤에 적용해 0.9가 현재 표시 크기의 90%가 되게 한다.
-            pixelScale = Mathf.Min(pixelScale * sizeMultiplier, visibleFit);
+            float pixelScale;
+            if (fitVisibleBounds)
+            {
+                // 무기는 그림 크기·등급·무기별 보정값과 무관하게 공통 기준 배율을 사용해
+                // 모든 슬롯에서 상대 크기와 외곽선·도트 굵기가 일관되게 보이도록 한다.
+                Vector2 weaponAvailable = screenSize - new Vector2(WeaponPadding * 2f * density.x, WeaponPadding * 2f * density.y);
+                if (weaponAvailable.x <= 0f || weaponAvailable.y <= 0f) return;
+                float weaponVisibleFit = Mathf.Min(weaponAvailable.x / visibleRect.width, weaponAvailable.y / visibleRect.height);
+                pixelScale = GetUniformWeaponScale(weaponAvailable, weaponVisibleFit);
+            }
+            else
+            {
+                // 정렬된 기본 배율을 두 배로 키워 투명 여백이 있는 장비도 크게 표시한다.
+                pixelScale = fit >= 1f ? Mathf.Floor(fit + 0.0001f) : 1f / Mathf.Ceil(1f / fit);
+                pixelScale *= DisplayScale;
+                // 투명 여백을 제외한 그림만 제한해 기존 확대 크기를 최대한 유지한다.
+                pixelScale = Mathf.Min(pixelScale * iconScale, visibleFit);
+                // 개별 확대를 요청한 장비는 정수 배율 내림으로 확대 효과가 사라지지 않게 한다.
+                if (pixelScale >= 1f && iconScale <= 1f) pixelScale = Mathf.Floor(pixelScale + 0.0001f);
+                pixelScale = Mathf.Min(pixelScale * sizeMultiplier, visibleFit);
+            }
             Vector2 displaySize = sourceSize * pixelScale;
 
             Vector2 center = RectTransformUtility.WorldToScreenPoint(camera, slot.TransformPoint(slot.rect.center));
@@ -86,6 +101,7 @@ namespace Nytherion.UI.Components
             image.type = Image.Type.Simple;
             image.preserveAspect = true;
             image.raycastTarget = false;
+            ApplyIconMaterial();
             Vector2 middle = Vector2.one * 0.5f;
             if (iconRect.anchorMin != middle) iconRect.anchorMin = middle;
             if (iconRect.anchorMax != middle) iconRect.anchorMax = middle;
@@ -96,6 +112,44 @@ namespace Nytherion.UI.Components
             if (iconRect.sizeDelta != size) iconRect.sizeDelta = size;
             Vector3 localPosition = new Vector3(position.x, position.y, iconRect.localPosition.z);
             if (iconRect.localPosition != localPosition) iconRect.localPosition = localPosition;
+        }
+
+        /// <summary>기준 그림 크기(52px)로 정한 공통 배율을 반환하고, 기준보다 큰 그림만 무기 가용 영역 안에 맞춘다.</summary>
+        private static float GetUniformWeaponScale(Vector2 available, float visibleFit)
+        {
+            float scale = Mathf.Min(available.x, available.y) / WeaponReferenceArtSize;
+            return Mathf.Min(scale, visibleFit);
+        }
+
+        private void ApplyIconMaterial()
+        {
+            if (fitVisibleBounds)
+            {
+                Material mat = GetSharpBilinearMaterial();
+                if (mat != null && image.material != mat) image.material = mat;
+            }
+            else if (sharpBilinearMaterial != null && image.material == sharpBilinearMaterial)
+            {
+                image.material = null;
+            }
+        }
+
+        private static Material GetSharpBilinearMaterial()
+        {
+            if (sharpBilinearMaterial != null) return sharpBilinearMaterial;
+            if (sharpBilinearLookupDone) return null;
+            Shader shader = Shader.Find(SharpBilinearShaderName);
+            if (shader == null)
+            {
+                if (Application.isPlaying) sharpBilinearLookupDone = true;
+                return null;
+            }
+            sharpBilinearMaterial = new Material(shader)
+            {
+                name = "PixelArtUISharpBilinear (Shared)",
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            return sharpBilinearMaterial;
         }
 
         private static Rect GetVisibleRect(Sprite sprite)

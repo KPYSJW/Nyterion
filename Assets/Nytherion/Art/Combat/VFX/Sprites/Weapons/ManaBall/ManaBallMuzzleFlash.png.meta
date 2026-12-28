@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: 752db139736f97440a9a2ebab62e8ae1
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 620129625
+    second: ManaBallMuzzleFlash_0
+  - first:
+      213: -2000364897
+    second: ManaBallMuzzleFlash_1
+  - first:
+      213: 1876214365
+    second: ManaBallMuzzleFlash_2
+  - first:
+      213: -1905023554
+    second: ManaBallMuzzleFlash_3
+  - first:
+      213: 526276402484411896
+    second: ManaBallMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: ManaBallMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +120,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a86afadeaa31bc4aa1994d55b9e365d
+      spriteID: b4709228f5b042c289a86c62044fa9f6
       internalID: 620129625
       vertices: []
       indices: 
@@ -121,18 +139,18 @@ TextureImporter:
       name: ManaBallMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6bd3ed3476b3a1439ae55bbd5106c32
+      spriteID: f3c91867428c410896b712511f4afb6a
       internalID: -2000364897
       vertices: []
       indices: 
@@ -142,18 +160,18 @@ TextureImporter:
       name: ManaBallMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 182867161f650b942af5aa4dbc9d2aab
+      spriteID: 07d48c6b1f77492bbe65288b16a84c69
       internalID: 1876214365
       vertices: []
       indices: 
@@ -163,19 +181,61 @@ TextureImporter:
       name: ManaBallMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d9e05b44ea83ea4381dd7b59faf6de0
+      spriteID: 8e6a1322f02c41b78a365c586df00241
       internalID: -1905023554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ManaBallMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7980070825e44eb5856cbe52f517ae74
+      internalID: 526276402484411896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ManaBallMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9942e5027e14a16b086d5310b8bd360
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 6702cf49075b460f9742995211226aac
     internalID: 0
     vertices: []
     indices: 
@@ -195,6 +255,8 @@ TextureImporter:
       ManaBallMuzzleFlash_1: -2000364897
       ManaBallMuzzleFlash_2: 1876214365
       ManaBallMuzzleFlash_3: -1905023554
+      ManaBallMuzzleFlash_4: 526276402484411896
+      ManaBallMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

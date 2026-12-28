@@ -1,0 +1,143 @@
+using System;
+using Nytherion.Core.Enums;
+using UnityEngine;
+
+namespace Nytherion.Data.ScriptableObjects.Weapons
+{
+    [Serializable]
+    public struct ShotgunTierConfig
+    {
+        public Rarity rarity;
+        public Sprite weaponSprite;
+        public Sprite icon;
+        public Vector3 firePointOffset;
+        [Min(0.1f)] public float rangeMultiplier;
+        [Min(0.1f)] public float coneAngleMultiplier;
+        public GameObject fireEffectPrefab;
+    }
+
+    [CreateAssetMenu(fileName = "NewShotgunWeaponData", menuName = "Data/Item/Shotgun Weapon")]
+    public class ShotgunWeaponData : WeaponData
+    {
+        [Header("산탄 공격 설정")]
+        [Range(5f, 90f), Tooltip("조준 방향 기준 부채꼴 판정의 절반 각도(도)입니다.")]
+        public float coneHalfAngle = 28f;
+
+        [Min(0f), Tooltip("총구 바로 앞에 밀착한 적을 각도와 무관하게 적중 처리할 근거리 반경입니다.")]
+        public float closeRangeRadius = 0.6f;
+
+        [Min(0.1f), Tooltip("원본 발사 이펙트 스프라이트(스케일 1 기준)의 화염 길이(월드 단위)입니다.")]
+        public float blastVisualLength = 2.78f;
+
+        [Min(0f), Tooltip("피격 이펙트가 적 중심에서 무작위로 벗어나는 최대 거리입니다.")]
+        public float hitEffectOffsetRadius = 0.15f;
+
+        [Tooltip("산탄을 가로막는 장애물 레이어입니다. 0이면 벽 판정을 무시합니다.")]
+        public LayerMask obstructionLayers;
+
+        [Header("등급별 외형 및 범위 설정")]
+        [Tooltip("등급별 무기 스프라이트, 아이콘, 총구 위치, 범위 배율을 정의합니다.")]
+        public ShotgunTierConfig[] tierConfigs;
+
+        [NonSerialized] private float originalRange;
+        [NonSerialized] private float originalConeHalfAngle;
+        [NonSerialized] private Sprite originalWeaponSprite;
+        [NonSerialized] private Sprite originalIcon;
+        [NonSerialized] private Vector3 originalFirePointOffset;
+        [NonSerialized] private GameObject originalFireEffectPrefab;
+        [NonSerialized] private bool isShotgunStatsCached;
+
+        public float BaseRange => isShotgunStatsCached && originalRange > 0f ? originalRange : range;
+        public float CurrentRangeScale => BaseRange > 0f ? range / BaseRange : 1f;
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            CacheShotgunOriginalStats();
+        }
+
+        private void CacheShotgunOriginalStats()
+        {
+            if (isShotgunStatsCached) return;
+            originalRange = range;
+            originalConeHalfAngle = coneHalfAngle;
+            originalWeaponSprite = weaponSprite;
+            originalIcon = icon;
+            originalFirePointOffset = firePointOffset;
+            originalFireEffectPrefab = fireEffectPrefab;
+            isShotgunStatsCached = true;
+        }
+
+        public override void ApplyRarityStats(Rarity targetRarity)
+        {
+            CacheShotgunOriginalStats();
+            base.ApplyRarityStats(targetRarity);
+
+            float rangeMultiplier = GetDefaultRangeMultiplier(targetRarity);
+            float coneAngleMultiplier = GetDefaultConeAngleMultiplier(targetRarity);
+            Sprite resolvedWeaponSprite = originalWeaponSprite;
+            Sprite resolvedIcon = originalIcon;
+            Vector3 resolvedFirePointOffset = originalFirePointOffset;
+            GameObject resolvedFireEffectPrefab = originalFireEffectPrefab;
+
+            if (TryGetTierConfig(targetRarity, out ShotgunTierConfig tier))
+            {
+                if (tier.rangeMultiplier > 0f) rangeMultiplier = tier.rangeMultiplier;
+                if (tier.coneAngleMultiplier > 0f) coneAngleMultiplier = tier.coneAngleMultiplier;
+                if (tier.weaponSprite != null) resolvedWeaponSprite = tier.weaponSprite;
+                if (tier.icon != null) resolvedIcon = tier.icon;
+                if (tier.firePointOffset != Vector3.zero) resolvedFirePointOffset = tier.firePointOffset;
+                if (tier.fireEffectPrefab != null) resolvedFireEffectPrefab = tier.fireEffectPrefab;
+            }
+
+            range = Mathf.Max(0.1f, originalRange * rangeMultiplier);
+            coneHalfAngle = Mathf.Clamp(originalConeHalfAngle * coneAngleMultiplier, 5f, 90f);
+            weaponSprite = resolvedWeaponSprite;
+            icon = resolvedIcon;
+            firePointOffset = resolvedFirePointOffset;
+            fireEffectPrefab = resolvedFireEffectPrefab;
+        }
+
+        public bool TryGetTierConfig(Rarity targetRarity, out ShotgunTierConfig config)
+        {
+            if (tierConfigs != null)
+            {
+                for (int i = 0; i < tierConfigs.Length; i++)
+                {
+                    if (tierConfigs[i].rarity == targetRarity)
+                    {
+                        config = tierConfigs[i];
+                        return true;
+                    }
+                }
+            }
+
+            config = default;
+            return false;
+        }
+
+        public static float GetDefaultRangeMultiplier(Rarity targetRarity)
+        {
+            switch (targetRarity)
+            {
+                case Rarity.Uncommon: return 1.20f;
+                case Rarity.Rare: return 1.45f;
+                case Rarity.Epic: return 1.70f;
+                case Rarity.Legendary: return 2.00f;
+                default: return 1.0f;
+            }
+        }
+
+        public static float GetDefaultConeAngleMultiplier(Rarity targetRarity)
+        {
+            switch (targetRarity)
+            {
+                case Rarity.Uncommon: return 1.04f;
+                case Rarity.Rare: return 1.08f;
+                case Rarity.Epic: return 1.14f;
+                case Rarity.Legendary: return 1.20f;
+                default: return 1.0f;
+            }
+        }
+    }
+}

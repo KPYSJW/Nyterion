@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: 3934116a8c9137e4cb725cf0725c9be4
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 291220129
+    second: StormbringerMuzzleFlash_0
+  - first:
+      213: -1408637421
+    second: StormbringerMuzzleFlash_1
+  - first:
+      213: -636923322
+    second: StormbringerMuzzleFlash_2
+  - first:
+      213: 1950904194
+    second: StormbringerMuzzleFlash_3
+  - first:
+      213: 5216732900131440214
+    second: StormbringerMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: StormbringerMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +120,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fb345427eb8fba4c9228f7df22afaac
+      spriteID: ce3268692f2545ab8c715db090e36e1a
       internalID: 291220129
       vertices: []
       indices: 
@@ -121,18 +139,18 @@ TextureImporter:
       name: StormbringerMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 48
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 901c317551634484b87b6529c7aaf9c8
+      spriteID: 76cd17d4e6ca49198f3d311eb94bc5c1
       internalID: -1408637421
       vertices: []
       indices: 
@@ -142,18 +160,18 @@ TextureImporter:
       name: StormbringerMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d3eb930487491140888fc6df6b4dbcf
+      spriteID: 8268bddb93764404b89b9d1ce451720f
       internalID: -636923322
       vertices: []
       indices: 
@@ -163,19 +181,61 @@ TextureImporter:
       name: StormbringerMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 144
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04bcfcc5fdb52264eab74b58b1128545
+      spriteID: a1d165c61c324e3dbf64b719d804b811
       internalID: 1950904194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StormbringerMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5881b87e982d4421affec72a5d477c74
+      internalID: 5216732900131440214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StormbringerMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b00c76c55224036bad41af4d14e0187
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 33991f5b851c4b20a597e01c9b9fe903
     internalID: 0
     vertices: []
     indices: 
@@ -195,6 +255,8 @@ TextureImporter:
       StormbringerMuzzleFlash_1: -1408637421
       StormbringerMuzzleFlash_2: -636923322
       StormbringerMuzzleFlash_3: 1950904194
+      StormbringerMuzzleFlash_4: 5216732900131440214
+      StormbringerMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -155,9 +155,11 @@ namespace Nytherion.GamePlay.Combat.Weapons
         protected override void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent)
         {
             base.ConfigureSpawnedProjectile(projectile, direction, chargePercent);
-            if (firePoint == null || weaponData == null || weaponData.fireEffectPrefab == null) return;
+            if (firePoint == null || weaponData == null) return;
+            GameObject fireEffect = attackState.IsFiring && weaponData.chargedFireEffectPrefab != null
+                ? weaponData.chargedFireEffectPrefab : weaponData.fireEffectPrefab;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            WeaponVFXHelper.PlayFireEffect(weaponData.fireEffectPrefab, firePoint.position,
+            WeaponVFXHelper.PlayFireEffect(fireEffect, firePoint.position,
                 Quaternion.AngleAxis(angle, Vector3.forward), firePoint);
         }
 

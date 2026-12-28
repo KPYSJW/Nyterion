@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: fcb045c04817bad4eb33d21a8b78239a
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1938237562
+    second: CorrosionMuzzleFlash_0
+  - first:
+      213: -61795032
+    second: CorrosionMuzzleFlash_1
+  - first:
+      213: 575606101
+    second: CorrosionMuzzleFlash_2
+  - first:
+      213: -322764971
+    second: CorrosionMuzzleFlash_3
+  - first:
+      213: 928745296
+    second: CorrosionMuzzleFlash_4
+  - first:
+      213: 4053805986533890025
+    second: CorrosionMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -97,106 +115,127 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: VenomousStaffMuzzleFlash_0
+      name: CorrosionMuzzleFlash_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d94608e661e955a4fb36f86c6937bafd
+      spriteID: 60e1ba98b717444f8f33e394153ccdc7
       internalID: 1938237562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: VenomousStaffMuzzleFlash_1
+      name: CorrosionMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 48
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7309c9fcc99233409d6105f6dc6fd46
+      spriteID: ab04f55e3ee14233ab1cb156b12597d3
       internalID: -61795032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: VenomousStaffMuzzleFlash_2
+      name: CorrosionMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5ffec2830165ab4181219f355ad229a
+      spriteID: 830ba8f8d54142c89eb2961560a0c351
       internalID: 575606101
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: VenomousStaffMuzzleFlash_3
+      name: CorrosionMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 144
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77ab0d679a97cbd4fac06cc84c4ab455
+      spriteID: 56920e7534de473a80f0719712b4832e
       internalID: -322764971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: VenomousStaffMuzzleFlash_4
+      name: CorrosionMuzzleFlash_4
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b830332e5d4fe6545ad709c7b120fbff
+      spriteID: 5e784442d18f49378865a4f37163231f
       internalID: 928745296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorrosionMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1af696165764219b174e8c9b6b5cafd
+      internalID: 4053805986533890025
       vertices: []
       indices: 
       edges: []
@@ -204,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: d22feb20b19343a5b2f8c09299a58528
     internalID: 0
     vertices: []
     indices: 
@@ -212,11 +251,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      VenomousStaffMuzzleFlash_0: 1938237562
-      VenomousStaffMuzzleFlash_1: -61795032
-      VenomousStaffMuzzleFlash_2: 575606101
-      VenomousStaffMuzzleFlash_3: -322764971
-      VenomousStaffMuzzleFlash_4: 928745296
+      CorrosionMuzzleFlash_0: 1938237562
+      CorrosionMuzzleFlash_1: -61795032
+      CorrosionMuzzleFlash_2: 575606101
+      CorrosionMuzzleFlash_3: -322764971
+      CorrosionMuzzleFlash_4: 928745296
+      CorrosionMuzzleFlash_5: 4053805986533890025
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

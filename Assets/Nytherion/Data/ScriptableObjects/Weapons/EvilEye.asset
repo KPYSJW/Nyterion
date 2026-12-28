@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: 22b2d2b3-bebc-4e36-8ef9-0339e07dd40f
   itemName_KR: "\uC774\uBE14\uC544\uC774"
   itemName_EN: Evil Eye
-  icon: {fileID: 21300000, guid: 7e535e51720dae044a25b9d053b6af07, type: 3}
+  icon: {fileID: 21300000, guid: 74b13ee43c5ce11439f2b83f4ea2e492, type: 3}
   description_KR: 
   description_EN: 
   isStackable: 0
@@ -33,11 +33,28 @@ MonoBehaviour:
   iconRotationOffset: 0
   iconSlotScale: 1.8
   inventoryIconScale: 1.5
+  inventoryIconSizeMultiplier: 1
   damage: 19
   range: 0
   cooldown: 1
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: 9575dfaffdd75884ca0a7aad900e16e4, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 2c7618c4f44a2284cb933d9fb285e614, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 2c7618c4f44a2284cb933d9fb285e614, type: 3}
+    icon: {fileID: 21300000, guid: 74b13ee43c5ce11439f2b83f4ea2e492, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 5a9fc6bfcf8943746b4f1a20443c89f2, type: 3}
+    icon: {fileID: 21300000, guid: fc205c6eb0f5a074a926da5a5d00ca3d, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 26d49e980fc4b034f9865d1a7559433a, type: 3}
+    icon: {fileID: 21300000, guid: 34c751511d7e1974cae9b3f0f2af5fff, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: d3d989da606ca914fb68437355f9e81d, type: 3}
+    icon: {fileID: 21300000, guid: d6b4edc30c872204cae789b549f552d8, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: e098119f3c22b87498b3f19e9ba0ea98, type: 3}
+    icon: {fileID: 21300000, guid: c9a2466ff88a78445a3a647b881c2811, type: 3}
   firePointOffset: {x: 0.1, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0.3, y: -0.12, z: 0}
@@ -47,18 +64,25 @@ MonoBehaviour:
   useStaffRecoil: 1
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: dd4a8661b5e3dac43b8d7395a450fcf2, type: 3}
   fireEffectPrefab: {fileID: 6604706768557165360, guid: a927d799c53273b48bde69876b3147ca, type: 3}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: 683e081ecec349e0b5740e6655ae44f7, type: 3}
   chargeEffectPrefab: {fileID: 7099819955533219938, guid: d3d95f8cca20e7340af51e1891f3bd62, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: c07ea823b74354443b7b284df53cb610, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.64
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 3778041586713616541, guid: 04bfdb23b152bb84fb9836c1365357a0, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 10
   projectileRotationOffset: 0
   extraProjectileMode: 0
   maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
   hasHomingProjectiles: 0
   usePlayerCircleSpawn: 0
   playerCircleSpawnRadius: 0.65

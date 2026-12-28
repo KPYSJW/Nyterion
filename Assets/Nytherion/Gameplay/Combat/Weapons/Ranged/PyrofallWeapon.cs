@@ -72,7 +72,7 @@ namespace Nytherion.GamePlay.Combat
             lastAttackTime = Time.time;
             PlayFireAnimation();
             Transform visual = transform.Find("Visual") ?? transform;
-            WeaponVFXHelper.PlayFireEffect(weaponData.fireEffectPrefab, visual.position, visual.rotation, visual);
+            WeaponVFXHelper.PlayFireEffect(GetFireEffectPrefab(), visual.position, visual.rotation, visual);
 
             SpawnFireball(targetPosition);
 

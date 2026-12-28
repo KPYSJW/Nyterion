@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: 5a008fe7-f1e6-48ec-a070-cbc495e4ac7c
   itemName_KR: "\uD64D\uB828"
   itemName_EN: CrimsonLotus
-  icon: {fileID: 21300000, guid: 45567c5b4587e7e459686c4b2916734f, type: 3}
+  icon: {fileID: 21300000, guid: b94780ea2a9164a46981d046ad89e10c, type: 3}
   description_KR: "\uC77C\uC815 \uC2DC\uAC04 \uB808\uC774\uC800\uB85C \uC9C0\uC18D
     \uD53C\uD574. \uBC1C\uC0AC \uC885\uB8CC \uD6C4 \uCFE8\uD0C0\uC784 \uC2DC\uC791."
   description_EN: Channels a laser for continuous damage. Cooldown starts when firing
@@ -36,7 +36,23 @@ MonoBehaviour:
   range: 8
   cooldown: 0.55
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: f4e67fedc03b7c143a44a1319cdb070b, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 8bb7f16a5ee0db74fba966aede4bc336, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 8bb7f16a5ee0db74fba966aede4bc336, type: 3}
+    icon: {fileID: 21300000, guid: b94780ea2a9164a46981d046ad89e10c, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: bbd229e058cddeb4b8173d11fbe31613, type: 3}
+    icon: {fileID: 21300000, guid: 04cf178dc92da3e4098a301370b64302, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: e37e085991195fe45966c5d8e075ec4a, type: 3}
+    icon: {fileID: 21300000, guid: 6b9e28e9b332a2249845d39211e0c0f1, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: e0cd81fb0e3ca2b42b42d1d2581c1271, type: 3}
+    icon: {fileID: 21300000, guid: 032af4ea05f11cf419284115b71f1bfa, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: b2fe65fe642b73547bcbb2db5737406b, type: 3}
+    icon: {fileID: 21300000, guid: 3645944513f22b34fb67fe70bea27e0c, type: 3}
   firePointOffset: {x: 1.1, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.4, y: -0.12, z: 0}
@@ -46,18 +62,22 @@ MonoBehaviour:
   useStaffRecoil: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: 6aadfd46b67d419e87dda5ce62c2f96f, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 74fdbda70b9a7e64089903a8eee27d65, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.53
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 414563227335739938, guid: 01e62c898db558d4aa53f6212b362d74, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 0
   projectileRotationOffset: 0
   extraProjectileMode: 0
   maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
   fullChargeProjectileCountMultiplier: 1
   fullChargeProjectileInterval: 0
   fullChargePreparationTime: 0

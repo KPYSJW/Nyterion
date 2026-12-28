@@ -12,6 +12,14 @@ using UnityEngine.Serialization;
 
 namespace Nytherion.Data.ScriptableObjects.Weapons
 {
+    [System.Serializable]
+    public struct WeaponTierVisual
+    {
+        public Rarity rarity;
+        public Sprite weaponSprite;
+        public Sprite icon;
+    }
+
     [CreateAssetMenu(fileName = "NewWeaponData", menuName = "Data/Item/Weapon")]
 
     
@@ -43,11 +51,14 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public float cooldown;
         public WeaponType weaponType;
 
+        [Tooltip("제외된 무기는 상점, 가챠, 장착, 디버그 지급 및 저장 데이터 복원에서 제외합니다.")]
+        public bool isDisabled;
+
         /// <summary>
-        /// 근거리 무기 구현이 다시 활성화될 때까지 런타임 등장 후보에서 제외합니다.
+        /// 제외된 무기와 근거리 무기 구현이 다시 활성화될 때까지 런타임 등장 후보에서 제외합니다.
         /// 에셋과 저장 ID는 유지해 기존 참조가 손상되지 않도록 합니다.
         /// </summary>
-        public bool IsRuntimeAvailable => weaponType != WeaponType.Melee;
+        public bool IsRuntimeAvailable => !isDisabled && weaponType != WeaponType.Melee;
 
         [Header("Visual Settings")]
         public Sprite weaponSprite;
@@ -55,6 +66,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public Sprite[] rarityWeaponSprites;
         [Tooltip("등급별 아이콘입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 아이콘을 사용합니다.")]
         public Sprite[] rarityIcons;
+        [Tooltip("등급별 무기 스프라이트와 아이콘입니다. 해당 등급 항목이 있으면 등급 적용 시 외형과 아이콘을 교체합니다.")]
+        public WeaponTierVisual[] tierVisuals;
         public Vector3 firePointOffset;
         [Tooltip("무기 이미지의 자체 회전 오프셋 (기본 이미지가 45도 상단을 향하면 -45)")]
         public float spriteRotationOffset = 0f;
@@ -90,6 +103,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Header("발사 효과음")]
         [Tooltip("실제 발사 시 재생할 짧은 2D 효과음입니다.")]
         public AudioClip fireSound;
+        [Tooltip("다중 발사 효과음 후보입니다. 2개 이상 지정하면 직전 재생 음을 제외하고 무작위로 선택합니다. 비어 있으면 fireSound를 사용합니다.")]
+        public AudioClip[] fireSoundVariants;
         [Range(0f, 1f), Tooltip("사용자 효과음 볼륨에 곱할 무기별 음량입니다.")]
         public float fireSoundVolume = 0.65f;
 
@@ -180,6 +195,24 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             isStatsCached = true;
         }
 
+        public bool TryGetTierVisual(Rarity targetRarity, out WeaponTierVisual visual)
+        {
+            if (tierVisuals != null)
+            {
+                for (int i = 0; i < tierVisuals.Length; i++)
+                {
+                    if (tierVisuals[i].rarity == targetRarity)
+                    {
+                        visual = tierVisuals[i];
+                        return true;
+                    }
+                }
+            }
+
+            visual = default;
+            return false;
+        }
+
         public override void ApplyRarityStats(Rarity targetRarity)
         {
             base.ApplyRarityStats(targetRarity);
@@ -228,11 +261,19 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             damage = originalDamage * damageMultiplier;
             cooldown = originalCooldown * cooldownMultiplier;
 
+            Sprite resolvedWeaponSprite = GetRaritySprite(rarityWeaponSprites, targetRarity, originalWeaponSprite);
+            Sprite resolvedIcon = GetRaritySprite(rarityIcons, targetRarity, originalIcon);
+            if (TryGetTierVisual(targetRarity, out WeaponTierVisual tierVisual))
+            {
+                if (tierVisual.weaponSprite != null) resolvedWeaponSprite = tierVisual.weaponSprite;
+                if (tierVisual.icon != null) resolvedIcon = tierVisual.icon;
+            }
+
+            weaponSprite = resolvedWeaponSprite;
+            icon = resolvedIcon;
+
             int rawPrice = UnityEngine.Random.Range(minPrice, maxPrice + 1);
             baseValue = Mathf.RoundToInt(rawPrice / 10f) * 10;
-
-            weaponSprite = GetRaritySprite(rarityWeaponSprites, targetRarity, originalWeaponSprite);
-            icon = GetRaritySprite(rarityIcons, targetRarity, originalIcon);
         }
 
         private static Sprite GetRaritySprite(Sprite[] sprites, Rarity targetRarity, Sprite fallback)

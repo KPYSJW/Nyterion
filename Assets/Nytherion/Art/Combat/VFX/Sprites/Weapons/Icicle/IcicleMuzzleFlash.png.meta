@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: 477aadf7697a7a148badb97aff3a74f8
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1258298405
+    second: IcicleMuzzleFlash_0
+  - first:
+      213: 2087001755
+    second: IcicleMuzzleFlash_1
+  - first:
+      213: 1184895661
+    second: IcicleMuzzleFlash_2
+  - first:
+      213: 2026414673
+    second: IcicleMuzzleFlash_3
+  - first:
+      213: -1823110776158712115
+    second: IcicleMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: IcicleMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +120,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f43bb4cd828e0740b8cc514e96b8ae8
+      spriteID: 1bdc3db85cf7458da14919d56c6e684b
       internalID: 1258298405
       vertices: []
       indices: 
@@ -121,18 +139,18 @@ TextureImporter:
       name: IcicleMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 48
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b36a8a461b38d44e907e820be44756e
+      spriteID: 32adf537473a48508987eb2d2506600f
       internalID: 2087001755
       vertices: []
       indices: 
@@ -142,18 +160,18 @@ TextureImporter:
       name: IcicleMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8809c283a756364fb0cc9f2efb23386
+      spriteID: cad97bef4c7147d689a9641c1f406fb3
       internalID: 1184895661
       vertices: []
       indices: 
@@ -163,19 +181,61 @@ TextureImporter:
       name: IcicleMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 144
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d8ce7f8affea534bb41c77f4dfa0c01
+      spriteID: 003aaeaf2bbe4ffa8a261173b08f1be0
       internalID: 2026414673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IcicleMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef2d8c10689a449b9966311ed13542dd
+      internalID: -1823110776158712115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IcicleMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef0e1dabe8945a98eac03c92dbf603e
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: ffa901a8562d4aa59ae0b44ee0ef8b28
     internalID: 0
     vertices: []
     indices: 
@@ -195,6 +255,8 @@ TextureImporter:
       IcicleMuzzleFlash_1: 2087001755
       IcicleMuzzleFlash_2: 1184895661
       IcicleMuzzleFlash_3: 2026414673
+      IcicleMuzzleFlash_4: -1823110776158712115
+      IcicleMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

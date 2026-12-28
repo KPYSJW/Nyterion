@@ -10,6 +10,7 @@ using Nytherion.UI.Components;
 using System.Collections.Generic;
 using Nytherion.GamePlay.Relics;
 using Nytherion.Data.ScriptableObjects.Items;
+using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Core.Enums;
 
 namespace Nytherion.UI.Shop
@@ -34,6 +35,8 @@ namespace Nytherion.UI.Shop
         private ShopUI shopUI;
         private string currentShopName;
         private RarityLightEffect rarityLightEffect;
+        private RectTransform iconBoundsRect;
+        private const float IconBoundsPaddingCompensation = 16f;
         public bool IsRevealConcealed { get; private set; }
         public Image RevealIconImage => iconImage;
 
@@ -138,6 +141,7 @@ namespace Nytherion.UI.Shop
                 else
                 {
                     ResetVisual();
+                    ApplyIconLayout();
                 }
             }
             else
@@ -145,6 +149,50 @@ namespace Nytherion.UI.Shop
                 ClearRarityEffect();
                 gameObject.SetActive(false);
             }
+        }
+
+        public void RefreshIconLayout()
+        {
+            if (iconImage == null || !iconImage.enabled || iconImage.sprite == null) return;
+            iconImage.GetComponent<PixelPerfectItemIcon>()?.Refresh();
+        }
+
+        private void ApplyIconLayout()
+        {
+            if (iconImage == null || iconImage.sprite == null || CurrentItem == null || CurrentItem.item == null) return;
+
+            RectTransform boundsRect = EnsureIconBoundsRect();
+            if (boundsRect == null) return;
+
+            WeaponData weaponData = CurrentItem.item as WeaponData;
+            PixelPerfectItemIcon.Apply(
+                iconImage,
+                boundsRect,
+                weaponData != null ? weaponData.inventoryIconScale : 1f,
+                weaponData != null,
+                weaponData != null ? weaponData.inventoryIconSizeMultiplier : 1f);
+        }
+
+        private RectTransform EnsureIconBoundsRect()
+        {
+            if (iconBoundsRect != null) return iconBoundsRect;
+            if (iconImage == null || iconImage.transform.parent == null) return null;
+
+            RectTransform sourceRect = iconImage.rectTransform;
+            GameObject boundsObject = new GameObject("IconBounds", typeof(RectTransform));
+            boundsObject.layer = iconImage.gameObject.layer;
+
+            iconBoundsRect = boundsObject.GetComponent<RectTransform>();
+            iconBoundsRect.SetParent(sourceRect.parent, false);
+            iconBoundsRect.SetAsFirstSibling();
+            iconBoundsRect.anchorMin = sourceRect.anchorMin;
+            iconBoundsRect.anchorMax = sourceRect.anchorMax;
+            iconBoundsRect.pivot = sourceRect.pivot;
+            iconBoundsRect.anchoredPosition = sourceRect.anchoredPosition;
+            iconBoundsRect.sizeDelta = sourceRect.sizeDelta + new Vector2(IconBoundsPaddingCompensation, IconBoundsPaddingCompensation);
+            iconBoundsRect.localRotation = sourceRect.localRotation;
+            iconBoundsRect.localScale = sourceRect.localScale;
+            return iconBoundsRect;
         }
 
         private void PlayRarityEffect(Rarity rarity)
@@ -210,6 +258,7 @@ namespace Nytherion.UI.Shop
                 else
                 {
                     ResetVisual();
+                    ApplyIconLayout();
                 }
             }
         }

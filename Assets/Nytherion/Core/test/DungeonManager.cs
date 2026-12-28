@@ -2,6 +2,7 @@ using Nytherion.Core.Data;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Dungeon;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.UI.Components;
 using Nytherion.UI.HUD;
 using Nytherion.UI.Map;
 using System.Collections;
@@ -78,6 +79,8 @@ namespace Nytherion.GamePlay.Dungeon
         public bool IsBossStage => _stageManager?.CurrentStage?.isBossStage ?? true;
         public bool IsDungeonReady { get; private set; }
         public bool GenerationFailed { get; private set; }
+        public string LoadingStatus { get; private set; } = string.Empty;
+        public float LoadingProgress { get; private set; }
         private bool isGenerating;
         private bool isBossIntroPlaying = false;
         private BossHealthBarUI bossHealthBar;
@@ -124,6 +127,9 @@ namespace Nytherion.GamePlay.Dungeon
             {
                 this.portalTilemapInstance = portalTilemapObj.GetComponent<Tilemap>();
                 this.portalTilemap = this.portalTilemapInstance;
+                this.portalCollider = this.portalTilemapInstance != null
+                    ? this.portalTilemapInstance.GetComponent<TilemapCollider2D>()
+                    : null;
             }
         }
         public void SetCurrentMapSaveData(DungeonMapSaveData mapData)
@@ -257,19 +263,77 @@ namespace Nytherion.GamePlay.Dungeon
             BeginDungeonGeneration();
         }
 
+        public void SetLoadingStatus(string status, float? progress = null)
+        {
+            LoadingStatus = status ?? string.Empty;
+            if (progress.HasValue)
+            {
+                LoadingProgress = Mathf.Clamp01(progress.Value);
+            }
+            if (!string.IsNullOrEmpty(LoadingStatus))
+            {
+                if (progress.HasValue)
+                    LoadingScreenView.Current?.SetStatus(LoadingStatus, LoadingProgress);
+                else
+                    LoadingScreenView.Current?.SetStatus(LoadingStatus);
+            }
+            else if (progress.HasValue)
+            {
+                LoadingScreenView.Current?.SetProgress(LoadingProgress);
+            }
+        }
+
+        public void MarkGenerationFailed(string reason)
+        {
+            isGenerating = false;
+            IsDungeonReady = false;
+            GenerationFailed = true;
+            if (!string.IsNullOrEmpty(reason))
+            {
+                Debug.LogError($"[DungeonManager] {reason}");
+            }
+        }
+
+        public bool AreGameComponentsReady()
+        {
+            if (!IsDungeonReady || playerObject == null) return false;
+
+            if (playerObject.TryGetComponent<PlayerManager>(out var playerManager) && !playerManager.IsInitialized)
+                return false;
+
+            if (playerObject.TryGetComponent<Characters.Player.PlayerController>(out var playerController) && !playerController.IsInitialized)
+                return false;
+
+            if (_objectPoolManager != null && !_objectPoolManager.IsInitialized)
+                return false;
+
+            if (_worldmapController != null && _minimapGenerator != null &&
+                _minimapGenerator.isActiveAndEnabled && !_minimapGenerator.IsInitialized)
+                return false;
+
+            return true;
+        }
+
+        public void SyncScenePresentationAfterSpawn()
+        {
+            Physics2D.SyncTransforms();
+            _minimapGenerator?.RefreshImmediate();
+        }
+
         private void BeginDungeonGeneration()
         {
             IsDungeonReady = false;
             GenerationFailed = false;
+            LoadingProgress = 0.28f;
+            SetLoadingStatus("던전 데이터 불러오는 중", 0.28f);
             if (!RefreshDungeonDataFromStage())
             {
-                GenerationFailed = true;
+                MarkGenerationFailed("현재 스테이지의 던전 데이터를 찾지 못했습니다.");
                 return;
             }
             if (roomFirstDungeonGenerator == null)
             {
-                GenerationFailed = true;
-                Debug.LogError("[DungeonManager] Dungeon generator is missing.");
+                MarkGenerationFailed("Dungeon generator is missing.");
                 return;
             }
             isGenerating = true;
@@ -569,7 +633,10 @@ namespace Nytherion.GamePlay.Dungeon
         private void SpawnPlayerAtStart(RoomFirstDungeonGenerator.Room startRoom)
         {
             if (playerObject == null || startRoom == null)
+            {
+                MarkGenerationFailed("플레이어 오브젝트 또는 시작 방이 준비되지 않았습니다.");
                 return;
+            }
 
             // Cleared exit rooms have no enemies to trigger another death callback after loading.
             RoomFirstDungeonGenerator.Room clearedExitRoom = AllDungeonRooms?.FirstOrDefault(
@@ -577,19 +644,56 @@ namespace Nytherion.GamePlay.Dungeon
             if (clearedExitRoom != null)
                 SpawnBossRoomRewards(clearedExitRoom);
 
+            Vector2 spawnPosition;
             DungeonMapSaveData mapData = _saveLoadManager?.CurrentSaveData?.dungeonMapData;
             if (mapData != null && mapData.hasCheckpoint)
             {
-                playerObject.transform.position = new Vector2(mapData.lastSafeX, mapData.lastSafeY);
+                spawnPosition = new Vector2(mapData.lastSafeX, mapData.lastSafeY);
                 // Living bosses are not serialized; an unfinished encounter must spawn its boss again.
                 hasBossSpawned = IsBossStage && clearedExitRoom != null;
             }
             else
             {
-                playerObject.transform.position = startRoom.center;
+                spawnPosition = startRoom.center;
             }
+
+            playerObject.transform.position = new Vector3(spawnPosition.x, spawnPosition.y, 0f);
+            if (playerObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
+            {
+                rb.position = spawnPosition;
+                rb.velocity = Vector2.zero;
+            }
+            Physics2D.SyncTransforms();
+
+            SynchronizeInitialPlayerRoom(startRoom);
+            _minimapGenerator?.RefreshImmediate();
+
             isGenerating = false;
             IsDungeonReady = true;
+        }
+
+        private void SynchronizeInitialPlayerRoom(RoomFirstDungeonGenerator.Room fallbackRoom)
+        {
+            RoomFirstDungeonGenerator.Room initialRoom = FindCurrentPlayerRoom() ?? fallbackRoom;
+            if (initialRoom == null) return;
+
+            bool isSafeInitialRoom = IsRoomCleared(initialRoom) ||
+                (initialRoom.crystalDefense != null && !initialRoom.crystalDefense.HasStarted);
+
+            if (isSafeInitialRoom)
+            {
+                previousPlayerRoom = null;
+                currentPlayerRoom = initialRoom;
+                currentPlayerRoom.visited = true;
+                UnlockPortals();
+                PlayerEnteredRoom?.Invoke(currentPlayerRoom, null);
+            }
+            else
+            {
+                // 미클리어 전투/보스 방은 로딩 화면이 해제된 뒤 안전하게 입장 연출과 전투가 시작되도록 둔다.
+                previousPlayerRoom = null;
+                currentPlayerRoom = null;
+            }
         }
 
         private void HandleEnemyDeath(EnemyBase deadEnemy)

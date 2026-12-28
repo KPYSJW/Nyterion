@@ -81,8 +81,8 @@ namespace Nytherion.GamePlay.Combat
             PlayFireSound();
 
             lastAttackTime = Time.time;
-            if (firePoint != null && weaponData.fireEffectPrefab != null)
-                WeaponVFXHelper.PlayFireEffect(weaponData.fireEffectPrefab, firePoint.position, firePoint.rotation, firePoint);
+            if (firePoint != null)
+                WeaponVFXHelper.PlayFireEffect(GetFireEffectPrefab(), firePoint.position, firePoint.rotation, firePoint);
             nextEffectIndex = (nextEffectIndex + 1) % attackEffects.Length;
             float radius = Mathf.Max(0.01f, weaponData.range) * EffectSizeMultiplier * prefab.RadiusMultiplier * chargeRangeMultiplier;
             SpriteRenderer ownerRenderer = owner != null ? owner.GetComponentInChildren<SpriteRenderer>() : null;

@@ -754,6 +754,11 @@ namespace Nytherion.UI.Components
             float backgroundWidth = preferredSize.x + NameBackgroundHorizontalPadding;
             float backgroundHeight = preferredSize.y + NameBackgroundVerticalPadding;
 
+            if (nameRect.rect.width > 0f)
+            {
+                backgroundWidth = Mathf.Min(backgroundWidth, nameRect.rect.width + NameBackgroundHorizontalPadding);
+            }
+
             if (parentRect != null)
             {
                 if (parentRect.rect.width > 0f)

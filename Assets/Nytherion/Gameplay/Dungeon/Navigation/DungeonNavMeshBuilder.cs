@@ -27,10 +27,10 @@ public class DungeonNavMeshBuilder : MonoBehaviour
         
     }
 
-    public IEnumerator RebuildNavMeshCoroutine()
+    public IEnumerator RebuildNavMeshCoroutine(System.Action<float> onProgress = null)
     {
         BeginDungeonBuild();
-        if(navMeshSurface==null)
+        if (navMeshSurface == null)
         {
             buildingDungeon = false;
             Debug.LogError("[DungeonNavMeshBuilder] NavMeshSurface reference is missing.");
@@ -44,11 +44,36 @@ public class DungeonNavMeshBuilder : MonoBehaviour
                 yield return new WaitForFixedUpdate();
             else
                 yield return null;
-            yield return new WaitForEndOfFrame();
             Physics2D.SyncTransforms();
-            BuildNavMeshes();
+
+            List<NavMeshSurface> surfaces = GetActiveSurfaces();
+            int total = surfaces.Count;
+            for (int i = 0; i < total; i++)
+            {
+                NavMeshSurface surface = surfaces[i];
+                if (surface == null || !surface.isActiveAndEnabled) continue;
+
+                // Spread source collection across frames so loading animation stays responsive.
+                yield return null;
+                surface.hideEditorLogs = true;
+                activeOperation = surface.BuildNavMeshAsync();
+                activeData = surface.navMeshData;
+                if (activeOperation != null)
+                {
+                    yield return activeOperation;
+                }
+                activeOperation = null;
+                activeData = null;
+
+                onProgress?.Invoke((i + 1f) / total);
+            }
         }
-        finally { buildingDungeon = false; }
+        finally
+        {
+            activeOperation = null;
+            activeData = null;
+            buildingDungeon = false;
+        }
     }
 
     public void RebuildNow()

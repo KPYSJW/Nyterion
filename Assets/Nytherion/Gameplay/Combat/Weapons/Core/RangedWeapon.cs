@@ -42,7 +42,6 @@ namespace Nytherion.GamePlay.Combat
         private int nextProjectileAnimationIndex;
         private int[] circleSpawnPointIndices;
         private int initializationVersion;
-        private bool isFiringGenericChargedAttack;
 
         private struct CircleProjectileSpawn
         {
@@ -98,7 +97,7 @@ namespace Nytherion.GamePlay.Combat
             
             GameObject projectile;
             bool useChargedProjectile = weaponData != null && weaponData.chargedProjectilePrefab != null &&
-                (isFiringGenericChargedAttack || chargePercent > 0f);
+                (IsFiringGenericChargedAttack || chargePercent > 0f);
             GameObject projectilePrefab = useChargedProjectile ? weaponData.chargedProjectilePrefab : currentProjectilePrefab;
             if (projectilePrefab != null)
             {
@@ -232,7 +231,7 @@ namespace Nytherion.GamePlay.Combat
             Vector2? aimPoint = null)
         {
             // 충전 시작 직후 놓은 공격도 지연 발사에서 전용 투사체 선택을 유지합니다.
-            if (isFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
+            if (IsFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
                 chargePercent = Mathf.Max(float.Epsilon, chargePercent);
             if (ShouldPlayFireAnimation())
             {
@@ -534,27 +533,7 @@ namespace Nytherion.GamePlay.Combat
         }
 
         protected virtual void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent) { }
-        public override void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
-        {
-            bool previousState = isFiringGenericChargedAttack;
-            isFiringGenericChargedAttack = true;
-            try
-            {
-                base.AttackWithGenericCharge(direction, targetPosition, chargePercent);
-            }
-            finally
-            {
-                isFiringGenericChargedAttack = previousState;
-            }
-        }
 
-        protected virtual GameObject GetFireEffectPrefab()
-        {
-            if (weaponData == null) return null;
-            // 공용 차징 공격도 전용 발사 프리팹을 사용하며 일반 공격은 기존 연출을 유지합니다.
-            return isFiringGenericChargedAttack && weaponData.chargedFireEffectPrefab != null
-                ? weaponData.chargedFireEffectPrefab : weaponData.fireEffectPrefab;
-        }
         protected virtual bool ShouldSpawnFireEffect() => true;
         protected virtual bool ShouldPlayFireAnimation() => true;
     }

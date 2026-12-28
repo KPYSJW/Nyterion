@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4a9b7574badcc844bddd8c41032c2b0, type: 3}
+  m_Name: Sunfall
+  m_EditorClassIdentifier: 
+  uniqueID: 3e2b4d41-36c2-4134-92df-43a681d724d3
+  itemName_KR: "\uD669\uD63C"
+  itemName_EN: Sunfall
+  icon: {fileID: 21300000, guid: 77a5d2dd663f0554184112f0ba565bac, type: 3}
+  description_KR: "\uC804\uBC29 \uBD80\uCC44\uAF34 \uBC94\uC704\uC5D0 \uAC15\uB82C\uD55C
+    \uC0B0\uD0C4\uC744 \uD37C\uBD80\uC5B4 \uBC94\uC704 \uB0B4 \uBAA8\uB4E0 \uC801\uC5D0\uAC8C
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4. \uB4F1\uAE09\uC774 \uC624\uB97C\uC218\uB85D
+    \uD53C\uD574\uB7C9\uACFC \uACF5\uACA9 \uBC94\uC704\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  description_EN: Blasts a wide cone of golden buckshot in front of you. Higher rarities
+    increase damage and blast range.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1.15
+  inventoryIconScale: 1.1
+  inventoryIconSizeMultiplier: 1
+  damage: 18
+  range: 1.2
+  cooldown: 0.9
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: a44a32628cbb3314c9b5a5084cbaef68, type: 3}
+  tierVisuals: []
+  firePointOffset: {x: 0.625, y: 0.03125, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: -0.35, y: -0.05, z: 0}
+  visualScale: 0.45
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 54921829039632751, guid: 769368b407b42da43954e249177a6c3e, type: 3}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: a8360f33f5145a34cbaf20741efa70b4, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.65
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 0
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1.35
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 6940139150626132485, guid: bfb8f0bfde1b3444aab5ef07b5f6ea6e, type: 3}
+  weaponPrefab: {fileID: 5353439542602144173, guid: b1c8d60be2926764f9b6da63b2321dc2, type: 3}
+  isArchivable: 0
+  coneHalfAngle: 28
+  closeRangeRadius: 0.45
+  blastVisualLength: 2.78
+  hitEffectOffsetRadius: 0.15
+  obstructionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  tierConfigs:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: a44a32628cbb3314c9b5a5084cbaef68, type: 3}
+    icon: {fileID: 21300000, guid: 77a5d2dd663f0554184112f0ba565bac, type: 3}
+    firePointOffset: {x: 0.625, y: 0.03125, z: 0}
+    rangeMultiplier: 1
+    coneAngleMultiplier: 1
+    fireEffectPrefab: {fileID: 54921829039632751, guid: 769368b407b42da43954e249177a6c3e, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: cae90eb0656664a438b2fc510059f594, type: 3}
+    icon: {fileID: 21300000, guid: 9c81feacec5b0cf4ea239d8881b5ff92, type: 3}
+    firePointOffset: {x: 0.75, y: 0.03125, z: 0}
+    rangeMultiplier: 1.2
+    coneAngleMultiplier: 1.04
+    fireEffectPrefab: {fileID: 702890141264262123, guid: ded8d81303bd1a741b9d960f5d1573cb, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 00bab43a878950542b3b9536cfa6ac7b, type: 3}
+    icon: {fileID: 21300000, guid: f66e413a3d2746248920b404c14cb099, type: 3}
+    firePointOffset: {x: 0.875, y: 0.03125, z: 0}
+    rangeMultiplier: 1.45
+    coneAngleMultiplier: 1.08
+    fireEffectPrefab: {fileID: 2435319514569894728, guid: f8c6c1028b24b3e4ba23492c6f1ed494, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: b88d4daa15bcf0e46a27f8e192aaa02f, type: 3}
+    icon: {fileID: 21300000, guid: a5ba7f13abbc6da4b901fd1d1f182cd6, type: 3}
+    firePointOffset: {x: 0.875, y: 0.03125, z: 0}
+    rangeMultiplier: 1.7
+    coneAngleMultiplier: 1.14
+    fireEffectPrefab: {fileID: 2398363091781144891, guid: c429de9ed5de8454e934a774fdc5179c, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: c82be9a5f9ce8d3409304f5b928645ef, type: 3}
+    icon: {fileID: 21300000, guid: bcfb32447aeaa4449af3c9ab387daccf, type: 3}
+    firePointOffset: {x: 0.875, y: 0.03125, z: 0}
+    rangeMultiplier: 2
+    coneAngleMultiplier: 1.2
+    fireEffectPrefab: {fileID: 6588268388612193005, guid: 464767fd64ea7c6448b92f923fe09178, type: 3}

@@ -50,13 +50,15 @@ namespace Nytherion.GamePlay.Combat.Weapons
             int relicExtraCount = isRelicActive && chargePercent > 0f ? Mathf.RoundToInt(chargePercent * 5f) : 0;
             int totalCount = 1 + extra + relicExtraCount;
 
+            // 연사 도중 차징 상태가 해제되어도 같은 발사 연출을 유지합니다.
+            GameObject fireEffect = GetFireEffectPrefab();
             if (totalCount > 1)
             {
-                StartCoroutine(FireForestThornBurstRoutine(direction, totalCount, chargePercent));
+                StartCoroutine(FireForestThornBurstRoutine(direction, totalCount, chargePercent, fireEffect));
             }
             else
             {
-                FireSingleChargedProjectile(direction, chargePercent);
+                FireSingleChargedProjectile(direction, chargePercent, fireEffect);
             }
 
             // 연사 탄환별이 아니라 공격 묶음당 한 번 알리고, 차징 피해 배율도 함께 전달합니다.
@@ -74,12 +76,12 @@ namespace Nytherion.GamePlay.Combat.Weapons
             // transform.localScale = originalScale;
         }
 
-        private IEnumerator FireForestThornBurstRoutine(Vector2 direction, int totalCount, float chargePercent)
+        private IEnumerator FireForestThornBurstRoutine(Vector2 direction, int totalCount, float chargePercent, GameObject fireEffect)
         {
             WaitForSeconds wait = new WaitForSeconds(burstInterval);
             for (int i = 0; i < totalCount; i++)
             {
-                FireSingleChargedProjectile(direction, chargePercent);
+                FireSingleChargedProjectile(direction, chargePercent, fireEffect);
                 if (i < totalCount - 1)
                 {
                     yield return wait;
@@ -87,25 +89,11 @@ namespace Nytherion.GamePlay.Combat.Weapons
             }
         }
 
-        protected override bool ShouldSpawnFireEffect()
+        private void FireSingleChargedProjectile(Vector2 direction, float chargePercent, GameObject fireEffect)
         {
-            // 공통 공격 묶음 대신 실제 화살 생성 시점마다 발사 연출을 재생합니다.
-            return false;
-        }
-
-        protected override void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent)
-        {
-            base.ConfigureSpawnedProjectile(projectile, direction, chargePercent);
-            if (firePoint == null || weaponData == null || weaponData.fireEffectPrefab == null) return;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            WeaponVFXHelper.PlayFireEffect(weaponData.fireEffectPrefab, firePoint.position,
-                Quaternion.AngleAxis(angle, Vector3.forward), firePoint);
-        }
-
-        private void FireSingleChargedProjectile(Vector2 direction, float chargePercent)
-        {
-            // 투사체 생성
             GameObject projObj = SpawnProj(direction, default, chargePercent);
+            if (projObj != null && firePoint != null)
+                WeaponVFXHelper.PlayFireEffect(fireEffect, firePoint.position, firePoint.rotation, firePoint);
 
             float recoilStrength = IsChargingEnabled()
                 ? Mathf.Lerp(0.7f, 1.3f, chargePercent)

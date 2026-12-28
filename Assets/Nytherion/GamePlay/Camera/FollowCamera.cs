@@ -250,11 +250,15 @@ namespace Nytherion.GamePlay
         }*/
 
         /// <summary>
-        /// 포탈 이동 시 카메라를 즉시 플레이어 위치로 이동시킵니다.
+        /// 포탈 이동 및 로딩 완료 시 카메라를 즉시 플레이어 위치로 이동시킵니다.
         /// </summary>
         public void TeleportToPlayer()
         {
-            if (target == null) return;
+            if (target == null)
+            {
+                TryFindPlayerController();
+                if (target == null) return;
+            }
 
             Vector3 newPosition = new Vector3(
                 target.position.x + offset.x,
@@ -262,10 +266,7 @@ namespace Nytherion.GamePlay
                 offset.z
             );
 
-            // 경계 제한 적용
-            newPosition.x = Mathf.Clamp(newPosition.x, minBounds.x, maxBounds.x);
-            newPosition.y = Mathf.Clamp(newPosition.y, minBounds.y, maxBounds.y);
-
+            velocity = Vector3.zero;
             transform.position = newPosition;
 
             if (debugLogging)

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using Nytherion.UI.Components;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Nytherion.Data.ScriptableObjects.Shop;
 using Nytherion.Core.Managers;
@@ -35,6 +36,9 @@ namespace Nytherion.UI.Controllers
 
         private ShopData currentShopData;
         private const float SELL_PRICE_RATIO = 0.7f;
+        private const float RerollInputCooldown = 0.3f;
+        private const float RevealSkipGuardDuration = 0.35f;
+        private const float PostRevealRerollGuardDuration = 0.45f;
         private InventoryDataManager inventoryDataManager;
         private CurrencyDataManager currencyDataManager;
         private EventManager eventManager;
@@ -50,6 +54,9 @@ namespace Nytherion.UI.Controllers
         private TextMeshProUGUI purchaseFeedbackText;
         private float purchaseFeedbackUntil;
         private bool isRevealing;
+        private bool skipRevealRequested;
+        private float revealSkipAllowedTime;
+        private float nextRerollAllowedTime;
         private Coroutine revealRoutine;
         private GameObject revealOverlay;
         private Material revealFlashMaterial;
@@ -636,9 +643,14 @@ namespace Nytherion.UI.Controllers
             }
         }
 
+        private bool CanRerollNow()
+        {
+            return !isRevealing && Time.unscaledTime >= nextRerollAllowedTime;
+        }
+
         private void HandleReroll()
         {
-            if (isRevealing) return;
+            if (!CanRerollNow()) return;
             ShopManager shopMgr = GetShopManager();
             
             if (shopMgr == null || currentShopData == null) return;
@@ -651,6 +663,7 @@ namespace Nytherion.UI.Controllers
 
             if (success)
             {
+                nextRerollAllowedTime = Time.unscaledTime + RerollInputCooldown;
                 RefreshShopUI();
                 BeginReveal();
             }
@@ -658,7 +671,7 @@ namespace Nytherion.UI.Controllers
 
         private void HandleAdvancedReroll()
         {
-            if (isRevealing) return;
+            if (!CanRerollNow()) return;
             ShopManager shopMgr = GetShopManager();
 
             if (shopMgr == null || currentShopData == null) return;
@@ -670,6 +683,7 @@ namespace Nytherion.UI.Controllers
 
             if (success)
             {
+                nextRerollAllowedTime = Time.unscaledTime + RerollInputCooldown;
                 RefreshShopUI();
                 BeginReveal();
             }
@@ -693,7 +707,15 @@ namespace Nytherion.UI.Controllers
             revealFlashMaterial = new Material(flashShader) { hideFlags = HideFlags.DontSave };
             revealFlashMaterial.SetFloat("_FlashAmount", 1f);
             isRevealing = true;
+            skipRevealRequested = false;
+            revealSkipAllowedTime = Time.unscaledTime + RevealSkipGuardDuration;
             revealRoutine = StartCoroutine(RevealRoutine());
+        }
+
+        private void TrySkipReveal()
+        {
+            if (!isRevealing || Time.unscaledTime < revealSkipAllowedTime) return;
+            skipRevealRequested = true;
         }
 
         private IEnumerator RevealRoutine()
@@ -710,6 +732,20 @@ namespace Nytherion.UI.Controllers
             dimmer.rectTransform.sizeDelta = Vector2.zero;
             dimmer.color = Color.clear;
             dimmer.raycastTarget = true;
+            EventTrigger skipTrigger = dimmer.gameObject.AddComponent<EventTrigger>();
+            EventTrigger.Entry pointerDownEntry = new EventTrigger.Entry
+            {
+                eventID = EventTriggerType.PointerDown
+            };
+            pointerDownEntry.callback.AddListener(data =>
+            {
+                if (data is PointerEventData pointerEventData &&
+                    pointerEventData.button == PointerEventData.InputButton.Left)
+                {
+                    TrySkipReveal();
+                }
+            });
+            skipTrigger.triggers.Add(pointerDownEntry);
             Canvas.ForceUpdateCanvases();
 
             var covers = new List<Image>();
@@ -735,6 +771,7 @@ namespace Nytherion.UI.Controllers
                 Image sourceIcon = slot.RevealIconImage;
                 if (sourceIcon != null && sourceIcon.enabled && sourceIcon.sprite != null)
                 {
+                    slot.RefreshIconLayout();
                     sourceIcon.rectTransform.GetWorldCorners(corners);
                     Vector2 iconMin = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[0]);
                     Vector2 iconMax = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[2]);
@@ -756,7 +793,7 @@ namespace Nytherion.UI.Controllers
             const float fadeDuration = 0.42f;
             const float burstStart = chargeDuration + peakHoldDuration;
             float elapsed = 0f;
-            while (elapsed < burstStart + burstDuration)
+            while (elapsed < burstStart + burstDuration && !skipRevealRequested)
             {
                 float charge = Mathf.Clamp01(elapsed / chargeDuration);
                 float burstTime = elapsed - burstStart;
@@ -784,6 +821,7 @@ namespace Nytherion.UI.Controllers
             }
             revealRoutine = null;
             CancelReveal();
+            nextRerollAllowedTime = Mathf.Max(nextRerollAllowedTime, Time.unscaledTime + PostRevealRerollGuardDuration);
             RefreshShopUI();
         }
 
@@ -900,6 +938,8 @@ namespace Nytherion.UI.Controllers
             revealOverlay = null;
             if (revealFlashMaterial != null) Destroy(revealFlashMaterial);
             revealFlashMaterial = null;
+            skipRevealRequested = false;
+            revealSkipAllowedTime = 0f;
             isRevealing = false;
         }
 

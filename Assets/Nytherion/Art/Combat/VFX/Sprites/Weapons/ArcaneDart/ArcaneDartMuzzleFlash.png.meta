@@ -1,7 +1,19 @@
 fileFormatVersion: 2
 guid: d512115b632c03146815677000523f0f
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -123184889
+    second: ArcaneDartMuzzleFlash_0
+  - first:
+      213: 207269834
+    second: ArcaneDartMuzzleFlash_1
+  - first:
+      213: 792961469
+    second: ArcaneDartMuzzleFlash_2
+  - first:
+      213: -607379766
+    second: ArcaneDartMuzzleFlash_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +58,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +97,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +114,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3057a32f199920044961e9d452f1f04c
+      spriteID: 7b8d60ea3d9d4c8babed2517cdcfea69
       internalID: -123184889
       vertices: []
       indices: 
@@ -121,18 +133,18 @@ TextureImporter:
       name: ArcaneDartMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 419ae7dddceecb14cbd1b0fcf3ef014e
+      spriteID: e58d6e7bf47c4151b5d3b32c3c67e4e3
       internalID: 207269834
       vertices: []
       indices: 
@@ -142,18 +154,18 @@ TextureImporter:
       name: ArcaneDartMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c9d75177818a6846a79d37a57f662d7
+      spriteID: 22dd8386a11942c98001ee57e060ee7e
       internalID: 792961469
       vertices: []
       indices: 
@@ -163,40 +175,19 @@ TextureImporter:
       name: ArcaneDartMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa56513d391731947a5b1fde85239191
+      spriteID: a3908ca6e16c454eb0b4f659b9b29633
       internalID: -607379766
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ArcaneDartMuzzleFlash_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0ad27fee575d0544a192fd7167f37d4
-      internalID: 1707442717
       vertices: []
       indices: 
       edges: []
@@ -204,7 +195,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: ff30871108614ba99981c2ed9f121ed0
     internalID: 0
     vertices: []
     indices: 
@@ -216,7 +207,6 @@ TextureImporter:
       ArcaneDartMuzzleFlash_1: 207269834
       ArcaneDartMuzzleFlash_2: 792961469
       ArcaneDartMuzzleFlash_3: -607379766
-      ArcaneDartMuzzleFlash_4: 1707442717
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

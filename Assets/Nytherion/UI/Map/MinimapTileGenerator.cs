@@ -52,6 +52,7 @@ namespace Nytherion.UI.Map
         private Vector2Int mapOffset; // 텍스처의 (0,0)에 해당하는 월드 타일 좌표
         private int mapWidth, mapHeight; // 텍스처의 전체 너비와 높이
         private bool isInitialized = false;
+        public bool IsInitialized => isInitialized;
 
         // 포탈 목적지 판별에 사용하는 방별 바닥 데이터
         private Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> roomFloorData;
@@ -116,10 +117,15 @@ namespace Nytherion.UI.Map
 
         private void LateUpdate()
         {
+            RefreshImmediate();
+        }
+
+        public void RefreshImmediate()
+        {
             UpdateStageLabel();
             if (!isInitialized || _dungeonManager == null || _dungeonManager.playerObject == null) return;
 
-            // 플레이어와 적 아이콘의 위치를 매 프레임 업데이트합니다.
+            // 플레이어와 적 아이콘의 위치를 업데이트합니다.
             UpdateViewPosition();
             UpdateDynamicIconsPosition();
         }

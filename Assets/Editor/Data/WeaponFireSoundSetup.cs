@@ -17,13 +17,13 @@ namespace Nytherion.Editor
         public const string AudioFolder = "Assets/Nytherion/Audio/Weapons/";
         public const string DataFolder = "Assets/Nytherion/Data/ScriptableObjects/Weapons/";
         public static readonly string[] Names = {
-            "Afterglow", "ArcaneDart", "Blazeshade", "Capricious", "EvilEye", "ForestThorn",
+            "Afterglow", "ArcaneDart", "Blazeshade", "EvilEye", "ForestThorn",
             "Frenzy", "Isolation", "Icicle", "CrimsonLotus", "Obliteration", "Pyrofall",
             "Ignition", "Radiance", "ShamanStaff", "SpiritsGuidance", "Stormbringer",
             "Corrosion"
         };
         private static readonly float[] Volumes = {
-            0.64f, 0.48f, 0.62f, 0.6f, 0.64f, 0.48f, 0.4f, 0.65f, 0.58f,
+            0.64f, 0.48f, 0.62f, 0.64f, 0.48f, 0.4f, 0.65f, 0.58f,
             0.53f, 0.6f, 0.62f, 0.5f, 0.6f, 0.6f, 0.55f, 0.58f, 0.57f
         };
 

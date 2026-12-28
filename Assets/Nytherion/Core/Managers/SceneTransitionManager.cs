@@ -32,6 +32,7 @@ namespace Nytherion.Core.Managers
         public bool IsTransitioning { get; private set; }
         private CanvasGroup fadeCanvasGroup;
         private bool dungeonWaitSucceeded;
+        private DungeonManager resolvedDungeon;
 
         protected override void Awake()
         {
@@ -129,22 +130,30 @@ namespace Nytherion.Core.Managers
             if (isGameScene)
             {
                 yield return ShowLoadingScreen();
-                LoadingScreenView.Current?.SetStatus("게임 불러오는 중");
+                LoadingScreenView.Current?.SetStatus("게임 씬 불러오는 중", 0.05f);
                 yield return FadeWithDuration(0f, 0.15f);
             }
-            yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            while (loadOp != null && !loadOp.isDone)
+            {
+                if (isGameScene)
+                {
+                    float sceneProgress = Mathf.Clamp01(loadOp.progress / 0.9f);
+                    LoadingScreenView.Current?.SetProgress(Mathf.Lerp(0.05f, 0.25f, sceneProgress));
+                }
+                yield return null;
+            }
             // Activation precedes Start/IStartable, which launches dungeon generation.
             yield return null;
             if (isGameScene)
             {
-                LoadingScreenView.Current?.SetStatus("던전 준비 중");
-                yield return WaitForDungeon(null);
+                yield return WaitForGameSceneReady(null);
                 if (!dungeonWaitSucceeded)
                 {
                     yield return RecoverToTitle();
                     yield break;
                 }
-                yield return FinishLoading(loadingStarted);
+                yield return FinishLoading(loadingStarted, resolvedDungeon);
             }
             else
             {
@@ -158,18 +167,18 @@ namespace Nytherion.Core.Managers
             yield return FadeWithDuration(1f, fadeOutDuration);
             yield return ShowLoadingScreen();
             float loadingStarted = Time.realtimeSinceStartup;
-            LoadingScreenView.Current?.SetStatus("던전 준비 중");
+            LoadingScreenView.Current?.SetStatus("던전 데이터 불러오는 중", 0.15f);
             yield return FadeWithDuration(0f, 0.15f);
             // Render the loading canvas before expensive generation starts.
             yield return null;
             beginGeneration();
-            yield return WaitForDungeon(dungeon);
+            yield return WaitForGameSceneReady(dungeon);
             if (!dungeonWaitSucceeded)
             {
                 yield return RecoverToTitle();
                 yield break;
             }
-            yield return FinishLoading(loadingStarted);
+            yield return FinishLoading(loadingStarted, resolvedDungeon);
         }
 
         private IEnumerator ShowLoadingScreen()
@@ -185,37 +194,61 @@ namespace Nytherion.Core.Managers
             yield return null;
         }
 
-        private IEnumerator WaitForDungeon(DungeonManager dungeon)
+        private IEnumerator WaitForGameSceneReady(DungeonManager dungeon)
         {
             dungeonWaitSucceeded = false;
+            resolvedDungeon = dungeon;
             float deadline = Time.realtimeSinceStartup + Mathf.Max(1f, dungeonReadyTimeout);
             while (Time.realtimeSinceStartup < deadline)
             {
-                if (dungeon == null) dungeon = FindObjectOfType<DungeonManager>();
-                if (dungeon != null)
+                if (resolvedDungeon == null) resolvedDungeon = FindObjectOfType<DungeonManager>();
+                if (resolvedDungeon != null)
                 {
-                    if (dungeon.GenerationFailed) break;
-                    if (dungeon.IsDungeonReady)
+                    if (resolvedDungeon.GenerationFailed) break;
+                    if (!resolvedDungeon.IsDungeonReady)
                     {
-                        dungeonWaitSucceeded = true;
-                        yield break;
+                        if (!string.IsNullOrEmpty(resolvedDungeon.LoadingStatus))
+                            LoadingScreenView.Current?.SetStatus(resolvedDungeon.LoadingStatus, resolvedDungeon.LoadingProgress);
+                    }
+                    else
+                    {
+                        LoadingScreenView.Current?.SetStatus("플레이어 및 화면 준비 중", 0.92f);
+                        if (resolvedDungeon.AreGameComponentsReady())
+                        {
+                            dungeonWaitSucceeded = true;
+                            yield break;
+                        }
                     }
                 }
                 yield return null;
             }
-            Debug.LogError("[SceneTransition] Dungeon preparation failed or timed out; returning to Title.");
+            Debug.LogError("[SceneTransition] Game scene or dungeon preparation failed or timed out; returning to Title.");
         }
 
-        private IEnumerator FinishLoading(float loadingStarted)
+        private IEnumerator FinishLoading(float loadingStarted, DungeonManager dungeon)
         {
+            LoadingScreenView.Current?.SetStatus("전투 이펙트 준비 중", 0.96f);
             yield return EnemyDeathDissolve.Prewarm();
+            LoadingScreenView.Current?.SetStatus("화면 마무리 중", 1f);
+            SyncFinalPresentation(dungeon);
             while (Time.realtimeSinceStartup - loadingStarted < minimumLoadingDuration) yield return null;
             yield return FadeWithDuration(1f, 0.15f);
             yield return CloseLoadingScreen();
-            Physics2D.SyncTransforms();
-            FindObjectOfType<FollowCamera>()?.TeleportToPlayer();
+            SyncFinalPresentation(dungeon);
             yield return null;
+            yield return new WaitForEndOfFrame();
             yield return FadeWithDuration(0f, fadeInDuration);
+        }
+
+        private static void SyncFinalPresentation(DungeonManager dungeon)
+        {
+            if (dungeon != null)
+                dungeon.SyncScenePresentationAfterSpawn();
+            else
+                Physics2D.SyncTransforms();
+
+            FindObjectOfType<FollowCamera>()?.TeleportToPlayer();
+            Canvas.ForceUpdateCanvases();
         }
 
         private IEnumerator CloseLoadingScreen()

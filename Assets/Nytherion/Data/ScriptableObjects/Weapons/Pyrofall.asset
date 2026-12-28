@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: e3ac61f7-4ea6-4f8a-899d-dbd571bf77f7
   itemName_KR: "\uB099\uD654"
   itemName_EN: Pyrofall
-  icon: {fileID: 21300000, guid: e0ce9508c41057443b89c40dc913b8b7, type: 3}
+  icon: {fileID: 21300000, guid: 8a5eddd311e9853428cdeb098da81d1f, type: 3}
   description_KR: "\uC870\uC900 \uC9C0\uC810\uC5D0 \uD654\uC5FC\uAD6C\uB97C \uB5A8\uC5B4\uB728\uB824
     \uBC94\uC704 \uD53C\uD574."
   description_EN: Drops a fireball at the aimed position for area damage.
@@ -35,7 +35,23 @@ MonoBehaviour:
   range: 1
   cooldown: 1.35
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: a5d0d919b0744094e95c958ffafbf648, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 320c65357c88eae498b2f6271024e34d, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 320c65357c88eae498b2f6271024e34d, type: 3}
+    icon: {fileID: 21300000, guid: 8a5eddd311e9853428cdeb098da81d1f, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: df8d195b71c3ecc42aa59d384a92d49b, type: 3}
+    icon: {fileID: 21300000, guid: 3819e23096a23664bb20d89614f692de, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 6adca6b94d95d6644a1ffee9e1691cc1, type: 3}
+    icon: {fileID: 21300000, guid: 2a33139b66eea2e4895c2022b0f22ee9, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 6ff41f270373e6347a672406d69332a2, type: 3}
+    icon: {fileID: 21300000, guid: bdce12a280c9bf74a94b259d180761fa, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: ec4dd5f18f086e743a5975fb6f1c0fc3, type: 3}
+    icon: {fileID: 21300000, guid: 0cc0263750acf97439ec0acb92e050c4, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 55
   visualPositionOffset: {x: -0.15, y: 0.2, z: 0}
@@ -45,18 +61,22 @@ MonoBehaviour:
   useStaffRecoil: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 6645847367225884104, guid: e38d1c173379d7a45a0c18d595f65aeb, type: 3}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: 26b239a2e4ed4a04a4abea31366e7f48, type: 3}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: 2efb887ffc3d4e30b44f7045065e5f8b, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: a8360f33f5145a34cbaf20741efa70b4, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.62
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 781400000000000001, guid: f542c384fb734d7cbcf64ce48598d5b0, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 12
   projectileRotationOffset: 0
   extraProjectileMode: 0
   maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
   fullChargeProjectileCountMultiplier: 1
   fullChargeProjectileInterval: 0
   fullChargePreparationTime: 0

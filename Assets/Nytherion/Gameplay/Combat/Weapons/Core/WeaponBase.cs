@@ -34,6 +34,7 @@ namespace Nytherion.GamePlay.Combat
 
         public float damageMultiplier = 1.0f;
         private float genericChargeDamageMultiplier = 1.0f;
+        protected bool IsFiringGenericChargedAttack { get; private set; }
 
         // 무기별 충전 배율이 바뀌어도 분신의 피해 비율은 유지합니다.
         internal float CloneDamageRatio { get; set; } = 1f;
@@ -56,6 +57,7 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] protected Animator animator;
         private WeaponCrossbowRecoil staffRecoil;
         private WeaponFireAudio fireAudio;
+        private int lastFireSoundVariantIndex = -1;
 
         protected virtual void Awake()
         {
@@ -76,7 +78,53 @@ namespace Nytherion.GamePlay.Combat
 
         protected virtual AudioClip GetFireSound()
         {
-            return weaponData != null ? weaponData.fireSound : null;
+            if (weaponData == null) return null;
+
+            AudioClip[] variants = weaponData.fireSoundVariants;
+            if (variants != null && variants.Length > 0)
+            {
+                int validCount = 0;
+                int singleValidIndex = -1;
+                for (int i = 0; i < variants.Length; i++)
+                {
+                    if (variants[i] != null)
+                    {
+                        validCount++;
+                        singleValidIndex = i;
+                    }
+                }
+
+                if (validCount == 1)
+                {
+                    lastFireSoundVariantIndex = singleValidIndex;
+                    return variants[singleValidIndex];
+                }
+
+                if (validCount > 1)
+                {
+                    int pick = Random.Range(0, validCount);
+                    if (lastFireSoundVariantIndex >= 0 && lastFireSoundVariantIndex < variants.Length && variants[lastFireSoundVariantIndex] != null)
+                    {
+                        // 직전 재생 클립을 제외한 후보 중에서 무작위 선택합니다.
+                        pick = Random.Range(0, validCount - 1);
+                    }
+
+                    int seen = 0;
+                    for (int i = 0; i < variants.Length; i++)
+                    {
+                        if (variants[i] == null) continue;
+                        if (validCount > 1 && i == lastFireSoundVariantIndex) continue;
+                        if (seen == pick)
+                        {
+                            lastFireSoundVariantIndex = i;
+                            return variants[i];
+                        }
+                        seen++;
+                    }
+                }
+            }
+
+            return weaponData.fireSound;
         }
 
         protected void PlayFireSound()
@@ -107,6 +155,7 @@ namespace Nytherion.GamePlay.Combat
         public virtual void Initialize(WeaponData data)
         {
             weaponData = data;
+            lastFireSoundVariantIndex = -1;
             lastAttackTime = -EffectiveCooldown;
             genericChargeDamageMultiplier = 1f;
             ConfigureStaffRecoil(data);
@@ -183,7 +232,25 @@ namespace Nytherion.GamePlay.Combat
         public virtual void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
         {
             genericChargeDamageMultiplier = Mathf.Lerp(1f, 2f, Mathf.Clamp01(chargePercent));
-            Attack(direction, targetPosition);
+            // 범위 공격과 지팡이도 충전량이 0인 차징 시작 프레임을 일반 클릭과 구분합니다.
+            bool previousState = IsFiringGenericChargedAttack;
+            IsFiringGenericChargedAttack = true;
+            try
+            {
+                Attack(direction, targetPosition);
+            }
+            finally
+            {
+                IsFiringGenericChargedAttack = previousState;
+            }
+        }
+
+        protected virtual GameObject GetFireEffectPrefab()
+        {
+            if (weaponData == null) return null;
+            // 공용 차징 공격도 전용 발사 프리팹을 사용하며 일반 공격은 기존 연출을 유지합니다.
+            return IsFiringGenericChargedAttack && weaponData.chargedFireEffectPrefab != null
+                ? weaponData.chargedFireEffectPrefab : weaponData.fireEffectPrefab;
         }
 
         public void ResetGenericChargeMultiplier()
