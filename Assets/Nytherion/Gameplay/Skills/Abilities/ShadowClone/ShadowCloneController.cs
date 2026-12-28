@@ -22,6 +22,7 @@ namespace Nytherion.GamePlay.Skills
         private PlayerCombat playerCombat;     // 본체(플레이어)의 전투 컴포넌트
         private Animator playerAnimator;       // 본체의 애니메이터
         private SpriteRenderer playerSprite;   // 본체의 스프라이트
+        private PlayerEightDirectionSprite playerEightDirectionSprite; // 본체의 8방향 표시
         private WeaponBase cloneWeapon;        // 분신이 현재 장착 중인 복제된 무기
         private float currentDamageRatio; // 시전 시 전달받은 본체 대비 데미지 비율
 
@@ -97,6 +98,7 @@ namespace Nytherion.GamePlay.Skills
             {
                 playerAnimator = playerCombat.GetComponentInChildren<Animator>();
                 playerSprite = playerCombat.GetComponentInChildren<SpriteRenderer>();
+                playerEightDirectionSprite = playerCombat.GetComponent<PlayerEightDirectionSprite>();
 
                 if (playerAnimator != null && cloneAnimator != null)
                 {
@@ -195,6 +197,16 @@ namespace Nytherion.GamePlay.Skills
                     cloneSprite.flipX = playerSprite.flipX;
                 }
             }
+        }
+
+        private void LateUpdate()
+        {
+            // 상자 캐릭터는 Animator가 아니라 스프라이트를 직접 바꾸므로 최종 스프라이트를 복사합니다.
+            if (playerEightDirectionSprite == null || !playerEightDirectionSprite.IsActive ||
+                playerSprite == null || cloneSprite == null) return;
+
+            cloneSprite.sprite = playerSprite.sprite;
+            cloneSprite.flipX = playerSprite.flipX;
         }
 
         /// <summary>

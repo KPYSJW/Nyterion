@@ -25,6 +25,16 @@ namespace Nytherion.GamePlay.Characters.Player
         [Tooltip("이펙트 재생 속도입니다. 0.5는 기존의 절반 속도이며 대쉬 이동에는 영향을 주지 않습니다.")]
         [SerializeField, Range(0.1f, 2f)] private float sheetPlaybackSpeed = 0.5f;
 
+        [Header("상자 캐릭터용 대쉬 시트")]
+        [Tooltip("PlayerEightDirectionSprite의 상자 캐릭터가 켜져 있을 때 위의 시트 대신 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashFrames;
+        [SerializeField] private Sprite[] boxDashUpFrames;
+        [SerializeField] private Sprite[] boxDashDownFrames;
+        [Tooltip("6방향일 때 위 대쉬에 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashUpDiagonalFrames;
+        [Tooltip("6방향일 때 아래 대쉬에 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashDownDiagonalFrames;
+
         private SpriteRenderer sheetRenderer;
         private Sprite[] activeSheetFrames;
         private Vector3 sheetPosition;
@@ -116,15 +126,28 @@ namespace Nytherion.GamePlay.Characters.Player
             float thicknessScale = Mathf.Max(0.01f, sourceRenderer.bounds.size.y) * 32f / 34f;
             float travelScale = Mathf.Max(0.01f, distance) * 32f / 82f;
 
+            bool useBoxSheets = TryGetComponent(out PlayerEightDirectionSprite eightDirectionSprite) &&
+                eightDirectionSprite.IsActive && boxDashFrames != null && boxDashFrames.Length > 0;
+            Sprite[] sideFrames = useBoxSheets ? boxDashFrames : dashFrames;
+            Sprite[] upFrames = useBoxSheets ? boxDashUpFrames : dashUpFrames;
+            Sprite[] downFrames = useBoxSheets ? boxDashDownFrames : dashDownFrames;
+            if (useBoxSheets && eightDirectionSprite.UsesSixDirections)
+            {
+                if (boxDashUpDiagonalFrames != null && boxDashUpDiagonalFrames.Length > 0)
+                    upFrames = boxDashUpDiagonalFrames;
+                if (boxDashDownDiagonalFrames != null && boxDashDownDiagonalFrames.Length > 0)
+                    downFrames = boxDashDownDiagonalFrames;
+            }
+
             bool isVertical = Mathf.Abs(dashDirection.y) > Mathf.Abs(dashDirection.x);
-            bool useUpSheet = isVertical && dashDirection.y > 0f && dashUpFrames != null && dashUpFrames.Length > 0;
-            bool useDownSheet = isVertical && dashDirection.y < 0f && dashDownFrames != null && dashDownFrames.Length > 0;
+            bool useUpSheet = isVertical && dashDirection.y > 0f && upFrames != null && upFrames.Length > 0;
+            bool useDownSheet = isVertical && dashDirection.y < 0f && downFrames != null && downFrames.Length > 0;
 
             sheetPosition = sourceRenderer.bounds.center;
 
             if (useUpSheet)
             {
-                activeSheetFrames = dashUpFrames;
+                activeSheetFrames = upFrames;
                 sheetRotation = Quaternion.Euler(0f, 0f, angleDeg - 90f);
                 sheetScale = new Vector3(thicknessScale, travelScale, 1f);
                 sheetRenderer.flipX = sourceRenderer.flipX;
@@ -132,7 +155,7 @@ namespace Nytherion.GamePlay.Characters.Player
             }
             else if (useDownSheet)
             {
-                activeSheetFrames = dashDownFrames;
+                activeSheetFrames = downFrames;
                 sheetRotation = Quaternion.Euler(0f, 0f, angleDeg + 90f);
                 sheetScale = new Vector3(thicknessScale, travelScale, 1f);
                 sheetRenderer.flipX = sourceRenderer.flipX;
@@ -141,7 +164,7 @@ namespace Nytherion.GamePlay.Characters.Player
             else
             {
                 // 왼쪽 진행 시 180도 회전으로 캐릭터 윤곽이 상하 반전되므로 flipY로 보정합니다.
-                activeSheetFrames = dashFrames;
+                activeSheetFrames = sideFrames;
                 sheetRotation = Quaternion.Euler(0f, 0f, angleDeg);
                 sheetScale = new Vector3(travelScale, thicknessScale, 1f);
                 sheetRenderer.flipX = false;

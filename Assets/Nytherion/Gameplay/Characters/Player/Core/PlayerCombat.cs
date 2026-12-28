@@ -83,6 +83,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private PlayerManager playerManager;
         private PlayerController playerController;
         private SpriteRenderer playerSpriteRenderer;
+        private PlayerEightDirectionSprite eightDirectionSprite;
 
         private float currentAngle = 0f;
         private bool isAttackHeld = false;
@@ -128,6 +129,7 @@ namespace Nytherion.GamePlay.Characters.Player
             playerManager = GetComponent<PlayerManager>();
             playerController = GetComponent<PlayerController>();
             playerSpriteRenderer = GetComponent<SpriteRenderer>();
+            eightDirectionSprite = GetComponent<PlayerEightDirectionSprite>();
         }
 
         private void Start()
@@ -417,6 +419,8 @@ namespace Nytherion.GamePlay.Characters.Player
             int sortingOrderOffset = currentWeapon.weaponData != null
                 ? currentWeapon.weaponData.sortingOrderOffset
                 : weaponSortingOrderOffset;
+            if (eightDirectionSprite != null)
+                sortingOrderOffset = eightDirectionSprite.ResolveWeaponSortingOffset(currentWeapon, sortingOrderOffset);
             int targetBaseOrder = playerSpriteRenderer.sortingOrder + sortingOrderOffset;
             for (int i = 0; i < weaponRenderers.Length; i++)
             {
