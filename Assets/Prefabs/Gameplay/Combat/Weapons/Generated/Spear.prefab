@@ -884,6 +884,12 @@ MonoBehaviour:
   handOffset: {x: 0, y: -2}
   recoverTime: 0.1
   hasSecondBlade: 0
+  lockedStepIndex: 4
+  lockedStepSpeed: 0.4
+  lockedStepSize: 1.1
+  lockedStepSizePerLevel: 0.05
+  lockedStepDamageBonus: 0.6
+  lockedStepDamagePerLevel: 0.4
   swingSounds:
   - clips:
     - {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}

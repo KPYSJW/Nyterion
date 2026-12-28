@@ -21,6 +21,9 @@ namespace Nytherion.GamePlay.Combat
     {
         private const float PixelsPerUnit = 32f;
         private const float TickTime = 1f / 30f;
+        private const string ConstantSpinRelicId = "BrokenFan";
+        private const float SpinLingerTime = 0.05f;
+        private const string LockedStepRelicId = "SpearSash";
 
         [Serializable]
         public struct Pose
@@ -113,6 +116,42 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("대시가 시작된 뒤 대시 공격을 낼 수 있는 시간(초)")]
         [SerializeField, Min(0f)] private float dashAttackWindow = 0.35f;
 
+        [Header("붉은 창끈 유물")]
+        [Tooltip("유물을 장착한 동안 콤보 대신 반복할 동작의 번호입니다. 0이 첫 번째이고, -1이면 이 무기에는 유물이 적용되지 않습니다.")]
+        [SerializeField, Min(-1)] private int lockedStepIndex = -1;
+        [Tooltip("반복하는 동작의 공격 속도 배율입니다. 0.7이면 30% 느려집니다. 대시 공격에는 적용하지 않습니다.")]
+        [SerializeField, Range(0.1f, 1f)] private float lockedStepSpeed = 0.7f;
+        [Tooltip("반복하는 동작의 범위 배율입니다. 1.1이면 이펙트와 피해 판정의 길이와 폭이 10% 커집니다. 대시 공격에는 적용하지 않습니다.")]
+        [SerializeField, Min(0.1f)] private float lockedStepSize = 1.1f;
+        [Tooltip("유물 레벨이 3, 5, 7이 될 때마다 범위 배율에 더하는 값입니다. 0.05면 5%씩 커집니다.")]
+        [SerializeField, Min(0f)] private float lockedStepSizePerLevel = 0.05f;
+        [Tooltip("반복하는 동작의 피해 비율에 더하는 값입니다. 0.6이면 공격력의 60%만큼 늘어납니다.")]
+        [SerializeField, Min(0f)] private float lockedStepDamageBonus = 0.6f;
+        [Tooltip("유물 레벨이 2, 4, 6이 될 때마다 피해 비율에 더하는 값입니다. 0.4면 공격력의 40%씩 늘어납니다.")]
+        [SerializeField, Min(0f)] private float lockedStepDamagePerLevel = 0.4f;
+
+        [Header("선풍기 유물")]
+        [Tooltip("유물을 장착하고 공격을 누르고 있거나 연타하는 동안 반복하는 회전입니다. 비워 두면 이 무기에는 유물이 적용되지 않습니다. 자세의 수가 타격 주기를 정합니다.")]
+        [SerializeField] private Step constantSpinStep;
+        [Tooltip("마지막으로 공격을 누른 뒤 이 시간 안에 다시 누르면 회전이 끊기지 않습니다.")]
+        [SerializeField, Range(0f, 1f)] private float constantSpinReleaseTime = 0.3f;
+        [Tooltip("유물 레벨이 1 오를 때마다 타격당 피해 비율에 더하는 값입니다. 0.05면 공격력의 5%씩 늘어납니다.")]
+        [SerializeField, Min(0f)] private float constantSpinDamagePerLevel = 0.05f;
+        [Tooltip("1초에 도는 바퀴 수입니다. 보이는 속도만 바뀌고 타격 횟수는 그대로입니다. 너무 빠르면 무기가 여러 개로 겹쳐 보입니다.")]
+        [SerializeField, Range(0.5f, 8f)] private float constantSpinTurnsPerSecond = 4f;
+        [Tooltip("계속 도는 이펙트가 1초에 넘기는 그림 수입니다. 공격 속도가 빨라지면 함께 빨라집니다.")]
+        [SerializeField, Range(10f, 120f)] private float constantSpinEffectFps = 50f;
+        [Tooltip("계속 도는 이펙트의 불투명도")]
+        [SerializeField, Range(0f, 1f)] private float constantSpinEffectAlpha = 0.75f;
+        [Tooltip("켜면 도는 동안 무기 그림을 숨기고 이펙트만 보여 줍니다.")]
+        [SerializeField] private bool constantSpinHidesWeapon = true;
+        [Tooltip("켜면 계속 도는 이펙트를 캐릭터 뒤에 그려 캐릭터가 가려지지 않게 합니다.")]
+        [SerializeField] private bool constantSpinEffectBehindOwner = false;
+        [Tooltip("계속 도는 동안의 휘두르기 소리 배율")]
+        [SerializeField, Range(0f, 1f)] private float constantSpinVolume = 0.4f;
+        [Tooltip("계속 도는 동안의 타격 이펙트 크기")]
+        [SerializeField, Min(0.1f)] private float constantSpinHitEffectScale = 0.7f;
+
         [Header("자세")]
         [SerializeField] private Pose idlePose;
         [Tooltip("몸 중심에서 손까지의 위치(픽셀)")]
@@ -166,6 +205,13 @@ namespace Nytherion.GamePlay.Combat
         private Sprite[] effectFrames;
         private Vector2 effectOffset;
         private float effectTime;
+        private bool effectLoops;
+        private float spinCarryTime;
+        private float spinAngle;
+        private float spinLinger;
+        private float constantSpinBonus;
+        private float lockedStepBonus;
+        private float bladeWorldAngle;
 
         // 분신이 복제한 무기는 이미지가 꺼져 있으므로 피해만 주고 그림과 소리는 내지 않습니다.
         private bool IsVisible => weaponRenderer != null && weaponRenderer.enabled;
@@ -182,6 +228,29 @@ namespace Nytherion.GamePlay.Combat
             stepStartPose = idlePose;
             recoverElapsed = recoverTime;
         }
+
+        /// <summary>선풍기 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int ConstantSpinLevel => HasPoses(constantSpinStep) && playerManager != null && playerManager.playerRelicManager != null
+            ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(ConstantSpinRelicId) : 0;
+
+        /// <summary>붉은 창끈 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int LockedStepLevel => lockedStepIndex >= 0 && lockedStepIndex < comboSteps.Length &&
+            HasPoses(comboSteps[lockedStepIndex]) && playerManager != null && playerManager.playerRelicManager != null
+            ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(LockedStepRelicId) : 0;
+
+        private bool IsConstantSpinning => currentStep != null && currentStep == constantSpinStep;
+
+        // 한 주기가 끝나고 다음 주기가 시작되기 전의 한 프레임에도 회전을 멈추지 않습니다.
+        private bool IsSpinShown => IsConstantSpinning || spinLinger > 0f;
+
+        // 분신의 무기는 버튼 상태를 받지 않으므로 시작한 주기를 끝까지 돕니다.
+        private bool KeepsSpinning => !IsVisible || IsAttackHeld || Time.time - LastAttackPressTime < constantSpinReleaseTime;
+
+        public override bool WantsAutoAttack => currentStep == null && weaponData != null && IsVisible &&
+            KeepsSpinning && ConstantSpinLevel > 0;
+
+        // 선풍기 유물을 장착한 동안에는 마나 차저의 차징 공격을 쓸 수 없습니다.
+        public override bool SupportsGenericCharging => ConstantSpinLevel <= 0;
 
         public override bool CanAttack()
         {
@@ -202,6 +271,24 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
 
+            if (ConstantSpinLevel > 0)
+            {
+                BeginStep(constantSpinStep, direction);
+                return;
+            }
+
+            int lockedStepLevel = LockedStepLevel;
+            if (lockedStepLevel > 0)
+            {
+                nextStepIndex = 0;
+                BeginStep(comboSteps[lockedStepIndex], direction);
+                pace *= lockedStepSpeed;
+                // 짝수 레벨에는 피해가, 3레벨부터 홀수 레벨에는 범위가 오릅니다.
+                sizeAtStart *= lockedStepSize + lockedStepSizePerLevel * ((lockedStepLevel - 1) / 2);
+                lockedStepBonus = lockedStepDamageBonus + lockedStepDamagePerLevel * (lockedStepLevel / 2);
+                return;
+            }
+
             if (Time.time - lastStepEndTime > comboResetTime) nextStepIndex = 0;
             nextStepIndex %= comboSteps.Length;
             Step step = comboSteps[nextStepIndex];
@@ -209,11 +296,17 @@ namespace Nytherion.GamePlay.Combat
             BeginStep(step, direction);
         }
 
+        public override void AutoAttack(Vector2 direction, Vector3 targetPosition)
+        {
+            if (WantsAutoAttack) BeginStep(constantSpinStep, direction);
+        }
+
         public override void AttackEnd() { }
 
         private bool CanDashAttack()
         {
-            return playerController != null && HasPoses(dashStep) &&
+            // 선풍기 유물을 장착한 동안에는 대시 공격 대신 회전만 합니다.
+            return ConstantSpinLevel <= 0 && playerController != null && HasPoses(dashStep) &&
                 playerController.LastDashTime > usedDashTime &&
                 (playerController.IsDashing || Time.time - playerController.LastDashTime <= dashAttackWindow);
         }
@@ -225,6 +318,7 @@ namespace Nytherion.GamePlay.Combat
             if (!HasPoses(step)) return;
             if (direction.sqrMagnitude < 0.0001f) direction = Vector2.right;
 
+            bool wasSpinning = IsSpinShown;
             lastAttackTime = Time.time;
             currentStep = step;
             stepTime = 0f;
@@ -232,7 +326,10 @@ namespace Nytherion.GamePlay.Combat
             hitWindowCue = -1;
             hitTargets.Clear();
             stepStartPose = shownPose;
-            effectFrames = null;
+            bool constantSpin = step == constantSpinStep;
+            spinLinger = 0f;
+            // 이어서 도는 동안에는 이펙트를 끊지 않습니다.
+            if (!constantSpin || !effectLoops) effectFrames = null;
 
             // 휘두르는 도중에 능력치나 조준이 바뀌어도 시작할 때의 값으로 끝까지 진행합니다.
             pace = Mathf.Clamp(referenceCooldown / Mathf.Max(0.02f, EffectiveCooldown), 0.5f, maxPace);
@@ -240,6 +337,22 @@ namespace Nytherion.GamePlay.Combat
             sizeAtStart = GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
             swingAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             swingMirror = direction.x < 0f ? -1f : 1f;
+            if (constantSpin)
+            {
+                constantSpinBonus = constantSpinDamagePerLevel * Mathf.Max(0, ConstantSpinLevel - 1);
+                // 조준이 바뀌어도 회전이 튀지 않도록 월드 방향을 기준으로 돕니다.
+                swingAngle = 0f;
+                swingMirror = 1f;
+                stepTime = spinCarryTime;
+                if (!wasSpinning) spinAngle = bladeWorldAngle;
+            }
+            else if (wasSpinning)
+            {
+                // 회전 중에 유물이 꺼져도 돌던 각도에서 다음 공격으로 이어지게 합니다.
+                stepStartPose.angle = (bladeWorldAngle - swingAngle) * swingMirror;
+            }
+            spinCarryTime = 0f;
+            lockedStepBonus = 0f;
         }
 
         private float GetRaritySize()
@@ -252,7 +365,11 @@ namespace Nytherion.GamePlay.Combat
         private void LateUpdate()
         {
             if (currentStep != null) AdvanceStep(Time.deltaTime * pace);
+            else if (spinLinger > 0f) spinLinger -= Time.deltaTime;
             else recoverElapsed += Time.deltaTime;
+
+            if (IsSpinShown)
+                spinAngle = Mathf.Repeat(spinAngle - 360f * constantSpinTurnsPerSecond * Time.deltaTime, 360f);
 
             DrawWeapon();
             DrawEffect(Time.deltaTime * pace);
@@ -266,21 +383,46 @@ namespace Nytherion.GamePlay.Combat
             while (processedTick < Mathf.Min(tick, lastTick))
             {
                 processedTick++;
+                // 버튼을 놓았으면 반 바퀴 지점에서 멈춥니다. 타격 횟수가 늘지 않도록 이 지점과 주기의 끝에서만 확인합니다.
+                if (IsConstantSpinning && processedTick == currentStep.poses.Length / 2 && !KeepsSpinning)
+                {
+                    spinCarryTime = 0f;
+                    spinLinger = 0f;
+                    EndStep();
+                    return;
+                }
                 ProcessTick(processedTick);
                 if (currentStep == null) return; // 타격 이벤트로 무기가 꺼진 경우
             }
 
             if (tick > lastTick)
             {
-                shownPose = currentStep.poses[lastTick];
-                stepStartPose = shownPose;
-                currentStep = null;
-                recoverElapsed = 0f;
-                lastStepEndTime = Time.time;
+                if (IsConstantSpinning)
+                {
+                    // 남은 시간을 다음 주기로 넘겨 타격 간격을 일정하게 유지합니다.
+                    bool keepsSpinning = KeepsSpinning;
+                    float length = currentStep.poses.Length * TickTime;
+                    spinCarryTime = keepsSpinning ? Mathf.Min(stepTime - length + deltaTime, length * 0.5f) : 0f;
+                    spinLinger = keepsSpinning ? SpinLingerTime : 0f;
+                }
+                else
+                {
+                    shownPose = currentStep.poses[lastTick];
+                    spinCarryTime = 0f;
+                }
+                EndStep();
                 return;
             }
 
             stepTime += deltaTime;
+        }
+
+        private void EndStep()
+        {
+            stepStartPose = shownPose;
+            currentStep = null;
+            recoverElapsed = 0f;
+            lastStepEndTime = Time.time;
         }
 
         private void ProcessTick(int tick)
@@ -331,7 +473,7 @@ namespace Nytherion.GamePlay.Combat
                 // 앞선 타격으로 파괴되거나 꺼진 대상은 건너뜁니다.
                 if (target == null || !target.enabled || !target.gameObject.activeInHierarchy) continue;
                 if (hit.shape == HitShape.Arc && !IsInsideArc(hit, origin, target)) continue;
-                TryHit(target, origin, damageAtStart * hit.damageRatio);
+                TryHit(target, origin, damageAtStart * (hit.damageRatio + lockedStepBonus + (IsConstantSpinning ? constantSpinBonus : 0f)));
             }
             Array.Clear(overlapBuffer, 0, count);
         }
@@ -399,7 +541,7 @@ namespace Nytherion.GamePlay.Combat
 
             if (weaponData != null)
                 WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, effectPoint,
-                    direction: hitPoint - origin, fixedScale: 1f);
+                    direction: hitPoint - origin, fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : 1f);
         }
 
         private static bool IsBehindWall(Vector2 origin, Vector2 point, Collider2D target)
@@ -415,11 +557,13 @@ namespace Nytherion.GamePlay.Combat
             if (swingSounds == null || set < 0 || set >= swingSounds.Length) return;
             AudioClip[] clips = swingSounds[set].clips;
             if (clips == null || clips.Length == 0) return;
-            PlayWeaponSound(clips[UnityEngine.Random.Range(0, clips.Length)], swingSounds[set].volume);
+            float volume = swingSounds[set].volume * (IsConstantSpinning ? constantSpinVolume : 1f);
+            PlayWeaponSound(clips[UnityEngine.Random.Range(0, clips.Length)], volume);
         }
 
         private void DrawWeapon()
         {
+            if (weaponRenderer != null) weaponRenderer.forceRenderingOff = constantSpinHidesWeapon && IsSpinShown;
             if (!IsVisible)
             {
                 if (secondRenderer != null) secondRenderer.enabled = false;
@@ -429,7 +573,17 @@ namespace Nytherion.GamePlay.Combat
             // 공격 중에는 시작할 때의 방향을 유지하고, 평소에는 조준을 따라갑니다.
             float aim = swingAngle;
             float mirror = swingMirror;
-            if (currentStep != null)
+            if (IsSpinShown)
+            {
+                // 틱마다 끊어 돌리면 무기가 두 개로 겹쳐 보이므로 매 프레임 조금씩 돌립니다.
+                Pose spin = constantSpinStep.poses[0];
+                shownPose.angle = spinAngle;
+                shownPose.flip = spin.flip;
+                shownPose.reach = Mathf.MoveTowards(shownPose.reach, spin.reach, 200f * Time.deltaTime);
+                shownPose.grip = Mathf.MoveTowards(shownPose.grip, spin.grip, 200f * Time.deltaTime);
+                stepStartPose = shownPose;
+            }
+            else if (currentStep != null)
             {
                 int tick = Mathf.Clamp(processedTick, 0, currentStep.poses.Length - 1);
                 Pose from = tick > 0 ? currentStep.poses[tick - 1] : stepStartPose;
@@ -450,6 +604,7 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
 
+            bladeWorldAngle = aim + shownPose.angle * mirror;
             PlaceBlade(transform, weaponRenderer.sprite, aim, mirror,
                 shownPose.angle, shownPose.reach, shownPose.flip, shownPose.grip);
             if (hasSecondBlade) DrawSecondBlade(aim, mirror);
@@ -514,6 +669,9 @@ namespace Nytherion.GamePlay.Combat
         private void StartEffect(EffectCue cue)
         {
             if (!IsVisible) return;
+            bool keepLoop = IsConstantSpinning && effectLoops && effectFrames != null;
+            effectLoops = IsConstantSpinning;
+            if (keepLoop) return;
             effectFrames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
             effectOffset = cue.offset;
             effectTime = 0f;
@@ -522,9 +680,18 @@ namespace Nytherion.GamePlay.Combat
         private void DrawEffect(float deltaTime)
         {
             int frame = Mathf.FloorToInt(effectTime / TickTime);
+            if (effectLoops)
+            {
+                // 마지막 그림이 첫 그림으로 이어지도록 그려져 있어 그대로 되풀이합니다.
+                int length = effectFrames != null ? Mathf.Max(1, effectFrames.Length) : 1;
+                frame = Mathf.FloorToInt(effectTime * constantSpinEffectFps) % length;
+                // 회전이 멈추면 바로 끕니다.
+                if (!IsSpinShown) effectFrames = null;
+            }
             if (effectFrames == null || frame >= effectFrames.Length || !IsVisible)
             {
                 effectFrames = null;
+                effectLoops = false;
                 if (effectRenderer != null) effectRenderer.enabled = false;
                 return;
             }
@@ -532,10 +699,13 @@ namespace Nytherion.GamePlay.Combat
             if (effectRenderer == null) effectRenderer = CreateRenderer("SwingEffect");
             effectRenderer.enabled = true;
             effectRenderer.sprite = effectFrames[frame];
+            effectRenderer.color = new Color(1f, 1f, 1f, effectLoops ? constantSpinEffectAlpha : 1f);
             effectRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
             effectRenderer.sortingOrder = (ownerRenderer != null
                 ? Mathf.Max(weaponRenderer.sortingOrder, ownerRenderer.sortingOrder)
                 : weaponRenderer.sortingOrder) + 2;
+            if (effectLoops && constantSpinEffectBehindOwner && ownerRenderer != null)
+                effectRenderer.sortingOrder = ownerRenderer.sortingOrder - 1;
 
             Vector2 offset = new Vector2(effectOffset.x, effectOffset.y * swingMirror) * (sizeAtStart / PixelsPerUnit);
             Vector2 position = HandPosition + (Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * offset);
@@ -558,6 +728,10 @@ namespace Nytherion.GamePlay.Combat
         {
             currentStep = null;
             effectFrames = null;
+            effectLoops = false;
+            spinCarryTime = 0f;
+            spinLinger = 0f;
+            if (weaponRenderer != null) weaponRenderer.forceRenderingOff = false;
             hitTargets.Clear();
             shownPose = idlePose;
             stepStartPose = idlePose;

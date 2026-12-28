@@ -86,6 +86,9 @@ namespace Nytherion.GamePlay.Characters.Player
         private PlayerEightDirectionSprite eightDirectionSprite;
 
         private float currentAngle = 0f;
+        // 근접 콤보 무기에서 공격 중에 짧게 누른 입력을 기억하는 시간과, 짧게 누른 것으로 보는 충전 시간(초)입니다.
+        private const float MeleeTapBufferTime = 0.2f;
+        private const float MeleeTapMaxChargeTime = 0.15f;
         private bool isAttackHeld = false;
         private GameObject genericChargeEffect;
         private GameObject genericChargeEffectPrefab;
@@ -95,6 +98,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private bool isGenericCharging;
         private float genericChargeTime;
         private bool isGenericChargeReleased;
+        private float genericChargeReleasedAt;
         private Vector2 genericChargeDirection;
         private Vector3 genericChargeTarget;
 
@@ -162,6 +166,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private void HandleAttackDown()
         {
             isAttackHeld = true;
+            if (currentWeapon != null) currentWeapon.SetAttackHeld(true);
             if (currentWeapon != null) playerController?.NotifyCombatActivity();
             if (ShouldUseGenericCharging())
             {
@@ -176,6 +181,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private void HandleAttackUp()
         {
             isAttackHeld = false;
+            if (currentWeapon != null) currentWeapon.SetAttackHeld(false);
             if (isGenericChargePending || isGenericCharging)
             {
                 ReleaseGenericCharge();
@@ -224,6 +230,8 @@ namespace Nytherion.GamePlay.Characters.Player
 
             if (currentWeapon != null)
             {
+                currentWeapon.SetAttackHeld(isAttackHeld);
+
                 // Instantiate(..., false)에 의해 프리팹의 원래 localPosition이 유지됩니다.
                 // 만약 WeaponData에 오버라이드용 visualPositionOffset이 명시되어 있다면 그것을 덮어씁니다.
                 if (type != WeaponType.Melee)
@@ -330,6 +338,7 @@ namespace Nytherion.GamePlay.Characters.Player
                 else if (isGenericChargeReleased)
                 {
                     if (currentWeapon.CanAttack()) FireGenericCharge();
+                    else if (IsMeleeTapExpired()) CancelGenericCharge();
                 }
                 else
                 {
@@ -350,6 +359,29 @@ namespace Nytherion.GamePlay.Characters.Player
                     Attack();
                 }
             }
+
+            if (currentWeapon != null && currentWeapon.WantsAutoAttack && CanAutoAttack()) AutoAttack();
+        }
+
+        private bool CanAutoAttack()
+        {
+            return Time.timeScale > 0f && inputManager != null && inputManager.PlayerControlsEnabled &&
+                Camera.main != null &&
+                (playerManager == null || playerManager.playerHealth == null || playerManager.playerHealth.CurrentHealth > 0f);
+        }
+
+        /// <summary>연타하는 동안 클릭과 클릭 사이를 잇는 공격입니다. 소환수와 분신은 일반 공격과 같이 반응합니다.</summary>
+        private void AutoAttack()
+        {
+            currentWeapon.ResetGenericChargeMultiplier();
+            Vector2 fireDirection = FireDirection;
+            Vector2 mouseScreenPos = inputManager.MousePosition;
+            Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 0f));
+            targetWorldPos.z = 0f;
+            LastAttackDirection = fireDirection.normalized;
+            OnPlayerAttackStarted?.Invoke(fireDirection, targetWorldPos);
+            currentWeapon.AutoAttack(fireDirection, targetWorldPos);
+            OnPlayerAttack?.Invoke(fireDirection, targetWorldPos);
         }
 
         private Vector2 AimDirection => isGenericChargeReleased ? genericChargeDirection : FireDirection;
@@ -576,7 +608,15 @@ namespace Nytherion.GamePlay.Characters.Player
             genericChargeTarget.z = 0f;
             // 쿨다운 중 놓은 차징은 충전량과 조준점을 보존하고 공격 가능한 첫 프레임에 발사합니다.
             isGenericChargeReleased = true;
+            genericChargeReleasedAt = Time.time;
             if (currentWeapon.CanAttack()) FireGenericCharge();
+        }
+
+        /// <summary>연타를 멈춘 뒤에 공격이 저절로 한 번 더 나가지 않도록 오래된 짧은 입력을 버립니다. 길게 충전한 공격은 유지합니다.</summary>
+        private bool IsMeleeTapExpired()
+        {
+            return currentWeapon is ComboMeleeWeapon && genericChargeTime <= MeleeTapMaxChargeTime &&
+                   Time.time - genericChargeReleasedAt > MeleeTapBufferTime;
         }
 
         private void FireGenericCharge()
@@ -676,6 +716,7 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             aimOutline?.Hide();
             isAttackHeld = false;
+            if (currentWeapon != null) currentWeapon.SetAttackHeld(false);
             CancelGenericCharge();
             UnsubscribeAttackInput();
         }

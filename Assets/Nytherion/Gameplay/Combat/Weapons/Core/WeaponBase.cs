@@ -25,6 +25,24 @@ namespace Nytherion.GamePlay.Combat
         /// <summary>차징 무기가 공격 불가 중 들어온 누름 상태를 유지했다가 가능해지는 순간 다시 시작할지 여부입니다.</summary>
         public virtual bool AllowHeldAttackRetry => false;
 
+        /// <summary>공격 버튼을 연타하는 동안 끊지 않고 지금 이어 갈 공격이 있는지 여부입니다.</summary>
+        public virtual bool WantsAutoAttack => false;
+
+        /// <summary>연타하는 동안 클릭과 클릭 사이를 잇는 공격입니다.</summary>
+        public virtual void AutoAttack(Vector2 direction, Vector3 targetPosition) => Attack(direction, targetPosition);
+
+        /// <summary>플레이어가 공격 버튼을 누르고 있는지 여부입니다. 분신이 복제한 무기에는 전달되지 않습니다.</summary>
+        public bool IsAttackHeld { get; private set; }
+
+        /// <summary>공격 버튼을 마지막으로 누른 시각입니다.</summary>
+        protected float LastAttackPressTime { get; private set; } = float.NegativeInfinity;
+
+        public void SetAttackHeld(bool held)
+        {
+            if (held && !IsAttackHeld) LastAttackPressTime = Time.time;
+            IsAttackHeld = held;
+        }
+
         /// <summary>타겟 메이커가 활성화되면 지원 무기의 원형 공격 중심을 지정 위치로 옮깁니다.</summary>
         protected bool HasTargetMaker => playerManager != null && playerManager.playerRelicManager != null &&
             playerManager.playerRelicManager.IsRelicActive("TargetMaker");
