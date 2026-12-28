@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: BattleStaff
+  m_EditorClassIdentifier: 
+  uniqueID: 6999a02d-7fca-8cd0-1f21-0a30f1295673
+  itemName_KR: "\uBD09"
+  itemName_EN: Staff
+  icon: {fileID: 21300000, guid: a62ea31691daf3acc9dc0b555df6daf2, type: 3}
+  description_KR: "\uB113\uAC8C \uD718\uB450\uB974\uACE0 \uAE38\uAC8C \uCC0C\uB978 \uB4A4 \uD68C\uC804\uD558\uBA70 \uC8FC\uBCC0\uC758 \uC801\uC744 \uC5EC\uB7EC \uBC88 \uB54C\uB9AC\uB294 \uBD09\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uD06C\uAC8C \uD718\uB450\uB985\uB2C8\uB2E4."
+  description_EN: Wide swings and a long thrust, then a spin that hits everything around you. Attack while dashing for a huge swing.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1.7
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 14
+  range: 2.6
+  cooldown: 0.6
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: 00c2b503822823fac04a1f45c5325339, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 00c2b503822823fac04a1f45c5325339, type: 3}
+    icon: {fileID: 21300000, guid: a62ea31691daf3acc9dc0b555df6daf2, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: f05df5fc485f4a9517695f8e549363f5, type: 3}
+    icon: {fileID: 21300000, guid: 4ae625cda1f8aff183c4de5549f0786f, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 2557a1b05a741603d216652aeaa38721, type: 3}
+    icon: {fileID: 21300000, guid: 078550545ebac7bcbd4303b6fb6f7d07, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: bfed042fe256f55b4aa2d35c92d78057, type: 3}
+    icon: {fileID: 21300000, guid: 925dc757a0559e4050c2a07176538d12, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 0b75f67119f8bc3c9cd198c264e47216, type: 3}
+    icon: {fileID: 21300000, guid: b84e7e286c3e8e432d2021474d2cb2af, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: bd9cf1953c36c7a8d84f245cda0a4dbd, type: 3}
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: af1976c904c2ac7b144d40bcba11958f, type: 3}
+  weaponPrefab: {fileID: -2914722070659980993, guid: ee8ce38120dab92917f9dd8355a7bd98, type: 3}
+  isArchivable: 0

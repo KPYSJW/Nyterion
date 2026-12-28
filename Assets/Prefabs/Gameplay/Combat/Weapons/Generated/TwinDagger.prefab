@@ -1,0 +1,917 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2204877618560446080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8604274073206334278}
+  - component: {fileID: 8590790990860606378}
+  - component: {fileID: -2914722070659980993}
+  - component: {fileID: 8340302543433849024}
+  m_Layer: 0
+  m_Name: TwinDagger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8604274073206334278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204877618560446080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &8590790990860606378
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204877618560446080}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 682f4817ba55d29836eaba77ecaa4d88, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &-2914722070659980993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204877618560446080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f1742a328a52b1a4fc4f50d298bb049, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponData: {fileID: 0}
+  damageMultiplier: 1
+  animator: {fileID: 8340302543433849024}
+  comboSteps:
+  - name: "\ubca0\uae30"
+    poses:
+    - angle: 120
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    - angle: 120
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    - angle: -62
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    - angle: -62
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    - angle: -62
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    - angle: -62
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -40
+      secondReach: 4
+      secondFlip: 1
+    effects:
+    - tick: 2
+      offset: {x: 0, y: 3}
+      frames:
+      - {fileID: 31541505, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 245450888, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 35302305, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 182733817, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 44427557, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 263803865, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 35889587, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 25496019, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 187407577, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 228852801, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 1857680, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 79770100, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 229368407, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 11966962, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 251537969, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 2
+      activeTicks: 2
+      damageRatio: 0.8
+      shape: 0
+      range: 38
+      arcCenter: -15
+      arcAngle: 200
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 0
+  - name: "\ub418\ub3cc\ub824 \ubca0\uae30"
+    poses:
+    - angle: -80
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 74
+      secondReach: 4
+      secondFlip: 1
+    - angle: -80
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 74
+      secondReach: 4
+      secondFlip: 1
+    - angle: -80
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 74
+      secondReach: 4
+      secondFlip: 1
+    - angle: -80
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 74
+      secondReach: 4
+      secondFlip: 1
+    effects:
+    - tick: 0
+      offset: {x: 0, y: 3}
+      frames:
+      - {fileID: 235956932, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 170829734, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 43912110, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 165104043, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 123516737, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 22012963, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 506673, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 188909566, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 204353455, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 182847637, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 129279934, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 120594735, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 37811659, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 76031170, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 1154203, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 0
+      activeTicks: 2
+      damageRatio: 0.8
+      shape: 0
+      range: 38
+      arcCenter: 15
+      arcAngle: 200
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 0
+  - name: "\uc5f0\uc18d \ucc0c\ub974\uae30"
+    poses:
+    - angle: 0
+      reach: -8
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: -6
+      secondFlip: 1
+    - angle: 0
+      reach: -8
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: -6
+      secondFlip: 1
+    - angle: 16
+      reach: 18
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: 0
+      secondFlip: 1
+    - angle: 0
+      reach: 0
+      flip: 0
+      grip: 21
+      secondAngle: -15
+      secondReach: 18
+      secondFlip: 1
+    - angle: 5
+      reach: 18
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: 0
+      secondFlip: 1
+    - angle: 0
+      reach: 0
+      flip: 0
+      grip: 21
+      secondAngle: -6
+      secondReach: 18
+      secondFlip: 1
+    - angle: 21
+      reach: 18
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: 0
+      secondFlip: 1
+    - angle: 0
+      reach: 0
+      flip: 0
+      grip: 21
+      secondAngle: -21
+      secondReach: 18
+      secondFlip: 1
+    - angle: 0
+      reach: 0
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: 0
+      secondFlip: 1
+    - angle: 0
+      reach: 0
+      flip: 0
+      grip: 21
+      secondAngle: 0
+      secondReach: 0
+      secondFlip: 1
+    effects:
+    - tick: 2
+      offset: {x: 0, y: 1}
+      frames:
+      - {fileID: 111390234, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 255792390, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 89296419, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 69224326, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 153857635, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 225902190, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 86463618, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 127101285, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 169886230, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 263119749, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 166861872, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 184514892, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 176277362, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 16433253, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 24510469, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 160095988, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 64645068, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 147138079, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 186778009, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 147451377, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 31069436, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 222350310, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 81774179, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 39379457, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 194673592, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 217811044, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 134253661, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 2
+      activeTicks: 2
+      damageRatio: 0.5
+      shape: 1
+      range: 55
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 34
+      lineStart: -8
+    - tick: 4
+      activeTicks: 2
+      damageRatio: 0.5
+      shape: 1
+      range: 55
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 34
+      lineStart: -8
+    - tick: 6
+      activeTicks: 2
+      damageRatio: 0.5
+      shape: 1
+      range: 55
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 34
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 0
+    - tick: 3
+      set: 0
+    - tick: 5
+      set: 0
+  - name: "\ud68c\uc804 \ubca0\uae30"
+    poses:
+    - angle: 120
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -60
+      secondReach: 4
+      secondFlip: 1
+    - angle: 120
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -60
+      secondReach: 4
+      secondFlip: 1
+    - angle: 70
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 250
+      secondReach: 6
+      secondFlip: 0
+    - angle: 10
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 190
+      secondReach: 6
+      secondFlip: 0
+    - angle: -50
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 130
+      secondReach: 6
+      secondFlip: 0
+    - angle: -110
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 70
+      secondReach: 6
+      secondFlip: 0
+    - angle: -170
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 10
+      secondReach: 6
+      secondFlip: 0
+    - angle: -230
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: -50
+      secondReach: 6
+      secondFlip: 0
+    - angle: -290
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: -110
+      secondReach: 6
+      secondFlip: 0
+    - angle: -350
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: -170
+      secondReach: 6
+      secondFlip: 0
+    - angle: -350
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: -170
+      secondReach: 6
+      secondFlip: 0
+    effects:
+    - tick: 2
+      offset: {x: 0, y: 3}
+      frames:
+      - {fileID: 140921109, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 51550497, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 23423535, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 98298843, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 33595230, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 209079695, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 77572244, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 245563712, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 137313157, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 46217913, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 189562995, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 172275377, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 109298453, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 80560826, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 56459588, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 31821742, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 231501495, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 184431900, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 238231578, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 5645692, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 89123702, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 97925847, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 260380188, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 291434, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 251639214, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 100724879, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 247543191, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 3
+      activeTicks: 3
+      damageRatio: 0.7
+      shape: 0
+      range: 36
+      arcCenter: 0
+      arcAngle: 360
+      lineWidth: 16
+      lineStart: -8
+    - tick: 6
+      activeTicks: 3
+      damageRatio: 0.7
+      shape: 0
+      range: 36
+      arcCenter: 0
+      arcAngle: 360
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 1
+      set: 0
+    - tick: 4
+      set: 0
+  - name: "\ub9c8\ubb34\ub9ac"
+    poses:
+    - angle: 150
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -150
+      secondReach: 4
+      secondFlip: 1
+    - angle: 150
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -150
+      secondReach: 4
+      secondFlip: 1
+    - angle: 150
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -150
+      secondReach: 4
+      secondFlip: 1
+    - angle: 150
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -150
+      secondReach: 4
+      secondFlip: 1
+    - angle: 150
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -150
+      secondReach: 4
+      secondFlip: 1
+    - angle: -20
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 20
+      secondReach: 6
+      secondFlip: 1
+    - angle: -38
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 38
+      secondReach: 6
+      secondFlip: 1
+    - angle: -44
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 44
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    - angle: -46
+      reach: 6
+      flip: 0
+      grip: 21
+      secondAngle: 46
+      secondReach: 6
+      secondFlip: 1
+    effects:
+    - tick: 5
+      offset: {x: 0, y: 3}
+      frames:
+      - {fileID: 171959178, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 179219667, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 91433910, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 7533126, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 21105403, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 181357580, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 119743592, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 52943222, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 233495439, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 104762837, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 220246409, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 78287287, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 9514306, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 40209421, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 101679814, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 191374788, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 194390796, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 207085733, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 5
+      activeTicks: 3
+      damageRatio: 2.2
+      shape: 1
+      range: 76
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 74
+      lineStart: -16
+    sounds:
+    - tick: 3
+      set: 1
+  dashStep:
+    name: "\ub300\uc2dc \ubca0\uae30"
+    poses:
+    - angle: 160
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 200
+      secondReach: 4
+      secondFlip: 0
+    - angle: 160
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: 200
+      secondReach: 4
+      secondFlip: 0
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 20
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -20
+      secondReach: 4
+      secondFlip: 1
+    - angle: 30
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -30
+      secondReach: 4
+      secondFlip: 1
+    - angle: 30
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -30
+      secondReach: 4
+      secondFlip: 1
+    - angle: 30
+      reach: 4
+      flip: 0
+      grip: 21
+      secondAngle: -30
+      secondReach: 4
+      secondFlip: 1
+    effects:
+    - tick: 2
+      offset: {x: 0, y: 0}
+      frames:
+      - {fileID: 196345580, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 144269198, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 220112045, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 238064113, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 190415404, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 177386575, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 150934504, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 17227161, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 5779755, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 146306145, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 160233124, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 179846811, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 84336270, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 126312886, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 114801775, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    - tick: 7
+      offset: {x: 0, y: 3}
+      frames:
+      - {fileID: 135425667, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 100336799, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 150575239, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 24147305, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 73480186, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      - {fileID: 199746543, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
+      epicFrames:
+      - {fileID: 152734311, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 137954563, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 36830401, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 92081722, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 225005780, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      - {fileID: 9600948, guid: 43e6cfe63a03227c1ec7b826010ad8c7, type: 3}
+      legendaryFrames:
+      - {fileID: 4982006, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 44789961, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 259573348, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 182081339, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 232169716, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+      - {fileID: 157856173, guid: b68435ff125b521691cf8a73605a9910, type: 3}
+    hits:
+    - tick: 2
+      activeTicks: 5
+      damageRatio: 0.8
+      shape: 1
+      range: 34
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 30
+      lineStart: -30
+    - tick: 7
+      activeTicks: 2
+      damageRatio: 0.6
+      shape: 0
+      range: 46
+      arcCenter: 0
+      arcAngle: 360
+      lineWidth: 16
+      lineStart: -8
+    - tick: 9
+      activeTicks: 2
+      damageRatio: 0.6
+      shape: 0
+      range: 46
+      arcCenter: 0
+      arcAngle: 360
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 0
+      set: 1
+    - tick: 5
+      set: 1
+  comboResetTime: 0.6
+  dashAttackWindow: 0.35
+  idlePose:
+    angle: 30
+    reach: 4
+    flip: 0
+    grip: 21
+    secondAngle: -30
+    secondReach: 4
+    secondFlip: 1
+  handOffset: {x: 0, y: -2}
+  recoverTime: 0.1
+  hasSecondBlade: 1
+  swingSounds:
+  - clips:
+    - {fileID: 8300000, guid: 3124f137591a9d5b435d7820028f767b, type: 3}
+    - {fileID: 8300000, guid: f4ebcde5149876795c5068808bfd759c, type: 3}
+    - {fileID: 8300000, guid: f592261bf2c2bcea886f7838fa5f2906, type: 3}
+    - {fileID: 8300000, guid: 67b961ac11f938afb632e9a12e62af0c, type: 3}
+    - {fileID: 8300000, guid: 4aacf7373653c1dd2512130af63ecc76, type: 3}
+    volume: 0.4
+  - clips:
+    - {fileID: 8300000, guid: 0360f1f571b6b3e108d548afa084b0f9, type: 3}
+    - {fileID: 8300000, guid: 6d25aa6cfd052ff266fc1ef39d04e683, type: 3}
+    - {fileID: 8300000, guid: 347aa0c688976cafe36047c848c54dcf, type: 3}
+    - {fileID: 8300000, guid: 60fabbd46783db8d73c0c8192df570c5, type: 3}
+    - {fileID: 8300000, guid: 379999ab2ecfb29f43567c80b42863b1, type: 3}
+    volume: 0.5
+  referenceCooldown: 0.31
+  maxPace: 3
+  maxSizeMultiplier: 2
+--- !u!95 &8340302543433849024
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204877618560446080}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
