@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1198305472107613714}
   - component: {fileID: 4587837829277257698}
   - component: {fileID: 6660887421060656467}
+  - component: {fileID: 6335835303321924513}
   m_Layer: 0
   m_Name: WaningMoonProj
   m_TagString: Untagged
@@ -171,7 +172,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.55
+  m_Radius: 0.7
 --- !u!114 &4587837829277257698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,8 +206,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44d63eaf74b418b9beb4828b52cc7f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  outboundTime: 0.75
-  returnAcceleration: 45
+  outboundTime: 0.55
+  returnAcceleration: 60
   maxReturnSpeed: 24
   catchRadius: 0.4
   maxLifetime: 5
+--- !u!114 &6335835303321924513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5301615534894341398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9b6588a4b843b8a76b5a34fda6b6f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colors:
+  - serializedVersion: 2
+    rgba: 4285032549
+  - serializedVersion: 2
+    rgba: 4285032549
+  - serializedVersion: 2
+    rgba: 4282532417
+  - serializedVersion: 2
+    rgba: 4280229407
+  spacing: 0.08
+  spread: 0.36
+  backOffset: 0.25
+  lifetime: {x: 0.18, y: 0.38}
+  maxPixels: 5
+  drift: 1.6
