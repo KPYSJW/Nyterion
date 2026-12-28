@@ -25,6 +25,7 @@ namespace Nytherion.GamePlay.Combat
         private const float SpinLingerTime = 0.05f;
         private const string LockedStepRelicId = "SpearSash";
         private const string FlurryRelicId = "FlurryBracelet";
+        private const float FlurryLingerTime = 0.05f;
 
         [Serializable]
         public struct Pose
@@ -142,6 +143,8 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField, Range(0f, 1f)] private float flurryReleaseTime = 0.18f;
         [Tooltip("유물 레벨이 1 오를 때마다 타격당 피해 비율에 더하는 값입니다. 0.05면 공격력의 5%씩 늘어납니다.")]
         [SerializeField, Min(0f)] private float flurryDamagePerLevel = 0.05f;
+        [Tooltip("켜면 연속 찌르기 동안 무기 그림을 숨기고 이펙트만 보여 줍니다.")]
+        [SerializeField] private bool flurryHidesWeapon = true;
         [Tooltip("연속 찌르기의 휘두르기 소리 배율")]
         [SerializeField, Range(0f, 1f)] private float flurryVolume = 0.6f;
         [Tooltip("연속 찌르기의 타격 이펙트 크기")]
@@ -233,6 +236,7 @@ namespace Nytherion.GamePlay.Combat
         private bool isFlurrying;
         private int nextFlurryIndex;
         private float flurryCarryTime;
+        private float flurryLinger;
         private float flurryBonus;
         private readonly List<StabEffect> stabEffects = new List<StabEffect>();
 
@@ -282,6 +286,9 @@ namespace Nytherion.GamePlay.Combat
 
         // 한 주기가 끝나고 다음 주기가 시작되기 전의 한 프레임에도 회전을 멈추지 않습니다.
         private bool IsSpinShown => IsConstantSpinning || spinLinger > 0f;
+
+        // 한 묶음이 끝나고 다음 묶음이 시작되기 전의 한 프레임에도 무기를 다시 보이지 않게 합니다.
+        private bool IsFlurryShown => isFlurrying || flurryLinger > 0f;
 
         // 분신의 무기는 버튼 상태를 받지 않으므로 시작한 주기를 끝까지 돕니다.
         private bool KeepsSpinning => !IsVisible || IsAttackHeld || Time.time - LastAttackPressTime < constantSpinReleaseTime;
@@ -419,6 +426,7 @@ namespace Nytherion.GamePlay.Combat
             lockedStepBonus = 0f;
             isFlurrying = false;
             flurryCarryTime = 0f;
+            flurryLinger = 0f;
             flurryBonus = 0f;
         }
 
@@ -431,9 +439,16 @@ namespace Nytherion.GamePlay.Combat
 
         private void LateUpdate()
         {
-            if (currentStep != null) AdvanceStep(Time.deltaTime * pace);
-            else if (spinLinger > 0f) spinLinger -= Time.deltaTime;
-            else recoverElapsed += Time.deltaTime;
+            if (currentStep != null)
+            {
+                AdvanceStep(Time.deltaTime * pace);
+            }
+            else
+            {
+                if (flurryLinger > 0f) flurryLinger = Mathf.Max(0f, flurryLinger - Time.deltaTime);
+                if (spinLinger > 0f) spinLinger -= Time.deltaTime;
+                else recoverElapsed += Time.deltaTime;
+            }
 
             if (IsSpinShown)
                 spinAngle = Mathf.Repeat(spinAngle - 360f * constantSpinTurnsPerSecond * Time.deltaTime, 360f);
@@ -464,6 +479,7 @@ namespace Nytherion.GamePlay.Combat
                     // 공격을 멈췄으면 지금 찌르기까지만 하고 끝냅니다.
                     if (!KeepsFlurrying)
                     {
+                        flurryLinger = 0f;
                         EndStep();
                         return;
                     }
@@ -489,8 +505,15 @@ namespace Nytherion.GamePlay.Combat
                     spinCarryTime = 0f;
                     // 남은 시간을 다음 묶음으로 넘겨 찌르는 간격을 일정하게 유지합니다.
                     if (isFlurrying && KeepsFlurrying)
+                    {
                         flurryCarryTime = Mathf.Min(stepTime - currentStep.poses.Length * TickTime + deltaTime,
                             flurryTicksPerStab * TickTime);
+                        flurryLinger = FlurryLingerTime;
+                    }
+                    else
+                    {
+                        flurryLinger = 0f;
+                    }
                 }
                 EndStep();
                 return;
@@ -656,7 +679,9 @@ namespace Nytherion.GamePlay.Combat
 
         private void DrawWeapon()
         {
-            if (weaponRenderer != null) weaponRenderer.forceRenderingOff = constantSpinHidesWeapon && IsSpinShown;
+            bool hideWeapon = (constantSpinHidesWeapon && IsSpinShown) || (flurryHidesWeapon && IsFlurryShown);
+            if (weaponRenderer != null) weaponRenderer.forceRenderingOff = hideWeapon;
+            if (secondRenderer != null) secondRenderer.forceRenderingOff = hideWeapon;
             if (!IsVisible)
             {
                 if (secondRenderer != null) secondRenderer.enabled = false;
@@ -748,6 +773,7 @@ namespace Nytherion.GamePlay.Combat
         {
             if (secondRenderer == null) secondRenderer = CreateRenderer("SecondBlade");
             secondRenderer.enabled = true;
+            secondRenderer.forceRenderingOff = weaponRenderer.forceRenderingOff;
             secondRenderer.sprite = weaponRenderer.sprite;
             secondRenderer.color = weaponRenderer.color;
             secondRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
@@ -876,6 +902,7 @@ namespace Nytherion.GamePlay.Combat
             currentStep = null;
             isFlurrying = false;
             flurryCarryTime = 0f;
+            flurryLinger = 0f;
             effectFrames = null;
             effectLoops = false;
             spinCarryTime = 0f;
@@ -885,7 +912,11 @@ namespace Nytherion.GamePlay.Combat
             shownPose = idlePose;
             stepStartPose = idlePose;
             recoverElapsed = recoverTime;
-            if (secondRenderer != null) secondRenderer.enabled = false;
+            if (secondRenderer != null)
+            {
+                secondRenderer.enabled = false;
+                secondRenderer.forceRenderingOff = false;
+            }
             if (effectRenderer != null) effectRenderer.enabled = false;
             foreach (StabEffect stab in stabEffects)
             {
