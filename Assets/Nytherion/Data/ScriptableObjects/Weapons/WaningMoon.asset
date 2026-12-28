@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: WaningMoon
+  m_EditorClassIdentifier: 
+  uniqueID: fcbf34ad-7e71-ba87-edb3-6b4c15d43f27
+  itemName_KR: "\uADF8\uBBD0"
+  itemName_EN: Waning Moon
+  icon: {fileID: 21300000, guid: bb10814a9ac9ec14d3d51e0d26bb1d22, type: 3}
+  description_KR: "\uC801\uC744 \uAD00\uD1B5\uD558\uB294 \uB0AB\uC744 \uB358\uC9D1\uB2C8\uB2E4. \uB0AB\uC740 \uD50C\uB808\uC774\uC5B4\uC5D0\uAC8C \uB418\uB3CC\uC544\uC624\uBA70 \uD55C \uBC88 \uB354 \uBCB1\uB2C8\uB2E4."
+  description_EN: Throws a piercing scythe that returns to you, cutting enemies again.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 220
+  equipmentType: 0
+  traits: 07000000
+  statModifiers:
+  - stat: 4
+    value: -10
+    valuePerLevel: 0
+    isPercentage: 0
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 20
+  range: 0
+  cooldown: 1.1
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: 1ffd8e996b6256292ce9da1e6b323545, type: 3}
+  firePointOffset: {x: 0.6, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: -0.3, y: -0.12, z: 0}
+  visualScale: 0.7
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 1
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: 85f8ffc7976b4264aee21e6afc0a3f08, type: 3}
+  fireSoundVolume: 0.65
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 5301615534894341398, guid: 0ab90396fd6568a7e71dd7c0f601fd69, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 15
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: 47dd9db91ec72ebbf37454a2daf6d552, type: 3}
+  weaponPrefab: {fileID: -2914722070659980993, guid: 13f0acf08dec30a44b07ddd1938a7372, type: 3}
+  isArchivable: 0
