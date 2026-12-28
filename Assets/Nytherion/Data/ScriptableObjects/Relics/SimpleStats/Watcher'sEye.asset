@@ -20,7 +20,11 @@ MonoBehaviour:
   rarity: 1
   level: 1
   isDisabled: 0
-  effectModules: []
+  effectModules:
+  - condition:
+      rid: -2
+    effects:
+    - rid: 6716071700472005009
   shape:
   - {x: 0, y: 0}
   influenceZones:
@@ -37,7 +41,21 @@ MonoBehaviour:
   synergySeriesId: StormArcherSeries
   synergySetBonusData: {fileID: 11400000, guid: 2b58d07a0be049d0ae64c7aad4390f1a, type: 2}
   unlockMilestoneID: 
-  simpleStatModifiers: []
+  simpleStatModifiers:
+  - stat: 6
+    value: 0.08
+    valuePerLevel: 0
+    isPercentage: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6716071700472005009
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 6
+          value: 0.08
+          valuePerLevel: 0
+          isPercentage: 1

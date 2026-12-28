@@ -38,6 +38,7 @@ namespace Nytherion.GamePlay.Characters.Player
         }
         public bool IsDashPressed => inputManager?.Dash ?? false;
         public PlayerData PlayerData => playerManager?.currentPlayerData;
+        public float DashDistance => playerManager != null ? playerManager.EffectiveDashDistance : 0f;
 
         public bool IsFacingRight { get; private set; } = true;
         public bool IsDashing { get; set; } = false;

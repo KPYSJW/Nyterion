@@ -79,7 +79,7 @@ namespace Nytherion.Core.Managers
                 RelicManager relicManager = cachedRelicManager;
                 if (relicManager != null)
                 {
-                    RelicBlock tornPouch = null;
+                    RelicBlock gemPile = null;
                     RelicBlock treasureMap = null;
                     RelicBlock luckyCoin = null;
                     foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
@@ -88,18 +88,18 @@ namespace Nytherion.Core.Managers
                         if (block == null || block.SourceData == null || block.SourceData.isDisabled) continue;
                         switch (block.RelicId)
                         {
-                            case "TornPouch": if (tornPouch == null) tornPouch = block; break;
+                            case "Gem Pile": if (gemPile == null) gemPile = block; break;
                             case "TreasureMap": if (treasureMap == null) treasureMap = block; break;
                             case "LuckyCoin": if (luckyCoin == null) luckyCoin = block; break;
                         }
                     }
-                    // 1. 구멍 난 주머니 (TornPouch) 효과: 골드 획득 시 10% 확률로 획득량 2배
-                    if (tornPouch != null)
+                    // 1. 보석 무더기 (Gem Pile) 효과: 골드 획득 시 10% 확률로 획득량 2배
+                    if (gemPile != null)
                     {
                         if (UnityEngine.Random.Range(0, 100) < 10)
                         {
                             amount *= 2;
-                            if (GameManager.IsVerboseLogging()) Debug.Log("[CurrencyDataManager] 구멍 난 주머니(TornPouch) 효과 발동! 획득 골드 2배!");
+                            if (GameManager.IsVerboseLogging()) Debug.Log("[CurrencyDataManager] 보석 무더기(Gem Pile) 효과 발동! 획득 골드 2배!");
 
                             ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
                             if (progressionManager != null)

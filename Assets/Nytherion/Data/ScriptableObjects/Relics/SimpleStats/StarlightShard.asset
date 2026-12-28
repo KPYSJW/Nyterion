@@ -20,7 +20,11 @@ MonoBehaviour:
   rarity: 1
   level: 1
   isDisabled: 0
-  effectModules: []
+  effectModules:
+  - condition:
+      rid: -2
+    effects:
+    - rid: 6716071700472005006
   shape:
   - {x: 0, y: 0}
   influenceZones:
@@ -36,7 +40,21 @@ MonoBehaviour:
   preserveCustomInfluenceZones: 1
   synergySeriesId: 
   unlockMilestoneID: 
-  simpleStatModifiers: []
+  simpleStatModifiers:
+  - stat: 13
+    value: 0.05
+    valuePerLevel: 0
+    isPercentage: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6716071700472005006
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 13
+          value: 0.05
+          valuePerLevel: 0
+          isPercentage: 0
