@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ArcaneDart
   m_EditorClassIdentifier: 
   uniqueID: f72a2b4d-65f9-48e4-a9f8-f17d7e80e3c6
-  itemName_KR: "\uBE44\uC804 \uB2E4\uD2B8"
-  itemName_EN: ArcaneDart
+  itemName_KR: "\uC544\uD06C \uC138\uB77C\uD504"
+  itemName_EN: Arc Seraph
   icon: {fileID: 21300000, guid: 3ccd97612d81f4b43987f4d128fd35e8, type: 3}
   description_KR: 
   description_EN: 
@@ -35,6 +35,18 @@ MonoBehaviour:
   cooldown: 0.3
   weaponType: 0
   weaponSprite: {fileID: 21300000, guid: 8b1a8c63f94ee1141b8d20a14c4b854c, type: 3}
+  rarityWeaponSprites:
+  - {fileID: 21300000, guid: 8b1a8c63f94ee1141b8d20a14c4b854c, type: 3}
+  - {fileID: 21300000, guid: b811dd35a7464d4380ab9c2feb1d734e, type: 3}
+  - {fileID: 21300000, guid: 2d1bb993c1df4339a6bcfb04ee5c1ed9, type: 3}
+  - {fileID: 21300000, guid: 479ce4d7793e4ccebfcb60a90fff47d7, type: 3}
+  - {fileID: 21300000, guid: 9dab1cb99b1a4f7da44a1fe84867e3c1, type: 3}
+  rarityIcons:
+  - {fileID: 21300000, guid: 3ccd97612d81f4b43987f4d128fd35e8, type: 3}
+  - {fileID: 21300000, guid: 5ca5b401a2e64ec287a1ddcbe3ecb3df, type: 3}
+  - {fileID: 21300000, guid: 5f3658aa10c946a6b11a843f1cc32de8, type: 3}
+  - {fileID: 21300000, guid: 1bf8e880691d4928adf5875886202476, type: 3}
+  - {fileID: 21300000, guid: deeaf5770ec747099c3acd9dd7b25e09, type: 3}
   firePointOffset: {x: 0.55, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.35, y: -0.1, z: 0}
