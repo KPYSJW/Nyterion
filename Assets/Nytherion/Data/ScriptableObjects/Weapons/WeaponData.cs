@@ -51,6 +51,10 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
         [Header("Visual Settings")]
         public Sprite weaponSprite;
+        [Tooltip("등급별 무기 이미지입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 이미지를 사용합니다.")]
+        public Sprite[] rarityWeaponSprites;
+        [Tooltip("등급별 아이콘입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 아이콘을 사용합니다.")]
+        public Sprite[] rarityIcons;
         public Vector3 firePointOffset;
         [Tooltip("무기 이미지의 자체 회전 오프셋 (기본 이미지가 45도 상단을 향하면 -45)")]
         public float spriteRotationOffset = 0f;
@@ -155,6 +159,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [System.NonSerialized] private float originalDamage;
         [System.NonSerialized] private float originalCooldown;
         [System.NonSerialized] private int originalBaseValue;
+        [System.NonSerialized] private Sprite originalWeaponSprite;
+        [System.NonSerialized] private Sprite originalIcon;
         [System.NonSerialized] private bool isStatsCached = false;
 
         protected override void OnEnable()
@@ -169,6 +175,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             originalDamage = damage;
             originalCooldown = cooldown;
             originalBaseValue = baseValue;
+            originalWeaponSprite = weaponSprite;
+            originalIcon = icon;
             isStatsCached = true;
         }
 
@@ -222,6 +230,17 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
             int rawPrice = UnityEngine.Random.Range(minPrice, maxPrice + 1);
             baseValue = Mathf.RoundToInt(rawPrice / 10f) * 10;
+
+            weaponSprite = GetRaritySprite(rarityWeaponSprites, targetRarity, originalWeaponSprite);
+            icon = GetRaritySprite(rarityIcons, targetRarity, originalIcon);
+        }
+
+        private static Sprite GetRaritySprite(Sprite[] sprites, Rarity targetRarity, Sprite fallback)
+        {
+            int index = (int)targetRarity;
+            return sprites != null && index >= 0 && index < sprites.Length && sprites[index] != null
+                ? sprites[index]
+                : fallback;
         }
 
 #if UNITY_EDITOR
