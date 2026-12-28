@@ -19,6 +19,8 @@ namespace Nytherion.UI.Components
         private const float DisplayScale = 2f;
         // 무기 아이콘 공통 배율을 정하는 기준 그림 크기(원본 픽셀)이다. 대다수 무기(40~54px)가 슬롯에 균형 있게 차도록 맞춘다.
         private const float WeaponReferenceArtSize = 52f;
+        // 긴 쪽이 이 크기(원본 픽셀)보다 작은 무기 그림은 이 크기로 보이도록 확대한다.
+        private const float WeaponMinimumArtSize = 40f;
         private const string SharpBilinearShaderName = "Nytherion/UI/PixelArtSharpBilinear";
         private static readonly Dictionary<Sprite, Rect> VisibleRects = new Dictionary<Sprite, Rect>();
         private static Material sharpBilinearMaterial;
@@ -68,12 +70,13 @@ namespace Nytherion.UI.Components
             float pixelScale;
             if (fitVisibleBounds)
             {
-                // 무기는 그림 크기·등급·무기별 보정값과 무관하게 공통 기준 배율을 사용해
+                // 무기는 등급·무기별 보정값과 무관하게 공통 기준 배율을 사용해
                 // 모든 슬롯에서 상대 크기와 외곽선·도트 굵기가 일관되게 보이도록 한다.
+                // 최소 크기보다 작은 그림만 예외로 확대한다.
                 Vector2 weaponAvailable = screenSize - new Vector2(WeaponPadding * 2f * density.x, WeaponPadding * 2f * density.y);
                 if (weaponAvailable.x <= 0f || weaponAvailable.y <= 0f) return;
                 float weaponVisibleFit = Mathf.Min(weaponAvailable.x / visibleRect.width, weaponAvailable.y / visibleRect.height);
-                pixelScale = GetUniformWeaponScale(weaponAvailable, weaponVisibleFit);
+                pixelScale = GetWeaponScale(weaponAvailable, visibleRect.size, weaponVisibleFit);
             }
             else
             {
@@ -114,10 +117,12 @@ namespace Nytherion.UI.Components
             if (iconRect.localPosition != localPosition) iconRect.localPosition = localPosition;
         }
 
-        /// <summary>기준 그림 크기(52px)로 정한 공통 배율을 반환하고, 기준보다 큰 그림만 무기 가용 영역 안에 맞춘다.</summary>
-        private static float GetUniformWeaponScale(Vector2 available, float visibleFit)
+        /// <summary>기준 그림 크기(52px)로 정한 공통 배율을 반환한다. 최소 크기(40px)보다 작은 그림은 확대하고, 기준보다 큰 그림은 무기 가용 영역 안에 맞춘다.</summary>
+        private static float GetWeaponScale(Vector2 available, Vector2 artSize, float visibleFit)
         {
             float scale = Mathf.Min(available.x, available.y) / WeaponReferenceArtSize;
+            float longestSide = Mathf.Max(artSize.x, artSize.y);
+            if (longestSide < WeaponMinimumArtSize) scale *= WeaponMinimumArtSize / longestSide;
             return Mathf.Min(scale, visibleFit);
         }
 
