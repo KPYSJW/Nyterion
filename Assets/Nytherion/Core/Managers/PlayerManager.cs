@@ -35,6 +35,21 @@ namespace Nytherion.Core.Managers
         [Header("Player Data")]
         [SerializeField] private PlayerData basePlayerData;
         public PlayerData currentPlayerData;
+        /// <summary>대시 속도 유물이 적용될 여유를 두면서 물리 오작동을 막는 상한입니다.</summary>
+        private const float MaxDashSpeed = 15f;
+
+        /// <summary>기본 대시 거리에 대시 지속 시간 증가 비율을 반영한 실제 대시 거리입니다.</summary>
+        public float EffectiveDashDistance
+        {
+            get
+            {
+                if (currentPlayerData == null) return 0f;
+                float baseDuration = basePlayerData != null ? basePlayerData.dashDuration : 0f;
+                float ratio = baseDuration > 0f ? Mathf.Max(0f, currentPlayerData.dashDuration / baseDuration) : 1f;
+                return currentPlayerData.dashDistance * ratio;
+            }
+        }
+
         public float BaseMoveSpeed => basePlayerData != null ? Mathf.Max(0f, basePlayerData.moveSpeed) : 0f;
         public event Action OnPlayerStatsChanged;
 
@@ -477,7 +492,7 @@ namespace Nytherion.Core.Managers
 
             // 이동 속도 및 대시 속도 최대치 상한선(Safety Cap) 적용하여 물리 엔진 오작동 방지
             currentPlayerData.moveSpeed = Mathf.Clamp(currentPlayerData.moveSpeed, 0f, 8.0f);
-            currentPlayerData.dashSpeed = Mathf.Clamp(currentPlayerData.dashSpeed, 0f, 10.0f);
+            currentPlayerData.dashSpeed = Mathf.Clamp(currentPlayerData.dashSpeed, 0f, MaxDashSpeed);
 
             OnPlayerStatsChanged?.Invoke();
         }
