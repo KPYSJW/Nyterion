@@ -39,6 +39,7 @@ namespace Nytherion.GamePlay.Combat
         private PlayerManager playerManager;
         private PiercingModifier piercingModifier;
         private BounceModifier bounceModifier;
+        private ReturningProj returningProj;
         private bool hasBasePiercingModifier;
         private bool hasBaseBounceModifier;
         private CombatModifierSnapshot modifierSnapshot = CombatModifierSnapshot.Empty;
@@ -94,6 +95,7 @@ namespace Nytherion.GamePlay.Combat
                 piercingModifier.enabled = false;
             }
 
+            returningProj = GetComponent<ReturningProj>();
             bounceModifier = GetComponent<BounceModifier>();
             hasBaseBounceModifier = bounceModifier != null && bounceModifier.enabled;
             if (bounceModifier == null)
@@ -251,9 +253,10 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
             DestructibleObstacle obstacle = collision.GetComponentInParent<DestructibleObstacle>();
+            bool canReturn = returningProj != null && returningProj.enabled;
             if (obstacle != null)
             {
-                if (obstacle.IsBroken) return;
+                if (obstacle.IsBroken || (canReturn && returningProj.IsReturning)) return;
                 CurrentHitCenter = collision.bounds.center;
                 Vector2 obstacleHitPoint = collision.ClosestPoint(transform.position);
                 // A solid prop stops the projectile, including piercing shots.
@@ -261,7 +264,8 @@ namespace Nytherion.GamePlay.Combat
                 obstacle.RegisterHit();
                 WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, obstacleHitPoint, chargePercent,
                     -transform.right, alignHitEffectToIncomingDirection);
-                ReturnToPool();
+                if (canReturn) returningProj.RequestReturn();
+                else ReturnToPool();
                 return;
             }
             bool isEnemy = IsEnemyCollider(collision);
@@ -272,6 +276,9 @@ namespace Nytherion.GamePlay.Combat
 
             if (isEnemy && FollowerPattern != null &&
                 !FollowerPattern.RegisterHit(collision.GetComponentInParent<IDamageable>())) return;
+
+            if (canReturn && (isEnemy || isWall) &&
+                returningProj.ShouldIgnoreHit(isEnemy ? collision.GetComponentInParent<IDamageable>() : null)) return;
 
             if (isEnemy || isWall)
             {
@@ -327,7 +334,8 @@ namespace Nytherion.GamePlay.Combat
 
                     bool modifierSurvives = effect.OnHit(collision);
                     // Walls allow a successful bounce, but never straight-through piercing.
-                    if (modifierSurvives && (!isWall || effect is BounceModifier || effect is ReflectionBounceModifier))
+                    if (modifierSurvives && (!isWall || effect is BounceModifier ||
+                        effect is ReflectionBounceModifier || effect is ReturningProj))
                     {
                         shouldSurvive = true;
                     }
