@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Nytherion.Core.Systems;
 using Nytherion.GamePlay.Combat;
 using UnityEngine;
+using Nytherion.Data.ScriptableObjects.Enemy;
 using UnityEngine.AI;
 
 namespace Nytherion.GamePlay.Characters.Enemy
@@ -24,6 +25,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private Vector3 bodyToAgentOffset;
         private Vector2 direction, start;
         private float remainingTime;
+        private float travelDistance;
+        private float travelDuration;
+        private string attackState = "Attack2";
         private bool pending, moving, finishNextFixedUpdate, originalUpdatePosition;
 
         public void Begin(EnemyAIController controller)
@@ -34,10 +38,25 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void Begin(EnemyAIController controller, Vector3 targetPosition)
         {
+            Begin(controller, targetPosition, "Attack2", 1f);
+        }
+
+        public void Begin(EnemyAIController controller, Vector3 targetPosition,
+            string animationState, float distanceMultiplier)
+        {
             Cancel();
             if (controller == null || distance <= 0f) return;
             enemy = controller;
             owner = GetComponent<EnemyBase>();
+            attackState = animationState;
+            travelDuration = Mathf.Max(0.01f, duration);
+            if (owner != null && owner.HasElitePattern(EliteAttackPattern.Shark))
+            {
+                float eliteMultiplier = Mathf.Max(1f, owner.EliteSettings.rangeMultiplier);
+                distanceMultiplier *= eliteMultiplier;
+                travelDuration *= eliteMultiplier;
+            }
+            travelDistance = distance * Mathf.Max(0f, distanceMultiplier);
             movementLock = GetComponent<EnemyMovementLock>();
             bodyCollider = GetComponent<Collider2D>();
             if (bodyCollider == null) bodyCollider = GetComponentInChildren<Collider2D>();
@@ -58,7 +77,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (enemy.animator == null || !enemy.animator.isActiveAndEnabled || enemy.animator.layerCount == 0)
             { Cancel(); return; }
             AnimatorStateInfo state = enemy.animator.GetCurrentAnimatorStateInfo(0);
-            if (!state.IsName("Attack2"))
+            if (!state.IsName(attackState))
             {
                 if (moving) Cancel();
                 return;
@@ -78,7 +97,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 controlledAgent.updatePosition = false;
                 controlledAgent.isStopped = true;
                 start = controlledBody.position;
-                remainingTime = Mathf.Max(0.01f, duration);
+                remainingTime = travelDuration;
                 pending = false;
                 moving = true;
             }
@@ -89,11 +108,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             // A MovePosition request completes in physics; read its result on the next fixed step.
             SyncNavigation();
             float traveled = Mathf.Max(0f, Vector2.Dot(controlledBody.position - start, direction));
-            float remaining = Mathf.Max(0f, distance - traveled);
+            float remaining = Mathf.Max(0f, travelDistance - traveled);
             if (finishNextFixedUpdate || remainingTime <= 0f || remaining <= 0.001f)
             { Cancel(); return; }
             float stepTime = Mathf.Min(Time.fixedDeltaTime, remainingTime);
-            float requested = Mathf.Min(distance / Mathf.Max(0.01f, duration) * stepTime, remaining);
+            float requested = Mathf.Min(travelDistance / travelDuration * stepTime, remaining);
             float safe = SafeMoveDistance(requested);
             if (safe <= 0.001f) { Cancel(); return; }
             controlledBody.MovePosition(controlledBody.position + direction * safe);

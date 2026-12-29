@@ -13,10 +13,12 @@ public class MeleeAttackCollider : MonoBehaviour
     [SerializeField] private Transform knockbackOrigin;
     private float damage;
     private bool hashit;
+    private float knockbackMultiplier = 1f;
 
-    public void Initialize(float damage)
+    public void Initialize(float damage, float knockbackMultiplier = 1f)
     {
         this.damage=damage;
+        this.knockbackMultiplier = knockbackMultiplier;
         hashit=false;
     }
     private void OnTriggerEnter2D(Collider2D other)
@@ -38,6 +40,6 @@ public class MeleeAttackCollider : MonoBehaviour
         Vector2 origin = knockbackOrigin != null ? knockbackOrigin.position : transform.position;
         Vector2 direction = (Vector2)controller.transform.position - origin;
         if (direction.sqrMagnitude <= 0.001f) direction = (Vector2)other.bounds.center - origin;
-        controller.ApplyKnockback(direction, knockbackSpeed, knockbackDuration);
+        controller.ApplyKnockback(direction, knockbackSpeed * knockbackMultiplier, knockbackDuration);
     }
 }

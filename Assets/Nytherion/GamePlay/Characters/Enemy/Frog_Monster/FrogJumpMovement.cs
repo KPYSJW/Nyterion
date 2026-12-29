@@ -103,6 +103,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private bool hasLandingPosition;
         private JumpType currentJumpType = JumpType.Movement;
         private int remainingMovementJumps;
+        private int completedEliteAttackJumps;
         private Transform visualTransform;
         private Vector3 originalVisualLocalPosition;
         private Collider2D bodyCollider;
@@ -259,6 +260,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void OnEnable()
         {
+            completedEliteAttackJumps = 0;
             currentJumpType = JumpType.Movement;
             RollMovementJumpCount();
             enemyAIController?.SetMovementAllowed(false);
@@ -295,6 +297,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void ResetForReuse()
         {
+            completedEliteAttackJumps = 0;
             if (landingRoutine != null)
             {
                 StopCoroutine(landingRoutine);
@@ -930,8 +933,23 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private IEnumerator PostAttackIdleRoutine()
         {
-            yield return new WaitForSeconds(postAttackIdleDuration);
+            EnemyBase owner = enemyAIController != null ? enemyAIController.Owner : null;
+            bool elite = owner != null && owner.HasElitePattern(EliteAttackPattern.Frog);
+            completedEliteAttackJumps++;
+            bool followUp = elite && completedEliteAttackJumps < owner.EliteAttackCount;
+            float wait = followUp ? Mathf.Max(0.05f, owner.EliteSettings.attackInterval) :
+                postAttackIdleDuration + (elite ? Mathf.Max(0f, owner.EliteSettings.recoveryDuration) : 0f);
+            yield return new WaitForSeconds(wait);
 
+            if (followUp)
+            {
+                currentJumpType = JumpType.Attack;
+                PlayCurrentJumpAnimation();
+                landingRoutine = null;
+                yield break;
+            }
+
+            completedEliteAttackJumps = 0;
             currentJumpType = JumpType.Movement;
             RollMovementJumpCount();
             PlayCurrentJumpAnimation();

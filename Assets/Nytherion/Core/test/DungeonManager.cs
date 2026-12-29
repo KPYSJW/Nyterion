@@ -314,8 +314,18 @@ namespace Nytherion.GamePlay.Dungeon
         public void SetRoomFloorData(Dictionary<RoomFirstDungeonGenerator.Room, HashSet<Vector2Int>> newFloorData)
         {
             roomFloorData = newFloorData;
+            playerObject?.GetComponent<PlayerManager>()?.LoadFromSaveData(_saveLoadManager?.CurrentSaveData);
             foreach (var pair in newFloorData)
             {
+                if (pair.Key.statueState != null)
+                {
+                    var statue = new GameObject($"StatueTrial_{pair.Key.id}");
+                    statue.transform.SetParent(transform, false);
+                    statue.transform.position = new Vector3(pair.Key.statueState.x, pair.Key.statueState.y);
+                    pair.Key.statueTrial = statue.AddComponent<StatueTrialEncounter>();
+                    pair.Key.statueTrial.Initialize(this, pair.Key, pair.Value,
+                        currentDungeonData ?? roomFirstDungeonGenerator.dungeonData);
+                }
                 if (pair.Key.type != RoomFirstDungeonGenerator.RoomType.Crystal) continue;
                 var crystal = new GameObject($"CrystalDefense_{pair.Key.id}");
                 crystal.transform.SetParent(transform, false);
@@ -329,6 +339,13 @@ namespace Nytherion.GamePlay.Dungeon
         public void ClearDungeonData()
         {
             IsDungeonReady = false;
+            if (AllDungeonRooms != null)
+                foreach (var room in AllDungeonRooms)
+                    if (room.statueTrial != null)
+                    {
+                        room.statueTrial.Shutdown();
+                        Destroy(room.statueTrial.gameObject);
+                    }
             if (AllDungeonRooms != null)
                 foreach (var room in AllDungeonRooms)
                     if (room.crystalDefense != null)
@@ -417,6 +434,7 @@ namespace Nytherion.GamePlay.Dungeon
         public bool IsRoomCleared(RoomFirstDungeonGenerator.Room room)
         {
             if (room == null) return true;
+            if (room.statueState?.battling == true) return false;
             if (room.cleared) return true;
             if (room.type == RoomFirstDungeonGenerator.RoomType.Crystal) return false;
             if (room.type == RoomFirstDungeonGenerator.RoomType.Boss &&
@@ -512,6 +530,8 @@ namespace Nytherion.GamePlay.Dungeon
                 {
                     roomData.visited = room.visited;
                     roomData.cleared = room.cleared;
+                    if (room.statueTrial != null)
+                        roomData.statueTrial = room.statueTrial.CaptureState();
                     if (room.crystalDefense != null)
                         roomData.crystalDefense = room.crystalDefense.CaptureState();
                 }
@@ -548,6 +568,27 @@ namespace Nytherion.GamePlay.Dungeon
         {
             // PopulateSaveData captures the latest encounter state when the queued save runs.
             _saveLoadManager?.RequestDeferredSave();
+        }
+
+        public int RunStatueCount => _saveLoadManager?.CurrentSaveData?.statueSpawnCount ?? 0;
+        public void RegisterStatueSpawn()
+        {
+            if (_saveLoadManager != null) _saveLoadManager.CurrentSaveData.statueSpawnCount++;
+        }
+
+        public void BeginStatueTrial(RoomFirstDungeonGenerator.Room room)
+        {
+            if (room != currentPlayerRoom) return;
+            LockPortals();
+            SaveDungeonCheckpoint(room, playerObject.transform.position, true);
+        }
+
+        public void FinishStatueTrialStage(RoomFirstDungeonGenerator.Room room)
+        {
+            room.cleared = true;
+            if (room == currentPlayerRoom) UnlockPortals();
+            SaveDungeonCheckpoint(room, playerObject != null ? playerObject.transform.position : room.center,
+                false, deferDiskSave: true);
         }
 
         public bool GrantCrystalReward(CurrencyType currency, int amount)
@@ -596,6 +637,11 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (deadEnemy == null) return;
             RoomFirstDungeonGenerator.Room room = deadEnemy.homeRoom;
+            if (room?.statueTrial != null && room.statueState.battling)
+            {
+                room.statueTrial.OnEnemyDefeated();
+                return;
+            }
             if (room?.crystalDefense != null)
             {
                 room.crystalDefense.OnEnemyDefeated();

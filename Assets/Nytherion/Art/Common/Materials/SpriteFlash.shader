@@ -12,6 +12,10 @@ Shader "Custom/SpriteFlash"
         _OutlineColor ("Outline Color", Color) = (0.15,0.65,1,1)
         _OutlineWidth ("Outline Width (Pixels)", Range(0,4)) = 1
         _OutlineEnabled ("Outline Enabled", Float) = 0
+        _EliteVisualScale ("Elite Visual Scale", Float) = 1
+        [PerRendererData] _ElitePivotWS ("Elite World Pivot", Vector) = (0,0,0,1)
+        _EliteTint ("Elite Tint", Color) = (1,0.45,0.7,1)
+        _EliteTintStrength ("Elite Tint Strength", Range(0,1)) = 0
         [MaterialToggle] PixelSnap ("Pixel snap", Float) = 0
     }
 
@@ -65,6 +69,10 @@ Shader "Custom/SpriteFlash"
             fixed4 _OutlineColor;
             float _OutlineWidth;
             float _OutlineEnabled;
+            float _EliteVisualScale;
+            float4 _ElitePivotWS;
+            fixed4 _EliteTint;
+            float _EliteTintStrength;
 
             fixed SpriteAlpha(float2 uv)
             {
@@ -76,7 +84,10 @@ Shader "Custom/SpriteFlash"
             v2f vert(appdata_t IN)
             {
                 v2f OUT;
-                OUT.vertex = UnityObjectToClipPos(IN.vertex);
+                float4 positionWS = mul(unity_ObjectToWorld, IN.vertex);
+                // Sprite batching can supply world-space vertices. Scale relative to this sprite's pivot.
+                positionWS.xy += (positionWS.xy - _ElitePivotWS.xy) * (max(1.0, _EliteVisualScale) - 1.0);
+                OUT.vertex = mul(UNITY_MATRIX_VP, positionWS);
                 OUT.texcoord = IN.texcoord;
                 OUT.color = IN.color * _Color;
                 #ifdef PIXELSNAP_ON
@@ -89,6 +100,7 @@ Shader "Custom/SpriteFlash"
             {
                 fixed4 texColor = tex2D(_MainTex, IN.texcoord);
                 fixed4 c = texColor * IN.color;
+                c.rgb *= lerp(fixed3(1,1,1), _EliteTint.rgb, _EliteTintStrength);
                 // Straight Alpha 상태에서 원래 이미지 색상과 플래시 색상을 부드럽게 Lerp
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _FlashAmount);
                 // 선택한 이펙트만 원본의 밝은 픽셀을 살려 작은 크기에서도 명암을 유지합니다.

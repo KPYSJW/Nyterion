@@ -56,6 +56,8 @@ namespace Nytherion.GamePlay.Dungeon
             public bool cleared;
             public CrystalDefenseSaveData crystalState;
             public CrystalDefenseEncounter crystalDefense;
+            public StatueTrialSaveData statueState;
+            public StatueTrialEncounter statueTrial;
             public BoundsInt Bounds => new BoundsInt(Vector3Int.RoundToInt(center - (Vector2)size / 2), (Vector3Int)size);
 
             // 방의 그리드 위치와 크기를 받아 기본 방 데이터를 생성합니다.
@@ -191,6 +193,7 @@ namespace Nytherion.GamePlay.Dungeon
             if (result == null)
                 yield break;
 
+            AssignStatueTrials(result);
             yield return StartCoroutine(ApplyDungeon(result));
 
             DungeonMapSaveData snapshot = CreateSaveDataFromResult(result);
@@ -418,6 +421,50 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         // 런타임 던전 결과를 JSON 저장이 가능한 던전 맵 데이터로 변환합니다.
+        private void AssignStatueTrials(DungeonBuildResult result)
+        {
+            var settings = dungeonData.statueTrialSettings != null ? dungeonData.statueTrialSettings :
+                Resources.Load<StatueTrialSettings>("StatueTrialSettings");
+            if (settings == null || _dungeonManager == null || settings.rewards == null) return;
+            var rewards = settings.rewards.Where(settings.IsUsableReward).ToArray();
+            if (rewards.Length == 0) return;
+            int remaining = Mathf.Min(Mathf.Max(0, settings.maxPerFloor),
+                Mathf.Max(0, settings.maxPerRun - _dungeonManager.RunStatueCount));
+            var candidates = result.rooms.Where(room => room.type == RoomType.Normal).ToList();
+            // Shuffle before applying the cap so early rooms do not always take priority.
+            for (int i = candidates.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+            }
+            foreach (var room in candidates)
+            {
+                if (remaining <= 0) break;
+                if (Random.value >= settings.spawnChance) continue;
+                var floor = result.roomFloorData[room];
+                var points = floor.Where(tile =>
+                    Enumerable.Range(-2, 5).All(x => Enumerable.Range(-2, 5).All(y =>
+                        floor.Contains(tile + new Vector2Int(x, y)))) &&
+                    !result.obstacles.Any(obstacle => Vector2.Distance(obstacle.worldPosition, (Vector2)tile) < 3f) &&
+                    !result.portalPositions.Any(portal => (portal - tile).sqrMagnitude < 16))
+                    .OrderBy(tile => tile.x).ThenBy(tile => tile.y).ToList();
+                if (points.Count == 0) continue;
+                Vector2 position = (Vector2)points[Random.Range(0, points.Count)] + Vector2.one * 0.5f;
+                var reward = rewards[Random.Range(0, rewards.Length)];
+                room.statueState = new StatueTrialSaveData
+                {
+                    x = position.x, y = position.y, title = reward.title, stat = reward.stat,
+                    bonuses = reward.bonuses.Take(settings.StageCount).ToList(),
+                    monsterCounts = settings.monsterCounts.Take(settings.StageCount).Select(count => Mathf.Max(1, count)).ToList(),
+                    eliteCounts = Enumerable.Range(0, settings.StageCount).Select(index =>
+                        settings.eliteCounts != null && index < settings.eliteCounts.Length ?
+                        Mathf.Clamp(settings.eliteCounts[index], 0, Mathf.Max(1, settings.monsterCounts[index])) : 0).ToList()
+                };
+                _dungeonManager.RegisterStatueSpawn();
+                remaining--;
+            }
+        }
+
         private DungeonMapSaveData CreateSaveDataFromResult(DungeonBuildResult result)
         {
             DungeonMapSaveData data = new DungeonMapSaveData();
@@ -445,6 +492,7 @@ namespace Nytherion.GamePlay.Dungeon
                     bossSpawnY = room.bossSpawnPoint?.y ?? 0f,
                     visited = room.visited,
                     cleared = room.cleared,
+                    statueTrial = room.statueTrial != null ? room.statueTrial.CaptureState() : room.statueState,
                     crystalDefense = room.crystalDefense != null
                         ? room.crystalDefense.CaptureState() : room.crystalState
                 };
@@ -532,6 +580,7 @@ namespace Nytherion.GamePlay.Dungeon
                 room.visited = roomData.visited;
                 room.cleared = roomData.cleared;
                 room.crystalState = roomData.crystalDefense;
+                room.statueState = roomData.statueTrial;
 
                 if (roomData.hasBossSpawnPoint)
                     room.bossSpawnPoint = new Vector2(roomData.bossSpawnX, roomData.bossSpawnY);
@@ -829,7 +878,7 @@ namespace Nytherion.GamePlay.Dungeon
             HashSet<Vector2Int> obstaclePositions = new HashSet<Vector2Int>(obstacles.Select(o => Vector2Int.RoundToInt(o.worldPosition)));
 
             bool isBossStage = _dungeonManager == null || _dungeonManager.IsBossStage;
-            foreach (Room room in roomGrid.Values.Where(r => !r.cleared &&
+            foreach (Room room in roomGrid.Values.Where(r => !r.cleared && r.statueState?.battling != true &&
                 (r.type == RoomType.Normal || (r.type == RoomType.Boss && !isBossStage))))
             {
                 if (!roomFloorData.TryGetValue(room, out HashSet<Vector2Int> floorTiles)) continue;
@@ -881,6 +930,7 @@ namespace Nytherion.GamePlay.Dungeon
                             if (enemy != null)
                             {
                                 enemy.Initialize(monsterToSpawn);
+                                enemy.SetElite(Random.value < Mathf.Clamp01(dungeonData.eliteSpawnChance));
                                 if (enemy.aiController == null || !enemy.aiController.enabled)
                                 {
                                     enemy.aiController?.PrepareForPoolReturn();

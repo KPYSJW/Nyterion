@@ -232,7 +232,11 @@ namespace Nytherion.GamePlay.Dungeon
             var instance = pool.SpawnFromPool(enemyName, position, Quaternion.identity);
             if (instance == null) return false;
             var enemy = instance.GetComponent<EnemyBase>();
-            if (enemy != null) enemy.Initialize(monster);
+            if (enemy != null)
+            {
+                enemy.Initialize(monster);
+                enemy.SetElite(saved != null ? saved.isElite : Random.value < Mathf.Clamp01(data.eliteSpawnChance));
+            }
             if (enemy == null || enemy.aiController == null || !enemy.aiController.enabled)
             {
                 enemy?.aiController?.PrepareForPoolReturn();
@@ -278,7 +282,7 @@ namespace Nytherion.GamePlay.Dungeon
             state.finished = state.failed = true;
             room.cleared = true;
             visual.enabled = false;
-            DespawnEnemies();
+            DespawnEnemies(playDeathPresentation: true);
             var health = manager.playerObject.GetComponent<PlayerHealth>();
             if (health != null)
                 health.TakeDamage(health.MaxHealth * Mathf.Clamp01(data.crystalBreakPlayerDamageFraction), transform.position);
@@ -310,6 +314,7 @@ namespace Nytherion.GamePlay.Dungeon
                         {
                             enemyName = enemy.enemyData.enemyName,
                             health = enemy.CurrentHealth,
+                            isElite = enemy.IsElite,
                             x = enemy.transform.position.x,
                             y = enemy.transform.position.y
                         });
@@ -317,11 +322,16 @@ namespace Nytherion.GamePlay.Dungeon
             return state;
         }
 
-        private void DespawnEnemies()
+        private void DespawnEnemies(bool playDeathPresentation = false)
         {
             foreach (var enemy in room.enemies.ToArray())
             {
                 if (enemy == null || enemy.isDead) continue;
+                if (playDeathPresentation)
+                {
+                    enemy.DespawnWithDeathPresentation();
+                    continue;
+                }
                 enemy.aiController?.PrepareForPoolReturn();
                 enemy.homeRoom = null;
                 if (manager._objectPoolManager != null)

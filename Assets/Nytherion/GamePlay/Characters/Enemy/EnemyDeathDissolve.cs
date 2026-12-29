@@ -22,6 +22,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private static readonly int SpriteUvRectId =
             Shader.PropertyToID("_SpriteUVRect");
         private static readonly int SeedId = Shader.PropertyToID("_Seed");
+        private static readonly int TexelSizeId = Shader.PropertyToID("_MainTex_TexelSize");
+        private static readonly int EliteScaleId = Shader.PropertyToID("_EliteVisualScale");
+        private static readonly int ElitePivotId = Shader.PropertyToID("_ElitePivotWS");
+        private static readonly int EliteTintId = Shader.PropertyToID("_EliteTint");
+        private static readonly int EliteTintStrengthId = Shader.PropertyToID("_EliteTintStrength");
+        private static readonly int OutlineEnabledId = Shader.PropertyToID("_OutlineEnabled");
+        private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
+        private static readonly int OutlineWidthId = Shader.PropertyToID("_OutlineWidth");
+        private static readonly int OutlineAlphaThresholdId = Shader.PropertyToID("_OutlineAlphaThreshold");
 
         private static Material sharedDissolveMaterial;
         private static Material sharedFragmentMaterial;
@@ -233,12 +242,39 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (sprite != null && sprite.texture != null)
             {
                 dissolveProperties.SetTexture(MainTextureId, sprite.texture);
+                Texture2D texture = sprite.texture;
+                dissolveProperties.SetVector(TexelSizeId, new Vector4(1f / texture.width, 1f / texture.height,
+                    texture.width, texture.height));
             }
+            float scale = Mathf.Max(1f, OriginalFloat(EliteScaleId, 1f));
+            Vector3 pivot = targetRenderer.transform.position;
+            dissolveProperties.SetFloat(EliteScaleId, scale);
+            dissolveProperties.SetVector(ElitePivotId, new Vector4(pivot.x, pivot.y, pivot.z, 1f));
+            dissolveProperties.SetColor(EliteTintId, OriginalColor(EliteTintId, Color.white));
+            dissolveProperties.SetFloat(EliteTintStrengthId, OriginalFloat(EliteTintStrengthId, 0f));
+            dissolveProperties.SetFloat(OutlineEnabledId, OriginalFloat(OutlineEnabledId, 0f));
+            dissolveProperties.SetColor(OutlineColorId, OriginalColor(OutlineColorId, Color.black));
+            dissolveProperties.SetFloat(OutlineWidthId, OriginalFloat(OutlineWidthId, 1f));
+            dissolveProperties.SetFloat(OutlineAlphaThresholdId, OriginalFloat(OutlineAlphaThresholdId, 1f));
             dissolveProperties.SetVector(PixelGridId, pixelGrid);
             dissolveProperties.SetVector(SpriteUvRectId, uvRect);
             dissolveProperties.SetFloat(
                 SeedId,
                 UnityEngine.Random.value);
+        }
+
+        private float OriginalFloat(int propertyId, float fallback)
+        {
+            if (originalProperties.HasFloat(propertyId)) return originalProperties.GetFloat(propertyId);
+            return originalMaterial != null && originalMaterial.HasProperty(propertyId)
+                ? originalMaterial.GetFloat(propertyId) : fallback;
+        }
+
+        private Color OriginalColor(int propertyId, Color fallback)
+        {
+            if (originalProperties.HasColor(propertyId)) return originalProperties.GetColor(propertyId);
+            return originalMaterial != null && originalMaterial.HasProperty(propertyId)
+                ? originalMaterial.GetColor(propertyId) : fallback;
         }
 
         /*private void CreateFragmentParticleSystem()

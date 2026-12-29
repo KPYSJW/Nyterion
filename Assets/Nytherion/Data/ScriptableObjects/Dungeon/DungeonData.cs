@@ -134,6 +134,10 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Min(0), Tooltip("수정 방 개수입니다. 기존 특수방 배정 후 남은 일반 방에서 통로 수에 관계없이 무작위로 선택합니다. 0이면 생성하지 않습니다.")]
         public int numberOfCrystalRooms = 0;
 
+        [Header("Statue Trials")]
+        [Tooltip("미지정 시 Resources/StatueTrialSettings를 사용합니다.")]
+        public StatueTrialSettings statueTrialSettings;
+
         [Header("Crystal Defense")]
         public Sprite crystalSprite;
         [Min(1f)] public float crystalMaxHealth = 100f;
@@ -197,6 +201,9 @@ namespace Nytherion.Data.ScriptableObjects.Dungeon
         [Header("Monster Settings")]
         [Tooltip("�� �������� ������ �� �ִ� ���� ������ ����Դϴ�.")]
         public List<EnemyData> dungeonMonsters;
+
+        [Range(0f, 1f), Tooltip("일반 전투방과 수정 방의 몬스터별 엘리트 등장 확률입니다.")]
+        public float eliteSpawnChance = 0.1f;
 
         [Tooltip("Minimum monsters per combat room. Set equal to the maximum for a fixed count.")]
         [Min(0)] public int minMonstersPerRoom = 8;
