@@ -1,3 +1,4 @@
+using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.Gameplay.Relics.Modules;
@@ -36,6 +37,13 @@ namespace Nytherion.GamePlay.Combat
         private const float MaxBaseAimDeviationDegrees = 15f;
         // Renderer2D CustomAxis(0,1,0) 정렬에서 동일 sortingOrder 내 순서를 확정하기 위한 미세 Y 오프셋(약 0.003px)
         private const float SubOrderYEpsilon = 0.0001f;
+
+        public const int MaxProjectilePoolTarget = 64;
+        public const int MaxHitEffectPoolTarget = 24;
+        public const int MaxMuzzleEffectPoolTarget = 12;
+        private const float DefaultProjectileLifetimeSeconds = 2f;
+        private const float DefaultHitEffectDurationSeconds = 0.24f;
+        private const float DefaultMuzzleEffectDurationSeconds = 0.14f;
 
         // 오른쪽 방향 기준 총구 로컬 좌표 (flipX 시 X 부호 반전)
         private static readonly Vector2 LeftMuzzleDown = new Vector2(0.3375f, -0.4986f);
@@ -185,6 +193,17 @@ namespace Nytherion.GamePlay.Combat
         private Vector3 burstTargetPosition;
         private float burstDamageMultiplier = 1f;
 
+        private RideDroneRelicRuntime cachedRelicRuntime;
+        private Transform cachedRuntimeSearchRoot;
+        private bool hasSearchedRelicRuntime;
+        private PlayerManager subscribedStatsPlayerManager;
+        private GameObject lastPrewarmProjPrefab;
+        private GameObject lastPrewarmMuzzlePrefab;
+        private GameObject lastPrewarmHitPrefab;
+        private int lastPrewarmProjTarget;
+        private int lastPrewarmHitTarget;
+        private int lastPrewarmMuzzleTarget;
+
         public override bool OverrideRotation => true;
         public override bool AimsDirectlyAtMouse => true;
         public override bool SupportsGenericCharging => false;
@@ -288,6 +307,112 @@ namespace Nytherion.GamePlay.Combat
         public void BindCloneMuzzleOwner(RideDroneWeapon owner)
         {
             cloneMuzzleOwner = owner != null && owner != this ? owner : null;
+            InvalidateRelicRuntimeCache();
+        }
+
+        public void BindRelicRuntime(RideDroneRelicRuntime runtime)
+        {
+            cachedRelicRuntime = runtime;
+            cachedRuntimeSearchRoot = ResolveRuntimeSearchRoot();
+            hasSearchedRelicRuntime = runtime != null;
+        }
+
+        public void InvalidateRelicRuntimeCache()
+        {
+            cachedRelicRuntime = null;
+            cachedRuntimeSearchRoot = null;
+            hasSearchedRelicRuntime = false;
+        }
+
+        /// <summary>
+        /// 현재 장착된 탄종·점사 수·공격 속도·추가 투사체 기준으로 투사체·총구·피격 이펙트 풀을 미리 채웁니다.
+        /// 분신 무기나 드론 미장착 상태에서는 호출해도 채우지 않습니다.
+        /// </summary>
+        public void RequestPoolPrewarm()
+        {
+            if (IsCloneWeapon || !isActiveAndEnabled || weaponData == null) return;
+
+            ObjectPoolManager pool = playerManager != null && playerManager.ObjectPool != null
+                ? playerManager.ObjectPool
+                : ObjectPoolManager.Instance;
+            if (pool == null) return;
+
+            EstimatePoolPrewarmTargets(
+                out GameObject projPrefab,
+                out GameObject muzzlePrefab,
+                out GameObject hitPrefab,
+                out int projTarget,
+                out int hitTarget,
+                out int muzzleTarget);
+
+            if (projPrefab == lastPrewarmProjPrefab &&
+                muzzlePrefab == lastPrewarmMuzzlePrefab &&
+                hitPrefab == lastPrewarmHitPrefab &&
+                projTarget <= lastPrewarmProjTarget &&
+                hitTarget <= lastPrewarmHitTarget &&
+                muzzleTarget <= lastPrewarmMuzzleTarget)
+            {
+                return;
+            }
+
+            lastPrewarmProjPrefab = projPrefab;
+            lastPrewarmMuzzlePrefab = muzzlePrefab;
+            lastPrewarmHitPrefab = hitPrefab;
+            lastPrewarmProjTarget = projTarget;
+            lastPrewarmHitTarget = hitTarget;
+            lastPrewarmMuzzleTarget = muzzleTarget;
+
+            if (projPrefab != null) pool.PrewarmPool(projPrefab, projTarget);
+            if (hitPrefab != null) pool.PrewarmPool(hitPrefab, hitTarget);
+            if (muzzlePrefab != null) pool.PrewarmPool(muzzlePrefab, muzzleTarget);
+        }
+
+        public void EstimatePoolPrewarmTargets(
+            out GameObject projPrefab,
+            out GameObject muzzlePrefab,
+            out GameObject hitPrefab,
+            out int projTarget,
+            out int hitTarget,
+            out int muzzleTarget)
+        {
+            projPrefab = GetProjectilePrefab(false);
+            muzzlePrefab = GetFireEffectPrefab();
+            hitPrefab = null;
+            if (projPrefab != null && projPrefab.TryGetComponent(out CollisionObject col) && col.hitEffectPrefab != null)
+            {
+                hitPrefab = col.hitEffectPrefab;
+            }
+            else if (weaponData != null)
+            {
+                hitPrefab = weaponData.hitEffectPrefab;
+            }
+
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            int shotsPerMuzzle = runtime != null && runtime.IsBurstFeederActive
+                ? Mathf.Max(1, runtime.BurstShotsPerMuzzle)
+                : 1;
+            int extra = playerManager != null && playerManager.currentPlayerData != null
+                ? Mathf.Max(0, Mathf.FloorToInt(playerManager.currentPlayerData.extraProjectiles))
+                : 0;
+
+            float cooldown = EffectiveCooldown > 0.001f ? EffectiveCooldown : 0.2f;
+            float attacksPerSecond = 1f / cooldown;
+            int projectilesPerAttack = shotsPerMuzzle + extra;
+
+            float projectileLifetime = DefaultProjectileLifetimeSeconds;
+
+            projTarget = Mathf.Clamp(
+                Mathf.CeilToInt(attacksPerSecond * projectilesPerAttack * projectileLifetime) + projectilesPerAttack,
+                10,
+                MaxProjectilePoolTarget);
+            hitTarget = Mathf.Clamp(
+                Mathf.CeilToInt(attacksPerSecond * projectilesPerAttack * DefaultHitEffectDurationSeconds * 1.5f) + projectilesPerAttack,
+                8,
+                MaxHitEffectPoolTarget);
+            muzzleTarget = Mathf.Clamp(
+                Mathf.CeilToInt(attacksPerSecond * shotsPerMuzzle * DefaultMuzzleEffectDurationSeconds * 1.5f) + 2,
+                6,
+                MaxMuzzleEffectPoolTarget);
         }
 
         public void SetThrusterVisualActive(bool active)
@@ -446,9 +571,13 @@ namespace Nytherion.GamePlay.Combat
 
             EnforceLocalOriginPose();
             SubscribePlayerDeath();
+            SubscribePlayerStatsChanged();
             AcquireMountPose();
-            GetComponentInParent<RideDroneRelicRuntime>()?.NotifyMountedWeaponVisualSync(this);
+            InvalidateRelicRuntimeCache();
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            runtime?.NotifyMountedWeaponVisualSync(this);
             SyncPoseAndVisuals(0f);
+            RequestPoolPrewarm();
         }
 
         public override void Attack(Vector2 direction, Vector3 targetPosition = default)
@@ -664,16 +793,73 @@ namespace Nytherion.GamePlay.Combat
 
         private RideDroneRelicRuntime ResolveRelicRuntime()
         {
-            RideDroneRelicRuntime runtime = GetComponentInParent<RideDroneRelicRuntime>();
-            if (runtime == null && IsCloneWeapon && cloneMuzzleOwner != null)
+            if (IsCloneWeapon && cloneMuzzleOwner != null)
             {
-                runtime = cloneMuzzleOwner.GetComponentInParent<RideDroneRelicRuntime>();
+                return cloneMuzzleOwner.ResolveRelicRuntime();
             }
+
+            Transform searchRoot = ResolveRuntimeSearchRoot();
+            if (cachedRelicRuntime != null)
+            {
+                if (cachedRuntimeSearchRoot == searchRoot)
+                {
+                    return cachedRelicRuntime.isActiveAndEnabled ? cachedRelicRuntime : null;
+                }
+                cachedRelicRuntime = null;
+                hasSearchedRelicRuntime = false;
+            }
+
+            if (!hasSearchedRelicRuntime || cachedRuntimeSearchRoot != searchRoot)
+            {
+                cachedRuntimeSearchRoot = searchRoot;
+                hasSearchedRelicRuntime = true;
+                cachedRelicRuntime = FindRelicRuntimeUncached();
+            }
+
+            return cachedRelicRuntime != null && cachedRelicRuntime.isActiveAndEnabled ? cachedRelicRuntime : null;
+        }
+
+        private Transform ResolveRuntimeSearchRoot()
+        {
+            if (playerManager != null) return playerManager.transform;
+            return transform.parent != null ? transform.parent : transform;
+        }
+
+        private RideDroneRelicRuntime FindRelicRuntimeUncached()
+        {
+            RideDroneRelicRuntime runtime = GetComponentInParent<RideDroneRelicRuntime>();
             if (runtime == null && playerManager != null)
             {
                 runtime = playerManager.GetComponent<RideDroneRelicRuntime>();
             }
-            return runtime != null && runtime.isActiveAndEnabled ? runtime : null;
+            return runtime;
+        }
+
+        private void SubscribePlayerStatsChanged()
+        {
+            if (IsCloneWeapon) return;
+            PlayerManager target = playerManager;
+            if (subscribedStatsPlayerManager == target) return;
+            UnsubscribePlayerStatsChanged();
+            subscribedStatsPlayerManager = target;
+            if (subscribedStatsPlayerManager != null)
+            {
+                subscribedStatsPlayerManager.OnPlayerStatsChanged += HandlePlayerStatsChanged;
+            }
+        }
+
+        private void UnsubscribePlayerStatsChanged()
+        {
+            if (subscribedStatsPlayerManager != null)
+            {
+                subscribedStatsPlayerManager.OnPlayerStatsChanged -= HandlePlayerStatsChanged;
+                subscribedStatsPlayerManager = null;
+            }
+        }
+
+        private void HandlePlayerStatsChanged()
+        {
+            RequestPoolPrewarm();
         }
 
         protected override void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent)
@@ -1399,9 +1585,12 @@ namespace Nytherion.GamePlay.Combat
         {
             if (IsCloneWeapon || !initialized) return;
             SubscribePlayerDeath();
+            SubscribePlayerStatsChanged();
             AcquireMountPose();
-            GetComponentInParent<RideDroneRelicRuntime>()?.NotifyMountedWeaponVisualSync(this);
+            InvalidateRelicRuntimeCache();
+            ResolveRelicRuntime()?.NotifyMountedWeaponVisualSync(this);
             SyncPoseAndVisuals(0f);
+            RequestPoolPrewarm();
         }
 
         private void OnDisable()
@@ -1412,6 +1601,14 @@ namespace Nytherion.GamePlay.Combat
             currentVerticalOffset = 0f;
             ClearDashEffects();
             UnsubscribePlayerDeath();
+            UnsubscribePlayerStatsChanged();
+            InvalidateRelicRuntimeCache();
+            lastPrewarmProjPrefab = null;
+            lastPrewarmMuzzlePrefab = null;
+            lastPrewarmHitPrefab = null;
+            lastPrewarmProjTarget = 0;
+            lastPrewarmHitTarget = 0;
+            lastPrewarmMuzzleTarget = 0;
             ReleaseMountPose();
         }
 
@@ -1419,6 +1616,8 @@ namespace Nytherion.GamePlay.Combat
         {
             DestroyDashEffectHost();
             UnsubscribePlayerDeath();
+            UnsubscribePlayerStatsChanged();
+            InvalidateRelicRuntimeCache();
             ReleaseMountPose();
         }
 

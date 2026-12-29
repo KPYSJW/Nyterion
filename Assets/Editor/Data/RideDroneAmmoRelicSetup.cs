@@ -1319,6 +1319,244 @@ namespace Nytherion.Editor
 
                     results.Add("PASS 드론 유물 6종 탑승 전용·교체 정리·보존·비장착 안전: 비장착/다른무기 효과없음, 교체 즉시 스탯·로봇·실드·레이저 정리, 잔량·쿨타임·타이머 정지/보존 및 재장착 이어받기, 선장착/비장착 안전 확인");
                 });
+
+                // 13. 풀 미리 채우기(분할·상한·중복방지·전투 중 Instantiate 감소) 및 런타임 캐시 검증
+                RunVerificationStep(results, "풀 미리 채우기·상한·전투중 Instantiate 비교·런타임 캐시", () =>
+                {
+                    GameObject plasmaProj = AssetDatabase.LoadAssetAtPath<GameObject>(PlasmaProjPrefabPath);
+                    GameObject plasmaMuzzle = AssetDatabase.LoadAssetAtPath<GameObject>(PlasmaMuzzlePrefabPath);
+                    GameObject plasmaHit = AssetDatabase.LoadAssetAtPath<GameObject>(PlasmaHitPrefabPath);
+
+                    // (a-0) 초기화 전 PrewarmPool 요청: Initialize 미호출, 풀 구조 미생성, 중복 요청 병합, 이후 Initialize/SpawnFromPool 뒤 목표까지 채움
+                    GameObject preInitPoolObj = new GameObject("PreInitPrewarmPool");
+                    SceneManager.MoveGameObjectToScene(preInitPoolObj, testScene);
+                    ObjectPoolManager preInitPool = preInitPoolObj.AddComponent<ObjectPoolManager>();
+                    try
+                    {
+                        preInitPool.PrewarmPool(plasmaProj, 12, 3);
+                        preInitPool.PrewarmPool(plasmaProj, 8, 3);
+                        preInitPool.PrewarmPool(plasmaProj, 15, 3);
+                        if (preInitPool.poolDictionary != null || preInitPool.GetPoolTotalCount(plasmaProj.name) != 0 ||
+                            preInitPool.StepPrewarm() != 0 || !preInitPool.HasPendingPrewarm || preInitPoolObj.transform.childCount != 0)
+                        {
+                            throw new InvalidOperationException("초기화 전 PrewarmPool이 풀을 조기 생성하거나 요청을 누락함");
+                        }
+
+                        preInitPool.Initialize();
+                        if (!preInitPool.HasPendingPrewarm || preInitPool.GetPoolTotalCount(plasmaProj.name) != 0)
+                            throw new InvalidOperationException("Initialize 직후 보관된 Prewarm 요청이 지워지거나 동기 생성됨");
+
+                        while (preInitPool.HasPendingPrewarm)
+                        {
+                            if (preInitPool.StepPrewarm() > 3)
+                                throw new InvalidOperationException("초기화 후 프레임당 최대 생성 수(3) 초과");
+                        }
+                        if (preInitPool.GetPoolTotalCount(plasmaProj.name) != 15 ||
+                            preInitPool.GetPoolAvailableCount(plasmaProj.name) != 15)
+                        {
+                            throw new InvalidOperationException($"초기화 전 병합 요청 목표(15) 미달: total={preInitPool.GetPoolTotalCount(plasmaProj.name)}");
+                        }
+                    }
+                    finally
+                    {
+                        Object.DestroyImmediate(preInitPoolObj);
+                    }
+
+                    // 초기화 전 보관 요청이 있는 상태에서 SpawnFromPool이 먼저 불려도 안전하고 남은 부족분만 채움
+                    GameObject preInitSpawnPoolObj = new GameObject("PreInitSpawnFirstPool");
+                    SceneManager.MoveGameObjectToScene(preInitSpawnPoolObj, testScene);
+                    ObjectPoolManager preInitSpawnPool = preInitSpawnPoolObj.AddComponent<ObjectPoolManager>();
+                    try
+                    {
+                        preInitSpawnPool.PrewarmPool(plasmaProj, 14, 3);
+                        GameObject first = preInitSpawnPool.SpawnFromPool(plasmaProj, testOrigin, Quaternion.identity);
+                        if (first == null || preInitSpawnPool.GetPoolTotalCount(plasmaProj.name) != 10)
+                            throw new InvalidOperationException("초기화 전 요청 상태에서 SpawnFromPool 지연 초기화 실패");
+                        while (preInitSpawnPool.HasPendingPrewarm) preInitSpawnPool.StepPrewarm();
+                        if (preInitSpawnPool.GetPoolTotalCount(plasmaProj.name) != 14)
+                            throw new InvalidOperationException($"SpawnFromPool 후 남은 부족분 채우기 실패: total={preInitSpawnPool.GetPoolTotalCount(plasmaProj.name)}");
+                    }
+                    finally
+                    {
+                        Object.DestroyImmediate(preInitSpawnPoolObj);
+                    }
+
+                    // (a) 별도 격리 풀에서 프레임당 분할(최대 3개)·중복 요청·중복 반환 방지 검증
+                    GameObject isolatedPoolObj = new GameObject("PrewarmUnitPool");
+                    SceneManager.MoveGameObjectToScene(isolatedPoolObj, testScene);
+                    ObjectPoolManager isolatedPool = isolatedPoolObj.AddComponent<ObjectPoolManager>();
+                    isolatedPool.Initialize();
+                    try
+                    {
+                        isolatedPool.PrewarmPool(plasmaProj, 10, 3);
+                        int step1 = isolatedPool.StepPrewarm();
+                        int step2 = isolatedPool.StepPrewarm();
+                        if (step1 != 3 || step2 != 3 || isolatedPool.GetPoolTotalCount(plasmaProj.name) != 6)
+                            throw new InvalidOperationException($"프레임당 분할 생성 불일치: step1={step1}, step2={step2}, total={isolatedPool.GetPoolTotalCount(plasmaProj.name)}");
+
+                        // 같은 프리팹에 더 작거나 같은 목표를 재요청해도 중복 생성하지 않음
+                        isolatedPool.PrewarmPool(plasmaProj, 8, 3);
+                        isolatedPool.PrewarmPool(plasmaProj, 10, 3);
+                        while (isolatedPool.HasPendingPrewarm)
+                        {
+                            if (isolatedPool.StepPrewarm() > 3)
+                                throw new InvalidOperationException("프레임당 최대 생성 수(3) 초과");
+                        }
+                        if (isolatedPool.GetPoolTotalCount(plasmaProj.name) != 10 ||
+                            isolatedPool.GetPoolAvailableCount(plasmaProj.name) != 10)
+                        {
+                            throw new InvalidOperationException($"목표 10 채우기 불일치: total={isolatedPool.GetPoolTotalCount(plasmaProj.name)}, avail={isolatedPool.GetPoolAvailableCount(plasmaProj.name)}");
+                        }
+
+                        // 더 큰 목표(14) 요청 시 부족분(4)만 추가 생성
+                        isolatedPool.PrewarmPool(plasmaProj, 14, 3);
+                        while (isolatedPool.HasPendingPrewarm) isolatedPool.StepPrewarm();
+                        if (isolatedPool.GetPoolTotalCount(plasmaProj.name) != 14)
+                            throw new InvalidOperationException($"목표 상향 추가 생성 불일치: total={isolatedPool.GetPoolTotalCount(plasmaProj.name)}");
+
+                        // 모든 미리 채워진 오브젝트는 비활성 상태이며 중복 ReturnToPool 시 중복 등록되지 않음
+                        GameObject spawned = isolatedPool.SpawnFromPool(plasmaProj.name, testOrigin, Quaternion.identity);
+                        isolatedPool.ReturnToPool(plasmaProj.name, spawned);
+                        isolatedPool.ReturnToPool(plasmaProj.name, spawned);
+                        if (isolatedPool.GetPoolAvailableCount(plasmaProj.name) != 14)
+                            throw new InvalidOperationException($"중복 반환 차단 실패: avail={isolatedPool.GetPoolAvailableCount(plasmaProj.name)}");
+
+                        // (b) 상한(탄 64, 피격 24, 총구 12) 및 공격 속도 급증 재계산 검증
+                        float savedSpeed = pm.currentPlayerData.rangedSpeed;
+                        float savedExtra = pm.currentPlayerData.extraProjectiles;
+                        try
+                        {
+                            burstEffect.ApplyEffect(pm, 7);  // 4점사
+                            plasmaEffect.ApplyEffect(pm, 1);
+                            runtime.FlushPendingRemovals();
+                            pm.currentPlayerData.rangedSpeed = 5f;
+                            pm.currentPlayerData.extraProjectiles = 4f;
+                            drone.EstimatePoolPrewarmTargets(out _, out _, out _, out int capProj, out int capHit, out int capMuzzle);
+                            if (capProj != RideDroneWeapon.MaxProjectilePoolTarget ||
+                                capHit != RideDroneWeapon.MaxHitEffectPoolTarget ||
+                                capMuzzle != RideDroneWeapon.MaxMuzzleEffectPoolTarget)
+                            {
+                                throw new InvalidOperationException($"풀 상한 불일치: proj={capProj}/64, hit={capHit}/24, muzzle={capMuzzle}/12");
+                            }
+                        }
+                        finally
+                        {
+                            pm.currentPlayerData.rangedSpeed = savedSpeed;
+                            pm.currentPlayerData.extraProjectiles = savedExtra;
+                        }
+
+                        // (c) Lv7 4점사 + 플라즈마 기본 공격 속도로 2초 이상 전투 시 새로 Instantiate되는 탄 수 비교 (수정 전 vs 수정 후)
+                        int baselineInstantiates;
+                        int prewarmedInstantiates;
+                        float cooldown = Mathf.Max(0.02f, droneData.cooldown);
+                        int attacksInTwoSeconds = Mathf.CeilToInt(2.05f / cooldown);
+
+                        // 수정 전 방식: 최초 10개 풀로 시작, 미리 채우기 없음 (Lv7 4점사 2초 이상 총 발사 수만큼 SpawnFromPool 호출)
+                        int totalShotsInTwoSeconds = attacksInTwoSeconds * 4;
+                        GameObject beforePoolObj = new GameObject("BeforeCombatPool");
+                        SceneManager.MoveGameObjectToScene(beforePoolObj, testScene);
+                        ObjectPoolManager beforePool = beforePoolObj.AddComponent<ObjectPoolManager>();
+                        beforePool.pools = new List<ObjectPoolManager.Pool>
+                        {
+                            new ObjectPoolManager.Pool { tag = plasmaProj.name, prefab = plasmaProj, size = 10 }
+                        };
+                        beforePool.Initialize();
+                        try
+                        {
+                            beforePool.ResetFallbackInstantiateCounts();
+                            for (int s = 0; s < totalShotsInTwoSeconds; s++)
+                            {
+                                beforePool.SpawnFromPool(plasmaProj, testOrigin, Quaternion.identity);
+                            }
+                            baselineInstantiates = beforePool.GetFallbackInstantiateCount(plasmaProj.name);
+                        }
+                        finally
+                        {
+                            Object.DestroyImmediate(beforePoolObj);
+                        }
+
+                        // 수정 후 방식: 미리 채우기 완료 후 동일한 2초 이상 실제 드론 공격·점사 진행
+                        PropertyInfo instanceProp = typeof(ObjectPoolManager).GetProperty("Instance", BindingFlags.Static | BindingFlags.Public);
+                        ObjectPoolManager savedInstance = ObjectPoolManager.Instance;
+                        GameObject afterPoolObj = new GameObject("AfterCombatPool");
+                        SceneManager.MoveGameObjectToScene(afterPoolObj, testScene);
+                        ObjectPoolManager afterPool = afterPoolObj.AddComponent<ObjectPoolManager>();
+                        afterPool.Initialize();
+                        try
+                        {
+                            instanceProp.SetValue(null, afterPool);
+                            typeof(PlayerManager).GetField("objectPool", privateInstance)?.SetValue(pm, afterPool);
+
+                            // 이전 요청 기록을 비우고 드론 미리 채우기 실행
+                            InvokeOptionalLifecycle(drone, "OnDisable");
+                            InvokeOptionalLifecycle(drone, "OnEnable");
+                            drone.RequestPoolPrewarm();
+                            while (afterPool.HasPendingPrewarm) afterPool.StepPrewarm();
+                            foreach (CollisionObject c in afterPoolObj.GetComponentsInChildren<CollisionObject>(true)) InvokeOptionalLifecycle(c, "Awake");
+                            foreach (PlasmaExplosionModifier m in afterPoolObj.GetComponentsInChildren<PlasmaExplosionModifier>(true)) InvokeOptionalLifecycle(m, "Awake");
+                            afterPool.ResetFallbackInstantiateCounts();
+
+                            for (int a = 0; a < attacksInTwoSeconds; a++)
+                            {
+                                ResetWeaponCooldown(drone);
+                                drone.Attack(Vector2.right, testOrigin + new Vector3(10f, 0f, 0f));
+                                StepBurstToCompletion(drone, 12, 0.02f);
+                            }
+                            prewarmedInstantiates = afterPool.GetFallbackInstantiateCount(plasmaProj.name);
+                        }
+                        finally
+                        {
+                            instanceProp.SetValue(null, savedInstance);
+                            typeof(PlayerManager).GetField("objectPool", privateInstance)?.SetValue(pm, pool);
+                            Object.DestroyImmediate(afterPoolObj);
+                        }
+
+                        if (baselineInstantiates <= 0 || prewarmedInstantiates != 0)
+                        {
+                            throw new InvalidOperationException(
+                                $"전투 중 Instantiate 감소 검증 실패: before={baselineInstantiates}, after={prewarmedInstantiates}");
+                        }
+
+                        // (d) 런타임 캐시 검증: 유물 해제·재장착·비활성화·무기 교체 즉시 반영
+                        burstEffect.RemoveEffect(pm, 7);
+                        plasmaEffect.RemoveEffect(pm, 1);
+                        runtime.FlushPendingRemovals();
+                        ReturnAllActiveProjectiles(poolRoot, pool);
+                        ResetWeaponCooldown(drone);
+                        drone.Attack(Vector2.right, testOrigin + new Vector3(10f, 0f, 0f));
+                        if (GetActiveProjectiles(poolRoot).Count != 1 || GetActiveProjectiles(poolRoot)[0].poolTag != "RideDroneProj")
+                            throw new InvalidOperationException("캐시 상태에서 유물 해제 즉시 반영 실패");
+
+                        // 런타임 비활성 시 즉시 무시, 재활성 시 즉시 반영
+                        burstEffect.ApplyEffect(pm, 4);
+                        plasmaEffect.ApplyEffect(pm, 1);
+                        runtime.FlushPendingRemovals();
+                        runtime.enabled = false;
+                        ReturnAllActiveProjectiles(poolRoot, pool);
+                        ResetWeaponCooldown(drone);
+                        drone.Attack(Vector2.right, testOrigin + new Vector3(10f, 0f, 0f));
+                        if (GetActiveProjectiles(poolRoot).Count != 1 || GetActiveProjectiles(poolRoot)[0].poolTag != "RideDroneProj")
+                            throw new InvalidOperationException("캐시된 런타임 비활성 상태 무시 실패");
+
+                        runtime.enabled = true;
+                        ReturnAllActiveProjectiles(poolRoot, pool);
+                        ResetWeaponCooldown(drone);
+                        drone.Attack(Vector2.right, testOrigin + new Vector3(10f, 0f, 0f));
+                        StepBurstToCompletion(drone, 12, 0.02f);
+                        if (GetActiveProjectiles(poolRoot).Count != 3 || GetActiveProjectiles(poolRoot)[0].poolTag != "RideDronePlasmaProj")
+                            throw new InvalidOperationException("캐시된 런타임 재활성 즉시 반영 실패");
+
+                        burstEffect.RemoveEffect(pm, 4);
+                        plasmaEffect.RemoveEffect(pm, 1);
+                        runtime.FlushPendingRemovals();
+
+                        results.Add($"PASS 풀 미리 채우기·상한·전투중 Instantiate 비교·런타임 캐시: 프레임당 3개 분할·중복방지·상한(64/24/12), Lv7 4점사+플라즈마 2초 전투 중 신규 Instantiate 수정전={baselineInstantiates} -> 수정후={prewarmedInstantiates}, 캐시 즉시 반영 확인");
+                    }
+                    finally
+                    {
+                        Object.DestroyImmediate(isolatedPoolObj);
+                    }
+                });
             }
             finally
             {

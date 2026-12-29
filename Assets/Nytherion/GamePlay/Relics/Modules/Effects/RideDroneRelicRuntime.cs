@@ -193,6 +193,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             SyncSubscriptions();
             lastMountedState = IsMounted;
+            GetMountedDrone()?.BindRelicRuntime(this);
         }
 
         private void RefreshOwnerComponentReferences()
@@ -229,6 +230,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         public void NotifyMountedWeaponVisualSync(RideDroneWeapon drone)
         {
             if (drone == null || drone.IsCloneWeapon) return;
+            drone.BindRelicRuntime(this);
             drone.SetThrusterVisualActive(thrusterActive);
             drone.SetShieldGlowActive(IsShieldUp);
         }
@@ -878,6 +880,13 @@ namespace Nytherion.Gameplay.Relics.Modules
             burstDamageMultiplier = Mathf.Max(0.01f, damageMultiplier);
             burstBaseShotInterval = Mathf.Max(0.005f, baseShotInterval);
             burstCooldownFillRatio = Mathf.Clamp(cooldownFillRatio, 0.1f, 1f);
+
+            RideDroneWeapon mountedDrone = GetMountedDrone();
+            if (mountedDrone != null)
+            {
+                mountedDrone.BindRelicRuntime(this);
+                mountedDrone.RequestPoolPrewarm();
+            }
         }
 
         public void RequestRemoveBurstFeeder(object source)
@@ -914,6 +923,13 @@ namespace Nytherion.Gameplay.Relics.Modules
             plasmaDirectDamageMultiplier = Mathf.Max(0.01f, directDamageMultiplier);
             plasmaExplosionDamageRatio = Mathf.Max(0f, explosionDamageRatio);
             plasmaExplosionRadius = Mathf.Max(0.05f, explosionRadius);
+
+            RideDroneWeapon mountedDrone = GetMountedDrone();
+            if (mountedDrone != null)
+            {
+                mountedDrone.BindRelicRuntime(this);
+                mountedDrone.RequestPoolPrewarm();
+            }
         }
 
         public void RequestRemovePlasmaMagazine(object source)
@@ -1113,6 +1129,12 @@ namespace Nytherion.Gameplay.Relics.Modules
                     }
                     SyncShieldVfxTransform();
                 }
+                RideDroneWeapon mountedDrone = GetMountedDrone();
+                if (mountedDrone != null)
+                {
+                    mountedDrone.BindRelicRuntime(this);
+                    mountedDrone.RequestPoolPrewarm();
+                }
             }
 
             SyncDroneVisuals();
@@ -1249,6 +1271,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (weapon is RideDroneWeapon drone && !drone.IsCloneWeapon)
             {
                 NotifyMountedWeaponVisualSync(drone);
+                drone.RequestPoolPrewarm();
             }
         }
 
@@ -1258,6 +1281,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 RecalculateShieldCapacity(preserveState: true);
             }
+            GetMountedDrone()?.RequestPoolPrewarm();
         }
 
         private void HandlePlayerEnteredRoom(RoomFirstDungeonGenerator.Room current, RoomFirstDungeonGenerator.Room previous)
@@ -1321,6 +1345,12 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
 
             SyncDroneVisuals();
+            RideDroneWeapon mountedOnEnable = GetMountedDrone();
+            if (mountedOnEnable != null)
+            {
+                mountedOnEnable.BindRelicRuntime(this);
+                mountedOnEnable.RequestPoolPrewarm();
+            }
         }
 
         private void OnDisable()
