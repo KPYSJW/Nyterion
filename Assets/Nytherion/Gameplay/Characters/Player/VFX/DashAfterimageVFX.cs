@@ -56,11 +56,11 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Play(Vector2 direction, float distance, float duration)
         {
             isPlaying = false;
-            if (TryGetActiveRideDrone(out RideDroneWeapon rideDrone))
+            if (TryGetActiveValkyrie(out ValkyrieWeapon valkyrie))
             {
                 sheetPlaying = false;
                 if (sheetRenderer != null) sheetRenderer.gameObject.SetActive(false);
-                rideDrone.PlayMountedDashEffect(direction, distance, duration);
+                valkyrie.PlayMountedDashEffect(direction, distance, duration);
                 return;
             }
 
@@ -84,20 +84,20 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Stop()
         {
             isPlaying = false;
-            if (TryGetActiveRideDrone(out RideDroneWeapon rideDrone))
+            if (TryGetActiveValkyrie(out ValkyrieWeapon valkyrie))
             {
-                rideDrone.StopMountedDashSpawning();
+                valkyrie.StopMountedDashSpawning();
             }
         }
 
-        private bool TryGetActiveRideDrone(out RideDroneWeapon rideDrone)
+        private bool TryGetActiveValkyrie(out ValkyrieWeapon valkyrie)
         {
-            rideDrone = null;
+            valkyrie = null;
             if (TryGetComponent(out PlayerCombat combat) &&
-                combat.currentWeapon is RideDroneWeapon drone &&
+                combat.currentWeapon is ValkyrieWeapon drone &&
                 drone != null && drone.isActiveAndEnabled)
             {
-                rideDrone = drone;
+                valkyrie = drone;
                 return true;
             }
             return false;

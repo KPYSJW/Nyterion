@@ -15,10 +15,10 @@ MonoBehaviour:
   relicName: DroneThruster
   koreanName: "\uC30D\uBC1C \uCD94\uC9C4\uAE30"
   englishName: Twin Thruster
-  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4
-    +18% (\uB808\uBCA8\uB2F9 +2%p), \uB300\uC2DC \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04
+  description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4
+    +18% (\uB808\uBCA8\uB2F9 +1.6%p), \uB300\uC2DC \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04
     -8% (\uB808\uBCA8\uB2F9 -1.5%p), \uB300\uC2DC \uAC70\uB9AC +20%."
-  description_EN: While riding the Ride Drone, gain +18% move speed (+2pp per level),
+  description_EN: While riding Valkyrie, gain +18% move speed (+1.6pp per level),
     -8% dash cooldown (-1.5pp per level), and +20% dash distance.
   Image: {fileID: 21300000, guid: b4abd6f5ec2d85f4eb7b8d81c5110c5f, type: 3}
   rarity: 2
@@ -26,9 +26,9 @@ MonoBehaviour:
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4\uC640
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4\uC640
       \uB300\uC2DC \uC131\uB2A5\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
-    description_EN: Improves move speed and dash mobility while riding the Ride Drone.
+    description_EN: Improves move speed and dash mobility while riding Valkyrie.
     condition:
       rid: -2
     effects:
@@ -76,7 +76,7 @@ MonoBehaviour:
       type: {class: DroneThrusterRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         moveSpeedPercent: 0.08
-        moveSpeedPercentPerLevel: 0.02
+        moveSpeedPercentPerLevel: 0.016
         dashCooldownReductionPercent: 0.08
         dashCooldownReductionPercentPerLevel: 0.015
         mountedMoveSpeedBonusPercent: 0.1

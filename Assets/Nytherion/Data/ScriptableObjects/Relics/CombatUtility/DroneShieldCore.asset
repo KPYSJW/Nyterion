@@ -15,22 +15,22 @@ MonoBehaviour:
   relicName: DroneShieldCore
   koreanName: "\uBCF4\uD638\uB9C9 \uBC1C\uC0DD\uAE30"
   englishName: Shield Projector
-  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825\uC758
+  description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825\uC758
     22.5% (\uB808\uBCA8\uB2F9 +3%p) \uD53C\uD574\uB97C \uD761\uC218\uD558\uB294 \uBCF4\uD638\uB9C9\uC744
     \uC0DD\uC131\uD569\uB2C8\uB2E4. \uD30C\uAD34 \uD6C4 7\uCD08 \uB4A4 \uC7AC\uC0DD\uC131\uB429\uB2C8\uB2E4."
-  description_EN: While riding the Ride Drone, generates a shield absorbing 22.5%
-    of max health (+3pp per level), regenerating 7s after breaking.
+  description_EN: While riding Valkyrie, generates a shield absorbing 22.5% of max
+    health (+3pp per level), regenerating 7s after breaking.
   Image: {fileID: 21300000, guid: 2f1f5a6ccd4fa1c46a183cdea2eee5cb, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825
       \uBE44\uB840 \uC804\uC6A9 \uBCF4\uD638\uB9C9\uC744 \uC8FC\uAE30\uC801\uC73C\uB85C
       \uC0DD\uC131\uD569\uB2C8\uB2E4."
-    description_EN: While riding the Ride Drone, periodically generates a dedicated
-      shield scaling with max health.
+    description_EN: While riding Valkyrie, periodically generates a dedicated shield
+      scaling with max health.
     condition:
       rid: -2
     effects:

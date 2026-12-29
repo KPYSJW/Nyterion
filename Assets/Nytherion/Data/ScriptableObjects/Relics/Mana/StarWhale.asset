@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: StarWhale
   koreanName: "\ubcc4\uace0\ub798"
   englishName: "Star Whale"
-  description_KR: "• 최대 마나 +40 (레벨당 +10)\n[마나 25% 이하 · 쿨타임 20초]\n• 최대 마나의 +30% 즉시 회복 (레벨당 +5%)"
-  description_EN: "• Max Mana +40 (+10 / Lv)\n[Below 25% Mana · 20s CD]\n• Instantly restore +30% Max Mana (+5% / Lv)"
+  description_KR: "• 최대 마나 +40 (레벨당 +8)\n[마나 25% 이하 · 쿨타임 20초]\n• 최대 마나의 +30% 즉시 회복 (레벨당 +5%)"
+  description_EN: "• Max Mana +40 (+8 / Lv)\n[Below 25% Mana · 20s CD]\n• Instantly restore +30% Max Mana (+5% / Lv)"
   Image: {fileID: 21300000, guid: 954546a119ab4146a6de65ea372233b3, type: 3}
   rarity: 3
   level: 1
@@ -61,7 +61,7 @@ MonoBehaviour:
         statModifiers:
         - stat: 17
           value: 40
-          valuePerLevel: 10
+          valuePerLevel: 8
           isPercentage: 0
     - rid: 1002
       type: {class: LowManaBurstRecoveryEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}

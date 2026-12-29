@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Mystical Crystal
   koreanName: "\uC2E0\uBE44\uB85C\uC6B4 \uC218\uC815"
-  description_KR: "• 모든 기본 능력치 +6%"
-  description_EN: "• All Base Stats +6%"
+  description_KR: "• 모든 기본 능력치 +6% (레벨당 +1.2%)"
+  description_EN: "• All Base Stats +6% (+1.2% / Lv)"
   Image: {fileID: 21300000, guid: cc676c8f40cd98145a7b3ae8f7584836, type: 3}
   rarity: 2
   level: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 15
     value: 0.06
-    valuePerLevel: 0
+    valuePerLevel: 0.012
     isPercentage: 1
   references:
     version: 2
@@ -59,5 +59,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 15
           value: 0.06
-          valuePerLevel: 0
+          valuePerLevel: 0.012
           isPercentage: 1

@@ -24,6 +24,6 @@ public class RelicTestHelper : MonoBehaviour
             return;
         }
 
-        relicManager.AddNewRelicToStorage(testRelicToAdd);
+        relicManager.AddNewRelicToStorage(testRelicToAdd, refundDuplicateAsGold: false);
     }   
 }

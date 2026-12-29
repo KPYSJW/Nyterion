@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: b70548696720bbc439b72046db108a05
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 52
+        height: 95
+      alignment: 9
+      pivot: {x: -0.019231, y: 0.442105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03cb386f33c70bf40800000000000000
+      internalID: 152430712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 93
+        width: 37
+        height: 85
+      alignment: 9
+      pivot: {x: -0.432432, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b30cdc7b616be10800000000000000
+      internalID: 141933148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 10
+        width: 35
+        height: 72
+      alignment: 9
+      pivot: {x: -0.514286, y: 0.569444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f65f0372ba55b5b70800000000000000
+      internalID: 87979871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 6
+        width: 40
+        height: 76
+      alignment: 9
+      pivot: {x: -0.350000, y: 0.565789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d1660a86cf217fb0800000000000000
+      internalID: 20689236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 12
+        width: 38
+        height: 70
+      alignment: 9
+      pivot: {x: -0.447368, y: 0.528571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7785796a74806920800000000000000
+      internalID: 140212671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 27
+        width: 18
+        height: 55
+      alignment: 9
+      pivot: {x: -1.555556, y: 0.381818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2761d0dc34c0f8790800000000000000
+      internalID: 79345052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 95
+        width: 45
+        height: 83
+      alignment: 9
+      pivot: {x: -0.155556, y: 0.530120}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0f54bae9aee11360800000000000000
+      internalID: 235337528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 93
+        width: 37
+        height: 85
+      alignment: 9
+      pivot: {x: -0.405405, y: 0.494118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a8c3959777fc430800000000000000
+      internalID: 208467803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 90
+        width: 41
+        height: 88
+      alignment: 9
+      pivot: {x: -0.292683, y: 0.431818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00aa1a213e5c85360800000000000000
+      internalID: 241244932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 93
+        width: 45
+        height: 85
+      alignment: 9
+      pivot: {x: -0.177778, y: 0.458824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad99bf3f05a8371a0800000000000000
+      internalID: 220732011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 97
+        width: 40
+        height: 81
+      alignment: 9
+      pivot: {x: -0.350000, y: 0.493827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc65be80ffb4b0e90800000000000000
+      internalID: 150368547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 26
+        width: 30
+        height: 56
+      alignment: 9
+      pivot: {x: -0.700000, y: 0.267857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de5fbd235289effe0800000000000000
+      internalID: 163734672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_0
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 95
+        width: 114
+        height: 83
+      alignment: 9
+      pivot: {x: 0.438596, y: 0.240964}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c85aa04fbba00590800000000000000
+      internalID: 184758710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 289
+        width: 95
+        height: 110
+      alignment: 9
+      pivot: {x: 0.326316, y: 0.427273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff4d9ec4d580dd770800000000000000
+      internalID: 236327408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 179
+        width: 97
+        height: 106
+      alignment: 9
+      pivot: {x: 0.350515, y: 0.462264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50ab1c6ebae8a90f0800000000000000
+      internalID: 16433386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 286
+        width: 97
+        height: 113
+      alignment: 9
+      pivot: {x: 0.350515, y: 0.486726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2650e7b16b83f83d0800000000000000
+      internalID: 140839986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_4
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 286
+        width: 99
+        height: 113
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.477876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d7d608cab2bc55d0800000000000000
+      internalID: 13178058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_5
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 184
+        width: 60
+        height: 101
+      alignment: 9
+      pivot: {x: -0.033333, y: 0.514851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea089f034d367e200800000000000000
+      internalID: 4612022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 29
+        width: 50
+        height: 53
+      alignment: 9
+      pivot: {x: -0.260000, y: 0.490566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f467e89b9727fb0800000000000000
+      internalID: 136809571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_Split_7
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 29
+        width: 47
+        height: 53
+      alignment: 9
+      pivot: {x: -0.361702, y: 0.452830}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e77a3658c56b8b450800000000000000
+      internalID: 116951834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.437500, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b13aec8f3ff59f940800000000000000
+      internalID: 158707314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 292
+        width: 102
+        height: 107
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.495327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad1cc2cce5a3e4950800000000000000
+      internalID: 58642537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 182
+        width: 109
+        height: 103
+      alignment: 9
+      pivot: {x: 0.495413, y: 0.514563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deed76c36190e6ee0800000000000000
+      internalID: 108955349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 179
+        width: 108
+        height: 106
+      alignment: 9
+      pivot: {x: 0.481481, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a689b671a69e577f0800000000000000
+      internalID: 105296722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 179
+        width: 110
+        height: 106
+      alignment: 9
+      pivot: {x: 0.481818, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c1afc91212f4d680800000000000000
+      internalID: 208362469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 292
+        width: 100
+        height: 107
+      alignment: 9
+      pivot: {x: 0.530000, y: 0.514019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecc8e942f96abcf20800000000000000
+      internalID: 215566900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Legendary_Ice_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 89
+        width: 66
+        height: 89
+      alignment: 9
+      pivot: {x: 0.818182, y: 0.404494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e556ccd95e091890800000000000000
+      internalID: 183991294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 592b6fb4e51a5f5b0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Legendary_Ice_Chop_0: 152430712
+      HatchetAttack_Legendary_Ice_Chop_1: 141933148
+      HatchetAttack_Legendary_Ice_Chop_2: 87979871
+      HatchetAttack_Legendary_Ice_Chop_3: 20689236
+      HatchetAttack_Legendary_Ice_Chop_4: 140212671
+      HatchetAttack_Legendary_Ice_Chop_5: 79345052
+      HatchetAttack_Legendary_Ice_Hook_0: 235337528
+      HatchetAttack_Legendary_Ice_Hook_1: 208467803
+      HatchetAttack_Legendary_Ice_Hook_2: 241244932
+      HatchetAttack_Legendary_Ice_Hook_3: 220732011
+      HatchetAttack_Legendary_Ice_Hook_4: 150368547
+      HatchetAttack_Legendary_Ice_Hook_5: 163734672
+      HatchetAttack_Legendary_Ice_Split_0: 184758710
+      HatchetAttack_Legendary_Ice_Split_1: 236327408
+      HatchetAttack_Legendary_Ice_Split_2: 16433386
+      HatchetAttack_Legendary_Ice_Split_3: 140839986
+      HatchetAttack_Legendary_Ice_Split_4: 13178058
+      HatchetAttack_Legendary_Ice_Split_5: 4612022
+      HatchetAttack_Legendary_Ice_Split_6: 136809571
+      HatchetAttack_Legendary_Ice_Split_7: 116951834
+      HatchetAttack_Legendary_Ice_DashSpin_0: 158707314
+      HatchetAttack_Legendary_Ice_DashSpin_1: 58642537
+      HatchetAttack_Legendary_Ice_DashSpin_2: 108955349
+      HatchetAttack_Legendary_Ice_DashSpin_3: 105296722
+      HatchetAttack_Legendary_Ice_DashSpin_4: 208362469
+      HatchetAttack_Legendary_Ice_DashSpin_5: 215566900
+      HatchetAttack_Legendary_Ice_DashSpin_6: 183991294
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: 0892d86efea5210c848452f7d98dd11e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 188
+        width: 54
+        height: 94
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.446809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 458291e05e4ae9180800000000000000
+      internalID: 177117494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 91
+        width: 35
+        height: 83
+      alignment: 9
+      pivot: {x: -0.514286, y: 0.506024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f2845ee27a9c99d0800000000000000
+      internalID: 74093323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 15
+        width: 35
+        height: 69
+      alignment: 9
+      pivot: {x: -0.514286, y: 0.594203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 857bf329718434f70800000000000000
+      internalID: 105682045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 23
+        width: 39
+        height: 61
+      alignment: 9
+      pivot: {x: -0.384615, y: 0.704918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f4388b1890285320800000000000000
+      internalID: 100664463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 30
+        width: 26
+        height: 54
+      alignment: 9
+      pivot: {x: -1.115385, y: 0.685185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dac96f3f5700fe20800000000000000
+      internalID: 130746942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 58
+        width: 6
+        height: 26
+      alignment: 9
+      pivot: {x: -4.666667, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ac600d972b405580800000000000000
+      internalID: 43074175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 87
+        width: 44
+        height: 87
+      alignment: 9
+      pivot: {x: -0.136364, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3911cb829c0481bb0800000000000000
+      internalID: 136727236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 93
+        width: 35
+        height: 81
+      alignment: 9
+      pivot: {x: -0.457143, y: 0.493827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a90f46fd0da5afd10800000000000000
+      internalID: 3537493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 90
+        width: 42
+        height: 84
+      alignment: 9
+      pivot: {x: -0.261905, y: 0.452381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3afe253d6464641f0800000000000000
+      internalID: 69532226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 90
+        width: 43
+        height: 84
+      alignment: 9
+      pivot: {x: -0.232558, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa1a0b5969c0a780800000000000000
+      internalID: 113783612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 93
+        width: 34
+        height: 81
+      alignment: 9
+      pivot: {x: -0.588235, y: 0.493827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b02a7020cb62cd0800000000000000
+      internalID: 176775654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 35
+        width: 30
+        height: 49
+      alignment: 9
+      pivot: {x: -0.700000, y: 0.163265}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04c5261cf2b3e7fa0800000000000000
+      internalID: 268136194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 90
+        width: 117
+        height: 84
+      alignment: 9
+      pivot: {x: 0.452991, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ba02bcb54bfb7e0800000000000000
+      internalID: 27754554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_1
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 288
+        width: 95
+        height: 107
+      alignment: 9
+      pivot: {x: 0.326316, y: 0.401869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53bc2b62257ada3d0800000000000000
+      internalID: 260024082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 176
+        width: 98
+        height: 106
+      alignment: 9
+      pivot: {x: 0.346939, y: 0.462264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe2a73f483b8c2c20800000000000000
+      internalID: 91212272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 286
+        width: 96
+        height: 109
+      alignment: 9
+      pivot: {x: 0.354167, y: 0.467890}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0323e2a7cdc2c160800000000000000
+      internalID: 229663115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 283
+        width: 95
+        height: 112
+      alignment: 9
+      pivot: {x: 0.378947, y: 0.473214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9582546250ba90650800000000000000
+      internalID: 176544877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_5
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 180
+        width: 58
+        height: 102
+      alignment: 9
+      pivot: {x: -0.034483, y: 0.519608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e8f47ec724a1ac60800000000000000
+      internalID: 262588126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_6
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 31
+        width: 41
+        height: 53
+      alignment: 9
+      pivot: {x: -0.439024, y: 0.490566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65bed5b71015c2b30800000000000000
+      internalID: 161752699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_Split_7
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 32
+        width: 36
+        height: 52
+      alignment: 9
+      pivot: {x: -0.472222, y: 0.442308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 824232e0ddf9d6fb0800000000000000
+      internalID: 164729368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 97
+        height: 80
+      alignment: 9
+      pivot: {x: 0.443299, y: 0.312500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bb6543e105857e00800000000000000
+      internalID: 259589982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 181
+        width: 103
+        height: 101
+      alignment: 9
+      pivot: {x: 0.475728, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 489f7a312fbdb0cc0800000000000000
+      internalID: 102858956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 180
+        width: 110
+        height: 102
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab9cf8ca201348c0800000000000000
+      internalID: 194772127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 288
+        width: 109
+        height: 107
+      alignment: 9
+      pivot: {x: 0.486239, y: 0.504673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68bebd729eceae860800000000000000
+      internalID: 71722847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 288
+        width: 105
+        height: 107
+      alignment: 9
+      pivot: {x: 0.457143, y: 0.504673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 276eb8549f47c4220800000000000000
+      internalID: 108332594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 175
+        width: 77
+        height: 107
+      alignment: 9
+      pivot: {x: 0.623377, y: 0.514019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d33349f724430a0800000000000000
+      internalID: 24345886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Demonic_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 85
+        width: 59
+        height: 89
+      alignment: 9
+      pivot: {x: 0.796610, y: 0.404494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ddad4f833c8386e0800000000000000
+      internalID: 36924884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 4d037ecaeaa860bc0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Base_Demonic_Chop_0: 177117494
+      HatchetAttack_Base_Demonic_Chop_1: 74093323
+      HatchetAttack_Base_Demonic_Chop_2: 105682045
+      HatchetAttack_Base_Demonic_Chop_3: 100664463
+      HatchetAttack_Base_Demonic_Chop_4: 130746942
+      HatchetAttack_Base_Demonic_Chop_5: 43074175
+      HatchetAttack_Base_Demonic_Hook_0: 136727236
+      HatchetAttack_Base_Demonic_Hook_1: 3537493
+      HatchetAttack_Base_Demonic_Hook_2: 69532226
+      HatchetAttack_Base_Demonic_Hook_3: 113783612
+      HatchetAttack_Base_Demonic_Hook_4: 176775654
+      HatchetAttack_Base_Demonic_Hook_5: 268136194
+      HatchetAttack_Base_Demonic_Split_0: 27754554
+      HatchetAttack_Base_Demonic_Split_1: 260024082
+      HatchetAttack_Base_Demonic_Split_2: 91212272
+      HatchetAttack_Base_Demonic_Split_3: 229663115
+      HatchetAttack_Base_Demonic_Split_4: 176544877
+      HatchetAttack_Base_Demonic_Split_5: 262588126
+      HatchetAttack_Base_Demonic_Split_6: 161752699
+      HatchetAttack_Base_Demonic_Split_7: 164729368
+      HatchetAttack_Base_Demonic_DashSpin_0: 259589982
+      HatchetAttack_Base_Demonic_DashSpin_1: 102858956
+      HatchetAttack_Base_Demonic_DashSpin_2: 194772127
+      HatchetAttack_Base_Demonic_DashSpin_3: 71722847
+      HatchetAttack_Base_Demonic_DashSpin_4: 108332594
+      HatchetAttack_Base_Demonic_DashSpin_5: 24345886
+      HatchetAttack_Base_Demonic_DashSpin_6: 36924884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

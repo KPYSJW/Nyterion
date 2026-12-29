@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Nytherion.Gameplay.Relics.Modules
 {
     /// <summary>
-    /// 플라즈마 탄창(DronePlasmaMagazine): 탑승 드론 장착 시 기본 총알을 폭발형 플라즈마탄으로 교체합니다.
+    /// 플라즈마 탄창(DronePlasmaMagazine): 발키리 장착 시 기본 총알을 폭발형 플라즈마탄으로 교체합니다.
     /// </summary>
     [Serializable, RelicDisplayName("드론 플라즈마 탄창")]
     public sealed class DronePlasmaMagazineRelicEffect : RelicEffectBase
@@ -29,7 +29,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("폭발 반경(월드 유닛)")]
         [Min(0.05f)] public float explosionRadius = 0.8f;
 
-        [NonSerialized] private RideDroneRelicRuntime runtime;
+        [NonSerialized] private ValkyrieRelicRuntime runtime;
 
         public void EvaluateLevel(int level, out float directDamageMultiplier, out float explosionDamageRatio)
         {
@@ -42,7 +42,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             if (playerManager == null) return;
             EvaluateLevel(level, out float directDamageMultiplier, out float explosionDamageRatio);
-            runtime = RideDroneRelicRuntime.GetOrCreate(playerManager);
+            runtime = ValkyrieRelicRuntime.GetOrCreate(playerManager);
             runtime.ApplyPlasmaMagazine(
                 this,
                 plasmaProjectilePrefab,

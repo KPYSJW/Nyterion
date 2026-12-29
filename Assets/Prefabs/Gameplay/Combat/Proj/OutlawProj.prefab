@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4566776187940776615}
   - component: {fileID: 240968359253666701}
   - component: {fileID: 1379527920594167940}
+  - component: {fileID: 2610477507575421012}
   m_Layer: 0
   m_Name: OutlawProj
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 590890962, guid: 61ef8877aa17e994f9a44d66e925c4e3, type: 3}
+  m_Sprite: {fileID: 404851848, guid: 7649e9f12bbd9ff42ba8cc59213aad52, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,7 +100,7 @@ Animator:
   m_GameObject: {fileID: 8814578139277237641}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: cda33184b375aec48866adb69bf2d672, type: 2}
+  m_Controller: {fileID: 9100000, guid: 70c2763f03b2c81409f91864e0b7c6a3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -188,9 +189,9 @@ MonoBehaviour:
   chargePercent: 0
   effectSizeMultiplier: 1
   traits: 
-  hitEffectPrefab: {fileID: 2163116892225622197, guid: ffd8af13677cf0940954d0aeaa4996b4, type: 3}
+  hitEffectPrefab: {fileID: 138788652779561612, guid: b7a68852a5041604290d8cdcdbebcd9c, type: 3}
   playHitEffectOnWall: 0
-  alignHitEffectToIncomingDirection: 0
+  alignHitEffectToIncomingDirection: 1
   isChainDamage: 0
   poolTag: OutlawProj
 --- !u!114 &1379527920594167940
@@ -207,3 +208,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   poolTag: OutlawProj
   returnDelay: 2
+--- !u!114 &2610477507575421012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8814578139277237641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

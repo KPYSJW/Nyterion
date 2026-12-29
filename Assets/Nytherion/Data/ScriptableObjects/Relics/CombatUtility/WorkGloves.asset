@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: WorkGloves
   koreanName: "\ubaa9\uc7a5\uac11"
   englishName: "Work Gloves"
-  description_KR: "• 방어력 +6 (레벨당 +1.5)\n[피격 시]\n• 0.35초 무적 획득 (레벨당 +0.05초)"
-  description_EN: "• Defense +6 (+1.5 / Lv)\n[On Hit Taken]\n• Gain 0.35s invulnerability (+0.05s / Lv)"
+  description_KR: "• 방어력 +6 (레벨당 +1.2)\n[피격 시]\n• 0.35초 무적 획득 (레벨당 +0.05초)"
+  description_EN: "• Defense +6 (+1.2 / Lv)\n[On Hit Taken]\n• Gain 0.35s invulnerability (+0.05s / Lv)"
   Image: {fileID: 21300000, guid: e101a002b1c24d3e8f4a5b6c7d8e9f02, type: 3}
   rarity: 2
   level: 1
@@ -62,7 +62,7 @@ MonoBehaviour:
         statModifiers:
         - stat: 1
           value: 6
-          valuePerLevel: 1.5
+          valuePerLevel: 1.2
           isPercentage: 0
     - rid: 1002
       type: {class: HitInvulnerabilityExtensionEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}

@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: 6bc2a6c9c76103859e743342c5cb7862
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 158
+        width: 50
+        height: 91
+      alignment: 9
+      pivot: {x: -0.020000, y: 0.373626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fccddcc067f1ee30800000000000000
+      internalID: 21049124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 63
+        width: 43
+        height: 80
+      alignment: 9
+      pivot: {x: -0.302326, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8eadfeff96f2a50800000000000000
+      internalID: 27411202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 73
+        width: 36
+        height: 70
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.585714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f2505d597583d050800000000000000
+      internalID: 180308745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 86
+        width: 29
+        height: 57
+      alignment: 9
+      pivot: {x: -0.551724, y: 0.912281}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f424f96646e0b40800000000000000
+      internalID: 7771238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 32
+        width: 29
+        height: 22
+      alignment: 9
+      pivot: {x: -0.965517, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1fbbd37a1f6dc240800000000000000
+      internalID: 218743511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 53
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00d5abe46c8ab5600800000000000000
+      internalID: 257689669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 62
+        width: 44
+        height: 81
+      alignment: 9
+      pivot: {x: -0.159091, y: 0.543210}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d629792915a1f4f40800000000000000
+      internalID: 92838130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 64
+        width: 49
+        height: 79
+      alignment: 9
+      pivot: {x: -0.142857, y: 0.468354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8ae93ddc8a166b0800000000000000
+      internalID: 251220537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 77
+        width: 45
+        height: 66
+      alignment: 9
+      pivot: {x: -0.200000, y: 0.348485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e4f694be05f43450800000000000000
+      internalID: 134024873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 10
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: -0.093023, y: -0.136364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf06be7352ee7ad70800000000000000
+      internalID: 233999460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 36
+        height: 53
+      alignment: 9
+      pivot: {x: -0.555556, y: 0.226415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681dad226e64147c0800000000000000
+      internalID: 75862878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 53
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ceafbca1cb4e0040800000000000000
+      internalID: 110089288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_0
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 157
+        width: 111
+        height: 92
+      alignment: 9
+      pivot: {x: 0.459459, y: 0.271739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50bba000e93aeb4e0800000000000000
+      internalID: 166477241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 258
+        width: 92
+        height: 109
+      alignment: 9
+      pivot: {x: 0.336957, y: 0.394495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe6cd3d0afa399a80800000000000000
+      internalID: 201153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 260
+        width: 55
+        height: 107
+      alignment: 9
+      pivot: {x: -0.127273, y: 0.467290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e7917cb88b083b20800000000000000
+      internalID: 229372141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 250
+        width: 100
+        height: 117
+      alignment: 9
+      pivot: {x: 0.350000, y: 0.504274}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55625a8759f8c1e90800000000000000
+      internalID: 196613755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_4
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 153
+        width: 62
+        height: 96
+      alignment: 9
+      pivot: {x: -0.032258, y: 0.656250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa7cf64bd1ad4400800000000000000
+      internalID: 213884964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_5
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 147
+        width: 45
+        height: 102
+      alignment: 9
+      pivot: {x: -0.377778, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fbefb8b95344f610800000000000000
+      internalID: 98610047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 51
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -7.750000, y: 9.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a29df08fe505a600800000000000000
+      internalID: 136880117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_Split_7
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 53
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a9e58bf37c135260800000000000000
+      internalID: 187141500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 61
+        width: 103
+        height: 82
+      alignment: 9
+      pivot: {x: 0.485437, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdc25e43851da630800000000000000
+      internalID: 39694355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 257
+        width: 98
+        height: 110
+      alignment: 9
+      pivot: {x: 0.418367, y: 0.518182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f34d086446f1d5720800000000000000
+      internalID: 260833103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 262
+        width: 110
+        height: 105
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfc3bc53e41b19fb0800000000000000
+      internalID: 8547994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 159
+        width: 81
+        height: 90
+      alignment: 9
+      pivot: {x: 0.679012, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d311e5a671df60d60800000000000000
+      internalID: 73392071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 144
+        width: 106
+        height: 105
+      alignment: 9
+      pivot: {x: 0.443396, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c6a82a90abe0ed20800000000000000
+      internalID: 224569272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 55
+        width: 61
+        height: 88
+      alignment: 9
+      pivot: {x: 0.786885, y: 0.488636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a50e738275c71eb40800000000000000
+      internalID: 11913373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Lightning_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 55
+        width: 59
+        height: 88
+      alignment: 9
+      pivot: {x: 0.813559, y: 0.386364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4eb179290f60b640800000000000000
+      internalID: 141123970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 4d037ecaeaa860bc0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Base_Lightning_Chop_0: 21049124
+      HatchetAttack_Base_Lightning_Chop_1: 27411202
+      HatchetAttack_Base_Lightning_Chop_2: 180308745
+      HatchetAttack_Base_Lightning_Chop_3: 7771238
+      HatchetAttack_Base_Lightning_Chop_4: 218743511
+      HatchetAttack_Base_Lightning_Chop_5: 257689669
+      HatchetAttack_Base_Lightning_Hook_0: 92838130
+      HatchetAttack_Base_Lightning_Hook_1: 251220537
+      HatchetAttack_Base_Lightning_Hook_2: 134024873
+      HatchetAttack_Base_Lightning_Hook_3: 233999460
+      HatchetAttack_Base_Lightning_Hook_4: 75862878
+      HatchetAttack_Base_Lightning_Hook_5: 110089288
+      HatchetAttack_Base_Lightning_Split_0: 166477241
+      HatchetAttack_Base_Lightning_Split_1: 201153
+      HatchetAttack_Base_Lightning_Split_2: 229372141
+      HatchetAttack_Base_Lightning_Split_3: 196613755
+      HatchetAttack_Base_Lightning_Split_4: 213884964
+      HatchetAttack_Base_Lightning_Split_5: 98610047
+      HatchetAttack_Base_Lightning_Split_6: 136880117
+      HatchetAttack_Base_Lightning_Split_7: 187141500
+      HatchetAttack_Base_Lightning_DashSpin_0: 39694355
+      HatchetAttack_Base_Lightning_DashSpin_1: 260833103
+      HatchetAttack_Base_Lightning_DashSpin_2: 8547994
+      HatchetAttack_Base_Lightning_DashSpin_3: 73392071
+      HatchetAttack_Base_Lightning_DashSpin_4: 224569272
+      HatchetAttack_Base_Lightning_DashSpin_5: 11913373
+      HatchetAttack_Base_Lightning_DashSpin_6: 141123970
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

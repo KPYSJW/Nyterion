@@ -28,11 +28,12 @@ namespace Nytherion.Editor
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Outlaw.asset";
         public const string WeaponPrefabPath = "Assets/Prefabs/Gameplay/Combat/Weapons/Generated/Outlaw.prefab";
         public const string ProjectilePrefabPath = "Assets/Prefabs/Gameplay/Combat/Proj/OutlawProj.prefab";
-        public const string MuzzlePrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/OutlawMuzzle.prefab";
-        public const string HitPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/OutlawHit.prefab";
+        public const string MuzzlePrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/OutlawMuzzle_Common.prefab";
+        public const string HitPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/OutlawHit_Common.prefab";
         public const string ReloadBarPrefabPath = "Assets/Prefabs/UI/HUD/OutlawReloadBar.prefab";
         public const string AmmoHudPrefabPath = "Assets/Prefabs/UI/HUD/OutlawAmmoHUD.prefab";
 
+        private const string VfxPrefabFolder = "Assets/Prefabs/Gameplay/Combat/VFX";
         private const string WeaponSpriteFolder = "Assets/Nytherion/Art/Combat/Weapons/Sprites/Outlaw";
         private const string WeaponIconFolder = "Assets/Nytherion/Art/Combat/Weapons/Icons/Outlaw";
         private const string VfxSpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Outlaw";
@@ -46,6 +47,15 @@ namespace Nytherion.Editor
 
         private const float PixelsPerUnit = 32f;
         private const float WorldScale = 0.6f;
+        private const float HitEffectScale = 0.75f;
+
+        private static readonly Vector2Int BulletCellSize = new Vector2Int(64, 24);
+        private static readonly Vector2Int MuzzleCellSize = new Vector2Int(56, 48);
+        private static readonly Vector2Int HitCellSize = new Vector2Int(48, 48);
+
+        private static readonly Vector2 BulletPivot = new Vector2(50f / 64f, 11.5f / 24f);
+        private static readonly Vector2 MuzzlePivot = new Vector2(4f / 56f, 23.5f / 48f);
+        private static readonly Vector2 HitPivot = new Vector2(20f / 48f, 23.5f / 48f);
 
         private static readonly float[] ReloadFrameWeights =
         {
@@ -55,7 +65,7 @@ namespace Nytherion.Editor
             0.06f, 0.08f
         };
 
-        private static readonly float[] BulletFrameDurations = { 0.05f, 0.05f, 0.05f, 0.05f };
+        private static readonly float[] BulletFrameDurations = { 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f };
         private static readonly float[] MuzzleFrameDurations = { 0.03f, 0.04f, 0.04f, 0.05f, 0.06f, 0.07f };
         private static readonly float[] HitFrameDurations = { 0.03f, 0.04f, 0.05f, 0.05f, 0.06f, 0.07f };
         private static readonly float[] CompleteBarDurations = { 0.04f, 0.05f, 0.05f, 0.06f };
@@ -91,6 +101,10 @@ namespace Nytherion.Editor
                 {
                     VerifyAll();
                 }
+                else if (request == "tierfx")
+                {
+                    UpdateTierEffects();
+                }
                 else if (request == "all")
                 {
                     CreateAssets();
@@ -109,6 +123,219 @@ namespace Nytherion.Editor
                 File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
                 Debug.LogException(error);
             }
+        }
+
+        [MenuItem("Tools/Nytherion/Outlaw/무법자 등급별 투사체·발사·피격 이펙트 갱신")]
+        public static void UpdateTierEffects()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("무법자(Outlaw) 이펙트는 편집 모드에서 갱신해 주세요.");
+            }
+
+            Directory.CreateDirectory(OutputDir);
+            EnsureFolder(AnimationFolder);
+
+            Material spriteMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            OutlawWeaponData data = AssetDatabase.LoadAssetAtPath<OutlawWeaponData>(DataPath);
+            if (spriteMaterial == null || data == null)
+            {
+                throw new InvalidOperationException("Sprites-Default 또는 Outlaw.asset을 찾을 수 없습니다.");
+            }
+
+            ApplyTierEffects(data, spriteMaterial);
+
+            string summary = "PASS 무법자(Outlaw) 등급별 투사체·발사·피격 이펙트 갱신 완료\n" +
+                $"Data={DataPath} (ID={data.ID})\n" +
+                $"RarityProjectileAnimators={(data.rarityProjectileAnimators != null ? data.rarityProjectileAnimators.Length : 0)}\n" +
+                $"FireEffect={(data.fireEffectPrefab != null ? data.fireEffectPrefab.name : "null")}, " +
+                $"HitEffect={(data.hitEffectPrefab != null ? data.hitEffectPrefab.name : "null")}\n";
+            File.WriteAllText(OutputDir + "/setup.txt", summary, Encoding.UTF8);
+            Debug.Log("[OutlawWeaponSetup] " + summary, data);
+        }
+
+        private static string GetMuzzlePrefabPath(string suffix) => $"{VfxPrefabFolder}/OutlawMuzzle_{suffix}.prefab";
+        private static string GetHitPrefabPath(string suffix) => $"{VfxPrefabFolder}/OutlawHit_{suffix}.prefab";
+
+        private static void ApplyTierEffects(OutlawWeaponData data, Material spriteMaterial)
+        {
+            RuntimeAnimatorController[] bulletControllers = new RuntimeAnimatorController[TierSpecs.Length];
+            GameObject[] muzzlePrefabs = new GameObject[TierSpecs.Length];
+            GameObject[] hitPrefabs = new GameObject[TierSpecs.Length];
+            Sprite commonBulletFirstFrame = null;
+
+            for (int i = 0; i < TierSpecs.Length; i++)
+            {
+                var spec = TierSpecs[i];
+                string bulletPng = $"{VfxSpriteFolder}/OutlawBullet_{spec.suffix}.png";
+                string muzzlePng = $"{VfxSpriteFolder}/OutlawMuzzle_{spec.suffix}.png";
+                string hitPng = $"{VfxSpriteFolder}/OutlawHit_{spec.suffix}.png";
+
+                Sprite[] bulletFrames = ImportSheet(bulletPng, BulletCellSize, BulletPivot);
+                Sprite[] muzzleFrames = ImportSheet(muzzlePng, MuzzleCellSize, MuzzlePivot);
+                Sprite[] hitFrames = ImportSheet(hitPng, HitCellSize, HitPivot);
+
+                if (bulletFrames.Length != 8 || muzzleFrames.Length != 6 || hitFrames.Length != 6)
+                {
+                    throw new InvalidOperationException(
+                        $"무법자 {spec.suffix} VFX 프레임 수 불일치 (bullet={bulletFrames.Length}, muzzle={muzzleFrames.Length}, hit={hitFrames.Length})");
+                }
+
+                if (i == 0)
+                {
+                    commonBulletFirstFrame = bulletFrames[0];
+                }
+
+                AnimatorController bulletController = CreateTimedAnimation(
+                    $"OutlawBullet_{spec.suffix}", bulletFrames, BulletFrameDurations, true, null, out _);
+                AnimatorController muzzleController = CreateTimedAnimation(
+                    $"OutlawMuzzle_{spec.suffix}", muzzleFrames, MuzzleFrameDurations, false, nameof(SpriteMuzzleFlashEffect.AnimationFinished), out AnimationClip muzzleClip);
+                AnimatorController hitController = CreateTimedAnimation(
+                    $"OutlawHit_{spec.suffix}", hitFrames, HitFrameDurations, false, nameof(PooledVFXAnimationEvent.AnimationFinished), out _);
+
+                bulletControllers[i] = bulletController;
+
+                string hitTag = $"OutlawHit_{spec.suffix}";
+                hitPrefabs[i] = CreateOrUpdatePrefab(GetHitPrefabPath(spec.suffix), root =>
+                {
+                    root.transform.localScale = Vector3.one * HitEffectScale;
+                    SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
+                    renderer.sprite = hitFrames[0];
+                    renderer.sharedMaterial = spriteMaterial;
+                    renderer.color = Color.white;
+                    renderer.sortingOrder = WeaponVFXHelper.HitEffectSortingOrder;
+
+                    Animator animator = EnsureComponent<Animator>(root);
+                    animator.runtimeAnimatorController = hitController;
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    animator.applyRootMotion = false;
+
+                    PooledVFXAnimationEvent pooled = EnsureComponent<PooledVFXAnimationEvent>(root);
+                    SerializedObject so = new SerializedObject(pooled);
+                    so.FindProperty("poolTag").stringValue = hitTag;
+                    so.FindProperty("animationStates").arraySize = 0;
+                    so.FindProperty("useUprightTravelDirection").boolValue = false;
+                    so.FindProperty("additionalContactInsetPixels").floatValue = 0f;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                });
+
+                muzzlePrefabs[i] = CreateOrUpdatePrefab(GetMuzzlePrefabPath(spec.suffix), root =>
+                {
+                    // inheritMuzzleTransform=false로 두고 자체 스케일 0.6만 적용해 이중 스케일을 방지합니다.
+                    root.transform.localScale = Vector3.one * WorldScale;
+                    SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
+                    renderer.sprite = muzzleFrames[0];
+                    renderer.sharedMaterial = spriteMaterial;
+                    renderer.color = Color.white;
+                    renderer.flipX = false;
+                    renderer.flipY = false;
+                    renderer.enabled = true;
+
+                    Animator animator = EnsureComponent<Animator>(root);
+                    animator.runtimeAnimatorController = muzzleController;
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    animator.enabled = false;
+
+                    SpriteMuzzleFlashEffect flash = EnsureComponent<SpriteMuzzleFlashEffect>(root);
+                    SerializedObject so = new SerializedObject(flash);
+                    so.FindProperty("animationClip").objectReferenceValue = muzzleClip;
+                    so.FindProperty("muzzleOffset").vector3Value = Vector3.zero;
+                    so.FindProperty("inheritMuzzleTransform").boolValue = false;
+                    so.FindProperty("usePrefabPositionOffset").boolValue = false;
+                    so.FindProperty("preserveVerticalOrientation").boolValue = true;
+                    so.FindProperty("sortingOrderOffset").intValue = 2;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                });
+            }
+
+            GameObject projectilePrefab = CreateOrUpdatePrefab(ProjectilePrefabPath, root =>
+            {
+                root.transform.localScale = Vector3.one * WorldScale;
+                SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
+                renderer.sprite = commonBulletFirstFrame;
+                renderer.sharedMaterial = spriteMaterial;
+                renderer.color = Color.white;
+                SerializedObject rendererSo = new SerializedObject(renderer);
+                rendererSo.FindProperty("m_Sprite").objectReferenceValue = commonBulletFirstFrame;
+                rendererSo.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(renderer);
+
+                Animator animator = EnsureComponent<Animator>(root);
+                animator.runtimeAnimatorController = bulletControllers[0];
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+
+                EnsureComponent<ProjectileRarityVisual>(root);
+
+                Rigidbody2D body = EnsureComponent<Rigidbody2D>(root);
+                body.gravityScale = 0f;
+                body.freezeRotation = true;
+                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+                // 64x24 시트 피벗(50/64, 11.5/24) 기준 탄두 오프셋 +4/32 = 0.125, 0.6배 뒤 반지름 0.09 -> 로컬 반지름 0.15
+                CircleCollider2D collider = EnsureComponent<CircleCollider2D>(root);
+                collider.isTrigger = true;
+                collider.offset = new Vector2(4f / PixelsPerUnit, 0f);
+                collider.radius = 0.09f / WorldScale;
+
+                CollisionObject collision = EnsureComponent<CollisionObject>(root);
+                collision.hitEffectPrefab = hitPrefabs[0];
+                collision.poolTag = "OutlawProj";
+                collision.alignHitEffectToIncomingDirection = true;
+
+                AutoReturnToPool lifetime = EnsureComponent<AutoReturnToPool>(root);
+                SerializedObject so = new SerializedObject(lifetime);
+                so.FindProperty("poolTag").stringValue = "OutlawProj";
+                so.FindProperty("returnDelay").floatValue = 2f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            });
+
+            Sprite[] legendaryAmmoShineFrames = ImportSheet(
+                $"{HudSpriteFolder}/Ammo_Shine_Legendary.png",
+                new Vector2Int(16, 6),
+                new Vector2(0.5f, 0.5f));
+            if (legendaryAmmoShineFrames.Length != 8)
+            {
+                throw new InvalidOperationException(
+                    $"무법자 전설 탄약 반짝임 프레임 수 불일치 (expected=8, actual={legendaryAmmoShineFrames.Length})");
+            }
+
+            OutlawTierConfig[] updatedTierConfigs = new OutlawTierConfig[TierSpecs.Length];
+            for (int i = 0; i < TierSpecs.Length; i++)
+            {
+                var spec = TierSpecs[i];
+                Sprite tierAmmoFull = ImportSingle($"{HudSpriteFolder}/Ammo_Full_{spec.suffix}.png", new Vector2(0.5f, 0.5f));
+                Sprite tierAmmoEmpty = ImportSingle($"{HudSpriteFolder}/Ammo_Empty_{spec.suffix}.png", new Vector2(0.5f, 0.5f));
+                Sprite[] tierAmmoSpend = ImportSheet($"{HudSpriteFolder}/Ammo_Spend_{spec.suffix}.png", new Vector2Int(32, 10), new Vector2(0.5f, 0.5f));
+                Sprite[] tierAmmoLoad = ImportSheet($"{HudSpriteFolder}/Ammo_Load_{spec.suffix}.png", new Vector2Int(32, 10), new Vector2(0.5f, 0.5f));
+
+                if (tierAmmoFull == null || tierAmmoEmpty == null || tierAmmoSpend.Length != 4 || tierAmmoLoad.Length != 4)
+                {
+                    throw new InvalidOperationException(
+                        $"무법자 {spec.suffix} 등급 탄약 HUD 스프라이트 검증 실패 (full={tierAmmoFull != null}, empty={tierAmmoEmpty != null}, spend={tierAmmoSpend.Length}, load={tierAmmoLoad.Length})");
+                }
+
+                OutlawTierConfig config = data.TryGetTierConfig(spec.rarity, out OutlawTierConfig existing)
+                    ? existing
+                    : new OutlawTierConfig { rarity = spec.rarity, firePointOffset = spec.firePointOffset };
+                config.rarity = spec.rarity;
+                config.fireEffectPrefab = muzzlePrefabs[i];
+                config.hitEffectPrefab = hitPrefabs[i];
+                config.ammoFullSprite = tierAmmoFull;
+                config.ammoEmptySprite = tierAmmoEmpty;
+                config.ammoSpendFrames = tierAmmoSpend;
+                config.ammoLoadFrames = tierAmmoLoad;
+                config.ammoShineFrames = spec.rarity == Rarity.Legendary ? legendaryAmmoShineFrames : Array.Empty<Sprite>();
+                updatedTierConfigs[i] = config;
+            }
+
+            data.tierConfigs = updatedTierConfigs;
+            data.rarityProjectileAnimators = bulletControllers;
+            data.projectilePrefab = projectilePrefab;
+            data.fireEffectPrefab = muzzlePrefabs[0];
+            data.hitEffectPrefab = hitPrefabs[0];
+
+            EditorUtility.SetDirty(data);
+            AssetDatabase.SaveAssetIfDirty(data);
         }
 
         [MenuItem("Tools/Nytherion/Outlaw/무법자 무기 생성 및 갱신")]
@@ -168,18 +395,7 @@ namespace Nytherion.Editor
                 };
             }
 
-            // 2. 투사체·총구·피격 VFX 임포트
-            Sprite[] bulletFrames = ImportSheet($"{VfxSpriteFolder}/OutlawBullet.png", new Vector2Int(24, 16), new Vector2(0.5f, 0.5f));
-            Sprite[] muzzleFrames = ImportSheet($"{VfxSpriteFolder}/OutlawMuzzle.png", new Vector2Int(56, 48), new Vector2(4f / 56f, 0.5f));
-            Sprite[] hitFrames = ImportSheet($"{VfxSpriteFolder}/OutlawHit.png", new Vector2Int(48, 48), new Vector2(0.5f, 0.5f));
-
-            if (bulletFrames.Length != 4 || muzzleFrames.Length != 6 || hitFrames.Length != 6)
-            {
-                throw new InvalidOperationException(
-                    $"무법자 VFX 프레임 수 불일치 (bullet={bulletFrames.Length}, muzzle={muzzleFrames.Length}, hit={hitFrames.Length})");
-            }
-
-            // 3. 장전 바 & 탄약 HUD 스프라이트 임포트
+            // 2. 장전 바 & 탄약 HUD 스프라이트 임포트
             Sprite trackSprite = ImportSingle($"{HudSpriteFolder}/ReloadBar_Track.png", new Vector2(0.5f, 0.5f));
             Sprite markerSprite = ImportSingle($"{HudSpriteFolder}/ReloadBar_Marker.png", new Vector2(0.5f, 0.5f));
             Sprite[] completeFrames = ImportSheet($"{HudSpriteFolder}/ReloadBar_Complete.png", new Vector2Int(48, 17), new Vector2(0.5f, 0.5f));
@@ -197,101 +413,7 @@ namespace Nytherion.Editor
                 throw new InvalidOperationException("무법자 장전 바 또는 탄약 HUD 스프라이트 임포트 실패");
             }
 
-            // 4. 애니메이션 생성
-            AnimatorController bulletController = CreateTimedAnimation(
-                "OutlawBullet", bulletFrames, BulletFrameDurations, true, null, out _);
-            AnimatorController muzzleController = CreateTimedAnimation(
-                "OutlawMuzzle", muzzleFrames, MuzzleFrameDurations, false, nameof(SpriteMuzzleFlashEffect.AnimationFinished), out AnimationClip muzzleClip);
-            AnimatorController hitController = CreateTimedAnimation(
-                "OutlawHit", hitFrames, HitFrameDurations, false, nameof(PooledVFXAnimationEvent.AnimationFinished), out _);
-
-            // 5. VFX·투사체·UI 프리팹 생성/갱신
-            GameObject hitPrefab = CreateOrUpdatePrefab(HitPrefabPath, root =>
-            {
-                root.transform.localScale = Vector3.one * WorldScale;
-                SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
-                renderer.sprite = hitFrames[0];
-                renderer.sharedMaterial = spriteMaterial;
-                renderer.color = Color.white;
-                renderer.sortingOrder = WeaponVFXHelper.HitEffectSortingOrder;
-
-                Animator animator = EnsureComponent<Animator>(root);
-                animator.runtimeAnimatorController = hitController;
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                animator.applyRootMotion = false;
-
-                PooledVFXAnimationEvent pooled = EnsureComponent<PooledVFXAnimationEvent>(root);
-                SerializedObject so = new SerializedObject(pooled);
-                so.FindProperty("poolTag").stringValue = "OutlawHit";
-                so.FindProperty("animationStates").arraySize = 0;
-                so.FindProperty("useUprightTravelDirection").boolValue = false;
-                so.FindProperty("additionalContactInsetPixels").floatValue = 0f;
-                so.ApplyModifiedPropertiesWithoutUndo();
-            });
-
-            GameObject muzzlePrefab = CreateOrUpdatePrefab(MuzzlePrefabPath, root =>
-            {
-                // inheritMuzzleTransform=false로 두고 자체 스케일 0.6만 적용해 이중 스케일을 방지합니다.
-                root.transform.localScale = Vector3.one * WorldScale;
-                SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
-                renderer.sprite = muzzleFrames[0];
-                renderer.sharedMaterial = spriteMaterial;
-                renderer.color = Color.white;
-                renderer.flipX = false;
-                renderer.flipY = false;
-                renderer.enabled = true;
-
-                Animator animator = EnsureComponent<Animator>(root);
-                animator.runtimeAnimatorController = muzzleController;
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                animator.enabled = false;
-
-                SpriteMuzzleFlashEffect flash = EnsureComponent<SpriteMuzzleFlashEffect>(root);
-                SerializedObject so = new SerializedObject(flash);
-                so.FindProperty("animationClip").objectReferenceValue = muzzleClip;
-                so.FindProperty("muzzleOffset").vector3Value = Vector3.zero;
-                so.FindProperty("inheritMuzzleTransform").boolValue = false;
-                so.FindProperty("usePrefabPositionOffset").boolValue = false;
-                so.FindProperty("preserveVerticalOrientation").boolValue = true;
-                so.FindProperty("sortingOrderOffset").intValue = 2;
-                so.ApplyModifiedPropertiesWithoutUndo();
-            });
-
-            GameObject projectilePrefab = CreateOrUpdatePrefab(ProjectilePrefabPath, root =>
-            {
-                root.transform.localScale = Vector3.one * WorldScale;
-                SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
-                renderer.sprite = bulletFrames[0];
-                renderer.sharedMaterial = spriteMaterial;
-                renderer.color = Color.white;
-
-                Animator animator = EnsureComponent<Animator>(root);
-                animator.runtimeAnimatorController = bulletController;
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-
-                Rigidbody2D body = EnsureComponent<Rigidbody2D>(root);
-                body.gravityScale = 0f;
-                body.freezeRotation = true;
-                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-
-                // 원본 24x16 중심(12,8) 기준 탄두(16,8) 오프셋 = +4/32 = 0.125, 0.6배 뒤 반지름 0.09 -> 로컬 반지름 0.15
-                CircleCollider2D collider = EnsureComponent<CircleCollider2D>(root);
-                collider.isTrigger = true;
-                collider.offset = new Vector2(4f / PixelsPerUnit, 0f);
-                collider.radius = 0.09f / WorldScale;
-
-                CollisionObject collision = EnsureComponent<CollisionObject>(root);
-                collision.hitEffectPrefab = hitPrefab;
-                collision.poolTag = "OutlawProj";
-                collision.alignHitEffectToIncomingDirection = false;
-
-                AutoReturnToPool lifetime = EnsureComponent<AutoReturnToPool>(root);
-                SerializedObject so = new SerializedObject(lifetime);
-                so.FindProperty("poolTag").stringValue = "OutlawProj";
-                so.FindProperty("returnDelay").floatValue = 2f;
-                so.ApplyModifiedPropertiesWithoutUndo();
-            });
-
+            // 3. UI 프리팹 생성/갱신
             GameObject reloadBarPrefab = CreateOrUpdatePrefab(ReloadBarPrefabPath, root =>
             {
                 root.transform.localScale = Vector3.one * WorldScale;
@@ -417,16 +539,13 @@ namespace Nytherion.Editor
                 so.ApplyModifiedPropertiesWithoutUndo();
             });
 
-            // 6. OutlawWeaponData 에셋 생성/갱신 (기존 조정값 및 uniqueID 보존)
+            // 4. OutlawWeaponData 에셋 생성/갱신 (기존 조정값 및 uniqueID 보존)
             OutlawWeaponData data = LoadOrCreateWeaponData(tierVisuals, tierConfigs);
             data.tierVisuals = tierVisuals;
             data.tierConfigs = tierConfigs;
             data.weaponSprite = tierVisuals[0].weaponSprite;
             data.icon = tierVisuals[0].icon;
             data.firePointOffset = tierConfigs[0].firePointOffset;
-            data.projectilePrefab = projectilePrefab;
-            data.fireEffectPrefab = muzzlePrefab;
-            data.hitEffectPrefab = hitPrefab;
             data.reloadBarPrefab = reloadBarPrefab;
             data.ammoHudPrefab = ammoHudPrefab;
             if (data.fireSound == null)
@@ -437,6 +556,9 @@ namespace Nytherion.Editor
             {
                 data.reloadFrameWeights = (float[])ReloadFrameWeights.Clone();
             }
+
+            // 5. 등급별 투사체·발사·피격 이펙트 생성/갱신 및 Outlaw.asset 연결
+            ApplyTierEffects(data, spriteMaterial);
 
             // 7. 무기 프리팹 생성/갱신
             GameObject weaponPrefab = CreateOrUpdatePrefab(WeaponPrefabPath, root =>
@@ -528,6 +650,38 @@ namespace Nytherion.Editor
                 throw new InvalidOperationException("tierVisuals 5등급 구성 누락");
             if (data.tierConfigs == null || data.tierConfigs.Length != 5)
                 throw new InvalidOperationException("tierConfigs 5등급 구성 누락");
+            if (data.rarityProjectileAnimators == null || data.rarityProjectileAnimators.Length != 5 ||
+                data.rarityProjectileAnimators.Any(ctrl => ctrl == null))
+                throw new InvalidOperationException("rarityProjectileAnimators 5등급 구성 누락");
+
+            if (data.projectilePrefab.GetComponent<ProjectileRarityVisual>() == null)
+                throw new InvalidOperationException("OutlawProj에 ProjectileRarityVisual 컴포넌트가 없습니다.");
+
+            CollisionObject projCollision = data.projectilePrefab.GetComponent<CollisionObject>();
+            if (projCollision == null || !projCollision.alignHitEffectToIncomingDirection)
+                throw new InvalidOperationException("OutlawProj의 alignHitEffectToIncomingDirection 설정이 꺼져 있습니다.");
+
+            Animator projAnimator = data.projectilePrefab.GetComponent<Animator>();
+            if (projAnimator == null || projAnimator.runtimeAnimatorController != data.rarityProjectileAnimators[0])
+                throw new InvalidOperationException("OutlawProj 기본 애니메이터가 Common 컨트롤러와 다릅니다.");
+
+            SpriteRenderer projRenderer = data.projectilePrefab.GetComponent<SpriteRenderer>();
+            if (projRenderer == null || projRenderer.sprite == null ||
+                AssetDatabase.GetAssetPath(projRenderer.sprite) != $"{VfxSpriteFolder}/OutlawBullet_Common.png")
+                throw new InvalidOperationException("OutlawProj 기본 스프라이트가 Common 투사체 스프라이트와 다릅니다.");
+
+            CircleCollider2D projCollider = data.projectilePrefab.GetComponent<CircleCollider2D>();
+            if (projCollider == null ||
+                Vector2.Distance(projCollider.offset, new Vector2(4f / PixelsPerUnit, 0f)) > 0.0001f ||
+                Mathf.Abs(projCollider.radius - 0.15f) > 0.0001f ||
+                Vector3.Distance(data.projectilePrefab.transform.localScale, Vector3.one * WorldScale) > 0.0001f)
+                throw new InvalidOperationException("OutlawProj 스케일 또는 콜라이더 설정 불일치");
+
+            List<Object> assetsToCheck = new List<Object>
+            {
+                data, data.weaponPrefab.gameObject, data.projectilePrefab, data.fireEffectPrefab,
+                data.hitEffectPrefab, data.reloadBarPrefab, data.ammoHudPrefab
+            };
 
             for (int i = 0; i < TierSpecs.Length; i++)
             {
@@ -547,14 +701,76 @@ namespace Nytherion.Editor
                 {
                     throw new InvalidOperationException($"{spec.suffix} 등급 총구 오프셋 불일치");
                 }
+                if (config.fireEffectPrefab == null || config.fireEffectPrefab.name != $"OutlawMuzzle_{spec.suffix}")
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 발사 이펙트 프리팹 참조 불일치");
+                }
+                if (Vector3.Distance(config.fireEffectPrefab.transform.localScale, Vector3.one * WorldScale) > 0.0001f)
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 발사 이펙트 스케일 불일치");
+                }
+                if (config.hitEffectPrefab == null || config.hitEffectPrefab.name != $"OutlawHit_{spec.suffix}")
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 피격 이펙트 프리팹 참조 불일치");
+                }
+                if (Vector3.Distance(config.hitEffectPrefab.transform.localScale, Vector3.one * HitEffectScale) > 0.0001f)
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 피격 이펙트 스케일 불일치");
+                }
+                PooledVFXAnimationEvent hitPooled = config.hitEffectPrefab.GetComponent<PooledVFXAnimationEvent>();
+                if (hitPooled == null ||
+                    new SerializedObject(hitPooled).FindProperty("poolTag").stringValue != $"OutlawHit_{spec.suffix}")
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 피격 이펙트 poolTag 불일치");
+                }
+                if (data.rarityProjectileAnimators[i].name != $"OutlawBullet_{spec.suffix}")
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 투사체 애니메이터 참조 불일치");
+                }
+
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawBullet_{spec.suffix}.png", 8, BulletCellSize, BulletPivot);
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawMuzzle_{spec.suffix}.png", 6, MuzzleCellSize, MuzzlePivot);
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawHit_{spec.suffix}.png", 6, HitCellSize, HitPivot);
+
+                if (config.ammoFullSprite == null || config.ammoEmptySprite == null ||
+                    config.ammoSpendFrames == null || config.ammoSpendFrames.Length != 4 || config.ammoSpendFrames.Any(f => f == null) ||
+                    config.ammoLoadFrames == null || config.ammoLoadFrames.Length != 4 || config.ammoLoadFrames.Any(f => f == null))
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급 탄약 HUD 스프라이트 참조 누락");
+                }
+
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Full_{spec.suffix}.png", 1, new Vector2Int(16, 6), new Vector2(0.5f, 0.5f));
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Empty_{spec.suffix}.png", 1, new Vector2Int(16, 6), new Vector2(0.5f, 0.5f));
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Spend_{spec.suffix}.png", 4, new Vector2Int(32, 10), new Vector2(0.5f, 0.5f));
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Load_{spec.suffix}.png", 4, new Vector2Int(32, 10), new Vector2(0.5f, 0.5f));
+
+                if (spec.rarity == Rarity.Legendary)
+                {
+                    if (config.ammoShineFrames == null || config.ammoShineFrames.Length != 8 || config.ammoShineFrames.Any(f => f == null))
+                    {
+                        throw new InvalidOperationException("Legendary 등급 탄약 반짝임 8프레임 참조 누락");
+                    }
+                    VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Shine_Legendary.png", 8, new Vector2Int(16, 6), new Vector2(0.5f, 0.5f));
+                }
+                else if (config.ammoShineFrames != null && config.ammoShineFrames.Length > 0)
+                {
+                    throw new InvalidOperationException($"{spec.suffix} 등급에 불필요한 탄약 반짝임 프레임이 연결되어 있습니다.");
+                }
+
+                assetsToCheck.Add(config.fireEffectPrefab);
+                assetsToCheck.Add(config.hitEffectPrefab);
+                assetsToCheck.Add(data.rarityProjectileAnimators[i]);
+            }
+
+            if (data.fireEffectPrefab != data.tierConfigs[0].fireEffectPrefab ||
+                data.hitEffectPrefab != data.tierConfigs[0].hitEffectPrefab ||
+                projCollision.hitEffectPrefab != data.tierConfigs[0].hitEffectPrefab)
+            {
+                throw new InvalidOperationException("Outlaw.asset 또는 OutlawProj의 기본 fire/hit 프리팹이 Common과 다릅니다.");
             }
 
             // 프리팹 및 데이터 내부 직렬화 참조 누락 검사
-            foreach (Object asset in new Object[]
-            {
-                data, data.weaponPrefab.gameObject, data.projectilePrefab, data.fireEffectPrefab,
-                data.hitEffectPrefab, data.reloadBarPrefab, data.ammoHudPrefab
-            })
+            foreach (Object asset in assetsToCheck)
             {
                 AssertNoMissingObjectReferences(asset);
             }
@@ -587,8 +803,31 @@ namespace Nytherion.Editor
                 }
             }
 
-            results.Add($"PASS 에셋/참조 검증: 누락 0건, 5등급 스프라이트·아이콘·장전 18프레임 연결, PNG {allPngs.Length}종 임포트(32PPU/Point/Uncompressed/NoMip) 확인");
+            results.Add($"PASS 에셋/참조 검증: 누락 0건, 5등급 스프라이트·아이콘·장전 18프레임·등급별 투사체(8f)/발사(6f)/피격(6f) 피벗·프리팹 연결, PNG {allPngs.Length}종 임포트(32PPU/Point/Uncompressed/NoMip) 확인");
             results.Add($"PASS 등록 검증: ItemDatabaseSO 및 Rare_Weapon 등록, 발사음={data.fireSound.name} (vol={data.fireSoundVolume:F2})");
+        }
+
+        private static void VerifySheetFramesAndPivot(string path, int expectedCount, Vector2Int expectedCell, Vector2 expectedPivot)
+        {
+            Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path)
+                .OfType<Sprite>()
+                .OrderByDescending(s => s.rect.y)
+                .ThenBy(s => s.rect.x)
+                .ToArray();
+
+            if (sprites.Length != expectedCount)
+                throw new InvalidOperationException($"시트 프레임 수 불일치: {path} (expected={expectedCount}, actual={sprites.Length})");
+
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                Rect rect = sprites[i].rect;
+                if (Mathf.Abs(rect.width - expectedCell.x) > 0.01f || Mathf.Abs(rect.height - expectedCell.y) > 0.01f)
+                    throw new InvalidOperationException($"시트 셀 크기 불일치: {path}[{i}] ({rect.width}x{rect.height})");
+
+                Vector2 normalizedPivot = new Vector2(sprites[i].pivot.x / rect.width, sprites[i].pivot.y / rect.height);
+                if (Vector2.Distance(normalizedPivot, expectedPivot) > 0.001f)
+                    throw new InvalidOperationException($"시트 피벗 불일치: {path}[{i}] (expected={expectedPivot}, actual={normalizedPivot})");
+            }
         }
 
         private static void VerifyReloadAndCombatBehavior(OutlawWeaponData sourceData, List<string> results)
@@ -617,6 +856,10 @@ namespace Nytherion.Editor
                 {
                     typeof(CollisionObject).GetMethod("Awake", privateInstance).Invoke(proj, null);
                 }
+                foreach (ProjectileRarityVisual visual in poolRoot.GetComponentsInChildren<ProjectileRarityVisual>(true))
+                {
+                    typeof(ProjectileRarityVisual).GetMethod("Awake", privateInstance).Invoke(visual, null);
+                }
 
                 // 2. 무기 인스턴스 생성 및 초기화
                 GameObject ownerObj = new GameObject("OutlawVerifyOwner");
@@ -636,26 +879,61 @@ namespace Nytherion.Editor
                 typeof(OutlawWeapon).GetMethod("Awake", privateInstance).Invoke(weapon, null);
                 weapon.Initialize(data);
 
-                // 등급별 외형·아이콘·장전 18프레임·총구 위치 적용 검증
-                foreach (var spec in TierSpecs)
+                // 등급별 외형·아이콘·장전 18프레임·총구 위치·fire/hit 프리팹 오르내리기 적용 검증
+                OutlawWeaponData tierClone = Object.Instantiate(sourceData);
+                try
                 {
-                    OutlawWeaponData tierClone = Object.Instantiate(sourceData);
-                    try
+                    Rarity[] sequence =
                     {
-                        tierClone.ApplyRarityStats(spec.rarity);
-                        Sprite[] frames = tierClone.GetReloadFrames(spec.rarity);
+                        Rarity.Common, Rarity.Uncommon, Rarity.Rare, Rarity.Epic, Rarity.Legendary,
+                        Rarity.Rare, Rarity.Common, Rarity.Epic, Rarity.Uncommon, Rarity.Common
+                    };
+                    foreach (Rarity targetRarity in sequence)
+                    {
+                        var spec = TierSpecs[(int)targetRarity];
+                        tierClone.ApplyRarityStats(targetRarity);
+                        Sprite[] frames = tierClone.GetReloadFrames(targetRarity);
+                        sourceData.TryGetTierConfig(targetRarity, out OutlawTierConfig expectedTier);
                         if (tierClone.weaponSprite == null || tierClone.icon == null ||
-                            frames.Length != 18 || Vector3.Distance(tierClone.firePointOffset, spec.firePointOffset) > 0.0001f)
+                            frames.Length != 18 ||
+                            Vector3.Distance(tierClone.firePointOffset, spec.firePointOffset) > 0.0001f ||
+                            tierClone.fireEffectPrefab != expectedTier.fireEffectPrefab ||
+                            tierClone.hitEffectPrefab != expectedTier.hitEffectPrefab ||
+                            tierClone.GetRarityProjectileHitEffect() != expectedTier.hitEffectPrefab ||
+                            tierClone.GetRarityProjectileAnimator(false) != sourceData.rarityProjectileAnimators[(int)targetRarity])
                         {
                             throw new InvalidOperationException($"등급 ApplyRarityStats 검증 실패: {spec.suffix}");
                         }
                     }
-                    finally
+
+                    // 등급 항목이 비어 있으면 원본(Common)으로 복구되는지 확인
+                    OutlawTierConfig[] fallbackConfigs = (OutlawTierConfig[])tierClone.tierConfigs.Clone();
+                    fallbackConfigs[(int)Rarity.Epic].fireEffectPrefab = null;
+                    fallbackConfigs[(int)Rarity.Epic].hitEffectPrefab = null;
+                    tierClone.tierConfigs = fallbackConfigs;
+                    tierClone.ApplyRarityStats(Rarity.Legendary);
+                    tierClone.ApplyRarityStats(Rarity.Epic);
+                    if (tierClone.fireEffectPrefab != sourceData.fireEffectPrefab ||
+                        tierClone.hitEffectPrefab != sourceData.hitEffectPrefab ||
+                        tierClone.GetRarityProjectileHitEffect() != null)
                     {
-                        Object.DestroyImmediate(tierClone);
+                        throw new InvalidOperationException("등급 fire/hit 미지정 시 원본 복구 검증 실패");
                     }
                 }
-                results.Add("PASS 등급별 ApplyRarityStats: 5등급 외형·아이콘·장전 18프레임·총구 오프셋 정상 적용");
+                finally
+                {
+                    Object.DestroyImmediate(tierClone);
+                }
+                results.Add("PASS 등급별 ApplyRarityStats: 5등급 오르내리기 시 외형·아이콘·장전 18프레임·총구 오프셋·fire/hit 프리팹 교체 및 원본 복구 확인");
+
+                // 투사체 풀 재사용·Copy·재정의 없음 복구·독립 재정의 검증
+                VerifyProjectileRarityVisualBehavior(sourceData, preview, privateInstance);
+                results.Add("PASS ProjectileRarityVisual: 같은 탄 풀 재사용 시 등급 외형·hitEffectPrefab 교체, Copy 전파, 재정의 없음 기본값 복구 및 외형/피격 독립 동작 확인");
+
+                // 탄약 HUD 등급별 교체 및 전설 반짝임 검증
+                VerifyAmmoHudTierAndShineBehavior(sourceData, weapon);
+                weapon.Initialize(data);
+                results.Add("PASS 탄약 HUD 등급/반짝임: 5등급 오르내리기 칸 그림 교체, 전설 전용 4초 반짝임 시작·종료·복구 및 반짝임 중 소모 시 빈 칸 전환 확인");
 
                 Sprite baseSprite = weapon.GetComponent<SpriteRenderer>().sprite;
                 if (weapon.CurrentAmmo != 6 || weapon.CurrentReloadState != OutlawReloadState.Ready || !weapon.CanAttack())
@@ -860,6 +1138,232 @@ namespace Nytherion.Editor
             {
                 Object.DestroyImmediate(data);
                 EditorSceneManager.ClosePreviewScene(preview);
+            }
+        }
+
+        private static void VerifyProjectileRarityVisualBehavior(
+            OutlawWeaponData sourceData,
+            Scene preview,
+            BindingFlags privateInstance)
+        {
+            MethodInfo collisionAwake = typeof(CollisionObject).GetMethod("Awake", privateInstance);
+            MethodInfo collisionOnEnable = typeof(CollisionObject).GetMethod("OnEnable", privateInstance);
+            MethodInfo visualAwake = typeof(ProjectileRarityVisual).GetMethod("Awake", privateInstance);
+            MethodInfo visualOnEnable = typeof(ProjectileRarityVisual).GetMethod("OnEnable", privateInstance);
+
+            GameObject projA = (GameObject)PrefabUtility.InstantiatePrefab(sourceData.projectilePrefab, preview);
+            GameObject projB = (GameObject)PrefabUtility.InstantiatePrefab(sourceData.projectilePrefab, preview);
+            OutlawWeaponData legendaryData = Object.Instantiate(sourceData);
+            OutlawWeaponData rareData = Object.Instantiate(sourceData);
+            OutlawWeaponData visualOnlyData = Object.Instantiate(sourceData);
+            OutlawWeaponData hitOnlyData = Object.Instantiate(sourceData);
+            WeaponData plainData = ScriptableObject.CreateInstance<WeaponData>();
+
+            try
+            {
+                legendaryData.ApplyRarityStats(Rarity.Legendary);
+                rareData.ApplyRarityStats(Rarity.Rare);
+
+                visualOnlyData.ApplyRarityStats(Rarity.Epic);
+                visualOnlyData.tierConfigs = Array.Empty<OutlawTierConfig>();
+
+                hitOnlyData.ApplyRarityStats(Rarity.Uncommon);
+                hitOnlyData.rarityProjectileAnimators = null;
+
+                void InitProj(GameObject go)
+                {
+                    collisionAwake.Invoke(go.GetComponent<CollisionObject>(), null);
+                    visualAwake.Invoke(go.GetComponent<ProjectileRarityVisual>(), null);
+                }
+
+                void ReuseProj(GameObject go)
+                {
+                    go.SetActive(false);
+                    go.SetActive(true);
+                    collisionOnEnable.Invoke(go.GetComponent<CollisionObject>(), null);
+                    visualOnEnable.Invoke(go.GetComponent<ProjectileRarityVisual>(), null);
+                }
+
+                InitProj(projA);
+                InitProj(projB);
+
+                RuntimeAnimatorController commonCtrl = sourceData.rarityProjectileAnimators[(int)Rarity.Common];
+                RuntimeAnimatorController rareCtrl = sourceData.rarityProjectileAnimators[(int)Rarity.Rare];
+                RuntimeAnimatorController epicCtrl = sourceData.rarityProjectileAnimators[(int)Rarity.Epic];
+                RuntimeAnimatorController legendaryCtrl = sourceData.rarityProjectileAnimators[(int)Rarity.Legendary];
+                sourceData.TryGetTierConfig(Rarity.Common, out OutlawTierConfig commonTier);
+                sourceData.TryGetTierConfig(Rarity.Uncommon, out OutlawTierConfig uncommonTier);
+                sourceData.TryGetTierConfig(Rarity.Rare, out OutlawTierConfig rareTier);
+                sourceData.TryGetTierConfig(Rarity.Legendary, out OutlawTierConfig legendaryTier);
+
+                Animator animA = projA.GetComponent<Animator>();
+                CollisionObject colA = projA.GetComponent<CollisionObject>();
+                Animator animB = projB.GetComponent<Animator>();
+                CollisionObject colB = projB.GetComponent<CollisionObject>();
+
+                // 1. Legendary 적용 및 Copy 전파
+                ProjectileRarityVisual.Apply(projA, legendaryData, false);
+                if (animA.runtimeAnimatorController != legendaryCtrl || colA.hitEffectPrefab != legendaryTier.hitEffectPrefab)
+                    throw new InvalidOperationException("Legendary 투사체 외형/피격 이펙트 적용 실패");
+
+                ProjectileRarityVisual.Copy(colA, projB);
+                if (animB.runtimeAnimatorController != legendaryCtrl || colB.hitEffectPrefab != legendaryTier.hitEffectPrefab)
+                    throw new InvalidOperationException("Copy 투사체 외형/피격 이펙트 전파 실패");
+
+                // 2. 같은 탄 풀 재사용 -> 기본값 복구 후 Rare 적용
+                ReuseProj(projA);
+                if (animA.runtimeAnimatorController != commonCtrl || colA.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("풀 재사용 시 프리팹 기본값(Common) 복구 실패");
+
+                ProjectileRarityVisual.Apply(projA, rareData, false);
+                if (animA.runtimeAnimatorController != rareCtrl || colA.hitEffectPrefab != rareTier.hitEffectPrefab)
+                    throw new InvalidOperationException("풀 재사용 탄에 Rare 등급 적용 실패");
+
+                // 3. 재정의가 없는 무기로 재사용 시 프리팹 기본값 유지
+                ReuseProj(projA);
+                ProjectileRarityVisual.Apply(projA, plainData, false);
+                if (animA.runtimeAnimatorController != commonCtrl || colA.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("재정의 없는 무기 적용 시 기본값 유지 실패");
+
+                // 4. 외형만 재정의(피격 재정의 없음)
+                ReuseProj(projA);
+                ReuseProj(projB);
+                ProjectileRarityVisual.Apply(projA, visualOnlyData, false);
+                if (animA.runtimeAnimatorController != epicCtrl || colA.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("외형 단독 재정의 실패");
+                ProjectileRarityVisual.Copy(colA, projB);
+                if (animB.runtimeAnimatorController != epicCtrl || colB.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("외형 단독 Copy 실패");
+
+                // 5. 피격만 재정의(외형 재정의 없음)
+                ReuseProj(projA);
+                ReuseProj(projB);
+                ProjectileRarityVisual.Apply(projA, hitOnlyData, false);
+                if (animA.runtimeAnimatorController != commonCtrl || colA.hitEffectPrefab != uncommonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("피격 이펙트 단독 재정의 실패");
+                ProjectileRarityVisual.Copy(colA, projB);
+                if (animB.runtimeAnimatorController != commonCtrl || colB.hitEffectPrefab != uncommonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("피격 이펙트 단독 Copy 실패");
+
+                // 6. 피격 단독 재정의 후 재사용 시 기본값 복구
+                ReuseProj(projA);
+                if (animA.runtimeAnimatorController != commonCtrl || colA.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    throw new InvalidOperationException("피격 이펙트 단독 재정의 후 기본값 복구 실패");
+
+                // 7. 재정의를 쓰지 않는 다른 무기에서 hitEffectPrefab을 건드리지 않는지 확인
+                GameObject nonOverrideProj = (GameObject)PrefabUtility.InstantiatePrefab(sourceData.projectilePrefab, preview);
+                CollisionObject nonOverrideCol = nonOverrideProj.GetComponent<CollisionObject>();
+                nonOverrideCol.hitEffectPrefab = null;
+                InitProj(nonOverrideProj);
+                ProjectileRarityVisual.Apply(nonOverrideProj, plainData, false);
+                nonOverrideCol.Configure(10f, null, 0f, legendaryTier.hitEffectPrefab, CombatModifierSnapshot.Empty);
+                ReuseProj(nonOverrideProj);
+                if (nonOverrideCol.hitEffectPrefab != legendaryTier.hitEffectPrefab)
+                    throw new InvalidOperationException("재정의 미사용 무기에서 hitEffectPrefab이 예기치 않게 초기화됨");
+            }
+            finally
+            {
+                Object.DestroyImmediate(legendaryData);
+                Object.DestroyImmediate(rareData);
+                Object.DestroyImmediate(visualOnlyData);
+                Object.DestroyImmediate(hitOnlyData);
+                Object.DestroyImmediate(plainData);
+            }
+        }
+
+        private static void VerifyAmmoHudTierAndShineBehavior(OutlawWeaponData sourceData, OutlawWeapon weapon)
+        {
+            OutlawWeaponData tierClone = Object.Instantiate(sourceData);
+            try
+            {
+                tierClone.cooldown = 0f;
+                tierClone.fireEffectPrefab = null;
+                tierClone.fireSound = null;
+
+                Rarity[] sequence =
+                {
+                    Rarity.Common, Rarity.Uncommon, Rarity.Rare, Rarity.Epic, Rarity.Legendary,
+                    Rarity.Rare, Rarity.Common, Rarity.Epic, Rarity.Legendary, Rarity.Common
+                };
+
+                foreach (Rarity targetRarity in sequence)
+                {
+                    tierClone.ApplyRarityStats(targetRarity);
+                    weapon.Initialize(tierClone);
+                    sourceData.TryGetTierConfig(targetRarity, out OutlawTierConfig expectedTier);
+
+                    OutlawAmmoHUD hud = weapon.AmmoHudInstance;
+                    if (hud == null || hud.SlotCount != 6)
+                        throw new InvalidOperationException($"탄약 HUD 초기화 실패: {targetRarity}");
+                    if (hud.GetSlotBulletSprite(0) != expectedTier.ammoFullSprite ||
+                        hud.GetSlotBulletSprite(5) != expectedTier.ammoFullSprite)
+                        throw new InvalidOperationException($"탄약 HUD 등급 스프라이트 교체 실패: {targetRarity}");
+                    bool expectShine = targetRarity == Rarity.Legendary;
+                    if (hud.HasShine != expectShine)
+                        throw new InvalidOperationException($"탄약 HUD 반짝임 보유 여부 불일치: {targetRarity} (expected={expectShine})");
+                }
+
+                // 비전설(Epic)은 4초 경과 후에도 반짝임이 시작되지 않아야 함
+                tierClone.ApplyRarityStats(Rarity.Epic);
+                weapon.Initialize(tierClone);
+                sourceData.TryGetTierConfig(Rarity.Epic, out OutlawTierConfig epicTier);
+                weapon.AmmoHudInstance.TickEffects(4.05f);
+                if (weapon.AmmoHudInstance.IsShinePlaying ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(0) != epicTier.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("비전설 등급에서 반짝임이 재생되었습니다.");
+                }
+
+                // 전설(Legendary) 반짝임 시작 -> 종료 -> 원래 그림 복구 검증
+                tierClone.ApplyRarityStats(Rarity.Legendary);
+                weapon.Initialize(tierClone);
+                sourceData.TryGetTierConfig(Rarity.Legendary, out OutlawTierConfig legendaryTier);
+                OutlawAmmoHUD legendaryHud = weapon.AmmoHudInstance;
+
+                legendaryHud.TickEffects(3.9f);
+                if (legendaryHud.IsShinePlaying || legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoFullSprite)
+                    throw new InvalidOperationException("전설 반짝임이 4초 이전에 시작되었습니다.");
+
+                legendaryHud.TickEffects(0.11f); // 누적 4.01초 -> 0번 칸 0프레임, 1번 칸은 0.06초 지연으로 아직 기본 그림
+                if (!legendaryHud.IsShinePlaying ||
+                    legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoShineFrames[0] ||
+                    legendaryHud.GetSlotBulletSprite(1) != legendaryTier.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("전설 반짝임 시작 또는 칸 지연(0.06초) 동작 불일치");
+                }
+
+                legendaryHud.TickEffects(1.0f); // 전체 웨이브(5*0.06 + 8*0.05 = 0.70초) 종료 후 원래 그림 복구
+                if (legendaryHud.IsShinePlaying ||
+                    legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoFullSprite ||
+                    legendaryHud.GetSlotBulletSprite(5) != legendaryTier.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("전설 반짝임 종료 후 원래 그림 복구 실패");
+                }
+
+                // 반짝임 재생 중 0번 칸 소모 시 즉시 빈 칸 그림으로 전환되는지 확인
+                legendaryHud.TickEffects(4.02f);
+                if (!legendaryHud.IsShinePlaying || legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoShineFrames[0])
+                    throw new InvalidOperationException("전설 반짝임 2회차 시작 실패");
+
+                legendaryHud.OnAmmoSpent(0, 5, 6);
+                if (legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoEmptySprite)
+                    throw new InvalidOperationException("반짝임 중 탄 소모 시 즉시 빈 칸 그림으로 전환되지 않음");
+
+                legendaryHud.TickEffects(0.02f);
+                if (legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoEmptySprite)
+                    throw new InvalidOperationException("소모된 칸에 반짝임이 다시 그려졌습니다.");
+
+                legendaryHud.TickEffects(1.0f);
+                if (legendaryHud.IsShinePlaying ||
+                    legendaryHud.GetSlotBulletSprite(0) != legendaryTier.ammoEmptySprite ||
+                    legendaryHud.GetSlotBulletSprite(1) != legendaryTier.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("소모 후 반짝임 종료 상태 복구 실패");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(tierClone);
             }
         }
 

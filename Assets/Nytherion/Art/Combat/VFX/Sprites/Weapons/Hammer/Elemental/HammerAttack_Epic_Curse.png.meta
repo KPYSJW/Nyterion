@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: c65002cc3e234d7520530f62fd3a00e6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 194
+        width: 70
+        height: 97
+      alignment: 9
+      pivot: {x: 0.114286, y: 0.443299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f6e4b15f605aae0800000000000000
+      internalID: 223183896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 189
+        width: 55
+        height: 102
+      alignment: 9
+      pivot: {x: -0.127273, y: 0.558824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e12ff10d5548c2a0800000000000000
+      internalID: 82982103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 195
+        width: 49
+        height: 96
+      alignment: 9
+      pivot: {x: -0.204082, y: 0.572917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049c46e3113ab8720800000000000000
+      internalID: 15882731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 196
+        width: 48
+        height: 95
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.536842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a907a22ac733fa00800000000000000
+      internalID: 267394805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 194
+        width: 44
+        height: 97
+      alignment: 9
+      pivot: {x: -0.295455, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4827465b4a26730800000000000000
+      internalID: 38572049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 192
+        width: 29
+        height: 99
+      alignment: 9
+      pivot: {x: -1.034483, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f2171a06d0ab550800000000000000
+      internalID: 259842237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 23
+        height: 23
+      alignment: 9
+      pivot: {x: -1.304348, y: 1.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b462da5f5b320570800000000000000
+      internalID: 26662298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 312
+        width: 70
+        height: 103
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.533981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09fb18659466370d0800000000000000
+      internalID: 72891615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_1
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 307
+        width: 56
+        height: 108
+      alignment: 9
+      pivot: {x: -0.089286, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 928f6b22f9e7cbf40800000000000000
+      internalID: 229474488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_2
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 194
+        width: 56
+        height: 97
+      alignment: 9
+      pivot: {x: -0.071429, y: 0.422680}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb000809e7b324d0800000000000000
+      internalID: 180693673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_3
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 190
+        width: 52
+        height: 101
+      alignment: 9
+      pivot: {x: -0.134615, y: 0.425743}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602a55076104c6470800000000000000
+      internalID: 239635251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_4
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 312
+        width: 40
+        height: 103
+      alignment: 9
+      pivot: {x: -0.225000, y: 0.427184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0abae1fdb082c20800000000000000
+      internalID: 113065136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_5
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 59
+        width: 32
+        height: 40
+      alignment: 9
+      pivot: {x: -0.562500, y: -0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697d7561419d30d00800000000000000
+      internalID: 80193091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Back_6
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 4
+        width: 19
+        height: 22
+      alignment: 9
+      pivot: {x: -1.684211, y: -0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac72756268f005e20800000000000000
+      internalID: 152459122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 30
+        width: 96
+        height: 69
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.188406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b64262e51055d60800000000000000
+      internalID: 123561603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 27
+        width: 108
+        height: 72
+      alignment: 9
+      pivot: {x: 0.212963, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f628eb66d671e5b10800000000000000
+      internalID: 46238377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 114
+        width: 112
+        height: 74
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b70d890797ddbe0800000000000000
+      internalID: 38395499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 112
+        width: 121
+        height: 76
+      alignment: 9
+      pivot: {x: 0.206612, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9075ed1a59fda66f0800000000000000
+      internalID: 93679489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 111
+        width: 110
+        height: 77
+      alignment: 9
+      pivot: {x: 0.090909, y: 0.168831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12b6fe3901a38c310800000000000000
+      internalID: 172377215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 61
+        width: 104
+        height: 38
+      alignment: 9
+      pivot: {x: 0.057692, y: 0.342105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 615b0341073b25960800000000000000
+      internalID: 143651694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 70
+        width: 107
+        height: 29
+      alignment: 9
+      pivot: {x: 0.056075, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a9c87bdb64e3b9a0800000000000000
+      internalID: 230714467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 9
+        width: 102
+        height: 17
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeba4917d03b5e6d0800000000000000
+      internalID: 94483491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 16
+        width: 47
+        height: 10
+      alignment: 9
+      pivot: {x: -1.191489, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b179dbf7684840420800000000000000
+      internalID: 118751729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 192
+        width: 55
+        height: 99
+      alignment: 9
+      pivot: {x: -0.200000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b793431d890d3cd20800000000000000
+      internalID: 243506848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 292
+        width: 68
+        height: 123
+      alignment: 9
+      pivot: {x: 0.044118, y: 0.439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3a6d35615a9f970800000000000000
+      internalID: 80492507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 295
+        width: 79
+        height: 120
+      alignment: 9
+      pivot: {x: 0.151899, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29d545dfb9f7197e0800000000000000
+      internalID: 37733093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 298
+        width: 85
+        height: 117
+      alignment: 9
+      pivot: {x: 0.188235, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9854e61ed215c3ed0800000000000000
+      internalID: 233712662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 298
+        width: 94
+        height: 117
+      alignment: 9
+      pivot: {x: 0.265957, y: 0.452991}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56abccfbc70ddf520800000000000000
+      internalID: 111443568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 100
+        width: 92
+        height: 88
+      alignment: 9
+      pivot: {x: 0.304348, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f5786072953fa530800000000000000
+      internalID: 221741108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 108
+        width: 56
+        height: 80
+      alignment: 9
+      pivot: {x: -0.142857, y: 0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc66947f7a165020800000000000000
+      internalID: 98077381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Curse_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 62
+        width: 36
+        height: 37
+      alignment: 9
+      pivot: {x: -0.250000, y: -0.837838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a20b64b75255dbf0800000000000000
+      internalID: 91772361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 05965a01a07a18160800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Epic_Curse_Swing_0: 223183896
+      HammerAttack_Epic_Curse_Swing_1: 82982103
+      HammerAttack_Epic_Curse_Swing_2: 15882731
+      HammerAttack_Epic_Curse_Swing_3: 267394805
+      HammerAttack_Epic_Curse_Swing_4: 38572049
+      HammerAttack_Epic_Curse_Swing_5: 259842237
+      HammerAttack_Epic_Curse_Swing_6: 26662298
+      HammerAttack_Epic_Curse_Back_0: 72891615
+      HammerAttack_Epic_Curse_Back_1: 229474488
+      HammerAttack_Epic_Curse_Back_2: 180693673
+      HammerAttack_Epic_Curse_Back_3: 239635251
+      HammerAttack_Epic_Curse_Back_4: 113065136
+      HammerAttack_Epic_Curse_Back_5: 80193091
+      HammerAttack_Epic_Curse_Back_6: 152459122
+      HammerAttack_Epic_Curse_Slam_0: 123561603
+      HammerAttack_Epic_Curse_Slam_1: 46238377
+      HammerAttack_Epic_Curse_Slam_2: 38395499
+      HammerAttack_Epic_Curse_Slam_3: 93679489
+      HammerAttack_Epic_Curse_Slam_4: 172377215
+      HammerAttack_Epic_Curse_Slam_5: 143651694
+      HammerAttack_Epic_Curse_Slam_6: 230714467
+      HammerAttack_Epic_Curse_Slam_7: 94483491
+      HammerAttack_Epic_Curse_Slam_8: 118751729
+      HammerAttack_Epic_Curse_Upper_0: 243506848
+      HammerAttack_Epic_Curse_Upper_1: 80492507
+      HammerAttack_Epic_Curse_Upper_2: 37733093
+      HammerAttack_Epic_Curse_Upper_3: 233712662
+      HammerAttack_Epic_Curse_Upper_4: 111443568
+      HammerAttack_Epic_Curse_Upper_5: 221741108
+      HammerAttack_Epic_Curse_Upper_6: 98077381
+      HammerAttack_Epic_Curse_Upper_7: 91772361
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

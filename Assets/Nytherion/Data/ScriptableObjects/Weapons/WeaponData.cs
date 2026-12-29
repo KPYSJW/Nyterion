@@ -255,6 +255,9 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             return animators != null && index >= 0 && index < animators.Length ? animators[index] : null;
         }
 
+        /// <summary>현재 등급의 투사체 피격 이펙트를 반환합니다. 지정하지 않은 무기나 등급은 null입니다.</summary>
+        public virtual GameObject GetRarityProjectileHitEffect() => null;
+
         /// <summary>현재 등급과 순환 인덱스에 맞는 투사체 애니메이터를 반환합니다. 등급별 항목이 없거나 null이면 기본 순환 외형으로 대체합니다.</summary>
         public RuntimeAnimatorController GetProjectileAnimationVariant(int index)
         {

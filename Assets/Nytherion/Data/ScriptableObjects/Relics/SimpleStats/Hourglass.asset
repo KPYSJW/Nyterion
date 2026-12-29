@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Hourglass
   koreanName: "\uBAA8\uB798\uC2DC\uACC4"
-  description_KR: "• 대시 쿨타임 -0.15초 (레벨당 -0.025초)\n• 치명타 확률 +5% (레벨당 +1%)"
-  description_EN: "• Dash Cooldown -0.15s (-0.025s / Lv)\n• Crit Chance +5% (+1% / Lv)"
+  description_KR: "• 대시 쿨타임 -0.15초 (레벨당 -0.025초)\n• 치명타 확률 +3% (레벨당 +0.6%)"
+  description_EN: "• Dash Cooldown -0.15s (-0.025s / Lv)\n• Crit Chance +3% (+0.6% / Lv)"
   Image: {fileID: 21300000, guid: 009962b771081a741a8f54329fdd8586, type: 3}
   rarity: 0
   level: 1
@@ -49,8 +49,8 @@ MonoBehaviour:
     valuePerLevel: -0.025
     isPercentage: 0
   - stat: 13
-    value: 0.05
-    valuePerLevel: 0.01
+    value: 0.03
+    valuePerLevel: 0.006
     isPercentage: 0
   references:
     version: 2
@@ -66,6 +66,6 @@ MonoBehaviour:
           valuePerLevel: -0.025
           isPercentage: 0
         - stat: 13
-          value: 0.05
-          valuePerLevel: 0.01
+          value: 0.03
+          valuePerLevel: 0.006
           isPercentage: 0

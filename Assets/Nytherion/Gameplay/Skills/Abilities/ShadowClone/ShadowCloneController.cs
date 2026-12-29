@@ -262,7 +262,7 @@ namespace Nytherion.GamePlay.Skills
                         rw.firePoint = playerRw.firePoint;
                     }
 
-                    if (cloneWeapon is RideDroneWeapon cloneDrone && playerWeapon is RideDroneWeapon ownerDrone)
+                    if (cloneWeapon is ValkyrieWeapon cloneDrone && playerWeapon is ValkyrieWeapon ownerDrone)
                     {
                         cloneDrone.BindCloneMuzzleOwner(ownerDrone);
                     }

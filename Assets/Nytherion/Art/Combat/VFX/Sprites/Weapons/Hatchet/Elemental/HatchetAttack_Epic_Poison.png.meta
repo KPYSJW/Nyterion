@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: 568f8ca777043ec067cbb84b81799eaf
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 87
+        width: 46
+        height: 86
+      alignment: 9
+      pivot: {x: -0.021739, y: 0.395349}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e09e666c749f690800000000000000
+      internalID: 206332849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 2
+        width: 31
+        height: 80
+      alignment: 9
+      pivot: {x: -0.677419, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d19e2c1924ae6270800000000000000
+      internalID: 147300777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 9
+        width: 36
+        height: 73
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.561644}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90441ed10a8d22cb0800000000000000
+      internalID: 64908353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 6
+        width: 40
+        height: 76
+      alignment: 9
+      pivot: {x: -0.400000, y: 0.552632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b5990f582c4499c0800000000000000
+      internalID: 41431878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 9
+        width: 27
+        height: 73
+      alignment: 9
+      pivot: {x: -1.037037, y: 0.520548}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1050c732b30aa8a30800000000000000
+      internalID: 135935936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 39
+        width: 15
+        height: 43
+      alignment: 9
+      pivot: {x: -1.866667, y: 0.209302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ae783cb5e5567980800000000000000
+      internalID: 268152543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 92
+        width: 40
+        height: 81
+      alignment: 9
+      pivot: {x: -0.175000, y: 0.543210}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fedaccfd86ce9700800000000000000
+      internalID: 227289180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 91
+        width: 38
+        height: 82
+      alignment: 9
+      pivot: {x: -0.368421, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532817b15e81e2d80800000000000000
+      internalID: 171006489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 44
+        height: 90
+      alignment: 9
+      pivot: {x: -0.227273, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fe3b15231f0f7250800000000000000
+      internalID: 240427513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 87
+        width: 50
+        height: 86
+      alignment: 9
+      pivot: {x: -0.100000, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d54fefc44c61cce60800000000000000
+      internalID: 33697786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 90
+        width: 34
+        height: 83
+      alignment: 9
+      pivot: {x: -0.588235, y: 0.493976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd29d1b29b02d1f20800000000000000
+      internalID: 3639520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 30
+        width: 31
+        height: 52
+      alignment: 9
+      pivot: {x: -0.645161, y: 0.173077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1f85a162a4674e0800000000000000
+      internalID: 235338140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_0
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 91
+        width: 112
+        height: 82
+      alignment: 9
+      pivot: {x: 0.437500, y: 0.243902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43edcc927fb8f41c0800000000000000
+      internalID: 110543166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 175
+        width: 96
+        height: 106
+      alignment: 9
+      pivot: {x: 0.322917, y: 0.405660}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 735b0e92ef6e2d5b0800000000000000
+      internalID: 155561299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_2
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 288
+        width: 99
+        height: 107
+      alignment: 9
+      pivot: {x: 0.343434, y: 0.457944}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5939603c0689abc0800000000000000
+      internalID: 112678247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 284
+        width: 96
+        height: 111
+      alignment: 9
+      pivot: {x: 0.364583, y: 0.459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b253ddb8dd4ba9f80800000000000000
+      internalID: 202524461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 282
+        width: 95
+        height: 113
+      alignment: 9
+      pivot: {x: 0.378947, y: 0.460177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38911a50b4e895160800000000000000
+      internalID: 46995068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_5
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 180
+        width: 58
+        height: 101
+      alignment: 9
+      pivot: {x: -0.034483, y: 0.514851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94f5fa44c7ff8a50800000000000000
+      internalID: 199457673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_6
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 26
+        width: 43
+        height: 56
+      alignment: 9
+      pivot: {x: -0.418605, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cde3325206b481a30800000000000000
+      internalID: 212698285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_Split_7
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 29
+        width: 36
+        height: 53
+      alignment: 9
+      pivot: {x: -0.472222, y: 0.452830}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8e9abf345bab6220800000000000000
+      internalID: 39124348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 91
+        height: 81
+      alignment: 9
+      pivot: {x: 0.461538, y: 0.308642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f299439800fac5d0800000000000000
+      internalID: 137457522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 179
+        width: 95
+        height: 102
+      alignment: 9
+      pivot: {x: 0.431579, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0fbdbf3131a15180800000000000000
+      internalID: 204124807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 178
+        width: 111
+        height: 103
+      alignment: 9
+      pivot: {x: 0.495495, y: 0.504854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d55c5fb4a7b1ff730800000000000000
+      internalID: 62734020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 174
+        width: 111
+        height: 107
+      alignment: 9
+      pivot: {x: 0.477477, y: 0.504673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b12a0590b653fe50800000000000000
+      internalID: 226720623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 286
+        width: 110
+        height: 109
+      alignment: 9
+      pivot: {x: 0.481818, y: 0.504587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 922ddc602f0d6d2f0800000000000000
+      internalID: 214006254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 285
+        width: 99
+        height: 110
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80c29f4b5f1ddb340800000000000000
+      internalID: 36584760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Epic_Poison_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 83
+        width: 66
+        height: 90
+      alignment: 9
+      pivot: {x: 0.818182, y: 0.411111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b1a29e097f946e0800000000000000
+      internalID: 262014260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 85c586aa7ba07d7d0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Epic_Poison_Chop_0: 206332849
+      HatchetAttack_Epic_Poison_Chop_1: 147300777
+      HatchetAttack_Epic_Poison_Chop_2: 64908353
+      HatchetAttack_Epic_Poison_Chop_3: 41431878
+      HatchetAttack_Epic_Poison_Chop_4: 135935936
+      HatchetAttack_Epic_Poison_Chop_5: 268152543
+      HatchetAttack_Epic_Poison_Hook_0: 227289180
+      HatchetAttack_Epic_Poison_Hook_1: 171006489
+      HatchetAttack_Epic_Poison_Hook_2: 240427513
+      HatchetAttack_Epic_Poison_Hook_3: 33697786
+      HatchetAttack_Epic_Poison_Hook_4: 3639520
+      HatchetAttack_Epic_Poison_Hook_5: 235338140
+      HatchetAttack_Epic_Poison_Split_0: 110543166
+      HatchetAttack_Epic_Poison_Split_1: 155561299
+      HatchetAttack_Epic_Poison_Split_2: 112678247
+      HatchetAttack_Epic_Poison_Split_3: 202524461
+      HatchetAttack_Epic_Poison_Split_4: 46995068
+      HatchetAttack_Epic_Poison_Split_5: 199457673
+      HatchetAttack_Epic_Poison_Split_6: 212698285
+      HatchetAttack_Epic_Poison_Split_7: 39124348
+      HatchetAttack_Epic_Poison_DashSpin_0: 137457522
+      HatchetAttack_Epic_Poison_DashSpin_1: 204124807
+      HatchetAttack_Epic_Poison_DashSpin_2: 62734020
+      HatchetAttack_Epic_Poison_DashSpin_3: 226720623
+      HatchetAttack_Epic_Poison_DashSpin_4: 214006254
+      HatchetAttack_Epic_Poison_DashSpin_5: 36584760
+      HatchetAttack_Epic_Poison_DashSpin_6: 262014260
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

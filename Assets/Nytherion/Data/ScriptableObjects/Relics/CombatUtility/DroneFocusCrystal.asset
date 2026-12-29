@@ -15,25 +15,24 @@ MonoBehaviour:
   relicName: DroneFocusCrystal
   koreanName: "\uC9D1\uC18D \uC218\uC815"
   englishName: Focusing Crystal
-  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uACF5\uACA9\uD558\uBA74
+  description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uACF5\uACA9\uD558\uBA74
     3.5\uCD08\uB9C8\uB2E4 \uC608\uC5F4 \uD6C4 0.6\uCD08 \uB3D9\uC548 \uC801\uC744
     \uAD00\uD1B5\uD558\uB294 \uB808\uC774\uC800\uB97C \uBC1C\uC0AC\uD574 0.1\uCD08\uB9C8\uB2E4
     \uACF5\uACA9\uB825\uC758 43.75% (\uB808\uBCA8\uB2F9 +5%p) \uD53C\uD574\uB97C
     \uC90D\uB2C8\uB2E4."
-  description_EN: While riding the Ride Drone, attacking every 3.5s charges and fires
-    a piercing laser for 0.6s dealing 43.75% attack damage (+5pp per level) every
-    0.1s.
+  description_EN: While riding Valkyrie, attacking every 3.5s charges and fires a
+    piercing laser for 0.6s dealing 43.75% attack damage (+5pp per level) every 0.1s.
   Image: {fileID: 21300000, guid: e6a17016b5717b9438734c795a717e75, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uACF5\uACA9\uD558\uBA74
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uACF5\uACA9\uD558\uBA74
       \uC8FC\uAE30\uC801\uC73C\uB85C \uB9C8\uC6B0\uC2A4 \uBC29\uD5A5\uC744 \uB530\uB77C\uAC00\uB294
       \uAD00\uD1B5 \uB808\uC774\uC800\uB97C \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-    description_EN: While riding the Ride Drone, periodically fires a piercing laser
-      toward the cursor when attacking.
+    description_EN: While riding Valkyrie, periodically fires a piercing laser toward
+      the cursor when attacking.
     condition:
       rid: -2
     effects:

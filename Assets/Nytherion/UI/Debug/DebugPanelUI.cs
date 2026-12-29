@@ -473,7 +473,7 @@ namespace Nytherion.UI.Test
             UpdateStatusText($"{weaponAsset.weaponName} {addedCount}/{eligibleRarities.Count}개 지급 완료");
         }
 
-        public void AddRideDroneLegendary()
+        public void AddValkyrieLegendary()
         {
             if (inventoryDataManager == null)
             {
@@ -486,10 +486,10 @@ namespace Nytherion.UI.Test
                 return;
             }
 
-            WeaponData rideDrone = FindRideDroneWeaponData();
-            if (rideDrone == null)
+            WeaponData valkyrie = FindValkyrieWeaponData();
+            if (valkyrie == null)
             {
-                UpdateStatusText("아이템 데이터베이스에서 탑승 드론 데이터를 찾을 수 없습니다.");
+                UpdateStatusText("아이템 데이터베이스에서 발키리 데이터를 찾을 수 없습니다.");
                 return;
             }
 
@@ -499,9 +499,9 @@ namespace Nytherion.UI.Test
                 return;
             }
 
-            if (TryAddEquipmentWithRarity(rideDrone, Rarity.Legendary))
+            if (TryAddEquipmentWithRarity(valkyrie, Rarity.Legendary))
             {
-                UpdateStatusText($"{rideDrone.weaponName} (전설) 1개 지급 완료");
+                UpdateStatusText($"{valkyrie.weaponName} (전설) 1개 지급 완료");
             }
             else
             {
@@ -550,7 +550,7 @@ namespace Nytherion.UI.Test
                     continue;
                 }
 
-                relicManager.AddNewRelicToStorage(relic);
+                relicManager.AddNewRelicToStorage(relic, refundDuplicateAsGold: false);
                 addedCount++;
             }
 
@@ -570,13 +570,13 @@ namespace Nytherion.UI.Test
             }
         }
 
-        private static WeaponData FindRideDroneWeaponData()
+        private static WeaponData FindValkyrieWeaponData()
         {
             foreach (ItemData item in ItemDatabase.GetAllItems())
             {
                 if (item is WeaponData weapon &&
                     weapon.IsRuntimeAvailable &&
-                    weapon.weaponPrefab is RideDroneWeapon)
+                    weapon.weaponPrefab is ValkyrieWeapon)
                 {
                     return weapon;
                 }
@@ -1059,12 +1059,12 @@ namespace Nytherion.UI.Test
                 statusText.raycastTarget = false;
             }
             AddCategoryButton("유물", "IncreaseAllRelicLevelsButton", "보유 유물 전체 레벨 +1", IncreaseAllRelicLevels);
-            Button rideDroneButton = AddCategoryButton(
+            Button valkyrieButton = AddCategoryButton(
                 "장비·아이템",
-                "AddRideDroneLegendaryButton",
-                "탑승 드론 (전설)",
-                AddRideDroneLegendary);
-            rideDroneButton.transform.SetAsFirstSibling();
+                "AddValkyrieLegendaryButton",
+                "발키리 (전설)",
+                AddValkyrieLegendary);
+            valkyrieButton.transform.SetAsFirstSibling();
             Button droneRelicsButton = AddCategoryButton(
                 "장비·아이템",
                 "AddDroneRelicsButton",

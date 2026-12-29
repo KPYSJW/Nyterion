@@ -25,9 +25,14 @@ namespace Nytherion.Core.Managers
         [SerializeField] private RelicDismantleRewards dismantleRewards;
         private readonly HashSet<string> dismantleBlockIds = new HashSet<string>();
         private SaveLoadManager saveLoadManager;
+        private CurrencyDataManager currencyDataManager;
 
         [Inject]
-        public void Construct(SaveLoadManager saveLoadManager) => this.saveLoadManager = saveLoadManager;
+        public void Construct(SaveLoadManager saveLoadManager, CurrencyDataManager currencyDataManager)
+        {
+            this.saveLoadManager = saveLoadManager;
+            this.currencyDataManager = currencyDataManager;
+        }
 
         [Header("Grid Settings")]
         [SerializeField] private int gridRows = 5;
@@ -431,25 +436,49 @@ namespace Nytherion.Core.Managers
             if (logicGrid == null) return null;
             return logicGrid.GetBlockAt(row, col);
         }
-        public void AddNewRelicToStorage(RelicData data)
+        public void AddNewRelicToStorage(RelicData data, bool refundDuplicateAsGold = true)
         {
             if (data == null || !data.IsRuntimeAvailable) return;
 
-            // 중복 방지 (선택 사항): 이미 같은 종류의 유물이 보관함이나 그리드에 있는지 확인
-            bool isAlreadyInStorage = storageBlocks.Any(b => b.RelicId == data.relicName);
-            bool isAlreadyOnGrid = placedBlockPositions.Values.Any(pos => 
+            if (HasRelicOwned(data.relicName))
             {
-                var block = logicGrid.GetBlockAt(pos.y, pos.x);
-                return block != null && block.RelicId == data.relicName;
-            });
-
-            if (isAlreadyInStorage || isAlreadyOnGrid) return;
+                if (refundDuplicateAsGold)
+                {
+                    RefundDuplicateRelicAsGold(data);
+                }
+                return;
+            }
 
             var instanceData = Instantiate(data);
             var newBlock = new RelicBlock(instanceData);
             storageBlocks.Add(newBlock);
 
             OnRelicStateChanged?.Invoke();
+        }
+
+        private void RefundDuplicateRelicAsGold(RelicData data)
+        {
+            if (dismantleRewards == null)
+            {
+                Debug.LogWarning($"[RelicManager] 중복 유물({data.relicName}) 골드 환급 실패: dismantleRewards가 할당되지 않았습니다.");
+                return;
+            }
+
+            int gold = dismantleRewards.GetGold(data.rarity);
+            if (gold <= 0) return;
+
+            if (currencyDataManager == null || !currencyDataManager.IsInitialized)
+            {
+                Debug.LogWarning($"[RelicManager] 중복 유물({data.relicName}) 골드 환급 실패: CurrencyDataManager가 없거나 초기화되지 않았습니다.");
+                return;
+            }
+
+            // 골드 상한을 넘지 않는 범위에서만 보정 없는 골드로 지급한다.
+            int currentGold = currencyDataManager.GetCurrency(CurrencyType.Gold);
+            int grantableGold = (int)Math.Min(gold, (long)int.MaxValue - currentGold);
+            if (grantableGold <= 0) return;
+
+            currencyDataManager.AddUnmodifiedCurrency(CurrencyType.Gold, grantableGold);
         }
 
         public void AddAllRelicsToStorage()
@@ -460,7 +489,7 @@ namespace Nytherion.Core.Managers
             {
                 if (relic != null && relic.IsRuntimeAvailable)
                 {
-                    AddNewRelicToStorage(relic);
+                    AddNewRelicToStorage(relic, refundDuplicateAsGold: false);
                 }
             }
         }
@@ -487,10 +516,14 @@ namespace Nytherion.Core.Managers
             return null;
         }
 
-        /// <summary>해당 ID의 유물을 보관함 또는 유물 보드에 이미 보유 중인지 반환합니다.</summary>
+        /// <summary>해당 ID의 유물을 보관함, 유물 보드 또는 드래그 중인 상태로 이미 보유 중인지 반환합니다.</summary>
         public bool HasRelicOwned(string relicName)
         {
             if (string.IsNullOrEmpty(relicName)) return false;
+            if (currentlyDraggedBlock != null && currentlyDraggedBlock.RelicId == relicName)
+            {
+                return true;
+            }
             if (storageBlocks != null && storageBlocks.Any(b => b != null && b.RelicId == relicName))
             {
                 return true;

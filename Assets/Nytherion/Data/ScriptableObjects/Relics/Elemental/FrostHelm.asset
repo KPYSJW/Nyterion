@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: FrostHelm
+  m_EditorClassIdentifier: 
+  relicName: FrostHelm
+  koreanName: "서리 투구"
+  englishName: Frost Helm
+  description_KR: "• 냉기 상태의 적을 8회 적중할 때마다 최대 체력의 8% 보호막 획득 (레벨당 +1.6%p, 상한 24%, 재발동 대기 5초)"
+  description_EN: "• Every 8 hits on chilled enemies grants a shield equal to 8% of Max Health (+1.6%p / Lv, cap 24%, 5s cooldown)"
+  Image: {fileID: 21300000, guid: ca700fea8b88469db53ad914834ce09e, type: 3}
+  rarity: 2
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 1314306302675517441
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
+  influenceZones:
+  - offset: {x: -1, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: 1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: FrostWardenSeries
+  synergySetBonusData: {fileID: 11400000, guid: 8a24e6b5472c42cfbd2e54670dc28ec5, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1314306302675517441
+      type: {class: ChilledHitShieldEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        requiredHits: 8
+        shieldHealthRatio: 0.08
+        shieldHealthRatioPerLevel: 0.016
+        maxShieldHealthRatio: 0.24
+        cooldownSeconds: 5

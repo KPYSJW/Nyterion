@@ -1,4 +1,5 @@
 using System;
+using Nytherion.Core.Enums;
 using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.UI.HUD;
@@ -36,6 +37,8 @@ namespace Nytherion.GamePlay.Combat
         private float stateTimer;
         private float idleTimer;
         private bool initialized;
+        private Rarity appliedHudRarity;
+        private bool hasAppliedHudTier;
 
         public override bool UseHandPivotAim => true;
         public override Vector2 HandPivotOffset => outlawData != null ? outlawData.handPivotOffset : DefaultHandPivotOffset;
@@ -130,6 +133,7 @@ namespace Nytherion.GamePlay.Combat
 
             if (ammoHudInstance != null)
             {
+                ApplyAmmoHudTierSprites();
                 ammoHudInstance.SetVisible(isActiveAndEnabled);
                 ammoHudInstance.SyncAmmo(currentAmmo, MagazineSize, true);
             }
@@ -229,6 +233,12 @@ namespace Nytherion.GamePlay.Combat
             if (currentAmmo > magazineSize)
             {
                 currentAmmo = magazineSize;
+            }
+
+            if (outlawData != null && ammoHudInstance != null &&
+                (!hasAppliedHudTier || appliedHudRarity != outlawData.rarity))
+            {
+                ApplyAmmoHudTierSprites();
             }
 
             if (ammoHudInstance != null && ammoHudInstance.SlotCount != magazineSize)
@@ -383,7 +393,30 @@ namespace Nytherion.GamePlay.Combat
                     UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(hudObj, gameObject.scene);
                 }
                 ammoHudInstance = hudObj.GetComponent<OutlawAmmoHUD>();
+                ApplyAmmoHudTierSprites();
             }
+        }
+
+        private void ApplyAmmoHudTierSprites()
+        {
+            if (ammoHudInstance == null || outlawData == null) return;
+
+            if (outlawData.TryGetTierConfig(outlawData.rarity, out OutlawTierConfig tierConfig))
+            {
+                ammoHudInstance.SetTierSprites(
+                    tierConfig.ammoFullSprite,
+                    tierConfig.ammoEmptySprite,
+                    tierConfig.ammoSpendFrames,
+                    tierConfig.ammoLoadFrames,
+                    tierConfig.ammoShineFrames);
+            }
+            else
+            {
+                ammoHudInstance.SetTierSprites(null, null, null, null, null);
+            }
+
+            appliedHudRarity = outlawData.rarity;
+            hasAppliedHudTier = true;
         }
 
         private void CleanupUIInstances()
@@ -420,6 +453,7 @@ namespace Nytherion.GamePlay.Combat
 
             if (ammoHudInstance != null)
             {
+                ApplyAmmoHudTierSprites();
                 ammoHudInstance.SetVisible(true);
                 ammoHudInstance.SyncAmmo(currentAmmo, MagazineSize, true);
             }

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Scripture
   koreanName: "\uC131\uC11C"
-  description_KR: "[빛 장비]\n• 공격력 +8% (레벨당 +1.5%)\n• 최대 체력 +12 (레벨당 +3)\n• 흡혈 +1.5% (레벨당 +0.3%)"
-  description_EN: "[Light Gear]\n• Attack +8% (+1.5% / Lv)\n• Max Health +12 (+3 / Lv)\n• Lifesteal +1.5% (+0.3% / Lv)"
+  description_KR: "[빛 장비]\n• 공격력 +8% (레벨당 +1.5%)\n• 최대 체력 +12 (레벨당 +2.4)\n• 흡혈 +1.5% (레벨당 +0.3%)"
+  description_EN: "[Light Gear]\n• Attack +8% (+1.5% / Lv)\n• Max Health +12 (+2.4 / Lv)\n• Lifesteal +1.5% (+0.3% / Lv)"
   Image: {fileID: 21300000, guid: 5ed3e19e25f6b6b4e83b75c398b70550, type: 3}
   rarity: 0
   level: 1
@@ -41,7 +41,8 @@ MonoBehaviour:
     type: 2
     levelAmount: 1
   preserveCustomInfluenceZones: 1
-  synergySeriesId: 
+  synergySeriesId: SanctuarySeries
+  synergySetBonusData: {fileID: 11400000, guid: 5d2cda7a57d046df82c7996fa1312004, type: 2}
   unlockMilestoneID: 
   references:
     version: 2
@@ -60,7 +61,7 @@ MonoBehaviour:
           isPercentage: 0
         - stat: 0
           value: 12
-          valuePerLevel: 3
+          valuePerLevel: 2.4
           isPercentage: 0
         - stat: 4
           value: 0.08

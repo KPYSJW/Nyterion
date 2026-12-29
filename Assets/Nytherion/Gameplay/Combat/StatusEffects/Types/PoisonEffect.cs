@@ -61,7 +61,7 @@ namespace Nytherion.GamePlay.Combat
             int catalystLevel = modifiers.GetActiveLevel("Toxic Catalyst");
             if (catalystLevel > 0)
             {
-                float reduction = 0.3f + (catalystLevel - 1) * 0.05f;
+                float reduction = 0.3f + (catalystLevel - 1) * 0.03f;
                 tickInterval = 1f * (1f - Mathf.Clamp(reduction, 0f, 0.6f));
             }
         }

@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: OminousDoll
   koreanName: "\uBD88\uAE38\uD55C \uC778\uD615"
   englishName: Ominous Doll
-  description_KR: "[허수아비 활성 중]\n• 공격력 +40% (레벨당 +5%)\n• 방어력 -5\n[허수아비 소멸 시]\n• 반경 2에 60 폭발 피해 (레벨당 +15)"
-  description_EN: "[While Decoy Active]\n• Attack +40% (+5% / Lv)\n• Defense -5\n[On Decoy Expire]\n• Explodes in radius 2 for 60 damage (+15 / Lv)"
+  description_KR: "[허수아비 활성 중]\n• 공격력 +40% (레벨당 +5%)\n• 방어력 -5\n[허수아비 소멸 시]\n• 반경 2에 60 폭발 피해 (레벨당 +12)"
+  description_EN: "[While Decoy Active]\n• Attack +40% (+5% / Lv)\n• Defense -5\n[On Decoy Expire]\n• Explodes in radius 2 for 60 damage (+12 / Lv)"
   Image: {fileID: 21300000, guid: bdd41ae33ff90df4dbcbe476aab02a28, type: 3}
   rarity: 2
   level: 1
@@ -61,6 +61,6 @@ MonoBehaviour:
         attackBonusPerLevel: 0.05
         defensePenalty: 5
         explosionDamage: 60
-        explosionDamagePerLevel: 15
+        explosionDamagePerLevel: 12
         explosionRadius: 2
         explosionPrefab: {fileID: 3659676465041536624, guid: 69dc9f9468404644cab4220f8b8d2644, type: 3}

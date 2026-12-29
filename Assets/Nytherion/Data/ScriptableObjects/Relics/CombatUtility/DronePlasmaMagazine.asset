@@ -15,24 +15,24 @@ MonoBehaviour:
   relicName: DronePlasmaMagazine
   koreanName: "\uD50C\uB77C\uC988\uB9C8 \uD0C4\uCC3D"
   englishName: Plasma Magazine
-  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860\uC758 \uCD1D\uC54C\uC744 \uD50C\uB77C\uC988\uB9C8\uD0C4\uC73C\uB85C
+  description_KR: "\uBC1C\uD0A4\uB9AC\uC758 \uCD1D\uC54C\uC744 \uD50C\uB77C\uC988\uB9C8\uD0C4\uC73C\uB85C
     \uBC14\uAFC9\uB2C8\uB2E4.\n\uD53C\uD574 +15% (\uB808\uBCA8\uB2F9 +4%p), \uC801\uC911
     \uC2DC \uC8FC\uBCC0 \uC801\uC5D0\uAC8C 35% (\uB808\uBCA8\uB2F9 +3%p) \uD3ED\uBC1C
     \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
-  description_EN: 'Replaces the Ride Drone''s bullets with plasma rounds.
+  description_EN: 'Replaces Valkyrie''s bullets with plasma rounds.
 
-    +15%
-    damage (+4pp per level), and hits explode for 35% (+3pp per level) damage to
-    nearby enemies.'
+    +15% damage
+    (+4pp per level), and hits explode for 35% (+3pp per level) damage to nearby
+    enemies.'
   Image: {fileID: 21300000, guid: 188bc2ccbea46e443b26b058dc814e9c, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uAE30\uBCF8 \uD0C4\uD658\uC744
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uAE30\uBCF8 \uD0C4\uD658\uC744
       \uD3ED\uBC1C\uD615 \uD50C\uB77C\uC988\uB9C8\uD0C4\uC73C\uB85C \uAD50\uCCB4\uD569\uB2C8\uB2E4."
-    description_EN: While riding the Ride Drone, replaces standard bullets with explosive
+    description_EN: While riding Valkyrie, replaces standard bullets with explosive
       plasma rounds.
     condition:
       rid: -2

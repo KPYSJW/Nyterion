@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: WornShield
   koreanName: "\uB2F3\uC740 \uBC29\uD328"
-  description_KR: "• 방어력 +3 (레벨당 +1)"
-  description_EN: "• Defense +3 (+1 / Lv)"
+  description_KR: "• 방어력 +3 (레벨당 +0.6)"
+  description_EN: "• Defense +3 (+0.6 / Lv)"
   Image: {fileID: 21300000, guid: 9a5d7a344ab55cd4da85deaea8383f3c, type: 3}
   rarity: 0
   level: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 1
     value: 3
-    valuePerLevel: 1
+    valuePerLevel: 0.6
     isPercentage: 0
   references:
     version: 2
@@ -59,5 +59,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 1
           value: 3
-          valuePerLevel: 1
+          valuePerLevel: 0.6
           isPercentage: 0

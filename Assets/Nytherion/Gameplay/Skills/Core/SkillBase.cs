@@ -278,6 +278,32 @@ namespace Nytherion.GamePlay.Skills
             float remaining = (lastUseTime + GetCooldownTime()) - Time.time;
             return Mathf.Max(0f, remaining);
         }
+
+        /// <summary>
+        /// 진행 중인 재사용 대기시간을 지정한 초만큼 줄입니다.
+        /// 대기 중이 아닌 스킬에는 영향이 없으며 남은 시간은 0 아래로 내려가지 않습니다.
+        /// </summary>
+        /// <returns>실제로 남은 대기시간이 줄었으면 true</returns>
+        public virtual bool ReduceRemainingCooldown(float seconds)
+        {
+            if (skillData == null || float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0f)
+                return false;
+
+            float cooldown = GetCooldownTime();
+            float remaining = (lastUseTime + cooldown) - Time.time;
+            if (remaining <= 0f) return false;
+
+            if (seconds >= remaining)
+            {
+                lastUseTime = -Mathf.Infinity;
+            }
+            else
+            {
+                lastUseTime -= seconds;
+            }
+
+            return true;
+        }
     }
 }
 

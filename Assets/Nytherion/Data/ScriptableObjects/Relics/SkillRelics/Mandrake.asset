@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: Mandrake
   koreanName: "\uB9E8\uB4DC\uB808\uC774\uD06C"
   englishName: Mandrake
-  description_KR: "• 최대 체력 +45 (레벨당 +8)"
-  description_EN: "• Max Health +45 (+8 / Lv)"
+  description_KR: "• 최대 체력 +75 (레벨당 +15)"
+  description_EN: "• Max Health +75 (+15 / Lv)"
   Image: {fileID: 21300000, guid: 1073be4f7aaa7424fbc413e401329463, type: 3}
   rarity: 3
   level: 1
@@ -62,6 +62,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 0
-          value: 45
-          valuePerLevel: 8
+          value: 75
+          valuePerLevel: 15
           isPercentage: 0

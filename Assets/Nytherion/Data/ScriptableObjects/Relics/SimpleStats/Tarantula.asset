@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Tarantula
   koreanName: "\uD0C0\uB780\uD234\uB77C "
-  description_KR: "• 흡혈 +4% (레벨당 +1%)\n• 치명타 확률 +10% (레벨당 +1.5%)"
-  description_EN: "• Lifesteal +4% (+1% / Lv)\n• Crit Chance +10% (+1.5% / Lv)"
+  description_KR: "• 흡혈 +4% (레벨당 +0.8%)\n• 치명타 확률 +10% (레벨당 +1.5%)"
+  description_EN: "• Lifesteal +4% (+0.8% / Lv)\n• Crit Chance +10% (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: 6d6e6c5b325ef6843a4ca3a8efdb6b41, type: 3}
   rarity: 4
   level: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 11
     value: 0.04
-    valuePerLevel: 0.01
+    valuePerLevel: 0.008
     isPercentage: 0
   - stat: 13
     value: 0.1
@@ -64,7 +64,7 @@ MonoBehaviour:
         statModifiers:
         - stat: 11
           value: 0.04
-          valuePerLevel: 0.01
+          valuePerLevel: 0.008
           isPercentage: 0
         - stat: 13
           value: 0.1

@@ -11,7 +11,7 @@ namespace Nytherion.GamePlay.Relics
         public int Columns { get; private set; }
         private readonly RelicBlock[,] grid;
         private readonly InfluenceType[,] influenceGrid;
-        private readonly int[,] levelAmountGrid;
+        private readonly int[,] levelDeltaGrid;
         private readonly bool[,] silenceGrid;
 
         public RelicGrid(int rows, int columns)
@@ -20,7 +20,7 @@ namespace Nytherion.GamePlay.Relics
             Columns = columns;
             grid = new RelicBlock[rows, columns];
             influenceGrid = new InfluenceType[rows, columns];
-            levelAmountGrid = new int[rows, columns];
+            levelDeltaGrid = new int[rows, columns];
             silenceGrid = new bool[rows, columns];
         }
 
@@ -39,7 +39,7 @@ namespace Nytherion.GamePlay.Relics
         public void RecalculateAllInfluences()
         {
             Array.Clear(influenceGrid, 0, influenceGrid.Length);
-            Array.Clear(levelAmountGrid, 0, levelAmountGrid.Length);
+            Array.Clear(levelDeltaGrid, 0, levelDeltaGrid.Length);
             Array.Clear(silenceGrid, 0, silenceGrid.Length);
 
             foreach (var block in grid)
@@ -51,6 +51,7 @@ namespace Nytherion.GamePlay.Relics
                 }
             }
 
+            // 모든 유물의 영향(침묵 및 레벨 증감)을 순서와 무관하게 칸별로 합산한다.
             for (int y = 0; y < Rows; y++)
             {
                 for (int x = 0; x < Columns; x++)
@@ -69,10 +70,13 @@ namespace Nytherion.GamePlay.Relics
                                 {
                                     silenceGrid[targetRow, targetCol] = true;
                                 }
-                                else if (zone.type == InfluenceType.LevelUp || zone.type == InfluenceType.LevelDown)
+                                else if (zone.type == InfluenceType.LevelUp)
                                 {
-                                    influenceGrid[targetRow, targetCol] = zone.type;
-                                    levelAmountGrid[targetRow, targetCol] = zone.GetLevelAmount();
+                                    levelDeltaGrid[targetRow, targetCol] += zone.GetLevelAmount();
+                                }
+                                else if (zone.type == InfluenceType.LevelDown)
+                                {
+                                    levelDeltaGrid[targetRow, targetCol] -= zone.GetLevelAmount();
                                 }
                             }
                         }
@@ -80,10 +84,16 @@ namespace Nytherion.GamePlay.Relics
                 }
             }
 
+            // 합산된 순증감으로 칸별 영향 표시를 갱신하고, 블록에는 마지막에 한 번만 제한해 적용한다.
             for (int y = 0; y < Rows; y++)
             {
                 for (int x = 0; x < Columns; x++)
                 {
+                    int delta = levelDeltaGrid[y, x];
+                    influenceGrid[y, x] = delta > 0
+                        ? InfluenceType.LevelUp
+                        : (delta < 0 ? InfluenceType.LevelDown : InfluenceType.None);
+
                     RelicBlock targetBlock = grid[y, x];
                     if (targetBlock != null)
                     {
@@ -92,17 +102,9 @@ namespace Nytherion.GamePlay.Relics
                         {
                             targetBlock.SetDisabled(true);
                         }
-                        else
+                        else if (delta != 0)
                         {
-                            InfluenceType effect = influenceGrid[y, x];
-                            if (effect == InfluenceType.LevelUp)
-                            {
-                                targetBlock.ChangeLevel(levelAmountGrid[y, x]);
-                            }
-                            else if (effect == InfluenceType.LevelDown)
-                            {
-                                targetBlock.ChangeLevel(-levelAmountGrid[y, x]);
-                            }
+                            targetBlock.ChangeLevel(delta);
                         }
                     }
                 }
@@ -123,7 +125,7 @@ namespace Nytherion.GamePlay.Relics
         {
             Array.Clear(grid, 0, grid.Length);
             Array.Clear(influenceGrid, 0, influenceGrid.Length);
-            Array.Clear(levelAmountGrid, 0, levelAmountGrid.Length);
+            Array.Clear(levelDeltaGrid, 0, levelDeltaGrid.Length);
             Array.Clear(silenceGrid, 0, silenceGrid.Length);
         }
     }

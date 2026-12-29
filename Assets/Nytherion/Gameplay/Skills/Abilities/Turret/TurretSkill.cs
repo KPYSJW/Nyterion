@@ -120,6 +120,24 @@ namespace Nytherion.GamePlay.Skills
             return Mathf.Max(recovery, nextSummonTime - Time.time, 0f);
         }
 
+        public override bool ReduceRemainingCooldown(float seconds)
+        {
+            if (skillData == null || float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0f)
+                return false;
+
+            RefreshCharges();
+            if (charges >= chargeCapacity || float.IsPositiveInfinity(nextRechargeTime))
+                return false;
+
+            // 최소 소환 간격(nextSummonTime)은 유지하고 충전 회복 시간만 줄입니다.
+            float remaining = nextRechargeTime - Time.time;
+            if (remaining <= 0f) return false;
+
+            nextRechargeTime = seconds >= remaining ? Time.time : nextRechargeTime - seconds;
+            RefreshCharges();
+            return true;
+        }
+
         private void RefreshCharges()
         {
             if (!(skillData is TurretSkillData data)) return;

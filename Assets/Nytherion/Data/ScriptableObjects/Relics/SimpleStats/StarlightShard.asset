@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Starlight Shard
   koreanName: "\uBCC4\uBE5B \uC870\uAC01"
-  description_KR: "• 치명타 확률 +5%"
-  description_EN: "• Crit Chance +5%"
+  description_KR: "• 치명타 확률 +5% (레벨당 +1%)"
+  description_EN: "• Crit Chance +5% (+1% / Lv)"
   Image: {fileID: 21300000, guid: ec2e33a4ea32b8e4fb5a56a10f53ba4c, type: 3}
   rarity: 1
   level: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 13
     value: 0.05
-    valuePerLevel: 0
+    valuePerLevel: 0.01
     isPercentage: 0
   references:
     version: 2
@@ -56,5 +56,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 13
           value: 0.05
-          valuePerLevel: 0
+          valuePerLevel: 0.01
           isPercentage: 0

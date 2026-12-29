@@ -214,6 +214,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             if (isDead || !CanReceiveDamage) return;
 
+            // 치명타 계산 전에 냉기 상태를 한 번 저장해 이벤트 구독 순서에 따른 차이를 막습니다.
+            bool targetWasChilled = statusEffectManager != null && statusEffectManager.TryGetEffect(out IceEffect _);
+
             // 같은 적중 안에서 합산하므로 치명타와 적중 효과를 다시 발동시키지 않습니다.
             // 지속 피해와 유물·번개의 연쇄 피해는 새 주사위 추첨에서 제외합니다.
             if (!isDamageOverTime && !isChain && damageAmount > 0f && playerManager != null &&
@@ -232,6 +235,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (playerManager != null && playerManager.currentPlayerData != null)
             {
                 float chance = playerManager.currentPlayerData.critChance;
+                if (!isChain && !isDamageOverTime && damageAmount > 0f && targetWasChilled &&
+                    playerManager.TryGetComponent(out ChilledTargetCritRuntime chilledCritBonus))
+                {
+                    chance += chilledCritBonus.CritChanceBonus;
+                }
                 if (UnityEngine.Random.value <= chance)
                 {
                     isCritical = true;
@@ -256,7 +264,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     this,
                     isChain,
                     isDamageOverTime,
-                    attackTraits);
+                    attackTraits,
+                    targetWasChilled);
             }
 
             // 신성 가호 타격 회복 트리거

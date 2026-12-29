@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: fc48b10a90b7a6b3800337af3fb0f1f1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 70
+        width: 50
+        height: 84
+      alignment: 9
+      pivot: {x: -0.020000, y: 0.404762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47aada83326cb4180800000000000000
+      internalID: 247516509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 74
+        width: 31
+        height: 80
+      alignment: 9
+      pivot: {x: -0.677419, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5106ecdcbe21a1350800000000000000
+      internalID: 231178519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 89
+        width: 37
+        height: 65
+      alignment: 9
+      pivot: {x: -0.486486, y: 0.630769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da6f791118284d7f0800000000000000
+      internalID: 19794484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 2
+        width: 39
+        height: 62
+      alignment: 9
+      pivot: {x: -0.410256, y: 0.677419}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a828937c06761b930800000000000000
+      internalID: 91785115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 34
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: -1.037037, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa33019538b39070800000000000000
+      internalID: 118985228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 37
+        width: 7
+        height: 27
+      alignment: 9
+      pivot: {x: -4.000000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 275787e85b28068b0800000000000000
+      internalID: 72556250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 70
+        width: 44
+        height: 84
+      alignment: 9
+      pivot: {x: -0.159091, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f37f8451c0d55600800000000000000
+      internalID: 241471528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 76
+        width: 40
+        height: 78
+      alignment: 9
+      pivot: {x: -0.300000, y: 0.474359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01e9e6869d23b82a0800000000000000
+      internalID: 47937583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 46
+        height: 63
+      alignment: 9
+      pivot: {x: -0.195652, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 231cc119a01ed0720800000000000000
+      internalID: 3470387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 8
+        width: 45
+        height: 56
+      alignment: 9
+      pivot: {x: -0.200000, y: 0.196429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 630bf1e8f03327e60800000000000000
+      internalID: 215106001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 10
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.203704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d490dc7a9fd7ea0800000000000000
+      internalID: 87434580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 14
+        width: 31
+        height: 50
+      alignment: 9
+      pivot: {x: -0.645161, y: 0.160000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ecfc8393b8e460d0800000000000000
+      internalID: 188014433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 65
+        width: 116
+        height: 89
+      alignment: 9
+      pivot: {x: 0.422414, y: 0.258427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa89751a2b5244170800000000000000
+      internalID: 245828301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_1
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 266
+        width: 99
+        height: 109
+      alignment: 9
+      pivot: {x: 0.323232, y: 0.394495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c354d5ddaa7033800800000000000000
+      internalID: 32171919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 156
+        width: 102
+        height: 106
+      alignment: 9
+      pivot: {x: 0.352941, y: 0.462264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dde4eb0b584220b0800000000000000
+      internalID: 153000970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 264
+        width: 97
+        height: 111
+      alignment: 9
+      pivot: {x: 0.360825, y: 0.459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e16379eec414feb0800000000000000
+      internalID: 7832061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 263
+        width: 95
+        height: 112
+      alignment: 9
+      pivot: {x: 0.378947, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 966101b061cc47100800000000000000
+      internalID: 13224211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_5
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 161
+        width: 58
+        height: 101
+      alignment: 9
+      pivot: {x: -0.034483, y: 0.514851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f9a05bfa3014a30800000000000000
+      internalID: 144146622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_6
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 56
+        width: 28
+        height: 8
+      alignment: 9
+      pivot: {x: -1.107143, y: 3.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d6a1a948ab4562f0800000000000000
+      internalID: 182529114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_Split_7
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 63
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: -32.000000, y: 23.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9543ad24e6d93ea0800000000000000
+      internalID: 81926873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 72
+        width: 94
+        height: 82
+      alignment: 9
+      pivot: {x: 0.446809, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e723f290bc6be760800000000000000
+      internalID: 115330486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 163
+        width: 95
+        height: 99
+      alignment: 9
+      pivot: {x: 0.431579, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e558c37c66712230800000000000000
+      internalID: 26377414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 160
+        width: 110
+        height: 102
+      alignment: 9
+      pivot: {x: 0.481818, y: 0.519608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd3b522a5351bacb0800000000000000
+      internalID: 59892013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 155
+        width: 110
+        height: 107
+      alignment: 9
+      pivot: {x: 0.481818, y: 0.523364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e4a675fc3d0e5e0800000000000000
+      internalID: 90911177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 266
+        width: 105
+        height: 109
+      alignment: 9
+      pivot: {x: 0.457143, y: 0.504587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8c579b3fed46af0800000000000000
+      internalID: 128964325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 267
+        width: 79
+        height: 108
+      alignment: 9
+      pivot: {x: 0.632911, y: 0.509259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a42b3c0bc62cbae90800000000000000
+      internalID: 200098698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Holy_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 65
+        width: 60
+        height: 89
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.404494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a44529a60f7037a80800000000000000
+      internalID: 164623026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 4d037ecaeaa860bc0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Base_Holy_Chop_0: 247516509
+      HatchetAttack_Base_Holy_Chop_1: 231178519
+      HatchetAttack_Base_Holy_Chop_2: 19794484
+      HatchetAttack_Base_Holy_Chop_3: 91785115
+      HatchetAttack_Base_Holy_Chop_4: 118985228
+      HatchetAttack_Base_Holy_Chop_5: 72556250
+      HatchetAttack_Base_Holy_Hook_0: 241471528
+      HatchetAttack_Base_Holy_Hook_1: 47937583
+      HatchetAttack_Base_Holy_Hook_2: 3470387
+      HatchetAttack_Base_Holy_Hook_3: 215106001
+      HatchetAttack_Base_Holy_Hook_4: 87434580
+      HatchetAttack_Base_Holy_Hook_5: 188014433
+      HatchetAttack_Base_Holy_Split_0: 245828301
+      HatchetAttack_Base_Holy_Split_1: 32171919
+      HatchetAttack_Base_Holy_Split_2: 153000970
+      HatchetAttack_Base_Holy_Split_3: 7832061
+      HatchetAttack_Base_Holy_Split_4: 13224211
+      HatchetAttack_Base_Holy_Split_5: 144146622
+      HatchetAttack_Base_Holy_Split_6: 182529114
+      HatchetAttack_Base_Holy_Split_7: 81926873
+      HatchetAttack_Base_Holy_DashSpin_0: 115330486
+      HatchetAttack_Base_Holy_DashSpin_1: 26377414
+      HatchetAttack_Base_Holy_DashSpin_2: 59892013
+      HatchetAttack_Base_Holy_DashSpin_3: 90911177
+      HatchetAttack_Base_Holy_DashSpin_4: 128964325
+      HatchetAttack_Base_Holy_DashSpin_5: 200098698
+      HatchetAttack_Base_Holy_DashSpin_6: 164623026
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

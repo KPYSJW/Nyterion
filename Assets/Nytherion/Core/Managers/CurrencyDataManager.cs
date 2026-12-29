@@ -112,7 +112,7 @@ namespace Nytherion.Core.Managers
                     // 2. 보물지도 (TreasureMap) 효과: 골드 획득 시 고정 추가 획득 (+5, 레벨당 +2)
                     if (treasureMap != null)
                     {
-                        int extraGold = 5 + (treasureMap.SourceData.level - 1) * 2;
+                        int extraGold = 5 + Mathf.Max(0, treasureMap.SourceData.level - 1) * 2;
                         amount += extraGold;
                         if (GameManager.IsVerboseLogging()) Debug.Log($"[CurrencyDataManager] 보물지도(TreasureMap) 효과 발동! 골드 +{extraGold} 추가 획득!");
                     }
@@ -120,7 +120,7 @@ namespace Nytherion.Core.Managers
                     // 3. 행운의 주화 (LuckyCoin) 효과: 모든 골드 획득량 퍼센트 증가 (+25%, 레벨당 +5%)
                     if (luckyCoin != null)
                     {
-                        float goldBonus = 0.25f + (luckyCoin.SourceData.level - 1) * 0.05f;
+                        float goldBonus = 0.25f + Mathf.Max(0, luckyCoin.SourceData.level - 1) * 0.05f;
                         float multiplier = 1f + Mathf.Min(goldBonus, 0.5f);
                         amount = Mathf.RoundToInt(amount * multiplier);
                         if (GameManager.IsVerboseLogging()) Debug.Log($"[CurrencyDataManager] 행운의 주화(LuckyCoin) 효과 발동! 획득 골드 {multiplier * 100}%로 증가!");

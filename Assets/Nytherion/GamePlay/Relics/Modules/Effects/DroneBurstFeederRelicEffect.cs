@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Nytherion.Gameplay.Relics.Modules
 {
     /// <summary>
-    /// 연발 급탄기(DroneBurstFeeder): 탑승 드론 장착 시 한 번의 공격에서 같은 총구가 여러 발을 연달아 발사합니다.
+    /// 연발 급탄기(DroneBurstFeeder): 발키리 장착 시 한 번의 공격에서 같은 총구가 여러 발을 연달아 발사합니다.
     /// </summary>
     [Serializable, RelicDisplayName("드론 연발 급탄기")]
     public sealed class DroneBurstFeederRelicEffect : RelicEffectBase
@@ -15,7 +15,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         public int[] shotsPerMuzzleByLevel = { 2, 2, 2, 3, 3, 3, 4 };
 
         [Tooltip("레벨별 한 발 피해 배율 (인덱스 0 = 1레벨, 범위 밖은 양 끝 값으로 제한)")]
-        public float[] damageMultiplierByLevel = { 0.60f, 0.65f, 0.70f, 0.70f, 0.75f, 0.80f, 0.80f };
+        public float[] damageMultiplierByLevel = { 0.60f, 0.65f, 0.70f, 0.60f, 0.65f, 0.70f, 0.65f };
 
         [Tooltip("점사 탄 간격 기본값(초)")]
         [Min(0.005f)] public float baseShotInterval = 0.045f;
@@ -23,7 +23,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("실제 공격 간격 대비 점사 묶음이 차지할 수 있는 최대 비율")]
         [Range(0.1f, 1f)] public float cooldownFillRatio = 0.8f;
 
-        [NonSerialized] private RideDroneRelicRuntime runtime;
+        [NonSerialized] private ValkyrieRelicRuntime runtime;
 
         public void EvaluateLevel(int level, out int shotsPerMuzzle, out float damageMultiplier)
         {
@@ -52,7 +52,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             if (playerManager == null) return;
             EvaluateLevel(level, out int shotsPerMuzzle, out float damageMultiplier);
-            runtime = RideDroneRelicRuntime.GetOrCreate(playerManager);
+            runtime = ValkyrieRelicRuntime.GetOrCreate(playerManager);
             runtime.ApplyBurstFeeder(
                 this,
                 shotsPerMuzzle,

@@ -10,6 +10,13 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public Rarity rarity;
         public Sprite[] reloadFrames;
         public Vector3 firePointOffset;
+        public GameObject fireEffectPrefab;
+        public GameObject hitEffectPrefab;
+        public Sprite ammoFullSprite;
+        public Sprite ammoEmptySprite;
+        public Sprite[] ammoSpendFrames;
+        public Sprite[] ammoLoadFrames;
+        public Sprite[] ammoShineFrames;
     }
 
     [CreateAssetMenu(fileName = "NewOutlawWeaponData", menuName = "Data/Item/Outlaw Weapon")]
@@ -67,6 +74,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public GameObject ammoHudPrefab;
 
         [NonSerialized] private Vector3 originalFirePointOffset;
+        [NonSerialized] private GameObject originalFireEffectPrefab;
+        [NonSerialized] private GameObject originalHitEffectPrefab;
         [NonSerialized] private bool isOutlawStatsCached;
 
         protected override void OnEnable()
@@ -79,6 +88,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         {
             if (isOutlawStatsCached) return;
             originalFirePointOffset = firePointOffset;
+            originalFireEffectPrefab = fireEffectPrefab;
+            originalHitEffectPrefab = hitEffectPrefab;
             isOutlawStatsCached = true;
         }
 
@@ -88,11 +99,29 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             base.ApplyRarityStats(targetRarity);
 
             Vector3 resolvedFirePointOffset = originalFirePointOffset;
-            if (TryGetTierConfig(targetRarity, out OutlawTierConfig tier) && tier.firePointOffset != Vector3.zero)
+            GameObject resolvedFireEffectPrefab = originalFireEffectPrefab;
+            GameObject resolvedHitEffectPrefab = originalHitEffectPrefab;
+
+            if (TryGetTierConfig(rarity, out OutlawTierConfig tier))
             {
-                resolvedFirePointOffset = tier.firePointOffset;
+                if (tier.firePointOffset != Vector3.zero) resolvedFirePointOffset = tier.firePointOffset;
+                if (tier.fireEffectPrefab != null) resolvedFireEffectPrefab = tier.fireEffectPrefab;
+                if (tier.hitEffectPrefab != null) resolvedHitEffectPrefab = tier.hitEffectPrefab;
             }
+
             firePointOffset = resolvedFirePointOffset;
+            fireEffectPrefab = resolvedFireEffectPrefab;
+            hitEffectPrefab = resolvedHitEffectPrefab;
+        }
+
+        public override GameObject GetRarityProjectileHitEffect()
+        {
+            if (TryGetTierConfig(rarity, out OutlawTierConfig tier) && tier.hitEffectPrefab != null)
+            {
+                return tier.hitEffectPrefab;
+            }
+
+            return null;
         }
 
         public bool TryGetTierConfig(Rarity targetRarity, out OutlawTierConfig config)

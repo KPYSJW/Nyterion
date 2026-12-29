@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Skull Ring
   koreanName: "\uD574\uACE8 \uBC18\uC9C0"
-  description_KR: "• 치명타 피해 +25%"
-  description_EN: "• Crit Damage +25%"
+  description_KR: "• 치명타 피해 +25% (레벨당 +5%)"
+  description_EN: "• Crit Damage +25% (+5% / Lv)"
   Image: {fileID: 21300000, guid: 562652bc2ccd54b46a89ece4420f4121, type: 3}
   rarity: 1
   level: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 14
     value: 0.25
-    valuePerLevel: 0
+    valuePerLevel: 0.05
     isPercentage: 0
   references:
     version: 2
@@ -56,5 +56,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 14
           value: 0.25
-          valuePerLevel: 0
+          valuePerLevel: 0.05
           isPercentage: 0

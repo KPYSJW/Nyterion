@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 86b8522022419b1caeddae7a8e1b713b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 124
+        width: 83
+        height: 101
+      alignment: 9
+      pivot: {x: 0.228916, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a1685dbb59ed0240800000000000000
+      internalID: 243421298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 230
+        width: 56
+        height: 107
+      alignment: 9
+      pivot: {x: -0.125000, y: 0.542056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84ef851be9f95dcc0800000000000000
+      internalID: 81066498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 231
+        width: 54
+        height: 106
+      alignment: 9
+      pivot: {x: -0.092593, y: 0.518868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0356e0affde048f80800000000000000
+      internalID: 224910249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 228
+        width: 56
+        height: 109
+      alignment: 9
+      pivot: {x: -0.071429, y: 0.522936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2202610fb46c1960800000000000000
+      internalID: 165274025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 234
+        width: 58
+        height: 103
+      alignment: 9
+      pivot: {x: -0.051724, y: 0.563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc149b4ba72d64d60800000000000000
+      internalID: 111836979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 232
+        width: 37
+        height: 105
+      alignment: 9
+      pivot: {x: -0.567568, y: 0.561905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a0505ac0511ff50800000000000000
+      internalID: 47032781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 24
+        width: 20
+        height: 22
+      alignment: 9
+      pivot: {x: -1.600000, y: 1.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e078ea0d3a55510800000000000000
+      internalID: 54661269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_0
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 124
+        width: 70
+        height: 101
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.524752}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d7416634497405e0800000000000000
+      internalID: 169100436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 226
+        width: 62
+        height: 111
+      alignment: 9
+      pivot: {x: 0.016129, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fad567e619cb771e0800000000000000
+      internalID: 39442247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_2
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 351
+        width: 61
+        height: 112
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5225036f70f8d27c0800000000000000
+      internalID: 96717327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_3
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 349
+        width: 60
+        height: 114
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.491228}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce886af490a7b0980800000000000000
+      internalID: 156937697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 226
+        width: 57
+        height: 111
+      alignment: 9
+      pivot: {x: -0.070175, y: 0.477477}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df26d4add27734c70800000000000000
+      internalID: 180184874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 123
+        width: 55
+        height: 102
+      alignment: 9
+      pivot: {x: -0.054545, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d347878e0bf1f16b0800000000000000
+      internalID: 31540257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Back_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 22
+        width: 53
+        height: 24
+      alignment: 9
+      pivot: {x: -0.113208, y: -0.291667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5db722900c475bf0800000000000000
+      internalID: 256197688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 49
+        width: 94
+        height: 73
+      alignment: 9
+      pivot: {x: 0.319149, y: 0.178082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b06cad9a37fdda7b0800000000000000
+      internalID: 128185874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 51
+        width: 110
+        height: 71
+      alignment: 9
+      pivot: {x: 0.209091, y: 0.183099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60b1fe78876e9d1d0800000000000000
+      internalID: 93506053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 48
+        width: 112
+        height: 74
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78aa74cffd38d3c50800000000000000
+      internalID: 140986082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 47
+        width: 119
+        height: 75
+      alignment: 9
+      pivot: {x: 0.210084, y: 0.173333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69899f1b57f91cbc0800000000000000
+      internalID: 88857355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 149
+        width: 111
+        height: 76
+      alignment: 9
+      pivot: {x: 0.099099, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28be6c93cd46b44c0800000000000000
+      internalID: 125920997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 108
+        height: 45
+      alignment: 9
+      pivot: {x: 0.092593, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d143d39e313232140800000000000000
+      internalID: 181989145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 16
+        width: 112
+        height: 30
+      alignment: 9
+      pivot: {x: 0.098214, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8038a5a49156d3a40800000000000000
+      internalID: 129113855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 15
+        width: 103
+        height: 31
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a00ce8b6e2b5b6c30800000000000000
+      internalID: 241864176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 26
+        width: 99
+        height: 20
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c58a1a2944814e10800000000000000
+      internalID: 164738952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 125
+        width: 56
+        height: 100
+      alignment: 9
+      pivot: {x: -0.214286, y: 0.570000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e970a06a6d1c086e0800000000000000
+      internalID: 230292493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 338
+        width: 70
+        height: 125
+      alignment: 9
+      pivot: {x: 0.057143, y: 0.448000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82220134b50d2eda0800000000000000
+      internalID: 96690737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 344
+        width: 83
+        height: 119
+      alignment: 9
+      pivot: {x: 0.192771, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285ce3d0721758300800000000000000
+      internalID: 225602703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 345
+        width: 84
+        height: 118
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e570c4a5b7844e60800000000000000
+      internalID: 22559633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 341
+        width: 93
+        height: 122
+      alignment: 9
+      pivot: {x: 0.247312, y: 0.442623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97552de94fcfc1d50800000000000000
+      internalID: 72624531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 234
+        width: 94
+        height: 103
+      alignment: 9
+      pivot: {x: 0.276596, y: 0.330097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6597d60919d96350800000000000000
+      internalID: 12898502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 142
+        width: 89
+        height: 83
+      alignment: 9
+      pivot: {x: 0.269663, y: 0.156627}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f5b1891779e6180800000000000000
+      internalID: 168479398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Ice_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 62
+        width: 69
+        height: 60
+      alignment: 9
+      pivot: {x: 0.347826, y: -0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6afc7b57abd869630800000000000000
+      internalID: 62804101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bd8539de1b4fd9fd0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Legendary_Ice_Swing_0: 243421298
+      HammerAttack_Legendary_Ice_Swing_1: 81066498
+      HammerAttack_Legendary_Ice_Swing_2: 224910249
+      HammerAttack_Legendary_Ice_Swing_3: 165274025
+      HammerAttack_Legendary_Ice_Swing_4: 111836979
+      HammerAttack_Legendary_Ice_Swing_5: 47032781
+      HammerAttack_Legendary_Ice_Swing_6: 54661269
+      HammerAttack_Legendary_Ice_Back_0: 169100436
+      HammerAttack_Legendary_Ice_Back_1: 39442247
+      HammerAttack_Legendary_Ice_Back_2: 96717327
+      HammerAttack_Legendary_Ice_Back_3: 156937697
+      HammerAttack_Legendary_Ice_Back_4: 180184874
+      HammerAttack_Legendary_Ice_Back_5: 31540257
+      HammerAttack_Legendary_Ice_Back_6: 256197688
+      HammerAttack_Legendary_Ice_Slam_0: 128185874
+      HammerAttack_Legendary_Ice_Slam_1: 93506053
+      HammerAttack_Legendary_Ice_Slam_2: 140986082
+      HammerAttack_Legendary_Ice_Slam_3: 88857355
+      HammerAttack_Legendary_Ice_Slam_4: 125920997
+      HammerAttack_Legendary_Ice_Slam_5: 181989145
+      HammerAttack_Legendary_Ice_Slam_6: 129113855
+      HammerAttack_Legendary_Ice_Slam_7: 241864176
+      HammerAttack_Legendary_Ice_Slam_8: 164738952
+      HammerAttack_Legendary_Ice_Upper_0: 230292493
+      HammerAttack_Legendary_Ice_Upper_1: 96690737
+      HammerAttack_Legendary_Ice_Upper_2: 225602703
+      HammerAttack_Legendary_Ice_Upper_3: 22559633
+      HammerAttack_Legendary_Ice_Upper_4: 72624531
+      HammerAttack_Legendary_Ice_Upper_5: 12898502
+      HammerAttack_Legendary_Ice_Upper_6: 168479398
+      HammerAttack_Legendary_Ice_Upper_7: 62804101
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

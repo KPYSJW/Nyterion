@@ -7,7 +7,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 {
     /// <summary>
     /// 폭탄 투하기(DroneBombBay): 전투 중 주기적으로 폭탄 로봇을 투하합니다.
-    /// 탑승 드론 장착 시 드론 몸체 아래에서 투하하며 동시 운용 상한이 증가합니다.
+    /// 발키리 장착 시 드론 몸체 아래에서 투하하며 동시 운용 상한이 증가합니다.
     /// </summary>
     [Serializable, RelicDisplayName("드론 폭탄 투하기")]
     public sealed class DroneBombBayRelicEffect : RelicEffectBase
@@ -28,18 +28,18 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Min(0.1f)] public float followStopDistance = 0.9f;
         [Min(0.2f)] public float explosionRadius = 1.2f;
         [Min(0.05f)] public float armDuration = 0.55f;
-        [Tooltip("(미사용: 탑승 드론 장착 시에만 작동) 이전 비장착 최대 로봇 수 호환 필드")]
+        [Tooltip("(미사용: 발키리 장착 시에만 작동) 이전 비장착 최대 로봇 수 호환 필드")]
         [Min(1)] public int maxActiveBots = 2;
-        [Tooltip("탑승 드론 장착 시 동시 운용 가능한 최대 폭탄 로봇 수")]
+        [Tooltip("발키리 장착 시 동시 운용 가능한 최대 폭탄 로봇 수")]
         [Min(1)] public int mountedMaxActiveBots = 3;
 
-        [NonSerialized] private RideDroneRelicRuntime runtime;
+        [NonSerialized] private ValkyrieRelicRuntime runtime;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
         {
             if (playerManager == null) return;
             int levelSteps = Mathf.Max(0, level - 1);
-            runtime = RideDroneRelicRuntime.GetOrCreate(playerManager);
+            runtime = ValkyrieRelicRuntime.GetOrCreate(playerManager);
             runtime.ApplyBombBay(
                 this,
                 bombBotPrefab,

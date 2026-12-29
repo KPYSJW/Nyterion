@@ -15,11 +15,11 @@ MonoBehaviour:
   relicName: DroneBurstFeeder
   koreanName: "\uC5F0\uBC1C \uAE09\uD0C4\uAE30"
   englishName: Burst Feeder
-  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860\uC758 \uCD1D\uAD6C\uB9C8\uB2E4 2\uC810\uC0AC\uB85C
+  description_KR: "\uBC1C\uD0A4\uB9AC\uC758 \uCD1D\uAD6C\uB9C8\uB2E4 2\uC810\uC0AC\uB85C
     \uBC1C\uC0AC\uD569\uB2C8\uB2E4.\n4\uB808\uBCA8\uC5D0 3\uC810\uC0AC, 7\uB808\uBCA8\uC5D0
     4\uC810\uC0AC\uB85C \uB298\uC5B4\uB098\uBA70 \uADF8 \uC678 \uB808\uBCA8\uC5D0\uC11C\uB294
     \uD53C\uD574\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
-  description_EN: 'The Ride Drone fires a 2-round burst from each muzzle.
+  description_EN: 'Valkyrie fires a 2-round burst from each muzzle.
 
     Increases
     to 3 rounds at level 4 and 4 rounds at level 7; other levels increase damage.'
@@ -29,9 +29,9 @@ MonoBehaviour:
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uAC01 \uCD1D\uAD6C\uAC00
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uAC01 \uCD1D\uAD6C\uAC00
       \uC5EC\uB7EC \uBC1C\uC744 \uC5F0\uB2EC\uC544 \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-    description_EN: While riding the Ride Drone, each muzzle fires a rapid burst.
+    description_EN: While riding Valkyrie, each muzzle fires a rapid burst.
     condition:
       rid: -2
     effects:
@@ -86,9 +86,9 @@ MonoBehaviour:
         - 0.6
         - 0.65
         - 0.7
+        - 0.6
+        - 0.65
         - 0.7
-        - 0.75
-        - 0.8
-        - 0.8
+        - 0.65
         baseShotInterval: 0.045
         cooldownFillRatio: 0.8

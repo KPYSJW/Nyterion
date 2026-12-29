@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Nytherion.GamePlay.Combat
 {
     /// <summary>
-    /// 탑승 드론 플라즈마탄 적중 시 주변 적에게 연쇄 폭발 피해를 입히는 투사체 모디파이어입니다.
+    /// 발키리 플라즈마탄 적중 시 주변 적에게 연쇄 폭발 피해를 입히는 투사체 모디파이어입니다.
     /// 관통/도탄 생존 판정에 영향을 주지 않도록 OnHit은 항상 false를 반환합니다.
     /// </summary>
     [DisallowMultipleComponent]

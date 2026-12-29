@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: FriedEgg
   koreanName: "\uacc4\ub780\ud504\ub77c\uc774"
   englishName: "Fried Egg"
-  description_KR: "[적 10마리 처치마다]\n• 체력 +8 회복 (레벨당 +2)"
-  description_EN: "[Every 10 Kills]\n• Restore +8 Health (+2 / Lv)"
+  description_KR: "[적 10마리 처치마다]\n• 체력 +8 회복 (레벨당 +1.6)"
+  description_EN: "[Every 10 Kills]\n• Restore +8 Health (+1.6 / Lv)"
   Image: {fileID: 21300000, guid: e101a008b1c24d3e8f4a5b6c7d8e9f08, type: 3}
   rarity: 2
   level: 1
@@ -60,4 +60,4 @@ MonoBehaviour:
       data:
         requiredKills: 10
         healAmount: 8
-        healAmountPerLevel: 2
+        healAmountPerLevel: 1.6

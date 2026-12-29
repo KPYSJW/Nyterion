@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: BlueFish
   koreanName: "\uCCAD\uC5B4"
   englishName: Blue Fish
-  description_KR: "• 최대 마나 +20 (레벨당 +5)"
-  description_EN: "• Max Mana +20 (+5 / Lv)"
+  description_KR: "• 최대 마나 +20 (레벨당 +4)"
+  description_EN: "• Max Mana +20 (+4 / Lv)"
   Image: {fileID: 21300000, guid: edf78772794e013468ddb72be01a985f, type: 3}
   rarity: 0
   level: 1
@@ -52,7 +52,7 @@ MonoBehaviour:
   simpleStatModifiers:
   - stat: 17
     value: 20
-    valuePerLevel: 5
+    valuePerLevel: 4
     isPercentage: 0
   references:
     version: 2
@@ -65,5 +65,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 17
           value: 20
-          valuePerLevel: 5
+          valuePerLevel: 4
           isPercentage: 0
