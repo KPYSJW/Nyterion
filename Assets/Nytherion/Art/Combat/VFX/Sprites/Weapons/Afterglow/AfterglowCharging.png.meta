@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: 57ff213654ec472b88c0f8bd16b4c43c
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 21300601
+    second: AfterglowCharging_0
+  - first:
+      213: 21300602
+    second: AfterglowCharging_1
+  - first:
+      213: 21300603
+    second: AfterglowCharging_2
+  - first:
+      213: 21300604
+    second: AfterglowCharging_3
+  - first:
+      213: 21300605
+    second: AfterglowCharging_4
+  - first:
+      213: 21300606
+    second: AfterglowCharging_5
+  - first:
+      213: 1846740343485585095
+    second: AfterglowCharging_6
+  - first:
+      213: 21300807
+    second: AfterglowCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +126,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +135,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0a9c46f4b604852a21b434e9b2ba674
+      spriteID: b592f2f5a92f47dcb7f5d8f3d2f3549b
       internalID: 21300601
       vertices: []
       indices: 
@@ -121,10 +145,10 @@ TextureImporter:
       name: AfterglowCharging_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be18e76ee04a4e408f9abdf50b716ff1
+      spriteID: 74b54b8f3de04460b403d6c5246344c7
       internalID: 21300602
       vertices: []
       indices: 
@@ -142,10 +166,10 @@ TextureImporter:
       name: AfterglowCharging_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +177,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5484142d0a054dc3b85928d9b22b62e0
+      spriteID: d786100a2951453a88d78abea08fbb23
       internalID: 21300603
       vertices: []
       indices: 
@@ -163,10 +187,10 @@ TextureImporter:
       name: AfterglowCharging_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +198,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f1fd19864014c1dac83f7d5aa3cbc6c
+      spriteID: 2cc20559de614d4fb55105a0c6f27535
       internalID: 21300604
       vertices: []
       indices: 
@@ -184,10 +208,10 @@ TextureImporter:
       name: AfterglowCharging_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +219,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 924f12bfa0c74e4180d22f2d14023067
+      spriteID: 2ac0a497f49545df9155c98dbee5a6f4
       internalID: 21300605
       vertices: []
       indices: 
@@ -205,10 +229,10 @@ TextureImporter:
       name: AfterglowCharging_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +240,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31e78d65a7484e80a739cb65f2282558
+      spriteID: 54b932ab6790457a80b7a4da8355ecd3
       internalID: 21300606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AfterglowCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 538ecbdb3f70400498bff9cea55f9daf
+      internalID: 1846740343485585095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AfterglowCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5166208fbe0341058f6a707b90c0ff04
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -225,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 9e58f235f1d54fce8177fac6aded9f0c
+    spriteID: c6ccd30eae524dedb31be8f4247e16e4
     internalID: 0
     vertices: []
     indices: 
@@ -239,6 +305,8 @@ TextureImporter:
       AfterglowCharging_3: 21300604
       AfterglowCharging_4: 21300605
       AfterglowCharging_5: 21300606
+      AfterglowCharging_6: 1846740343485585095
+      AfterglowCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

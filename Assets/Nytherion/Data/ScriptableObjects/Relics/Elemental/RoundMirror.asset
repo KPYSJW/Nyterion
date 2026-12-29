@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Round Mirror
   koreanName: "\uB465\uADFC \uAC70\uC6B8"
-  description_KR: "[저주 장비]\n• 저주 장비의 감소 능력치를 증가로 반전"
-  description_EN: "[Curse Gear]\n• Inverts negative stats on Curse gear into bonuses"
+  description_KR: "[봉인 장비]\n• 봉인 장비의 감소 능력치 50% 완화 (레벨당 +5%)"
+  description_EN: "[Sealed Gear]\n• Reduces negative stats on Sealed gear by 50% (+5% / Lv)"
   Image: {fileID: 21300000, guid: f57d77def181d3644b87846a791d6501, type: 3}
   rarity: 2
   level: 1
@@ -52,3 +52,5 @@ MonoBehaviour:
       type: {class: InvertTraitModifierEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         targetTrait: 1
+        ratio: 0.5
+        ratioPerLevel: 0.05

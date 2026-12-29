@@ -31,10 +31,27 @@ namespace Nytherion.Core.Managers
         private IObjectResolver objectResolver;
         public ObjectPoolManager ObjectPool => objectResolver != null &&
             objectResolver.TryResolve<ObjectPoolManager>(out var pool) ? pool : null;
+        public Nytherion.GamePlay.Dungeon.DungeonManager DungeonManager => objectResolver != null &&
+            objectResolver.TryResolve<Nytherion.GamePlay.Dungeon.DungeonManager>(out var dungeon) ? dungeon : null;
 
         [Header("Player Data")]
         [SerializeField] private PlayerData basePlayerData;
         public PlayerData currentPlayerData;
+        /// <summary>대시 속도 유물이 적용될 여유를 두면서 물리 오작동을 막는 상한입니다.</summary>
+        private const float MaxDashSpeed = 15f;
+
+        /// <summary>기본 대시 거리에 대시 지속 시간 증가 비율을 반영한 실제 대시 거리입니다.</summary>
+        public float EffectiveDashDistance
+        {
+            get
+            {
+                if (currentPlayerData == null) return 0f;
+                float baseDuration = basePlayerData != null ? basePlayerData.dashDuration : 0f;
+                float ratio = baseDuration > 0f ? Mathf.Max(0f, currentPlayerData.dashDuration / baseDuration) : 1f;
+                return currentPlayerData.dashDistance * ratio;
+            }
+        }
+
         public float BaseMoveSpeed => basePlayerData != null ? Mathf.Max(0f, basePlayerData.moveSpeed) : 0f;
         public event Action OnPlayerStatsChanged;
 
@@ -135,6 +152,7 @@ namespace Nytherion.Core.Managers
         private void HandlePlayerDied()
         {
             CurrentRunKillCount = 0;
+            ClearStatueBonuses();
         }
 
         private void HandleEnemyDamagedWithCrit(float damageAmount, bool isCritical)
@@ -245,6 +263,36 @@ namespace Nytherion.Core.Managers
         }
 
         private List<StatModifier> temporaryModifiers = new List<StatModifier>();
+        private readonly List<StatModifier> statueBonuses = new();
+
+        public void GrantStatueBonus(StatType stat, float value)
+        {
+            if (value <= 0f || float.IsNaN(value) || float.IsInfinity(value)) return;
+            float previousMax = playerHealth != null ? playerHealth.MaxHealth : 0f;
+            var bonus = statueBonuses.Find(entry => entry.stat == stat);
+            if (bonus == null)
+                statueBonuses.Add(new StatModifier { stat = stat, value = value, isPercentage = true });
+            else bonus.value += value;
+            RecalculateStats();
+            if (stat == StatType.MaxHealth && playerHealth != null)
+                playerHealth.Heal(Mathf.Max(0f, playerHealth.MaxHealth - previousMax));
+            SyncStatueBonuses();
+        }
+
+        public void ClearStatueBonuses()
+        {
+            statueBonuses.Clear();
+            if (currentPlayerData != null) RecalculateStats();
+            SyncStatueBonuses();
+        }
+
+        private void SyncStatueBonuses()
+        {
+            var saves = FindObjectOfType<SaveLoadManager>();
+            if (saves == null) return;
+            PopulateSaveData(saves.CurrentSaveData);
+            saves.RequestDeferredSave();
+        }
         private bool debugGuaranteedCritical;
         private WeaponData appliedRangedWeaponData;
         private float cachedNonWeaponFlatRangedDamage;
@@ -278,26 +326,81 @@ namespace Nytherion.Core.Managers
             if (currentPlayerData != null) RecalculateStats();
         }
         
-        // 반전시켜야 할 장비 태그(Trait) 목록
-        private List<EquipmentTrait> traitsToInvert = new List<EquipmentTrait>();
+        // 특성별 감소 능력치 완화·반전 비율 출처 목록 (동일 장비에 여러 비율이 겹치면 최댓값 적용)
+        private readonly Dictionary<EquipmentTrait, Dictionary<object, float>> traitInversionSources =
+            new Dictionary<EquipmentTrait, Dictionary<object, float>>();
 
-        public void AddTraitInversion(EquipmentTrait trait)
+        public void AddTraitInversion(EquipmentTrait trait, float ratio, object source = null)
         {
-            if (traitsToInvert.Contains(trait)) return;
-            traitsToInvert.Add(trait);
+            object key = source ?? trait;
+            float clampedRatio = Mathf.Max(0f, ratio);
+            if (!traitInversionSources.TryGetValue(trait, out Dictionary<object, float> sources))
+            {
+                sources = new Dictionary<object, float>();
+                traitInversionSources[trait] = sources;
+            }
+
+            if (sources.TryGetValue(key, out float existingRatio) && Mathf.Approximately(existingRatio, clampedRatio))
+            {
+                return;
+            }
+
+            sources[key] = clampedRatio;
             RecalculateStats();
         }
 
-        public void RemoveTraitInversion(EquipmentTrait trait)
+        public void RemoveTraitInversion(EquipmentTrait trait, object source = null)
         {
-            if (!traitsToInvert.Contains(trait)) return;
-            traitsToInvert.Remove(trait);
+            if (!traitInversionSources.TryGetValue(trait, out Dictionary<object, float> sources))
+            {
+                return;
+            }
+
+            object key = source ?? trait;
+            if (!sources.Remove(key))
+            {
+                return;
+            }
+
+            if (sources.Count == 0)
+            {
+                traitInversionSources.Remove(trait);
+            }
+
             RecalculateStats();
+        }
+
+        public float GetTraitInversionRatio(EquipmentTrait trait)
+        {
+            if (!traitInversionSources.TryGetValue(trait, out Dictionary<object, float> sources) || sources.Count == 0)
+            {
+                return 0f;
+            }
+
+            float maxRatio = 0f;
+            foreach (float ratio in sources.Values)
+            {
+                if (ratio > maxRatio) maxRatio = ratio;
+            }
+            return maxRatio;
+        }
+
+        public float GetMaxTraitInversionRatio(IEnumerable<EquipmentTrait> traits)
+        {
+            if (traits == null) return 0f;
+
+            float maxRatio = 0f;
+            foreach (EquipmentTrait trait in traits)
+            {
+                float ratio = GetTraitInversionRatio(trait);
+                if (ratio > maxRatio) maxRatio = ratio;
+            }
+            return maxRatio;
         }
 
         public bool IsTraitInverted(EquipmentTrait trait)
         {
-            return traitsToInvert.Contains(trait);
+            return GetTraitInversionRatio(trait) > 0f;
         }
 
         public void AddTemporaryStatModifier(StatModifier modifier)
@@ -340,27 +443,16 @@ namespace Nytherion.Core.Managers
 
                         if (equippedItem.statModifiers != null)
                         {
-                            // 반전 대상 태그를 가지고 있는지 확인
-                            bool shouldInvert = false;
-                            if (equippedItem.traits != null)
-                            {
-                                foreach (var trait in equippedItem.traits)
-                                {
-                                    if (traitsToInvert.Contains(trait))
-                                    {
-                                        shouldInvert = true;
-                                        break;
-                                    }
-                                }
-                            }
+                            // 장비 특성들에 해당하는 반전 비율 중 가장 큰 값 하나만 적용한다.
+                            float inversionRatio = GetMaxTraitInversionRatio(equippedItem.traits);
 
                             foreach (var mod in equippedItem.statModifiers)
                             {
-                                // 반전 대상 장비이면서, 스탯 값이 마이너스(-)인 경우에만 플러스로 반전
+                                // 반전 대상 장비이면서 감소(-) 스탯인 경우에만 비율식을 적용한다.
                                 float finalValue = mod.value;
-                                if (shouldInvert && finalValue < 0)
+                                if (inversionRatio > 0f && finalValue < 0f)
                                 {
-                                    finalValue = Mathf.Abs(finalValue);
+                                    finalValue = finalValue * (1f - inversionRatio);
                                 }
 
                                 allModifiers.Add(new StatModifier 
@@ -379,6 +471,7 @@ namespace Nytherion.Core.Managers
             {
                 allModifiers.AddRange(temporaryModifiers);
             }
+            allModifiers.AddRange(statueBonuses);
 
             // 고정 수치 먼저 적용
             float nonWeaponFlatRangedDamage = 0f;
@@ -437,7 +530,8 @@ namespace Nytherion.Core.Managers
                 if (st == StatType.All) continue;
 
                 float specificSum = percentageSums.ContainsKey(st) ? percentageSums[st] : 0f;
-                float totalSum = specificSum + (st == StatType.SkillCooldown ? 0f : allStatsPercentage);
+                bool excludeAllStats = st == StatType.SkillCooldown || st == StatType.DashCooldown;
+                float totalSum = specificSum + (excludeAllStats ? 0f : allStatsPercentage);
 
                 if (totalSum != 0)
                 {
@@ -477,7 +571,7 @@ namespace Nytherion.Core.Managers
 
             // 이동 속도 및 대시 속도 최대치 상한선(Safety Cap) 적용하여 물리 엔진 오작동 방지
             currentPlayerData.moveSpeed = Mathf.Clamp(currentPlayerData.moveSpeed, 0f, 8.0f);
-            currentPlayerData.dashSpeed = Mathf.Clamp(currentPlayerData.dashSpeed, 0f, 10.0f);
+            currentPlayerData.dashSpeed = Mathf.Clamp(currentPlayerData.dashSpeed, 0f, MaxDashSpeed);
 
             OnPlayerStatsChanged?.Invoke();
         }
@@ -570,13 +664,19 @@ namespace Nytherion.Core.Managers
         public override void PopulateSaveData(SaveData saveData)
         {
             if (saveData == null) return;
-
-           
+            saveData.statueBonuses = statueBonuses.ConvertAll(bonus => new StatModifier
+                { stat = bonus.stat, value = bonus.value, isPercentage = true });
         }
 
         public override void LoadFromSaveData(SaveData saveData)
         {
             if (saveData == null) return;
+            statueBonuses.Clear();
+            foreach (var bonus in saveData.statueBonuses ?? new List<StatModifier>())
+                if (bonus != null && bonus.value > 0f && !float.IsNaN(bonus.value) && !float.IsInfinity(bonus.value) &&
+                    (bonus.stat == StatType.RangedDamage || bonus.stat == StatType.MaxHealth || bonus.stat == StatType.RangedSpeed))
+                    statueBonuses.Add(new StatModifier { stat = bonus.stat, value = bonus.value, isPercentage = true });
+            if (currentPlayerData != null) RecalculateStats();
         }
     }
 }

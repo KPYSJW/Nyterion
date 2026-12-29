@@ -19,6 +19,7 @@ namespace Nytherion.GamePlay.Combat
 
         [Header("심연의 불꽃 발사 연출")]
         [SerializeField] private GameObject abyssalFlameFireEffectPrefab;
+        [SerializeField] private GameObject abyssalFlameChargedFireEffectPrefab;
         [SerializeField] private AudioClip abyssalFlameFireSound;
 
         public override void Initialize(WeaponData data)
@@ -95,10 +96,11 @@ namespace Nytherion.GamePlay.Combat
         protected override GameObject GetFireEffectPrefab()
         {
             // 실제 선택된 투사체에 맞춰 연출을 고르고, 공용 무기 데이터는 변경하지 않습니다.
-            if (abyssalFlamePrefab != null && currentProjectilePrefab == abyssalFlamePrefab &&
-                abyssalFlameFireEffectPrefab != null)
+            if (abyssalFlamePrefab != null && currentProjectilePrefab == abyssalFlamePrefab)
             {
-                return abyssalFlameFireEffectPrefab;
+                if (IsFiringGenericChargedAttack && abyssalFlameChargedFireEffectPrefab != null)
+                    return abyssalFlameChargedFireEffectPrefab;
+                if (abyssalFlameFireEffectPrefab != null) return abyssalFlameFireEffectPrefab;
             }
 
             return base.GetFireEffectPrefab();

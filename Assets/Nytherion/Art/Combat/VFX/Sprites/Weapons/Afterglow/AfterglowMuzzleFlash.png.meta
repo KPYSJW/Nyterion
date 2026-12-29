@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: ab26ec484cd01b7419ca67db1327b465
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -509021565
+    second: AfterglowMuzzleFlash_0
+  - first:
+      213: -1597405683
+    second: AfterglowMuzzleFlash_1
+  - first:
+      213: 512627793
+    second: AfterglowMuzzleFlash_2
+  - first:
+      213: 2066388343
+    second: AfterglowMuzzleFlash_3
+  - first:
+      213: 7094561653459793283
+    second: AfterglowMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: AfterglowMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +120,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f5cb4c3cb003834988656f6abeb2d07
+      spriteID: e647a8aeaf12467783deaa04a30a5f76
       internalID: -509021565
       vertices: []
       indices: 
@@ -121,18 +139,18 @@ TextureImporter:
       name: AfterglowMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88eb61dc65a702640bcf743031824583
+      spriteID: e5d7649b29b2450598e5ad90bb1c076f
       internalID: -1597405683
       vertices: []
       indices: 
@@ -142,18 +160,18 @@ TextureImporter:
       name: AfterglowMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce7def9ea221eca4283dacdedf04e041
+      spriteID: 2b94c6c67e9146d6855e62e056e8fca3
       internalID: 512627793
       vertices: []
       indices: 
@@ -163,19 +181,61 @@ TextureImporter:
       name: AfterglowMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d27f91cd7f89daf4aa6dec3db6a09b64
+      spriteID: 63d778cb4041490c86b6e93af63be33c
       internalID: 2066388343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AfterglowMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3283405125354350a9da88143d4b6ba2
+      internalID: 7094561653459793283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AfterglowMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65e0d61dbd66466c9d54986f42f3ff93
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 8721af439a1745c69d27251bda3e231e
     internalID: 0
     vertices: []
     indices: 
@@ -195,6 +255,8 @@ TextureImporter:
       AfterglowMuzzleFlash_1: -1597405683
       AfterglowMuzzleFlash_2: 512627793
       AfterglowMuzzleFlash_3: 2066388343
+      AfterglowMuzzleFlash_4: 7094561653459793283
+      AfterglowMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

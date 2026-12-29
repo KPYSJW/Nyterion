@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: 4f6c9e112857c60cbfdff20b30ed0c15
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 305
+        width: 116
+        height: 71
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.492958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ffb10703b14740a0800000000000000
+      internalID: 107101878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_1
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 388
+        width: 120
+        height: 72
+      alignment: 9
+      pivot: {x: 0.491667, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b99b306b5091f160800000000000000
+      internalID: 217757384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_2
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 306
+        width: 122
+        height: 70
+      alignment: 9
+      pivot: {x: 0.483607, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b0c77f1229bf0140800000000000000
+      internalID: 138608774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 239
+        width: 124
+        height: 65
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.415385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a80e536a3abe390800000000000000
+      internalID: 31654570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_4
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 309
+        width: 106
+        height: 67
+      alignment: 9
+      pivot: {x: 0.405660, y: 0.402985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d59809641186d7190800000000000000
+      internalID: 182332042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 34
+        width: 98
+        height: 40
+      alignment: 9
+      pivot: {x: 0.397959, y: -0.025000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf4c0c15b17787d0800000000000000
+      internalID: 196665295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Sweep_6
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 40
+        width: 7
+        height: 34
+      alignment: 9
+      pivot: {x: -6.428571, y: -0.058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f5ea9e1eb2e6b20800000000000000
+      internalID: 214477567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 556
+        width: 72
+        height: 99
+      alignment: 9
+      pivot: {x: 0.319444, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ac8206813d7fcd00800000000000000
+      internalID: 9451377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 553
+        width: 67
+        height: 102
+      alignment: 9
+      pivot: {x: 0.194030, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c31634ed90b1ea30800000000000000
+      internalID: 179709509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 554
+        width: 70
+        height: 101
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04e991cffadf1a8b0800000000000000
+      internalID: 42848021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 558
+        width: 72
+        height: 97
+      alignment: 9
+      pivot: {x: 0.208333, y: 0.432990}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0497aae41c2f82910800000000000000
+      internalID: 58551314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 560
+        width: 72
+        height: 95
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.431579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48d357806e35b6a0800000000000000
+      internalID: 78988857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 560
+        width: 53
+        height: 95
+      alignment: 9
+      pivot: {x: 0.301887, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbfd4e31886bb11e0800000000000000
+      internalID: 115916463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 181
+        width: 17
+        height: 57
+      alignment: 9
+      pivot: {x: -1.117647, y: 0.192982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db246e555d9892750800000000000000
+      internalID: 201019770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_0
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 5
+        width: 71
+        height: 28
+      alignment: 9
+      pivot: {x: 0.309859, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21760215a465cbe10800000000000000
+      internalID: 152028136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_1
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 37
+        width: 84
+        height: 37
+      alignment: 9
+      pivot: {x: 0.226190, y: 0.351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75441d48a054e1d30800000000000000
+      internalID: 28368800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_2
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 39
+        width: 83
+        height: 35
+      alignment: 9
+      pivot: {x: 0.192771, y: 0.371429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84d676292410e0f0800000000000000
+      internalID: 106920967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_3
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 35
+        width: 84
+        height: 39
+      alignment: 9
+      pivot: {x: 0.202381, y: 0.358974}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bd94b96aa34a5b20800000000000000
+      internalID: 125513747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 38
+        width: 45
+        height: 36
+      alignment: 9
+      pivot: {x: 0.288889, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 492b483f832fdf0a0800000000000000
+      internalID: 252432898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Stab_5
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 6
+        width: 30
+        height: 27
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e410e15cc3d76160800000000000000
+      internalID: 20642889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 90
+        height: 30
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4f1cbad610292f0800000000000000
+      internalID: 252569973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 122
+        width: 107
+        height: 55
+      alignment: 9
+      pivot: {x: 0.242991, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 702ca6ef9b51af150800000000000000
+      internalID: 83466120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 75
+        width: 113
+        height: 46
+      alignment: 9
+      pivot: {x: 0.274336, y: 0.630435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d74074cb35ce0ce50800000000000000
+      internalID: 72991375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 76
+        width: 112
+        height: 45
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7798c46dc8995e70800000000000000
+      internalID: 212225953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 76
+        width: 110
+        height: 45
+      alignment: 9
+      pivot: {x: 0.309091, y: 0.577778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 726b90945852e3c00800000000000000
+      internalID: 12379337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 129
+        width: 84
+        height: 48
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78242c7d50a3b31e0800000000000000
+      internalID: 225664269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 43
+        width: 61
+        height: 31
+      alignment: 9
+      pivot: {x: -0.065574, y: 0.967742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27919d279f0927e30800000000000000
+      internalID: 141656049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 77
+        width: 115
+        height: 44
+      alignment: 9
+      pivot: {x: 0.321739, y: 0.477273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5399f4e0595c052b0800000000000000
+      internalID: 258928010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 244
+        width: 151
+        height: 60
+      alignment: 9
+      pivot: {x: 0.271523, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64873a87a381c99c0800000000000000
+      internalID: 92238122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 122
+        width: 144
+        height: 55
+      alignment: 9
+      pivot: {x: 0.229167, y: 0.527273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11898707ef2398fc0800000000000000
+      internalID: 121266893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 179
+        width: 142
+        height: 59
+      alignment: 9
+      pivot: {x: 0.225352, y: 0.508475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d20758be8a782b590800000000000000
+      internalID: 109141873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 178
+        width: 132
+        height: 60
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae44cdd8aa0287e10800000000000000
+      internalID: 196632988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 124
+        width: 108
+        height: 53
+      alignment: 9
+      pivot: {x: 0.027778, y: 0.471698}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a34c8377d30489000800000000000000
+      internalID: 152759323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 128
+        width: 47
+        height: 49
+      alignment: 9
+      pivot: {x: -0.702128, y: 0.448980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acb72c719c5741a20800000000000000
+      internalID: 88701771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 31
+        width: 1
+        height: 2
+      alignment: 9
+      pivot: {x: -79.000000, y: 5.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 192e5b344cb77a820800000000000000
+      internalID: 59027265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_0
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 179
+        width: 126
+        height: 59
+      alignment: 9
+      pivot: {x: 0.253968, y: 0.525424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3393b2442ace5c8a0800000000000000
+      internalID: 19264734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 240
+        width: 170
+        height: 64
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0615948fecf397f70800000000000000
+      internalID: 37857019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_2
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 387
+        width: 171
+        height: 73
+      alignment: 9
+      pivot: {x: 0.228070, y: 0.465753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd43b5135dac11c50800000000000000
+      internalID: 154252000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 377
+        width: 163
+        height: 83
+      alignment: 9
+      pivot: {x: 0.202454, y: 0.469880}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2440ee84d6c6bd080800000000000000
+      internalID: 91698654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 461
+        width: 158
+        height: 91
+      alignment: 9
+      pivot: {x: 0.215190, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c393f314ef89480800000000000000
+      internalID: 214655332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_5
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 462
+        width: 152
+        height: 90
+      alignment: 9
+      pivot: {x: 0.203947, y: 0.522222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f36729e000d6c17d0800000000000000
+      internalID: 221220359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_6
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 461
+        width: 147
+        height: 91
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6814253a7574784a0800000000000000
+      internalID: 72725718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_7
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 307
+        width: 114
+        height: 69
+      alignment: 9
+      pivot: {x: 0.114035, y: 0.710145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06134ceb8e53e6920800000000000000
+      internalID: 248783261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Poison_DashThrust_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 29
+        width: 4
+        height: 4
+      alignment: 9
+      pivot: {x: -21.250000, y: -2.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3922bb2d1f1906b90800000000000000
+      internalID: 212167961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpearAttack_Base_Poison_Sweep_0: 107101878
+      SpearAttack_Base_Poison_Sweep_1: 217757384
+      SpearAttack_Base_Poison_Sweep_2: 138608774
+      SpearAttack_Base_Poison_Sweep_3: 31654570
+      SpearAttack_Base_Poison_Sweep_4: 182332042
+      SpearAttack_Base_Poison_Sweep_5: 196665295
+      SpearAttack_Base_Poison_Sweep_6: 214477567
+      SpearAttack_Base_Poison_Return_0: 9451377
+      SpearAttack_Base_Poison_Return_1: 179709509
+      SpearAttack_Base_Poison_Return_2: 42848021
+      SpearAttack_Base_Poison_Return_3: 58551314
+      SpearAttack_Base_Poison_Return_4: 78988857
+      SpearAttack_Base_Poison_Return_5: 115916463
+      SpearAttack_Base_Poison_Return_6: 201019770
+      SpearAttack_Base_Poison_Stab_0: 152028136
+      SpearAttack_Base_Poison_Stab_1: 28368800
+      SpearAttack_Base_Poison_Stab_2: 106920967
+      SpearAttack_Base_Poison_Stab_3: 125513747
+      SpearAttack_Base_Poison_Stab_4: 252432898
+      SpearAttack_Base_Poison_Stab_5: 20642889
+      SpearAttack_Base_Poison_Thrust_0: 252569973
+      SpearAttack_Base_Poison_Thrust_1: 83466120
+      SpearAttack_Base_Poison_Thrust_2: 72991375
+      SpearAttack_Base_Poison_Thrust_3: 212225953
+      SpearAttack_Base_Poison_Thrust_4: 12379337
+      SpearAttack_Base_Poison_Thrust_5: 225664269
+      SpearAttack_Base_Poison_Thrust_6: 141656049
+      SpearAttack_Base_Poison_Finish_0: 258928010
+      SpearAttack_Base_Poison_Finish_1: 92238122
+      SpearAttack_Base_Poison_Finish_2: 121266893
+      SpearAttack_Base_Poison_Finish_3: 109141873
+      SpearAttack_Base_Poison_Finish_4: 196632988
+      SpearAttack_Base_Poison_Finish_5: 152759323
+      SpearAttack_Base_Poison_Finish_6: 88701771
+      SpearAttack_Base_Poison_Finish_7: 59027265
+      SpearAttack_Base_Poison_DashThrust_0: 19264734
+      SpearAttack_Base_Poison_DashThrust_1: 37857019
+      SpearAttack_Base_Poison_DashThrust_2: 154252000
+      SpearAttack_Base_Poison_DashThrust_3: 91698654
+      SpearAttack_Base_Poison_DashThrust_4: 214655332
+      SpearAttack_Base_Poison_DashThrust_5: 221220359
+      SpearAttack_Base_Poison_DashThrust_6: 72725718
+      SpearAttack_Base_Poison_DashThrust_7: 248783261
+      SpearAttack_Base_Poison_DashThrust_8: 212167961
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

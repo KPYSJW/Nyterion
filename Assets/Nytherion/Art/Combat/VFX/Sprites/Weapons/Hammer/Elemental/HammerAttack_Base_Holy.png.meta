@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 8556acf8da2cbe291fe366493e6b6580
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 209
+        width: 75
+        height: 98
+      alignment: 9
+      pivot: {x: 0.106667, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00b9ef45907ba69d0800000000000000
+      internalID: 47728388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 207
+        width: 46
+        height: 100
+      alignment: 9
+      pivot: {x: -0.282609, y: 0.540000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 199de9dba7d0df410800000000000000
+      internalID: 74224391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 109
+        width: 48
+        height: 94
+      alignment: 9
+      pivot: {x: -0.229167, y: 0.553191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02820df5279cac50800000000000000
+      internalID: 53645543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 212
+        width: 48
+        height: 95
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.515789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023af7b5e13ff8ef0800000000000000
+      internalID: 32577376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 210
+        width: 44
+        height: 97
+      alignment: 9
+      pivot: {x: -0.295455, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6940b53a6497dccf0800000000000000
+      internalID: 171863269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 210
+        width: 30
+        height: 97
+      alignment: 9
+      pivot: {x: -0.933333, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd493a745eef60ea0800000000000000
+      internalID: 47749738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 8
+        width: 22
+        height: 23
+      alignment: 9
+      pivot: {x: -1.409091, y: 1.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58b5112923d42f360800000000000000
+      internalID: 32593744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_0
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 326
+        width: 74
+        height: 105
+      alignment: 9
+      pivot: {x: 0.094595, y: 0.504762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ab511b1cf1d42840800000000000000
+      internalID: 105484082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_1
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 323
+        width: 54
+        height: 108
+      alignment: 9
+      pivot: {x: -0.111111, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731c91d3dc2a8a230800000000000000
+      internalID: 190993824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 208
+        width: 56
+        height: 99
+      alignment: 9
+      pivot: {x: -0.053571, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dded94710022e7b0800000000000000
+      internalID: 4623719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 204
+        width: 56
+        height: 103
+      alignment: 9
+      pivot: {x: -0.053571, y: 0.417476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aba0141759152e550800000000000000
+      internalID: 250332284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_4
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 204
+        width: 53
+        height: 103
+      alignment: 9
+      pivot: {x: -0.056604, y: 0.427184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d078673507fd8690800000000000000
+      internalID: 85955261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_5
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 69
+        width: 49
+        height: 39
+      alignment: 9
+      pivot: {x: -0.061224, y: -0.230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c3715716a397e840800000000000000
+      internalID: 258037149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Back_6
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 11
+        width: 18
+        height: 20
+      alignment: 9
+      pivot: {x: -1.888889, y: -0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e17bdbaed8cba6850800000000000000
+      internalID: 10058278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 42
+        width: 97
+        height: 66
+      alignment: 9
+      pivot: {x: 0.329897, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a9fb85e7ece9a20800000000000000
+      internalID: 156989192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 36
+        width: 105
+        height: 72
+      alignment: 9
+      pivot: {x: 0.219048, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e5bc16a39b0cc50800000000000000
+      internalID: 21192654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 127
+        width: 112
+        height: 76
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f5d14458a15f1790800000000000000
+      internalID: 234884652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 127
+        width: 120
+        height: 76
+      alignment: 9
+      pivot: {x: 0.208333, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63a4099557c7aef70800000000000000
+      internalID: 179642826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 32
+        width: 103
+        height: 76
+      alignment: 9
+      pivot: {x: 0.067961, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9cd8d5b4655b5c90800000000000000
+      internalID: 64802560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 63
+        width: 104
+        height: 45
+      alignment: 9
+      pivot: {x: 0.057692, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b4ca31e535341260800000000000000
+      internalID: 160647163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 107
+        height: 27
+      alignment: 9
+      pivot: {x: 0.056075, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e57fc671357bfd0800000000000000
+      internalID: 34791886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 4
+        width: 103
+        height: 27
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62a6998aa0f75f940800000000000000
+      internalID: 12620093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 20
+        width: 97
+        height: 11
+      alignment: 9
+      pivot: {x: -0.072165, y: 0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba9c29aca3a3254b0800000000000000
+      internalID: 42639850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 210
+        width: 51
+        height: 97
+      alignment: 9
+      pivot: {x: -0.294118, y: 0.546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a286e6667892478b0800000000000000
+      internalID: 141696305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 308
+        width: 71
+        height: 123
+      alignment: 9
+      pivot: {x: 0.056338, y: 0.439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6a9864d66b104730800000000000000
+      internalID: 30214621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 311
+        width: 82
+        height: 120
+      alignment: 9
+      pivot: {x: 0.158537, y: 0.441667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 397a80ce5b6407500800000000000000
+      internalID: 216798139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 313
+        width: 85
+        height: 118
+      alignment: 9
+      pivot: {x: 0.188235, y: 0.449153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09758b0a5c5e6dce0800000000000000
+      internalID: 182095334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 312
+        width: 91
+        height: 119
+      alignment: 9
+      pivot: {x: 0.230769, y: 0.453782}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de4295208cba513d0800000000000000
+      internalID: 257281324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 113
+        width: 93
+        height: 90
+      alignment: 9
+      pivot: {x: 0.268817, y: 0.244444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4178cd0cc823462f0800000000000000
+      internalID: 97879696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 123
+        width: 56
+        height: 80
+      alignment: 9
+      pivot: {x: -0.160714, y: 0.162500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0070ff91da2df2e60800000000000000
+      internalID: 99420810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Holy_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 71
+        width: 36
+        height: 37
+      alignment: 9
+      pivot: {x: -0.250000, y: -0.837838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6b32021697d4ad60800000000000000
+      internalID: 210361829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 157492ca6a238fdb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Base_Holy_Swing_0: 47728388
+      HammerAttack_Base_Holy_Swing_1: 74224391
+      HammerAttack_Base_Holy_Swing_2: 53645543
+      HammerAttack_Base_Holy_Swing_3: 32577376
+      HammerAttack_Base_Holy_Swing_4: 171863269
+      HammerAttack_Base_Holy_Swing_5: 47749738
+      HammerAttack_Base_Holy_Swing_6: 32593744
+      HammerAttack_Base_Holy_Back_0: 105484082
+      HammerAttack_Base_Holy_Back_1: 190993824
+      HammerAttack_Base_Holy_Back_2: 4623719
+      HammerAttack_Base_Holy_Back_3: 250332284
+      HammerAttack_Base_Holy_Back_4: 85955261
+      HammerAttack_Base_Holy_Back_5: 258037149
+      HammerAttack_Base_Holy_Back_6: 10058278
+      HammerAttack_Base_Holy_Slam_0: 156989192
+      HammerAttack_Base_Holy_Slam_1: 21192654
+      HammerAttack_Base_Holy_Slam_2: 234884652
+      HammerAttack_Base_Holy_Slam_3: 179642826
+      HammerAttack_Base_Holy_Slam_4: 64802560
+      HammerAttack_Base_Holy_Slam_5: 160647163
+      HammerAttack_Base_Holy_Slam_6: 34791886
+      HammerAttack_Base_Holy_Slam_7: 12620093
+      HammerAttack_Base_Holy_Slam_8: 42639850
+      HammerAttack_Base_Holy_Upper_0: 141696305
+      HammerAttack_Base_Holy_Upper_1: 30214621
+      HammerAttack_Base_Holy_Upper_2: 216798139
+      HammerAttack_Base_Holy_Upper_3: 182095334
+      HammerAttack_Base_Holy_Upper_4: 257281324
+      HammerAttack_Base_Holy_Upper_5: 97879696
+      HammerAttack_Base_Holy_Upper_6: 99420810
+      HammerAttack_Base_Holy_Upper_7: 210361829
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

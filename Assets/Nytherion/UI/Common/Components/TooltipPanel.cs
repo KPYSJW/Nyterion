@@ -238,19 +238,9 @@ namespace Nytherion.UI.Components
             if (item is Nytherion.Data.ScriptableObjects.Items.EquipmentData equipData)
             {
                 var playerManager = FindObjectOfType<Nytherion.Core.Managers.PlayerManager>();
-                bool shouldInvert = false;
-                
-                if (playerManager != null && equipData.traits != null)
-                {
-                    foreach (var trait in equipData.traits)
-                    {
-                        if (playerManager.IsTraitInverted(trait))
-                        {
-                            shouldInvert = true;
-                            break;
-                        }
-                    }
-                }
+                float inversionRatio = playerManager != null
+                    ? playerManager.GetMaxTraitInversionRatio(equipData.traits)
+                    : 0f;
 
                 if (equipData is Nytherion.Data.ScriptableObjects.Weapons.WeaponData weaponData)
                 {
@@ -262,9 +252,9 @@ namespace Nytherion.UI.Components
                         foreach (var mod in equipData.statModifiers)
                         {
                             float modValue = mod.value;
-                            if (shouldInvert && modValue < 0)
+                            if (inversionRatio > 0f && modValue < 0f)
                             {
-                                modValue = Mathf.Abs(modValue);
+                                modValue = modValue * (1f - inversionRatio);
                             }
 
                             if (mod.stat == StatType.RangedDamage)
@@ -318,9 +308,9 @@ namespace Nytherion.UI.Components
                         float displayValue = mod.value;
                         bool inverted = false;
 
-                        if (shouldInvert && displayValue < 0)
+                        if (inversionRatio > 0f && displayValue < 0f)
                         {
-                            displayValue = Mathf.Abs(displayValue);
+                            displayValue = displayValue * (1f - inversionRatio);
                             inverted = true;
                         }
 
@@ -753,6 +743,11 @@ namespace Nytherion.UI.Components
             Vector2 preferredSize = nameText.GetPreferredValues(nameText.text, 10000f, 10000f);
             float backgroundWidth = preferredSize.x + NameBackgroundHorizontalPadding;
             float backgroundHeight = preferredSize.y + NameBackgroundVerticalPadding;
+
+            if (nameRect.rect.width > 0f)
+            {
+                backgroundWidth = Mathf.Min(backgroundWidth, nameRect.rect.width + NameBackgroundHorizontalPadding);
+            }
 
             if (parentRect != null)
             {

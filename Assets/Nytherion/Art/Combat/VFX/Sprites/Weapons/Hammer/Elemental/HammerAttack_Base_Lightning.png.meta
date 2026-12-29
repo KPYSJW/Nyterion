@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 6702d69645162fad87bb4de4d5fd5f3b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 166
+        width: 72
+        height: 98
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f31aa077873915bd0800000000000000
+      internalID: 212964748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 271
+        width: 56
+        height: 108
+      alignment: 9
+      pivot: {x: -0.053571, y: 0.537037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6783ec84e7b0994e0800000000000000
+      internalID: 2730378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 187
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: -0.291667, y: 0.649351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 311719ec442f51ca0800000000000000
+      internalID: 2636782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 276
+        width: 54
+        height: 103
+      alignment: 9
+      pivot: {x: -0.092593, y: 0.572816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bda2407b3d20e900800000000000000
+      internalID: 92071329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 52
+        width: 40
+        height: 34
+      alignment: 9
+      pivot: {x: -0.325000, y: 1.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0bca12f1e5896da0800000000000000
+      internalID: 188747647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 280
+        width: 27
+        height: 99
+      alignment: 9
+      pivot: {x: -1.222222, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26aa4d80a94131d60800000000000000
+      internalID: 31528104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 13
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -7.750000, y: 8.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28fe6637908cda750800000000000000
+      internalID: 48295907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 165
+        width: 70
+        height: 99
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.585859}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51aa42388876a5a0800000000000000
+      internalID: 177185896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_1
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 279
+        width: 60
+        height: 100
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.490000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b3941f8d0e1a3970800000000000000
+      internalID: 211934678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_2
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 279
+        width: 55
+        height: 100
+      alignment: 9
+      pivot: {x: -0.072727, y: 0.430000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ade77a880d7752a20800000000000000
+      internalID: 193728215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_3
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 167
+        width: 52
+        height: 97
+      alignment: 9
+      pivot: {x: -0.173077, y: 0.402062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cffe99eb33f37610800000000000000
+      internalID: 29514101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_4
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 167
+        width: 45
+        height: 97
+      alignment: 9
+      pivot: {x: -0.088889, y: 0.463918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8acefafff8d19fe0800000000000000
+      internalID: 223810413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_5
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 13
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -9.000000, y: -15.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d21453e8a94a96d0800000000000000
+      internalID: 34127229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Back_6
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 65
+        width: 20
+        height: 21
+      alignment: 9
+      pivot: {x: -1.650000, y: -0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1308bbd5a35439a30800000000000000
+      internalID: 47827984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 89
+        width: 94
+        height: 75
+      alignment: 9
+      pivot: {x: 0.287234, y: 0.173333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5ecd583d04731d0800000000000000
+      internalID: 137692221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 17
+        width: 104
+        height: 69
+      alignment: 9
+      pivot: {x: 0.230769, y: 0.188406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb2631975f95a190800000000000000
+      internalID: 190165340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 90
+        width: 103
+        height: 74
+      alignment: 9
+      pivot: {x: 0.038835, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e760bf2d857f390800000000000000
+      internalID: 152215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 92
+        width: 117
+        height: 72
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9b70ebeb7dc41e0800000000000000
+      internalID: 223028434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 87
+        width: 103
+        height: 77
+      alignment: 9
+      pivot: {x: 0.087379, y: 0.168831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a9b323668c3d3400800000000000000
+      internalID: 43682454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 44
+        width: 109
+        height: 42
+      alignment: 9
+      pivot: {x: 0.100917, y: 0.309524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af447f33aa2a30ee0800000000000000
+      internalID: 221518132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 59
+        width: 109
+        height: 27
+      alignment: 9
+      pivot: {x: 0.055046, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e8dc6cd1faac0e20800000000000000
+      internalID: 62521788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 13
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: 0.250000, y: -4.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90b01b5f9f48b660800000000000000
+      internalID: 153687946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 51
+        height: 13
+      alignment: 9
+      pivot: {x: -1.078431, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c60b1c197f300f2c0800000000000000
+      internalID: 253120610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 177
+        width: 52
+        height: 87
+      alignment: 9
+      pivot: {x: -0.288462, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb5f6ce85f957e8e0800000000000000
+      internalID: 218140559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 266
+        width: 69
+        height: 113
+      alignment: 9
+      pivot: {x: 0.144928, y: 0.442478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e167942f3d53d90800000000000000
+      internalID: 28302465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 265
+        width: 87
+        height: 114
+      alignment: 9
+      pivot: {x: 0.218391, y: 0.368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99f3b4230dd244f60800000000000000
+      internalID: 18727825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 186
+        width: 78
+        height: 78
+      alignment: 9
+      pivot: {x: 0.205128, y: 0.153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26fcc7414032ef3a0800000000000000
+      internalID: 251927393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 270
+        width: 92
+        height: 109
+      alignment: 9
+      pivot: {x: 0.217391, y: 0.412844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6ab6c3cae6df85c0800000000000000
+      internalID: 223692365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 185
+        width: 81
+        height: 79
+      alignment: 9
+      pivot: {x: 0.271605, y: 0.164557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7abf1e5bd8099de0800000000000000
+      internalID: 59412941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 34
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: -0.395833, y: -0.288462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8188aba4968658230800000000000000
+      internalID: 23141484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Lightning_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 61
+        width: 31
+        height: 25
+      alignment: 9
+      pivot: {x: -0.516129, y: -1.440000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c128548fe4c86ea0800000000000000
+      internalID: 11675760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 157492ca6a238fdb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Base_Lightning_Swing_0: 212964748
+      HammerAttack_Base_Lightning_Swing_1: 2730378
+      HammerAttack_Base_Lightning_Swing_2: 2636782
+      HammerAttack_Base_Lightning_Swing_3: 92071329
+      HammerAttack_Base_Lightning_Swing_4: 188747647
+      HammerAttack_Base_Lightning_Swing_5: 31528104
+      HammerAttack_Base_Lightning_Swing_6: 48295907
+      HammerAttack_Base_Lightning_Back_0: 177185896
+      HammerAttack_Base_Lightning_Back_1: 211934678
+      HammerAttack_Base_Lightning_Back_2: 193728215
+      HammerAttack_Base_Lightning_Back_3: 29514101
+      HammerAttack_Base_Lightning_Back_4: 223810413
+      HammerAttack_Base_Lightning_Back_5: 34127229
+      HammerAttack_Base_Lightning_Back_6: 47827984
+      HammerAttack_Base_Lightning_Slam_0: 137692221
+      HammerAttack_Base_Lightning_Slam_1: 190165340
+      HammerAttack_Base_Lightning_Slam_2: 152215
+      HammerAttack_Base_Lightning_Slam_3: 223028434
+      HammerAttack_Base_Lightning_Slam_4: 43682454
+      HammerAttack_Base_Lightning_Slam_5: 221518132
+      HammerAttack_Base_Lightning_Slam_6: 62521788
+      HammerAttack_Base_Lightning_Slam_7: 153687946
+      HammerAttack_Base_Lightning_Slam_8: 253120610
+      HammerAttack_Base_Lightning_Upper_0: 218140559
+      HammerAttack_Base_Lightning_Upper_1: 28302465
+      HammerAttack_Base_Lightning_Upper_2: 18727825
+      HammerAttack_Base_Lightning_Upper_3: 251927393
+      HammerAttack_Base_Lightning_Upper_4: 223692365
+      HammerAttack_Base_Lightning_Upper_5: 59412941
+      HammerAttack_Base_Lightning_Upper_6: 23141484
+      HammerAttack_Base_Lightning_Upper_7: 11675760
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

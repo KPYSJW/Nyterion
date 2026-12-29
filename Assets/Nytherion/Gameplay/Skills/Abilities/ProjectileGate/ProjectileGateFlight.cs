@@ -35,6 +35,7 @@ namespace Nytherion.GamePlay.Skills
             Suspend(GetComponent<HomingProj>());
             Suspend(GetComponent<SineWaveProj>());
             Suspend(GetComponent<BoomerangMovement>());
+            Suspend(GetComponent<ReturningProj>());
             // 기존 거리 제한은 출구 위치를 기준으로 새로 시작하지 않도록 비활성화합니다.
             Suspend(GetComponent<ProjDistanceLimit>());
             Suspend(GetComponent<ProjCameraBoundsLimit>());

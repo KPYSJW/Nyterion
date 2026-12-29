@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: PollutedPlant
   koreanName: "\uC624\uC5FC\uB41C \uC2DD\uBB3C"
   englishName: Polluted Plant
-  description_KR: "• 마나 회복 +2/초 (레벨당 +0.5)\n• 최대 마나 -20"
-  description_EN: "• Mana Regen +2/s (+0.5 / Lv)\n• Max Mana -20"
+  description_KR: "• 마나 회복 +2/초 (레벨당 +0.4)\n• 최대 마나 -20"
+  description_EN: "• Mana Regen +2/s (+0.4 / Lv)\n• Max Mana -20"
   Image: {fileID: 21300000, guid: 94e94da575c6bcf4fa037a6f72606546, type: 3}
   rarity: 1
   level: 1
@@ -53,7 +53,7 @@ MonoBehaviour:
     isPercentage: 0
   - stat: 18
     value: 2
-    valuePerLevel: 0.5
+    valuePerLevel: 0.4
     isPercentage: 0
   references:
     version: 2
@@ -70,5 +70,5 @@ MonoBehaviour:
           isPercentage: 0
         - stat: 18
           value: 2
-          valuePerLevel: 0.5
+          valuePerLevel: 0.4
           isPercentage: 0

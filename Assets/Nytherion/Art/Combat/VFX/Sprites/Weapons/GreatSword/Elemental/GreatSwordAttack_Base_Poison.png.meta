@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: 194fb6daf6e7cb544fc795480415bc44
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 323
+        width: 132
+        height: 121
+      alignment: 9
+      pivot: {x: 0.492424, y: 0.504132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 838e10f7d8422b7e0800000000000000
+      internalID: 205050992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 449
+        width: 132
+        height: 126
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b712041b6bf6580800000000000000
+      internalID: 232301551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 448
+        width: 120
+        height: 127
+      alignment: 9
+      pivot: {x: 0.425000, y: 0.503937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e82915f2101d300800000000000000
+      internalID: 61140937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 204
+        width: 119
+        height: 118
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e585398736dcfe0800000000000000
+      internalID: 170473349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 323
+        width: 121
+        height: 121
+      alignment: 9
+      pivot: {x: 0.429752, y: 0.471074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dffc566e717edc80800000000000000
+      internalID: 155368885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 209
+        width: 117
+        height: 113
+      alignment: 9
+      pivot: {x: 0.410256, y: 0.415929}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c7208427b3428a00800000000000000
+      internalID: 90057266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 210
+        width: 119
+        height: 112
+      alignment: 9
+      pivot: {x: 0.403361, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cd1fbea0885cdd80800000000000000
+      internalID: 157916680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 323
+        width: 128
+        height: 121
+      alignment: 9
+      pivot: {x: 0.460938, y: 0.520661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e6e3574b16b0bde0800000000000000
+      internalID: 92795984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 445
+        width: 137
+        height: 130
+      alignment: 9
+      pivot: {x: 0.474453, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0031d102d909a6ae0800000000000000
+      internalID: 145846497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 325
+        width: 112
+        height: 119
+      alignment: 9
+      pivot: {x: 0.392857, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b76a3ac13aede70800000000000000
+      internalID: 98279473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 447
+        width: 111
+        height: 128
+      alignment: 9
+      pivot: {x: 0.405405, y: 0.492188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a54d0ac45bf3230800000000000000
+      internalID: 66999992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 577
+        width: 115
+        height: 131
+      alignment: 9
+      pivot: {x: 0.391304, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d156c722306197690800000000000000
+      internalID: 17029562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 577
+        width: 106
+        height: 131
+      alignment: 9
+      pivot: {x: 0.330189, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e3f702724bac6db0800000000000000
+      internalID: 72461772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 576
+        width: 89
+        height: 132
+      alignment: 9
+      pivot: {x: 0.179775, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eee5d581d5100ae90800000000000000
+      internalID: 73766441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 33
+        width: 130
+        height: 83
+      alignment: 9
+      pivot: {x: 0.469231, y: 0.120482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6c3c152782f50c60800000000000000
+      internalID: 8726905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 119
+        width: 151
+        height: 84
+      alignment: 9
+      pivot: {x: 0.410596, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: addff0e05cd63ac90800000000000000
+      internalID: 248883838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 119
+        width: 168
+        height: 84
+      alignment: 9
+      pivot: {x: 0.375000, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45942f7860e2de070800000000000000
+      internalID: 173981733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 117
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.378698, y: 0.116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b3b25a2e9fb2a830800000000000000
+      internalID: 23001122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 32
+        width: 120
+        height: 84
+      alignment: 9
+      pivot: {x: 0.108333, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f07b16f9a544d760800000000000000
+      internalID: 27753935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 37
+        width: 119
+        height: 79
+      alignment: 9
+      pivot: {x: 0.100840, y: 0.126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0e2c758cf1dbec0800000000000000
+      internalID: 78410321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 42
+        width: 103
+        height: 74
+      alignment: 9
+      pivot: {x: -0.048544, y: 0.135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a116ff817f1efb70800000000000000
+      internalID: 216354785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 99
+        height: 28
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32c0f8a543e059b0800000000000000
+      internalID: 258515486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 4
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c1e1663b88316c60800000000000000
+      internalID: 27032573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 12
+        width: 16
+        height: 19
+      alignment: 9
+      pivot: {x: -4.375000, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da591c5a72b25c9d0800000000000000
+      internalID: 64374363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 13
+        width: 4
+        height: 18
+      alignment: 9
+      pivot: {x: -18.000000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ca6871f773e422f0800000000000000
+      internalID: 148424383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 576
+        width: 155
+        height: 132
+      alignment: 9
+      pivot: {x: 0.458065, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38a7fdf16156055b0800000000000000
+      internalID: 203691834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 846
+        width: 150
+        height: 145
+      alignment: 9
+      pivot: {x: 0.420000, y: 0.510345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1c8fd343d5d4faf0800000000000000
+      internalID: 60119976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 855
+        width: 137
+        height: 136
+      alignment: 9
+      pivot: {x: 0.372263, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a21f7b888b887f10800000000000000
+      internalID: 213668315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 851
+        width: 137
+        height: 140
+      alignment: 9
+      pivot: {x: 0.372263, y: 0.507143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 011eefc64298b7b10800000000000000
+      internalID: 217104729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 712
+        width: 133
+        height: 133
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.488722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dffb038991931b90800000000000000
+      internalID: 148636746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 710
+        width: 133
+        height: 135
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d59869c03a22328a0800000000000000
+      internalID: 60585017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 709
+        width: 116
+        height: 136
+      alignment: 9
+      pivot: {x: 0.327586, y: 0.514706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff1309282407d3180800000000000000
+      internalID: 109687880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Poison_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 709
+        width: 116
+        height: 136
+      alignment: 9
+      pivot: {x: 0.310345, y: 0.522059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f96bdce22a12289f0800000000000000
+      internalID: 182182290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9b1493965ed0072f0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Base_Poison_Cleave_0: 205050992
+      GreatSwordAttack_Base_Poison_Cleave_1: 232301551
+      GreatSwordAttack_Base_Poison_Cleave_2: 61140937
+      GreatSwordAttack_Base_Poison_Cleave_3: 170473349
+      GreatSwordAttack_Base_Poison_Cleave_4: 155368885
+      GreatSwordAttack_Base_Poison_Cleave_5: 90057266
+      GreatSwordAttack_Base_Poison_Cleave_6: 157916680
+      GreatSwordAttack_Base_Poison_Return_0: 92795984
+      GreatSwordAttack_Base_Poison_Return_1: 145846497
+      GreatSwordAttack_Base_Poison_Return_2: 98279473
+      GreatSwordAttack_Base_Poison_Return_3: 66999992
+      GreatSwordAttack_Base_Poison_Return_4: 17029562
+      GreatSwordAttack_Base_Poison_Return_5: 72461772
+      GreatSwordAttack_Base_Poison_Return_6: 73766441
+      GreatSwordAttack_Base_Poison_Slam_0: 8726905
+      GreatSwordAttack_Base_Poison_Slam_1: 248883838
+      GreatSwordAttack_Base_Poison_Slam_2: 173981733
+      GreatSwordAttack_Base_Poison_Slam_3: 23001122
+      GreatSwordAttack_Base_Poison_Slam_4: 27753935
+      GreatSwordAttack_Base_Poison_Slam_5: 78410321
+      GreatSwordAttack_Base_Poison_Slam_6: 216354785
+      GreatSwordAttack_Base_Poison_Slam_7: 258515486
+      GreatSwordAttack_Base_Poison_Slam_8: 27032573
+      GreatSwordAttack_Base_Poison_Slam_9: 64374363
+      GreatSwordAttack_Base_Poison_Slam_10: 148424383
+      GreatSwordAttack_Base_Poison_DashRise_0: 203691834
+      GreatSwordAttack_Base_Poison_DashRise_1: 60119976
+      GreatSwordAttack_Base_Poison_DashRise_2: 213668315
+      GreatSwordAttack_Base_Poison_DashRise_3: 217104729
+      GreatSwordAttack_Base_Poison_DashRise_4: 148636746
+      GreatSwordAttack_Base_Poison_DashRise_5: 60585017
+      GreatSwordAttack_Base_Poison_DashRise_6: 109687880
+      GreatSwordAttack_Base_Poison_DashRise_7: 182182290
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

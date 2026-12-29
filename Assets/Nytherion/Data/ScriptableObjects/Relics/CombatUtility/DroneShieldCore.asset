@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneShieldCore
+  m_EditorClassIdentifier: 
+  relicName: DroneShieldCore
+  koreanName: "\uBCF4\uD638\uB9C9 \uBC1C\uC0DD\uAE30"
+  englishName: Shield Projector
+  description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825\uC758
+    22.5% (\uB808\uBCA8\uB2F9 +3%p) \uD53C\uD574\uB97C \uD761\uC218\uD558\uB294 \uBCF4\uD638\uB9C9\uC744
+    \uC0DD\uC131\uD569\uB2C8\uB2E4. \uD30C\uAD34 \uD6C4 7\uCD08 \uB4A4 \uC7AC\uC0DD\uC131\uB429\uB2C8\uB2E4."
+  description_EN: While riding Valkyrie, generates a shield absorbing 22.5% of max
+    health (+3pp per level), regenerating 7s after breaking.
+  Image: {fileID: 21300000, guid: 2f1f5a6ccd4fa1c46a183cdea2eee5cb, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uCD5C\uB300 \uCCB4\uB825
+      \uBE44\uB840 \uC804\uC6A9 \uBCF4\uD638\uB9C9\uC744 \uC8FC\uAE30\uC801\uC73C\uB85C
+      \uC0DD\uC131\uD569\uB2C8\uB2E4."
+    description_EN: While riding Valkyrie, periodically generates a dedicated shield
+      scaling with max health.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258549420916738
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258549420916738
+      type: {class: DroneShieldCoreRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        shieldVfxPrefab: {fileID: 3116561057638487099, guid: 891d8ca9c3436e04aaed5682825194f2, type: 3}
+        maxHealthShieldRatio: 0.15
+        maxHealthShieldRatioPerLevel: 0.02
+        mountedCapacityMultiplier: 1.5
+        baseRegenDelay: 10
+        mountedRegenDelay: 7

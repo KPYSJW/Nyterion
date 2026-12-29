@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: 26f251fa3dd283e44aa94735e649dee7
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 514068461
+    second: ForestThornCharging_0
+  - first:
+      213: -2114025104
+    second: ForestThornCharging_1
+  - first:
+      213: -843426490
+    second: ForestThornCharging_2
+  - first:
+      213: -369054157
+    second: ForestThornCharging_3
+  - first:
+      213: -1053939213
+    second: ForestThornCharging_4
+  - first:
+      213: 8917909078028222147
+    second: ForestThornCharging_5
+  - first:
+      213: 21300806
+    second: ForestThornCharging_6
+  - first:
+      213: 21300807
+    second: ForestThornCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -97,106 +121,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LeafBowCharging_0
+      name: ForestThornCharging_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 16
-        height: 16
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ce62009f8b87544d9458ad9b6ffd43f
+      spriteID: 9964445577094c319a0a69b055b18695
       internalID: 514068461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeafBowCharging_1
+      name: ForestThornCharging_1
       rect:
         serializedVersion: 2
-        x: 16
+        x: 48
         y: 0
-        width: 16
-        height: 16
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf391be69ea2d614486a0f7d15472434
+      spriteID: 571ffa0974a64aa99b399513372a51eb
       internalID: -2114025104
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeafBowCharging_2
+      name: ForestThornCharging_2
       rect:
         serializedVersion: 2
-        x: 32
+        x: 96
         y: 0
-        width: 16
-        height: 16
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c115dd07e59c23d41bff73b3939e9e71
+      spriteID: d65644c7d1504738884fa553298b1be2
       internalID: -843426490
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeafBowCharging_3
+      name: ForestThornCharging_3
       rect:
         serializedVersion: 2
-        x: 48
+        x: 144
         y: 0
-        width: 16
-        height: 16
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ec84cc59c1d224499b4190409777ed4
+      spriteID: 96dc04c4a4014729b1dd0e89d349a89e
       internalID: -369054157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeafBowCharging_4
+      name: ForestThornCharging_4
       rect:
         serializedVersion: 2
-        x: 64
+        x: 192
         y: 0
-        width: 16
-        height: 16
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c8a040a30184e74ba54185a4834afe0
+      spriteID: 78d79bf7ef94402cbae472845b56e3c8
       internalID: -1053939213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestThornCharging_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5c929fc28714a0c8eb08c14051c8122
+      internalID: 8917909078028222147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestThornCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d03144ff8d4803a85b3701be1c0045
+      internalID: 21300806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestThornCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef38de7aa514f25a6f890eb09b7e8b3
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -204,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: ee178a15b27e4cb79e2b6e0d2107110d
     internalID: 0
     vertices: []
     indices: 
@@ -212,11 +299,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      LeafBowCharging_0: 514068461
-      LeafBowCharging_1: -2114025104
-      LeafBowCharging_2: -843426490
-      LeafBowCharging_3: -369054157
-      LeafBowCharging_4: -1053939213
+      ForestThornCharging_0: 514068461
+      ForestThornCharging_1: -2114025104
+      ForestThornCharging_2: -843426490
+      ForestThornCharging_3: -369054157
+      ForestThornCharging_4: -1053939213
+      ForestThornCharging_5: 8917909078028222147
+      ForestThornCharging_6: 21300806
+      ForestThornCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

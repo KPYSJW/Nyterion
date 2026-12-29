@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: ShadowScript
   koreanName: "\uADF8\uB9BC\uC790 \uBE44\uAE09"
   englishName: Shadow Script
-  description_KR: "• 치명타 확률 +4% (레벨당 +1%)"
-  description_EN: "• Crit Chance +4% (+1% / Lv)"
+  description_KR: "• 치명타 확률 +5% (레벨당 +1%)\n• 치명타 피해 +15% (레벨당 +3%)"
+  description_EN: "• Crit Chance +5% (+1% / Lv)\n• Crit Damage +15% (+3% / Lv)"
   Image: {fileID: 21300000, guid: bc77d90dce3a1d9419269720e47db5f6, type: 3}
   rarity: 2
   level: 1
@@ -51,8 +51,12 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 13
-    value: 0.04
+    value: 0.05
     valuePerLevel: 0.01
+    isPercentage: 0
+  - stat: 14
+    value: 0.15
+    valuePerLevel: 0.03
     isPercentage: 0
   references:
     version: 2
@@ -64,6 +68,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 13
-          value: 0.04
+          value: 0.05
           valuePerLevel: 0.01
+          isPercentage: 0
+        - stat: 14
+          value: 0.15
+          valuePerLevel: 0.03
           isPercentage: 0

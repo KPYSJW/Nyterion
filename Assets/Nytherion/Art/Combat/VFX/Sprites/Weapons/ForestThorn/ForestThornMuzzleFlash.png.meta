@@ -1,7 +1,19 @@
 fileFormatVersion: 2
 guid: e28e602356da4c1498166b13b62706d5
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1730203398
+    second: ForestThornMuzzleFlash_0
+  - first:
+      213: -1524648556
+    second: ForestThornMuzzleFlash_1
+  - first:
+      213: -1167675288
+    second: ForestThornMuzzleFlash_2
+  - first:
+      213: 1458486453
+    second: ForestThornMuzzleFlash_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +58,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +97,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +114,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a29c2f2e43ae2b4aa50824ca086756b
+      spriteID: 2fd495760666461396c8add13a2d43ad
       internalID: 1730203398
       vertices: []
       indices: 
@@ -121,18 +133,18 @@ TextureImporter:
       name: ForestThornMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7843aef665fce9340b9893b71d587308
+      spriteID: 6207f5e0ad734a46ac03d78211fe5816
       internalID: -1524648556
       vertices: []
       indices: 
@@ -142,18 +154,18 @@ TextureImporter:
       name: ForestThornMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0751a8f95df880749a08223c001eb245
+      spriteID: c19467d5225540679073406bfce53005
       internalID: -1167675288
       vertices: []
       indices: 
@@ -163,40 +175,19 @@ TextureImporter:
       name: ForestThornMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f109bbd20c8fd446b102b534fd9883b
+      spriteID: be7665cab42949c2839342fd303402cd
       internalID: 1458486453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ForestThornMuzzleFlash_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2782a9dff14ac9c4a999e5dc2791e8b3
-      internalID: -639236931
       vertices: []
       indices: 
       edges: []
@@ -204,7 +195,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 175ebf06a8b9404283ebe3fae1e34f8d
     internalID: 0
     vertices: []
     indices: 
@@ -216,7 +207,6 @@ TextureImporter:
       ForestThornMuzzleFlash_1: -1524648556
       ForestThornMuzzleFlash_2: -1167675288
       ForestThornMuzzleFlash_3: 1458486453
-      ForestThornMuzzleFlash_4: -639236931
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -128,16 +128,17 @@ namespace Nytherion.UI.Inventory
             }
             float damage = weapon.damage;
             float cooldown = weapon.cooldown;
-            bool invert = false;
-            if (summaryPlayerManager != null && weapon.traits != null)
-                foreach (EquipmentTrait trait in weapon.traits)
-                    if (summaryPlayerManager.IsTraitInverted(trait)) { invert = true; break; }
+            float inversionRatio = summaryPlayerManager != null
+                ? summaryPlayerManager.GetMaxTraitInversionRatio(weapon.traits)
+                : 0f;
 
-            // 툴팁과 동일하게 장비 자체의 보정과 특성 반전을 반영한다.
+            // 툴팁과 동일하게 장비 자체의 보정과 특성 반전 비율을 반영한다.
             if (weapon.statModifiers != null)
                 foreach (var modifier in weapon.statModifiers)
                 {
-                    float value = invert && modifier.value < 0f ? Mathf.Abs(modifier.value) : modifier.value;
+                    float value = inversionRatio > 0f && modifier.value < 0f
+                        ? modifier.value * (1f - inversionRatio)
+                        : modifier.value;
                     if (modifier.stat == StatType.RangedDamage)
                         damage = modifier.isPercentage ? damage * (1f + value) : damage + value;
                     else if (modifier.stat == StatType.RangedSpeed)

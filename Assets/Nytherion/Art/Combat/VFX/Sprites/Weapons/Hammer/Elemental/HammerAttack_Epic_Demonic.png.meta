@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 393bea493443789c52e030ea786410d2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 122
+        width: 81
+        height: 96
+      alignment: 9
+      pivot: {x: 0.209877, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efab5bffa3ca498e0800000000000000
+      internalID: 231271065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 219
+        width: 53
+        height: 106
+      alignment: 9
+      pivot: {x: -0.207547, y: 0.537736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fea88010653615aa0800000000000000
+      internalID: 27518051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 219
+        width: 48
+        height: 106
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.518868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97410b507033bab40800000000000000
+      internalID: 61027486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 221
+        width: 48
+        height: 104
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2577de0fbd69c540800000000000000
+      internalID: 263767252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 227
+        width: 49
+        height: 98
+      alignment: 9
+      pivot: {x: -0.244898, y: 0.540816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b415715f7c2397a90800000000000000
+      internalID: 243577638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 228
+        width: 28
+        height: 97
+      alignment: 9
+      pivot: {x: -1.071429, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6259a8fc4ff8c4c80800000000000000
+      internalID: 149858028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 23
+        width: 20
+        height: 22
+      alignment: 9
+      pivot: {x: -1.600000, y: 1.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82750a26df187d520800000000000000
+      internalID: 259998068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_0
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 225
+        width: 69
+        height: 100
+      alignment: 9
+      pivot: {x: 0.115942, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e88331b5bb92cc4e0800000000000000
+      internalID: 96213919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 335
+        width: 59
+        height: 112
+      alignment: 9
+      pivot: {x: -0.033898, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92cbb6afb1892e3c0800000000000000
+      internalID: 257194989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 335
+        width: 59
+        height: 112
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0753dfe7e26159d40800000000000000
+      internalID: 243345683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_3
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 333
+        width: 61
+        height: 114
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.491228}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99154b0ef04354660800000000000000
+      internalID: 47723749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 223
+        width: 57
+        height: 102
+      alignment: 9
+      pivot: {x: -0.070175, y: 0.431373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e3a67e8b0ba6cc0800000000000000
+      internalID: 267067676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 55
+        height: 41
+      alignment: 9
+      pivot: {x: -0.054545, y: -0.170732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b436f8c9fe7c97dc0800000000000000
+      internalID: 180286869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Back_6
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 25
+        width: 37
+        height: 20
+      alignment: 9
+      pivot: {x: -0.594595, y: -0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8973153f3a2d8460800000000000000
+      internalID: 247736018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 49
+        width: 93
+        height: 72
+      alignment: 9
+      pivot: {x: 0.322581, y: 0.194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5b5994e7da5e9750800000000000000
+      internalID: 266077091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 49
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.205357, y: 0.194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80ef809ab0b8cb4f0800000000000000
+      internalID: 62704241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 46
+        width: 113
+        height: 75
+      alignment: 9
+      pivot: {x: 0.212389, y: 0.186667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7255d5fda82f85af0800000000000000
+      internalID: 241888347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 142
+        width: 121
+        height: 76
+      alignment: 9
+      pivot: {x: 0.206612, y: 0.184211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef34f9f2faf22d810800000000000000
+      internalID: 117891919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 141
+        width: 108
+        height: 77
+      alignment: 9
+      pivot: {x: 0.074074, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d74e69a33a05943d0800000000000000
+      internalID: 136414868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 75
+        width: 110
+        height: 46
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03b9f29a5f45a4ec0800000000000000
+      internalID: 193604316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 14
+        width: 112
+        height: 31
+      alignment: 9
+      pivot: {x: 0.098214, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a718aa9c07a4750800000000000000
+      internalID: 109725187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 14
+        width: 103
+        height: 31
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4895eb0889aa4ed70800000000000000
+      internalID: 154814605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 25
+        width: 99
+        height: 20
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 950a6934dbf727d30800000000000000
+      internalID: 53928393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 123
+        width: 56
+        height: 95
+      alignment: 9
+      pivot: {x: -0.214286, y: 0.547368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0068e5f6c2c912940800000000000000
+      internalID: 144047938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 326
+        width: 65
+        height: 121
+      alignment: 9
+      pivot: {x: -0.015385, y: 0.421488}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4915afa572da8c330800000000000000
+      internalID: 190078226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 328
+        width: 79
+        height: 119
+      alignment: 9
+      pivot: {x: 0.151899, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ced90b5464c7fad00800000000000000
+      internalID: 160982936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 329
+        width: 84
+        height: 118
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64aee4fa5d8e210a0800000000000000
+      internalID: 65262151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 326
+        width: 93
+        height: 121
+      alignment: 9
+      pivot: {x: 0.247312, y: 0.446281}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb07b2ed2c13d9ea0800000000000000
+      internalID: 63165452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 225
+        width: 91
+        height: 100
+      alignment: 9
+      pivot: {x: 0.252747, y: 0.340000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963e2eb99059160c0800000000000000
+      internalID: 116037167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 137
+        width: 79
+        height: 81
+      alignment: 9
+      pivot: {x: 0.177215, y: 0.160494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85a54d3d331c751b0800000000000000
+      internalID: 236087199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Epic_Demonic_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 67
+        width: 57
+        height: 54
+      alignment: 9
+      pivot: {x: 0.210526, y: -0.277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d82dd11bb117f57b0800000000000000
+      internalID: 258685565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 05965a01a07a18160800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Epic_Demonic_Swing_0: 231271065
+      HammerAttack_Epic_Demonic_Swing_1: 27518051
+      HammerAttack_Epic_Demonic_Swing_2: 61027486
+      HammerAttack_Epic_Demonic_Swing_3: 263767252
+      HammerAttack_Epic_Demonic_Swing_4: 243577638
+      HammerAttack_Epic_Demonic_Swing_5: 149858028
+      HammerAttack_Epic_Demonic_Swing_6: 259998068
+      HammerAttack_Epic_Demonic_Back_0: 96213919
+      HammerAttack_Epic_Demonic_Back_1: 257194989
+      HammerAttack_Epic_Demonic_Back_2: 243345683
+      HammerAttack_Epic_Demonic_Back_3: 47723749
+      HammerAttack_Epic_Demonic_Back_4: 267067676
+      HammerAttack_Epic_Demonic_Back_5: 180286869
+      HammerAttack_Epic_Demonic_Back_6: 247736018
+      HammerAttack_Epic_Demonic_Slam_0: 266077091
+      HammerAttack_Epic_Demonic_Slam_1: 62704241
+      HammerAttack_Epic_Demonic_Slam_2: 241888347
+      HammerAttack_Epic_Demonic_Slam_3: 117891919
+      HammerAttack_Epic_Demonic_Slam_4: 136414868
+      HammerAttack_Epic_Demonic_Slam_5: 193604316
+      HammerAttack_Epic_Demonic_Slam_6: 109725187
+      HammerAttack_Epic_Demonic_Slam_7: 154814605
+      HammerAttack_Epic_Demonic_Slam_8: 53928393
+      HammerAttack_Epic_Demonic_Upper_0: 144047938
+      HammerAttack_Epic_Demonic_Upper_1: 190078226
+      HammerAttack_Epic_Demonic_Upper_2: 160982936
+      HammerAttack_Epic_Demonic_Upper_3: 65262151
+      HammerAttack_Epic_Demonic_Upper_4: 63165452
+      HammerAttack_Epic_Demonic_Upper_5: 116037167
+      HammerAttack_Epic_Demonic_Upper_6: 236087199
+      HammerAttack_Epic_Demonic_Upper_7: 258685565
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

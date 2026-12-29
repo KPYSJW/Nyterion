@@ -22,8 +22,10 @@ namespace Nytherion.GamePlay.Combat
         private ChillSnowVFX chillSnowVFX;
         private PoisonCloudVFX poisonCloudVFX;
         private CurseAuraVFX curseAuraVFX;
+        private BurnTickVFX curseParticleVFX;
         private HolySparkleVFX holySparkleVFX;
         private DarknessStatusVFX darknessStatusVFX;
+        private BurnTickVFX darknessParticleVFX;
 
         public PlayerManager PlayerManager => playerManager;
         public StatusEffectDatabase Database => database;
@@ -175,8 +177,10 @@ namespace Nytherion.GamePlay.Combat
 
         public void StopVFX(string effectId)
         {
+            if (effectId == "Demonic" && darknessParticleVFX != null) darknessParticleVFX.Stop();
             if (effectId == "Demonic" && darknessStatusVFX != null) darknessStatusVFX.Stop();
             if (effectId == "Holy" && holySparkleVFX != null) holySparkleVFX.Stop();
+            if (effectId == "Curse" && curseParticleVFX != null) curseParticleVFX.Stop();
             if (effectId == "Curse" && curseAuraVFX != null) curseAuraVFX.Stop();
             if (effectId == "Poison" && poisonCloudVFX != null) poisonCloudVFX.Stop();
             if (effectId == "Ice" && chillSnowVFX != null) chillSnowVFX.Stop();
@@ -195,10 +199,16 @@ namespace Nytherion.GamePlay.Combat
 
         private void PlayDarknessStatusVFX()
         {
-            if (owner == null || owner.isDead || !gameObject.activeInHierarchy ||
-                database == null || database.darknessEffectPrefab == null) return;
+            if (owner == null || owner.isDead || !gameObject.activeInHierarchy || database == null) return;
             SpriteRenderer body = owner.BodyRenderer;
             if (body == null || body.sprite == null) return;
+            if (database.darknessParticlePrefab != null)
+            {
+                if (darknessParticleVFX == null) darknessParticleVFX = Instantiate(database.darknessParticlePrefab, transform);
+                darknessParticleVFX.Play(body);
+                return;
+            }
+            if (database.darknessEffectPrefab == null) return;
             if (darknessStatusVFX == null)
             {
                 GameObject effect = Instantiate(database.darknessEffectPrefab, transform);
@@ -225,10 +235,16 @@ namespace Nytherion.GamePlay.Combat
 
         private void PlayCurseAuraVFX()
         {
-            if (owner == null || owner.isDead || !gameObject.activeInHierarchy ||
-                database == null || database.curseAuraPrefab == null) return;
+            if (owner == null || owner.isDead || !gameObject.activeInHierarchy || database == null) return;
             SpriteRenderer body = owner.BodyRenderer;
             if (body == null || body.sprite == null) return;
+            if (database.curseParticlePrefab != null)
+            {
+                if (curseParticleVFX == null) curseParticleVFX = Instantiate(database.curseParticlePrefab, transform);
+                curseParticleVFX.Play(body);
+                return;
+            }
+            if (database.curseAuraPrefab == null) return;
             if (curseAuraVFX == null) curseAuraVFX = Instantiate(database.curseAuraPrefab, transform);
             curseAuraVFX.Play(body);
         }
@@ -444,6 +460,11 @@ namespace Nytherion.GamePlay.Combat
                 {
                     multiplier *= armorBreak.DamageMultiplier;
                 }
+                else if (activeEffects[i] is DemonicEffect demonic)
+                {
+                    // 적에게는 방어력 수치가 없으므로 방어 감소를 받는 피해 증가로 적용합니다.
+                    multiplier *= 1f + demonic.DefenseReduction;
+                }
             }
             return multiplier;
         }
@@ -485,19 +506,6 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
             return modifier;
-        }
-
-        public float GetDefenseMultiplier()
-        {
-            float multiplier = 1.0f;
-            for (int i = 0; i < activeEffects.Count; i++)
-            {
-                if (activeEffects[i] is DemonicEffect demonic)
-                {
-                    multiplier *= (1f - demonic.DefenseReduction);
-                }
-            }
-            return multiplier;
         }
 
         public bool HasEffect(string effectId)

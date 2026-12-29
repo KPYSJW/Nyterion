@@ -809,7 +809,7 @@ namespace Nytherion.Editor
                 InventoryDataManager inventory = root.AddComponent<InventoryDataManager>();
                 CurrencyDataManager currency = root.AddComponent<CurrencyDataManager>();
                 inventory.Initialize(); currency.Initialize();
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcaneDart.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
                 for (int i = 0; i < 24; i++)
                 {
                     WeaponData item = Object.Instantiate(template);
@@ -966,7 +966,7 @@ namespace Nytherion.Editor
                 ui.Initialize(); ui.Initialize(); ui.Open(false);
                 foreach (var slot in sourceSlots) { slot.Construct(null, null, inventory, null, null); slot.BindInventoryUI(ui); }
                 refs.EquipmentPanel.SetActive(true); refs.StatsPanel.SetActive(true);
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcaneDart.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
                 for (int i = 0; i < 2; i++)
                 {
                     WeaponData item = Object.Instantiate(template); item.instanceId = Guid.NewGuid().ToString();
@@ -1049,7 +1049,7 @@ namespace Nytherion.Editor
                 inventory.Initialize(); currency.Initialize();
                 controller.Initialize(inventory, currency, null, null, null);
                 controller.Toggle();
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcaneDart.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
                 foreach (Rarity rarity in new[] { Rarity.Rare, Rarity.Epic, Rarity.Legendary })
                 {
                     WeaponData item = Object.Instantiate(template); item.ApplyRarityStats(rarity); assets.Add(item);

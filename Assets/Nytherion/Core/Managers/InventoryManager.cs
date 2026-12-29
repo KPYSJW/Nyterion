@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Nytherion.Data.ScriptableObjects.Items;
+using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Core.Systems;
 using Nytherion.Core.Data;
 using Nytherion.Core.Utils;
@@ -122,7 +123,7 @@ namespace Nytherion.Core.Managers
                         try
                         {
                             ItemData itemAsset = ItemDatabase.GetItemByID(entry.itemId);
-                            if (itemAsset == null)
+                            if (itemAsset == null || (itemAsset is WeaponData weapon && !weapon.IsRuntimeAvailable))
                             {
                                 continue;
                             }

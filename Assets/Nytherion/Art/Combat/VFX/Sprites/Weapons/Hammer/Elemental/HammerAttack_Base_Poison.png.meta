@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 2a2b233f4c74e03683fe7c8f826e0e6a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 109
+        width: 71
+        height: 92
+      alignment: 9
+      pivot: {x: 0.112676, y: 0.445652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 615666140dc61ec70800000000000000
+      internalID: 15047087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 328
+        width: 49
+        height: 103
+      alignment: 9
+      pivot: {x: -0.306122, y: 0.582524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5f2f4e2095de0250800000000000000
+      internalID: 44413317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 206
+        width: 54
+        height: 99
+      alignment: 9
+      pivot: {x: -0.111111, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a49bf0c9b324b6380800000000000000
+      internalID: 134274614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 207
+        width: 49
+        height: 98
+      alignment: 9
+      pivot: {x: -0.244898, y: 0.540816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7668e59713afe5fd0800000000000000
+      internalID: 2364842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 207
+        width: 48
+        height: 98
+      alignment: 9
+      pivot: {x: -0.270833, y: 0.520408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9493ccd0220297ac0800000000000000
+      internalID: 201176527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 207
+        width: 30
+        height: 98
+      alignment: 9
+      pivot: {x: -1.000000, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c6e99fdb1835e660800000000000000
+      internalID: 20011534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 4
+        width: 23
+        height: 25
+      alignment: 9
+      pivot: {x: -1.347826, y: 1.320000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ccf47cafd2c4670800000000000000
+      internalID: 249581364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 205
+        width: 71
+        height: 100
+      alignment: 9
+      pivot: {x: 0.098592, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 338ad11ee43e8ef20800000000000000
+      internalID: 111746112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_1
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 322
+        width: 55
+        height: 109
+      alignment: 9
+      pivot: {x: -0.181818, y: 0.495413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf5b808d83259090800000000000000
+      internalID: 90557846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 205
+        width: 57
+        height: 100
+      alignment: 9
+      pivot: {x: -0.105263, y: 0.430000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b016cf81a134323f0800000000000000
+      internalID: 118696878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 202
+        width: 54
+        height: 103
+      alignment: 9
+      pivot: {x: -0.092593, y: 0.427184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 192cca79059f6f980800000000000000
+      internalID: 8841815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_4
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 326
+        width: 54
+        height: 105
+      alignment: 9
+      pivot: {x: -0.055556, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fab7f2312b392ac00800000000000000
+      internalID: 194516304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_5
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 64
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: -0.053571, y: -0.170732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a69aebe5eeb93af50800000000000000
+      internalID: 161051104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Back_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 6
+        width: 28
+        height: 23
+      alignment: 9
+      pivot: {x: -1.178571, y: -0.260870}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdb28c3608a59aaf0800000000000000
+      internalID: 202429360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 33
+        width: 87
+        height: 72
+      alignment: 9
+      pivot: {x: 0.298851, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 241bdb218f8a690f0800000000000000
+      internalID: 55741352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 33
+        width: 109
+        height: 72
+      alignment: 9
+      pivot: {x: 0.211009, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c05e6f73f91bef30800000000000000
+      internalID: 76915286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 30
+        width: 112
+        height: 75
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.173333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 703af94a9baec7d30800000000000000
+      internalID: 58877632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 124
+        width: 127
+        height: 77
+      alignment: 9
+      pivot: {x: 0.196850, y: 0.168831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eaaff0e2bfff0ff0800000000000000
+      internalID: 115457155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 125
+        width: 104
+        height: 76
+      alignment: 9
+      pivot: {x: 0.028846, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caafe3882141e1950800000000000000
+      internalID: 158602577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 60
+        width: 104
+        height: 45
+      alignment: 9
+      pivot: {x: 0.057692, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 191ac1e7df9bd09b0800000000000000
+      internalID: 246256526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 107
+        height: 27
+      alignment: 9
+      pivot: {x: 0.056075, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc9ada92375caf780800000000000000
+      internalID: 85370026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 2
+        width: 103
+        height: 27
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e05b4552f78cef0800000000000000
+      internalID: 153332888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 17
+        width: 97
+        height: 12
+      alignment: 9
+      pivot: {x: -0.072165, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdde538b0777bb00800000000000000
+      internalID: 250671966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 206
+        width: 46
+        height: 99
+      alignment: 9
+      pivot: {x: -0.326087, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df67b437703ee6d00800000000000000
+      internalID: 44584810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 306
+        width: 64
+        height: 125
+      alignment: 9
+      pivot: {x: -0.015625, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d08bde83486981e0800000000000000
+      internalID: 95200007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 315
+        width: 82
+        height: 116
+      alignment: 9
+      pivot: {x: 0.170732, y: 0.439655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b15209637f5e9aa30800000000000000
+      internalID: 9978451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 312
+        width: 86
+        height: 119
+      alignment: 9
+      pivot: {x: 0.186047, y: 0.445378}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165bac81544a2be60800000000000000
+      internalID: 57406247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 309
+        width: 90
+        height: 122
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.450820}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47ff13c9689c99950800000000000000
+      internalID: 16558742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 106
+        width: 99
+        height: 95
+      alignment: 9
+      pivot: {x: 0.313131, y: 0.294737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 340149f1b1acf5740800000000000000
+      internalID: 218511576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 118
+        width: 58
+        height: 83
+      alignment: 9
+      pivot: {x: -0.120690, y: 0.168675}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfa41d86da16b9680800000000000000
+      internalID: 64107839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Poison_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 48
+        width: 37
+        height: 57
+      alignment: 9
+      pivot: {x: -0.216216, y: -0.245614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ba2099a00ca98ba0800000000000000
+      internalID: 201826110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 157492ca6a238fdb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Base_Poison_Swing_0: 15047087
+      HammerAttack_Base_Poison_Swing_1: 44413317
+      HammerAttack_Base_Poison_Swing_2: 134274614
+      HammerAttack_Base_Poison_Swing_3: 2364842
+      HammerAttack_Base_Poison_Swing_4: 201176527
+      HammerAttack_Base_Poison_Swing_5: 20011534
+      HammerAttack_Base_Poison_Swing_6: 249581364
+      HammerAttack_Base_Poison_Back_0: 111746112
+      HammerAttack_Base_Poison_Back_1: 90557846
+      HammerAttack_Base_Poison_Back_2: 118696878
+      HammerAttack_Base_Poison_Back_3: 8841815
+      HammerAttack_Base_Poison_Back_4: 194516304
+      HammerAttack_Base_Poison_Back_5: 161051104
+      HammerAttack_Base_Poison_Back_6: 202429360
+      HammerAttack_Base_Poison_Slam_0: 55741352
+      HammerAttack_Base_Poison_Slam_1: 76915286
+      HammerAttack_Base_Poison_Slam_2: 58877632
+      HammerAttack_Base_Poison_Slam_3: 115457155
+      HammerAttack_Base_Poison_Slam_4: 158602577
+      HammerAttack_Base_Poison_Slam_5: 246256526
+      HammerAttack_Base_Poison_Slam_6: 85370026
+      HammerAttack_Base_Poison_Slam_7: 153332888
+      HammerAttack_Base_Poison_Slam_8: 250671966
+      HammerAttack_Base_Poison_Upper_0: 44584810
+      HammerAttack_Base_Poison_Upper_1: 95200007
+      HammerAttack_Base_Poison_Upper_2: 9978451
+      HammerAttack_Base_Poison_Upper_3: 57406247
+      HammerAttack_Base_Poison_Upper_4: 16558742
+      HammerAttack_Base_Poison_Upper_5: 218511576
+      HammerAttack_Base_Poison_Upper_6: 64107839
+      HammerAttack_Base_Poison_Upper_7: 201826110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

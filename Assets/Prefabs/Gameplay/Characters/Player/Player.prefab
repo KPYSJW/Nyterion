@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: -1890013820121428733}
   - component: {fileID: 8093471562419037642}
   - component: {fileID: 2100000000000101}
+  - component: {fileID: 7310452986120457331}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -456,6 +457,11 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7144026513014664610}
   animator: {fileID: 4850890469495388231}
   idleAnimationResumeDelay: 3
+  footstepClips:
+  - {fileID: 8300000, guid: 8169648d0b9e48669cb32b6b6549bdea, type: 3}
+  - {fileID: 8300000, guid: d4b3953b7e0d4cd5a957b35c8469facd, type: 3}
+  footstepVolume: 0.45
+  footstepDistance: 1.25
 --- !u!114 &4367693792231427975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -480,8 +486,71 @@ MonoBehaviour:
   - {fileID: 1463418990, guid: 0c57ca81a843db74ca07b4d0cd41f9c2, type: 3}
   - {fileID: -2070915323, guid: 0c57ca81a843db74ca07b4d0cd41f9c2, type: 3}
   - {fileID: 1700837044, guid: 0c57ca81a843db74ca07b4d0cd41f9c2, type: 3}
+  dashUpFrames:
+  - {fileID: 1101000001, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000002, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000003, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000004, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000005, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000006, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000007, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  - {fileID: 1101000008, guid: a1b2c3d4e5f6478990a1b2c3d4e5f601, type: 3}
+  dashDownFrames:
+  - {fileID: 1102000001, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000002, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000003, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000004, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000005, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000006, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000007, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
+  - {fileID: 1102000008, guid: a1b2c3d4e5f6478990a1b2c3d4e5f602, type: 3}
   spriteSheetMaterial: {fileID: 2100000, guid: 450fe21acd375b644b894d600a7739bc, type: 2}
   sheetPlaybackSpeed: 0.5
+  boxDashFrames:
+  - {fileID: 1202000001, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000002, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000003, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000004, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000005, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000006, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000007, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  - {fileID: 1202000008, guid: c60b4ece6e40463b8723f0d590c058e9, type: 3}
+  boxDashUpFrames:
+  - {fileID: 1203000001, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000002, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000003, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000004, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000005, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000006, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000007, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  - {fileID: 1203000008, guid: e99da2f1d0a140749266f298680d007f, type: 3}
+  boxDashDownFrames:
+  - {fileID: 1204000001, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000002, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000003, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000004, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000005, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000006, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000007, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  - {fileID: 1204000008, guid: e47212a7d69647a98e81fe40282b68ec, type: 3}
+  boxDashUpDiagonalFrames:
+  - {fileID: 1206000001, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000002, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000003, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000004, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000005, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000006, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000007, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  - {fileID: 1206000008, guid: 2965699c0d3242f0971bcd70ef3a7926, type: 3}
+  boxDashDownDiagonalFrames:
+  - {fileID: 1205000001, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000002, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000003, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000004, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000005, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000006, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000007, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
+  - {fileID: 1205000008, guid: 52a50b9ae18145c69e3cb7df7bb5a5d3, type: 3}
 --- !u!114 &-2891475838477974602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,6 +647,95 @@ MonoBehaviour:
   enemySpacing: 0.9
   separationWeight: 0.8
   chainedPushMultiplier: 0.75
+--- !u!114 &7310452986120457331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5097942217742227509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd9b28d95874f89949ae3f92d113f87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  useBoxCharacter: 1
+  useSixDirections: 1
+  spriteRenderer: {fileID: 7144026513014664610}
+  animator: {fileID: 4850890469495388231}
+  rb: {fileID: 4926970481670371563}
+  playerController: {fileID: 7562096975272180810}
+  idleSprites:
+  - {fileID: 1201000001, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000002, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000003, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000004, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000005, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000006, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000007, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000008, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000009, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000010, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000011, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000012, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000013, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000014, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000015, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000016, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  blinkSprites:
+  - {fileID: 1201000017, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000018, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000019, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000020, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000021, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000022, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000023, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000024, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  runSprites:
+  - {fileID: 1201000025, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000026, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000027, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000028, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000029, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000030, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000031, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000032, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000033, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000034, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000035, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000036, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000037, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000038, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000039, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000040, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000041, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000042, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000043, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000044, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000045, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000046, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000047, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000048, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000049, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000050, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000051, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000052, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000053, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000054, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000055, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000056, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  dashSprites:
+  - {fileID: 1201000057, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000058, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000059, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000060, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000061, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000062, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000063, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  - {fileID: 1201000064, guid: 1e8ad43e77c645a19d0aa5805a74fa29, type: 3}
+  idleFramesPerSecond: 3
+  runFramesPerSecond: 10
+  blinkInterval: 3
 --- !u!1 &5200688149237149439
 GameObject:
   m_ObjectHideFlags: 0

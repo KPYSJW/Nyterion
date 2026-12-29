@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 83288e492a805df4dd28dc57adedd15f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 88
+        height: 21
+      alignment: 9
+      pivot: {x: 0.556818, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7507c0734d462c640800000000000000
+      internalID: 222159286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_1
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 51
+        width: 90
+        height: 24
+      alignment: 9
+      pivot: {x: 0.544444, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22df9b23633c24c60800000000000000
+      internalID: 195658357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 49
+        width: 88
+        height: 26
+      alignment: 9
+      pivot: {x: 0.488636, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76f17b8686413e30800000000000000
+      internalID: 75380249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_3
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 50
+        width: 90
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57a22bce440666cc0800000000000000
+      internalID: 175404724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_4
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 49
+        width: 92
+        height: 26
+      alignment: 9
+      pivot: {x: 0.510870, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87cfcf342024a20d0800000000000000
+      internalID: 152148468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_5
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 52
+        width: 88
+        height: 23
+      alignment: 9
+      pivot: {x: 0.534091, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42c521fc563e7cda0800000000000000
+      internalID: 66968326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_6
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 8
+        width: 64
+        height: 16
+      alignment: 9
+      pivot: {x: 0.375000, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2178aa2b793ce8740800000000000000
+      internalID: 203591772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_7
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 11
+        width: 49
+        height: 13
+      alignment: 9
+      pivot: {x: 0.326531, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 029de10b0246f4fb0800000000000000
+      internalID: 164138369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_8
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 23
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: -5.000000, y: -6.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3775ca2d2d7a53d50800000000000000
+      internalID: 259995622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabA_9
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 23
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d320899681e0aff90800000000000000
+      internalID: 228126138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 25
+        width: 84
+        height: 23
+      alignment: 9
+      pivot: {x: 0.535714, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ac2924858a14e910800000000000000
+      internalID: 22328300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 25
+        width: 87
+        height: 23
+      alignment: 9
+      pivot: {x: 0.528736, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f72866f3c3d4c440800000000000000
+      internalID: 82205103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_2
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 25
+        width: 91
+        height: 23
+      alignment: 9
+      pivot: {x: 0.505495, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a5e349c907cbc0b0800000000000000
+      internalID: 252247174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_3
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 25
+        width: 92
+        height: 23
+      alignment: 9
+      pivot: {x: 0.510870, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 676a6d73a3c06d280800000000000000
+      internalID: 183376883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_4
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 26
+        width: 92
+        height: 22
+      alignment: 9
+      pivot: {x: 0.510870, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26d3b0692e697c190800000000000000
+      internalID: 192669010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_5
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 4
+        width: 89
+        height: 20
+      alignment: 9
+      pivot: {x: 0.528090, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42105c4c422be7730800000000000000
+      internalID: 167006972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_6
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 7
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab958d4f15453abc0800000000000000
+      internalID: 34530220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_7
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 9
+        width: 55
+        height: 15
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55adb186a258daa50800000000000000
+      internalID: 161905806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_8
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 23
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: -5.000000, y: -6.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12606e5725b8cef40800000000000000
+      internalID: 90734582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Demonic_StabB_9
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 23
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c774c2217223ece40800000000000000
+      internalID: 64121073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TwinDaggerStabFlurry_Base_Demonic_StabA_0: 222159286
+      TwinDaggerStabFlurry_Base_Demonic_StabA_1: 195658357
+      TwinDaggerStabFlurry_Base_Demonic_StabA_2: 75380249
+      TwinDaggerStabFlurry_Base_Demonic_StabA_3: 175404724
+      TwinDaggerStabFlurry_Base_Demonic_StabA_4: 152148468
+      TwinDaggerStabFlurry_Base_Demonic_StabA_5: 66968326
+      TwinDaggerStabFlurry_Base_Demonic_StabA_6: 203591772
+      TwinDaggerStabFlurry_Base_Demonic_StabA_7: 164138369
+      TwinDaggerStabFlurry_Base_Demonic_StabA_8: 259995622
+      TwinDaggerStabFlurry_Base_Demonic_StabA_9: 228126138
+      TwinDaggerStabFlurry_Base_Demonic_StabB_0: 22328300
+      TwinDaggerStabFlurry_Base_Demonic_StabB_1: 82205103
+      TwinDaggerStabFlurry_Base_Demonic_StabB_2: 252247174
+      TwinDaggerStabFlurry_Base_Demonic_StabB_3: 183376883
+      TwinDaggerStabFlurry_Base_Demonic_StabB_4: 192669010
+      TwinDaggerStabFlurry_Base_Demonic_StabB_5: 167006972
+      TwinDaggerStabFlurry_Base_Demonic_StabB_6: 34530220
+      TwinDaggerStabFlurry_Base_Demonic_StabB_7: 161905806
+      TwinDaggerStabFlurry_Base_Demonic_StabB_8: 90734582
+      TwinDaggerStabFlurry_Base_Demonic_StabB_9: 64121073
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

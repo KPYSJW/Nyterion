@@ -1,6 +1,7 @@
 using Nytherion.Core.Interfaces;
 using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.GamePlay.Characters.Player;
+using Nytherion.Data.ScriptableObjects.Enemy;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Combat.Behaviors
@@ -26,12 +27,16 @@ namespace Nytherion.GamePlay.Combat.Behaviors
         private EnemyBase enemyBase;
         private Vector2 originalRangeOffset;
         private bool rangeOffsetCached;
+        private Vector3 originalColliderScale;
+        private Animator slowedAnimator;
+        private float originalAnimatorSpeed;
 
         public float AttackCoolDown => Mathf.Clamp01((Time.time - lastAttackTime) / attackCoolDown);
 
         private void Awake()
         {
             enemyBase = GetComponent<EnemyBase>();
+            if (meleeAttackCollider != null) originalColliderScale = meleeAttackCollider.transform.localScale;
         }
 
         public bool IsInAttackRange(Transform target)
@@ -107,6 +112,15 @@ namespace Nytherion.GamePlay.Combat.Behaviors
             if (!canAttack) return false;
 
             lastAttackTime = Time.time;
+            if (enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.MeleeTree))
+            {
+                slowedAnimator = GetComponent<EnemyAIController>()?.animator;
+                if (slowedAnimator != null)
+                {
+                    originalAnimatorSpeed = slowedAnimator.speed;
+                    slowedAnimator.speed *= 0.8f;
+                }
+            }
             //ApplyDamage(target);
 
 
@@ -139,7 +153,7 @@ namespace Nytherion.GamePlay.Combat.Behaviors
             float dmg = fallbackDamage;
             if (enemyBase != null && enemyBase.enemyData != null)
             {
-                dmg = enemyBase.enemyData.damageAmount;
+                dmg = enemyBase.AttackDamage;
             }
 
             StatusEffectManager effectManager = GetComponent<StatusEffectManager>();
@@ -153,15 +167,38 @@ namespace Nytherion.GamePlay.Combat.Behaviors
 
         public void ActivateCollider()
         {
+            RestoreAttackSpeed();
             if(meleeAttackCollider==null) return;
-            meleeAttackCollider.Initialize(GetDamageValue());
+            bool wideAttack = enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.MeleeTree);
+            meleeAttackCollider.transform.localScale = originalColliderScale *
+                (wideAttack ? Mathf.Max(1f, enemyBase.EliteSettings.rangeMultiplier) : 1f);
+            float knockback = enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.Police)
+                ? Mathf.Max(1f, enemyBase.EliteSettings.knockbackMultiplier) : 1f;
+            meleeAttackCollider.Initialize(GetDamageValue(), knockback);
             meleeAttackCollider.gameObject.SetActive(true);
         }
 
         public void DeactivateCollider()
         {
+            RestoreAttackSpeed();
             if(meleeAttackCollider==null) return;
             meleeAttackCollider.gameObject.SetActive(false);
+            meleeAttackCollider.transform.localScale = originalColliderScale;
+        }
+
+        public bool TryFollowUp(Transform target)
+        {
+            if (!IsInAttackRange(target)) return false;
+            DeactivateCollider();
+            lastAttackTime = Time.time;
+            return true;
+        }
+
+        private void RestoreAttackSpeed()
+        {
+            if (slowedAnimator == null) return;
+            slowedAnimator.speed = originalAnimatorSpeed;
+            slowedAnimator = null;
         }
 
         public void ResetForReuse()

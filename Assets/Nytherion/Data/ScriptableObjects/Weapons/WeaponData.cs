@@ -12,6 +12,22 @@ using UnityEngine.Serialization;
 
 namespace Nytherion.Data.ScriptableObjects.Weapons
 {
+    [System.Serializable]
+    public struct WeaponTierVisual
+    {
+        public Rarity rarity;
+        public Sprite weaponSprite;
+        public Sprite icon;
+    }
+
+    public enum StaffMotionType
+    {
+        Recoil = 0,
+        HeavyRecoil = 1,
+        Float = 2,
+        Shock = 3
+    }
+
     [CreateAssetMenu(fileName = "NewWeaponData", menuName = "Data/Item/Weapon")]
 
     
@@ -42,15 +58,33 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public float range;
         public float cooldown;
         public WeaponType weaponType;
+        [Tooltip("이 무기가 등장할 수 있는 최소 등급입니다. 기본값(Common)은 기존 동작과 같습니다.")]
+        public Rarity minimumRarity = Rarity.Common;
+
+        [Tooltip("제외된 무기는 상점, 가챠, 장착, 디버그 지급 및 저장 데이터 복원에서 제외합니다.")]
+        public bool isDisabled;
 
         /// <summary>
-        /// 근거리 무기 구현이 다시 활성화될 때까지 런타임 등장 후보에서 제외합니다.
+        /// 제외된 무기와 근거리 무기 구현이 다시 활성화될 때까지 런타임 등장 후보에서 제외합니다.
         /// 에셋과 저장 ID는 유지해 기존 참조가 손상되지 않도록 합니다.
         /// </summary>
-        public bool IsRuntimeAvailable => weaponType != WeaponType.Melee;
+        public bool IsRuntimeAvailable => !isDisabled && weaponType != WeaponType.Melee;
+
+        /// <summary>지정 등급이 이 무기의 최소 등장 등급 이상인지 여부를 반환합니다.</summary>
+        public bool SupportsRarity(Rarity targetRarity) => targetRarity >= minimumRarity;
+
+        /// <summary>지정 등급을 이 무기의 최소 등장 등급 이상으로 보정합니다.</summary>
+        public Rarity ClampRarity(Rarity targetRarity) =>
+            targetRarity < minimumRarity ? minimumRarity : targetRarity;
 
         [Header("Visual Settings")]
         public Sprite weaponSprite;
+        [Tooltip("등급별 무기 이미지입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 이미지를 사용합니다.")]
+        public Sprite[] rarityWeaponSprites;
+        [Tooltip("등급별 아이콘입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 아이콘을 사용합니다.")]
+        public Sprite[] rarityIcons;
+        [Tooltip("등급별 무기 스프라이트와 아이콘입니다. 해당 등급 항목이 있으면 등급 적용 시 외형과 아이콘을 교체합니다.")]
+        public WeaponTierVisual[] tierVisuals;
         public Vector3 firePointOffset;
         [Tooltip("무기 이미지의 자체 회전 오프셋 (기본 이미지가 45도 상단을 향하면 -45)")]
         public float spriteRotationOffset = 0f;
@@ -67,6 +101,17 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Header("Staff Recoil Settings")]
         [Tooltip("발사 시 Frenzy와 동일한 무기 반동을 적용합니다.")]
         public bool useStaffRecoil;
+
+        [Tooltip("지팡이 발사 모션 종류입니다. useStaffRecoil이 켜져 있을 때만 적용됩니다.")]
+        public StaffMotionType staffMotionType = StaffMotionType.Recoil;
+
+        [Min(0f)]
+        [Tooltip("새 모션(HeavyRecoil, Float, Shock)의 이동·회전량 배율입니다.")]
+        public float staffMotionStrength = 1f;
+
+        [Min(0f)]
+        [Tooltip("새 모션의 지속 시간(초)입니다. 0이면 모션별 기본 시간을 사용합니다.")]
+        public float staffMotionDuration = 0f;
 
         [Tooltip("무기 자체에 부착할 이펙트 프리팹 (예: 스태프의 파티클 시스템 등)")]
         public GameObject weaponEffectPrefab;
@@ -86,6 +131,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Header("발사 효과음")]
         [Tooltip("실제 발사 시 재생할 짧은 2D 효과음입니다.")]
         public AudioClip fireSound;
+        [Tooltip("다중 발사 효과음 후보입니다. 2개 이상 지정하면 직전 재생 음을 제외하고 무작위로 선택합니다. 비어 있으면 fireSound를 사용합니다.")]
+        public AudioClip[] fireSoundVariants;
         [Range(0f, 1f), Tooltip("사용자 효과음 볼륨에 곱할 무기별 음량입니다.")]
         public float fireSoundVolume = 0.65f;
 
@@ -99,6 +146,12 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public GameObject chargedProjectilePrefab;
         [Tooltip("발사된 투사체마다 순환할 애니메이터입니다. 비어 있으면 프리팹의 애니메이션을 사용합니다.")]
         public RuntimeAnimatorController[] projectileAnimationVariants;
+        [Tooltip("등급별 순환 투사체 외형입니다. Common부터 Legendary 순서로 등급마다 projectileAnimationVariants 길이만큼 평탄 배치하며, 비어 있으면 기본 순환 외형을 사용합니다.")]
+        public RuntimeAnimatorController[] rarityProjectileAnimationVariants;
+        [Tooltip("등급별 일반 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
+        public RuntimeAnimatorController[] rarityProjectileAnimators;
+        [Tooltip("등급별 차징 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
+        public RuntimeAnimatorController[] rarityChargedProjectileAnimators;
         [Tooltip("투사체 이미지와 같은 순서로 연결할 시작 이펙트입니다. 원형 발사 시 이펙트를 한 번 재생한 뒤 대응하는 탄을 발사합니다.")]
         public GameObject[] projectileStartEffectVariants;
         public float projectileSpeed = 10f;
@@ -155,6 +208,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [System.NonSerialized] private float originalDamage;
         [System.NonSerialized] private float originalCooldown;
         [System.NonSerialized] private int originalBaseValue;
+        [System.NonSerialized] private Sprite originalWeaponSprite;
+        [System.NonSerialized] private Sprite originalIcon;
         [System.NonSerialized] private bool isStatsCached = false;
 
         protected override void OnEnable()
@@ -169,11 +224,70 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             originalDamage = damage;
             originalCooldown = cooldown;
             originalBaseValue = baseValue;
+            originalWeaponSprite = weaponSprite;
+            originalIcon = icon;
             isStatsCached = true;
+        }
+
+        public bool TryGetTierVisual(Rarity targetRarity, out WeaponTierVisual visual)
+        {
+            if (tierVisuals != null)
+            {
+                for (int i = 0; i < tierVisuals.Length; i++)
+                {
+                    if (tierVisuals[i].rarity == targetRarity)
+                    {
+                        visual = tierVisuals[i];
+                        return true;
+                    }
+                }
+            }
+
+            visual = default;
+            return false;
+        }
+
+        /// <summary>현재 등급의 투사체 외형을 반환합니다. 지정하지 않은 무기나 등급은 null입니다.</summary>
+        public RuntimeAnimatorController GetRarityProjectileAnimator(bool charged)
+        {
+            RuntimeAnimatorController[] animators = charged ? rarityChargedProjectileAnimators : rarityProjectileAnimators;
+            int index = (int)rarity;
+            return animators != null && index >= 0 && index < animators.Length ? animators[index] : null;
+        }
+
+        /// <summary>현재 등급의 투사체 피격 이펙트를 반환합니다. 지정하지 않은 무기나 등급은 null입니다.</summary>
+        public virtual GameObject GetRarityProjectileHitEffect() => null;
+
+        /// <summary>현재 등급과 순환 인덱스에 맞는 투사체 애니메이터를 반환합니다. 등급별 항목이 없거나 null이면 기본 순환 외형으로 대체합니다.</summary>
+        public RuntimeAnimatorController GetProjectileAnimationVariant(int index)
+        {
+            if (projectileAnimationVariants == null || projectileAnimationVariants.Length == 0 || index < 0)
+            {
+                return null;
+            }
+
+            int variantCount = projectileAnimationVariants.Length;
+            int colorIndex = index % variantCount;
+            if (rarityProjectileAnimationVariants != null && rarityProjectileAnimationVariants.Length > 0)
+            {
+                int rarityIndex = (int)rarity;
+                if (rarityIndex >= 0)
+                {
+                    int flatIndex = rarityIndex * variantCount + colorIndex;
+                    if (flatIndex >= 0 && flatIndex < rarityProjectileAnimationVariants.Length &&
+                        rarityProjectileAnimationVariants[flatIndex] != null)
+                    {
+                        return rarityProjectileAnimationVariants[flatIndex];
+                    }
+                }
+            }
+
+            return projectileAnimationVariants[colorIndex];
         }
 
         public override void ApplyRarityStats(Rarity targetRarity)
         {
+            targetRarity = ClampRarity(targetRarity);
             base.ApplyRarityStats(targetRarity);
             CacheOriginalStats();
 
@@ -220,8 +334,27 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             damage = originalDamage * damageMultiplier;
             cooldown = originalCooldown * cooldownMultiplier;
 
+            Sprite resolvedWeaponSprite = GetRaritySprite(rarityWeaponSprites, targetRarity, originalWeaponSprite);
+            Sprite resolvedIcon = GetRaritySprite(rarityIcons, targetRarity, originalIcon);
+            if (TryGetTierVisual(targetRarity, out WeaponTierVisual tierVisual))
+            {
+                if (tierVisual.weaponSprite != null) resolvedWeaponSprite = tierVisual.weaponSprite;
+                if (tierVisual.icon != null) resolvedIcon = tierVisual.icon;
+            }
+
+            weaponSprite = resolvedWeaponSprite;
+            icon = resolvedIcon;
+
             int rawPrice = UnityEngine.Random.Range(minPrice, maxPrice + 1);
             baseValue = Mathf.RoundToInt(rawPrice / 10f) * 10;
+        }
+
+        private static Sprite GetRaritySprite(Sprite[] sprites, Rarity targetRarity, Sprite fallback)
+        {
+            int index = (int)targetRarity;
+            return sprites != null && index >= 0 && index < sprites.Length && sprites[index] != null
+                ? sprites[index]
+                : fallback;
         }
 
 #if UNITY_EDITOR

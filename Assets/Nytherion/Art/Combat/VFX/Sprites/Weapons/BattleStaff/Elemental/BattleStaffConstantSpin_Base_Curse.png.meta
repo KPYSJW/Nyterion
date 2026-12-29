@@ -1,0 +1,642 @@
+fileFormatVersion: 2
+guid: d07c8df3d8fa0d306b9de419bfcce3f3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 129
+        height: 109
+      alignment: 9
+      pivot: {x: 0.503876, y: 0.449541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ee5f7d780b77ed40800000000000000
+      internalID: 263415044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 6
+        width: 123
+        height: 107
+      alignment: 9
+      pivot: {x: 0.512195, y: 0.420561}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf07d28ec7027900800000000000000
+      internalID: 98002918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_2
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 121
+        width: 125
+        height: 110
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.418182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19a749e639afaf270800000000000000
+      internalID: 210010605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_3
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 117
+        width: 115
+        height: 114
+      alignment: 9
+      pivot: {x: 0.460870, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4bbedc2092158060800000000000000
+      internalID: 137454569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_4
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 237
+        width: 120
+        height: 119
+      alignment: 9
+      pivot: {x: 0.483333, y: 0.445378}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40930940b7f63be40800000000000000
+      internalID: 254069483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_5
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 360
+        width: 126
+        height: 124
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.459677}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 793aceb4a3d66b740800000000000000
+      internalID: 103423215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 485
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eb9fca0b6f7ccf80800000000000000
+      internalID: 15167112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_7
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 616
+        width: 127
+        height: 131
+      alignment: 9
+      pivot: {x: 0.488189, y: 0.480916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06dd39fada1ff4be0800000000000000
+      internalID: 85024920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_8
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 360
+        width: 130
+        height: 124
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.524194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eadd12bea862eea0800000000000000
+      internalID: 193045811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_9
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 485
+        width: 130
+        height: 128
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01203f3c71e43120800000000000000
+      internalID: 55909621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_10
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 485
+        width: 110
+        height: 128
+      alignment: 9
+      pivot: {x: 0.536364, y: 0.492188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f2ac8a388765f80800000000000000
+      internalID: 156225690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_11
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 358
+        width: 113
+        height: 126
+      alignment: 9
+      pivot: {x: 0.539823, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d1e80b0d8963d70800000000000000
+      internalID: 25706076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_12
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 485
+        width: 114
+        height: 128
+      alignment: 9
+      pivot: {x: 0.535088, y: 0.492188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6adf42951ba489720800000000000000
+      internalID: 213847174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_13
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 614
+        width: 116
+        height: 133
+      alignment: 9
+      pivot: {x: 0.543103, y: 0.496241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0db8199cf05656c0800000000000000
+      internalID: 26259154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_14
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 617
+        width: 118
+        height: 130
+      alignment: 9
+      pivot: {x: 0.542373, y: 0.530769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34868d3bce17e5da0800000000000000
+      internalID: 227473671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_15
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 618
+        width: 119
+        height: 129
+      alignment: 9
+      pivot: {x: 0.529412, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7438402c48a133c80800000000000000
+      internalID: 147460729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 232
+        width: 122
+        height: 124
+      alignment: 9
+      pivot: {x: 0.532787, y: 0.548387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2a73b1c8ddff340800000000000000
+      internalID: 2504361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 357
+        width: 121
+        height: 127
+      alignment: 9
+      pivot: {x: 0.553719, y: 0.543307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a224ea6a1e010f750800000000000000
+      internalID: 259560468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_18
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 235
+        width: 124
+        height: 121
+      alignment: 9
+      pivot: {x: 0.548387, y: 0.504132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 098280815b6603ce0800000000000000
+      internalID: 60307194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_19
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 238
+        width: 127
+        height: 118
+      alignment: 9
+      pivot: {x: 0.543307, y: 0.483051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c01f3b998d4904c50800000000000000
+      internalID: 111189556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_20
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 115
+        width: 130
+        height: 116
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeabd66aa4d1bfcf0800000000000000
+      internalID: 57688682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_21
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 114
+        width: 132
+        height: 117
+      alignment: 9
+      pivot: {x: 0.537879, y: 0.495726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 762106fea18edd060800000000000000
+      internalID: 85885367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_22
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 5
+        width: 120
+        height: 108
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.453704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54fe9eee82af81a0800000000000000
+      internalID: 135229954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffConstantSpin_Base_Curse_23
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 7
+        width: 124
+        height: 106
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.462264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a40d34388235eec0800000000000000
+      internalID: 59736827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffConstantSpin_Base_Curse_0: 263415044
+      BattleStaffConstantSpin_Base_Curse_1: 98002918
+      BattleStaffConstantSpin_Base_Curse_2: 210010605
+      BattleStaffConstantSpin_Base_Curse_3: 137454569
+      BattleStaffConstantSpin_Base_Curse_4: 254069483
+      BattleStaffConstantSpin_Base_Curse_5: 103423215
+      BattleStaffConstantSpin_Base_Curse_6: 15167112
+      BattleStaffConstantSpin_Base_Curse_7: 85024920
+      BattleStaffConstantSpin_Base_Curse_8: 193045811
+      BattleStaffConstantSpin_Base_Curse_9: 55909621
+      BattleStaffConstantSpin_Base_Curse_10: 156225690
+      BattleStaffConstantSpin_Base_Curse_11: 25706076
+      BattleStaffConstantSpin_Base_Curse_12: 213847174
+      BattleStaffConstantSpin_Base_Curse_13: 26259154
+      BattleStaffConstantSpin_Base_Curse_14: 227473671
+      BattleStaffConstantSpin_Base_Curse_15: 147460729
+      BattleStaffConstantSpin_Base_Curse_16: 2504361
+      BattleStaffConstantSpin_Base_Curse_17: 259560468
+      BattleStaffConstantSpin_Base_Curse_18: 60307194
+      BattleStaffConstantSpin_Base_Curse_19: 111189556
+      BattleStaffConstantSpin_Base_Curse_20: 57688682
+      BattleStaffConstantSpin_Base_Curse_21: 85885367
+      BattleStaffConstantSpin_Base_Curse_22: 135229954
+      BattleStaffConstantSpin_Base_Curse_23: 59736827
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

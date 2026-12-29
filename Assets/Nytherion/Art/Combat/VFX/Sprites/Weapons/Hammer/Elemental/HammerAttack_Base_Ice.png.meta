@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 1b3b0bab6ac96eb7c62a1a81da9c161e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 206
+        width: 72
+        height: 95
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.452632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7b27f7fbb94cc550800000000000000
+      internalID: 63782899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 325
+        width: 56
+        height: 102
+      alignment: 9
+      pivot: {x: -0.125000, y: 0.568627}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d24844b6b4e33b490800000000000000
+      internalID: 252397149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 207
+        width: 53
+        height: 94
+      alignment: 9
+      pivot: {x: -0.113208, y: 0.563830}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db58e5ee5129f4f0800000000000000
+      internalID: 178049209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 206
+        width: 48
+        height: 95
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.536842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffad0ab9392503490800000000000000
+      internalID: 22386906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 205
+        width: 48
+        height: 96
+      alignment: 9
+      pivot: {x: -0.270833, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 949574e2585a3d550800000000000000
+      internalID: 48214871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 204
+        width: 28
+        height: 97
+      alignment: 9
+      pivot: {x: -1.071429, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494a233b8db65f810800000000000000
+      internalID: 229873190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 11
+        width: 20
+        height: 22
+      alignment: 9
+      pivot: {x: -1.600000, y: 1.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44bbeb89cd9854e50800000000000000
+      internalID: 30202637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 200
+        width: 70
+        height: 101
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.524752}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80b79b89435a15c80800000000000000
+      internalID: 117604955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 318
+        width: 58
+        height: 109
+      alignment: 9
+      pivot: {x: -0.051724, y: 0.477064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cd212cb3880f7a30800000000000000
+      internalID: 243578813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_2
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 203
+        width: 55
+        height: 98
+      alignment: 9
+      pivot: {x: -0.109091, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65d8a4ef982063150800000000000000
+      internalID: 217738403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 200
+        width: 54
+        height: 101
+      alignment: 9
+      pivot: {x: -0.092593, y: 0.425743}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37396ee488fc897a0800000000000000
+      internalID: 4465858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_4
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 325
+        width: 53
+        height: 102
+      alignment: 9
+      pivot: {x: -0.075472, y: 0.431373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9f56f6bae1a6ed0800000000000000
+      internalID: 81235016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_5
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 64
+        width: 55
+        height: 41
+      alignment: 9
+      pivot: {x: -0.054545, y: -0.170732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a41855c68653a8fc0800000000000000
+      internalID: 220496747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Back_6
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 13
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: -1.360000, y: -0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083c6e4052d802250800000000000000
+      internalID: 117558811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 34
+        width: 94
+        height: 71
+      alignment: 9
+      pivot: {x: 0.319149, y: 0.183099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c3296e9e87869c0800000000000000
+      internalID: 90909575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 34
+        width: 110
+        height: 71
+      alignment: 9
+      pivot: {x: 0.209091, y: 0.183099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 067496d4e0dca8600800000000000000
+      internalID: 73155270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 125
+        width: 112
+        height: 74
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fc0063e607827d30800000000000000
+      internalID: 99550143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 124
+        width: 119
+        height: 75
+      alignment: 9
+      pivot: {x: 0.210084, y: 0.173333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b6ba6efff8fd2720800000000000000
+      internalID: 110507056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 123
+        width: 111
+        height: 76
+      alignment: 9
+      pivot: {x: 0.099099, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8adfe648813387a30800000000000000
+      internalID: 228440089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 60
+        width: 104
+        height: 45
+      alignment: 9
+      pivot: {x: 0.057692, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419cbb792607d1ae0800000000000000
+      internalID: 262021418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 107
+        height: 29
+      alignment: 9
+      pivot: {x: 0.056075, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4016f2bdb06dd5b80800000000000000
+      internalID: 32549423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 6
+        width: 103
+        height: 27
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a3ac79b87c62d90800000000000000
+      internalID: 61019692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 22
+        width: 97
+        height: 11
+      alignment: 9
+      pivot: {x: -0.072165, y: 0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59c9608992bcb1e30800000000000000
+      internalID: 150447116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 201
+        width: 54
+        height: 100
+      alignment: 9
+      pivot: {x: -0.222222, y: 0.570000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff64b78d623d445d0800000000000000
+      internalID: 123077856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 302
+        width: 68
+        height: 125
+      alignment: 9
+      pivot: {x: 0.058824, y: 0.448000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aea71f05f7f47390800000000000000
+      internalID: 226335494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 308
+        width: 83
+        height: 119
+      alignment: 9
+      pivot: {x: 0.192771, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde4bf10a9e6d2690800000000000000
+      internalID: 67303966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 309
+        width: 84
+        height: 118
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 960202559b27d3860800000000000000
+      internalID: 99918649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 306
+        width: 93
+        height: 121
+      alignment: 9
+      pivot: {x: 0.247312, y: 0.446281}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 302d616324d840f90800000000000000
+      internalID: 19377487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 106
+        width: 94
+        height: 93
+      alignment: 9
+      pivot: {x: 0.276596, y: 0.290323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a15d7cef90acffbf0800000000000000
+      internalID: 251653972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 118
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: -0.120690, y: 0.160494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8cf84b3810ff3740800000000000000
+      internalID: 84391370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Base_Ice_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 51
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: -0.250000, y: -0.277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f28efbfbecbd7b670800000000000000
+      internalID: 223248317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 157492ca6a238fdb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Base_Ice_Swing_0: 63782899
+      HammerAttack_Base_Ice_Swing_1: 252397149
+      HammerAttack_Base_Ice_Swing_2: 178049209
+      HammerAttack_Base_Ice_Swing_3: 22386906
+      HammerAttack_Base_Ice_Swing_4: 48214871
+      HammerAttack_Base_Ice_Swing_5: 229873190
+      HammerAttack_Base_Ice_Swing_6: 30202637
+      HammerAttack_Base_Ice_Back_0: 117604955
+      HammerAttack_Base_Ice_Back_1: 243578813
+      HammerAttack_Base_Ice_Back_2: 217738403
+      HammerAttack_Base_Ice_Back_3: 4465858
+      HammerAttack_Base_Ice_Back_4: 81235016
+      HammerAttack_Base_Ice_Back_5: 220496747
+      HammerAttack_Base_Ice_Back_6: 117558811
+      HammerAttack_Base_Ice_Slam_0: 90909575
+      HammerAttack_Base_Ice_Slam_1: 73155270
+      HammerAttack_Base_Ice_Slam_2: 99550143
+      HammerAttack_Base_Ice_Slam_3: 110507056
+      HammerAttack_Base_Ice_Slam_4: 228440089
+      HammerAttack_Base_Ice_Slam_5: 262021418
+      HammerAttack_Base_Ice_Slam_6: 32549423
+      HammerAttack_Base_Ice_Slam_7: 61019692
+      HammerAttack_Base_Ice_Slam_8: 150447116
+      HammerAttack_Base_Ice_Upper_0: 123077856
+      HammerAttack_Base_Ice_Upper_1: 226335494
+      HammerAttack_Base_Ice_Upper_2: 67303966
+      HammerAttack_Base_Ice_Upper_3: 99918649
+      HammerAttack_Base_Ice_Upper_4: 19377487
+      HammerAttack_Base_Ice_Upper_5: 251653972
+      HammerAttack_Base_Ice_Upper_6: 84391370
+      HammerAttack_Base_Ice_Upper_7: 223248317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

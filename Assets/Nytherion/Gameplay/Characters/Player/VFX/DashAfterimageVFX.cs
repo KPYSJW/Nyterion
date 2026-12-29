@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Nytherion.GamePlay.Combat;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Characters.Player
@@ -19,11 +20,24 @@ namespace Nytherion.GamePlay.Characters.Player
         [Tooltip("해제하면 기존 흰색 잔상으로 재생합니다.")]
         [SerializeField] private bool useSpriteSheet = true;
         [SerializeField] private Sprite[] dashFrames;
+        [SerializeField] private Sprite[] dashUpFrames;
+        [SerializeField] private Sprite[] dashDownFrames;
         [SerializeField] private Material spriteSheetMaterial;
         [Tooltip("이펙트 재생 속도입니다. 0.5는 기존의 절반 속도이며 대쉬 이동에는 영향을 주지 않습니다.")]
         [SerializeField, Range(0.1f, 2f)] private float sheetPlaybackSpeed = 0.5f;
 
+        [Header("상자 캐릭터용 대쉬 시트")]
+        [Tooltip("PlayerEightDirectionSprite의 상자 캐릭터가 켜져 있을 때 위의 시트 대신 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashFrames;
+        [SerializeField] private Sprite[] boxDashUpFrames;
+        [SerializeField] private Sprite[] boxDashDownFrames;
+        [Tooltip("6방향일 때 위 대쉬에 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashUpDiagonalFrames;
+        [Tooltip("6방향일 때 아래 대쉬에 사용합니다.")]
+        [SerializeField] private Sprite[] boxDashDownDiagonalFrames;
+
         private SpriteRenderer sheetRenderer;
+        private Sprite[] activeSheetFrames;
         private Vector3 sheetPosition;
         private Quaternion sheetRotation;
         private Vector3 sheetScale;
@@ -42,6 +56,14 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Play(Vector2 direction, float distance, float duration)
         {
             isPlaying = false;
+            if (TryGetActiveValkyrie(out ValkyrieWeapon valkyrie))
+            {
+                sheetPlaying = false;
+                if (sheetRenderer != null) sheetRenderer.gameObject.SetActive(false);
+                valkyrie.PlayMountedDashEffect(direction, distance, duration);
+                return;
+            }
+
             if (!TryCacheSourceRenderer()) return;
             if (useSpriteSheet && dashFrames != null && dashFrames.Length > 0 && spriteSheetMaterial != null)
             {
@@ -62,6 +84,23 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Stop()
         {
             isPlaying = false;
+            if (TryGetActiveValkyrie(out ValkyrieWeapon valkyrie))
+            {
+                valkyrie.StopMountedDashSpawning();
+            }
+        }
+
+        private bool TryGetActiveValkyrie(out ValkyrieWeapon valkyrie)
+        {
+            valkyrie = null;
+            if (TryGetComponent(out PlayerCombat combat) &&
+                combat.currentWeapon is ValkyrieWeapon drone &&
+                drone != null && drone.isActiveAndEnabled)
+            {
+                valkyrie = drone;
+                return true;
+            }
+            return false;
         }
 
         private void Update()
@@ -105,34 +144,84 @@ namespace Nytherion.GamePlay.Characters.Player
             }
 
             // 4열×2행의 8프레임을 재생 속도에 맞춰 한 번 재생합니다.
-            // 기존 시트의 출발점과 이동 폭을 유지해 진행 방향으로 펼칩니다.
+            // 수직 이동 비중이 크면 상/하 전용 시트를, 수평 이동 비중이 크면 좌/우 시트를 사용합니다.
+            Vector2 dashDirection = direction.sqrMagnitude > 0.0001f
+                ? direction.normalized
+                : (sourceRenderer.flipX ? Vector2.left : Vector2.right);
+            float angleDeg = Mathf.Atan2(dashDirection.y, dashDirection.x) * Mathf.Rad2Deg;
+            float thicknessScale = Mathf.Max(0.01f, sourceRenderer.bounds.size.y) * 32f / 34f;
+            float travelScale = Mathf.Max(0.01f, distance) * 32f / 82f;
+
+            bool useBoxSheets = TryGetComponent(out PlayerEightDirectionSprite eightDirectionSprite) &&
+                eightDirectionSprite.IsActive && boxDashFrames != null && boxDashFrames.Length > 0;
+            Sprite[] sideFrames = useBoxSheets ? boxDashFrames : dashFrames;
+            Sprite[] upFrames = useBoxSheets ? boxDashUpFrames : dashUpFrames;
+            Sprite[] downFrames = useBoxSheets ? boxDashDownFrames : dashDownFrames;
+            if (useBoxSheets && eightDirectionSprite.UsesSixDirections)
+            {
+                if (boxDashUpDiagonalFrames != null && boxDashUpDiagonalFrames.Length > 0)
+                    upFrames = boxDashUpDiagonalFrames;
+                if (boxDashDownDiagonalFrames != null && boxDashDownDiagonalFrames.Length > 0)
+                    downFrames = boxDashDownDiagonalFrames;
+            }
+
+            bool isVertical = Mathf.Abs(dashDirection.y) > Mathf.Abs(dashDirection.x);
+            bool useUpSheet = isVertical && dashDirection.y > 0f && upFrames != null && upFrames.Length > 0;
+            bool useDownSheet = isVertical && dashDirection.y < 0f && downFrames != null && downFrames.Length > 0;
+
             sheetPosition = sourceRenderer.bounds.center;
-            sheetRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-            sheetScale = new Vector3(Mathf.Max(0.01f, distance) * 32f / 82f,
-                Mathf.Max(0.01f, sourceRenderer.bounds.size.y) * 32f / 34f, 1f);
+
+            if (useUpSheet)
+            {
+                activeSheetFrames = upFrames;
+                sheetRotation = Quaternion.Euler(0f, 0f, angleDeg - 90f);
+                sheetScale = new Vector3(thicknessScale, travelScale, 1f);
+                sheetRenderer.flipX = sourceRenderer.flipX;
+                sheetRenderer.flipY = false;
+            }
+            else if (useDownSheet)
+            {
+                activeSheetFrames = downFrames;
+                sheetRotation = Quaternion.Euler(0f, 0f, angleDeg + 90f);
+                sheetScale = new Vector3(thicknessScale, travelScale, 1f);
+                sheetRenderer.flipX = sourceRenderer.flipX;
+                sheetRenderer.flipY = false;
+            }
+            else
+            {
+                // 왼쪽 진행 시 180도 회전으로 캐릭터 윤곽이 상하 반전되므로 flipY로 보정합니다.
+                activeSheetFrames = sideFrames;
+                sheetRotation = Quaternion.Euler(0f, 0f, angleDeg);
+                sheetScale = new Vector3(travelScale, thicknessScale, 1f);
+                sheetRenderer.flipX = false;
+                sheetRenderer.flipY = Mathf.Abs(dashDirection.x) > 0.001f
+                    ? dashDirection.x < 0f
+                    : sourceRenderer.flipX;
+            }
+
             sheetFrameDuration = Mathf.Max(0.01f,
-                duration / dashFrames.Length / Mathf.Max(0.1f, sheetPlaybackSpeed));
+                duration / activeSheetFrames.Length / Mathf.Max(0.1f, sheetPlaybackSpeed));
             sheetElapsed = 0f;
             sheetPlaying = true;
             sheetRenderer.sortingLayerID = sourceRenderer.sortingLayerID;
             sheetRenderer.sortingOrder = sourceRenderer.sortingOrder + 1;
-            sheetRenderer.sprite = dashFrames[0];
+            sheetRenderer.sprite = activeSheetFrames[0];
             sheetRenderer.gameObject.SetActive(true);
             ApplySheetPose();
         }
 
         private void UpdateSpriteSheet()
         {
-            if (!sheetPlaying) return;
+            if (!sheetPlaying || activeSheetFrames == null || activeSheetFrames.Length == 0) return;
             sheetElapsed += Time.deltaTime;
             int frame = Mathf.FloorToInt(sheetElapsed / sheetFrameDuration);
-            if (frame >= dashFrames.Length)
+            if (frame >= activeSheetFrames.Length)
             {
                 sheetPlaying = false;
                 sheetRenderer.gameObject.SetActive(false);
                 return;
             }
-            sheetRenderer.sprite = dashFrames[frame];
+            sheetRenderer.sprite = activeSheetFrames[frame];
         }
 
         private void ApplySheetPose()

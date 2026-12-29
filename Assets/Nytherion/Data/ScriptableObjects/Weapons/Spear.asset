@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: Spear
+  m_EditorClassIdentifier: 
+  uniqueID: b7076987-5b9c-f13a-b5fd-445a0f90141d
+  itemName_KR: "\uCC3D"
+  itemName_EN: Spear
+  icon: {fileID: 21300000, guid: 1ee72312c01522f2ddc5d4a4d8cf6d86, type: 3}
+  description_KR: "\uD718\uB450\uB978 \uB4A4 \uC810\uC810 \uAC15\uD574\uC9C0\uB294 \uCC0C\uB974\uAE30\uB85C \uC774\uC5B4\uC9C0\uB294 \uCC3D\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uBA40\uB9AC \uAFF0\uB6AB\uC2B5\uB2C8\uB2E4."
+  description_EN: Sweeps, then thrusts harder with each hit. Attack while dashing to pierce far ahead.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1.7
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 12
+  range: 3.9
+  cooldown: 0.52
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
+    icon: {fileID: 21300000, guid: 1ee72312c01522f2ddc5d4a4d8cf6d86, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 1b7926aaca31035066aadf46ca47e82e, type: 3}
+    icon: {fileID: 21300000, guid: 32c5bbe1ddca9e4bd4e4228392256d7d, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 2a269bafaa6c673778f4d4d01940dd65, type: 3}
+    icon: {fileID: 21300000, guid: 8c5726b230f4612b294dfc7565652406, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: c8f47c155306f0e4d50c78715b3baa2b, type: 3}
+    icon: {fileID: 21300000, guid: e2ff59f6119e44647d479bd2184abb5d, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: c5bf8e92f479d8c581e06ce16e57b413, type: 3}
+    icon: {fileID: 21300000, guid: 80986228148fa112f9f671961605a2c2, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 0.9
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: d8b7f552ef222c9f9c3eaad95f311dce, type: 3}
+  weaponPrefab: {fileID: -2914722070659980993, guid: 9d630630cad87e0b6295816f9ec102c8, type: 3}
+  isArchivable: 0

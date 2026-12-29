@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: a2596d1da5d5032ce95b506b533d33f8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 82
+        width: 63
+        height: 85
+      alignment: 9
+      pivot: {x: 0.587302, y: 0.564706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36554dca0e4025a80800000000000000
+      internalID: 201274199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 90
+        width: 53
+        height: 77
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.558442}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22329f84069d733b0800000000000000
+      internalID: 52505131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 55
+        height: 77
+      alignment: 9
+      pivot: {x: 0.527273, y: 0.558442}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cfe1d1a7cc171d0800000000000000
+      internalID: 46719684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 87
+        width: 57
+        height: 80
+      alignment: 9
+      pivot: {x: 0.543860, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a09c06665a7d77cb0800000000000000
+      internalID: 200290764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_4
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 88
+        width: 55
+        height: 79
+      alignment: 9
+      pivot: {x: 0.527273, y: 0.531646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b955132f6c5c94f50800000000000000
+      internalID: 111336251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_5
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 6
+        width: 51
+        height: 73
+      alignment: 9
+      pivot: {x: 0.490196, y: 0.479452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff4976c302c029e0800000000000000
+      internalID: 14710496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_6
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 3
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c87c9482265c9530800000000000000
+      internalID: 124226339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_7
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 87
+        width: 49
+        height: 80
+      alignment: 9
+      pivot: {x: 0.469388, y: 0.512500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be67c85871804200800000000000000
+      internalID: 110870133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_8
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 86
+        width: 52
+        height: 81
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.543210}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b47180eb8b000570800000000000000
+      internalID: 119132749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 83
+        width: 56
+        height: 84
+      alignment: 9
+      pivot: {x: 0.535714, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f07fa41fd90dcedb0800000000000000
+      internalID: 149222708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_10
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 192
+        width: 59
+        height: 87
+      alignment: 9
+      pivot: {x: 0.559322, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53906ec201f232b10800000000000000
+      internalID: 66598282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Fly_11
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 80
+        width: 61
+        height: 87
+      alignment: 9
+      pivot: {x: 0.573770, y: 0.540230}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ab70f8c69fbcdc0800000000000000
+      internalID: 200524971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_0
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 88
+        width: 40
+        height: 79
+      alignment: 9
+      pivot: {x: -0.050000, y: 0.506329}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cbfafa0554616740800000000000000
+      internalID: 108718723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_1
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 189
+        width: 52
+        height: 90
+      alignment: 9
+      pivot: {x: 0.076923, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f760c243f13e870800000000000000
+      internalID: 40927929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 181
+        width: 59
+        height: 98
+      alignment: 9
+      pivot: {x: 0.101695, y: 0.520408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1511d62887c501f60800000000000000
+      internalID: 157578163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 175
+        width: 61
+        height: 104
+      alignment: 9
+      pivot: {x: 0.081967, y: 0.528846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f3d513a6f91e60d0800000000000000
+      internalID: 69402560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_4
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 171
+        width: 70
+        height: 108
+      alignment: 9
+      pivot: {x: 0.171429, y: 0.546296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dbcc0a3f49e39210800000000000000
+      internalID: 27339829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 169
+        width: 61
+        height: 110
+      alignment: 9
+      pivot: {x: 0.098361, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf9bceefb451c4940800000000000000
+      internalID: 84627413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 168
+        width: 53
+        height: 111
+      alignment: 9
+      pivot: {x: 0.018868, y: 0.558559}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8eb085e14da8450800000000000000
+      internalID: 106505416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_7
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 175
+        width: 37
+        height: 104
+      alignment: 9
+      pivot: {x: -0.378378, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b20fe9438106a90800000000000000
+      internalID: 74260494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_8
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 12
+        width: 38
+        height: 67
+      alignment: 9
+      pivot: {x: -0.394737, y: 0.626866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81762b9b4eb180d20800000000000000
+      internalID: 253347742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Curse_Vanish_9
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 78
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac2213dc8ea2f4100800000000000000
+      internalID: 230352226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ff79ac79482ee9a90800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordWave_Base_Curse_Fly_0: 201274199
+      GreatSwordWave_Base_Curse_Fly_1: 52505131
+      GreatSwordWave_Base_Curse_Fly_2: 46719684
+      GreatSwordWave_Base_Curse_Fly_3: 200290764
+      GreatSwordWave_Base_Curse_Fly_4: 111336251
+      GreatSwordWave_Base_Curse_Fly_5: 14710496
+      GreatSwordWave_Base_Curse_Fly_6: 124226339
+      GreatSwordWave_Base_Curse_Fly_7: 110870133
+      GreatSwordWave_Base_Curse_Fly_8: 119132749
+      GreatSwordWave_Base_Curse_Fly_9: 149222708
+      GreatSwordWave_Base_Curse_Fly_10: 66598282
+      GreatSwordWave_Base_Curse_Fly_11: 200524971
+      GreatSwordWave_Base_Curse_Vanish_0: 108718723
+      GreatSwordWave_Base_Curse_Vanish_1: 40927929
+      GreatSwordWave_Base_Curse_Vanish_2: 157578163
+      GreatSwordWave_Base_Curse_Vanish_3: 69402560
+      GreatSwordWave_Base_Curse_Vanish_4: 27339829
+      GreatSwordWave_Base_Curse_Vanish_5: 84627413
+      GreatSwordWave_Base_Curse_Vanish_6: 106505416
+      GreatSwordWave_Base_Curse_Vanish_7: 74260494
+      GreatSwordWave_Base_Curse_Vanish_8: 253347742
+      GreatSwordWave_Base_Curse_Vanish_9: 230352226
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

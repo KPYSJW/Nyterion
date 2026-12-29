@@ -1,0 +1,1412 @@
+fileFormatVersion: 2
+guid: 210c5fd5bb5349f08347433845b27ed9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_0
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 139
+        width: 44
+        height: 56
+      alignment: 9
+      pivot: {x: 0.295455, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c10ae1f1d30303760800000000000000
+      internalID: 235039543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_1
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 141
+        width: 47
+        height: 54
+      alignment: 9
+      pivot: {x: 0.319149, y: 0.574074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c338157bdfc7b030800000000000000
+      internalID: 5568528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_2
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 85
+        width: 51
+        height: 50
+      alignment: 9
+      pivot: {x: 0.313725, y: 0.620000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c44d0c1420a292110800000000000000
+      internalID: 251908143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_3
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 84
+        width: 48
+        height: 51
+      alignment: 9
+      pivot: {x: 0.312500, y: 0.607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4db4de58d2546c280800000000000000
+      internalID: 232167661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 50
+        height: 52
+      alignment: 9
+      pivot: {x: 0.220000, y: 0.596154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8a4f8fb45f4d220800000000000000
+      internalID: 116537183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_5
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 88
+        width: 42
+        height: 47
+      alignment: 9
+      pivot: {x: 0.023810, y: 0.659574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72df0992582cdf360800000000000000
+      internalID: 162302875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash1_6
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 24
+        width: 41
+        height: 11
+      alignment: 9
+      pivot: {x: 0.000000, y: 2.090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d228f0e33d006b50800000000000000
+      internalID: 31231963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_0
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 141
+        width: 45
+        height: 54
+      alignment: 9
+      pivot: {x: 0.288889, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f3226a4cdae5bc0800000000000000
+      internalID: 66632809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_1
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 88
+        width: 48
+        height: 47
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.425532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1436bc8c1ce9fd20800000000000000
+      internalID: 263857097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 88
+        width: 52
+        height: 47
+      alignment: 9
+      pivot: {x: 0.346154, y: 0.382979}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1344d7a864b079540800000000000000
+      internalID: 228151581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_3
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 86
+        width: 51
+        height: 49
+      alignment: 9
+      pivot: {x: 0.352941, y: 0.387755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de93fdffe387f4cb0800000000000000
+      internalID: 2883282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 85
+        width: 54
+        height: 50
+      alignment: 9
+      pivot: {x: 0.351852, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd455d08e46749840800000000000000
+      internalID: 201752878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_5
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 85
+        width: 40
+        height: 50
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.420000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3203b1a71d232aa10800000000000000
+      internalID: 264213127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Slash2_6
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 23
+        width: 39
+        height: 12
+      alignment: 9
+      pivot: {x: 0.076923, y: -0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24eb7304485a57440800000000000000
+      internalID: 231396551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 9
+        width: 55
+        height: 26
+      alignment: 9
+      pivot: {x: 0.090909, y: 0.192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad2e79155e9db72e0800000000000000
+      internalID: 92453901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 39
+        width: 59
+        height: 43
+      alignment: 9
+      pivot: {x: 0.135593, y: 0.534884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e60aac517734fc0f0800000000000000
+      internalID: 16044919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 38
+        width: 53
+        height: 44
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 548ab0e86a6f64450800000000000000
+      internalID: 140615673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 36
+        width: 54
+        height: 46
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e91697f9fc9dd50800000000000000
+      internalID: 5503774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 87
+        width: 60
+        height: 48
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bbbd3f924426eb70800000000000000
+      internalID: 54318777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 140
+        width: 56
+        height: 55
+      alignment: 9
+      pivot: {x: 0.035714, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963078a76b09c40a0800000000000000
+      internalID: 63782930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 137
+        width: 53
+        height: 58
+      alignment: 9
+      pivot: {x: -0.018868, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0573f10b11fc690800000000000000
+      internalID: 262291424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 137
+        width: 55
+        height: 58
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9d27737b6288020800000000000000
+      internalID: 48828563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 220
+        width: 42
+        height: 62
+      alignment: 9
+      pivot: {x: -0.309524, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6654bf1ab4d7d550800000000000000
+      internalID: 71426198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 138
+        width: 37
+        height: 57
+      alignment: 9
+      pivot: {x: -0.432432, y: 0.561404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d3a006934219fc60800000000000000
+      internalID: 8648699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 51
+        width: 34
+        height: 31
+      alignment: 9
+      pivot: {x: -0.558824, y: 1.096774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42f68279ad20ebd90800000000000000
+      internalID: 128736963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_0
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 385
+        width: 105
+        height: 102
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8db988bb9b2922c50800000000000000
+      internalID: 199843755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 375
+        width: 113
+        height: 112
+      alignment: 9
+      pivot: {x: 0.530973, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f91bc6c6fd5353c00800000000000000
+      internalID: 5119792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 488
+        width: 115
+        height: 120
+      alignment: 9
+      pivot: {x: 0.547826, y: 0.475000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4da9afd87c9946ce0800000000000000
+      internalID: 187905328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_3
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 621
+        width: 119
+        height: 126
+      alignment: 9
+      pivot: {x: 0.563025, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f11ffb70d3f090450800000000000000
+      internalID: 38280600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_4
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 618
+        width: 123
+        height: 129
+      alignment: 9
+      pivot: {x: 0.560976, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7c4e15b00c260480800000000000000
+      internalID: 264019325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_5
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 612
+        width: 126
+        height: 135
+      alignment: 9
+      pivot: {x: 0.563492, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ff4ae0369642410800000000000000
+      internalID: 210170780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 609
+        width: 116
+        height: 138
+      alignment: 9
+      pivot: {x: 0.508621, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488a2a8d1aff3b230800000000000000
+      internalID: 243851186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_7
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 490
+        width: 121
+        height: 118
+      alignment: 9
+      pivot: {x: 0.504132, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98fb8a251315d1450800000000000000
+      internalID: 219377960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_8
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 375
+        width: 125
+        height: 112
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5bbdf0d41097800800000000000000
+      internalID: 184896885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_9
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 492
+        width: 128
+        height: 116
+      alignment: 9
+      pivot: {x: 0.507812, y: 0.439655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e82e156fd2b250010800000000000000
+      internalID: 121766456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Whirl_10
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 488
+        width: 118
+        height: 120
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.441667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd36bf67ec5336860800000000000000
+      internalID: 22843851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 196
+        width: 81
+        height: 86
+      alignment: 9
+      pivot: {x: 0.296296, y: 0.488372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a3196fae3179d780800000000000000
+      internalID: 9329795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 285
+        width: 88
+        height: 89
+      alignment: 9
+      pivot: {x: 0.204545, y: 0.494382}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0afbd596cd4050740800000000000000
+      internalID: 266827564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 283
+        width: 106
+        height: 91
+      alignment: 9
+      pivot: {x: 0.264151, y: 0.505495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25cf17c6a94a9ea80800000000000000
+      internalID: 64062505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 284
+        width: 103
+        height: 90
+      alignment: 9
+      pivot: {x: 0.242718, y: 0.522222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 913aa125d3b6a4550800000000000000
+      internalID: 118506464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 283
+        width: 100
+        height: 91
+      alignment: 9
+      pivot: {x: 0.210000, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb8bb4a7b334d2e20800000000000000
+      internalID: 126948147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 284
+        width: 101
+        height: 90
+      alignment: 9
+      pivot: {x: 0.207921, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cd53719af531e810800000000000000
+      internalID: 139130125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 392
+        width: 102
+        height: 95
+      alignment: 9
+      pivot: {x: 0.205882, y: 0.494737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f7c0130f284e0400800000000000000
+      internalID: 41216455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 205
+        width: 86
+        height: 77
+      alignment: 9
+      pivot: {x: 0.220930, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97000f5c050f24db0800000000000000
+      internalID: 195631070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_0
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 43
+        width: 82
+        height: 39
+      alignment: 9
+      pivot: {x: 0.609756, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3265aabd10410720800000000000000
+      internalID: 61094059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_1
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 50
+        width: 88
+        height: 32
+      alignment: 9
+      pivot: {x: 0.613636, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e50cb931eebe050800000000000000
+      internalID: 172634035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 89
+        height: 31
+      alignment: 9
+      pivot: {x: 0.617978, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74872507186f329f0800000000000000
+      internalID: 256144640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_3
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 4
+        width: 91
+        height: 31
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6480f51d872c7b580800000000000000
+      internalID: 147020339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_4
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 49
+        width: 62
+        height: 33
+      alignment: 9
+      pivot: {x: 0.451613, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01742f001ca96a460800000000000000
+      internalID: 19608293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_5
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 6
+        width: 36
+        height: 29
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 252fc1ed82d634760800000000000000
+      internalID: 237014809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashLine_6
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 34
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f463ecc62d2e93790800000000000000
+      internalID: 29284818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_0
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 220
+        width: 55
+        height: 62
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.435484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef54a75e34c24bf0800000000000000
+      internalID: 8398889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 219
+        width: 79
+        height: 63
+      alignment: 9
+      pivot: {x: 0.417722, y: 0.412698}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04906cf6264b5fc30800000000000000
+      internalID: 54853439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 218
+        width: 75
+        height: 64
+      alignment: 9
+      pivot: {x: 0.386667, y: 0.390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13dc1bb39d375ef70800000000000000
+      internalID: 38729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_3
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 222
+        width: 72
+        height: 60
+      alignment: 9
+      pivot: {x: 0.347222, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0de061971e5368010800000000000000
+      internalID: 49640197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 138
+        width: 74
+        height: 57
+      alignment: 9
+      pivot: {x: 0.364865, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b60385da74b45230800000000000000
+      internalID: 139124747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 136
+        width: 74
+        height: 59
+      alignment: 9
+      pivot: {x: 0.364865, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62bf0878bf895a2a0800000000000000
+      internalID: 265239423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_6
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 40
+        width: 58
+        height: 42
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0b069568444da40800000000000000
+      internalID: 78954253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Demonic_DashBurst_7
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 22
+        width: 30
+        height: 13
+      alignment: 9
+      pivot: {x: 0.500000, y: -0.153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c5ef7ecfc2740df0800000000000000
+      internalID: 158693061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: eac64906607b2c590800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TwinDaggerAttack_Base_Demonic_Slash1_0: 235039543
+      TwinDaggerAttack_Base_Demonic_Slash1_1: 5568528
+      TwinDaggerAttack_Base_Demonic_Slash1_2: 251908143
+      TwinDaggerAttack_Base_Demonic_Slash1_3: 232167661
+      TwinDaggerAttack_Base_Demonic_Slash1_4: 116537183
+      TwinDaggerAttack_Base_Demonic_Slash1_5: 162302875
+      TwinDaggerAttack_Base_Demonic_Slash1_6: 31231963
+      TwinDaggerAttack_Base_Demonic_Slash2_0: 66632809
+      TwinDaggerAttack_Base_Demonic_Slash2_1: 263857097
+      TwinDaggerAttack_Base_Demonic_Slash2_2: 228151581
+      TwinDaggerAttack_Base_Demonic_Slash2_3: 2883282
+      TwinDaggerAttack_Base_Demonic_Slash2_4: 201752878
+      TwinDaggerAttack_Base_Demonic_Slash2_5: 264213127
+      TwinDaggerAttack_Base_Demonic_Slash2_6: 231396551
+      TwinDaggerAttack_Base_Demonic_Flurry_0: 92453901
+      TwinDaggerAttack_Base_Demonic_Flurry_1: 16044919
+      TwinDaggerAttack_Base_Demonic_Flurry_2: 140615673
+      TwinDaggerAttack_Base_Demonic_Flurry_3: 5503774
+      TwinDaggerAttack_Base_Demonic_Flurry_4: 54318777
+      TwinDaggerAttack_Base_Demonic_Flurry_5: 63782930
+      TwinDaggerAttack_Base_Demonic_Flurry_6: 262291424
+      TwinDaggerAttack_Base_Demonic_Flurry_7: 48828563
+      TwinDaggerAttack_Base_Demonic_Flurry_8: 71426198
+      TwinDaggerAttack_Base_Demonic_Flurry_9: 8648699
+      TwinDaggerAttack_Base_Demonic_Flurry_10: 128736963
+      TwinDaggerAttack_Base_Demonic_Whirl_0: 199843755
+      TwinDaggerAttack_Base_Demonic_Whirl_1: 5119792
+      TwinDaggerAttack_Base_Demonic_Whirl_2: 187905328
+      TwinDaggerAttack_Base_Demonic_Whirl_3: 38280600
+      TwinDaggerAttack_Base_Demonic_Whirl_4: 264019325
+      TwinDaggerAttack_Base_Demonic_Whirl_5: 210170780
+      TwinDaggerAttack_Base_Demonic_Whirl_6: 243851186
+      TwinDaggerAttack_Base_Demonic_Whirl_7: 219377960
+      TwinDaggerAttack_Base_Demonic_Whirl_8: 184896885
+      TwinDaggerAttack_Base_Demonic_Whirl_9: 121766456
+      TwinDaggerAttack_Base_Demonic_Whirl_10: 22843851
+      TwinDaggerAttack_Base_Demonic_Finish_0: 9329795
+      TwinDaggerAttack_Base_Demonic_Finish_1: 266827564
+      TwinDaggerAttack_Base_Demonic_Finish_2: 64062505
+      TwinDaggerAttack_Base_Demonic_Finish_3: 118506464
+      TwinDaggerAttack_Base_Demonic_Finish_4: 126948147
+      TwinDaggerAttack_Base_Demonic_Finish_5: 139130125
+      TwinDaggerAttack_Base_Demonic_Finish_6: 41216455
+      TwinDaggerAttack_Base_Demonic_Finish_7: 195631070
+      TwinDaggerAttack_Base_Demonic_DashLine_0: 61094059
+      TwinDaggerAttack_Base_Demonic_DashLine_1: 172634035
+      TwinDaggerAttack_Base_Demonic_DashLine_2: 256144640
+      TwinDaggerAttack_Base_Demonic_DashLine_3: 147020339
+      TwinDaggerAttack_Base_Demonic_DashLine_4: 19608293
+      TwinDaggerAttack_Base_Demonic_DashLine_5: 237014809
+      TwinDaggerAttack_Base_Demonic_DashLine_6: 29284818
+      TwinDaggerAttack_Base_Demonic_DashBurst_0: 8398889
+      TwinDaggerAttack_Base_Demonic_DashBurst_1: 54853439
+      TwinDaggerAttack_Base_Demonic_DashBurst_2: 38729
+      TwinDaggerAttack_Base_Demonic_DashBurst_3: 49640197
+      TwinDaggerAttack_Base_Demonic_DashBurst_4: 139124747
+      TwinDaggerAttack_Base_Demonic_DashBurst_5: 265239423
+      TwinDaggerAttack_Base_Demonic_DashBurst_6: 78954253
+      TwinDaggerAttack_Base_Demonic_DashBurst_7: 158693061
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using Nytherion.Core.Enums;
+using Nytherion.Data.ScriptableObjects.Weapons;
 
 namespace Nytherion.Data.ScriptableObjects.Gacha
 {
@@ -17,17 +18,25 @@ namespace Nytherion.Data.ScriptableObjects.Gacha
         [Tooltip("이 풀에 포함된 아이템 목록과 각 아이템의 등장 확률 가중치")]
         public List<GachaItemRate> items;
 
+        private bool IsItemAllowedInPool(ScriptableObject item, System.Func<ScriptableObject, bool> isValid)
+        {
+            if (item == null) return false;
+            if (item is WeaponData weapon && !weapon.SupportsRarity(rarity)) return false;
+            return isValid == null || isValid(item);
+        }
+
         public bool HasValidItems(System.Func<ScriptableObject, bool> isValid = null)
         {
             if (items == null || items.Count == 0) return false;
-            if (isValid == null) return true;
 
-            return items.Any(rate => isValid(rate.item));
+            return items.Any(rate => IsItemAllowedInPool(rate.item, isValid));
         }
 
         public ScriptableObject GetRandomItem(System.Func<ScriptableObject, bool> isValid = null)
         {
-            var validItems = isValid != null ? items.Where(rate => isValid(rate.item)).ToList() : items;
+            var validItems = items != null
+                ? items.Where(rate => IsItemAllowedInPool(rate.item, isValid)).ToList()
+                : null;
 
             if (validItems == null || validItems.Count == 0)
             {

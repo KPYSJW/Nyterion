@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Nytherion.Core.Enums;
 using Nytherion.Data.ScriptableObjects.Items;
+using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Core.Data;
 using Nytherion.Core.Systems;
 using Nytherion.Core.Interfaces;
@@ -68,6 +69,11 @@ namespace Nytherion.Core.Managers
         /// <param name="updateInventory">true일 경우 기존 장비는 인벤토리, 새 장비는 인벤토리에서 제거</param>
         public void SetEquipment(EquipmentSlotType slotType, EquipmentData equipment, bool updateInventory)
         {
+            if (equipment is WeaponData requestedWeapon && !requestedWeapon.IsRuntimeAvailable)
+            {
+                return;
+            }
+
             if (updateInventory)
             {
                 if (equipment == GetEquipment(slotType)) return;
@@ -208,6 +214,11 @@ namespace Nytherion.Core.Managers
             {
                 ItemData itemAsset = ItemDatabase.GetItemByID(entry.itemId);
                 if (itemAsset == null || !(itemAsset is EquipmentData))
+                {
+                    continue;
+                }
+
+                if (itemAsset is WeaponData weapon && !weapon.IsRuntimeAvailable)
                 {
                     continue;
                 }

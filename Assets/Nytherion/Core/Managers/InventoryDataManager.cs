@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Nytherion.Data.ScriptableObjects.Items;
+using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Core.Systems;
 using Nytherion.Core.Data;
 using Nytherion.Core.Interfaces;
@@ -27,7 +28,7 @@ namespace Nytherion.Core.Managers
 
         [Header("Inventory Settings")]
         [Tooltip("인벤토리의 최대 슬롯 개수를 지정")]
-        [SerializeField] private int maxSlotCount = 50;
+        [SerializeField] private int maxSlotCount = 100;
 
         public int MaxSlotCount => InventoryModel?.MaxSlots ?? maxSlotCount;
 
@@ -100,6 +101,11 @@ namespace Nytherion.Core.Managers
             {
                 return false;
             }
+
+            if (itemData is WeaponData weapon && !weapon.IsRuntimeAvailable)
+            {
+                return false;
+            }
             
             // 장비 아이템인 경우 개별 복제본 생성하여 각각 추가
             if (itemData is EquipmentData equipmentAsset)
@@ -115,6 +121,10 @@ namespace Nytherion.Core.Managers
                         EquipmentData clone = Instantiate(equipmentAsset);
                         clones.Add(clone);
                         clone.instanceId = Guid.NewGuid().ToString();
+                        if (clone is WeaponData clonedWeapon && clonedWeapon.rarity < clonedWeapon.minimumRarity)
+                        {
+                            clonedWeapon.ApplyRarityStats(clonedWeapon.minimumRarity);
+                        }
                     }
                     added = InventoryModel.TryAddEquipmentInstancesWithoutNotify(clones);
                 }
@@ -161,6 +171,7 @@ namespace Nytherion.Core.Managers
         public bool AddItemToSlot(ItemData itemData, int count, int slotIndex, bool forceOverwrite = false)
         {
             if (!IsInitialized || itemData == null) return false;
+            if (itemData is WeaponData weapon && !weapon.IsRuntimeAvailable) return false;
 
             bool result = InventoryModel.AddItemToSlot(itemData, count, slotIndex, forceOverwrite);
 
@@ -418,7 +429,9 @@ namespace Nytherion.Core.Managers
             int requiredSlots = MaxSlotCount;
             foreach (ItemEntry entry in saveData.inventoryData)
             {
-                if (entry.slotIndex >= 0 && ItemDatabase.GetItemByID(entry.itemId) != null)
+                ItemData itemAsset = ItemDatabase.GetItemByID(entry.itemId);
+                if (entry.slotIndex >= 0 && itemAsset != null &&
+                    !(itemAsset is WeaponData weapon && !weapon.IsRuntimeAvailable))
                 {
                     requiredSlots = Mathf.Max(requiredSlots, entry.slotIndex + 1);
                 }
@@ -434,6 +447,10 @@ namespace Nytherion.Core.Managers
             foreach (ItemEntry entry in saveData.inventoryData)
             {
                 ItemData itemData = ItemDatabase.GetItemByID(entry.itemId);
+                if (itemData is WeaponData disabledWeapon && !disabledWeapon.IsRuntimeAvailable)
+                {
+                    continue;
+                }
                 if (itemData != null && entry.slotIndex >= 0 && entry.slotIndex < MaxSlotCount)
                 {
                     ItemData itemToLoad = itemData;
@@ -477,6 +494,7 @@ namespace Nytherion.Core.Managers
         public bool AddEquipmentInstance(EquipmentData equipmentInstance)
         {
             if (!IsInitialized || equipmentInstance == null) return false;
+            if (equipmentInstance is WeaponData weapon && !weapon.IsRuntimeAvailable) return false;
             if (string.IsNullOrEmpty(equipmentInstance.instanceId))
             {
                 equipmentInstance.instanceId = System.Guid.NewGuid().ToString();

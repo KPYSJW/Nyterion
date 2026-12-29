@@ -160,11 +160,7 @@ namespace Nytherion.GamePlay
                 TeleportToPlayer();
             }
 
-            Vector3 targetPosition = new Vector3(
-                target.position.x + offset.x,
-                target.position.y + offset.y,
-                offset.z
-            );
+            Vector3 targetPosition = PlayerCameraPosition();
 
             if (Mathf.Abs(target.position.z) > 0.01f)
             {
@@ -250,29 +246,41 @@ namespace Nytherion.GamePlay
         }*/
 
         /// <summary>
-        /// 포탈 이동 시 카메라를 즉시 플레이어 위치로 이동시킵니다.
+        /// 포탈 이동 및 로딩 완료 시 카메라를 즉시 플레이어 위치로 이동시킵니다.
         /// </summary>
         public void TeleportToPlayer()
         {
+            if (target == null) TryFindPlayerController();
             if (target == null) return;
 
-            Vector3 newPosition = new Vector3(
-                target.position.x + offset.x,
-                target.position.y + offset.y,
-                offset.z
-            );
-
-            // 경계 제한 적용
-            newPosition.x = Mathf.Clamp(newPosition.x, minBounds.x, maxBounds.x);
-            newPosition.y = Mathf.Clamp(newPosition.y, minBounds.y, maxBounds.y);
-
-            transform.position = newPosition;
+            // Use the same destination as normal tracking, including dungeons beyond +/-100.
+            velocity = Vector3.zero;
+            transform.position = PlayerCameraPosition();
 
             if (debugLogging)
             {
-                Debug.Log($"[FollowCamera] 카메라가 플레이어 위치로 즉시 이동했습니다: {newPosition}");
+                Debug.Log($"[FollowCamera] 카메라가 플레이어 위치로 즉시 이동했습니다: {transform.position}");
             }
         }
+
+        private Vector3 PlayerCameraPosition() => new Vector3(
+            target.position.x + offset.x, target.position.y + offset.y, offset.z);
+
+        public bool TryPrepareForPlayer(Transform player)
+        {
+            if (player == null || !player.gameObject.activeInHierarchy || !isActiveAndEnabled ||
+                !TryGetComponent<Camera>(out var camera) || !camera.isActiveAndEnabled) return false;
+            // Bind the player placed by the dungeon, rather than whichever object was found first.
+            target = player;
+            ClearIntroFraming();
+            TeleportToPlayer();
+            return IsAlignedWithPlayer(player);
+        }
+
+        public bool IsAlignedWithPlayer(Transform player) => player != null && target == player &&
+            player.gameObject.activeInHierarchy && isActiveAndEnabled && !introFocus.HasValue &&
+            TryGetComponent<Camera>(out var camera) && camera.isActiveAndEnabled &&
+            (transform.position - PlayerCameraPosition()).sqrMagnitude <= 0.000001f;
 
         /// <summary>
         /// 맵 경계를 설정합니다 (던전 크기에 맞춰 동적 설정용)

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Ice Cube
   koreanName: "\uAC01\uC5BC\uC74C"
-  description_KR: "[냉기 장비]\n• 공격력 +8% (레벨당 +2%)\n• 방어력 +5 (레벨당 +1)"
-  description_EN: "[Ice Gear]\n• Attack +8% (+2% / Lv)\n• Defense +5 (+1 / Lv)"
+  description_KR: "[냉기 장비]\n• 공격력 +8% (레벨당 +1.6%)\n• 방어력 +5 (레벨당 +1)"
+  description_EN: "[Ice Gear]\n• Attack +8% (+1.6% / Lv)\n• Defense +5 (+1 / Lv)"
   Image: {fileID: 21300000, guid: 93e967b4af5513548bf55083955490e3, type: 3}
   rarity: 0
   level: 1
@@ -57,7 +57,7 @@ MonoBehaviour:
         statModifiers:
         - stat: 4
           value: 0.08
-          valuePerLevel: 0.02
+          valuePerLevel: 0.016
           isPercentage: 1
         - stat: 1
           value: 5

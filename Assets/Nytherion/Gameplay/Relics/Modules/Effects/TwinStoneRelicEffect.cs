@@ -71,6 +71,9 @@ namespace Nytherion.Gameplay.Relics.Modules
                 Vector3 spawnPos = new Vector3(firePoint.position.x, firePoint.position.y, 0f);
                 GameObject cloneProj = ObjectPoolManager.Instance.SpawnFromPool(poolTag, spawnPos, Quaternion.identity);
                 if (cloneProj == null) continue;
+                if (cachedPlayerManager != null && cachedPlayerManager.PlayerCombat != null &&
+                    cachedPlayerManager.PlayerCombat.currentWeapon != null)
+                    ProjectileRarityVisual.Apply(cloneProj, cachedPlayerManager.PlayerCombat.currentWeapon.weaponData, false);
                 float size = cachedPlayerManager != null && cachedPlayerManager.currentPlayerData != null
                     ? Mathf.Max(0.01f, cachedPlayerManager.currentPlayerData.projectileSizeMultiplier) : 1f;
                 cloneProj.transform.localScale *= size;

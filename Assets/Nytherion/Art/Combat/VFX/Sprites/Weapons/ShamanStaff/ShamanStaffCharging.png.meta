@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: 1cd0ae615221412bb112e876188c8fcf
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 21300701
+    second: ShamanStaffCharging_0
+  - first:
+      213: 21300702
+    second: ShamanStaffCharging_1
+  - first:
+      213: 21300703
+    second: ShamanStaffCharging_2
+  - first:
+      213: 21300704
+    second: ShamanStaffCharging_3
+  - first:
+      213: 21300705
+    second: ShamanStaffCharging_4
+  - first:
+      213: 21300706
+    second: ShamanStaffCharging_5
+  - first:
+      213: -7827142800625899154
+    second: ShamanStaffCharging_6
+  - first:
+      213: 21300807
+    second: ShamanStaffCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +126,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +135,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e818d9f38eca4de595284f016c6df167
+      spriteID: 6d8fe01bb1c9404d8dc05f18d8f81279
       internalID: 21300701
       vertices: []
       indices: 
@@ -121,10 +145,10 @@ TextureImporter:
       name: ShamanStaffCharging_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0a09cb5c61c45c8a68eb95916f84779
+      spriteID: c5b6283d9618416eb57b630565b51d94
       internalID: 21300702
       vertices: []
       indices: 
@@ -142,10 +166,10 @@ TextureImporter:
       name: ShamanStaffCharging_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +177,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e01dec5322949378635b3d30b795156
+      spriteID: 495587667cb845cb9cff2425325db962
       internalID: 21300703
       vertices: []
       indices: 
@@ -163,10 +187,10 @@ TextureImporter:
       name: ShamanStaffCharging_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +198,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d13efbe38b94127ae471949ffc152b6
+      spriteID: d9b35cecb1aa42bfa49400986ee04749
       internalID: 21300704
       vertices: []
       indices: 
@@ -184,10 +208,10 @@ TextureImporter:
       name: ShamanStaffCharging_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +219,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d39caee23c2a4589a54259b3d1fd5068
+      spriteID: 4fd32c7049da47ad926ead480949e39c
       internalID: 21300705
       vertices: []
       indices: 
@@ -205,10 +229,10 @@ TextureImporter:
       name: ShamanStaffCharging_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +240,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3dccf59f4ff4fb8a3a42f4234db3c12
+      spriteID: a9e41b01e9174d12aaeac3212661543f
       internalID: 21300706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShamanStaffCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1102a0caa20c44ca8801e26272873fcd
+      internalID: -7827142800625899154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShamanStaffCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c9a3f0f2dcf45ce91722a8ca0a8d228
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -225,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: e09013339bc549169040a3a5ef3ec179
+    spriteID: 3994290436ae4381b8b77e4ae243d636
     internalID: 0
     vertices: []
     indices: 
@@ -239,6 +305,8 @@ TextureImporter:
       ShamanStaffCharging_3: 21300704
       ShamanStaffCharging_4: 21300705
       ShamanStaffCharging_5: 21300706
+      ShamanStaffCharging_6: -7827142800625899154
+      ShamanStaffCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

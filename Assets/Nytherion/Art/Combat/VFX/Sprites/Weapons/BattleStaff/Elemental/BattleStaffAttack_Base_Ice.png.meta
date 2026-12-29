@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: 9012c628edf5590dda2e6d9cba345c53
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 93
+        height: 93
+      alignment: 9
+      pivot: {x: 0.451613, y: 0.440860}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b4a6e6393c4eb080800000000000000
+      internalID: 60931378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 178
+        width: 83
+        height: 94
+      alignment: 9
+      pivot: {x: 0.385542, y: 0.446809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75ed8861c8542c870800000000000000
+      internalID: 174585768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 177
+        width: 85
+        height: 95
+      alignment: 9
+      pivot: {x: 0.388235, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c715bb1ee8289ac50800000000000000
+      internalID: 241258999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 178
+        width: 84
+        height: 94
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a082bd6e90a0b0ea0800000000000000
+      internalID: 219527837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 274
+        width: 86
+        height: 97
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.484536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d4a0be9ff3748d00800000000000000
+      internalID: 10140838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 84
+        width: 73
+        height: 92
+      alignment: 9
+      pivot: {x: 0.301370, y: 0.456522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fe567877228d4f60800000000000000
+      internalID: 82900523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 87
+        width: 39
+        height: 89
+      alignment: 9
+      pivot: {x: -0.333333, y: 0.471910}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9bc69abaa8d9440800000000000000
+      internalID: 245347332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_0
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 178
+        width: 92
+        height: 94
+      alignment: 9
+      pivot: {x: 0.445652, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2eb2ddd43c617390800000000000000
+      internalID: 194735853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_1
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 178
+        width: 82
+        height: 94
+      alignment: 9
+      pivot: {x: 0.378049, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d2573d27c6178140800000000000000
+      internalID: 248873669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_2
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 374
+        width: 73
+        height: 98
+      alignment: 9
+      pivot: {x: 0.287671, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e86e13094ec953250800000000000000
+      internalID: 3318499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_3
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 374
+        width: 74
+        height: 98
+      alignment: 9
+      pivot: {x: 0.283784, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d27efd364a0af2e0800000000000000
+      internalID: 61480456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_4
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 476
+        width: 69
+        height: 101
+      alignment: 9
+      pivot: {x: 0.217391, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb34064b1f73e960800000000000000
+      internalID: 20703502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_5
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 373
+        width: 68
+        height: 99
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.505051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abbdd70a179599fb0800000000000000
+      internalID: 131870680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Return_6
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 93
+        width: 43
+        height: 83
+      alignment: 9
+      pivot: {x: -0.116279, y: 0.409639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c91e383b2f2606d0800000000000000
+      internalID: 63098342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 101
+        height: 34
+      alignment: 9
+      pivot: {x: 0.297030, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7e17313e112073e0800000000000000
+      internalID: 103029913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 42
+        width: 112
+        height: 40
+      alignment: 9
+      pivot: {x: 0.267857, y: 0.525000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c19330cb8e109c0800000000000000
+      internalID: 211127408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 126
+        width: 120
+        height: 50
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdfd3de0de5e52fc0800000000000000
+      internalID: 21305677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 37
+        width: 109
+        height: 45
+      alignment: 9
+      pivot: {x: 0.275229, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a6d72c84498f5570800000000000000
+      internalID: 56576281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 127
+        width: 108
+        height: 49
+      alignment: 9
+      pivot: {x: 0.287037, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 431df92562e6e8b50800000000000000
+      internalID: 9367266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 45
+        width: 107
+        height: 37
+      alignment: 9
+      pivot: {x: 0.289720, y: 0.702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d76cf7f71450a210800000000000000
+      internalID: 246229360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 43
+        width: 109
+        height: 39
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d877d0904350887f0800000000000000
+      internalID: 37699075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 473
+        width: 107
+        height: 104
+      alignment: 9
+      pivot: {x: 0.523364, y: 0.490385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a2413ac787a8c70800000000000000
+      internalID: 208187124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 581
+        width: 113
+        height: 113
+      alignment: 9
+      pivot: {x: 0.539823, y: 0.477876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b444dbf74728e20800000000000000
+      internalID: 241070640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 695
+        width: 118
+        height: 121
+      alignment: 9
+      pivot: {x: 0.550847, y: 0.495868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b8db896289a5f140800000000000000
+      internalID: 243286179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 827
+        width: 124
+        height: 128
+      alignment: 9
+      pivot: {x: 0.556452, y: 0.507812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3323054af8e36fda0800000000000000
+      internalID: 252839892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 823
+        width: 125
+        height: 132
+      alignment: 9
+      pivot: {x: 0.552000, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6fdc4387a92d82f0800000000000000
+      internalID: 24382917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 821
+        width: 125
+        height: 134
+      alignment: 9
+      pivot: {x: 0.568000, y: 0.507463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c824bd8ac85bb3bd0800000000000000
+      internalID: 112556737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 817
+        width: 116
+        height: 138
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ac05ed07af50890800000000000000
+      internalID: 81084547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 578
+        width: 120
+        height: 116
+      alignment: 9
+      pivot: {x: 0.508333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 483586ab81ffde640800000000000000
+      internalID: 43217558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 585
+        width: 120
+        height: 109
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.440367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52be9b8df8477790800000000000000
+      internalID: 171614336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 580
+        width: 123
+        height: 114
+      alignment: 9
+      pivot: {x: 0.495935, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1727f04c778e577e0800000000000000
+      internalID: 46508927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 697
+        width: 125
+        height: 119
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.436975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34411e2c640753550800000000000000
+      internalID: 195071782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 697
+        width: 118
+        height: 119
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.445378}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdd4ea2c0008e440800000000000000
+      internalID: 112403358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 695
+        width: 121
+        height: 121
+      alignment: 9
+      pivot: {x: 0.462810, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 082b7dd046542b0e0800000000000000
+      internalID: 183086314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 477
+        width: 139
+        height: 100
+      alignment: 9
+      pivot: {x: 0.496403, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2057e2c4f1e35a90800000000000000
+      internalID: 128421655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 477
+        width: 140
+        height: 100
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1821e13539f5e5de0800000000000000
+      internalID: 33382534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 274
+        width: 134
+        height: 97
+      alignment: 9
+      pivot: {x: 0.477612, y: 0.515464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2f42f8015d57f8f0800000000000000
+      internalID: 190468029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 273
+        width: 119
+        height: 98
+      alignment: 9
+      pivot: {x: 0.403361, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e81f455ffe94a3f0800000000000000
+      internalID: 212185468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 275
+        width: 113
+        height: 96
+      alignment: 9
+      pivot: {x: 0.362832, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a426c9f4518566f0800000000000000
+      internalID: 198172098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 373
+        width: 111
+        height: 99
+      alignment: 9
+      pivot: {x: 0.369369, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a065a14975004f00800000000000000
+      internalID: 152219061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 373
+        width: 89
+        height: 99
+      alignment: 9
+      pivot: {x: 0.213483, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12cdca37f9b36620800000000000000
+      internalID: 181670666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Ice_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 372
+        width: 84
+        height: 100
+      alignment: 9
+      pivot: {x: 0.226190, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f407d0713f80f810800000000000000
+      internalID: 146263638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Base_Ice_Swing_0: 60931378
+      BattleStaffAttack_Base_Ice_Swing_1: 174585768
+      BattleStaffAttack_Base_Ice_Swing_2: 241258999
+      BattleStaffAttack_Base_Ice_Swing_3: 219527837
+      BattleStaffAttack_Base_Ice_Swing_4: 10140838
+      BattleStaffAttack_Base_Ice_Swing_5: 82900523
+      BattleStaffAttack_Base_Ice_Swing_6: 245347332
+      BattleStaffAttack_Base_Ice_Return_0: 194735853
+      BattleStaffAttack_Base_Ice_Return_1: 248873669
+      BattleStaffAttack_Base_Ice_Return_2: 3318499
+      BattleStaffAttack_Base_Ice_Return_3: 61480456
+      BattleStaffAttack_Base_Ice_Return_4: 20703502
+      BattleStaffAttack_Base_Ice_Return_5: 131870680
+      BattleStaffAttack_Base_Ice_Return_6: 63098342
+      BattleStaffAttack_Base_Ice_Thrust_0: 103029913
+      BattleStaffAttack_Base_Ice_Thrust_1: 211127408
+      BattleStaffAttack_Base_Ice_Thrust_2: 21305677
+      BattleStaffAttack_Base_Ice_Thrust_3: 56576281
+      BattleStaffAttack_Base_Ice_Thrust_4: 9367266
+      BattleStaffAttack_Base_Ice_Thrust_5: 246229360
+      BattleStaffAttack_Base_Ice_Thrust_6: 37699075
+      BattleStaffAttack_Base_Ice_Spin_0: 208187124
+      BattleStaffAttack_Base_Ice_Spin_1: 241070640
+      BattleStaffAttack_Base_Ice_Spin_2: 243286179
+      BattleStaffAttack_Base_Ice_Spin_3: 252839892
+      BattleStaffAttack_Base_Ice_Spin_4: 24382917
+      BattleStaffAttack_Base_Ice_Spin_5: 112556737
+      BattleStaffAttack_Base_Ice_Spin_6: 81084547
+      BattleStaffAttack_Base_Ice_Spin_7: 43217558
+      BattleStaffAttack_Base_Ice_Spin_8: 171614336
+      BattleStaffAttack_Base_Ice_Spin_9: 46508927
+      BattleStaffAttack_Base_Ice_Spin_10: 195071782
+      BattleStaffAttack_Base_Ice_Spin_11: 112403358
+      BattleStaffAttack_Base_Ice_Spin_12: 183086314
+      BattleStaffAttack_Base_Ice_DashSwing_0: 128421655
+      BattleStaffAttack_Base_Ice_DashSwing_1: 33382534
+      BattleStaffAttack_Base_Ice_DashSwing_2: 190468029
+      BattleStaffAttack_Base_Ice_DashSwing_3: 212185468
+      BattleStaffAttack_Base_Ice_DashSwing_4: 198172098
+      BattleStaffAttack_Base_Ice_DashSwing_5: 152219061
+      BattleStaffAttack_Base_Ice_DashSwing_6: 181670666
+      BattleStaffAttack_Base_Ice_DashSwing_7: 146263638
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

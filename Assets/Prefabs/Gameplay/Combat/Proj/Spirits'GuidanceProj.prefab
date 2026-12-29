@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -7250911551776495090}
   - component: {fileID: 3917050932710338110}
   - component: {fileID: 7420221117320881001}
+  - component: {fileID: 1684434839459508020}
   m_Layer: 0
   m_Name: Spirits'GuidanceProj
   m_TagString: Untagged
@@ -165,6 +166,7 @@ MonoBehaviour:
   traits: 00000000
   hitEffectPrefab: {fileID: 0}
   playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 0
   isChainDamage: 0
   poolTag: Spirits'GuidanceProj
 --- !u!50 &2262732730235523378
@@ -237,8 +239,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 06f0e405583641b481e23cd9121f2086, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   trailSprites:
   - {fileID: 537664914, guid: 811709515eec44f7a8b251759bb09aa0, type: 3}
   - {fileID: 325105380, guid: 811709515eec44f7a8b251759bb09aa0, type: 3}
@@ -259,3 +261,15 @@ MonoBehaviour:
   frameInterval: 0.1
   trailScale: 3
   trailSpacing: 1.35
+--- !u!114 &1684434839459508020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2677180847099711197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

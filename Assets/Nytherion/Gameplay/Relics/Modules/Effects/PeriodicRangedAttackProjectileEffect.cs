@@ -108,6 +108,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                     firePoint.position,
                     Quaternion.AngleAxis(currentAngle + rotationOffset, Vector3.forward));
                 if (projectile == null) continue;
+                ProjectileRarityVisual.Apply(projectile, weaponData, false);
                 float size = cachedPlayerManager.currentPlayerData != null
                     ? Mathf.Max(0.01f, cachedPlayerManager.currentPlayerData.projectileSizeMultiplier) : 1f;
                 projectile.transform.localScale *= size;

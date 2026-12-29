@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: 1d49a0bc273a8923ef762d67f252c0db
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 450
+        width: 135
+        height: 123
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.487805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7400d60f1ce5c580800000000000000
+      internalID: 238206198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 449
+        width: 134
+        height: 124
+      alignment: 9
+      pivot: {x: 0.492537, y: 0.483871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8e0470cc5965160800000000000000
+      internalID: 66792860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 448
+        width: 118
+        height: 125
+      alignment: 9
+      pivot: {x: 0.440678, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61de051b646e95bf0800000000000000
+      internalID: 69648871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 327
+        width: 119
+        height: 119
+      alignment: 9
+      pivot: {x: 0.436975, y: 0.478992}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3df5780c860e1f9d0800000000000000
+      internalID: 224689672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 325
+        width: 120
+        height: 121
+      alignment: 9
+      pivot: {x: 0.433333, y: 0.479339}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa175f326310f0600800000000000000
+      internalID: 219687010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 213
+        width: 115
+        height: 111
+      alignment: 9
+      pivot: {x: 0.408696, y: 0.423423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e2b8e9bb18ee5a50800000000000000
+      internalID: 83877784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 213
+        width: 117
+        height: 111
+      alignment: 9
+      pivot: {x: 0.410256, y: 0.414414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285910ba5512010e0800000000000000
+      internalID: 131826951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 328
+        width: 132
+        height: 118
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e53ba03f95cf9660800000000000000
+      internalID: 102526594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 328
+        width: 125
+        height: 118
+      alignment: 9
+      pivot: {x: 0.464000, y: 0.483051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62f3e44dcfb6dcd10800000000000000
+      internalID: 92823648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 206
+        width: 111
+        height: 118
+      alignment: 9
+      pivot: {x: 0.414414, y: 0.483051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b98aeb037525d56a0800000000000000
+      internalID: 141207954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 447
+        width: 112
+        height: 126
+      alignment: 9
+      pivot: {x: 0.401786, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c59805b895ce050800000000000000
+      internalID: 266606756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 706
+        width: 112
+        height: 129
+      alignment: 9
+      pivot: {x: 0.401786, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 045ea8b8a756a9d80800000000000000
+      internalID: 229305889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 705
+        width: 105
+        height: 130
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b4b43c15ee699600800000000000000
+      internalID: 98677740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Return_6
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 840
+        width: 87
+        height: 131
+      alignment: 9
+      pivot: {x: 0.183908, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c683ccd6a1b1310800000000000000
+      internalID: 258330368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 32
+        width: 134
+        height: 84
+      alignment: 9
+      pivot: {x: 0.470149, y: 0.130952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d0c738607cd4d500800000000000000
+      internalID: 51929751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 120
+        width: 151
+        height: 85
+      alignment: 9
+      pivot: {x: 0.410596, y: 0.129412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c26568b1e4b2ce390800000000000000
+      internalID: 214067805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 117
+        width: 172
+        height: 88
+      alignment: 9
+      pivot: {x: 0.366279, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cf61e72324cd3240800000000000000
+      internalID: 211575181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 118
+        width: 172
+        height: 87
+      alignment: 9
+      pivot: {x: 0.372093, y: 0.126437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdce3e26d67e014b0800000000000000
+      internalID: 52731668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 31
+        width: 119
+        height: 85
+      alignment: 9
+      pivot: {x: 0.100840, y: 0.129412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b927edccaf134a690800000000000000
+      internalID: 190491434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 36
+        width: 119
+        height: 80
+      alignment: 9
+      pivot: {x: 0.100840, y: 0.137500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 123e7e8a9a5e52720800000000000000
+      internalID: 54369175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 41
+        width: 100
+        height: 75
+      alignment: 9
+      pivot: {x: -0.060000, y: 0.146667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcaa7e3e7d2ec3ca0800000000000000
+      internalID: 60760252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 3
+        width: 97
+        height: 27
+      alignment: 9
+      pivot: {x: -0.051546, y: 0.407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b938b4b0a624fa0800000000000000
+      internalID: 160519473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 67
+        height: 28
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0521bc21be54efb60800000000000000
+      internalID: 114939309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 11
+        width: 17
+        height: 19
+      alignment: 9
+      pivot: {x: -4.058824, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15ca40e74473fdc0800000000000000
+      internalID: 245687437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 12
+        width: 4
+        height: 18
+      alignment: 9
+      pivot: {x: -18.000000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd08061ff9925190800000000000000
+      internalID: 24075820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 574
+        width: 151
+        height: 129
+      alignment: 9
+      pivot: {x: 0.476821, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272eed21bf5407d30800000000000000
+      internalID: 150954346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 574
+        width: 148
+        height: 129
+      alignment: 9
+      pivot: {x: 0.432432, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18c205b099f774b0800000000000000
+      internalID: 236433323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 574
+        width: 134
+        height: 129
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0c6d7de48f02420800000000000000
+      internalID: 160344388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 705
+        width: 135
+        height: 130
+      alignment: 9
+      pivot: {x: 0.385185, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d363fbc478986b9b0800000000000000
+      internalID: 190227343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 704
+        width: 136
+        height: 131
+      alignment: 9
+      pivot: {x: 0.382353, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54fa797bfc49555c0800000000000000
+      internalID: 222415270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 836
+        width: 134
+        height: 135
+      alignment: 9
+      pivot: {x: 0.388060, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c693f58b7f9e4790800000000000000
+      internalID: 60697259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 838
+        width: 115
+        height: 133
+      alignment: 9
+      pivot: {x: 0.321739, y: 0.518797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04cf454b25e69fa20800000000000000
+      internalID: 235067147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Demonic_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 836
+        width: 114
+        height: 135
+      alignment: 9
+      pivot: {x: 0.315789, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 911574dc38fe5b020800000000000000
+      internalID: 231693924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9b1493965ed0072f0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Base_Demonic_Cleave_0: 238206198
+      GreatSwordAttack_Base_Demonic_Cleave_1: 66792860
+      GreatSwordAttack_Base_Demonic_Cleave_2: 69648871
+      GreatSwordAttack_Base_Demonic_Cleave_3: 224689672
+      GreatSwordAttack_Base_Demonic_Cleave_4: 219687010
+      GreatSwordAttack_Base_Demonic_Cleave_5: 83877784
+      GreatSwordAttack_Base_Demonic_Cleave_6: 131826951
+      GreatSwordAttack_Base_Demonic_Return_0: 102526594
+      GreatSwordAttack_Base_Demonic_Return_1: 92823648
+      GreatSwordAttack_Base_Demonic_Return_2: 141207954
+      GreatSwordAttack_Base_Demonic_Return_3: 266606756
+      GreatSwordAttack_Base_Demonic_Return_4: 229305889
+      GreatSwordAttack_Base_Demonic_Return_5: 98677740
+      GreatSwordAttack_Base_Demonic_Return_6: 258330368
+      GreatSwordAttack_Base_Demonic_Slam_0: 51929751
+      GreatSwordAttack_Base_Demonic_Slam_1: 214067805
+      GreatSwordAttack_Base_Demonic_Slam_2: 211575181
+      GreatSwordAttack_Base_Demonic_Slam_3: 52731668
+      GreatSwordAttack_Base_Demonic_Slam_4: 190491434
+      GreatSwordAttack_Base_Demonic_Slam_5: 54369175
+      GreatSwordAttack_Base_Demonic_Slam_6: 60760252
+      GreatSwordAttack_Base_Demonic_Slam_7: 160519473
+      GreatSwordAttack_Base_Demonic_Slam_8: 114939309
+      GreatSwordAttack_Base_Demonic_Slam_9: 245687437
+      GreatSwordAttack_Base_Demonic_Slam_10: 24075820
+      GreatSwordAttack_Base_Demonic_DashRise_0: 150954346
+      GreatSwordAttack_Base_Demonic_DashRise_1: 236433323
+      GreatSwordAttack_Base_Demonic_DashRise_2: 160344388
+      GreatSwordAttack_Base_Demonic_DashRise_3: 190227343
+      GreatSwordAttack_Base_Demonic_DashRise_4: 222415270
+      GreatSwordAttack_Base_Demonic_DashRise_5: 60697259
+      GreatSwordAttack_Base_Demonic_DashRise_6: 235067147
+      GreatSwordAttack_Base_Demonic_DashRise_7: 231693924
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

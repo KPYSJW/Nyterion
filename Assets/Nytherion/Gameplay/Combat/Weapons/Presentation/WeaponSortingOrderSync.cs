@@ -1,3 +1,4 @@
+using Nytherion.GamePlay.Characters.Player;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Combat
@@ -9,6 +10,7 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] private int playerSortingOrderOffset = -1;
 
         private SpriteRenderer playerSpriteRenderer;
+        private PlayerEightDirectionSprite eightDirectionSprite;
         private WeaponBase weapon;
 
         private void Awake()
@@ -19,6 +21,7 @@ namespace Nytherion.GamePlay.Combat
         private void OnTransformParentChanged()
         {
             playerSpriteRenderer = null;
+            eightDirectionSprite = null;
         }
 
         private void LateUpdate()
@@ -46,6 +49,8 @@ namespace Nytherion.GamePlay.Combat
             int sortingOrderOffset = weapon != null && weapon.weaponData != null
                 ? weapon.weaponData.sortingOrderOffset
                 : playerSortingOrderOffset;
+            if (eightDirectionSprite != null)
+                sortingOrderOffset = eightDirectionSprite.ResolveWeaponSortingOffset(weapon, sortingOrderOffset);
             int targetBaseOrder = playerSpriteRenderer.sortingOrder + sortingOrderOffset;
 
             for (int i = 0; i < weaponRenderers.Length; i++)
@@ -62,6 +67,8 @@ namespace Nytherion.GamePlay.Combat
             if (transform.parent != null)
             {
                 playerSpriteRenderer = transform.parent.GetComponentInParent<SpriteRenderer>();
+                eightDirectionSprite = playerSpriteRenderer != null
+                    ? playerSpriteRenderer.GetComponent<PlayerEightDirectionSprite>() : null;
             }
         }
     }

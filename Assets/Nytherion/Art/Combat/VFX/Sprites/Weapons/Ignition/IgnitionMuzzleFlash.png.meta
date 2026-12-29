@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: f2b6f0f8b3ddc5d4395701389e3b14df
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 38818630
+    second: IgnitionMuzzleFlash_0
+  - first:
+      213: -1943440983
+    second: IgnitionMuzzleFlash_1
+  - first:
+      213: 37737342
+    second: IgnitionMuzzleFlash_2
+  - first:
+      213: -894867313
+    second: IgnitionMuzzleFlash_3
+  - first:
+      213: 8558094654406074243
+    second: IgnitionMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: IgnitionMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -97,85 +115,127 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PyrogemStaffMuzzleFlash_0
+      name: IgnitionMuzzleFlash_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 080474093165f254ab090ddaf2da51fa
+      spriteID: abb5c23bb2c94a28aeddba8371657313
       internalID: 38818630
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PyrogemStaffMuzzleFlash_1
+      name: IgnitionMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 48
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39721bff25609b64f81feb7ff390f20b
+      spriteID: 64ee23687261497181d23c8b02ab1ca7
       internalID: -1943440983
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PyrogemStaffMuzzleFlash_2
+      name: IgnitionMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f59d7c05d519e0a42b314e56a4890b1a
+      spriteID: 3138b3894b6c4f34b28951ea74f6f433
       internalID: 37737342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PyrogemStaffMuzzleFlash_3
+      name: IgnitionMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 144
         y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17c81fead632d854ab77fdc3d2671a29
+      spriteID: 2fcd2d7f36fb4d9f807207d88993ca73
       internalID: -894867313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IgnitionMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e559b77193546f6809d9a37aa141c53
+      internalID: 8558094654406074243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IgnitionMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4100440692824276a0c71c1199d4be8d
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: ad37a149aa6a4258a387bca62e431b77
     internalID: 0
     vertices: []
     indices: 
@@ -191,10 +251,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      PyrogemStaffMuzzleFlash_0: 38818630
-      PyrogemStaffMuzzleFlash_1: -1943440983
-      PyrogemStaffMuzzleFlash_2: 37737342
-      PyrogemStaffMuzzleFlash_3: -894867313
+      IgnitionMuzzleFlash_0: 38818630
+      IgnitionMuzzleFlash_1: -1943440983
+      IgnitionMuzzleFlash_2: 37737342
+      IgnitionMuzzleFlash_3: -894867313
+      IgnitionMuzzleFlash_4: 8558094654406074243
+      IgnitionMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

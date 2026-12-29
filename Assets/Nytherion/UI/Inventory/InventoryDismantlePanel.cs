@@ -2,17 +2,20 @@ using System.Collections.Generic;
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Enums;
 using Nytherion.Core.Managers;
+using Nytherion.Core.Utils;
 using Nytherion.Data.ScriptableObjects.Items;
 using Nytherion.UI.Inventory.Utils;
 using Nytherion.UI.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace Nytherion.UI.Inventory
 {
-    public class InventoryDismantlePanel : MonoBehaviour, IDropHandler
+    public class InventoryDismantlePanel : MonoBehaviour, IDropHandler, IScrollHandler
     {
         [Header("분해 보상")]
         [Tooltip("장비 기본 가치 대비 지급할 골드 비율입니다. 0.7은 70%입니다.")]
@@ -26,8 +29,15 @@ namespace Nytherion.UI.Inventory
         [SerializeField] private Button bulkStageButton;
         [SerializeField] private TMP_Text expectedGoldText;
         [SerializeField] private GameObject emptyHint;
+        [Header("페이지 UI")]
+        [SerializeField] private Button previousPageButton;
+        [SerializeField] private Button nextPageButton;
+        [SerializeField] private TMP_Text pageText;
+        [SerializeField, Min(1)] private int slotsPerPage = 25;
 
         private readonly List<DismantleSlotUI> slots = new List<DismantleSlotUI>();
+        private readonly HashSet<int> trackedStagedSlotIndices = new HashSet<int>();
+        private int currentPage;
         private InventoryDataManager inventory;
         private CurrencyDataManager currency;
         private AudioManager audioManager;
@@ -35,6 +45,12 @@ namespace Nytherion.UI.Inventory
         private GameObject statsPanel;
         private bool equipmentWasActive;
         private bool statsWasActive;
+        private bool isLocalizationSubscribed;
+        private TMP_Text headerText;
+        private TMP_Text dismantleButtonLabel;
+        private TMP_Text resetButtonLabel;
+        private TMP_Text bulkStageButtonLabel;
+        private TMP_Text emptyHintText;
         public bool IsOpen { get; private set; }
 
         public void Initialize(InventoryDataManager inventory, CurrencyDataManager currency,
@@ -46,6 +62,7 @@ namespace Nytherion.UI.Inventory
             this.equipmentPanel = equipmentPanel;
             this.statsPanel = statsPanel;
             this.audioManager = audioManager;
+            CacheLocalizedLabels();
             dismantleButton.onClick.RemoveListener(Dismantle);
             dismantleButton.onClick.AddListener(Dismantle);
             resetButton.onClick.RemoveListener(ResetItems);
@@ -60,9 +77,22 @@ namespace Nytherion.UI.Inventory
                 maxRarityDropdown.onValueChanged.RemoveListener(OnRarityChanged);
                 maxRarityDropdown.onValueChanged.AddListener(OnRarityChanged);
             }
+            if (previousPageButton != null)
+            {
+                previousPageButton.onClick.RemoveListener(ShowPreviousPage);
+                previousPageButton.onClick.AddListener(ShowPreviousPage);
+            }
+            if (nextPageButton != null)
+            {
+                nextPageButton.onClick.RemoveListener(ShowNextPage);
+                nextPageButton.onClick.AddListener(ShowNextPage);
+            }
             inventory.OnDataChanged += OnInventoryChanged;
+            currentPage = 0;
+            SyncTrackedItems();
             slotTemplate.gameObject.SetActive(false);
             gameObject.SetActive(false);
+            RefreshLocalization();
             Refresh();
         }
 
@@ -74,6 +104,8 @@ namespace Nytherion.UI.Inventory
             statsWasActive = statsPanel != null && statsPanel.activeSelf;
             if (equipmentPanel != null) equipmentPanel.SetActive(false);
             if (statsPanel != null) statsPanel.SetActive(false);
+            currentPage = 0;
+            SyncTrackedItems();
             IsOpen = true;
             gameObject.SetActive(true);
             Refresh();
@@ -86,12 +118,35 @@ namespace Nytherion.UI.Inventory
             if (!IsOpen) return;
             IsOpen = false;
             inventory?.ResetDismantle();
+            currentPage = 0;
+            trackedStagedSlotIndices.Clear();
             gameObject.SetActive(false);
             if (equipmentPanel != null) equipmentPanel.SetActive(equipmentWasActive);
             if (statsPanel != null) statsPanel.SetActive(statsWasActive);
             audioManager?.RequestUISound(UISoundType.Close);
             TooltipPanel.Instance?.HideTooltip();
         }
+
+        public void OnScroll(PointerEventData eventData)
+        {
+            if (!IsOpen || eventData == null || Mathf.Approximately(eventData.scrollDelta.y, 0f)) return;
+            ChangePage(eventData.scrollDelta.y > 0f ? -1 : 1);
+        }
+
+        public void ChangePage(int direction)
+        {
+            if (!IsOpen || inventory == null) return;
+            int perPage = Mathf.Max(1, slotsPerPage);
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(inventory.GetDismantleItems().Count / (float)perPage));
+            int nextPage = Mathf.Clamp(currentPage + direction, 0, pageCount - 1);
+            if (nextPage == currentPage) return;
+            TooltipPanel.Instance?.HideTooltip();
+            currentPage = nextPage;
+            Refresh();
+        }
+
+        private void ShowPreviousPage() => ChangePage(-1);
+        private void ShowNextPage() => ChangePage(1);
 
         public bool TryAdd(InventorySlotUI source)
         {
@@ -159,7 +214,18 @@ namespace Nytherion.UI.Inventory
         {
             if (inventory == null) return;
             var items = inventory.GetDismantleItems();
-            while (slots.Count > items.Count)
+            int perPage = Mathf.Max(1, slotsPerPage);
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(items.Count / (float)perPage));
+            int firstAddedIndex = FindFirstAddedIndex(items);
+            if (firstAddedIndex >= 0)
+                currentPage = firstAddedIndex / perPage;
+            else
+                currentPage = Mathf.Clamp(currentPage, 0, pageCount - 1);
+            UpdateTrackedItems(items);
+
+            int startIndex = currentPage * perPage;
+            int visibleCount = Mathf.Clamp(items.Count - startIndex, 0, perPage);
+            while (slots.Count > visibleCount)
             {
                 var slot = slots[slots.Count - 1];
                 slots.RemoveAt(slots.Count - 1);
@@ -169,7 +235,7 @@ namespace Nytherion.UI.Inventory
 #endif
                 Destroy(slot.gameObject);
             }
-            for (int i = 0; i < items.Count; i++)
+            for (int i = 0; i < visibleCount; i++)
             {
                 if (i >= slots.Count)
                 {
@@ -178,24 +244,165 @@ namespace Nytherion.UI.Inventory
                     slot.gameObject.SetActive(true);
                     slots.Add(slot);
                 }
-                slots[i].SetItem(items[i].item, 1);
+                slots[i].SetItem(items[startIndex + i].item, 1);
             }
             long gold = inventory.GetDismantleGold(valueRatio);
-            expectedGoldText.text = $"예상 획득 골드: {gold:N0} G";
+            expectedGoldText.text = LocalizationText.Get(
+                LocalizationTables.UI,
+                "ui.dismantle.expected_gold",
+                "예상 획득 골드: {0:N0} G",
+                "Expected Gold: {0:N0} G",
+                gold);
             dismantleButton.interactable = items.Count > 0 && currency != null && currency.IsInitialized &&
                 gold <= int.MaxValue - (long)currency.GetGold();
             resetButton.interactable = items.Count > 0;
-            emptyHint.SetActive(items.Count == 0);
+            if (emptyHint != null) emptyHint.SetActive(items.Count == 0);
+            UpdatePagination(pageCount);
             RefreshBulkStageButton();
         }
 
-        private void OnDisable() { if (IsOpen) Close(); }
+        private int FindFirstAddedIndex(List<(int slotIndex, EquipmentData item)> items)
+        {
+            for (int i = 0; i < items.Count; i++)
+                if (!trackedStagedSlotIndices.Contains(items[i].slotIndex)) return i;
+            return -1;
+        }
+
+        private void SyncTrackedItems()
+        {
+            trackedStagedSlotIndices.Clear();
+            if (inventory == null) return;
+            UpdateTrackedItems(inventory.GetDismantleItems());
+        }
+
+        private void UpdateTrackedItems(List<(int slotIndex, EquipmentData item)> items)
+        {
+            trackedStagedSlotIndices.Clear();
+            for (int i = 0; i < items.Count; i++)
+                trackedStagedSlotIndices.Add(items[i].slotIndex);
+        }
+
+        private void UpdatePagination(int pageCount)
+        {
+            if (previousPageButton != null) previousPageButton.interactable = currentPage > 0;
+            if (nextPageButton != null) nextPageButton.interactable = currentPage + 1 < pageCount;
+            if (pageText != null) pageText.text = $"{currentPage + 1}/{pageCount}";
+        }
+
+        private void CacheLocalizedLabels()
+        {
+            if (headerText == null)
+            {
+                Transform header = transform.Find("Header");
+                if (header != null) headerText = header.GetComponent<TMP_Text>();
+            }
+            if (dismantleButtonLabel == null && dismantleButton != null)
+                dismantleButtonLabel = dismantleButton.GetComponentInChildren<TMP_Text>(true);
+            if (resetButtonLabel == null && resetButton != null)
+                resetButtonLabel = resetButton.GetComponentInChildren<TMP_Text>(true);
+            if (bulkStageButtonLabel == null && bulkStageButton != null)
+                bulkStageButtonLabel = bulkStageButton.GetComponentInChildren<TMP_Text>(true);
+            if (emptyHintText == null && emptyHint != null)
+                emptyHintText = emptyHint.GetComponentInChildren<TMP_Text>(true);
+        }
+
+        private void RefreshLocalization()
+        {
+            CacheLocalizedLabels();
+
+            if (headerText != null)
+                headerText.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.title", "분해", "Dismantle");
+            if (dismantleButtonLabel != null)
+                dismantleButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.action", "분해", "Dismantle");
+            if (resetButtonLabel != null)
+                resetButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.reset", "초기화", "Reset");
+            if (bulkStageButtonLabel != null)
+                bulkStageButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.bulk_stage", "일괄 등록", "Bulk Add");
+            if (emptyHintText != null)
+                emptyHintText.text = LocalizationText.Get(
+                    LocalizationTables.UI,
+                    "ui.dismantle.empty_hint",
+                    "분해할 장비를\n드래그하거나\n우클릭하세요.",
+                    "Drag or right-click\nequipment to dismantle.");
+
+            RefreshRarityDropdownOptions();
+        }
+
+        private void RefreshRarityDropdownOptions()
+        {
+            if (maxRarityDropdown == null) return;
+            string[] labels =
+            {
+                LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.rarity.common", "일반 이하", "Up to Common"),
+                LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.rarity.uncommon", "고급 이하", "Up to Uncommon"),
+                LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.rarity.rare", "희귀 이하", "Up to Rare"),
+                LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.rarity.epic", "영웅 이하", "Up to Epic"),
+                LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.rarity.legendary", "전설 이하", "Up to Legendary")
+            };
+
+            int currentValue = maxRarityDropdown.value;
+            if (maxRarityDropdown.options.Count != labels.Length)
+            {
+                maxRarityDropdown.ClearOptions();
+                maxRarityDropdown.AddOptions(new List<string>(labels));
+            }
+            else
+            {
+                for (int i = 0; i < labels.Length; i++)
+                    maxRarityDropdown.options[i].text = labels[i];
+            }
+            maxRarityDropdown.SetValueWithoutNotify(Mathf.Clamp(currentValue, 0, labels.Length - 1));
+            maxRarityDropdown.RefreshShownValue();
+        }
+
+        private void OnLanguageChanged()
+        {
+            RefreshLocalization();
+            Refresh();
+        }
+
+        private void OnLocaleChanged(Locale _) => OnLanguageChanged();
+
+        private void OnEnable()
+        {
+            LocalizationText.LanguageChanged -= OnLanguageChanged;
+            LocalizationText.LanguageChanged += OnLanguageChanged;
+            if (LocalizationText.IsConfigured && !isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+                isLocalizationSubscribed = true;
+            }
+            RefreshLocalization();
+            Refresh();
+        }
+
+        private void OnDisable()
+        {
+            LocalizationText.LanguageChanged -= OnLanguageChanged;
+            if (isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+                isLocalizationSubscribed = false;
+            }
+            if (IsOpen) Close();
+        }
+
         private void OnDestroy()
         {
+            LocalizationText.LanguageChanged -= OnLanguageChanged;
+            if (isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+                isLocalizationSubscribed = false;
+            }
             Close();
             if (inventory != null) inventory.OnDataChanged -= OnInventoryChanged;
+            if (dismantleButton != null) dismantleButton.onClick.RemoveListener(Dismantle);
+            if (resetButton != null) resetButton.onClick.RemoveListener(ResetItems);
             if (bulkStageButton != null) bulkStageButton.onClick.RemoveListener(StageByRarity);
             if (maxRarityDropdown != null) maxRarityDropdown.onValueChanged.RemoveListener(OnRarityChanged);
+            if (previousPageButton != null) previousPageButton.onClick.RemoveListener(ShowPreviousPage);
+            if (nextPageButton != null) nextPageButton.onClick.RemoveListener(ShowNextPage);
         }
     }
 }

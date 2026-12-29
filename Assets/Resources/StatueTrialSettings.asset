@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b8ae95d5ec346cbb75a2d1f2aa67cb0, type: 3}
+  m_Name: StatueTrialSettings
+  m_EditorClassIdentifier:
+  spawnChance: 0.15
+  maxPerFloor: 2
+  maxPerRun: 3
+  sprite: {fileID: 21300000, guid: 2d40e3d31e064e8f95cb62de3dd62e23, type: 3}
+  animator: {fileID: 9100000, guid: d7153e247a6b42cfa47b54c31410a92b, type: 2}
+  font: {fileID: 11400000, guid: 92907547b5fbc1d449d6afa3bfa76274, type: 2}
+  countdown: 2
+  monsterCounts: 040000000600000005000000
+  eliteCounts: 000000000000000001000000
+  rewards:
+  - title: 힘의 석상
+    stat: 4
+    color: {r: 1, g: 0.65, b: 0.5, a: 1}
+    bonuses:
+    - 0.03
+    - 0.06
+    - 0.1
+  - title: 생명의 석상
+    stat: 0
+    color: {r: 0.5, g: 1, b: 0.65, a: 1}
+    bonuses:
+    - 0.05
+    - 0.1
+    - 0.15
+  - title: 신속의 석상
+    stat: 6
+    color: {r: 0.55, g: 0.8, b: 1, a: 1}
+    bonuses:
+    - 0.03
+    - 0.05
+    - 0.08

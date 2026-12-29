@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: CornerStone
   koreanName: "\uAC01\uC11D"
-  description_KR: "[보드 가장자리 배치 시]\n• 방어력 +4 (레벨당 +2)"
-  description_EN: "[Board Edge]\n• Defense +4 (+2 / Lv)"
+  description_KR: "[보드 가장자리 배치 시]\n• 방어력 +4 (레벨당 +0.8)"
+  description_EN: "[Board Edge]\n• Defense +4 (+0.8 / Lv)"
   Image: {fileID: 21300000, guid: 779f6cf0bb5af1043a1f68047c55e3ab, type: 3}
   rarity: 0
   level: 1
@@ -56,5 +56,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 1
           value: 4
-          valuePerLevel: 2
+          valuePerLevel: 0.8
           isPercentage: 0

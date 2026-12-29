@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Nytherion.Data.ScriptableObjects.Enemy;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
@@ -11,9 +12,13 @@ namespace Nytherion.GamePlay.Characters.Enemy
         [SerializeField, Min(0.01f)] private float effectDuration = 1.34f;
 
         private Coroutine hideRoutine;
+        private Vector3 originalScale;
+        private EnemyBase owner;
 
         private void Awake()
         {
+            owner = GetComponent<EnemyBase>();
+            if (effectObject != null) originalScale = effectObject.transform.localScale;
             HideEffect();
         }
 
@@ -26,6 +31,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 StopCoroutine(hideRoutine);
 
             effectObject.SetActive(true);
+            effectObject.transform.localScale = originalScale *
+                (owner != null && owner.HasElitePattern(EliteAttackPattern.MeleeTree)
+                    ? Mathf.Max(1f, owner.EliteSettings.rangeMultiplier) : 1f);
             effectAnimator.Play(0, 0, 0f);
             effectAnimator.Update(0f);
             hideRoutine = StartCoroutine(HideAfterDuration());
@@ -52,7 +60,10 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private void HideEffect()
         {
             if (effectObject != null)
+            {
                 effectObject.SetActive(false);
+                effectObject.transform.localScale = originalScale;
+            }
         }
 
         private void OnValidate()

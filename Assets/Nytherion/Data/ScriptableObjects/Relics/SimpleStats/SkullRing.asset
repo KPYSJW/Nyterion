@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Skull Ring
   koreanName: "\uD574\uACE8 \uBC18\uC9C0"
-  description_KR: "• 치명타 피해 +25%"
-  description_EN: "• Crit Damage +25%"
+  description_KR: "• 치명타 피해 +25% (레벨당 +5%)"
+  description_EN: "• Crit Damage +25% (+5% / Lv)"
   Image: {fileID: 21300000, guid: 562652bc2ccd54b46a89ece4420f4121, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
-  effectModules: []
+  effectModules:
+  - condition:
+      rid: -2
+    effects:
+    - rid: 6716071700472005005
   shape:
   - {x: 0, y: 0}
   influenceZones:
@@ -36,7 +40,21 @@ MonoBehaviour:
   preserveCustomInfluenceZones: 1
   synergySeriesId: 
   unlockMilestoneID: 
-  simpleStatModifiers: []
+  simpleStatModifiers:
+  - stat: 14
+    value: 0.25
+    valuePerLevel: 0.05
+    isPercentage: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6716071700472005005
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 14
+          value: 0.25
+          valuePerLevel: 0.05
+          isPercentage: 0

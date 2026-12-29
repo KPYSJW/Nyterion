@@ -28,7 +28,7 @@ namespace Nytherion.GamePlay.Combat
 
         public override void ApplyRelicModifiers(CombatModifierSnapshot modifiers)
         {
-            int level = modifiers.GetActiveLevel("Sacred Grail");
+            int level = modifiers.GetActiveLevel("Crucifix");
             if (level > 0)
             {
                 float bonusReduction = 0.1f + (level - 1) * 0.02f;

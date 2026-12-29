@@ -19,6 +19,15 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private bool hasForcedFacingDirection;
         private Vector2 forcedFacingDirection;
         public Transform player;
+        private EnemyBase cachedOwner;
+        public EnemyBase Owner
+        {
+            get
+            {
+                if (cachedOwner == null) cachedOwner = GetComponent<EnemyBase>();
+                return cachedOwner;
+            }
+        }
         public Nytherion.GamePlay.Dungeon.CrystalDefenseEncounter DefenseCrystal { get; set; }
         private readonly List<Nytherion.GamePlay.Skills.DecoyDummy> decoys = new();
         public Transform CurrentTarget
@@ -627,7 +636,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         
 
-        public void PlayAnimation(string stateName)
+        public void PlayAnimation(string stateName) => PlayAnimation(stateName, false);
+
+        public void PlayAnimation(string stateName, bool restart)
         {
             if (animator == null || !animator.isActiveAndEnabled ||
                 animator.layerCount == 0 || string.IsNullOrEmpty(stateName))
@@ -636,14 +647,16 @@ namespace Nytherion.GamePlay.Characters.Enemy
             int stateHash = Animator.StringToHash(stateName);
             if (animator.HasState(0, stateHash))
             {
-                animator.Play(stateHash);
+                animator.Play(stateHash, 0, restart ? 0f : float.NegativeInfinity);
+                if (restart) animator.Update(0f);
                 return;
             }
 
             int fullPathHash = Animator.StringToHash($"Base Layer.{stateName}");
             if (animator.HasState(0, fullPathHash))
             {
-                animator.Play(fullPathHash);
+                animator.Play(fullPathHash, 0, restart ? 0f : float.NegativeInfinity);
+                if (restart) animator.Update(0f);
             }
         }
 

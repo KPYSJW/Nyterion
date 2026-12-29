@@ -1,3 +1,4 @@
+using Nytherion.Core.Data;
 using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Player;
 using System.Collections;
@@ -17,6 +18,19 @@ namespace Nytherion.GamePlay.Characters.Player
         [Header("전투 후 대기 애니메이션")]
         [Tooltip("마지막 공격·차징·피격 이후 idle 애니메이션을 다시 재생하기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float idleAnimationResumeDelay = 3f;
+
+        [Header("발걸음 효과음")]
+        [Tooltip("이동 시 번갈아 재생할 발걸음 효과음 후보입니다.")]
+        [SerializeField] private AudioClip[] footstepClips;
+        [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.45f;
+        [Tooltip("한 발걸음 효과음이 재생되기까지 이동해야 하는 월드 거리입니다.")]
+        [SerializeField, Min(0.1f)] private float footstepDistance = 1.25f;
+
+        private AudioSource footstepAudioSource;
+        private Vector2 lastFootstepPosition;
+        private bool hasFootstepPosition;
+        private float footstepDistanceAccumulated;
+        private int lastFootstepClipIndex = -1;
 
         private PlayerCombat playerCombat;
         private float lastCombatActivityTime = float.NegativeInfinity;
@@ -38,6 +52,7 @@ namespace Nytherion.GamePlay.Characters.Player
         }
         public bool IsDashPressed => inputManager?.Dash ?? false;
         public PlayerData PlayerData => playerManager?.currentPlayerData;
+        public float DashDistance => playerManager != null ? playerManager.EffectiveDashDistance : 0f;
 
         public bool IsFacingRight { get; private set; } = true;
         public bool IsDashing { get; set; } = false;
@@ -48,6 +63,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private PlayerManager playerManager;
         private PlayerState currentState;
         private bool isInitialized = false;
+        public bool IsInitialized => isInitialized;
         private Vector2 knockbackVelocity;
         private float knockbackDuration;
         private float knockbackTimeRemaining;
@@ -92,6 +108,102 @@ namespace Nytherion.GamePlay.Characters.Player
             }
 
             UpdateIdleAnimation();
+            UpdateFootstepAudio();
+        }
+
+        private void UpdateFootstepAudio()
+        {
+            if (footstepAudioSource != null && footstepAudioSource.isPlaying)
+            {
+                footstepAudioSource.volume = UserSettings.GetSfxVolume();
+            }
+
+            Vector2 currentPosition = transform.position;
+            if (!hasFootstepPosition)
+            {
+                lastFootstepPosition = currentPosition;
+                hasFootstepPosition = true;
+                return;
+            }
+
+            float movedDistance = Vector2.Distance(currentPosition, lastFootstepPosition);
+            lastFootstepPosition = currentPosition;
+
+            if (!isInitialized || IsDashing || IsKnockedBack || Time.timeScale <= 0f ||
+                footstepClips == null || footstepClips.Length == 0 ||
+                MoveInput.sqrMagnitude <= 0.01f || movedDistance <= 0.0001f)
+            {
+                if (MoveInput.sqrMagnitude <= 0.01f)
+                {
+                    // 다시 걷기 시작할 때 첫 발걸음이 자연스럽게 일찍 나오도록 절반 정도 채워 둡니다.
+                    footstepDistanceAccumulated = footstepDistance * 0.55f;
+                }
+                return;
+            }
+
+            footstepDistanceAccumulated += movedDistance;
+            if (footstepDistanceAccumulated < footstepDistance) return;
+            footstepDistanceAccumulated -= footstepDistance;
+
+            PlayFootstepClip();
+        }
+
+        private void PlayFootstepClip()
+        {
+            float sfxVolume = UserSettings.GetSfxVolume();
+            float gain = Mathf.Clamp01(footstepVolume);
+            if (sfxVolume <= 0f || gain <= 0f) return;
+
+            int validCount = 0;
+            int singleIndex = -1;
+            for (int i = 0; i < footstepClips.Length; i++)
+            {
+                if (footstepClips[i] != null)
+                {
+                    validCount++;
+                    singleIndex = i;
+                }
+            }
+
+            if (validCount == 0) return;
+
+            int chosenIndex = singleIndex;
+            if (validCount > 1)
+            {
+                bool hasPrev = lastFootstepClipIndex >= 0 && lastFootstepClipIndex < footstepClips.Length &&
+                    footstepClips[lastFootstepClipIndex] != null;
+                int pick = UnityEngine.Random.Range(0, hasPrev ? validCount - 1 : validCount);
+                int seen = 0;
+                for (int i = 0; i < footstepClips.Length; i++)
+                {
+                    if (footstepClips[i] == null) continue;
+                    if (hasPrev && i == lastFootstepClipIndex) continue;
+                    if (seen == pick)
+                    {
+                        chosenIndex = i;
+                        break;
+                    }
+                    seen++;
+                }
+            }
+
+            lastFootstepClipIndex = chosenIndex;
+            AudioClip clip = footstepClips[chosenIndex];
+            if (clip == null) return;
+
+            if (footstepAudioSource == null)
+            {
+                footstepAudioSource = gameObject.AddComponent<AudioSource>();
+                footstepAudioSource.playOnAwake = false;
+                footstepAudioSource.loop = false;
+                footstepAudioSource.spatialBlend = 0f;
+                footstepAudioSource.dopplerLevel = 0f;
+                footstepAudioSource.priority = 180;
+            }
+
+            footstepAudioSource.volume = sfxVolume;
+            footstepAudioSource.pitch = UnityEngine.Random.Range(0.94f, 1.06f);
+            footstepAudioSource.PlayOneShot(clip, gain);
         }
 
         public void NotifyCombatActivity()

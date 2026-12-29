@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: 168693688529b17c23f035c6b5d548ab
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 72
+        width: 49
+        height: 84
+      alignment: 9
+      pivot: {x: -0.020408, y: 0.404762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae445628308199770800000000000000
+      internalID: 186744683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_1
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 76
+        width: 29
+        height: 80
+      alignment: 9
+      pivot: {x: -0.724138, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf89a877ff4fa4e90800000000000000
+      internalID: 223725990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_2
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 91
+        width: 35
+        height: 65
+      alignment: 9
+      pivot: {x: -0.514286, y: 0.630769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eeb846b3531f8170800000000000000
+      internalID: 106216229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_3
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 12
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: -0.421053, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7a8c6b66ab3dea60800000000000000
+      internalID: 155654982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_4
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 42
+        width: 27
+        height: 24
+      alignment: 9
+      pivot: {x: -1.000000, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d69026b67c090e90800000000000000
+      internalID: 32784970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Chop_5
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 44
+        width: 7
+        height: 22
+      alignment: 9
+      pivot: {x: -3.857143, y: 0.409091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3594d70d0b2a6be30800000000000000
+      internalID: 164886554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 75
+        width: 43
+        height: 81
+      alignment: 9
+      pivot: {x: -0.162791, y: 0.543210}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b2367fd336b00740800000000000000
+      internalID: 15152334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 77
+        width: 37
+        height: 79
+      alignment: 9
+      pivot: {x: -0.351351, y: 0.481013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e40f0038e4c97e40800000000000000
+      internalID: 114557668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: -0.238095, y: 0.230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd598bb172389210800000000000000
+      internalID: 32377988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 9
+        width: 48
+        height: 57
+      alignment: 9
+      pivot: {x: -0.125000, y: 0.210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a770761879f761a10800000000000000
+      internalID: 119105400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 14
+        width: 34
+        height: 52
+      alignment: 9
+      pivot: {x: -0.588235, y: 0.192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86170fc7585aa51e0800000000000000
+      internalID: 212191651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 16
+        width: 15
+        height: 50
+      alignment: 9
+      pivot: {x: -1.333333, y: 0.140000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcb1c450c56f06090800000000000000
+      internalID: 194411930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 71
+        width: 113
+        height: 85
+      alignment: 9
+      pivot: {x: 0.451327, y: 0.258824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27b11cefe7cfec430800000000000000
+      internalID: 121629036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_1
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 261
+        width: 94
+        height: 106
+      alignment: 9
+      pivot: {x: 0.340426, y: 0.405660}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4b153f59037de8e0800000000000000
+      internalID: 256361991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 261
+        width: 96
+        height: 106
+      alignment: 9
+      pivot: {x: 0.354167, y: 0.462264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb8c4ee02d618f70800000000000000
+      internalID: 128133156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 258
+        width: 96
+        height: 109
+      alignment: 9
+      pivot: {x: 0.375000, y: 0.467890}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba0f399ed654f7740800000000000000
+      internalID: 100579854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 258
+        width: 94
+        height: 109
+      alignment: 9
+      pivot: {x: 0.382979, y: 0.477064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ea62b4e251e82e0800000000000000
+      internalID: 9572417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_5
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 266
+        width: 57
+        height: 101
+      alignment: 9
+      pivot: {x: -0.035088, y: 0.514851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1886c98a11dc9cea0800000000000000
+      internalID: 118408098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_6
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 57
+        width: 27
+        height: 9
+      alignment: 9
+      pivot: {x: -1.148148, y: 3.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34602ae89cfa129b0800000000000000
+      internalID: 1337589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_Split_7
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 65
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55b42421e2c6a18c0800000000000000
+      internalID: 183692522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_0
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 74
+        width: 94
+        height: 82
+      alignment: 9
+      pivot: {x: 0.446809, y: 0.329268}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7434ea8ed45d1f60800000000000000
+      internalID: 8482371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 157
+        width: 93
+        height: 100
+      alignment: 9
+      pivot: {x: 0.440860, y: 0.470000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f4cf1aa3de160140800000000000000
+      internalID: 14740650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 166
+        width: 109
+        height: 91
+      alignment: 9
+      pivot: {x: 0.495413, y: 0.516484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00e09f3945073bb60800000000000000
+      internalID: 47751391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_3
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 160
+        width: 108
+        height: 97
+      alignment: 9
+      pivot: {x: 0.481481, y: 0.484536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4731afb30fafad570800000000000000
+      internalID: 11687849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_4
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 157
+        width: 103
+        height: 100
+      alignment: 9
+      pivot: {x: 0.456311, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a738171cf891a7d60800000000000000
+      internalID: 101299086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_5
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 161
+        width: 77
+        height: 96
+      alignment: 9
+      pivot: {x: 0.623377, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46851d74142bf9730800000000000000
+      internalID: 63876376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatchetAttack_Base_Curse_DashSpin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 67
+        width: 61
+        height: 89
+      alignment: 9
+      pivot: {x: 0.803279, y: 0.393258}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6619f4d2ab3f941b0800000000000000
+      internalID: 48293605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 4d037ecaeaa860bc0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HatchetAttack_Base_Curse_Chop_0: 186744683
+      HatchetAttack_Base_Curse_Chop_1: 223725990
+      HatchetAttack_Base_Curse_Chop_2: 106216229
+      HatchetAttack_Base_Curse_Chop_3: 155654982
+      HatchetAttack_Base_Curse_Chop_4: 32784970
+      HatchetAttack_Base_Curse_Chop_5: 164886554
+      HatchetAttack_Base_Curse_Hook_0: 15152334
+      HatchetAttack_Base_Curse_Hook_1: 114557668
+      HatchetAttack_Base_Curse_Hook_2: 32377988
+      HatchetAttack_Base_Curse_Hook_3: 119105400
+      HatchetAttack_Base_Curse_Hook_4: 212191651
+      HatchetAttack_Base_Curse_Hook_5: 194411930
+      HatchetAttack_Base_Curse_Split_0: 121629036
+      HatchetAttack_Base_Curse_Split_1: 256361991
+      HatchetAttack_Base_Curse_Split_2: 128133156
+      HatchetAttack_Base_Curse_Split_3: 100579854
+      HatchetAttack_Base_Curse_Split_4: 9572417
+      HatchetAttack_Base_Curse_Split_5: 118408098
+      HatchetAttack_Base_Curse_Split_6: 1337589
+      HatchetAttack_Base_Curse_Split_7: 183692522
+      HatchetAttack_Base_Curse_DashSpin_0: 8482371
+      HatchetAttack_Base_Curse_DashSpin_1: 14740650
+      HatchetAttack_Base_Curse_DashSpin_2: 47751391
+      HatchetAttack_Base_Curse_DashSpin_3: 11687849
+      HatchetAttack_Base_Curse_DashSpin_4: 101299086
+      HatchetAttack_Base_Curse_DashSpin_5: 63876376
+      HatchetAttack_Base_Curse_DashSpin_6: 48293605
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

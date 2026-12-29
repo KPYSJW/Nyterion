@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: 9b42da20bb8911bab95135d7267156e5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 89
+        width: 83
+        height: 84
+      alignment: 9
+      pivot: {x: 0.445783, y: 0.488095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e3ce3303450d8e0800000000000000
+      internalID: 158366757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 88
+        width: 82
+        height: 85
+      alignment: 9
+      pivot: {x: 0.390244, y: 0.494118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f237b77c041e04c0800000000000000
+      internalID: 260460765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 175
+        width: 86
+        height: 92
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.489130}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53cb4aa91c5611240800000000000000
+      internalID: 261506783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 270
+        width: 87
+        height: 96
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.489583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bae5040b3d3eabbe0800000000000000
+      internalID: 121330449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 367
+        width: 86
+        height: 99
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4b12e5ecf473cca0800000000000000
+      internalID: 70846863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 105
+        width: 75
+        height: 68
+      alignment: 9
+      pivot: {x: 0.293333, y: 0.235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94db23761a9192f40800000000000000
+      internalID: 178770928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 111
+        width: 39
+        height: 62
+      alignment: 9
+      pivot: {x: -0.333333, y: 0.241935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9088529d5e6d01d70800000000000000
+      internalID: 117521475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 179
+        width: 84
+        height: 88
+      alignment: 9
+      pivot: {x: 0.440476, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 961914c746450b0a0800000000000000
+      internalID: 57301404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 270
+        width: 82
+        height: 96
+      alignment: 9
+      pivot: {x: 0.378049, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 629ab770b6c435ab0800000000000000
+      internalID: 233878124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 367
+        width: 74
+        height: 99
+      alignment: 9
+      pivot: {x: 0.283784, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65e41b36e0ec86510800000000000000
+      internalID: 10846126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 468
+        width: 76
+        height: 101
+      alignment: 9
+      pivot: {x: 0.276316, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed02913c646864ee0800000000000000
+      internalID: 4760309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 468
+        width: 70
+        height: 101
+      alignment: 9
+      pivot: {x: 0.228571, y: 0.495050}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 669f7dcb09b3f65b0800000000000000
+      internalID: 259146208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 467
+        width: 68
+        height: 102
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3dd72d1a28595560800000000000000
+      internalID: 157960019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 89
+        width: 45
+        height: 84
+      alignment: 9
+      pivot: {x: -0.111111, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54813abb9e5e37050800000000000000
+      internalID: 86070174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 6
+        width: 91
+        height: 33
+      alignment: 9
+      pivot: {x: 0.329670, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e25a38551236c40800000000000000
+      internalID: 68602336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 48
+        width: 112
+        height: 39
+      alignment: 9
+      pivot: {x: 0.267857, y: 0.487179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2565c8867b2724e30800000000000000
+      internalID: 242388285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 48
+        width: 120
+        height: 39
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.435897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 154444fac82fbba80800000000000000
+      internalID: 190974680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 40
+        width: 109
+        height: 47
+      alignment: 9
+      pivot: {x: 0.275229, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c866dbd420a40ef30800000000000000
+      internalID: 191342968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 124
+        width: 109
+        height: 49
+      alignment: 9
+      pivot: {x: 0.284404, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f309d9a515f1ba730800000000000000
+      internalID: 233973147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 110
+        height: 38
+      alignment: 9
+      pivot: {x: 0.290909, y: 0.710526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76823dc26360ec990800000000000000
+      internalID: 219220028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 47
+        width: 109
+        height: 40
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.725000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c05d72d6971e46710800000000000000
+      internalID: 121487177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 469
+        width: 103
+        height: 100
+      alignment: 9
+      pivot: {x: 0.514563, y: 0.490000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a17a715a1bb3a630800000000000000
+      internalID: 249749263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 572
+        width: 111
+        height: 110
+      alignment: 9
+      pivot: {x: 0.531532, y: 0.481818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be89ef0d0a61b6b00800000000000000
+      internalID: 25024459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 683
+        width: 115
+        height: 118
+      alignment: 9
+      pivot: {x: 0.547826, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66fbf69742c74c80800000000000000
+      internalID: 226772593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 815
+        width: 118
+        height: 124
+      alignment: 9
+      pivot: {x: 0.567797, y: 0.491935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96505eb7bc54897f0800000000000000
+      internalID: 47134239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 811
+        width: 122
+        height: 128
+      alignment: 9
+      pivot: {x: 0.557377, y: 0.507812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7034db0feb366250800000000000000
+      internalID: 176953359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 806
+        width: 125
+        height: 133
+      alignment: 9
+      pivot: {x: 0.560000, y: 0.511278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d4ec6d3e029df2b0800000000000000
+      internalID: 48778097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 802
+        width: 113
+        height: 137
+      alignment: 9
+      pivot: {x: 0.504425, y: 0.510949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b74fd594a86cbe90800000000000000
+      internalID: 200511496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 683
+        width: 118
+        height: 118
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 074a5c307b24dfd50800000000000000
+      internalID: 219383035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 576
+        width: 120
+        height: 106
+      alignment: 9
+      pivot: {x: 0.491667, y: 0.443396}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68a81ff138ac6d7b0800000000000000
+      internalID: 152633344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 574
+        width: 123
+        height: 108
+      alignment: 9
+      pivot: {x: 0.504065, y: 0.435185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 206435c11e0095720800000000000000
+      internalID: 205876686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 570
+        width: 125
+        height: 112
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1baf25182dbf45c0800000000000000
+      internalID: 245454164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 685
+        width: 115
+        height: 116
+      alignment: 9
+      pivot: {x: 0.443478, y: 0.422414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bf756f096d1207e0800000000000000
+      internalID: 146560544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 683
+        width: 120
+        height: 118
+      alignment: 9
+      pivot: {x: 0.450000, y: 0.432203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8320b9edcbd4e150800000000000000
+      internalID: 16407173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 174
+        width: 124
+        height: 93
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff3f19ed9b6710f30800000000000000
+      internalID: 79482387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 367
+        width: 131
+        height: 99
+      alignment: 9
+      pivot: {x: 0.473282, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d90017783fff89840800000000000000
+      internalID: 93375765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 175
+        width: 134
+        height: 92
+      alignment: 9
+      pivot: {x: 0.470149, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ddd0e2961dd00880800000000000000
+      internalID: 87345173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 268
+        width: 121
+        height: 98
+      alignment: 9
+      pivot: {x: 0.396694, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a57aadd6cbed070800000000000000
+      internalID: 96758089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 271
+        width: 109
+        height: 95
+      alignment: 9
+      pivot: {x: 0.339450, y: 0.452632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d05d943fdc7b5d7d0800000000000000
+      internalID: 240966851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 367
+        width: 107
+        height: 99
+      alignment: 9
+      pivot: {x: 0.355140, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bfcb1e0dac31a730800000000000000
+      internalID: 127637269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 468
+        width: 90
+        height: 101
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abe3637b798067610800000000000000
+      internalID: 233019527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Poison_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 468
+        width: 85
+        height: 101
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56fd485d8c73b09c0800000000000000
+      internalID: 74535939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Base_Poison_Swing_0: 158366757
+      BattleStaffAttack_Base_Poison_Swing_1: 260460765
+      BattleStaffAttack_Base_Poison_Swing_2: 261506783
+      BattleStaffAttack_Base_Poison_Swing_3: 121330449
+      BattleStaffAttack_Base_Poison_Swing_4: 70846863
+      BattleStaffAttack_Base_Poison_Swing_5: 178770928
+      BattleStaffAttack_Base_Poison_Swing_6: 117521475
+      BattleStaffAttack_Base_Poison_Return_0: 57301404
+      BattleStaffAttack_Base_Poison_Return_1: 233878124
+      BattleStaffAttack_Base_Poison_Return_2: 10846126
+      BattleStaffAttack_Base_Poison_Return_3: 4760309
+      BattleStaffAttack_Base_Poison_Return_4: 259146208
+      BattleStaffAttack_Base_Poison_Return_5: 157960019
+      BattleStaffAttack_Base_Poison_Return_6: 86070174
+      BattleStaffAttack_Base_Poison_Thrust_0: 68602336
+      BattleStaffAttack_Base_Poison_Thrust_1: 242388285
+      BattleStaffAttack_Base_Poison_Thrust_2: 190974680
+      BattleStaffAttack_Base_Poison_Thrust_3: 191342968
+      BattleStaffAttack_Base_Poison_Thrust_4: 233973147
+      BattleStaffAttack_Base_Poison_Thrust_5: 219220028
+      BattleStaffAttack_Base_Poison_Thrust_6: 121487177
+      BattleStaffAttack_Base_Poison_Spin_0: 249749263
+      BattleStaffAttack_Base_Poison_Spin_1: 25024459
+      BattleStaffAttack_Base_Poison_Spin_2: 226772593
+      BattleStaffAttack_Base_Poison_Spin_3: 47134239
+      BattleStaffAttack_Base_Poison_Spin_4: 176953359
+      BattleStaffAttack_Base_Poison_Spin_5: 48778097
+      BattleStaffAttack_Base_Poison_Spin_6: 200511496
+      BattleStaffAttack_Base_Poison_Spin_7: 219383035
+      BattleStaffAttack_Base_Poison_Spin_8: 152633344
+      BattleStaffAttack_Base_Poison_Spin_9: 205876686
+      BattleStaffAttack_Base_Poison_Spin_10: 245454164
+      BattleStaffAttack_Base_Poison_Spin_11: 146560544
+      BattleStaffAttack_Base_Poison_Spin_12: 16407173
+      BattleStaffAttack_Base_Poison_DashSwing_0: 79482387
+      BattleStaffAttack_Base_Poison_DashSwing_1: 93375765
+      BattleStaffAttack_Base_Poison_DashSwing_2: 87345173
+      BattleStaffAttack_Base_Poison_DashSwing_3: 96758089
+      BattleStaffAttack_Base_Poison_DashSwing_4: 240966851
+      BattleStaffAttack_Base_Poison_DashSwing_5: 127637269
+      BattleStaffAttack_Base_Poison_DashSwing_6: 233019527
+      BattleStaffAttack_Base_Poison_DashSwing_7: 74535939
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

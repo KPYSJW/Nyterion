@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: bd1a959c-0e8b-4efe-8b9a-2225b122c1c4
   itemName_KR: "\uB0C9\uAE30 \uBC29\uC0AC\uAE30"
   itemName_EN: Frost Stream
-  icon: {fileID: 21300000, guid: 8516e77e24df9bd48a3bf8ff7834864f, type: 3}
+  icon: {fileID: 21300000, guid: eb0869e0cdcc5bd489f96de686a40051, type: 3}
   description_KR: "\uC804\uBC29\uC73C\uB85C \uB0C9\uAE30\uB97C \uBC29\uC0AC\uD574
     \uBC94\uC704 \uC548\uC758 \uC801\uC5D0\uAC8C \uC9C0\uC18D\uC801\uC73C\uB85C \uD53C\uD574\uB97C
     \uC90D\uB2C8\uB2E4."
@@ -36,7 +36,23 @@ MonoBehaviour:
   range: 4
   cooldown: 0.4
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: d9509abd82e3c9b4ab8d1982382e98f4, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 52ae554835518cd4d9ab9b2005f8ae66, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 52ae554835518cd4d9ab9b2005f8ae66, type: 3}
+    icon: {fileID: 21300000, guid: eb0869e0cdcc5bd489f96de686a40051, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: b74889aaa5170f4498a2a9eb46cf2b6e, type: 3}
+    icon: {fileID: 21300000, guid: 0dcd6e5fdf33a674ca0b2bd3711ac2b6, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: b01236f70f58ef04aa9489a74418e2ac, type: 3}
+    icon: {fileID: 21300000, guid: ed560e1f381a66241bafeead8b2f5eac, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: db9834da7b06d4448b70a25ec7baf11f, type: 3}
+    icon: {fileID: 21300000, guid: c2f009b2f24bdea46b278dab73c66ac8, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 2d9826275393689438c58da3c0782c4b, type: 3}
+    icon: {fileID: 21300000, guid: 726ee0d492c07194488a7cb974360785, type: 3}
   firePointOffset: {x: 0.5, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.4, y: -0.15, z: 0}
@@ -50,6 +66,7 @@ MonoBehaviour:
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 0}
+  fireSoundVariants: []
   fireSoundVolume: 0.4
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 0}

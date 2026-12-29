@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: 9a2016b3a957ba0b707e737584616fb6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 158
+        width: 124
+        height: 111
+      alignment: 9
+      pivot: {x: 0.467742, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775adfc5911ac5ae0800000000000000
+      internalID: 45171788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 270
+        width: 120
+        height: 122
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 904c22b696cc5d7e0800000000000000
+      internalID: 93960985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 272
+        width: 109
+        height: 120
+      alignment: 9
+      pivot: {x: 0.422018, y: 0.483333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddc21f4c7dc499790800000000000000
+      internalID: 142836067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 394
+        width: 98
+        height: 123
+      alignment: 9
+      pivot: {x: 0.295918, y: 0.455285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb28f4d02b62bfbf0800000000000000
+      internalID: 67423223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 519
+        width: 114
+        height: 130
+      alignment: 9
+      pivot: {x: 0.385965, y: 0.515385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b17bec88cc3c11840800000000000000
+      internalID: 89581485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 171
+        width: 66
+        height: 98
+      alignment: 9
+      pivot: {x: 0.121212, y: 0.448980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac645ae997f5192c0800000000000000
+      internalID: 9189504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 279
+        width: 56
+        height: 113
+      alignment: 9
+      pivot: {x: 0.107143, y: 0.415929}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4744ea95d1005060800000000000000
+      internalID: 219959651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 274
+        width: 131
+        height: 118
+      alignment: 9
+      pivot: {x: 0.480916, y: 0.516949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6994c74433d281a10800000000000000
+      internalID: 188747017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 393
+        width: 133
+        height: 124
+      alignment: 9
+      pivot: {x: 0.496241, y: 0.475806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b22c59e34ad4cad40800000000000000
+      internalID: 45318387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 394
+        width: 107
+        height: 123
+      alignment: 9
+      pivot: {x: 0.383178, y: 0.504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dd2fdee220cedfc0800000000000000
+      internalID: 35710528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 653
+        width: 87
+        height: 132
+      alignment: 9
+      pivot: {x: 0.218391, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864a3911dc86ce370800000000000000
+      internalID: 31269338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 164
+        width: 105
+        height: 105
+      alignment: 9
+      pivot: {x: 0.314286, y: 0.409524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed27caaee0cb6a640800000000000000
+      internalID: 151362891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 654
+        width: 61
+        height: 131
+      alignment: 9
+      pivot: {x: 0.016393, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f0ef8e78935510a0800000000000000
+      internalID: 2354987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 164
+        width: 15
+        height: 105
+      alignment: 9
+      pivot: {x: -1.133333, y: 0.380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25761893348a9eec0800000000000000
+      internalID: 257408842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 180
+        width: 134
+        height: 89
+      alignment: 9
+      pivot: {x: 0.440299, y: 0.112360}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d746d28f09a5ae6e0800000000000000
+      internalID: 217154239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 77
+        width: 123
+        height: 80
+      alignment: 9
+      pivot: {x: 0.252033, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1c0e752cf09d8a0800000000000000
+      internalID: 236374571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 79
+        width: 118
+        height: 78
+      alignment: 9
+      pivot: {x: 0.059322, y: 0.128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9597563c368de50800000000000000
+      internalID: 10893536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 77
+        width: 103
+        height: 80
+      alignment: 9
+      pivot: {x: -0.019417, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb85429238f086310800000000000000
+      internalID: 261504091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 3
+        width: 97
+        height: 73
+      alignment: 9
+      pivot: {x: -0.103093, y: 0.136986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a639c7f19f0c1e300800000000000000
+      internalID: 14984559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 77
+        width: 107
+        height: 80
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25dbd73017db571c0800000000000000
+      internalID: 228962905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 91
+        height: 75
+      alignment: 9
+      pivot: {x: -0.208791, y: 0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c519679c3d6fdf10800000000000000
+      internalID: 130497806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 49
+        width: 73
+        height: 27
+      alignment: 9
+      pivot: {x: -0.424658, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c87b24adff54ed0800000000000000
+      internalID: 85674282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 50
+        width: 67
+        height: 26
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d3a3905ae0094560800000000000000
+      internalID: 26119885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 73
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -21.000000, y: -2.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1e82cc81f9968c0800000000000000
+      internalID: 67110401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 73
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -18.500000, y: -2.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c294c0c344a9ec1b0800000000000000
+      internalID: 243707564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 787
+        width: 153
+        height: 136
+      alignment: 9
+      pivot: {x: 0.450980, y: 0.485294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56b60b52b9aa9e20800000000000000
+      internalID: 102574829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 788
+        width: 147
+        height: 135
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5add257b3e3ba210800000000000000
+      internalID: 16075993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 518
+        width: 139
+        height: 131
+      alignment: 9
+      pivot: {x: 0.395683, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8acd8e15c07cfb8f0800000000000000
+      internalID: 57763321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 653
+        width: 137
+        height: 132
+      alignment: 9
+      pivot: {x: 0.372263, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5729c549858d06480800000000000000
+      internalID: 1216399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 522
+        width: 129
+        height: 127
+      alignment: 9
+      pivot: {x: 0.395349, y: 0.511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e585e065c4d8738e0800000000000000
+      internalID: 34783798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 650
+        width: 134
+        height: 135
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd95326d2dc3e680800000000000000
+      internalID: 151503284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 394
+        width: 98
+        height: 123
+      alignment: 9
+      pivot: {x: 0.357143, y: 0.471545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85f485ed330bca820800000000000000
+      internalID: 51951945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Lightning_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 786
+        width: 98
+        height: 137
+      alignment: 9
+      pivot: {x: 0.377551, y: 0.518248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 157f7d38d59ca4530800000000000000
+      internalID: 209563437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9b1493965ed0072f0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Base_Lightning_Cleave_0: 45171788
+      GreatSwordAttack_Base_Lightning_Cleave_1: 93960985
+      GreatSwordAttack_Base_Lightning_Cleave_2: 142836067
+      GreatSwordAttack_Base_Lightning_Cleave_3: 67423223
+      GreatSwordAttack_Base_Lightning_Cleave_4: 89581485
+      GreatSwordAttack_Base_Lightning_Cleave_5: 9189504
+      GreatSwordAttack_Base_Lightning_Cleave_6: 219959651
+      GreatSwordAttack_Base_Lightning_Return_0: 188747017
+      GreatSwordAttack_Base_Lightning_Return_1: 45318387
+      GreatSwordAttack_Base_Lightning_Return_2: 35710528
+      GreatSwordAttack_Base_Lightning_Return_3: 31269338
+      GreatSwordAttack_Base_Lightning_Return_4: 151362891
+      GreatSwordAttack_Base_Lightning_Return_5: 2354987
+      GreatSwordAttack_Base_Lightning_Return_6: 257408842
+      GreatSwordAttack_Base_Lightning_Slam_0: 217154239
+      GreatSwordAttack_Base_Lightning_Slam_1: 236374571
+      GreatSwordAttack_Base_Lightning_Slam_2: 10893536
+      GreatSwordAttack_Base_Lightning_Slam_3: 261504091
+      GreatSwordAttack_Base_Lightning_Slam_4: 14984559
+      GreatSwordAttack_Base_Lightning_Slam_5: 228962905
+      GreatSwordAttack_Base_Lightning_Slam_6: 130497806
+      GreatSwordAttack_Base_Lightning_Slam_7: 85674282
+      GreatSwordAttack_Base_Lightning_Slam_8: 26119885
+      GreatSwordAttack_Base_Lightning_Slam_9: 67110401
+      GreatSwordAttack_Base_Lightning_Slam_10: 243707564
+      GreatSwordAttack_Base_Lightning_DashRise_0: 102574829
+      GreatSwordAttack_Base_Lightning_DashRise_1: 16075993
+      GreatSwordAttack_Base_Lightning_DashRise_2: 57763321
+      GreatSwordAttack_Base_Lightning_DashRise_3: 1216399
+      GreatSwordAttack_Base_Lightning_DashRise_4: 34783798
+      GreatSwordAttack_Base_Lightning_DashRise_5: 151503284
+      GreatSwordAttack_Base_Lightning_DashRise_6: 51951945
+      GreatSwordAttack_Base_Lightning_DashRise_7: 209563437
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

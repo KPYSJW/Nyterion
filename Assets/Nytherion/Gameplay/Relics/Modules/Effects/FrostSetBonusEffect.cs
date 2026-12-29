@@ -97,6 +97,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         private readonly Dictionary<Texture2D, Sprite[]> shardFrameCache = new Dictionary<Texture2D, Sprite[]>();
         private readonly List<SpriteRenderer> shardVisuals = new List<SpriteRenderer>();
 
+        /// <summary>만년서리 세트 효과가 활성화되어 공격 시 냉기를 부여하는지 여부입니다.</summary>
+        public bool AppliesChill => bonuses.Count > 0;
+
         private float ChillDuration { get; set; }
         private float ShatterChance { get; set; }
         private bool EnableShatter { get; set; }

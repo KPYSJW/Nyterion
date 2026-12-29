@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: c36a7a47768baa585d47114c33ac7513
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_0
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 209
+        width: 120
+        height: 64
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5defd6d65720120800000000000000
+      internalID: 55713389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 208
+        width: 125
+        height: 65
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.415385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20feae8d6c00fe4f0800000000000000
+      internalID: 19525825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_2
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 346
+        width: 110
+        height: 70
+      alignment: 9
+      pivot: {x: 0.418182, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebef7ac9a28cb0e70800000000000000
+      internalID: 151802927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 345
+        width: 121
+        height: 71
+      alignment: 9
+      pivot: {x: 0.504132, y: 0.478873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218a477cae59a9bd0800000000000000
+      internalID: 89553152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_4
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 424
+        width: 105
+        height: 76
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.460526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97f6b4bca9b73d3d0800000000000000
+      internalID: 128750067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_5
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 37
+        width: 95
+        height: 9
+      alignment: 9
+      pivot: {x: 0.357895, y: -2.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90de5752bb4404690800000000000000
+      internalID: 12129758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Sweep_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 13
+        width: 7
+        height: 33
+      alignment: 9
+      pivot: {x: -6.428571, y: -0.060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86e9cfd74e8d89f0800000000000000
+      internalID: 35110481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 510
+        width: 89
+        height: 101
+      alignment: 9
+      pivot: {x: 0.404494, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ce1db0491115fb30800000000000000
+      internalID: 200263463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 501
+        width: 72
+        height: 110
+      alignment: 9
+      pivot: {x: 0.194444, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46efda23101e1820800000000000000
+      internalID: 55926110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 505
+        width: 68
+        height: 106
+      alignment: 9
+      pivot: {x: 0.176471, y: 0.443396}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c05a9b6bf6a6e90800000000000000
+      internalID: 253105387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 511
+        width: 64
+        height: 100
+      alignment: 9
+      pivot: {x: 0.234375, y: 0.420000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b97f1a72aa55960f0800000000000000
+      internalID: 259689226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 345
+        width: 70
+        height: 71
+      alignment: 9
+      pivot: {x: 0.171429, y: 0.183099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 158f5e023c8a27670800000000000000
+      internalID: 165810444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 43
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: 4.250000, y: 13.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658b5423d07657540800000000000000
+      internalID: 185811952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 149
+        width: 20
+        height: 58
+      alignment: 9
+      pivot: {x: -0.900000, y: 0.189655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c835ac6843ae72080800000000000000
+      internalID: 19910859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_0
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 53
+        width: 82
+        height: 41
+      alignment: 9
+      pivot: {x: 0.317073, y: 0.560976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad779951e7422760800000000000000
+      internalID: 22380375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_1
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 50
+        width: 108
+        height: 44
+      alignment: 9
+      pivot: {x: 0.305556, y: 0.409091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c3f90bccb407b690800000000000000
+      internalID: 44104246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_2
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 12
+        width: 82
+        height: 34
+      alignment: 9
+      pivot: {x: 0.182927, y: 0.382353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b377cf2bd02aa8b50800000000000000
+      internalID: 128212762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 51
+        width: 93
+        height: 43
+      alignment: 9
+      pivot: {x: 0.193548, y: 0.534884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 642682bc8b4124470800000000000000
+      internalID: 80944275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_4
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 31
+        width: 13
+        height: 15
+      alignment: 9
+      pivot: {x: -1.000000, y: -0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed92f97b0c4cd8790800000000000000
+      internalID: 147248240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Stab_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: 3.750000, y: 3.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e41e46e488c0c2f60800000000000000
+      internalID: 34061867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 11
+        width: 99
+        height: 35
+      alignment: 9
+      pivot: {x: 0.393939, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 252771047c25a44d0800000000000000
+      internalID: 29815114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 98
+        width: 115
+        height: 49
+      alignment: 9
+      pivot: {x: 0.295652, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8c5be57380c8a810800000000000000
+      internalID: 212765700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 7
+        width: 109
+        height: 39
+      alignment: 9
+      pivot: {x: 0.192661, y: 0.589744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ef864be73734920800000000000000
+      internalID: 163923155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 52
+        width: 113
+        height: 42
+      alignment: 9
+      pivot: {x: 0.300885, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1fa832600247860800000000000000
+      internalID: 23364133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 47
+        width: 101
+        height: 47
+      alignment: 9
+      pivot: {x: 0.217822, y: 0.553191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 884fbbf17b5a337e0800000000000000
+      internalID: 172362713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 98
+        width: 67
+        height: 49
+      alignment: 9
+      pivot: {x: 0.283582, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2d1d6f0d9f3999b0800000000000000
+      internalID: 173189159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 34
+        width: 64
+        height: 12
+      alignment: 9
+      pivot: {x: -0.046875, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4979d859afa018d0800000000000000
+      internalID: 240693279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 148
+        width: 130
+        height: 59
+      alignment: 9
+      pivot: {x: 0.300000, y: 0.508475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99bc4e334844f3410800000000000000
+      internalID: 138838632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 148
+        width: 135
+        height: 59
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.525424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8dfc06e2f0eeedc0800000000000000
+      internalID: 61069320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 209
+        width: 128
+        height: 64
+      alignment: 9
+      pivot: {x: 0.164062, y: 0.578125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f98e7516337d5a60800000000000000
+      internalID: 259180468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 95
+        width: 141
+        height: 52
+      alignment: 9
+      pivot: {x: 0.191489, y: 0.480769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d551000992acc460800000000000000
+      internalID: 175784940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 212
+        width: 120
+        height: 61
+      alignment: 9
+      pivot: {x: 0.133333, y: 0.524590}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fd3ad9fd5aab04f0800000000000000
+      internalID: 83618242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 95
+        width: 105
+        height: 52
+      alignment: 9
+      pivot: {x: 0.038095, y: 0.480769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83a875944f68befe0800000000000000
+      internalID: 8437731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 37
+        width: 27
+        height: 9
+      alignment: 9
+      pivot: {x: -1.592593, y: -1.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923b9bbb265618240800000000000000
+      internalID: 217746933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 3
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -19.500000, y: 3.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eaed27f25b30c040800000000000000
+      internalID: 158325404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 277
+        width: 124
+        height: 67
+      alignment: 9
+      pivot: {x: 0.241935, y: 0.462687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ef2b4cab40cf2d60800000000000000
+      internalID: 64116999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 277
+        width: 164
+        height: 67
+      alignment: 9
+      pivot: {x: 0.237805, y: 0.432836}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c0c774343eff8c0800000000000000
+      internalID: 18324895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 345
+        width: 164
+        height: 71
+      alignment: 9
+      pivot: {x: 0.189024, y: 0.535211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48d00d87b6242c730800000000000000
+      internalID: 133893533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 417
+        width: 155
+        height: 83
+      alignment: 9
+      pivot: {x: 0.187097, y: 0.530120}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d474fde9fe7b45540800000000000000
+      internalID: 265286830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_4
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 417
+        width: 154
+        height: 83
+      alignment: 9
+      pivot: {x: 0.194805, y: 0.506024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6fe8989f7c95dcf0800000000000000
+      internalID: 207280933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_5
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 522
+        width: 153
+        height: 89
+      alignment: 9
+      pivot: {x: 0.209150, y: 0.528090}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eba11cc31a99bfa0800000000000000
+      internalID: 214425602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 149
+        width: 158
+        height: 58
+      alignment: 9
+      pivot: {x: 0.183544, y: 0.689655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 817b296aed0cbe600800000000000000
+      internalID: 147022430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 274
+        width: 117
+        height: 70
+      alignment: 9
+      pivot: {x: 0.119658, y: 0.700000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09975b00d3163330800000000000000
+      internalID: 138299466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Epic_Lightning_DashThrust_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 3
+        width: 4
+        height: 3
+      alignment: 9
+      pivot: {x: -21.250000, y: -3.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc01155256543650800000000000000
+      internalID: 228332228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 3711795c5427f5050800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpearAttack_Epic_Lightning_Sweep_0: 55713389
+      SpearAttack_Epic_Lightning_Sweep_1: 19525825
+      SpearAttack_Epic_Lightning_Sweep_2: 151802927
+      SpearAttack_Epic_Lightning_Sweep_3: 89553152
+      SpearAttack_Epic_Lightning_Sweep_4: 128750067
+      SpearAttack_Epic_Lightning_Sweep_5: 12129758
+      SpearAttack_Epic_Lightning_Sweep_6: 35110481
+      SpearAttack_Epic_Lightning_Return_0: 200263463
+      SpearAttack_Epic_Lightning_Return_1: 55926110
+      SpearAttack_Epic_Lightning_Return_2: 253105387
+      SpearAttack_Epic_Lightning_Return_3: 259689226
+      SpearAttack_Epic_Lightning_Return_4: 165810444
+      SpearAttack_Epic_Lightning_Return_5: 185811952
+      SpearAttack_Epic_Lightning_Return_6: 19910859
+      SpearAttack_Epic_Lightning_Stab_0: 22380375
+      SpearAttack_Epic_Lightning_Stab_1: 44104246
+      SpearAttack_Epic_Lightning_Stab_2: 128212762
+      SpearAttack_Epic_Lightning_Stab_3: 80944275
+      SpearAttack_Epic_Lightning_Stab_4: 147248240
+      SpearAttack_Epic_Lightning_Stab_5: 34061867
+      SpearAttack_Epic_Lightning_Thrust_0: 29815114
+      SpearAttack_Epic_Lightning_Thrust_1: 212765700
+      SpearAttack_Epic_Lightning_Thrust_2: 163923155
+      SpearAttack_Epic_Lightning_Thrust_3: 23364133
+      SpearAttack_Epic_Lightning_Thrust_4: 172362713
+      SpearAttack_Epic_Lightning_Thrust_5: 173189159
+      SpearAttack_Epic_Lightning_Thrust_6: 240693279
+      SpearAttack_Epic_Lightning_Finish_0: 138838632
+      SpearAttack_Epic_Lightning_Finish_1: 61069320
+      SpearAttack_Epic_Lightning_Finish_2: 259180468
+      SpearAttack_Epic_Lightning_Finish_3: 175784940
+      SpearAttack_Epic_Lightning_Finish_4: 83618242
+      SpearAttack_Epic_Lightning_Finish_5: 8437731
+      SpearAttack_Epic_Lightning_Finish_6: 217746933
+      SpearAttack_Epic_Lightning_Finish_7: 158325404
+      SpearAttack_Epic_Lightning_DashThrust_0: 64116999
+      SpearAttack_Epic_Lightning_DashThrust_1: 18324895
+      SpearAttack_Epic_Lightning_DashThrust_2: 133893533
+      SpearAttack_Epic_Lightning_DashThrust_3: 265286830
+      SpearAttack_Epic_Lightning_DashThrust_4: 207280933
+      SpearAttack_Epic_Lightning_DashThrust_5: 214425602
+      SpearAttack_Epic_Lightning_DashThrust_6: 147022430
+      SpearAttack_Epic_Lightning_DashThrust_7: 138299466
+      SpearAttack_Epic_Lightning_DashThrust_8: 228332228
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

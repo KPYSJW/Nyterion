@@ -14,6 +14,7 @@ namespace Nytherion.GamePlay.Combat
     public class CrimsonLotusBeam : MonoBehaviour, IProjectileGateBeam
     {
         public const int DefaultSortingOrder = 2;
+        private static readonly int MainTexProperty = Shader.PropertyToID("_MainTex");
         private static readonly int ColorProperty = Shader.PropertyToID("_Color");
         private static readonly int TilingProperty = Shader.PropertyToID("_Tiling");
         private static readonly int AnimationTimeProperty = Shader.PropertyToID("_AnimationTime");
@@ -69,6 +70,11 @@ namespace Nytherion.GamePlay.Combat
         private Vector3 startEffectBaseScale;
         private Vector3 endEffectBaseScale;
         private bool endpointScalesCached;
+        private RuntimeAnimatorController defaultStartController;
+        private RuntimeAnimatorController defaultEndController;
+        private bool defaultEndpointControllersCached;
+        private Texture2D beamTextureOverride;
+        private RuntimeAnimatorController endpointAnimatorOverride;
         private readonly ProjectileGateBeamPath<CrimsonLotusBeam> gatePath = new ProjectileGateBeamPath<CrimsonLotusBeam>();
         private CrimsonLotusBeam gateSource;
         private CrimsonLotusWeaponData settings;
@@ -85,6 +91,9 @@ namespace Nytherion.GamePlay.Combat
             gatePath.Clear();
             gateSource = null;
             settings = data;
+            CacheDefaultEndpointControllers();
+            beamTextureOverride = data.GetRarityBeamTexture();
+            endpointAnimatorOverride = data.GetRarityEndpointAnimator();
             this.owner = owner;
             ownerRenderer = owner.GetComponentInChildren<SpriteRenderer>();
             this.origin = origin;
@@ -307,6 +316,9 @@ namespace Nytherion.GamePlay.Combat
             targetFilter = source.targetFilter;
             obstructionFilter = source.obstructionFilter;
             beamColor = source.beamColor;
+            CacheDefaultEndpointControllers();
+            beamTextureOverride = source.beamTextureOverride;
+            endpointAnimatorOverride = source.endpointAnimatorOverride;
             IsFiring = source.IsFiring;
             initialized = true;
             EnsureVisualBuffer();
@@ -407,6 +419,10 @@ namespace Nytherion.GamePlay.Combat
             // 풀에 이미 만들어진 빔도 안전하게 재사용하도록 매 사용 시 보장합니다.
             if (materialProperties == null) materialProperties = new MaterialPropertyBlock();
             materialProperties.Clear();
+            if (beamTextureOverride != null)
+            {
+                materialProperties.SetTexture(MainTexProperty, beamTextureOverride);
+            }
             materialProperties.SetColor(ColorProperty,
                 new Color(beamColor.r, beamColor.g, beamColor.b, visibility));
             materialProperties.SetFloat(TilingProperty,
@@ -428,20 +444,49 @@ namespace Nytherion.GamePlay.Combat
                 sortingOrder);
         }
 
+        private void CacheDefaultEndpointControllers()
+        {
+            if (defaultEndpointControllersCached) return;
+            defaultStartController = GetEndpointController(startEffectRenderer);
+            defaultEndController = GetEndpointController(endEffectRenderer);
+            defaultEndpointControllersCached = true;
+        }
+
+        private static RuntimeAnimatorController GetEndpointController(SpriteRenderer endpoint)
+        {
+            if (endpoint == null) return null;
+            Animator animator = endpoint.GetComponent<Animator>();
+            return animator != null ? animator.runtimeAnimatorController : null;
+        }
+
         private void PrepareEndpointEffect(SpriteRenderer endpoint)
         {
             if (endpoint == null) return;
 
+            CacheDefaultEndpointControllers();
             endpoint.enabled = true;
             endpoint.color = Color.white;
             endpoint.sortingLayerID = lineRenderer.sortingLayerID;
             endpoint.sortingOrder = endpoint == endEffectRenderer ? WeaponVFXHelper.HitEffectSortingOrder : lineRenderer.sortingOrder + 1;
             Animator animator = endpoint.GetComponent<Animator>();
-            if (animator != null && animator.runtimeAnimatorController != null)
+            if (animator != null)
             {
-                animator.enabled = true;
-                animator.Rebind();
-                animator.Update(0f);
+                RuntimeAnimatorController defaultController = endpoint == endEffectRenderer
+                    ? defaultEndController
+                    : defaultStartController;
+                RuntimeAnimatorController targetController = endpointAnimatorOverride != null
+                    ? endpointAnimatorOverride
+                    : defaultController;
+                if (animator.runtimeAnimatorController != targetController)
+                {
+                    animator.runtimeAnimatorController = targetController;
+                }
+                if (animator.runtimeAnimatorController != null)
+                {
+                    animator.enabled = true;
+                    animator.Rebind();
+                    animator.Update(0f);
+                }
             }
         }
 
@@ -563,6 +608,8 @@ namespace Nytherion.GamePlay.Combat
             }
             owner = null;
             origin = null;
+            beamTextureOverride = null;
+            endpointAnimatorOverride = null;
             cachedCamera = null;
             overlaps.Clear();
             hitTargets.Clear();
@@ -593,6 +640,8 @@ namespace Nytherion.GamePlay.Combat
             origin = null;
             gateSource = null;
             settings = null;
+            beamTextureOverride = null;
+            endpointAnimatorOverride = null;
             cachedCamera = null;
             overlaps.Clear();
             obstructions.Clear();

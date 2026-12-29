@@ -56,6 +56,8 @@ namespace Nytherion.GamePlay.Dungeon
             public bool cleared;
             public CrystalDefenseSaveData crystalState;
             public CrystalDefenseEncounter crystalDefense;
+            public StatueTrialSaveData statueState;
+            public StatueTrialEncounter statueTrial;
             public BoundsInt Bounds => new BoundsInt(Vector3Int.RoundToInt(center - (Vector2)size / 2), (Vector3Int)size);
 
             // 방의 그리드 위치와 크기를 받아 기본 방 데이터를 생성합니다.
@@ -177,9 +179,12 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (dungeonData == null)
             {
-                Debug.LogError("DungeonData가 할당되지 않았습니다! 던전 생성을 중단합니다.");
+                _dungeonManager?.MarkGenerationFailed("DungeonData가 할당되지 않았습니다! 던전 생성을 중단합니다.");
                 yield break;
             }
+
+            _dungeonManager?.SetLoadingStatus("던전 구조 생성 중", 0.38f);
+            yield return null;
 
             DungeonBuildResult result = null;
 
@@ -189,13 +194,20 @@ namespace Nytherion.GamePlay.Dungeon
             }));
 
             if (result == null)
+            {
+                _dungeonManager?.MarkGenerationFailed("던전 구조를 생성하지 못했습니다.");
                 yield break;
+            }
 
-            yield return StartCoroutine(ApplyDungeon(result));
+            AssignStatueTrials(result);
+            yield return StartCoroutine(ApplyDungeon(result, notifyReady: false));
 
+            _dungeonManager?.SetLoadingStatus("던전 상태 저장 중", 0.84f);
             DungeonMapSaveData snapshot = CreateSaveDataFromResult(result);
             _dungeonManager?.SetCurrentMapSaveData(snapshot);
             _dungeonManager?.InitializeDungeonCheckpoint(result.startRoom);
+
+            NotifyDungeonGenerated(result.startRoom);
         }
 
         // 저장 데이터를 런타임 던전 결과로 변환한 뒤 화면과 매니저에 적용합니다.
@@ -203,16 +215,21 @@ namespace Nytherion.GamePlay.Dungeon
         {
             if (saveData == null || !saveData.hasMap)
             {
+                _dungeonManager?.MarkGenerationFailed("복원할 던전 저장 데이터가 유효하지 않습니다.");
                 yield break;
             }
+
+            _dungeonManager?.SetLoadingStatus("저장된 던전 불러오는 중", 0.38f);
+            yield return null;
 
             DungeonBuildResult result = CreateResultFromSaveData(saveData);
             if (result == null)
             {
+                _dungeonManager?.MarkGenerationFailed("저장된 던전 데이터를 복원하지 못했습니다.");
                 yield break;
             }
 
-            yield return StartCoroutine(ApplyDungeon(result));
+            yield return StartCoroutine(ApplyDungeon(result, notifyReady: true));
         }
 
         // 방 배치, 바닥, 포탈, 장애물, 벽 데이터를 생성해 던전 빌드 결과를 만듭니다.
@@ -243,18 +260,25 @@ namespace Nytherion.GamePlay.Dungeon
 
             Room startRoom = DesignateSpecialRooms(roomGrid);
 
-            (Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> totalFloorPositions) = CreateAllFloors(roomGrid);
+            Dictionary<Room, HashSet<Vector2Int>> roomFloorData = new Dictionary<Room, HashSet<Vector2Int>>();
+            HashSet<Vector2Int> totalFloorPositions = new HashSet<Vector2Int>();
+            yield return StartCoroutine(CreateAllRoomFloorsCoroutine(roomGrid, roomFloorData, totalFloorPositions, 1));
 
             CompactCombatRoomOutlines(roomFloorData, totalFloorPositions);
+            yield return null;
 
             (HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<Tuple<Vector2Int, Vector2Int>> portalLinks) =
                 ConnectRoomsAndCreatePortals(roomGrid, roomFloorData, totalFloorPositions);
+            yield return null;
 
             CarveRoomInteriors(roomFloorData, totalFloorPositions, portalPositions);
+            yield return null;
 
             HashSet<Vector2Int> wallPositions = NormalizeGeneratedWalls(roomFloorData, totalFloorPositions);
+            yield return null;
 
             List<PlacedObstacleData> obstacles = PlaceObstaclesInRooms(roomFloorData, portalPositions, totalFloorPositions);
+            yield return null;
 
             List<Room> rooms = roomGrid.Values.ToList();
             AssignRoomIds(rooms);
@@ -376,16 +400,23 @@ namespace Nytherion.GamePlay.Dungeon
         }
 
         // 생성 또는 복원된 던전 결과를 타일맵, 몬스터, 네비메시, 매니저에 반영합니다.
-        public IEnumerator ApplyDungeon(DungeonBuildResult result)
+        public IEnumerator ApplyDungeon(DungeonBuildResult result, bool notifyReady = true)
         {
-            if (result == null) yield break;
+            if (result == null)
+            {
+                _dungeonManager?.MarkGenerationFailed("적용할 던전 결과가 없습니다.");
+                yield break;
+            }
 
             dungeonNavMeshBuilder?.BeginDungeonBuild();
             _dungeonManager?.ClearDungeonData();
             tilemapVisualizer.Clear();
             tilemapVisualizer.ApplyDungeonTiles(dungeonData);
 
-            VisualizeDungeon(
+            _dungeonManager?.SetLoadingStatus("타일맵 및 오브젝트 배치 중", 0.50f);
+            yield return null;
+
+            yield return StartCoroutine(VisualizeDungeonCoroutine(
                 result.totalFloorPositions,
                 result.roomFloorData,
                 result.portalPositions,
@@ -394,14 +425,21 @@ namespace Nytherion.GamePlay.Dungeon
                 result.rooms,
                 result.startRoom,
                 result.portalLinks
-            );
+            ));
 
             RegisterPortalLinks(result.portalLinks);
 
-             if (dungeonNavMeshBuilder != null)
+            if (dungeonNavMeshBuilder != null)
             {
-                yield return StartCoroutine(dungeonNavMeshBuilder.RebuildNavMeshCoroutine());
+                _dungeonManager?.SetLoadingStatus("길찾기 데이터 생성 중", 0.64f);
+                yield return StartCoroutine(dungeonNavMeshBuilder.RebuildNavMeshCoroutine(progress =>
+                {
+                    _dungeonManager?.SetLoadingStatus("길찾기 데이터 생성 중", Mathf.Lerp(0.64f, 0.78f, progress));
+                }));
             }
+
+            _dungeonManager?.SetLoadingStatus("몬스터 및 방 배치 중", 0.78f);
+            yield return null;
 
             SpawnMonstersInRooms(
                 result.rooms.ToDictionary(room => room.gridPos, room => room),
@@ -414,10 +452,63 @@ namespace Nytherion.GamePlay.Dungeon
                 result.roomFloorData
             );
 
-            OnDungeonGenerated?.Invoke(result.startRoom);
+            if (notifyReady)
+            {
+                NotifyDungeonGenerated(result.startRoom);
+            }
+        }
+
+        private void NotifyDungeonGenerated(Room startRoom)
+        {
+            _dungeonManager?.SetLoadingStatus("플레이어 배치 중", 0.88f);
+            OnDungeonGenerated?.Invoke(startRoom);
         }
 
         // 런타임 던전 결과를 JSON 저장이 가능한 던전 맵 데이터로 변환합니다.
+        private void AssignStatueTrials(DungeonBuildResult result)
+        {
+            var settings = dungeonData.statueTrialSettings != null ? dungeonData.statueTrialSettings :
+                Resources.Load<StatueTrialSettings>("StatueTrialSettings");
+            if (settings == null || _dungeonManager == null || settings.rewards == null) return;
+            var rewards = settings.rewards.Where(settings.IsUsableReward).ToArray();
+            if (rewards.Length == 0) return;
+            int remaining = Mathf.Min(Mathf.Max(0, settings.maxPerFloor),
+                Mathf.Max(0, settings.maxPerRun - _dungeonManager.RunStatueCount));
+            var candidates = result.rooms.Where(room => room.type == RoomType.Normal).ToList();
+            // Shuffle before applying the cap so early rooms do not always take priority.
+            for (int i = candidates.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+            }
+            foreach (var room in candidates)
+            {
+                if (remaining <= 0) break;
+                if (Random.value >= settings.spawnChance) continue;
+                var floor = result.roomFloorData[room];
+                var points = floor.Where(tile =>
+                    Enumerable.Range(-2, 5).All(x => Enumerable.Range(-2, 5).All(y =>
+                        floor.Contains(tile + new Vector2Int(x, y)))) &&
+                    !result.obstacles.Any(obstacle => Vector2.Distance(obstacle.worldPosition, (Vector2)tile) < 3f) &&
+                    !result.portalPositions.Any(portal => (portal - tile).sqrMagnitude < 16))
+                    .OrderBy(tile => tile.x).ThenBy(tile => tile.y).ToList();
+                if (points.Count == 0) continue;
+                Vector2 position = (Vector2)points[Random.Range(0, points.Count)] + Vector2.one * 0.5f;
+                var reward = rewards[Random.Range(0, rewards.Length)];
+                room.statueState = new StatueTrialSaveData
+                {
+                    x = position.x, y = position.y, title = reward.title, stat = reward.stat,
+                    bonuses = reward.bonuses.Take(settings.StageCount).ToList(),
+                    monsterCounts = settings.monsterCounts.Take(settings.StageCount).Select(count => Mathf.Max(1, count)).ToList(),
+                    eliteCounts = Enumerable.Range(0, settings.StageCount).Select(index =>
+                        settings.eliteCounts != null && index < settings.eliteCounts.Length ?
+                        Mathf.Clamp(settings.eliteCounts[index], 0, Mathf.Max(1, settings.monsterCounts[index])) : 0).ToList()
+                };
+                _dungeonManager.RegisterStatueSpawn();
+                remaining--;
+            }
+        }
+
         private DungeonMapSaveData CreateSaveDataFromResult(DungeonBuildResult result)
         {
             DungeonMapSaveData data = new DungeonMapSaveData();
@@ -445,6 +536,7 @@ namespace Nytherion.GamePlay.Dungeon
                     bossSpawnY = room.bossSpawnPoint?.y ?? 0f,
                     visited = room.visited,
                     cleared = room.cleared,
+                    statueTrial = room.statueTrial != null ? room.statueTrial.CaptureState() : room.statueState,
                     crystalDefense = room.crystalDefense != null
                         ? room.crystalDefense.CaptureState() : room.crystalState
                 };
@@ -532,6 +624,7 @@ namespace Nytherion.GamePlay.Dungeon
                 room.visited = roomData.visited;
                 room.cleared = roomData.cleared;
                 room.crystalState = roomData.crystalDefense;
+                room.statueState = roomData.statueTrial;
 
                 if (roomData.hasBossSpawnPoint)
                     room.bossSpawnPoint = new Vector2(roomData.bossSpawnX, roomData.bossSpawnY);
@@ -744,8 +837,8 @@ namespace Nytherion.GamePlay.Dungeon
             SpawnMonsters(roomGrid, obstacles, roomFloorData);
         }
 
-        // 바닥, 벽, 포탈, 장애물, 특수 방 오브젝트를 그리고 지도 UI를 초기화합니다.
-        private void VisualizeDungeon(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom, List<Tuple<Vector2Int, Vector2Int>> portalLinks)
+        // 바닥, 벽, 포탈, 장애물, 특수 방 오브젝트를 프레임 분산하여 그리고 지도 UI를 초기화합니다.
+        private IEnumerator VisualizeDungeonCoroutine(HashSet<Vector2Int> totalFloorPositions, Dictionary<Room, HashSet<Vector2Int>> roomFloorData, HashSet<Vector2Int> portalPositions, List<Tuple<Room, Room>> roomConnections, List<PlacedObstacleData> obstaclesToPlace, List<Room> allRooms, Room startRoom, List<Tuple<Vector2Int, Vector2Int>> portalLinks)
         {
             HashSet<Vector2Int> allWallPositions = dungeonData.isStage4FinalBoss
                 ? WallGenerator.FindWalls(totalFloorPositions, dungeonData.wallThickness)
@@ -760,6 +853,7 @@ namespace Nytherion.GamePlay.Dungeon
                 }
             }
             tilemapVisualizer.PaintFloorTiles(normalFloorPositions);
+            yield return null;
 
             tilemapVisualizer.PaintSpecialRoomFloors(specialRooms, dungeonData, roomFloorData);
             if (!dungeonData.isStage4FinalBoss)
@@ -776,23 +870,36 @@ namespace Nytherion.GamePlay.Dungeon
                 }
             }
             tilemapVisualizer.PaintPortals(portalPositions);
+            _dungeonManager?.SetLoadingStatus("타일맵 및 오브젝트 배치 중", 0.54f);
+            yield return null;
 
             tilemapVisualizer.PaintWallsWithRuleTile(allWallPositions);
+            yield return null;
+
             if (!dungeonData.isStage4FinalBoss)
                 tilemapVisualizer.PaintWaterPools(roomFloorData.Where(pair => pair.Key.type == RoomType.Normal)
                     .Select(pair => pair.Value));
             if (!dungeonData.isStage4FinalBoss)
                 tilemapVisualizer.PaintFloorDecorations(normalFloorPositions, portalPositions, obstaclesToPlace);
+            _dungeonManager?.SetLoadingStatus("타일맵 및 오브젝트 배치 중", 0.57f);
+            yield return null;
 
             tilemapVisualizer.InstantiateObstacles(obstaclesToPlace);
             tilemapVisualizer.InstantiateSpecialRoomObjects(specialRooms, dungeonData);
+            _dungeonManager?.SetLoadingStatus("타일맵 및 오브젝트 배치 중", 0.60f);
+            yield return null;
+
             tilemapVisualizer.RebuildStage4MapOutline();
             tilemapVisualizer.RebuildSubdividedTilemaps();
+            yield return null;
 
             if (_worldmapController != null && _minimapGenerator != null)
             {
                 _worldmapController.DrawMap(allRooms, roomConnections, dungeonData);
+                yield return null;
                 _minimapGenerator.InitializeMap(tilemapVisualizer, obstaclesToPlace, portalPositions, roomFloorData, allRooms, startRoom, portalLinks);
+                _dungeonManager?.SetLoadingStatus("타일맵 및 오브젝트 배치 중", 0.63f);
+                yield return null;
             }
         }
 
@@ -829,7 +936,7 @@ namespace Nytherion.GamePlay.Dungeon
             HashSet<Vector2Int> obstaclePositions = new HashSet<Vector2Int>(obstacles.Select(o => Vector2Int.RoundToInt(o.worldPosition)));
 
             bool isBossStage = _dungeonManager == null || _dungeonManager.IsBossStage;
-            foreach (Room room in roomGrid.Values.Where(r => !r.cleared &&
+            foreach (Room room in roomGrid.Values.Where(r => !r.cleared && r.statueState?.battling != true &&
                 (r.type == RoomType.Normal || (r.type == RoomType.Boss && !isBossStage))))
             {
                 if (!roomFloorData.TryGetValue(room, out HashSet<Vector2Int> floorTiles)) continue;
@@ -881,6 +988,7 @@ namespace Nytherion.GamePlay.Dungeon
                             if (enemy != null)
                             {
                                 enemy.Initialize(monsterToSpawn);
+                                enemy.SetElite(Random.value < Mathf.Clamp01(dungeonData.eliteSpawnChance));
                                 if (enemy.aiController == null || !enemy.aiController.enabled)
                                 {
                                     enemy.aiController?.PrepareForPoolReturn();

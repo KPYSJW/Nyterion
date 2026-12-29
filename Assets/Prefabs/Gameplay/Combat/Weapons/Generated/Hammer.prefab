@@ -1,0 +1,1080 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &682040786184982096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 808352225383347244}
+  - component: {fileID: 246528733064828529}
+  - component: {fileID: 684068977152854782}
+  - component: {fileID: 851586748615140251}
+  m_Layer: 0
+  m_Name: Hammer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &808352225383347244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682040786184982096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &246528733064828529
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682040786184982096}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 2cf2872707da2fd0378b5c4838959e2f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &684068977152854782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682040786184982096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f1742a328a52b1a4fc4f50d298bb049, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponData: {fileID: 0}
+  damageMultiplier: 1
+  animator: {fileID: 851586748615140251}
+  elementEffects: {fileID: 11400000, guid: a25e6aaae3c6c63b8548552d006db580, type: 2}
+  comboSteps:
+  - name: "\uD718\uB450\uB974\uAE30"
+    poses:
+    - angle: 76.3
+      reach: 1.9
+      flip: 0
+      grip: 14
+      secondAngle: 76.3
+      secondReach: 1.9
+      secondFlip: 0
+    - angle: 79.8
+      reach: 1.7
+      flip: 0
+      grip: 14
+      secondAngle: 79.8
+      secondReach: 1.7
+      secondFlip: 0
+    - angle: 85.3
+      reach: 1.3
+      flip: 0
+      grip: 14
+      secondAngle: 85.3
+      secondReach: 1.3
+      secondFlip: 0
+    - angle: 92.4
+      reach: 0.8
+      flip: 0
+      grip: 14
+      secondAngle: 92.4
+      secondReach: 0.8
+      secondFlip: 0
+    - angle: 100.7
+      reach: 0.2
+      flip: 0
+      grip: 14
+      secondAngle: 100.7
+      secondReach: 0.2
+      secondFlip: 0
+    - angle: 109.8
+      reach: -0.5
+      flip: 0
+      grip: 14
+      secondAngle: 109.8
+      secondReach: -0.5
+      secondFlip: 0
+    - angle: 119.6
+      reach: -1.2
+      flip: 0
+      grip: 14
+      secondAngle: 119.6
+      secondReach: -1.2
+      secondFlip: 0
+    - angle: 129.4
+      reach: -1.8
+      flip: 0
+      grip: 14
+      secondAngle: 129.4
+      secondReach: -1.8
+      secondFlip: 0
+    - angle: 139.2
+      reach: -2.5
+      flip: 0
+      grip: 14
+      secondAngle: 139.2
+      secondReach: -2.5
+      secondFlip: 0
+    - angle: 148.3
+      reach: -3.2
+      flip: 0
+      grip: 14
+      secondAngle: 148.3
+      secondReach: -3.2
+      secondFlip: 0
+    - angle: 156.6
+      reach: -3.8
+      flip: 0
+      grip: 14
+      secondAngle: 156.6
+      secondReach: -3.8
+      secondFlip: 0
+    - angle: 163.7
+      reach: -4.3
+      flip: 0
+      grip: 14
+      secondAngle: 163.7
+      secondReach: -4.3
+      secondFlip: 0
+    - angle: 169.2
+      reach: -4.7
+      flip: 0
+      grip: 14
+      secondAngle: 169.2
+      secondReach: -4.7
+      secondFlip: 0
+    - angle: 172.7
+      reach: -4.9
+      flip: 0
+      grip: 14
+      secondAngle: 172.7
+      secondReach: -4.9
+      secondFlip: 0
+    - angle: 174.0
+      reach: -5.0
+      flip: 0
+      grip: 14
+      secondAngle: 174.0
+      secondReach: -5.0
+      secondFlip: 0
+    - angle: -30
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: -30
+      secondReach: 8
+      secondFlip: 0
+    - angle: -50
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: -50
+      secondReach: 8
+      secondFlip: 0
+    - angle: -56
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: -56
+      secondReach: 8
+      secondFlip: 0
+    - angle: -59
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -59
+      secondReach: 7
+      secondFlip: 0
+    - angle: -60
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -60
+      secondReach: 7
+      secondFlip: 0
+    - angle: -60
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -60
+      secondReach: 7
+      secondFlip: 0
+    - angle: -60
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -60
+      secondReach: 7
+      secondFlip: 0
+    - angle: -59
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -59
+      secondReach: 7
+      secondFlip: 0
+    - angle: -58
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -58
+      secondReach: 7
+      secondFlip: 0
+    - angle: -56
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -56
+      secondReach: 7
+      secondFlip: 0
+    - angle: -54
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -54
+      secondReach: 7
+      secondFlip: 0
+    - angle: -52
+      reach: 7
+      flip: 0
+      grip: 14
+      secondAngle: -52
+      secondReach: 7
+      secondFlip: 0
+    effects:
+    - tick: 15
+      offset: {x: 0, y: 0}
+      angle: 0
+      frames:
+      - {fileID: 366816753, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816754, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816755, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816756, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816757, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      epicFrames:
+      - {fileID: 289084074, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084075, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084076, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084077, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084078, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      legendaryFrames:
+      - {fileID: 363663520, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663521, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663522, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663523, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663524, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+    hits:
+    - tick: 15
+      activeTicks: 3
+      damageRatio: 1
+      shape: 0
+      range: 57
+      arcCenter: 10
+      arcAngle: 200
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 13
+      set: 0
+  - name: "\uB418\uB3CC\uB824 \uD718\uB450\uB974\uAE30"
+    poses:
+    - angle: -53.4
+      reach: 5.8
+      flip: 1
+      grip: 14
+      secondAngle: -53.4
+      secondReach: 5.8
+      secondFlip: 1
+    - angle: -57.4
+      reach: 5.4
+      flip: 1
+      grip: 14
+      secondAngle: -57.4
+      secondReach: 5.4
+      secondFlip: 1
+    - angle: -63.6
+      reach: 4.7
+      flip: 1
+      grip: 14
+      secondAngle: -63.6
+      secondReach: 4.7
+      secondFlip: 1
+    - angle: -71.4
+      reach: 3.8
+      flip: 1
+      grip: 14
+      secondAngle: -71.4
+      secondReach: 3.8
+      secondFlip: 1
+    - angle: -80.6
+      reach: 2.8
+      flip: 1
+      grip: 14
+      secondAngle: -80.6
+      secondReach: 2.8
+      secondFlip: 1
+    - angle: -90.6
+      reach: 1.7
+      flip: 1
+      grip: 14
+      secondAngle: -90.6
+      secondReach: 1.7
+      secondFlip: 1
+    - angle: -101.0
+      reach: 0.5
+      flip: 1
+      grip: 14
+      secondAngle: -101.0
+      secondReach: 0.5
+      secondFlip: 1
+    - angle: -111.4
+      reach: -0.7
+      flip: 1
+      grip: 14
+      secondAngle: -111.4
+      secondReach: -0.7
+      secondFlip: 1
+    - angle: -121.4
+      reach: -1.8
+      flip: 1
+      grip: 14
+      secondAngle: -121.4
+      secondReach: -1.8
+      secondFlip: 1
+    - angle: -130.6
+      reach: -2.8
+      flip: 1
+      grip: 14
+      secondAngle: -130.6
+      secondReach: -2.8
+      secondFlip: 1
+    - angle: -138.4
+      reach: -3.7
+      flip: 1
+      grip: 14
+      secondAngle: -138.4
+      secondReach: -3.7
+      secondFlip: 1
+    - angle: -144.6
+      reach: -4.4
+      flip: 1
+      grip: 14
+      secondAngle: -144.6
+      secondReach: -4.4
+      secondFlip: 1
+    - angle: -148.6
+      reach: -4.8
+      flip: 1
+      grip: 14
+      secondAngle: -148.6
+      secondReach: -4.8
+      secondFlip: 1
+    - angle: -150.0
+      reach: -5.0
+      flip: 1
+      grip: 14
+      secondAngle: -150.0
+      secondReach: -5.0
+      secondFlip: 1
+    - angle: 36
+      reach: 8
+      flip: 1
+      grip: 14
+      secondAngle: 36
+      secondReach: 8
+      secondFlip: 1
+    - angle: 54
+      reach: 8
+      flip: 1
+      grip: 14
+      secondAngle: 54
+      secondReach: 8
+      secondFlip: 1
+    - angle: 60
+      reach: 8
+      flip: 1
+      grip: 14
+      secondAngle: 60
+      secondReach: 8
+      secondFlip: 1
+    - angle: 63
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 63
+      secondReach: 7
+      secondFlip: 1
+    - angle: 64
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 64
+      secondReach: 7
+      secondFlip: 1
+    - angle: 64
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 64
+      secondReach: 7
+      secondFlip: 1
+    - angle: 64
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 64
+      secondReach: 7
+      secondFlip: 1
+    - angle: 63
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 63
+      secondReach: 7
+      secondFlip: 1
+    - angle: 62
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 62
+      secondReach: 7
+      secondFlip: 1
+    - angle: 61
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 61
+      secondReach: 7
+      secondFlip: 1
+    - angle: 60
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 60
+      secondReach: 7
+      secondFlip: 1
+    - angle: 60
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 60
+      secondReach: 7
+      secondFlip: 1
+    effects:
+    - tick: 14
+      offset: {x: 0, y: 0}
+      angle: 0
+      frames:
+      - {fileID: 366816758, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816759, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816760, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816761, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816762, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      epicFrames:
+      - {fileID: 289084079, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084080, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084081, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084082, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084083, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      legendaryFrames:
+      - {fileID: 363663525, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663526, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663527, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663528, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663529, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+    hits:
+    - tick: 14
+      activeTicks: 3
+      damageRatio: 1
+      shape: 0
+      range: 57
+      arcCenter: -10
+      arcAngle: 200
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 12
+      set: 0
+  - name: "\uB300\uC9C0 \uAC15\uD0C0"
+    poses:
+    - angle: 60.8
+      reach: 3.9
+      flip: 0
+      grip: 14
+      secondAngle: 60.8
+      secondReach: 3.9
+      secondFlip: 0
+    - angle: 62.9
+      reach: 3.7
+      flip: 0
+      grip: 14
+      secondAngle: 62.9
+      secondReach: 3.7
+      secondFlip: 0
+    - angle: 66.3
+      reach: 3.4
+      flip: 0
+      grip: 14
+      secondAngle: 66.3
+      secondReach: 3.4
+      secondFlip: 0
+    - angle: 70.8
+      reach: 3.0
+      flip: 0
+      grip: 14
+      secondAngle: 70.8
+      secondReach: 3.0
+      secondFlip: 0
+    - angle: 76.3
+      reach: 2.4
+      flip: 0
+      grip: 14
+      secondAngle: 76.3
+      secondReach: 2.4
+      secondFlip: 0
+    - angle: 82.6
+      reach: 1.8
+      flip: 0
+      grip: 14
+      secondAngle: 82.6
+      secondReach: 1.8
+      secondFlip: 0
+    - angle: 89.6
+      reach: 1.1
+      flip: 0
+      grip: 14
+      secondAngle: 89.6
+      secondReach: 1.1
+      secondFlip: 0
+    - angle: 97.0
+      reach: 0.4
+      flip: 0
+      grip: 14
+      secondAngle: 97.0
+      secondReach: 0.4
+      secondFlip: 0
+    - angle: 104.9
+      reach: -0.3
+      flip: 0
+      grip: 14
+      secondAngle: 104.9
+      secondReach: -0.3
+      secondFlip: 0
+    - angle: 112.9
+      reach: -1.1
+      flip: 0
+      grip: 14
+      secondAngle: 112.9
+      secondReach: -1.1
+      secondFlip: 0
+    - angle: 121.1
+      reach: -1.9
+      flip: 0
+      grip: 14
+      secondAngle: 121.1
+      secondReach: -1.9
+      secondFlip: 0
+    - angle: 129.1
+      reach: -2.7
+      flip: 0
+      grip: 14
+      secondAngle: 129.1
+      secondReach: -2.7
+      secondFlip: 0
+    - angle: 137.0
+      reach: -3.4
+      flip: 0
+      grip: 14
+      secondAngle: 137.0
+      secondReach: -3.4
+      secondFlip: 0
+    - angle: 144.4
+      reach: -4.1
+      flip: 0
+      grip: 14
+      secondAngle: 144.4
+      secondReach: -4.1
+      secondFlip: 0
+    - angle: 151.4
+      reach: -4.8
+      flip: 0
+      grip: 14
+      secondAngle: 151.4
+      secondReach: -4.8
+      secondFlip: 0
+    - angle: 157.7
+      reach: -5.4
+      flip: 0
+      grip: 14
+      secondAngle: 157.7
+      secondReach: -5.4
+      secondFlip: 0
+    - angle: 163.2
+      reach: -6.0
+      flip: 0
+      grip: 14
+      secondAngle: 163.2
+      secondReach: -6.0
+      secondFlip: 0
+    - angle: 167.7
+      reach: -6.4
+      flip: 0
+      grip: 14
+      secondAngle: 167.7
+      secondReach: -6.4
+      secondFlip: 0
+    - angle: 171.1
+      reach: -6.7
+      flip: 0
+      grip: 14
+      secondAngle: 171.1
+      secondReach: -6.7
+      secondFlip: 0
+    - angle: 173.2
+      reach: -6.9
+      flip: 0
+      grip: 14
+      secondAngle: 173.2
+      secondReach: -6.9
+      secondFlip: 0
+    - angle: 174.0
+      reach: -7.0
+      flip: 0
+      grip: 14
+      secondAngle: 174.0
+      secondReach: -7.0
+      secondFlip: 0
+    - angle: 0
+      reach: 9
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 9
+      secondFlip: 0
+    - angle: 0
+      reach: 9
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 9
+      secondFlip: 0
+    - angle: 3
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 3
+      secondReach: 8
+      secondFlip: 0
+    - angle: 2
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 2
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 0
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 0
+      secondReach: 8
+      secondFlip: 0
+    - angle: 2
+      reach: 8
+      flip: 0
+      grip: 14
+      secondAngle: 2
+      secondReach: 8
+      secondFlip: 0
+    effects:
+    - tick: 21
+      offset: {x: 0, y: 0}
+      angle: 0
+      frames:
+      - {fileID: 366816763, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816764, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816765, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816766, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816767, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816768, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816769, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      epicFrames:
+      - {fileID: 289084084, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084085, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084086, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084087, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084088, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084089, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084090, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      legendaryFrames:
+      - {fileID: 363663530, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663531, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663532, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663533, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663534, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663535, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663536, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+    hits:
+    - tick: 21
+      activeTicks: 2
+      damageRatio: 1.8
+      shape: 0
+      range: 57
+      arcCenter: 40
+      arcAngle: 170
+      lineWidth: 16
+      lineStart: -8
+    - tick: 22
+      activeTicks: 2
+      damageRatio: 0.8
+      shape: 1
+      range: 93
+      arcCenter: 0
+      arcAngle: 180
+      lineWidth: 50
+      lineStart: 2
+    sounds:
+    - tick: 19
+      set: 1
+  dashStep:
+    name: "\uB300\uC2DC \uC62C\uB824\uCE58\uAE30"
+    poses:
+    - angle: -95.2
+      reach: -0.2
+      flip: 1
+      grip: 14
+      secondAngle: -95.2
+      secondReach: -0.2
+      secondFlip: 1
+    - angle: -107.6
+      reach: -0.7
+      flip: 1
+      grip: 14
+      secondAngle: -107.6
+      secondReach: -0.7
+      secondFlip: 1
+    - angle: -122.4
+      reach: -1.3
+      flip: 1
+      grip: 14
+      secondAngle: -122.4
+      secondReach: -1.3
+      secondFlip: 1
+    - angle: -134.8
+      reach: -1.8
+      flip: 1
+      grip: 14
+      secondAngle: -134.8
+      secondReach: -1.8
+      secondFlip: 1
+    - angle: -140.0
+      reach: -2.0
+      flip: 1
+      grip: 14
+      secondAngle: -140.0
+      secondReach: -2.0
+      secondFlip: 1
+    - angle: 28
+      reach: 9
+      flip: 1
+      grip: 14
+      secondAngle: 28
+      secondReach: 9
+      secondFlip: 1
+    - angle: 70
+      reach: 9
+      flip: 1
+      grip: 14
+      secondAngle: 70
+      secondReach: 9
+      secondFlip: 1
+    - angle: 86
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 86
+      secondReach: 7
+      secondFlip: 1
+    - angle: 92
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 92
+      secondReach: 7
+      secondFlip: 1
+    - angle: 95
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 95
+      secondReach: 7
+      secondFlip: 1
+    - angle: 96
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 96
+      secondReach: 7
+      secondFlip: 1
+    - angle: 96
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 96
+      secondReach: 7
+      secondFlip: 1
+    - angle: 96
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 96
+      secondReach: 7
+      secondFlip: 1
+    - angle: 95
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 95
+      secondReach: 7
+      secondFlip: 1
+    - angle: 94
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 94
+      secondReach: 7
+      secondFlip: 1
+    - angle: 92
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 92
+      secondReach: 7
+      secondFlip: 1
+    - angle: 90
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 90
+      secondReach: 7
+      secondFlip: 1
+    - angle: 88
+      reach: 7
+      flip: 1
+      grip: 14
+      secondAngle: 88
+      secondReach: 7
+      secondFlip: 1
+    effects:
+    - tick: 5
+      offset: {x: 0, y: 0}
+      angle: 0
+      frames:
+      - {fileID: 366816770, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816771, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816772, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816773, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816774, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 366816775, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      epicFrames:
+      - {fileID: 289084091, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084092, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084093, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084094, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084095, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 289084096, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      legendaryFrames:
+      - {fileID: 363663537, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663538, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663539, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663540, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663541, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 363663542, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+    hits:
+    - tick: 5
+      activeTicks: 4
+      damageRatio: 1.9
+      shape: 0
+      range: 63
+      arcCenter: 25
+      arcAngle: 220
+      lineWidth: 16
+      lineStart: -8
+    sounds:
+    - tick: 3
+      set: 0
+  comboResetTime: 0.7
+  dashAttackWindow: 0.35
+  idlePose:
+    angle: 75
+    reach: 2
+    flip: 0
+    grip: 14
+    secondAngle: 75
+    secondReach: 2
+    secondFlip: 0
+  handOffset: {x: 0, y: -2}
+  recoverTime: 0.2
+  hasSecondBlade: 0
+  lockedStepIndex: -1
+  waveStepIndices: []
+  wavePrefab: {fileID: 0}
+  waveDelayTicks: 1
+  waveStartDistance: 24
+  waveDamageRatio: 0.7
+  waveDamagePerLevel: 0.1
+  swingSounds:
+  - clips:
+    - {fileID: 8300000, guid: dafc2e91a5ec86cb2c698390ef898843, type: 3}
+    - {fileID: 8300000, guid: 6a6ab77b91a05472d7f9213a74fbfd5a, type: 3}
+    - {fileID: 8300000, guid: 9b0474f7338d55189b02eab7b47c24a8, type: 3}
+    - {fileID: 8300000, guid: b31e4a93c065d555522c8ab5a563410f, type: 3}
+    - {fileID: 8300000, guid: 9df0e5724b9c54a15b70b99c47923cab, type: 3}
+    volume: 0.5
+  - clips:
+    - {fileID: 8300000, guid: 88db15f2f4c3eeab5b48604b0fcede3c, type: 3}
+    - {fileID: 8300000, guid: 269494dfeb6fb344a27fb63e3e616eb0, type: 3}
+    - {fileID: 8300000, guid: f3b6228119021a850a0933082aa822dd, type: 3}
+    - {fileID: 8300000, guid: 2d43b9383f110d19a9e9b824cb9e38f1, type: 3}
+    - {fileID: 8300000, guid: 5bec611f03e6ea622c19a2f4cddfe95f, type: 3}
+    volume: 0.6
+  referenceCooldown: 1.2
+  maxPace: 3
+  maxSizeMultiplier: 2
+--- !u!95 &851586748615140251
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682040786184982096}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

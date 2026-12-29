@@ -135,6 +135,7 @@ namespace Nytherion.GamePlay.Skills
                     continue;
                 }
                 source.CopyGatePayloadTo(collision);
+                ProjectileRarityVisual.Copy(source, output);
                 output.transform.localScale = scale;
                 collision.effectSizeMultiplier = source.effectSizeMultiplier * Mathf.Clamp(data.sizeMultiplier, 0.05f, 0.99f);
                 if (output.TryGetComponent(out IProj projectile)) projectile.SetSpeed(speed);

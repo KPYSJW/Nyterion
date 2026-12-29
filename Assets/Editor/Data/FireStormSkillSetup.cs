@@ -35,21 +35,30 @@ namespace Nytherion.Editor
             { EditorApplication.delayCall += SetupIfMissing; return; }
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             FireStormSkillData data = AssetDatabase.LoadAssetAtPath<FireStormSkillData>(DataPath);
-            if (data == null || data.skillPrefab == null || !data.HasValidFrames) CreateAssets();
+            if (data == null || data.skillPrefab == null || !HasValidHitFrames(data))
+            {
+                CreateAssets();
+                return;
+            }
+            if (!data.HasValidFrames)
+            {
+                SliceStormAndGroundFrames(data, forceUpdate: false);
+                Save(data);
+                Debug.Log("[FireStormSkillSetup] 회오리(8/16/6)·바닥(8/16/6) 애니메이션 연결 완료.", data);
+            }
         }
+
+        private static bool HasValidHitFrames(FireStormSkillData data) =>
+            data.hitFrames != null && data.hitFrames.Length == 7 && data.hitFrames.All(frame => frame != null);
 
         [MenuItem("Tools/Nytherion/Fire Storm/Update Loop Animation")]
         public static void UpdateLoopAnimation()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            // 원본 파일의 수정 시각이 과거여도 교체한 시트를 다시 가져옵니다.
-            AssetDatabase.ImportAsset(Sprites + "Loop.png",
-                ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
             FireStormSkillData data = Require<FireStormSkillData>(DataPath);
-            data.loopFrames = Slice("Loop", 48, 80, 8, 16, new Vector2(0.5f, 0.075f));
-            data.loopFps = 1000f / 70f;
+            SliceStormAndGroundFrames(data, forceUpdate: true);
             Save(data);
-            Debug.Log("[FireStormSkillSetup] 루프 시트 재임포트 및 16프레임·70ms 애니메이션 연결 완료.", data);
+            Debug.Log("[FireStormSkillSetup] 회오리(8/16/6)·바닥(8/16/6) 시트 재임포트 및 애니메이션 연결 완료.", data);
         }
 
         [MenuItem("Tools/Nytherion/Fire Storm/Create Assets")]
@@ -71,17 +80,17 @@ namespace Nytherion.Editor
                 data.targetLayers = LayerMask.GetMask("Enemy");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            data.spawnFrames = Slice("Spawn", 48, 80, 8, 8, new Vector2(0.5f, 0.075f));
-            data.loopFrames = Slice("Loop", 48, 80, 8, 16, new Vector2(0.5f, 0.075f));
-            // 루프 원본의 프레임당 70ms 재생 속도를 유지합니다.
-            data.loopFps = 1000f / 70f;
+            SliceStormAndGroundFrames(data, forceUpdate: false);
             data.hitFrames = Slice("Hit", 64, 64, 7, 7, new Vector2(0.5f, 0.5f));
-            string iconPath = "Assets/Nytherion/Art/Skills/Sprites/FireStorm/FireStorm_Icon.png";
-            AssetDatabase.ImportAsset(iconPath, ImportAssetOptions.ForceSynchronousImport);
-            TextureImporter iconImporter = (TextureImporter)AssetImporter.GetAtPath(iconPath);
-            Configure(iconImporter, SpriteImportMode.Single);
-            iconImporter.SaveAndReimport();
-            data.icon = Require<Sprite>(iconPath);
+            if (data.icon == null)
+            {
+                string iconPath = "Assets/Nytherion/Art/Skills/Sprites/FireStorm/FireStorm_Icon.png";
+                AssetDatabase.ImportAsset(iconPath, ImportAssetOptions.ForceSynchronousImport);
+                TextureImporter iconImporter = (TextureImporter)AssetImporter.GetAtPath(iconPath);
+                Configure(iconImporter, SpriteImportMode.Single);
+                iconImporter.SaveAndReimport();
+                data.icon = Require<Sprite>(iconPath);
+            }
             if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
             {
                 Scene preview = EditorSceneManager.NewPreviewScene();
@@ -123,8 +132,32 @@ namespace Nytherion.Editor
             { pool.items.Add(new GachaItemRate { item = relic, weight = 100 }); Save(pool); }
             Directory.CreateDirectory("output/fire-storm");
             File.WriteAllText("output/fire-storm/setup-result.txt",
-                "FireStorm setup OK: spawn=8, loop=16, hit=7; prefab, skill database, relic database, rare gacha connected.");
-            Debug.Log("[FireStormSkillSetup] 파이어 스톰 스킬과 8/16/7프레임 애니메이션 연결 완료.", data);
+                "FireStorm setup OK: spawn=8, loop=16, end=6, groundSpawn=8, groundLoop=16, groundEnd=6, hit=7; prefab, skill database, relic database, rare gacha connected.");
+            Debug.Log("[FireStormSkillSetup] 파이어 스톰 스킬과 회오리(8/16/6)·바닥(8/16/6)·적중(7) 애니메이션 연결 완료.", data);
+        }
+
+        private static void SliceStormAndGroundFrames(FireStormSkillData data, bool forceUpdate)
+        {
+            if (forceUpdate)
+            {
+                // 원본 파일의 수정 시각이 과거여도 교체한 시트를 다시 가져옵니다.
+                ImportAssetOptions options = ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport;
+                AssetDatabase.ImportAsset(Sprites + "Spawn.png", options);
+                AssetDatabase.ImportAsset(Sprites + "Loop.png", options);
+                AssetDatabase.ImportAsset(Sprites + "End.png", options);
+                AssetDatabase.ImportAsset(Sprites + "GroundSpawn.png", options);
+                AssetDatabase.ImportAsset(Sprites + "GroundLoop.png", options);
+                AssetDatabase.ImportAsset(Sprites + "GroundEnd.png", options);
+            }
+
+            data.spawnFrames = Slice("Spawn", 48, 80, 8, 8, new Vector2(0.5f, 0.075f));
+            data.loopFrames = Slice("Loop", 48, 80, 8, 16, new Vector2(0.5f, 0.075f));
+            data.endFrames = Slice("End", 48, 80, 6, 6, new Vector2(0.5f, 0.075f));
+            data.groundSpawnFrames = Slice("GroundSpawn", 56, 40, 8, 8, new Vector2(0.5f, 0.35f));
+            data.groundLoopFrames = Slice("GroundLoop", 56, 40, 16, 16, new Vector2(0.5f, 0.35f));
+            data.groundEndFrames = Slice("GroundEnd", 56, 40, 6, 6, new Vector2(0.5f, 0.35f));
+            // 루프 원본의 프레임당 70ms 재생 속도를 유지합니다.
+            data.loopFps = 1000f / 70f;
         }
 
         private static Sprite[] Slice(string suffix, int width, int height, int columns, int count, Vector2 pivot)

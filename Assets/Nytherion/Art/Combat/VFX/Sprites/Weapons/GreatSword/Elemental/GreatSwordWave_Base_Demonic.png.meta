@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: a6d31fba72b4e26970a73d180d5dfbd3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 84
+        width: 66
+        height: 85
+      alignment: 9
+      pivot: {x: 0.575758, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 905986f62731bac40800000000000000
+      internalID: 146141905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 55
+        height: 79
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.556962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6caf65f68bdfbc0b0800000000000000
+      internalID: 142954321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 89
+        width: 58
+        height: 80
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a0b548288546460800000000000000
+      internalID: 161804293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 88
+        width: 60
+        height: 81
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c87dca6453aed25d0800000000000000
+      internalID: 139753743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_4
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 88
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.530864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad34267f9635e2c0800000000000000
+      internalID: 208132346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 6
+        width: 49
+        height: 74
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b03c0eb97b763470800000000000000
+      internalID: 154145324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_6
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 2
+        width: 52
+        height: 78
+      alignment: 9
+      pivot: {x: 0.461538, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ff295dce94b444b0800000000000000
+      internalID: 218481622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 87
+        width: 52
+        height: 82
+      alignment: 9
+      pivot: {x: 0.461538, y: 0.512195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0e111b4988ed290800000000000000
+      internalID: 134458281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_8
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 87
+        width: 54
+        height: 82
+      alignment: 9
+      pivot: {x: 0.481481, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c0651f76bbfc1cc0800000000000000
+      internalID: 108268261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_9
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 84
+        width: 58
+        height: 85
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.552941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 965eecdc495a8d810800000000000000
+      internalID: 19917790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_10
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 195
+        width: 61
+        height: 88
+      alignment: 9
+      pivot: {x: 0.540984, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b4b2c3e27fc0d810800000000000000
+      internalID: 108662558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Fly_11
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 193
+        width: 64
+        height: 90
+      alignment: 9
+      pivot: {x: 0.562500, y: 0.544444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 357f42dadb1880d30800000000000000
+      internalID: 15307890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 2
+        width: 39
+        height: 78
+      alignment: 9
+      pivot: {x: -0.051282, y: 0.525641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e08b5a31a906590800000000000000
+      internalID: 152135758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 81
+        width: 52
+        height: 88
+      alignment: 9
+      pivot: {x: 0.096154, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 097ee64e185c34400800000000000000
+      internalID: 124405813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 186
+        width: 58
+        height: 97
+      alignment: 9
+      pivot: {x: 0.103448, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e30b366c353b2420800000000000000
+      internalID: 132052933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_3
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 180
+        width: 62
+        height: 103
+      alignment: 9
+      pivot: {x: 0.096774, y: 0.533981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e47b1f92dcf6960800000000000000
+      internalID: 177968685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_4
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 174
+        width: 72
+        height: 109
+      alignment: 9
+      pivot: {x: 0.180556, y: 0.541284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd62bf3df1457320800000000000000
+      internalID: 18969596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_5
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 174
+        width: 66
+        height: 109
+      alignment: 9
+      pivot: {x: 0.151515, y: 0.559633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26164bba289c31540800000000000000
+      internalID: 239389771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 170
+        width: 55
+        height: 113
+      alignment: 9
+      pivot: {x: 0.036364, y: 0.557522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00113a3a979cb70c0800000000000000
+      internalID: 99988389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 177
+        width: 41
+        height: 106
+      alignment: 9
+      pivot: {x: -0.317073, y: 0.537736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c01168401486b2c0800000000000000
+      internalID: 169780433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_8
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 10
+        width: 40
+        height: 70
+      alignment: 9
+      pivot: {x: -0.350000, y: 0.628571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74f805bbb61388cf0800000000000000
+      internalID: 125774967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Demonic_Vanish_9
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 79
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f995d4b2bbc3bf0800000000000000
+      internalID: 120508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ff79ac79482ee9a90800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordWave_Base_Demonic_Fly_0: 146141905
+      GreatSwordWave_Base_Demonic_Fly_1: 142954321
+      GreatSwordWave_Base_Demonic_Fly_2: 161804293
+      GreatSwordWave_Base_Demonic_Fly_3: 139753743
+      GreatSwordWave_Base_Demonic_Fly_4: 208132346
+      GreatSwordWave_Base_Demonic_Fly_5: 154145324
+      GreatSwordWave_Base_Demonic_Fly_6: 218481622
+      GreatSwordWave_Base_Demonic_Fly_7: 134458281
+      GreatSwordWave_Base_Demonic_Fly_8: 108268261
+      GreatSwordWave_Base_Demonic_Fly_9: 19917790
+      GreatSwordWave_Base_Demonic_Fly_10: 108662558
+      GreatSwordWave_Base_Demonic_Fly_11: 15307890
+      GreatSwordWave_Base_Demonic_Vanish_0: 152135758
+      GreatSwordWave_Base_Demonic_Vanish_1: 124405813
+      GreatSwordWave_Base_Demonic_Vanish_2: 132052933
+      GreatSwordWave_Base_Demonic_Vanish_3: 177968685
+      GreatSwordWave_Base_Demonic_Vanish_4: 18969596
+      GreatSwordWave_Base_Demonic_Vanish_5: 239389771
+      GreatSwordWave_Base_Demonic_Vanish_6: 99988389
+      GreatSwordWave_Base_Demonic_Vanish_7: 169780433
+      GreatSwordWave_Base_Demonic_Vanish_8: 125774967
+      GreatSwordWave_Base_Demonic_Vanish_9: 120508
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

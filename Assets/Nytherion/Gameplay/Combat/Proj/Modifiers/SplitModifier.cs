@@ -43,6 +43,7 @@ namespace Nytherion.GamePlay.Combat
 
                 if (fragment != null)
                 {
+                    ProjectileRarityVisual.Copy(this, fragment);
                     float size = myCol != null ? myCol.effectSizeMultiplier : 1f;
                     fragment.transform.localScale *= size;
                     fragment.transform.rotation = Quaternion.AngleAxis(currentA, Vector3.forward);

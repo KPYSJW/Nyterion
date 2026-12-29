@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 1708c71016ee28c85a994b827bbbbc5c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 179
+        width: 82
+        height: 92
+      alignment: 9
+      pivot: {x: 0.243902, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c271f12f19d3140800000000000000
+      internalID: 68704636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 279
+        width: 55
+        height: 104
+      alignment: 9
+      pivot: {x: -0.145455, y: 0.528846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e28911b6c387e11b0800000000000000
+      internalID: 238560669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 277
+        width: 55
+        height: 106
+      alignment: 9
+      pivot: {x: -0.109091, y: 0.518868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b88a6284f655296c0800000000000000
+      internalID: 191270259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 274
+        width: 56
+        height: 109
+      alignment: 9
+      pivot: {x: -0.071429, y: 0.522936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 193928673ad4a6ce0800000000000000
+      internalID: 2972604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 280
+        width: 58
+        height: 103
+      alignment: 9
+      pivot: {x: -0.051724, y: 0.563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e043e47cf2bff01a0800000000000000
+      internalID: 258492139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 278
+        width: 37
+        height: 105
+      alignment: 9
+      pivot: {x: -0.567568, y: 0.561905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bf32eff9a97b60b0800000000000000
+      internalID: 215155758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 56
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: -1.280000, y: 0.864865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f46dd3a2f2f88eed0800000000000000
+      internalID: 190124745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 170
+        width: 86
+        height: 101
+      alignment: 9
+      pivot: {x: 0.232558, y: 0.564356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808b1976d4c8b2fb0800000000000000
+      internalID: 33924269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_1
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 273
+        width: 68
+        height: 110
+      alignment: 9
+      pivot: {x: 0.073529, y: 0.490909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecbc11842a52612e0800000000000000
+      internalID: 10192347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 272
+        width: 60
+        height: 111
+      alignment: 9
+      pivot: {x: -0.016667, y: 0.504505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eaaef34c0b8d6830800000000000000
+      internalID: 160277547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_3
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 398
+        width: 61
+        height: 113
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658a5362c9a8bb800800000000000000
+      internalID: 114374629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_4
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 272
+        width: 57
+        height: 111
+      alignment: 9
+      pivot: {x: -0.070175, y: 0.477477}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 489fa1e03a5ad6420800000000000000
+      internalID: 148591036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_5
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 281
+        width: 55
+        height: 102
+      alignment: 9
+      pivot: {x: -0.054545, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8acbb2983f7281e30800000000000000
+      internalID: 55800231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Back_6
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 44
+        width: 53
+        height: 49
+      alignment: 9
+      pivot: {x: -0.113208, y: 0.367347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4237205e5ff94740800000000000000
+      internalID: 125487603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 95
+        width: 101
+        height: 74
+      alignment: 9
+      pivot: {x: 0.336634, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e84906afe9d20120800000000000000
+      internalID: 89263521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 99
+        width: 106
+        height: 70
+      alignment: 9
+      pivot: {x: 0.216981, y: 0.185714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4c64e26c10aff1c0800000000000000
+      internalID: 105781006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 96
+        width: 112
+        height: 73
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.178082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf21629b7ae5a6150800000000000000
+      internalID: 160689984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 94
+        width: 126
+        height: 75
+      alignment: 9
+      pivot: {x: 0.198413, y: 0.173333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92e8300c02aeb40b0800000000000000
+      internalID: 225446859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 195
+        width: 114
+        height: 76
+      alignment: 9
+      pivot: {x: 0.096491, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcadfb165dc25bda0800000000000000
+      internalID: 73607060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 48
+        width: 106
+        height: 45
+      alignment: 9
+      pivot: {x: 0.075472, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea0fe95dc8f7bdb0800000000000000
+      internalID: 55852062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 64
+        width: 113
+        height: 29
+      alignment: 9
+      pivot: {x: 0.097345, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dd8083506c527d60800000000000000
+      internalID: 12803888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 63
+        width: 104
+        height: 30
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9584cc60b4dd550800000000000000
+      internalID: 170040240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 99
+        height: 28
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a9c6b534fa5fe20800000000000000
+      internalID: 229898709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 170
+        width: 58
+        height: 101
+      alignment: 9
+      pivot: {x: -0.155172, y: 0.574257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13a2c7ecd62bab70800000000000000
+      internalID: 128787736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 384
+        width: 64
+        height: 127
+      alignment: 9
+      pivot: {x: -0.015625, y: 0.464567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf9581f2b57c7220800000000000000
+      internalID: 260504286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 391
+        width: 80
+        height: 120
+      alignment: 9
+      pivot: {x: 0.162500, y: 0.425000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdeeb76e9fed65880800000000000000
+      internalID: 245385269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 393
+        width: 84
+        height: 118
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f074cba903bda6fc0800000000000000
+      internalID: 132219496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 389
+        width: 92
+        height: 122
+      alignment: 9
+      pivot: {x: 0.239130, y: 0.442623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7114c5f03a40cc00800000000000000
+      internalID: 266777633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 390
+        width: 90
+        height: 121
+      alignment: 9
+      pivot: {x: 0.244444, y: 0.429752}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9822346fd1e94b00800000000000000
+      internalID: 135609857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 188
+        width: 88
+        height: 83
+      alignment: 9
+      pivot: {x: 0.261364, y: 0.156627}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36bb0bdadc8582230800000000000000
+      internalID: 136743616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Fire_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 33
+        width: 71
+        height: 60
+      alignment: 9
+      pivot: {x: 0.338028, y: -0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21d82241b31cbf000800000000000000
+      internalID: 20553672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bd8539de1b4fd9fd0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Legendary_Fire_Swing_0: 68704636
+      HammerAttack_Legendary_Fire_Swing_1: 238560669
+      HammerAttack_Legendary_Fire_Swing_2: 191270259
+      HammerAttack_Legendary_Fire_Swing_3: 2972604
+      HammerAttack_Legendary_Fire_Swing_4: 258492139
+      HammerAttack_Legendary_Fire_Swing_5: 215155758
+      HammerAttack_Legendary_Fire_Swing_6: 190124745
+      HammerAttack_Legendary_Fire_Back_0: 33924269
+      HammerAttack_Legendary_Fire_Back_1: 10192347
+      HammerAttack_Legendary_Fire_Back_2: 160277547
+      HammerAttack_Legendary_Fire_Back_3: 114374629
+      HammerAttack_Legendary_Fire_Back_4: 148591036
+      HammerAttack_Legendary_Fire_Back_5: 55800231
+      HammerAttack_Legendary_Fire_Back_6: 125487603
+      HammerAttack_Legendary_Fire_Slam_0: 89263521
+      HammerAttack_Legendary_Fire_Slam_1: 105781006
+      HammerAttack_Legendary_Fire_Slam_2: 160689984
+      HammerAttack_Legendary_Fire_Slam_3: 225446859
+      HammerAttack_Legendary_Fire_Slam_4: 73607060
+      HammerAttack_Legendary_Fire_Slam_5: 55852062
+      HammerAttack_Legendary_Fire_Slam_6: 12803888
+      HammerAttack_Legendary_Fire_Slam_7: 170040240
+      HammerAttack_Legendary_Fire_Slam_8: 229898709
+      HammerAttack_Legendary_Fire_Upper_0: 128787736
+      HammerAttack_Legendary_Fire_Upper_1: 260504286
+      HammerAttack_Legendary_Fire_Upper_2: 245385269
+      HammerAttack_Legendary_Fire_Upper_3: 132219496
+      HammerAttack_Legendary_Fire_Upper_4: 266777633
+      HammerAttack_Legendary_Fire_Upper_5: 135609857
+      HammerAttack_Legendary_Fire_Upper_6: 136743616
+      HammerAttack_Legendary_Fire_Upper_7: 20553672
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

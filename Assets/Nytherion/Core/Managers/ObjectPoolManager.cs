@@ -20,12 +20,29 @@ namespace Nytherion.Core.Managers
         public List<Pool> pools;
         public Dictionary<string, Queue<GameObject>> poolDictionary;
 
+        public const int DefaultPrewarmPerFrame = 3;
+
+        private struct PrewarmRequest
+        {
+            public GameObject Prefab;
+            public int TargetTotalCount;
+            public int MaxPerFrame;
+        }
+
         private Dictionary<string, Transform> poolRoots;
         private Dictionary<string, Transform> categoryRoots;
         private Dictionary<GameObject, string> instancePoolTags;
         private Dictionary<string, Pool> poolConfigurations;
+        private Dictionary<string, int> poolTotalCounts;
+        private Dictionary<string, int> fallbackInstantiateCounts;
+        private HashSet<GameObject> pooledInstances;
+        private Transform inactivePrewarmHolder;
+        private readonly Dictionary<string, PrewarmRequest> prewarmRequests = new Dictionary<string, PrewarmRequest>();
+        private readonly List<string> prewarmOrder = new List<string>();
 
         private IObjectResolver container;
+
+        public bool HasPendingPrewarm => prewarmOrder.Count > 0;
 
         [Inject]
         public void Construct(IObjectResolver container)
@@ -55,6 +72,9 @@ namespace Nytherion.Core.Managers
             categoryRoots = new Dictionary<string, Transform>();
             instancePoolTags = new Dictionary<GameObject, string>();
             poolConfigurations = new Dictionary<string, Pool>();
+            poolTotalCounts = new Dictionary<string, int>();
+            fallbackInstantiateCounts = new Dictionary<string, int>();
+            pooledInstances = new HashSet<GameObject>();
 
             if (pools == null)
             {
@@ -66,6 +86,197 @@ namespace Nytherion.Core.Managers
                 if (pool.prefab == null) continue;
                 CreateNewPool(pool.tag, pool.prefab, pool.size);
             }
+        }
+
+        private void Update()
+        {
+            if (prewarmOrder.Count > 0)
+            {
+                StepPrewarm();
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            prewarmRequests.Clear();
+            prewarmOrder.Clear();
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+            base.OnDestroy();
+        }
+
+        /// <summary>
+        /// 지정한 프리팹의 풀 총 개수(대기 중 + 사용 중)가 targetTotalCount에 도달할 때까지
+        /// 부족분만 여러 프레임에 나눠 미리 생성합니다.
+        /// 같은 프리팹을 다시 요청하면 더 큰 목표만 반영하며 중복 생성하지 않습니다.
+        /// </summary>
+        public void PrewarmPool(GameObject prefab, int targetTotalCount, int maxPerFrame = DefaultPrewarmPerFrame)
+        {
+            if (this == null || prefab == null || targetTotalCount <= 0) return;
+
+            string tag = prefab.name;
+            int clampedPerFrame = Mathf.Max(1, maxPerFrame);
+
+            // 초기화 전(DI Resolve/로드 단계)에는 Initialize나 풀 구조를 미리 만들지 않고 요청만 보관합니다.
+            if (poolDictionary != null)
+            {
+                EnsurePoolStructure(tag, prefab);
+                if (GetPoolTotalCount(tag) >= targetTotalCount) return;
+            }
+
+            if (prewarmRequests.TryGetValue(tag, out PrewarmRequest existing))
+            {
+                if (targetTotalCount > existing.TargetTotalCount || clampedPerFrame > existing.MaxPerFrame)
+                {
+                    existing.TargetTotalCount = Mathf.Max(existing.TargetTotalCount, targetTotalCount);
+                    existing.MaxPerFrame = Mathf.Max(existing.MaxPerFrame, clampedPerFrame);
+                    prewarmRequests[tag] = existing;
+                }
+                return;
+            }
+
+            prewarmRequests[tag] = new PrewarmRequest
+            {
+                Prefab = prefab,
+                TargetTotalCount = targetTotalCount,
+                MaxPerFrame = clampedPerFrame
+            };
+            prewarmOrder.Add(tag);
+        }
+
+        /// <summary>
+        /// 대기 중인 미리 채우기 요청을 1프레임 분량만큼 진행합니다. (런타임 Update 및 편집 모드 검증 공용)
+        /// </summary>
+        public int StepPrewarm(int? overrideBudget = null)
+        {
+            if (this == null || poolDictionary == null || prewarmOrder.Count == 0) return 0;
+
+            int frameBudget = overrideBudget.HasValue ? Mathf.Max(0, overrideBudget.Value) : DefaultPrewarmPerFrame;
+            if (frameBudget <= 0) return 0;
+
+            int createdThisStep = 0;
+            int index = 0;
+            while (index < prewarmOrder.Count && createdThisStep < frameBudget)
+            {
+                string tag = prewarmOrder[index];
+                if (!prewarmRequests.TryGetValue(tag, out PrewarmRequest req) || req.Prefab == null)
+                {
+                    prewarmRequests.Remove(tag);
+                    prewarmOrder.RemoveAt(index);
+                    continue;
+                }
+
+                EnsurePoolStructure(tag, req.Prefab);
+
+                int currentTotal = GetPoolTotalCount(tag);
+                if (currentTotal >= req.TargetTotalCount)
+                {
+                    prewarmRequests.Remove(tag);
+                    prewarmOrder.RemoveAt(index);
+                    continue;
+                }
+
+                int remainingForTag = req.TargetTotalCount - currentTotal;
+                int allowedForTag = Mathf.Min(req.MaxPerFrame, frameBudget - createdThisStep);
+                int toCreate = Mathf.Min(remainingForTag, allowedForTag);
+
+                if (poolRoots.TryGetValue(tag, out Transform root) && poolDictionary.TryGetValue(tag, out Queue<GameObject> queue))
+                {
+                    for (int i = 0; i < toCreate; i++)
+                    {
+                        GameObject obj = InstantiateInactiveForPool(req.Prefab, root);
+                        if (obj == null) break;
+                        instancePoolTags[obj] = tag;
+                        if (pooledInstances.Add(obj))
+                        {
+                            queue.Enqueue(obj);
+                        }
+                        poolTotalCounts[tag] = GetPoolTotalCount(tag) + 1;
+                        createdThisStep++;
+                    }
+                }
+
+                if (GetPoolTotalCount(tag) >= req.TargetTotalCount)
+                {
+                    prewarmRequests.Remove(tag);
+                    prewarmOrder.RemoveAt(index);
+                }
+                else
+                {
+                    index++;
+                }
+            }
+
+            return createdThisStep;
+        }
+
+        public int GetPoolTotalCount(string tag)
+        {
+            if (string.IsNullOrEmpty(tag) || poolTotalCounts == null) return 0;
+            return poolTotalCounts.TryGetValue(tag, out int total) ? total : 0;
+        }
+
+        public int GetPoolAvailableCount(string tag)
+        {
+            if (string.IsNullOrEmpty(tag) || poolDictionary == null) return 0;
+            return poolDictionary.TryGetValue(tag, out Queue<GameObject> queue) ? queue.Count : 0;
+        }
+
+        public int GetFallbackInstantiateCount(string tag)
+        {
+            if (string.IsNullOrEmpty(tag) || fallbackInstantiateCounts == null) return 0;
+            return fallbackInstantiateCounts.TryGetValue(tag, out int count) ? count : 0;
+        }
+
+        public void ResetFallbackInstantiateCounts()
+        {
+            fallbackInstantiateCounts?.Clear();
+        }
+
+        private Transform EnsureInactivePrewarmHolder()
+        {
+            if (inactivePrewarmHolder != null) return inactivePrewarmHolder;
+            GameObject holderObj = new GameObject("[PrewarmHolder]");
+            holderObj.SetActive(false);
+            holderObj.transform.SetParent(transform, false);
+            inactivePrewarmHolder = holderObj.transform;
+            return inactivePrewarmHolder;
+        }
+
+        private GameObject InstantiateInactiveForPool(GameObject prefab, Transform poolRoot)
+        {
+            if (prefab == null) return null;
+            // 비활성 홀더 아래에서 생성해 OnEnable·소리·이펙트·자동 반환 타이머가 발동하지 않게 합니다.
+            Transform holder = EnsureInactivePrewarmHolder();
+            GameObject obj = container != null ? container.Instantiate(prefab, holder) : Instantiate(prefab, holder);
+            obj.SetActive(false);
+            if (poolRoot != null)
+            {
+                obj.transform.SetParent(poolRoot, false);
+            }
+            return obj;
+        }
+
+        private void EnsurePoolStructure(string tag, GameObject prefab)
+        {
+            if (poolDictionary.ContainsKey(tag)) return;
+
+            Transform categoryRoot = GetCategoryRoot(prefab.name);
+            GameObject rootObj = new GameObject($"[Pool] {tag}");
+            rootObj.transform.SetParent(categoryRoot);
+            poolRoots.Add(tag, rootObj.transform);
+
+            Pool configuration = pools.Find(p => p.tag == tag);
+            if (configuration == null)
+            {
+                configuration = new Pool { tag = tag, prefab = prefab, size = 0 };
+                pools.Add(configuration);
+            }
+            poolConfigurations.Add(tag, configuration);
+            poolDictionary.Add(tag, new Queue<GameObject>());
+            poolTotalCounts[tag] = 0;
         }
 
         public GameObject SpawnFromPool(GameObject prefab, Vector3 position, Quaternion rotation)
@@ -130,7 +341,10 @@ namespace Nytherion.Core.Managers
                 obj.transform.SetParent(rootObj.transform);
                 obj.SetActive(false);
                 instancePoolTags[obj] = tag;
-                objectPool.Enqueue(obj);
+                if (pooledInstances.Add(obj))
+                {
+                    objectPool.Enqueue(obj);
+                }
             }
 
             // 설정 목록은 풀 생성 시 한 번만 찾고, 생성·확장 시에는 태그로 바로 조회한다.
@@ -143,6 +357,7 @@ namespace Nytherion.Core.Managers
             poolConfigurations.Add(tag, configuration);
             
             poolDictionary.Add(tag, objectPool);
+            poolTotalCounts[tag] = size;
         }
 
         public GameObject SpawnFromPool(string tag, Vector3 position, Quaternion rotation)
@@ -171,6 +386,8 @@ namespace Nytherion.Core.Managers
                 {
                     GameObject newObj = container != null ? container.Instantiate(pool.prefab) : Instantiate(pool.prefab);
                     instancePoolTags[newObj] = tag;
+                    poolTotalCounts[tag] = GetPoolTotalCount(tag) + 1;
+                    fallbackInstantiateCounts[tag] = GetFallbackInstantiateCount(tag) + 1;
                     
                     if (poolRoots.TryGetValue(tag, out Transform root))
                     {
@@ -187,6 +404,7 @@ namespace Nytherion.Core.Managers
             }
 
             GameObject obj = queue.Dequeue();
+            pooledInstances.Remove(obj);
             obj.transform.position = position;
             obj.transform.rotation = rotation;
             obj.transform.localScale = originalScale;
@@ -217,6 +435,11 @@ namespace Nytherion.Core.Managers
             if (!poolDictionary.ContainsKey(tag))
             {
                 Destroy(objectToReturn);
+                return;
+            }
+
+            if (!pooledInstances.Add(objectToReturn))
+            {
                 return;
             }
 

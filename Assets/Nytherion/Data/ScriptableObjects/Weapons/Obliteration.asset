@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: 182b467a-119b-430f-b6ab-6c2c873f72f5
   itemName_KR: "\uC18C\uBA78"
   itemName_EN: Obliteration
-  icon: {fileID: 21300000, guid: 4402aec81f1ae2e4a9b00a24e84fdc62, type: 3}
+  icon: {fileID: 21300000, guid: a5a79366bb7bd1046bd0844b2054a98b, type: 3}
   description_KR: "\uBC84\uD2BC\uC744 \uB20C\uB7EC \uCD5C\uB300 4\uB2E8\uACC4 \uCDA9\uC804,
     \uB193\uC73C\uBA74 \uAD11\uC120 \uBC1C\uC0AC. \uB2E8\uACC4\uC5D0 \uB530\uB77C
     \uAD75\uAE30 \uC99D\uAC00, \uC9C0\uC18D \uD53C\uD574."
@@ -37,7 +37,23 @@ MonoBehaviour:
   range: 10
   cooldown: 0.65
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: d885d008b96138d4e9fc95f3fd3719f7, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 05a23e5a6e2223d4d8b6d25104082be5, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 05a23e5a6e2223d4d8b6d25104082be5, type: 3}
+    icon: {fileID: 21300000, guid: a5a79366bb7bd1046bd0844b2054a98b, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: d676583435423d844b58f5ff3ebe3007, type: 3}
+    icon: {fileID: 21300000, guid: db56462f56a65cf4fbf148a25077a0d7, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: d21c97e19c4c0064c9ecbcd7170e258f, type: 3}
+    icon: {fileID: 21300000, guid: 63fce89ffb7b4714bae4a5413f790625, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: c05f00bfc74cc2d4da740fca1c78608f, type: 3}
+    icon: {fileID: 21300000, guid: 94a6f5c1af1695e4a8739f201131a577, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: f0adee48e86433c4daf9ff6747dfd534, type: 3}
+    icon: {fileID: 21300000, guid: effb9f06d31c8674fa5996788fbff409, type: 3}
   firePointOffset: {x: 1.15, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.32, y: -0.12, z: 0}
@@ -47,18 +63,22 @@ MonoBehaviour:
   useStaffRecoil: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: 9c4c4f70ca6642f8a3ea0e5d06494062, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: cec7c95d3079e1641b76a34f305c85a8, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.6
   animatorController: {fileID: 9100000, guid: acf79f7d8e62fe34d81d75039afa6f87, type: 2}
   projectilePrefab: {fileID: 5723629214273418960, guid: 8dd94ee0da0ca9d45a7893049484935d, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 0
   projectileRotationOffset: 0
   extraProjectileMode: 0
   maxChargeTime: 1.2
+  fullChargeRangeMultiplier: 1
   fullChargeProjectileCountMultiplier: 1
   fullChargeProjectileInterval: 0
   fullChargePreparationTime: 0

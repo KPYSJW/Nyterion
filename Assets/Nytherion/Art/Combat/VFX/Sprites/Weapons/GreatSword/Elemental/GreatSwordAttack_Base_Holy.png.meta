@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: aeb1c70510e759587f3afd2d4508b587
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 283
+        width: 126
+        height: 121
+      alignment: 9
+      pivot: {x: 0.484127, y: 0.471074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b555dbb1ca7e35800800000000000000
+      internalID: 52531147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 405
+        width: 125
+        height: 124
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.475806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57f261ef86d127fd0800000000000000
+      internalID: 117279382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 407
+        width: 116
+        height: 122
+      alignment: 9
+      pivot: {x: 0.439655, y: 0.467213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c2f54f7ac53c270800000000000000
+      internalID: 43773653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 286
+        width: 116
+        height: 118
+      alignment: 9
+      pivot: {x: 0.439655, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be40d9238b9803f0800000000000000
+      internalID: 264530269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 407
+        width: 117
+        height: 122
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.467213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 094672103dc7e83e0800000000000000
+      internalID: 54679953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 168
+        width: 88
+        height: 114
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.429825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4acb2a3cff9ae4690800000000000000
+      internalID: 98200940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 170
+        width: 66
+        height: 112
+      alignment: 9
+      pivot: {x: 0.136364, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3834ba5accc87e820800000000000000
+      internalID: 180753430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 283
+        width: 126
+        height: 121
+      alignment: 9
+      pivot: {x: 0.468254, y: 0.479339}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6051207cd236e50800000000000000
+      internalID: 230477966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 406
+        width: 127
+        height: 123
+      alignment: 9
+      pivot: {x: 0.472441, y: 0.479675}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9df2098e224bede0800000000000000
+      internalID: 73313365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 283
+        width: 112
+        height: 121
+      alignment: 9
+      pivot: {x: 0.419643, y: 0.462810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11fc5ea47f8c75100800000000000000
+      internalID: 138327893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 534
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.405405, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d02e69c7c3b4190800000000000000
+      internalID: 57587925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 662
+        width: 112
+        height: 131
+      alignment: 9
+      pivot: {x: 0.401786, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 379e8dda6498d7380800000000000000
+      internalID: 45242269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 530
+        width: 93
+        height: 130
+      alignment: 9
+      pivot: {x: 0.376344, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1dfcd9ded7db61e0800000000000000
+      internalID: 140771616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 662
+        width: 58
+        height: 131
+      alignment: 9
+      pivot: {x: -0.017241, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da4e2bb2bc57de410800000000000000
+      internalID: 138533242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 195
+        width: 129
+        height: 87
+      alignment: 9
+      pivot: {x: 0.457364, y: 0.114943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d3c80f8e66859060800000000000000
+      internalID: 225889910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 198
+        width: 151
+        height: 84
+      alignment: 9
+      pivot: {x: 0.410596, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13564fb1f876a9cc0800000000000000
+      internalID: 51036003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 164
+        height: 84
+      alignment: 9
+      pivot: {x: 0.384146, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5128fe315e1bc15a0800000000000000
+      internalID: 190937358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 87
+        width: 169
+        height: 80
+      alignment: 9
+      pivot: {x: 0.378698, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbf074baa9ac8f480800000000000000
+      internalID: 95800097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 88
+        width: 120
+        height: 79
+      alignment: 9
+      pivot: {x: 0.108333, y: 0.126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4886f0073e8510060800000000000000
+      internalID: 178637525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 117
+        height: 79
+      alignment: 9
+      pivot: {x: 0.102564, y: 0.126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90fea7fde62adb5e0800000000000000
+      internalID: 173254828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 8
+        width: 101
+        height: 74
+      alignment: 9
+      pivot: {x: -0.049505, y: 0.135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ecd57c3ba3a72e0800000000000000
+      internalID: 74313973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 55
+        width: 98
+        height: 27
+      alignment: 9
+      pivot: {x: -0.051020, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2cc4f57faa16ae0800000000000000
+      internalID: 105000558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 55
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324d83424296dcfa0800000000000000
+      internalID: 117587361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 76
+        width: 11
+        height: 6
+      alignment: 9
+      pivot: {x: -6.818182, y: -0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9071fb758d73aeba0800000000000000
+      internalID: 228848322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 81
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: -75.000000, y: -7.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c98a1c5eaef074050800000000000000
+      internalID: 177653488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 531
+        width: 157
+        height: 129
+      alignment: 9
+      pivot: {x: 0.477707, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4553a80122355d200800000000000000
+      internalID: 123429041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 662
+        width: 148
+        height: 131
+      alignment: 9
+      pivot: {x: 0.425676, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ec55536a6fd8930800000000000000
+      internalID: 19346306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 531
+        width: 135
+        height: 129
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6c0597193fa1b6b0800000000000000
+      internalID: 170363180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 661
+        width: 134
+        height: 132
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6d38b581964a8b40800000000000000
+      internalID: 6266428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 798
+        width: 135
+        height: 133
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.496241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0ee69a92bfd10a10800000000000000
+      internalID: 224615764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 794
+        width: 133
+        height: 137
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.510949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ba16974c9583400800000000000000
+      internalID: 30069611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 796
+        width: 117
+        height: 135
+      alignment: 9
+      pivot: {x: 0.324786, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08edc0fc5275ac680800000000000000
+      internalID: 163582054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Holy_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 796
+        width: 115
+        height: 135
+      alignment: 9
+      pivot: {x: 0.313043, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63b0929fbca158c50800000000000000
+      internalID: 128104232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9b1493965ed0072f0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Base_Holy_Cleave_0: 52531147
+      GreatSwordAttack_Base_Holy_Cleave_1: 117279382
+      GreatSwordAttack_Base_Holy_Cleave_2: 43773653
+      GreatSwordAttack_Base_Holy_Cleave_3: 264530269
+      GreatSwordAttack_Base_Holy_Cleave_4: 54679953
+      GreatSwordAttack_Base_Holy_Cleave_5: 98200940
+      GreatSwordAttack_Base_Holy_Cleave_6: 180753430
+      GreatSwordAttack_Base_Holy_Return_0: 230477966
+      GreatSwordAttack_Base_Holy_Return_1: 73313365
+      GreatSwordAttack_Base_Holy_Return_2: 138327893
+      GreatSwordAttack_Base_Holy_Return_3: 57587925
+      GreatSwordAttack_Base_Holy_Return_4: 45242269
+      GreatSwordAttack_Base_Holy_Return_5: 140771616
+      GreatSwordAttack_Base_Holy_Return_6: 138533242
+      GreatSwordAttack_Base_Holy_Slam_0: 225889910
+      GreatSwordAttack_Base_Holy_Slam_1: 51036003
+      GreatSwordAttack_Base_Holy_Slam_2: 190937358
+      GreatSwordAttack_Base_Holy_Slam_3: 95800097
+      GreatSwordAttack_Base_Holy_Slam_4: 178637525
+      GreatSwordAttack_Base_Holy_Slam_5: 173254828
+      GreatSwordAttack_Base_Holy_Slam_6: 74313973
+      GreatSwordAttack_Base_Holy_Slam_7: 105000558
+      GreatSwordAttack_Base_Holy_Slam_8: 117587361
+      GreatSwordAttack_Base_Holy_Slam_9: 228848322
+      GreatSwordAttack_Base_Holy_Slam_10: 177653488
+      GreatSwordAttack_Base_Holy_DashRise_0: 123429041
+      GreatSwordAttack_Base_Holy_DashRise_1: 19346306
+      GreatSwordAttack_Base_Holy_DashRise_2: 170363180
+      GreatSwordAttack_Base_Holy_DashRise_3: 6266428
+      GreatSwordAttack_Base_Holy_DashRise_4: 224615764
+      GreatSwordAttack_Base_Holy_DashRise_5: 30069611
+      GreatSwordAttack_Base_Holy_DashRise_6: 163582054
+      GreatSwordAttack_Base_Holy_DashRise_7: 128104232
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

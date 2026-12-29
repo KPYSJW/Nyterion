@@ -240,14 +240,37 @@ namespace Nytherion.Core.Managers
                     }
                 }
 
-                // 무작위 장비 선택 (중복 제거하되 풀이 부족하면 중복 허용)
-                int poolIndex = -1;
-                int attempts = 0;
-                do
+                // 추첨된 등급에 등장할 수 있는 장비만 후보로 추려 최소 등급 제약을 지킵니다.
+                List<int> eligibleIndices = new List<int>(equipmentPool.Count);
+                List<int> unselectedEligibleIndices = new List<int>(equipmentPool.Count);
+                for (int idx = 0; idx < equipmentPool.Count; idx++)
                 {
+                    if (equipmentPool[idx] is WeaponData weapon && !weapon.SupportsRarity(chosenRarity))
+                    {
+                        continue;
+                    }
+
+                    eligibleIndices.Add(idx);
+                    if (!selectedIndices.Contains(idx))
+                    {
+                        unselectedEligibleIndices.Add(idx);
+                    }
+                }
+
+                int poolIndex;
+                if (unselectedEligibleIndices.Count > 0)
+                {
+                    poolIndex = unselectedEligibleIndices[Random.Range(0, unselectedEligibleIndices.Count)];
+                }
+                else if (eligibleIndices.Count > 0)
+                {
+                    poolIndex = eligibleIndices[Random.Range(0, eligibleIndices.Count)];
+                }
+                else
+                {
+                    // 모든 장비의 최소 등급이 추첨 등급보다 높을 때만 전체 풀에서 보정합니다.
                     poolIndex = Random.Range(0, equipmentPool.Count);
-                    attempts++;
-                } while (selectedIndices.Contains(poolIndex) && selectedIndices.Count < equipmentPool.Count && attempts < 100);
+                }
 
                 selectedIndices.Add(poolIndex);
                 EquipmentData originalEquipment = equipmentPool[poolIndex];

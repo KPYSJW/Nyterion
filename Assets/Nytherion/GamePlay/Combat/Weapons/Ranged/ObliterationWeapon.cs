@@ -90,6 +90,14 @@ namespace Nytherion.GamePlay.Combat
             AdvanceCharge(Time.deltaTime);
         }
 
+        private void LateUpdate()
+        {
+            if (!IsCharging && weaponRenderer != null && data != null && data.weaponSprite != null)
+            {
+                weaponRenderer.sprite = data.weaponSprite;
+            }
+        }
+
         private void AdvanceCharge(float deltaTime)
         {
             if (!IsCharging || deltaTime <= 0f) return;

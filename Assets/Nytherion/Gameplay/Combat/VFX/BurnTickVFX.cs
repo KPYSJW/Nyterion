@@ -8,7 +8,7 @@ namespace Nytherion.GamePlay.Combat
     public sealed class BurnTickVFX : MonoBehaviour
     {
         [SerializeField] private Sprite[] frames;
-        [SerializeField, Tooltip("각 행에 32×32 프레임 10장으로 구성한 두 종류의 화상 애니메이션입니다.")]
+        [SerializeField, Tooltip("각 행에 정사각형 프레임 10장으로 구성한 입자 애니메이션 시트입니다.")]
         private Texture2D animationSheet;
         [SerializeField, Min(0f), InspectorName("초당 불꽃 수")]
         [Tooltip("몬스터 한 마리에 초당 생성할 불꽃 수입니다.")]
@@ -20,10 +20,14 @@ namespace Nytherion.GamePlay.Combat
         private float minRiseSpeed = 0.45f;
         [SerializeField, Min(0f), InspectorName("최대 상승 속도")]
         private float maxRiseSpeed = 0.8f;
+        [SerializeField, Min(0f), InspectorName("좌우 흔들림 속도")]
+        private float horizontalDrift = 0.08f;
         [SerializeField, Min(0.01f), InspectorName("최소 수명 (초)")]
         private float minLifetime = 0.2f;
         [SerializeField, Min(0.01f), InspectorName("최대 수명 (초)")]
         private float maxLifetime = 0.4f;
+        [SerializeField, InspectorName("수명에 따른 크기")]
+        private AnimationCurve sizeOverLifetime = CreateDefaultSizeCurve();
 
         private SpriteRenderer body;
         private ParticleSystem particles;
@@ -36,9 +40,13 @@ namespace Nytherion.GamePlay.Combat
         private float emissionTimer;
         private float appliedMinRiseSpeed = -1f;
         private float appliedMaxRiseSpeed = -1f;
+        private float appliedHorizontalDrift = -1f;
         private float appliedMinLifetime = -1f;
         private float appliedMaxLifetime = -1f;
         private int appliedMaxParticles;
+
+        private static AnimationCurve CreateDefaultSizeCurve() =>
+            new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.65f, 0.8f), new Keyframe(1f, 0.15f));
 
         public void Play(SpriteRenderer source)
         {
@@ -75,13 +83,14 @@ namespace Nytherion.GamePlay.Combat
             ParticleSystem.VelocityOverLifetimeModule velocity = particles.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.Local;
-            velocity.x = new ParticleSystem.MinMaxCurve(-0.08f, 0.08f);
             velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
             ApplyParticleSettings();
-            ParticleSystem.SizeOverLifetimeModule sizeOverLifetime = particles.sizeOverLifetime;
-            sizeOverLifetime.enabled = true;
-            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f,
-                new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.65f, 0.8f), new Keyframe(1f, 0.15f)));
+            ParticleSystem.SizeOverLifetimeModule sizeModule = particles.sizeOverLifetime;
+            sizeModule.enabled = true;
+            AnimationCurve sizeCurve = sizeOverLifetime != null && sizeOverLifetime.length > 0
+                ? sizeOverLifetime
+                : CreateDefaultSizeCurve();
+            sizeModule.size = new ParticleSystem.MinMaxCurve(1f, sizeCurve);
             ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particles.colorOverLifetime;
             colorOverLifetime.enabled = true;
             Gradient fade = new Gradient();
@@ -92,10 +101,12 @@ namespace Nytherion.GamePlay.Combat
             animation.enabled = true;
             if (animationSheet != null)
             {
-                // 입자마다 한 행을 선택하고, 수명 동안 해당 불꽃의 프레임만 재생합니다.
+                // 입자마다 한 행을 선택하고, 수명 동안 해당 행의 프레임만 재생합니다.
                 animation.mode = ParticleSystemAnimationMode.Grid;
                 animation.numTilesX = 10;
-                animation.numTilesY = 2;
+                animation.numTilesY = animationSheet.width > 0
+                    ? Mathf.Max(1, Mathf.RoundToInt(animationSheet.height * 10f / animationSheet.width))
+                    : 1;
                 animation.animation = ParticleSystemAnimationType.SingleRow;
                 animation.rowMode = ParticleSystemAnimationRowMode.Random;
             }
@@ -145,10 +156,12 @@ namespace Nytherion.GamePlay.Combat
         {
             float minimumSpeed = Mathf.Max(0f, minRiseSpeed);
             float maximumSpeed = Mathf.Max(minimumSpeed, maxRiseSpeed);
+            float drift = Mathf.Max(0f, horizontalDrift);
             float minimumLifetime = Mathf.Max(0.01f, minLifetime);
             float maximumLifetime = Mathf.Max(minimumLifetime, maxLifetime);
             int maximumParticles = Mathf.Max(1, maxParticles);
             if (appliedMinRiseSpeed == minimumSpeed && appliedMaxRiseSpeed == maximumSpeed &&
+                appliedHorizontalDrift == drift &&
                 appliedMinLifetime == minimumLifetime && appliedMaxLifetime == maximumLifetime &&
                 appliedMaxParticles == maximumParticles) return;
 
@@ -156,9 +169,11 @@ namespace Nytherion.GamePlay.Combat
             main.startLifetime = new ParticleSystem.MinMaxCurve(minimumLifetime, maximumLifetime);
             main.maxParticles = maximumParticles;
             ParticleSystem.VelocityOverLifetimeModule velocity = particles.velocityOverLifetime;
+            velocity.x = new ParticleSystem.MinMaxCurve(-drift, drift);
             velocity.y = new ParticleSystem.MinMaxCurve(minimumSpeed, maximumSpeed);
             appliedMinRiseSpeed = minimumSpeed;
             appliedMaxRiseSpeed = maximumSpeed;
+            appliedHorizontalDrift = drift;
             appliedMinLifetime = minimumLifetime;
             appliedMaxLifetime = maximumLifetime;
             appliedMaxParticles = maximumParticles;
@@ -170,6 +185,7 @@ namespace Nytherion.GamePlay.Combat
             maxParticles = Mathf.Max(1, maxParticles);
             minRiseSpeed = Mathf.Max(0f, minRiseSpeed);
             maxRiseSpeed = Mathf.Max(minRiseSpeed, maxRiseSpeed);
+            horizontalDrift = Mathf.Max(0f, horizontalDrift);
             minLifetime = Mathf.Max(0.01f, minLifetime);
             maxLifetime = Mathf.Max(minLifetime, maxLifetime);
         }

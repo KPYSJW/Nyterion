@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: a88eb12ec603406f80fc87dd1df47912
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 21300701
+    second: IgnitionCharging_0
+  - first:
+      213: 21300702
+    second: IgnitionCharging_1
+  - first:
+      213: 21300703
+    second: IgnitionCharging_2
+  - first:
+      213: 21300704
+    second: IgnitionCharging_3
+  - first:
+      213: 21300705
+    second: IgnitionCharging_4
+  - first:
+      213: 21300706
+    second: IgnitionCharging_5
+  - first:
+      213: -4358986321337095379
+    second: IgnitionCharging_6
+  - first:
+      213: 21300807
+    second: IgnitionCharging_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +126,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +135,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0785876b41f041b58cd2c756d0b23cd9
+      spriteID: 3b249127f30a4d90bdffa30c6fe489e7
       internalID: 21300701
       vertices: []
       indices: 
@@ -121,10 +145,10 @@ TextureImporter:
       name: IgnitionCharging_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19d18f25919b49a189f6428e73a84437
+      spriteID: 82694027d7494727a47086d52e44c97e
       internalID: 21300702
       vertices: []
       indices: 
@@ -142,10 +166,10 @@ TextureImporter:
       name: IgnitionCharging_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +177,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6469429f1faa4005bfed8b81554aca51
+      spriteID: bf80b290c6b64853bf98ae98bd169fda
       internalID: 21300703
       vertices: []
       indices: 
@@ -163,10 +187,10 @@ TextureImporter:
       name: IgnitionCharging_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +198,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ab54385257a4fedbd07f02e8c010584
+      spriteID: fb1bbaf66ba64d909f93bf2339676e5b
       internalID: 21300704
       vertices: []
       indices: 
@@ -184,10 +208,10 @@ TextureImporter:
       name: IgnitionCharging_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +219,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab4ff23f187344e48845f528da567200
+      spriteID: 36b83b6a9f21412bb83567f72baea733
       internalID: 21300705
       vertices: []
       indices: 
@@ -205,10 +229,10 @@ TextureImporter:
       name: IgnitionCharging_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +240,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f4035f67aa24ef89d7ba57817f3a783
+      spriteID: d8059e1329c043eb968ddc6ad0cfc07c
       internalID: 21300706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IgnitionCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94d8742fc3645b491980e80ab8deb51
+      internalID: -4358986321337095379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IgnitionCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1112ce390e794203a8c1c192add63075
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -225,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: ae510405e9814b8a9bdcd2a0c6497d38
+    spriteID: 59b720d91f0748b2af83b271bee9e606
     internalID: 0
     vertices: []
     indices: 
@@ -239,6 +305,8 @@ TextureImporter:
       IgnitionCharging_3: 21300704
       IgnitionCharging_4: 21300705
       IgnitionCharging_5: 21300706
+      IgnitionCharging_6: -4358986321337095379
+      IgnitionCharging_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

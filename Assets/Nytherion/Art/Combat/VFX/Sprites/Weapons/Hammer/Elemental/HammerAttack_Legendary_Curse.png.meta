@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 60cc2de5cdf6ee0f3c9b87bd69f9c349
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 196
+        width: 70
+        height: 99
+      alignment: 9
+      pivot: {x: 0.114286, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3afb37ef46b9fabf0800000000000000
+      internalID: 148236326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 193
+        width: 55
+        height: 102
+      alignment: 9
+      pivot: {x: -0.127273, y: 0.558824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7032b34e6c2c0eee0800000000000000
+      internalID: 211147506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 199
+        width: 49
+        height: 96
+      alignment: 9
+      pivot: {x: -0.204082, y: 0.572917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1676bfd6f24b300b0800000000000000
+      internalID: 148706581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 200
+        width: 48
+        height: 95
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.536842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4ffde16a88b6daa0800000000000000
+      internalID: 12210364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 198
+        width: 44
+        height: 97
+      alignment: 9
+      pivot: {x: -0.295455, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba828a1bbfaf937f0800000000000000
+      internalID: 74171358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 196
+        width: 29
+        height: 99
+      alignment: 9
+      pivot: {x: -1.034483, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78492b5367bd745d0800000000000000
+      internalID: 38652640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 7
+        width: 23
+        height: 23
+      alignment: 9
+      pivot: {x: -1.304348, y: 1.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d57fee3898fe2d0800000000000000
+      internalID: 259052488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 316
+        width: 70
+        height: 103
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.533981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf59ad39eb243f2d0800000000000000
+      internalID: 27921092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_1
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 311
+        width: 56
+        height: 108
+      alignment: 9
+      pivot: {x: -0.089286, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ea42675cf5652f0800000000000000
+      internalID: 37195422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_2
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 198
+        width: 56
+        height: 97
+      alignment: 9
+      pivot: {x: -0.071429, y: 0.422680}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e2b93fc9e8a65b0800000000000000
+      internalID: 172577529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_3
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 194
+        width: 54
+        height: 101
+      alignment: 9
+      pivot: {x: -0.092593, y: 0.425743}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 633a9c2f2de547120800000000000000
+      internalID: 258492125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_4
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 316
+        width: 52
+        height: 103
+      alignment: 9
+      pivot: {x: -0.057692, y: 0.427184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b30c3a31d5abcb30800000000000000
+      internalID: 231978718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_5
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 63
+        width: 47
+        height: 40
+      alignment: 9
+      pivot: {x: -0.063830, y: -0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 779ea434a75ae63f0800000000000000
+      internalID: 99605961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Back_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 8
+        width: 19
+        height: 22
+      alignment: 9
+      pivot: {x: -1.684211, y: -0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4013e3e23c32b3b10800000000000000
+      internalID: 43645880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 34
+        width: 96
+        height: 69
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.188406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3b357bb1bcfda8e0800000000000000
+      internalID: 75118664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 31
+        width: 108
+        height: 72
+      alignment: 9
+      pivot: {x: 0.212963, y: 0.180556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 766cbe3f69bc8e630800000000000000
+      internalID: 92124461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 118
+        width: 112
+        height: 74
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd10e808dc046370800000000000000
+      internalID: 234087330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 116
+        width: 121
+        height: 76
+      alignment: 9
+      pivot: {x: 0.206612, y: 0.171053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de7d122f0ddc1610800000000000000
+      internalID: 15924047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 115
+        width: 110
+        height: 77
+      alignment: 9
+      pivot: {x: 0.090909, y: 0.168831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0b5953d47cdc0620800000000000000
+      internalID: 228948865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 58
+        width: 108
+        height: 45
+      alignment: 9
+      pivot: {x: 0.092593, y: 0.288889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d059b43be301cd0800000000000000
+      internalID: 178214500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 112
+        height: 29
+      alignment: 9
+      pivot: {x: 0.098214, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ffb92fa233efdb0800000000000000
+      internalID: 186312353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 3
+        width: 102
+        height: 27
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a61159d390f5a5f0800000000000000
+      internalID: 9575932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 20
+        width: 97
+        height: 10
+      alignment: 9
+      pivot: {x: -0.061856, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfbcee148e115fbb0800000000000000
+      internalID: 77433673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_0
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 196
+        width: 56
+        height: 99
+      alignment: 9
+      pivot: {x: -0.196429, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94ceac7bf1ce1eb90800000000000000
+      internalID: 99343255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 296
+        width: 68
+        height: 123
+      alignment: 9
+      pivot: {x: 0.044118, y: 0.439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f0a19abd3722e3d0800000000000000
+      internalID: 129064315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 299
+        width: 79
+        height: 120
+      alignment: 9
+      pivot: {x: 0.151899, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71fc2d77b01307f40800000000000000
+      internalID: 118959873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_3
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 298
+        width: 85
+        height: 121
+      alignment: 9
+      pivot: {x: 0.188235, y: 0.446281}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167e057365c4933d0800000000000000
+      internalID: 203547932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_4
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 298
+        width: 94
+        height: 121
+      alignment: 9
+      pivot: {x: 0.265957, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8ae94bccce93a90800000000000000
+      internalID: 154846732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 104
+        width: 95
+        height: 88
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e20fc51a094b076e0800000000000000
+      internalID: 148377429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_6
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 112
+        width: 56
+        height: 80
+      alignment: 9
+      pivot: {x: -0.142857, y: 0.150000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64e1b23f8bb71b6e0800000000000000
+      internalID: 117061704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HammerAttack_Legendary_Curse_Upper_7
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 66
+        width: 36
+        height: 37
+      alignment: 9
+      pivot: {x: -0.250000, y: -0.837838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9016b0d6d586461d0800000000000000
+      internalID: 199162036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bd8539de1b4fd9fd0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HammerAttack_Legendary_Curse_Swing_0: 148236326
+      HammerAttack_Legendary_Curse_Swing_1: 211147506
+      HammerAttack_Legendary_Curse_Swing_2: 148706581
+      HammerAttack_Legendary_Curse_Swing_3: 12210364
+      HammerAttack_Legendary_Curse_Swing_4: 74171358
+      HammerAttack_Legendary_Curse_Swing_5: 38652640
+      HammerAttack_Legendary_Curse_Swing_6: 259052488
+      HammerAttack_Legendary_Curse_Back_0: 27921092
+      HammerAttack_Legendary_Curse_Back_1: 37195422
+      HammerAttack_Legendary_Curse_Back_2: 172577529
+      HammerAttack_Legendary_Curse_Back_3: 258492125
+      HammerAttack_Legendary_Curse_Back_4: 231978718
+      HammerAttack_Legendary_Curse_Back_5: 99605961
+      HammerAttack_Legendary_Curse_Back_6: 43645880
+      HammerAttack_Legendary_Curse_Slam_0: 75118664
+      HammerAttack_Legendary_Curse_Slam_1: 92124461
+      HammerAttack_Legendary_Curse_Slam_2: 234087330
+      HammerAttack_Legendary_Curse_Slam_3: 15924047
+      HammerAttack_Legendary_Curse_Slam_4: 228948865
+      HammerAttack_Legendary_Curse_Slam_5: 178214500
+      HammerAttack_Legendary_Curse_Slam_6: 186312353
+      HammerAttack_Legendary_Curse_Slam_7: 9575932
+      HammerAttack_Legendary_Curse_Slam_8: 77433673
+      HammerAttack_Legendary_Curse_Upper_0: 99343255
+      HammerAttack_Legendary_Curse_Upper_1: 129064315
+      HammerAttack_Legendary_Curse_Upper_2: 118959873
+      HammerAttack_Legendary_Curse_Upper_3: 203547932
+      HammerAttack_Legendary_Curse_Upper_4: 154846732
+      HammerAttack_Legendary_Curse_Upper_5: 148377429
+      HammerAttack_Legendary_Curse_Upper_6: 117061704
+      HammerAttack_Legendary_Curse_Upper_7: 199162036
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -35,7 +35,7 @@ public class GameSceneInitializer : IStartable
         saveLoadManager.LoadGameIfNeeded();
         if (!saveLoadManager.HasLoadedData || saveLoadManager.IsSaveBlocked)
         {
-            Debug.LogError($"[GameSceneInitializer] 저장 데이터를 준비하지 못해 던전 시작을 중단합니다: {saveLoadManager.LastError}");
+            dungeonManager?.MarkGenerationFailed($"저장 데이터를 준비하지 못해 던전 시작을 중단합니다: {saveLoadManager.LastError}");
             return;
         }
 

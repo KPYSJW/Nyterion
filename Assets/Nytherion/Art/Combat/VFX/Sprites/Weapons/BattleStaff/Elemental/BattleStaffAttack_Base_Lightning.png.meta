@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: 3aa5a93788968123a684df741a370598
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 297
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.474227, y: 0.489583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d41d31c0c09b0dd0800000000000000
+      internalID: 156982322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 199
+        width: 85
+        height: 93
+      alignment: 9
+      pivot: {x: 0.364706, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da24d57b96e34bc40800000000000000
+      internalID: 35338489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 297
+        width: 70
+        height: 96
+      alignment: 9
+      pivot: {x: 0.242857, y: 0.447917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c98929f473ecb900800000000000000
+      internalID: 22061416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 105
+        width: 75
+        height: 90
+      alignment: 9
+      pivot: {x: 0.306667, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d40d749f990681120800000000000000
+      internalID: 262433407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 198
+        width: 75
+        height: 94
+      alignment: 9
+      pivot: {x: 0.266667, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88b9417ebe304f4d0800000000000000
+      internalID: 32400927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 46
+        width: 51
+        height: 58
+      alignment: 9
+      pivot: {x: 0.431373, y: 0.275862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d61e78e488271b20800000000000000
+      internalID: 115269308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 132
+        width: 42
+        height: 63
+      alignment: 9
+      pivot: {x: -0.285714, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7f645614f43fa5a0800000000000000
+      internalID: 205041608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 400
+        width: 89
+        height: 104
+      alignment: 9
+      pivot: {x: 0.415730, y: 0.480769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53e13a02be7d17f80800000000000000
+      internalID: 95767432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 398
+        width: 87
+        height: 106
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e348dafb943a610800000000000000
+      internalID: 100684958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 397
+        width: 68
+        height: 107
+      alignment: 9
+      pivot: {x: 0.220588, y: 0.495327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 985382e486fb18790800000000000000
+      internalID: 140503374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 196
+        width: 76
+        height: 96
+      alignment: 9
+      pivot: {x: 0.289474, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ec2b1a528685cae0800000000000000
+      internalID: 102725398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 108
+        width: 72
+        height: 87
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.402299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbcd05e4fa02e9b60800000000000000
+      internalID: 73751229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 110
+        width: 18
+        height: 85
+      alignment: 9
+      pivot: {x: -0.222222, y: 0.423529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e9c5bd3761db2210800000000000000
+      internalID: 265470960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 126
+        width: 30
+        height: 69
+      alignment: 9
+      pivot: {x: -0.666667, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2af2532a222267a00800000000000000
+      internalID: 31404243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 6
+        width: 91
+        height: 39
+      alignment: 9
+      pivot: {x: 0.329670, y: 0.358974}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6702f4dd6fff18570800000000000000
+      internalID: 66216006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 54
+        width: 121
+        height: 50
+      alignment: 9
+      pivot: {x: 0.322314, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3424b9b36f9a7aee0800000000000000
+      internalID: 62629775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 123
+        height: 42
+      alignment: 9
+      pivot: {x: 0.243902, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1130fd91a05cd080800000000000000
+      internalID: 67905031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 53
+        width: 110
+        height: 51
+      alignment: 9
+      pivot: {x: 0.272727, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21a9c0a9631982890800000000000000
+      internalID: 209467103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 55
+        width: 105
+        height: 49
+      alignment: 9
+      pivot: {x: 0.266667, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9429311aa7d2a3c50800000000000000
+      internalID: 63966790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 6
+        width: 110
+        height: 39
+      alignment: 9
+      pivot: {x: 0.290909, y: 0.692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27d85a231fa3f3af0800000000000000
+      internalID: 25820466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 18
+        width: 6
+        height: 27
+      alignment: 9
+      pivot: {x: -9.833333, y: 1.037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e1f919244d97790800000000000000
+      internalID: 18571853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 513
+        width: 104
+        height: 111
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9114eff0cb90ef70800000000000000
+      internalID: 138422069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 631
+        width: 112
+        height: 125
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.504000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69dfaafa5c9866320800000000000000
+      internalID: 208162557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 626
+        width: 119
+        height: 130
+      alignment: 9
+      pivot: {x: 0.504202, y: 0.530769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fb5e9f9532d3ae70800000000000000
+      internalID: 216724873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 757
+        width: 117
+        height: 138
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.528986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfd899cf409f40680800000000000000
+      internalID: 103946815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 763
+        width: 119
+        height: 132
+      alignment: 9
+      pivot: {x: 0.546218, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0bff50396cc62910800000000000000
+      internalID: 64173916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 757
+        width: 121
+        height: 138
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8570c0f3f8a1f400800000000000000
+      internalID: 223765229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 763
+        width: 126
+        height: 132
+      alignment: 9
+      pivot: {x: 0.555556, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92d9edace8edce320800000000000000
+      internalID: 187580242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 625
+        width: 124
+        height: 131
+      alignment: 9
+      pivot: {x: 0.540323, y: 0.526718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d2b32ed5d01e6590800000000000000
+      internalID: 175226485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 627
+        width: 132
+        height: 129
+      alignment: 9
+      pivot: {x: 0.530303, y: 0.496124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a68efd5726062350800000000000000
+      internalID: 212658343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 505
+        width: 132
+        height: 119
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.495798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42868324aa9924a0800000000000000
+      internalID: 37435314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 511
+        width: 122
+        height: 113
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.460177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a103cd52f0ba180800000000000000
+      internalID: 63351564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 394
+        width: 126
+        height: 110
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.445455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e62aa349c3498c60800000000000000
+      internalID: 19706014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 512
+        width: 127
+        height: 112
+      alignment: 9
+      pivot: {x: 0.503937, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09e1f550f841f1b0800000000000000
+      internalID: 179565409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 196
+        width: 130
+        height: 96
+      alignment: 9
+      pivot: {x: 0.515385, y: 0.427083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9cc947cc12bc1d80800000000000000
+      internalID: 126718314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 294
+        width: 142
+        height: 99
+      alignment: 9
+      pivot: {x: 0.485915, y: 0.494949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bcfef61838425c50800000000000000
+      internalID: 240940921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 105
+        width: 134
+        height: 90
+      alignment: 9
+      pivot: {x: 0.470149, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c4bbeb8df910a9d0800000000000000
+      internalID: 208540568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 296
+        width: 113
+        height: 97
+      alignment: 9
+      pivot: {x: 0.424779, y: 0.494845}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b3ad0f13bfe6400800000000000000
+      internalID: 119024039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 403
+        width: 112
+        height: 101
+      alignment: 9
+      pivot: {x: 0.339286, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5987a2d2c8c7e3e50800000000000000
+      internalID: 234456584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 200
+        width: 110
+        height: 92
+      alignment: 9
+      pivot: {x: 0.354545, y: 0.489130}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0bfe3308594c350800000000000000
+      internalID: 126709609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 293
+        width: 62
+        height: 100
+      alignment: 9
+      pivot: {x: 0.290323, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38e4875f51e06bbf0800000000000000
+      internalID: 51510311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Lightning_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 133
+        width: 87
+        height: 62
+      alignment: 9
+      pivot: {x: 0.229885, y: 0.193548}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afd10638b14679a00800000000000000
+      internalID: 34561943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Base_Lightning_Swing_0: 156982322
+      BattleStaffAttack_Base_Lightning_Swing_1: 35338489
+      BattleStaffAttack_Base_Lightning_Swing_2: 22061416
+      BattleStaffAttack_Base_Lightning_Swing_3: 262433407
+      BattleStaffAttack_Base_Lightning_Swing_4: 32400927
+      BattleStaffAttack_Base_Lightning_Swing_5: 115269308
+      BattleStaffAttack_Base_Lightning_Swing_6: 205041608
+      BattleStaffAttack_Base_Lightning_Return_0: 95767432
+      BattleStaffAttack_Base_Lightning_Return_1: 100684958
+      BattleStaffAttack_Base_Lightning_Return_2: 140503374
+      BattleStaffAttack_Base_Lightning_Return_3: 102725398
+      BattleStaffAttack_Base_Lightning_Return_4: 73751229
+      BattleStaffAttack_Base_Lightning_Return_5: 265470960
+      BattleStaffAttack_Base_Lightning_Return_6: 31404243
+      BattleStaffAttack_Base_Lightning_Thrust_0: 66216006
+      BattleStaffAttack_Base_Lightning_Thrust_1: 62629775
+      BattleStaffAttack_Base_Lightning_Thrust_2: 67905031
+      BattleStaffAttack_Base_Lightning_Thrust_3: 209467103
+      BattleStaffAttack_Base_Lightning_Thrust_4: 63966790
+      BattleStaffAttack_Base_Lightning_Thrust_5: 25820466
+      BattleStaffAttack_Base_Lightning_Thrust_6: 18571853
+      BattleStaffAttack_Base_Lightning_Spin_0: 138422069
+      BattleStaffAttack_Base_Lightning_Spin_1: 208162557
+      BattleStaffAttack_Base_Lightning_Spin_2: 216724873
+      BattleStaffAttack_Base_Lightning_Spin_3: 103946815
+      BattleStaffAttack_Base_Lightning_Spin_4: 64173916
+      BattleStaffAttack_Base_Lightning_Spin_5: 223765229
+      BattleStaffAttack_Base_Lightning_Spin_6: 187580242
+      BattleStaffAttack_Base_Lightning_Spin_7: 175226485
+      BattleStaffAttack_Base_Lightning_Spin_8: 212658343
+      BattleStaffAttack_Base_Lightning_Spin_9: 37435314
+      BattleStaffAttack_Base_Lightning_Spin_10: 63351564
+      BattleStaffAttack_Base_Lightning_Spin_11: 19706014
+      BattleStaffAttack_Base_Lightning_Spin_12: 179565409
+      BattleStaffAttack_Base_Lightning_DashSwing_0: 126718314
+      BattleStaffAttack_Base_Lightning_DashSwing_1: 240940921
+      BattleStaffAttack_Base_Lightning_DashSwing_2: 208540568
+      BattleStaffAttack_Base_Lightning_DashSwing_3: 119024039
+      BattleStaffAttack_Base_Lightning_DashSwing_4: 234456584
+      BattleStaffAttack_Base_Lightning_DashSwing_5: 126709609
+      BattleStaffAttack_Base_Lightning_DashSwing_6: 51510311
+      BattleStaffAttack_Base_Lightning_DashSwing_7: 34561943
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

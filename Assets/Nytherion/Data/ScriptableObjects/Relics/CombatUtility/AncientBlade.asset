@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: AncientBlade
+  m_EditorClassIdentifier: 
+  relicName: AncientBlade
+  koreanName: "고대의 칼날"
+  englishName: Ancient Blade
+  description_KR: "[대검 전용]\n• 공격이 내려베기와 올려베기로 고정\n• 벨 때마다 적을 관통하는 검기를 발사\n• 검기는 공격력의 70% 피해 (레벨당 +10%), 벽에 닿으면 소멸\n• 대시 공격은 그대로 사용 가능"
+  description_EN: "[Great Sword Only]\n• Attacks alternate between a downward and an upward slash\n• Each slash launches a blade wave that pierces enemies\n• Waves deal 70% attack damage (+10% / Lv) and fade on walls\n• Dash attack is unchanged"
+  Image: {fileID: 21300000, guid: 0fe41e656a628bac119f09333dd23231, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  preserveCustomInfluenceZones: 0
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds: []

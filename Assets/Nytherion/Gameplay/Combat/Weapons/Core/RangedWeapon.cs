@@ -42,7 +42,6 @@ namespace Nytherion.GamePlay.Combat
         private int nextProjectileAnimationIndex;
         private int[] circleSpawnPointIndices;
         private int initializationVersion;
-        private bool isFiringGenericChargedAttack;
 
         private struct CircleProjectileSpawn
         {
@@ -98,15 +97,15 @@ namespace Nytherion.GamePlay.Combat
             
             GameObject projectile;
             bool useChargedProjectile = weaponData != null && weaponData.chargedProjectilePrefab != null &&
-                (isFiringGenericChargedAttack || chargePercent > 0f);
-            GameObject projectilePrefab = useChargedProjectile ? weaponData.chargedProjectilePrefab : currentProjectilePrefab;
+                (IsFiringGenericChargedAttack || chargePercent > 0f);
+            GameObject projectilePrefab = GetProjectilePrefab(useChargedProjectile);
             if (projectilePrefab != null)
             {
                 projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePrefab, spawnPos, Quaternion.identity);
             }
             else
             {
-                projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePoolTag, spawnPos, Quaternion.identity);
+                projectile = ObjectPoolManager.Instance.SpawnFromPool(GetProjectilePoolTag(), spawnPos, Quaternion.identity);
             }
 
             if (projectile == null) return null;
@@ -122,6 +121,8 @@ namespace Nytherion.GamePlay.Combat
                     projectileAnimator.Update(0f);
                 }
             }
+
+            ProjectileRarityVisual.Apply(projectile, weaponData, useChargedProjectile);
 
             Vector2 normalizedDir = GetProjectileDirection(direction).normalized;
             float angle = Mathf.Atan2(normalizedDir.y, normalizedDir.x) * Mathf.Rad2Deg;
@@ -229,10 +230,12 @@ namespace Nytherion.GamePlay.Combat
             float spreadAngle = 15f,
             float chargePercent = 0f,
             float projectileDamageMultiplier = 1f,
-            Vector2? aimPoint = null)
+            Vector2? aimPoint = null,
+            bool includeExtraProjectiles = true,
+            bool triggerRangedAttackEvent = true)
         {
             // 충전 시작 직후 놓은 공격도 지연 발사에서 전용 투사체 선택을 유지합니다.
-            if (isFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
+            if (IsFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
                 chargePercent = Mathf.Max(float.Epsilon, chargePercent);
             if (ShouldPlayFireAnimation())
             {
@@ -249,7 +252,7 @@ namespace Nytherion.GamePlay.Combat
             }
 
             int extra = 0;
-            if (playerManager != null && playerManager.currentPlayerData != null)
+            if (includeExtraProjectiles && playerManager != null && playerManager.currentPlayerData != null)
             {
                 extra = Mathf.FloorToInt(playerManager.currentPlayerData.extraProjectiles);
             }
@@ -385,11 +388,14 @@ namespace Nytherion.GamePlay.Combat
             }
 
             // 이벤트 발생 (쉐도우 클론 각인 등에서 사용)
-            EventManager eventManager = playerManager != null ? playerManager.EventManager : null;
-            if (eventManager != null && weaponData != null)
+            if (triggerRangedAttackEvent)
             {
-                float baseDamage = weaponData.damage * EffectiveDamageMultiplier * projectileDamageMultiplier;
-                eventManager.TriggerPlayerRangedAttack(direction, totalCount, baseDamage, firePoint, projectilePoolTag);
+                EventManager eventManager = playerManager != null ? playerManager.EventManager : null;
+                if (eventManager != null && weaponData != null)
+                {
+                    float baseDamage = weaponData.damage * EffectiveDamageMultiplier * projectileDamageMultiplier;
+                    eventManager.TriggerPlayerRangedAttack(direction, totalCount, baseDamage, firePoint, GetProjectilePoolTag());
+                }
             }
 
             PlayWeaponRecoil(direction);
@@ -443,9 +449,18 @@ namespace Nytherion.GamePlay.Combat
             }
         }
 
+        protected virtual GameObject GetProjectilePrefab(bool useChargedProjectile)
+        {
+            return useChargedProjectile && weaponData != null
+                ? weaponData.chargedProjectilePrefab
+                : currentProjectilePrefab;
+        }
+
+        protected virtual string GetProjectilePoolTag() => projectilePoolTag;
+
         protected virtual Vector2 GetProjectileDirection(Vector2 direction) => direction;
 
-        protected void CancelPendingProjectileSpawns()
+        protected virtual void CancelPendingProjectileSpawns()
         {
             initializationVersion++;
             StopAllCoroutines();
@@ -523,38 +538,26 @@ namespace Nytherion.GamePlay.Combat
 
             // 공격 묶음이 끝나도 순서를 유지하고 풀에서 재사용한 탄에도 다시 적용합니다.
             int index = reservedIndex ?? nextProjectileAnimationIndex;
-            RuntimeAnimatorController selected = variants[index % variants.Length];
+            int variantIndex = index % variants.Length;
+            RuntimeAnimatorController selected = weaponData.GetProjectileAnimationVariant(variantIndex);
             if (!reservedIndex.HasValue) nextProjectileAnimationIndex = (nextProjectileAnimationIndex + 1) % variants.Length;
             if (selected == null) return;
-            projectileAnimator.runtimeAnimatorController = selected;
-            projectileAnimator.Rebind();
-            projectileAnimator.Update(0f);
+            if (projectile.TryGetComponent(out ProjectileRarityVisual rarityVisual))
+            {
+                rarityVisual.SetOverride(selected);
+            }
+            else
+            {
+                projectileAnimator.runtimeAnimatorController = selected;
+                projectileAnimator.Rebind();
+                projectileAnimator.Update(0f);
+            }
             if (projectile.TryGetComponent(out SpiritsGuidanceTrail trail))
-                trail.SetVariant(index % variants.Length);
+                trail.SetVariant(variantIndex);
         }
 
         protected virtual void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent) { }
-        public override void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
-        {
-            bool previousState = isFiringGenericChargedAttack;
-            isFiringGenericChargedAttack = true;
-            try
-            {
-                base.AttackWithGenericCharge(direction, targetPosition, chargePercent);
-            }
-            finally
-            {
-                isFiringGenericChargedAttack = previousState;
-            }
-        }
 
-        protected virtual GameObject GetFireEffectPrefab()
-        {
-            if (weaponData == null) return null;
-            // 공용 차징 공격도 전용 발사 프리팹을 사용하며 일반 공격은 기존 연출을 유지합니다.
-            return isFiringGenericChargedAttack && weaponData.chargedFireEffectPrefab != null
-                ? weaponData.chargedFireEffectPrefab : weaponData.fireEffectPrefab;
-        }
         protected virtual bool ShouldSpawnFireEffect() => true;
         protected virtual bool ShouldPlayFireAnimation() => true;
     }

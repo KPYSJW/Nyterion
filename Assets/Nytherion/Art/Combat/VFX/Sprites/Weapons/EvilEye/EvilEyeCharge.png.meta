@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: 3b35405bc4cc7414785377f9e1c3a986
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 586740294
+    second: EvilEyeCharge_0
+  - first:
+      213: -230189524
+    second: EvilEyeCharge_1
+  - first:
+      213: -958128676
+    second: EvilEyeCharge_2
+  - first:
+      213: 555661790
+    second: EvilEyeCharge_3
+  - first:
+      213: -1765551370
+    second: EvilEyeCharge_4
+  - first:
+      213: 874431648
+    second: EvilEyeCharge_5
+  - first:
+      213: -6909949009798037779
+    second: EvilEyeCharge_6
+  - first:
+      213: 21300807
+    second: EvilEyeCharge_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +72,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 64
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +126,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8ce0f915351d324289e3dd467df6c59
+      spriteID: ae8e25ef13ea451a9ab0268b60ae934d
       internalID: 586740294
       vertices: []
       indices: 
@@ -121,18 +145,18 @@ TextureImporter:
       name: EvilEyeCharge_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6114faa5b84b11d4d978d4f803072bc3
+      spriteID: f427d1a3bfd74f0b9cfb289494730fb2
       internalID: -230189524
       vertices: []
       indices: 
@@ -142,18 +166,18 @@ TextureImporter:
       name: EvilEyeCharge_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3c24e353430efd42a7dd52cb718c325
+      spriteID: 520613b8b1ba4d149ecede9e203edc39
       internalID: -958128676
       vertices: []
       indices: 
@@ -163,18 +187,18 @@ TextureImporter:
       name: EvilEyeCharge_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be149033fca82ff4b8b689f31f427e55
+      spriteID: 1e03b750a2bb420e9f006c431e99ffa2
       internalID: 555661790
       vertices: []
       indices: 
@@ -184,18 +208,18 @@ TextureImporter:
       name: EvilEyeCharge_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73542403ba4dcf547bf009d0d9d2474f
+      spriteID: df5dd0eeef204208a2066faf9648b4c7
       internalID: -1765551370
       vertices: []
       indices: 
@@ -205,19 +229,61 @@ TextureImporter:
       name: EvilEyeCharge_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aca89cd5d420db4ca9fb7c5d008f1da
+      spriteID: f0ea72e2426442b18946a8ec58a590ed
       internalID: 874431648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilEyeCharge_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5952381279842ed86204f9f05c18c7b
+      internalID: -6909949009798037779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilEyeCharge_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df095e1fdeee42cca896b559be2a2f91
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -225,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: f2c107da6705496b96fcb717c0ba2985
     internalID: 0
     vertices: []
     indices: 
@@ -239,6 +305,8 @@ TextureImporter:
       EvilEyeCharge_3: 555661790
       EvilEyeCharge_4: -1765551370
       EvilEyeCharge_5: 874431648
+      EvilEyeCharge_6: -6909949009798037779
+      EvilEyeCharge_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

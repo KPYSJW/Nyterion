@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: c9b26be8016417fc4720550cab24bb7b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 85
+        width: 73
+        height: 89
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.550562}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c073e13e60def7f40800000000000000
+      internalID: 115236744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 84
+        width: 74
+        height: 90
+      alignment: 9
+      pivot: {x: 0.513514, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be5cd0b4838c3f80800000000000000
+      internalID: 145100575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 5
+        width: 59
+        height: 76
+      alignment: 9
+      pivot: {x: 0.491525, y: 0.552632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5917a39c10c14d8b0800000000000000
+      internalID: 261506693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2
+        width: 67
+        height: 79
+      alignment: 9
+      pivot: {x: 0.477612, y: 0.556962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12bf98a5141985070800000000000000
+      internalID: 96249510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_4
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 93
+        width: 61
+        height: 81
+      alignment: 9
+      pivot: {x: 0.475410, y: 0.543210}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2371c3e01015d9d20800000000000000
+      internalID: 59695765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 66
+        height: 80
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c2374017c45d120800000000000000
+      internalID: 215276674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_6
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 2
+        width: 62
+        height: 79
+      alignment: 9
+      pivot: {x: 0.532258, y: 0.569620}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0b189f7bf37cd30800000000000000
+      internalID: 68466907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_7
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 93
+        width: 52
+        height: 81
+      alignment: 9
+      pivot: {x: 0.384615, y: 0.580247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63d92ddcf0c62c840800000000000000
+      internalID: 25781573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 82
+        width: 63
+        height: 92
+      alignment: 9
+      pivot: {x: 0.412698, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d532559aa0445f60800000000000000
+      internalID: 170939439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_9
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 84
+        width: 58
+        height: 90
+      alignment: 9
+      pivot: {x: 0.465517, y: 0.566667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07cfc371f98babfe0800000000000000
+      internalID: 206036115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_10
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 192
+        width: 65
+        height: 95
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.557895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 588f47a9737c5b0f0800000000000000
+      internalID: 24238009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Fly_11
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 84
+        width: 68
+        height: 90
+      alignment: 9
+      pivot: {x: 0.485294, y: 0.522222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33b79f971a94c2810800000000000000
+      internalID: 112853617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_0
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 90
+        width: 40
+        height: 84
+      alignment: 9
+      pivot: {x: -0.025000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef123ceacf733f6c0800000000000000
+      internalID: 187383982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_1
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 183
+        width: 57
+        height: 104
+      alignment: 9
+      pivot: {x: 0.122807, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b89fba220b4d301c0800000000000000
+      internalID: 197225700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 175
+        width: 66
+        height: 112
+      alignment: 9
+      pivot: {x: 0.151515, y: 0.544643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375958bbac4e36ae0800000000000000
+      internalID: 157461288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_3
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 179
+        width: 66
+        height: 108
+      alignment: 9
+      pivot: {x: 0.136364, y: 0.537037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bdaeb71a72988800800000000000000
+      internalID: 159343957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 175
+        width: 70
+        height: 112
+      alignment: 9
+      pivot: {x: 0.142857, y: 0.553571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f985be3228f5a2200800000000000000
+      internalID: 76333085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_5
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 179
+        width: 65
+        height: 108
+      alignment: 9
+      pivot: {x: 0.123077, y: 0.564815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 014f8ef5d5c2a1b20800000000000000
+      internalID: 170453088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_6
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 182
+        width: 59
+        height: 105
+      alignment: 9
+      pivot: {x: 0.016949, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d0a72d899a6dd50800000000000000
+      internalID: 32935446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_7
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 186
+        width: 47
+        height: 101
+      alignment: 9
+      pivot: {x: -0.170213, y: 0.643564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7604690d15255390800000000000000
+      internalID: 243349172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_8
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 32
+        width: 12
+        height: 49
+      alignment: 9
+      pivot: {x: -2.250000, y: 1.183673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c505f89c6c6e230800000000000000
+      internalID: 140193281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Lightning_Vanish_9
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 79
+        width: 3
+        height: 2
+      alignment: 9
+      pivot: {x: -12.333333, y: 5.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e5f700740c26a2a0800000000000000
+      internalID: 9435075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ff79ac79482ee9a90800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordWave_Base_Lightning_Fly_0: 115236744
+      GreatSwordWave_Base_Lightning_Fly_1: 145100575
+      GreatSwordWave_Base_Lightning_Fly_2: 261506693
+      GreatSwordWave_Base_Lightning_Fly_3: 96249510
+      GreatSwordWave_Base_Lightning_Fly_4: 59695765
+      GreatSwordWave_Base_Lightning_Fly_5: 215276674
+      GreatSwordWave_Base_Lightning_Fly_6: 68466907
+      GreatSwordWave_Base_Lightning_Fly_7: 25781573
+      GreatSwordWave_Base_Lightning_Fly_8: 170939439
+      GreatSwordWave_Base_Lightning_Fly_9: 206036115
+      GreatSwordWave_Base_Lightning_Fly_10: 24238009
+      GreatSwordWave_Base_Lightning_Fly_11: 112853617
+      GreatSwordWave_Base_Lightning_Vanish_0: 187383982
+      GreatSwordWave_Base_Lightning_Vanish_1: 197225700
+      GreatSwordWave_Base_Lightning_Vanish_2: 157461288
+      GreatSwordWave_Base_Lightning_Vanish_3: 159343957
+      GreatSwordWave_Base_Lightning_Vanish_4: 76333085
+      GreatSwordWave_Base_Lightning_Vanish_5: 170453088
+      GreatSwordWave_Base_Lightning_Vanish_6: 32935446
+      GreatSwordWave_Base_Lightning_Vanish_7: 243349172
+      GreatSwordWave_Base_Lightning_Vanish_8: 140193281
+      GreatSwordWave_Base_Lightning_Vanish_9: 9435075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

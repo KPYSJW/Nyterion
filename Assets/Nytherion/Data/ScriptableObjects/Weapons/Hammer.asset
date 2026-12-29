@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: Hammer
+  m_EditorClassIdentifier: 
+  uniqueID: 56b3bdb8-94a4-f5d8-39f0-7a60a734f3b9
+  itemName_KR: "\uB9DD\uCE58"
+  itemName_EN: Hammer
+  icon: {fileID: 21300000, guid: 2550c16fe5a6f74a7243cc8454726bad, type: 3}
+  description_KR: "\uBB35\uC9C1\uD558\uAC8C \uB450 \uBC88 \uD718\uB450\uB978 \uB4A4 \uB545\uC744 \uB0B4\uB824\uCCD0 \uC8FC\uBCC0\uC744 \uB4A4\uD754\uB4DC\uB294 \uB9DD\uCE58\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uD06C\uAC8C \uC62C\uB824 \uCE69\uB2C8\uB2E4."
+  description_EN: Two heavy swings into a ground slam. Attack while dashing for an uppercut.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1.7
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 24
+  range: 2.8
+  cooldown: 1.2
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: 2cf2872707da2fd0378b5c4838959e2f, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 2cf2872707da2fd0378b5c4838959e2f, type: 3}
+    icon: {fileID: 21300000, guid: 2550c16fe5a6f74a7243cc8454726bad, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 75f3f4e31290d6c4dea926dab2871b3f, type: 3}
+    icon: {fileID: 21300000, guid: f31e020442017ae6c028ff2e6e5021a2, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 891bf03a29560f992b6fafb0ecb681ba, type: 3}
+    icon: {fileID: 21300000, guid: 0c64748cd02dd15b8faf935e5f7023be, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 9daac711d1a553f79bd851413741b1d5, type: 3}
+    icon: {fileID: 21300000, guid: 921384e15adc58818a8ee3687b4a884d, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: dd6a3d2bbd9b1294d99598b45f455be5, type: 3}
+    icon: {fileID: 21300000, guid: 258dd6f3c2f2813355fd7e9802ae6f39, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: dafc2e91a5ec86cb2c698390ef898843, type: 3}
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: fc97e7018d337d4b77f588b5c4470e4a, type: 3}
+  weaponPrefab: {fileID: 684068977152854782, guid: 2eb1b952bf1a88e2d4adcfd90eef9b70, type: 3}
+  isArchivable: 0

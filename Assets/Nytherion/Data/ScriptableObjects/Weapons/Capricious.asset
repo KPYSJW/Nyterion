@@ -33,6 +33,7 @@ MonoBehaviour:
   range: 4
   cooldown: 0.75
   weaponType: 0
+  isDisabled: 1
   weaponSprite: {fileID: 21300000, guid: 87feefc61a52dc44faf1cd99a5e61adb, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
@@ -43,6 +44,7 @@ MonoBehaviour:
   useStaffRecoil: 1
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: e8e93666b55f43299204c7da213a3258, type: 3}
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 858b1fbf8b91b16408418eaad52ab5a6, type: 3}

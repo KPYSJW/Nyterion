@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: WornShield
   koreanName: "\uB2F3\uC740 \uBC29\uD328"
-  description_KR: "• 기본 방어력 소폭 증가"
-  description_EN: "• Slightly increases base Defense"
+  description_KR: "• 방어력 +3 (레벨당 +0.6)"
+  description_EN: "• Defense +3 (+0.6 / Lv)"
   Image: {fileID: 21300000, guid: 9a5d7a344ab55cd4da85deaea8383f3c, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
-  effectModules: []
+  effectModules:
+  - condition:
+      rid: -2
+    effects:
+    - rid: 6716071700472005004
   shape:
   - {x: 0, y: 0}
   influenceZones:
@@ -39,7 +43,21 @@ MonoBehaviour:
   preserveCustomInfluenceZones: 1
   synergySeriesId: 
   unlockMilestoneID: 
-  simpleStatModifiers: []
+  simpleStatModifiers:
+  - stat: 1
+    value: 3
+    valuePerLevel: 0.6
+    isPercentage: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6716071700472005004
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 1
+          value: 3
+          valuePerLevel: 0.6
+          isPercentage: 0

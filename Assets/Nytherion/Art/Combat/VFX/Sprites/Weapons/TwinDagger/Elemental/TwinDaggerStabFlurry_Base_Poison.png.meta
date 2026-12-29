@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 84308266125bdcb5b1035b35e216adb5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_0
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 6
+        width: 84
+        height: 17
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13d63f8e084355740800000000000000
+      internalID: 115314463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_1
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 25
+        width: 85
+        height: 23
+      alignment: 9
+      pivot: {x: 0.517647, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e537e700732a70d70800000000000000
+      internalID: 84302827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_2
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 26
+        width: 86
+        height: 22
+      alignment: 9
+      pivot: {x: 0.488372, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dca298b7267724f0800000000000000
+      internalID: 91216216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_3
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 51
+        width: 89
+        height: 24
+      alignment: 9
+      pivot: {x: 0.505618, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40ddb82ea3a1f4d60800000000000000
+      internalID: 202533554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 49
+        width: 91
+        height: 26
+      alignment: 9
+      pivot: {x: 0.516484, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d62dea990f45df40800000000000000
+      internalID: 217413131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 89
+        height: 20
+      alignment: 9
+      pivot: {x: 0.539326, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd5166c271cc4c2c0800000000000000
+      internalID: 226795017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_6
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 5
+        width: 63
+        height: 18
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64aaec4ee8941af30800000000000000
+      internalID: 172472364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_7
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 11
+        width: 49
+        height: 12
+      alignment: 9
+      pivot: {x: 0.326531, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b6df7e32c71d970800000000000000
+      internalID: 220578653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_8
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 21
+        width: 1
+        height: 2
+      alignment: 9
+      pivot: {x: -5.000000, y: -2.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b8ba903236e1ffa0800000000000000
+      internalID: 48545669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabA_9
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 22
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db0e8006887c721a0800000000000000
+      internalID: 159530722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_0
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 26
+        width: 85
+        height: 22
+      alignment: 9
+      pivot: {x: 0.529412, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a40043185d4cb73a0800000000000000
+      internalID: 201587606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_1
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 50
+        width: 86
+        height: 25
+      alignment: 9
+      pivot: {x: 0.523256, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ba5162a63c7d3830800000000000000
+      internalID: 106107383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 50
+        width: 90
+        height: 25
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cc4eef9d0e83afa0800000000000000
+      internalID: 7223865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 24
+        width: 91
+        height: 24
+      alignment: 9
+      pivot: {x: 0.516484, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2613c871536130770800000000000000
+      internalID: 99929735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 50
+        width: 91
+        height: 25
+      alignment: 9
+      pivot: {x: 0.516484, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4d2a21f2fcf9c570800000000000000
+      internalID: 53699233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_5
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 26
+        width: 90
+        height: 22
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af32d0c8ac88ad5c0800000000000000
+      internalID: 30165114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_6
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 5
+        width: 64
+        height: 18
+      alignment: 9
+      pivot: {x: 0.375000, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e618f7b120c76750800000000000000
+      internalID: 193864455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_7
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 7
+        width: 55
+        height: 16
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df85aa9f891b20890800000000000000
+      internalID: 72350231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_8
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 21
+        width: 1
+        height: 2
+      alignment: 9
+      pivot: {x: -5.000000, y: -2.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947fe773a5f701210800000000000000
+      internalID: 225979781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerStabFlurry_Base_Poison_StabB_9
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 22
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30bcc0a50a7198930800000000000000
+      internalID: 185844010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TwinDaggerStabFlurry_Base_Poison_StabA_0: 115314463
+      TwinDaggerStabFlurry_Base_Poison_StabA_1: 84302827
+      TwinDaggerStabFlurry_Base_Poison_StabA_2: 91216216
+      TwinDaggerStabFlurry_Base_Poison_StabA_3: 202533554
+      TwinDaggerStabFlurry_Base_Poison_StabA_4: 217413131
+      TwinDaggerStabFlurry_Base_Poison_StabA_5: 226795017
+      TwinDaggerStabFlurry_Base_Poison_StabA_6: 172472364
+      TwinDaggerStabFlurry_Base_Poison_StabA_7: 220578653
+      TwinDaggerStabFlurry_Base_Poison_StabA_8: 48545669
+      TwinDaggerStabFlurry_Base_Poison_StabA_9: 159530722
+      TwinDaggerStabFlurry_Base_Poison_StabB_0: 201587606
+      TwinDaggerStabFlurry_Base_Poison_StabB_1: 106107383
+      TwinDaggerStabFlurry_Base_Poison_StabB_2: 7223865
+      TwinDaggerStabFlurry_Base_Poison_StabB_3: 99929735
+      TwinDaggerStabFlurry_Base_Poison_StabB_4: 53699233
+      TwinDaggerStabFlurry_Base_Poison_StabB_5: 30165114
+      TwinDaggerStabFlurry_Base_Poison_StabB_6: 193864455
+      TwinDaggerStabFlurry_Base_Poison_StabB_7: 72350231
+      TwinDaggerStabFlurry_Base_Poison_StabB_8: 225979781
+      TwinDaggerStabFlurry_Base_Poison_StabB_9: 185844010
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

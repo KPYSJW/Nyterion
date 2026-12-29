@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: 537ecc1f211fc3649b5653a933840fc0
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -1741144136
+    second: RadianceMuzzleFlash_0
+  - first:
+      213: 1769878198
+    second: RadianceMuzzleFlash_1
+  - first:
+      213: 622789929
+    second: RadianceMuzzleFlash_2
+  - first:
+      213: 1079943903
+    second: RadianceMuzzleFlash_3
+  - first:
+      213: 3325047703882847710
+    second: RadianceMuzzleFlash_4
+  - first:
+      213: 21300805
+    second: RadianceMuzzleFlash_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,8 +64,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.22, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -85,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,16 +120,16 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 33ebaf0beab06a249b1bee1341004105
+      spriteID: a3f3b68846af4f08937e5798dc996ce3
       internalID: -1741144136
       vertices: []
       indices: 
@@ -121,18 +139,18 @@ TextureImporter:
       name: RadianceMuzzleFlash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef2de826b259ef34abaa35c910f3a407
+      spriteID: b6a3a7d50f544c56affa2204b4e883a7
       internalID: 1769878198
       vertices: []
       indices: 
@@ -142,18 +160,18 @@ TextureImporter:
       name: RadianceMuzzleFlash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48eacf653b6314149b752bdb3d910d33
+      spriteID: 2921526f483a4a5f8b5465f9404d7a2d
       internalID: 622789929
       vertices: []
       indices: 
@@ -163,19 +181,61 @@ TextureImporter:
       name: RadianceMuzzleFlash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f33ff8bf2b4c10f43b4023f99f7bf510
+      spriteID: 4878dcc950bb475795dcf6f9aa7bb238
       internalID: 1079943903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceMuzzleFlash_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32c6aac6e8b4c0cb8d98b1474fbf8ec
+      internalID: 3325047703882847710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceMuzzleFlash_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.22, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd568f7b070427da1b3a580305154a1
+      internalID: 21300805
       vertices: []
       indices: 
       edges: []
@@ -183,7 +243,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: eb5ad2c845264e72a03686cf6b741beb
     internalID: 0
     vertices: []
     indices: 
@@ -195,6 +255,8 @@ TextureImporter:
       RadianceMuzzleFlash_1: 1769878198
       RadianceMuzzleFlash_2: 622789929
       RadianceMuzzleFlash_3: 1079943903
+      RadianceMuzzleFlash_4: 3325047703882847710
+      RadianceMuzzleFlash_5: 21300805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

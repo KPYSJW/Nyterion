@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: ff93ee2114cd4cd44be215d7da601331
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1934251624
+    second: CorrosionCharge_0
+  - first:
+      213: -916007700
+    second: CorrosionCharge_1
+  - first:
+      213: -1261275435
+    second: CorrosionCharge_2
+  - first:
+      213: 241041506
+    second: CorrosionCharge_3
+  - first:
+      213: 2079981392
+    second: CorrosionCharge_4
+  - first:
+      213: -682902502
+    second: CorrosionCharge_5
+  - first:
+      213: 4691849377334337631
+    second: CorrosionCharge_6
+  - first:
+      213: 21300807
+    second: CorrosionCharge_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +72,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 85.333336
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +126,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +135,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 958524b977b1b1a42aac4ba70228d740
+      spriteID: 68a4a4d43fc54f78b6f367c83970ac35
       internalID: 1934251624
       vertices: []
       indices: 
@@ -121,10 +145,10 @@ TextureImporter:
       name: CorrosionCharge_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94c32a3ff5ad64d45a52b2cf772765f2
+      spriteID: f4967aaf5bf8438a9031d03f8ac3256d
       internalID: -916007700
       vertices: []
       indices: 
@@ -142,10 +166,10 @@ TextureImporter:
       name: CorrosionCharge_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +177,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b2898868677d4e419fffcdfcb5b89be
+      spriteID: 53cad891ae85457284228585f0accd91
       internalID: -1261275435
       vertices: []
       indices: 
@@ -163,10 +187,10 @@ TextureImporter:
       name: CorrosionCharge_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +198,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad49d4dcb96880540b5387b33ee46b61
+      spriteID: 065c346d41714aaa92b23ce4e535e353
       internalID: 241041506
       vertices: []
       indices: 
@@ -184,10 +208,10 @@ TextureImporter:
       name: CorrosionCharge_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +219,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca6cecb07d33b494595e4822265cec6f
+      spriteID: 37f21dd7059c407db593772346ee7d40
       internalID: 2079981392
       vertices: []
       indices: 
@@ -205,10 +229,10 @@ TextureImporter:
       name: CorrosionCharge_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +240,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a5ee43b774ae30479eb74cfa8d6e56e
+      spriteID: 0df6b0ec7572439eb80fffed34d3cc3f
       internalID: -682902502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorrosionCharge_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae82eddf491f43b082e455e5dcd1d7d2
+      internalID: 4691849377334337631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorrosionCharge_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a28cc3ab25904e3497b47f45470de6fc
+      internalID: 21300807
       vertices: []
       indices: 
       edges: []
@@ -225,7 +291,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: b9705eb7fbdc4b1c92d146d90d5d6f94
     internalID: 0
     vertices: []
     indices: 
@@ -239,6 +305,8 @@ TextureImporter:
       CorrosionCharge_3: 241041506
       CorrosionCharge_4: 2079981392
       CorrosionCharge_5: -682902502
+      CorrosionCharge_6: 4691849377334337631
+      CorrosionCharge_7: 21300807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

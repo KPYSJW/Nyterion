@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Pouch of Abundance
   koreanName: "\uD48D\uC694\uC758 \uC8FC\uBA38\uB2C8"
-  description_KR: "• 추가 투사체 +1\n• 공격력 +5% (레벨당 +2%)"
-  description_EN: "• Extra Projectiles +1\n• Attack +5% (+2% / Lv)"
+  description_KR: "• 추가 투사체 +1\n• 공격력 +5% (레벨당 +1%)\n• 추가 투사체는 투사체 무기와 일부 스킬에만 적용"
+  description_EN: "• Extra Projectiles +1\n• Attack +5% (+1% / Lv)\n• Extra projectiles only affect projectile weapons and some skills"
   Image: {fileID: 21300000, guid: 9bec4e2e83844b848ae1772cddde6cec, type: 3}
   rarity: 3
   level: 1
@@ -58,7 +58,7 @@ MonoBehaviour:
     isPercentage: 0
   - stat: 4
     value: 0.05
-    valuePerLevel: 0.02
+    valuePerLevel: 0.01
     isPercentage: 1
   references:
     version: 2
@@ -75,5 +75,5 @@ MonoBehaviour:
           isPercentage: 0
         - stat: 4
           value: 0.05
-          valuePerLevel: 0.02
+          valuePerLevel: 0.01
           isPercentage: 1

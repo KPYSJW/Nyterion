@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: WorldTreeTwig
   koreanName: "\uc138\uacc4\uc218\uc758 \uc794\uac00\uc9c0"
   englishName: "World Tree Twig"
-  description_KR: "• 마나 회복 +1.2/초 (레벨당 +0.25)"
-  description_EN: "• Mana Regen +1.2/s (+0.25 / Lv)"
+  description_KR: "• 마나 회복 +1.2/초 (레벨당 +0.24)"
+  description_EN: "• Mana Regen +1.2/s (+0.24 / Lv)"
   Image: {fileID: 21300000, guid: 93f5f3ed33a543b6ab03ff3bee8dbb8c, type: 3}
   rarity: 1
   level: 1
@@ -54,5 +54,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 18
           value: 1.2
-          valuePerLevel: 0.25
+          valuePerLevel: 0.24
           isPercentage: 0

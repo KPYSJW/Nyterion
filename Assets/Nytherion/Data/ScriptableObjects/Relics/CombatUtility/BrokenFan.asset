@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: BrokenFan
+  m_EditorClassIdentifier: 
+  relicName: BrokenFan
+  koreanName: "선풍기"
+  englishName: Fan
+  description_KR: "[봉 전용]\n• 공격을 누르고 있거나 연타하면 계속 회전 공격\n• 타격당 공격력의 45% 피해 (레벨당 +5%)\n• 콤보 대신 회전하며, 대시 공격과 차징 공격은 사용 불가"
+  description_EN: "[Staff Only]\n• Hold or rapidly press attack to keep spinning\n• 45% attack damage per hit (+5% / Lv)\n• Replaces the combo; dash and charged attacks are disabled"
+  Image: {fileID: 21300000, guid: 53546923c77d550f939314a71b116072, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  shape:
+  - {x: 0, y: 0}
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  preserveCustomInfluenceZones: 0
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds: []

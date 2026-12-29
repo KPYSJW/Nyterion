@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Crucifix
   koreanName: "\uC2ED\uC790\uAC00"
-  description_KR: "[빛 장비]\n• 공격력 +15% (레벨당 +5%)\n• 빛 디버프 공격력 감소 +10%\n• 빛 타격 회복량 +1"
-  description_EN: "[Light Gear]\n• Attack +15% (+5% / Lv)\n• Light debuff enemy damage reduction +10%\n• Light hit heal +1"
+  description_KR: "[빛 장비]\n• 공격력 +15% (레벨당 +3%)\n• 빛 디버프 공격력 감소 +10%\n• 빛 타격 회복량 +1"
+  description_EN: "[Light Gear]\n• Attack +15% (+3% / Lv)\n• Light debuff enemy damage reduction +10%\n• Light hit heal +1"
   Image: {fileID: 21300000, guid: 274f34a3ae8a51642adaaf8108210799, type: 3}
   rarity: 1
   level: 1
@@ -38,7 +38,8 @@ MonoBehaviour:
     type: 2
     levelAmount: 1
   preserveCustomInfluenceZones: 1
-  synergySeriesId: 
+  synergySeriesId: SanctuarySeries
+  synergySetBonusData: {fileID: 11400000, guid: 5d2cda7a57d046df82c7996fa1312004, type: 2}
   unlockMilestoneID: 
   references:
     version: 2
@@ -53,5 +54,5 @@ MonoBehaviour:
         statModifiers:
         - stat: 4
           value: 0.15
-          valuePerLevel: 0.05
+          valuePerLevel: 0.03
           isPercentage: 1

@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: c540e55da058821d271615fc8006b724
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 78
+        width: 63
+        height: 84
+      alignment: 9
+      pivot: {x: 0.587302, y: 0.595238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1053cc411f4d90450800000000000000
+      internalID: 77201797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 83
+        width: 52
+        height: 79
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.544304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa2a2664fd67b5b10800000000000000
+      internalID: 185903081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 82
+        width: 54
+        height: 80
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ecb85bf0b433dcf0800000000000000
+      internalID: 29349346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 81
+        width: 57
+        height: 81
+      alignment: 9
+      pivot: {x: 0.543860, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d888e22e9352f290800000000000000
+      internalID: 87780321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_4
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 81
+        width: 56
+        height: 81
+      alignment: 9
+      pivot: {x: 0.535714, y: 0.530864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03c2da91a91535b90800000000000000
+      internalID: 111973263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_5
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 3
+        width: 47
+        height: 74
+      alignment: 9
+      pivot: {x: 0.446809, y: 0.472973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b444b57ba473ab70800000000000000
+      internalID: 57650467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060456223cf5a60b0800000000000000
+      internalID: 165603876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_7
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 82
+        width: 49
+        height: 80
+      alignment: 9
+      pivot: {x: 0.469388, y: 0.512500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e089a117623ccd90800000000000000
+      internalID: 41173610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_8
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 81
+        width: 51
+        height: 81
+      alignment: 9
+      pivot: {x: 0.490196, y: 0.530864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6214761b822738030800000000000000
+      internalID: 3271143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_9
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 78
+        width: 55
+        height: 84
+      alignment: 9
+      pivot: {x: 0.527273, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6503dab849bdb550800000000000000
+      internalID: 258009582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 187
+        width: 59
+        height: 88
+      alignment: 9
+      pivot: {x: 0.559322, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 507a12fa059082000800000000000000
+      internalID: 157621680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Fly_11
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 186
+        width: 61
+        height: 89
+      alignment: 9
+      pivot: {x: 0.573770, y: 0.550562}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf99962d8e3981e30800000000000000
+      internalID: 54014065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_0
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 85
+        width: 39
+        height: 77
+      alignment: 9
+      pivot: {x: -0.051282, y: 0.519481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 741c8ca2073087630800000000000000
+      internalID: 134905606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_1
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 188
+        width: 47
+        height: 87
+      alignment: 9
+      pivot: {x: 0.021277, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 628e9aab80f239300800000000000000
+      internalID: 97659179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_2
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 180
+        width: 54
+        height: 95
+      alignment: 9
+      pivot: {x: 0.037037, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61bae0fa58658b280800000000000000
+      internalID: 257411835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_3
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 173
+        width: 61
+        height: 102
+      alignment: 9
+      pivot: {x: 0.081967, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f05e1df82f39c890800000000000000
+      internalID: 244706638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_4
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 168
+        width: 65
+        height: 107
+      alignment: 9
+      pivot: {x: 0.107692, y: 0.542056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1756f279fd5203230800000000000000
+      internalID: 146649508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 166
+        width: 61
+        height: 109
+      alignment: 9
+      pivot: {x: 0.098361, y: 0.559633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a6f03d09e68e6580800000000000000
+      internalID: 250767285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 163
+        width: 53
+        height: 112
+      alignment: 9
+      pivot: {x: 0.018868, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 766fc5387dd299740800000000000000
+      internalID: 243334642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_7
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 170
+        width: 37
+        height: 105
+      alignment: 9
+      pivot: {x: -0.405405, y: 0.542857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fb5330c5a374d310800000000000000
+      internalID: 103432213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_8
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 8
+        width: 38
+        height: 69
+      alignment: 9
+      pivot: {x: -0.394737, y: 0.637681}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d300e18a3410d62f0800000000000000
+      internalID: 162121550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordWave_Base_Poison_Vanish_9
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 76
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e29c923e2360712f0800000000000000
+      internalID: 258458662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ff79ac79482ee9a90800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordWave_Base_Poison_Fly_0: 77201797
+      GreatSwordWave_Base_Poison_Fly_1: 185903081
+      GreatSwordWave_Base_Poison_Fly_2: 29349346
+      GreatSwordWave_Base_Poison_Fly_3: 87780321
+      GreatSwordWave_Base_Poison_Fly_4: 111973263
+      GreatSwordWave_Base_Poison_Fly_5: 57650467
+      GreatSwordWave_Base_Poison_Fly_6: 165603876
+      GreatSwordWave_Base_Poison_Fly_7: 41173610
+      GreatSwordWave_Base_Poison_Fly_8: 3271143
+      GreatSwordWave_Base_Poison_Fly_9: 258009582
+      GreatSwordWave_Base_Poison_Fly_10: 157621680
+      GreatSwordWave_Base_Poison_Fly_11: 54014065
+      GreatSwordWave_Base_Poison_Vanish_0: 134905606
+      GreatSwordWave_Base_Poison_Vanish_1: 97659179
+      GreatSwordWave_Base_Poison_Vanish_2: 257411835
+      GreatSwordWave_Base_Poison_Vanish_3: 244706638
+      GreatSwordWave_Base_Poison_Vanish_4: 146649508
+      GreatSwordWave_Base_Poison_Vanish_5: 250767285
+      GreatSwordWave_Base_Poison_Vanish_6: 243334642
+      GreatSwordWave_Base_Poison_Vanish_7: 103432213
+      GreatSwordWave_Base_Poison_Vanish_8: 162121550
+      GreatSwordWave_Base_Poison_Vanish_9: 258458662
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

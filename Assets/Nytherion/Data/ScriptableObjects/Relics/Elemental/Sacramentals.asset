@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Sacramentals
   koreanName: "\uC131\uBB3C"
-  description_KR: "[빛 장비]\n• 모든 능력치 +6% (레벨당 +1.5%)"
-  description_EN: "[Light Gear]\n• All Stats +6% (+1.5% / Lv)"
+  description_KR: "[빛 장비]\n• 모든 능력치 +7% (레벨당 +1.4%)"
+  description_EN: "[Light Gear]\n• All Stats +7% (+1.4% / Lv)"
   Image: {fileID: 21300000, guid: ccfb8ed0df93f164d8a8e1dccecb4a7f, type: 3}
   rarity: 2
   level: 1
@@ -41,7 +41,8 @@ MonoBehaviour:
     type: 2
     levelAmount: 1
   preserveCustomInfluenceZones: 1
-  synergySeriesId: 
+  synergySeriesId: SanctuarySeries
+  synergySetBonusData: {fileID: 11400000, guid: 5d2cda7a57d046df82c7996fa1312004, type: 2}
   unlockMilestoneID: 
   references:
     version: 2
@@ -55,6 +56,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 15
-          value: 0.06
-          valuePerLevel: 0.015
+          value: 0.07
+          valuePerLevel: 0.014
           isPercentage: 1

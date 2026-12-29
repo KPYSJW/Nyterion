@@ -15,8 +15,8 @@ MonoBehaviour:
   relicName: Thunderstone
   koreanName: "\uBCBC\uB77D \uB9DE\uC740 \uB3CC"
   englishName: Thunderstone
-  description_KR: "[번개 장비]\n• 차징 시간 -12% (레벨당 -2.5%)\n• 공격력 +12% (레벨당 +2.5%)"
-  description_EN: "[Lightning Gear]\n• Charge Time -12% (-2.5% / Lv)\n• Attack +12% (+2.5% / Lv)"
+  description_KR: "[번개 장비]\n• 차징 시간 -12% (레벨당 -2.4%)\n• 공격력 +12% (레벨당 +2.4%)"
+  description_EN: "[Lightning Gear]\n• Charge Time -12% (-2.4% / Lv)\n• Attack +12% (+2.4% / Lv)"
   Image: {fileID: 21300000, guid: b142c67487db98740b4c0c81e29a8b00, type: 3}
   rarity: 1
   level: 1
@@ -59,9 +59,9 @@ MonoBehaviour:
         statModifiers:
         - stat: 12
           value: 0.12
-          valuePerLevel: 0.025
+          valuePerLevel: 0.024
           isPercentage: 0
         - stat: 4
           value: 0.12
-          valuePerLevel: 0.025
+          valuePerLevel: 0.024
           isPercentage: 1

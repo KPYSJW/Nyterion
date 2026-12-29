@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: 1ab92265-e997-4804-9bda-805cb55dbeb7
   itemName_KR: "\uC8FC\uC220\uC0AC\uC758 \uC9C0\uD321\uC774"
   itemName_EN: Shaman Staff
-  icon: {fileID: 21300000, guid: ddba52482e75d3e4583907d1a9a82398, type: 3}
+  icon: {fileID: 21300000, guid: 2a7dfd6cdca63f541af018321147481e, type: 3}
   description_KR: 
   description_EN: 
   isStackable: 0
@@ -33,11 +33,28 @@ MonoBehaviour:
   iconRotationOffset: 0
   iconSlotScale: 1.8
   inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
   damage: 13
   range: 0
   cooldown: 0.65
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: 0d5736cea5b785746ac820fcfb1f2fbf, type: 3}
+  weaponSprite: {fileID: 21300000, guid: 4cf65bbc2224d0040b73ca5a08453973, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 4cf65bbc2224d0040b73ca5a08453973, type: 3}
+    icon: {fileID: 21300000, guid: 2a7dfd6cdca63f541af018321147481e, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: d9e5fd79e6659944eb5d0f82925ed812, type: 3}
+    icon: {fileID: 21300000, guid: 1127f267528823e4ba26b9b8fb0f104c, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: a621ce1ba09e0214b9c4392e83dda94f, type: 3}
+    icon: {fileID: 21300000, guid: 752ab429bf9129642a12b9ec424c6a51, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 42eac8c0e5368714cb5e913675d4b750, type: 3}
+    icon: {fileID: 21300000, guid: ff8b1b6fbd281a140abd6ad7c7e65cbc, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 9830a6d657689fe4fa4959a38c451928, type: 3}
+    icon: {fileID: 21300000, guid: f64479b406662344dba7f3f9a72df24d, type: 3}
   firePointOffset: {x: 0.3, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0.35, y: -0.15, z: 0}
@@ -45,20 +62,30 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 1
+  staffMotionType: 2
+  staffMotionStrength: 0.7
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: 686dbf8c71a11b94fbfea2409aa31c8a, type: 3}
   fireEffectPrefab: {fileID: 1663538349821888843, guid: b18fd549af284fb449d3b37f01e209b0, type: 3}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: 5555a1961c8e4dc283c29455a93031d6, type: 3}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: 711bc12d7ba245ef94ec3ca297a69569, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 9b744176f5fecd249a15eb48e9ec78b0, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.6
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 2083352507361239216, guid: 6a1132f325a188744b4676a6028afd78, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
   projectileStartEffectVariants: []
   projectileSpeed: 7
   projectileRotationOffset: 0
   extraProjectileMode: 0
   maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
   hasHomingProjectiles: 0
   usePlayerCircleSpawn: 0
   playerCircleSpawnRadius: 0.65

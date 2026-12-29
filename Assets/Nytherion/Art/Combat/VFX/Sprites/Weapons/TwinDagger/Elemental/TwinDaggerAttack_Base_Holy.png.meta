@@ -1,0 +1,1412 @@
+fileFormatVersion: 2
+guid: 141adad67af3c6c6a7c5747dc7163cb3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_0
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 136
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.311111, y: 0.549020}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c8e7421f2715850800000000000000
+      internalID: 258640185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_1
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 83
+        width: 46
+        height: 46
+      alignment: 9
+      pivot: {x: 0.304348, y: 0.608696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71cec1535b5dd89c0800000000000000
+      internalID: 168725252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 82
+        width: 48
+        height: 47
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac6fff620e870250800000000000000
+      internalID: 49298385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_3
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 81
+        width: 49
+        height: 48
+      alignment: 9
+      pivot: {x: 0.326531, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e19dad8bba26f6ce0800000000000000
+      internalID: 262497643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_4
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 81
+        width: 34
+        height: 48
+      alignment: 9
+      pivot: {x: 0.323529, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6e9a9e97c1e266a0800000000000000
+      internalID: 83332107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_5
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 35
+        width: 15
+        height: 42
+      alignment: 9
+      pivot: {x: 0.066667, y: 0.619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3f80c67994cd6d0800000000000000
+      internalID: 224691953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash1_6
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 22
+        width: 14
+        height: 11
+      alignment: 9
+      pivot: {x: 0.000000, y: 2.090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab188a05bcf7d67b0800000000000000
+      internalID: 221334627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_0
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 132
+        width: 45
+        height: 55
+      alignment: 9
+      pivot: {x: 0.311111, y: 0.418182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c773f413e921c2f0800000000000000
+      internalID: 197957742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_1
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 134
+        width: 48
+        height: 53
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.396226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d493a6a8e34bd430800000000000000
+      internalID: 23086908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_2
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 136
+        width: 47
+        height: 51
+      alignment: 9
+      pivot: {x: 0.319149, y: 0.372549}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbac8dc59109eccd0800000000000000
+      internalID: 86630564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_3
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 136
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.266667, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbac623a35090f1a0800000000000000
+      internalID: 75919471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 78
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dea1224fbe0bdd60800000000000000
+      internalID: 5515319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 83
+        width: 42
+        height: 46
+      alignment: 9
+      pivot: {x: 0.119048, y: 0.456522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a5b43ff8c6267e0800000000000000
+      internalID: 24305928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Slash2_6
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 20
+        width: 39
+        height: 13
+      alignment: 9
+      pivot: {x: 0.076923, y: -0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7988d7899d6b980800000000000000
+      internalID: 86779529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 11
+        width: 53
+        height: 22
+      alignment: 9
+      pivot: {x: 0.075472, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db0356bab3dc2480800000000000000
+      internalID: 229132936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 34
+        width: 56
+        height: 43
+      alignment: 9
+      pivot: {x: 0.107143, y: 0.534884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 235a4ea9a7abfc2f0800000000000000
+      internalID: 179583673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 84
+        width: 52
+        height: 45
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83e2208659aed26e0800000000000000
+      internalID: 149245874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 82
+        width: 53
+        height: 47
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6c9621e1ed2f66b0800000000000000
+      internalID: 180070678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 135
+        width: 56
+        height: 52
+      alignment: 9
+      pivot: {x: 0.035714, y: 0.480769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0cd56d26984f1fe0800000000000000
+      internalID: 144429892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 131
+        width: 57
+        height: 56
+      alignment: 9
+      pivot: {x: 0.017544, y: 0.517857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13585967d14d26fd0800000000000000
+      internalID: 150046356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 133
+        width: 55
+        height: 54
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ebd62156adb79980800000000000000
+      internalID: 48820687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 135
+        width: 55
+        height: 52
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90955517522057660800000000000000
+      internalID: 15937919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 130
+        width: 42
+        height: 57
+      alignment: 9
+      pivot: {x: -0.285714, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c171ebc16876cb70800000000000000
+      internalID: 169756173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 219
+        width: 36
+        height: 59
+      alignment: 9
+      pivot: {x: -0.472222, y: 0.559322}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c0c5cea47d961ca0800000000000000
+      internalID: 32930183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 46
+        width: 35
+        height: 31
+      alignment: 9
+      pivot: {x: -0.514286, y: 1.064516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef296d6341ce17d00800000000000000
+      internalID: 136137348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_0
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 385
+        width: 104
+        height: 98
+      alignment: 9
+      pivot: {x: 0.528846, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6376531301e32bd50800000000000000
+      internalID: 258655368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 375
+        width: 111
+        height: 108
+      alignment: 9
+      pivot: {x: 0.540541, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c23243b61ffe2fc0800000000000000
+      internalID: 7066262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_2
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 485
+        width: 115
+        height: 117
+      alignment: 9
+      pivot: {x: 0.556522, y: 0.478632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c7c1a00971d0d30800000000000000
+      internalID: 164569429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_3
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 614
+        width: 118
+        height: 125
+      alignment: 9
+      pivot: {x: 0.567797, y: 0.496000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b95e67344a0f1da0800000000000000
+      internalID: 94790209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_4
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 612
+        width: 121
+        height: 127
+      alignment: 9
+      pivot: {x: 0.561983, y: 0.511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f91b25ac48d7350800000000000000
+      internalID: 85585759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_5
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 607
+        width: 125
+        height: 132
+      alignment: 9
+      pivot: {x: 0.560000, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9de18badf85700e0800000000000000
+      internalID: 189530134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 603
+        width: 117
+        height: 136
+      alignment: 9
+      pivot: {x: 0.504274, y: 0.507353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b6aee5d85f7caf0800000000000000
+      internalID: 94010780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_7
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 485
+        width: 120
+        height: 117
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.495726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f07a49bc26317aa0800000000000000
+      internalID: 8584876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 373
+        width: 122
+        height: 110
+      alignment: 9
+      pivot: {x: 0.508197, y: 0.436364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06cc071204499e920800000000000000
+      internalID: 264378517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_9
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 487
+        width: 126
+        height: 115
+      alignment: 9
+      pivot: {x: 0.507937, y: 0.443478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: def4b319aa06dd860800000000000000
+      internalID: 118528001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Whirl_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 484
+        width: 118
+        height: 118
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e659988354057a0800000000000000
+      internalID: 21531244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 279
+        width: 81
+        height: 93
+      alignment: 9
+      pivot: {x: 0.259259, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3464b1fc17b2d300800000000000000
+      internalID: 26836028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 279
+        width: 84
+        height: 93
+      alignment: 9
+      pivot: {x: 0.202381, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d525701c67690ed40800000000000000
+      internalID: 65601958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 281
+        width: 101
+        height: 91
+      alignment: 9
+      pivot: {x: 0.257426, y: 0.527473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d25bb8d7a5e5780800000000000000
+      internalID: 53943407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 188
+        width: 103
+        height: 90
+      alignment: 9
+      pivot: {x: 0.252427, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da14843d1044926f0800000000000000
+      internalID: 252127590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 281
+        width: 104
+        height: 91
+      alignment: 9
+      pivot: {x: 0.221154, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30201042fa66b0440800000000000000
+      internalID: 23600172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 279
+        width: 103
+        height: 93
+      alignment: 9
+      pivot: {x: 0.213592, y: 0.494624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5c7fd68cab9d2360800000000000000
+      internalID: 164543491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 389
+        width: 102
+        height: 94
+      alignment: 9
+      pivot: {x: 0.205882, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49727a6a59f6a0c90800000000000000
+      internalID: 59612213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 203
+        width: 86
+        height: 75
+      alignment: 9
+      pivot: {x: 0.220930, y: 0.373333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 268731c47b0d16fe0800000000000000
+      internalID: 114240382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_0
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 36
+        width: 89
+        height: 41
+      alignment: 9
+      pivot: {x: 0.550562, y: 0.463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28fe913d4ad9fdde0800000000000000
+      internalID: 48826139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_1
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 42
+        width: 86
+        height: 35
+      alignment: 9
+      pivot: {x: 0.523256, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf6f4d825f77ed30800000000000000
+      internalID: 177638595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 71
+        height: 31
+      alignment: 9
+      pivot: {x: 0.450704, y: 0.354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a200f2231269f870800000000000000
+      internalID: 187734709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_3
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 45
+        width: 72
+        height: 32
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1c7b8e184547a870800000000000000
+      internalID: 187040322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_4
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 44
+        width: 64
+        height: 33
+      alignment: 9
+      pivot: {x: 0.437500, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 301291691ad012440800000000000000
+      internalID: 200515628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_5
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 4
+        width: 36
+        height: 29
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af835e17ba5ae76b0800000000000000
+      internalID: 147861594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashLine_6
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 32
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e36d78ff159573dd0800000000000000
+      internalID: 231220614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_0
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 219
+        width: 49
+        height: 59
+      alignment: 9
+      pivot: {x: 0.448980, y: 0.423729}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55b2c18c165b60770800000000000000
+      internalID: 47443006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_1
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 218
+        width: 76
+        height: 60
+      alignment: 9
+      pivot: {x: 0.407895, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b030e6296d721d40800000000000000
+      internalID: 255469995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 216
+        width: 76
+        height: 62
+      alignment: 9
+      pivot: {x: 0.407895, y: 0.387097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a42740e78ffe17520800000000000000
+      internalID: 179112470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 220
+        width: 71
+        height: 58
+      alignment: 9
+      pivot: {x: 0.352113, y: 0.413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 737efc5c8f24c8860800000000000000
+      internalID: 84664778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_4
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 78
+        width: 59
+        height: 51
+      alignment: 9
+      pivot: {x: 0.288136, y: 0.392157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c8321709a8364e0800000000000000
+      internalID: 22671771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_5
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 79
+        width: 58
+        height: 50
+      alignment: 9
+      pivot: {x: 0.275862, y: 0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc29b3d8c08e7ac90800000000000000
+      internalID: 143972984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_6
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 35
+        width: 47
+        height: 42
+      alignment: 9
+      pivot: {x: 0.361702, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb9f239347048f710800000000000000
+      internalID: 190862042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Holy_DashBurst_7
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 21
+        width: 31
+        height: 12
+      alignment: 9
+      pivot: {x: 0.516129, y: -0.166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 693fa882e67c962b0800000000000000
+      internalID: 59280432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: eac64906607b2c590800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TwinDaggerAttack_Base_Holy_Slash1_0: 258640185
+      TwinDaggerAttack_Base_Holy_Slash1_1: 168725252
+      TwinDaggerAttack_Base_Holy_Slash1_2: 49298385
+      TwinDaggerAttack_Base_Holy_Slash1_3: 262497643
+      TwinDaggerAttack_Base_Holy_Slash1_4: 83332107
+      TwinDaggerAttack_Base_Holy_Slash1_5: 224691953
+      TwinDaggerAttack_Base_Holy_Slash1_6: 221334627
+      TwinDaggerAttack_Base_Holy_Slash2_0: 197957742
+      TwinDaggerAttack_Base_Holy_Slash2_1: 23086908
+      TwinDaggerAttack_Base_Holy_Slash2_2: 86630564
+      TwinDaggerAttack_Base_Holy_Slash2_3: 75919471
+      TwinDaggerAttack_Base_Holy_Slash2_4: 5515319
+      TwinDaggerAttack_Base_Holy_Slash2_5: 24305928
+      TwinDaggerAttack_Base_Holy_Slash2_6: 86779529
+      TwinDaggerAttack_Base_Holy_Flurry_0: 229132936
+      TwinDaggerAttack_Base_Holy_Flurry_1: 179583673
+      TwinDaggerAttack_Base_Holy_Flurry_2: 149245874
+      TwinDaggerAttack_Base_Holy_Flurry_3: 180070678
+      TwinDaggerAttack_Base_Holy_Flurry_4: 144429892
+      TwinDaggerAttack_Base_Holy_Flurry_5: 150046356
+      TwinDaggerAttack_Base_Holy_Flurry_6: 48820687
+      TwinDaggerAttack_Base_Holy_Flurry_7: 15937919
+      TwinDaggerAttack_Base_Holy_Flurry_8: 169756173
+      TwinDaggerAttack_Base_Holy_Flurry_9: 32930183
+      TwinDaggerAttack_Base_Holy_Flurry_10: 136137348
+      TwinDaggerAttack_Base_Holy_Whirl_0: 258655368
+      TwinDaggerAttack_Base_Holy_Whirl_1: 7066262
+      TwinDaggerAttack_Base_Holy_Whirl_2: 164569429
+      TwinDaggerAttack_Base_Holy_Whirl_3: 94790209
+      TwinDaggerAttack_Base_Holy_Whirl_4: 85585759
+      TwinDaggerAttack_Base_Holy_Whirl_5: 189530134
+      TwinDaggerAttack_Base_Holy_Whirl_6: 94010780
+      TwinDaggerAttack_Base_Holy_Whirl_7: 8584876
+      TwinDaggerAttack_Base_Holy_Whirl_8: 264378517
+      TwinDaggerAttack_Base_Holy_Whirl_9: 118528001
+      TwinDaggerAttack_Base_Holy_Whirl_10: 21531244
+      TwinDaggerAttack_Base_Holy_Finish_0: 26836028
+      TwinDaggerAttack_Base_Holy_Finish_1: 65601958
+      TwinDaggerAttack_Base_Holy_Finish_2: 53943407
+      TwinDaggerAttack_Base_Holy_Finish_3: 252127590
+      TwinDaggerAttack_Base_Holy_Finish_4: 23600172
+      TwinDaggerAttack_Base_Holy_Finish_5: 164543491
+      TwinDaggerAttack_Base_Holy_Finish_6: 59612213
+      TwinDaggerAttack_Base_Holy_Finish_7: 114240382
+      TwinDaggerAttack_Base_Holy_DashLine_0: 48826139
+      TwinDaggerAttack_Base_Holy_DashLine_1: 177638595
+      TwinDaggerAttack_Base_Holy_DashLine_2: 187734709
+      TwinDaggerAttack_Base_Holy_DashLine_3: 187040322
+      TwinDaggerAttack_Base_Holy_DashLine_4: 200515628
+      TwinDaggerAttack_Base_Holy_DashLine_5: 147861594
+      TwinDaggerAttack_Base_Holy_DashLine_6: 231220614
+      TwinDaggerAttack_Base_Holy_DashBurst_0: 47443006
+      TwinDaggerAttack_Base_Holy_DashBurst_1: 255469995
+      TwinDaggerAttack_Base_Holy_DashBurst_2: 179112470
+      TwinDaggerAttack_Base_Holy_DashBurst_3: 84664778
+      TwinDaggerAttack_Base_Holy_DashBurst_4: 22671771
+      TwinDaggerAttack_Base_Holy_DashBurst_5: 143972984
+      TwinDaggerAttack_Base_Holy_DashBurst_6: 190862042
+      TwinDaggerAttack_Base_Holy_DashBurst_7: 59280432
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

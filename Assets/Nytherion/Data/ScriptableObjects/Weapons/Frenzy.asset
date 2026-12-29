@@ -15,7 +15,7 @@ MonoBehaviour:
   uniqueID: 14ca641b-987b-4704-a99a-8b9abc0f05bf
   itemName_KR: "\uAD11\uB780 "
   itemName_EN: 'Frenzy '
-  icon: {fileID: 21300000, guid: a84dd48d9f3985846b1adcf5f1406809, type: 3}
+  icon: {fileID: 21300000, guid: c6bf8d08a030b3143bc95613c743462f, type: 3}
   description_KR: 
   description_EN: 
   isStackable: 0
@@ -34,7 +34,23 @@ MonoBehaviour:
   range: 4
   cooldown: 0.15
   weaponType: 0
-  weaponSprite: {fileID: 21300000, guid: a2be363839160cd40afafb32a1a61761, type: 3}
+  weaponSprite: {fileID: 21300000, guid: fe7db82f4c29ec3448bc7a09d9214a9c, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: fe7db82f4c29ec3448bc7a09d9214a9c, type: 3}
+    icon: {fileID: 21300000, guid: c6bf8d08a030b3143bc95613c743462f, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 353d16fe48268a744b36734e55587a82, type: 3}
+    icon: {fileID: 21300000, guid: 130e1b8bd83fdcb40aa635380caa3a15, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 41ebbefbac93bf04994a709144556dfc, type: 3}
+    icon: {fileID: 21300000, guid: cbcff6b32b7f682439f11d4568383e73, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 232b625ea63d67949b9319ca5bb17e9c, type: 3}
+    icon: {fileID: 21300000, guid: 1c5d553a36a51cc4493207436c1c7b2e, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: f2363563e8ac5114ca428ce279f33e81, type: 3}
+    icon: {fileID: 21300000, guid: fb5c778a4e23a854a9b045de65e6458e, type: 3}
   firePointOffset: {x: 1.2, y: -0.05, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.4, y: -0.15, z: 0}
@@ -44,10 +60,11 @@ MonoBehaviour:
   useStaffRecoil: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 4591372346314777427, guid: 284ba05d8ddf6a044804235d553c70b8, type: 3}
-  chargedFireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: de10dfb7a14645c78dcc0bcbae97e0f1, type: 3}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: 8bb6f9a5e0fa436b968c1ffd51716555, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 6005498d2e0e2f241b01cf6e2c708b2d, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.4
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 4388211735977503658, guid: 8fae2d79634426a44af06f51afb709b1, type: 3}

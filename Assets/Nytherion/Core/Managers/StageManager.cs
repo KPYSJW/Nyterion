@@ -157,6 +157,7 @@ namespace Nytherion.Core.Managers
                 !CurrentStage.dungeonData.isStage4FinalBoss) return;
 
             gameClearReported = true;
+            FindObjectOfType<PlayerManager>()?.ClearStatueBonuses();
             ClearVictoryPortal();
             OnGameCleared?.Invoke();
         }
@@ -170,6 +171,13 @@ namespace Nytherion.Core.Managers
             }
 
             bool chapterChanged = CurrentStage != null && CurrentStage.chapterNumber != startingStage.chapterNumber;
+            FindObjectOfType<PlayerManager>()?.ClearStatueBonuses();
+            var saves = FindObjectOfType<SaveLoadManager>();
+            if (saves != null)
+            {
+                saves.CurrentSaveData.statueBonuses = new System.Collections.Generic.List<StatModifier>();
+                saves.CurrentSaveData.statueSpawnCount = 0;
+            }
             ClearVictoryPortal();
             CurrentStage = startingStage;
             gameClearReported = false;

@@ -1,7 +1,49 @@
 fileFormatVersion: 2
 guid: 90a589934a3e4cfcab4dbf38b0a893a6
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 21300301
+    second: RadianceCharging_0
+  - first:
+      213: 21300302
+    second: RadianceCharging_1
+  - first:
+      213: 21300303
+    second: RadianceCharging_2
+  - first:
+      213: 21300304
+    second: RadianceCharging_3
+  - first:
+      213: 21300305
+    second: RadianceCharging_4
+  - first:
+      213: 21300306
+    second: RadianceCharging_5
+  - first:
+      213: 115310839518241627
+    second: RadianceCharging_6
+  - first:
+      213: 21300807
+    second: RadianceCharging_7
+  - first:
+      213: 21300808
+    second: RadianceCharging_8
+  - first:
+      213: 21300809
+    second: RadianceCharging_9
+  - first:
+      213: 21300810
+    second: RadianceCharging_10
+  - first:
+      213: 21300811
+    second: RadianceCharging_11
+  - first:
+      213: 21300812
+    second: RadianceCharging_12
+  - first:
+      213: 21300813
+    second: RadianceCharging_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -85,7 +127,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,8 +144,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a3c4110bd6d494d80b20731d31b4507
+      spriteID: eb9daaeaca564302b30aa9b2370e713d
       internalID: 21300301
       vertices: []
       indices: 
@@ -121,10 +163,10 @@ TextureImporter:
       name: RadianceCharging_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +174,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c176e4560051466b864a30defdf4b71a
+      spriteID: 992be4883def4ec7a224315c4bae1b0f
       internalID: 21300302
       vertices: []
       indices: 
@@ -142,10 +184,10 @@ TextureImporter:
       name: RadianceCharging_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +195,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2dd8ed4826354c659b1bebd8f2daeec2
+      spriteID: 8f69ded64dc447a69a64fc4e2e2fa250
       internalID: 21300303
       vertices: []
       indices: 
@@ -163,10 +205,10 @@ TextureImporter:
       name: RadianceCharging_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 144
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +216,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 160167b018ac4dcdaf934d258396e605
+      spriteID: 36a4778978c64ffaa3c61df78d256461
       internalID: 21300304
       vertices: []
       indices: 
@@ -184,10 +226,10 @@ TextureImporter:
       name: RadianceCharging_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +237,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b6bf7e433034af3b81ecfb7802589ce
+      spriteID: a34e3c4f00f342b6a1e022d9ed6cfd69
       internalID: 21300305
       vertices: []
       indices: 
@@ -205,10 +247,10 @@ TextureImporter:
       name: RadianceCharging_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +258,176 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2167823de74d492a93cd019e8d87a1b5
+      spriteID: cadb610c31544352ae54847c8021138e
       internalID: 21300306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 018c54e9803c4b6191e4867ffd98322c
+      internalID: 115310839518241627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44cd501eb3144abc8ea3965b70fd05ca
+      internalID: 21300807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9be53754643f4d8aaaaf6ea5adb4f9c7
+      internalID: 21300808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e05e371ca6944e9aad2d7b5b150ee3c
+      internalID: 21300809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c653cdb5f73440ba97ca54bce604a2eb
+      internalID: 21300810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec4909d4e3b402298e8b7f9acbe74da
+      internalID: 21300811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d55dbd24454fd5946089d5baf65ad3
+      internalID: 21300812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadianceCharging_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a7ce4e663454113a72385ca2c5fe2a4
+      internalID: 21300813
       vertices: []
       indices: 
       edges: []
@@ -225,7 +435,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 39f09f8f246b4daf916b54815ec1dfdc
+    spriteID: 8a94f153b9c048189a555d90f972522b
     internalID: 0
     vertices: []
     indices: 
@@ -235,10 +445,18 @@ TextureImporter:
     nameFileIdTable:
       RadianceCharging_0: 21300301
       RadianceCharging_1: 21300302
+      RadianceCharging_10: 21300810
+      RadianceCharging_11: 21300811
+      RadianceCharging_12: 21300812
+      RadianceCharging_13: 21300813
       RadianceCharging_2: 21300303
       RadianceCharging_3: 21300304
       RadianceCharging_4: 21300305
       RadianceCharging_5: 21300306
+      RadianceCharging_6: 115310839518241627
+      RadianceCharging_7: 21300807
+      RadianceCharging_8: 21300808
+      RadianceCharging_9: 21300809
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

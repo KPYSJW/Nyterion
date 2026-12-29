@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Laurel Sprig
   koreanName: "\uC6D4\uACC4\uC218 \uAC00\uC9C0"
-  description_KR: "• 치명타 확률 +5% (레벨당 +1%)"
-  description_EN: "• Crit Chance +5% (+1% / Lv)"
+  description_KR: "• 치명타 확률 +8% (레벨당 +1.5%)"
+  description_EN: "• Crit Chance +8% (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: 652e5238deb680547a71c34c1dcbc799, type: 3}
   rarity: 2
   level: 1
@@ -45,8 +45,8 @@ MonoBehaviour:
   unlockMilestoneID: 
   simpleStatModifiers:
   - stat: 13
-    value: 0.05
-    valuePerLevel: 0.01
+    value: 0.08
+    valuePerLevel: 0.015
     isPercentage: 0
   references:
     version: 2
@@ -58,6 +58,6 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 13
-          value: 0.05
-          valuePerLevel: 0.01
+          value: 0.08
+          valuePerLevel: 0.015
           isPercentage: 0
