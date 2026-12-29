@@ -11,45 +11,59 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: StarWhale
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: StarWhale
-  koreanName: "\ubcc4\uace0\ub798"
-  englishName: "Star Whale"
-  description_KR: "• 최대 마나 +40 (레벨당 +8)\n[마나 25% 이하 · 쿨타임 20초]\n• 최대 마나의 +30% 즉시 회복 (레벨당 +5%)"
-  description_EN: "• Max Mana +40 (+8 / Lv)\n[Below 25% Mana · 20s CD]\n• Instantly restore +30% Max Mana (+5% / Lv)"
+  koreanName: "\uBCC4\uACE0\uB798"
+  englishName: Star Whale
+  description_KR: "\u2022 \uCD5C\uB300 \uB9C8\uB098 +25 (\uB808\uBCA8\uB2F9 +5)\n[\uB9C8\uB098
+    25% \uC774\uD558 \xB7 \uCFE8\uD0C0\uC784 20\uCD08]\n\u2022 \uCD5C\uB300 \uB9C8\uB098\uC758
+    +20% \uC989\uC2DC \uD68C\uBCF5 (\uB808\uBCA8\uB2F9 +3.3%)"
+  description_EN: "\u2022 Max Mana +25 (+5 / Lv)\n[Below 25% Mana \xB7 20s CD]\n\u2022
+    Instantly restore +20% Max Mana (+3.3% / Lv)"
   Image: {fileID: 21300000, guid: 954546a119ab4146a6de65ea372233b3, type: 3}
-  rarity: 3
+  rarity: 1
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
     - rid: 1002
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
   influenceZones:
-  - offset: {x: 0, y: 1}
-    type: 1
-    levelAmount: 2
   - offset: {x: 1, y: 0}
     type: 1
     levelAmount: 1
-  - offset: {x: 0, y: -1}
-    type: 1
+  - offset: {x: 0, y: 1}
+    type: 2
     levelAmount: 1
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  - offset: {x: -1, y: -1}
-    type: 2
-    levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
   references:
     version: 2
     RefIds:
@@ -60,13 +74,13 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 17
-          value: 40
-          valuePerLevel: 8
+          value: 25
+          valuePerLevel: 5
           isPercentage: 0
     - rid: 1002
       type: {class: LowManaBurstRecoveryEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         triggerManaRatio: 0.25
-        restoreMaxManaRatio: 0.3
-        restoreMaxManaRatioPerLevel: 0.05
+        restoreMaxManaRatio: 0.2
+        restoreMaxManaRatioPerLevel: 0.033
         cooldownSeconds: 20

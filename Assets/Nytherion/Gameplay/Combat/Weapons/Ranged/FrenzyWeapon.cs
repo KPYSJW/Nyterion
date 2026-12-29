@@ -56,10 +56,19 @@ namespace Nytherion.GamePlay.Combat.Weapons
             {
                 StopAllCoroutines();
                 damageMultiplier = 1f;
+                ResetGenericChargeMultiplier();
             }
             UpdateChargeEffect();
-            if (singleShot) FireShot(false);
-            else if (!wasFiring && attackState.IsFiring) FireShot(true);
+            if (singleShot)
+            {
+                ResetGenericChargeMultiplier();
+                FireShot(false);
+            }
+            else if (!wasFiring && attackState.IsFiring)
+            {
+                ApplyChargedAttackBonus(1f);
+                FireShot(true);
+            }
         }
 
         private void Update() => AdvanceAttack(Time.time);
@@ -77,6 +86,11 @@ namespace Nytherion.GamePlay.Combat.Weapons
             {
                 StopAllCoroutines();
                 damageMultiplier = 1f;
+                ResetGenericChargeMultiplier();
+            }
+            if (!wasFiring && attackState.IsFiring)
+            {
+                ApplyChargedAttackBonus(1f);
             }
             if (attackState.IsFiring && (!wasFiring || now - lastProjectileFireTime >= EffectiveCooldown))
                 FireShot(true);
@@ -181,6 +195,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
             attackState.Reset();
             HideChargeEffect();
             damageMultiplier = 1f;
+            ResetGenericChargeMultiplier();
             // 무기를 비활성화하면 대기 중인 추가 연사도 중단합니다.
             StopAllCoroutines();
         }

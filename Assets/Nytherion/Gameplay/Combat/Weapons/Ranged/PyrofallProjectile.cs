@@ -48,6 +48,7 @@ namespace Nytherion.GamePlay.Combat
         private string poolTag;
         private GameObject hitEffectPrefab;
         private PyrofallWeapon sourceWeapon;
+        private int fullChargeAttackId;
         private Vector2 ellipseCenter;
         private Vector2 ellipseRadii;
 
@@ -65,6 +66,7 @@ namespace Nytherion.GamePlay.Combat
         {
             state = State.Inactive;
             animationTime = 0f;
+            fullChargeAttackId = 0;
             transform.localScale = Vector3.one;
             if (spriteRenderer != null)
             {
@@ -79,7 +81,8 @@ namespace Nytherion.GamePlay.Combat
             float speed,
             string projectilePoolTag,
             GameObject impactHitEffectPrefab,
-            PyrofallWeapon owner)
+            PyrofallWeapon owner,
+            int fullChargeAttackId = 0)
         {
             targetPosition = destination + Vector3.up * impactYOffset;
             damage = Mathf.Max(0f, impactDamage);
@@ -88,6 +91,7 @@ namespace Nytherion.GamePlay.Combat
             poolTag = projectilePoolTag;
             hitEffectPrefab = impactHitEffectPrefab;
             sourceWeapon = owner;
+            this.fullChargeAttackId = fullChargeAttackId;
             animationTime = 0f;
             state = State.Falling;
 
@@ -214,7 +218,7 @@ namespace Nytherion.GamePlay.Combat
                 }
 
                 float targetZ = targetBehaviour.transform.position.z;
-                if (sourceWeapon != null) sourceWeapon.DealAttackDamage(target, damage);
+                if (sourceWeapon != null) sourceWeapon.DealAttackDamage(target, damage, null, fullChargeAttackId);
                 else target.TakeDamage(damage);
                 sourceWeapon?.ApplyStatusEffects(target);
                 PlayHitEffect(closestPoint, targetZ);

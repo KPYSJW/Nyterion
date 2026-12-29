@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_0
       rect:
         serializedVersion: 2
-        x: 321
-        y: 297
-        width: 97
-        height: 96
+        x: 303
+        y: 88
+        width: 55
+        height: 55
       alignment: 9
-      pivot: {x: 0.474227, y: 0.489583}
+      pivot: {x: 0.400000, y: 0.509091}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_1
       rect:
         serializedVersion: 2
-        x: 285
-        y: 199
-        width: 85
-        height: 93
+        x: 412
+        y: 89
+        width: 55
+        height: 54
       alignment: 9
-      pivot: {x: 0.364706, y: 0.451613}
+      pivot: {x: 0.327273, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_2
       rect:
         serializedVersion: 2
-        x: 419
-        y: 297
-        width: 70
-        height: 96
+        x: 359
+        y: 88
+        width: 52
+        height: 55
       alignment: 9
-      pivot: {x: 0.242857, y: 0.447917}
+      pivot: {x: 0.423077, y: 0.490909}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 105
-        width: 75
-        height: 90
+        x: 53
+        y: 32
+        width: 30
+        height: 48
       alignment: 9
-      pivot: {x: 0.306667, y: 0.533333}
+      pivot: {x: -0.100000, y: 0.625000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_4
       rect:
         serializedVersion: 2
-        x: 209
-        y: 198
-        width: 75
-        height: 94
+        x: 468
+        y: 90
+        width: 42
+        height: 53
       alignment: 9
-      pivot: {x: 0.266667, y: 0.468085}
+      pivot: {x: 0.285714, y: 0.490566}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 46
-        width: 51
-        height: 58
+        x: 433
+        y: 48
+        width: 27
+        height: 32
       alignment: 9
-      pivot: {x: 0.431373, y: 0.275862}
+      pivot: {x: -0.074074, y: 0.843750}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Swing_6
       rect:
         serializedVersion: 2
-        x: 335
-        y: 132
-        width: 42
-        height: 63
+        x: 257
+        y: 25
+        width: 4
+        height: 3
       alignment: 9
-      pivot: {x: -0.285714, y: 0.238095}
+      pivot: {x: -6.750000, y: 4.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_0
       rect:
         serializedVersion: 2
-        x: 285
-        y: 400
-        width: 89
-        height: 104
+        x: 97
+        y: 82
+        width: 57
+        height: 61
       alignment: 9
-      pivot: {x: 0.415730, y: 0.480769}
+      pivot: {x: 0.421053, y: 0.540984}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_1
       rect:
         serializedVersion: 2
-        x: 197
-        y: 398
-        width: 87
-        height: 106
+        x: 342
+        y: 151
+        width: 55
+        height: 64
       alignment: 9
-      pivot: {x: 0.379310, y: 0.509434}
+      pivot: {x: 0.327273, y: 0.562500}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 397
-        width: 68
-        height: 107
+        x: 249
+        y: 86
+        width: 53
+        height: 57
       alignment: 9
-      pivot: {x: 0.220588, y: 0.495327}
+      pivot: {x: 0.471698, y: 0.508772}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 196
-        width: 76
-        height: 96
+        x: 262
+        y: 150
+        width: 49
+        height: 65
       alignment: 9
-      pivot: {x: 0.289474, y: 0.416667}
+      pivot: {x: 0.265306, y: 0.476923}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_4
       rect:
         serializedVersion: 2
-        x: 212
-        y: 108
-        width: 72
-        height: 87
+        x: 398
+        y: 151
+        width: 39
+        height: 64
       alignment: 9
-      pivot: {x: 0.222222, y: 0.402299}
+      pivot: {x: 0.307692, y: 0.484375}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_5
       rect:
         serializedVersion: 2
-        x: 285
-        y: 110
-        width: 18
-        height: 85
+        x: 312
+        y: 150
+        width: 29
+        height: 65
       alignment: 9
-      pivot: {x: -0.222222, y: 0.423529}
+      pivot: {x: -0.137931, y: 0.492308}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Return_6
       rect:
         serializedVersion: 2
-        x: 304
-        y: 126
-        width: 30
-        height: 69
+        x: 438
+        y: 152
+        width: 19
+        height: 63
       alignment: 9
-      pivot: {x: -0.666667, y: 0.391304}
+      pivot: {x: -0.421053, y: 0.523810}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_0
       rect:
         serializedVersion: 2
-        x: 125
-        y: 6
-        width: 91
-        height: 39
+        x: 34
+        y: 5
+        width: 56
+        height: 23
       alignment: 9
-      pivot: {x: 0.329670, y: 0.358974}
+      pivot: {x: 0.321429, y: 0.391304}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_1
       rect:
         serializedVersion: 2
-        x: 164
-        y: 54
-        width: 121
-        height: 50
+        x: 91
+        y: 12
+        width: 63
+        height: 16
       alignment: 9
-      pivot: {x: 0.322314, y: 0.480000}
+      pivot: {x: 0.190476, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 3
-        width: 123
-        height: 42
+        x: 155
+        y: 16
+        width: 53
+        height: 12
       alignment: 9
-      pivot: {x: 0.243902, y: 0.500000}
+      pivot: {x: 0.018868, y: 0.583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_3
       rect:
         serializedVersion: 2
-        x: 53
-        y: 53
-        width: 110
-        height: 51
+        x: 209
+        y: 22
+        width: 26
+        height: 6
       alignment: 9
-      pivot: {x: 0.272727, y: 0.490196}
+      pivot: {x: -0.884615, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_4
       rect:
         serializedVersion: 2
-        x: 286
-        y: 55
-        width: 105
-        height: 49
+        x: 262
+        y: 26
+        width: 9
+        height: 2
       alignment: 9
-      pivot: {x: 0.266667, y: 0.510204}
+      pivot: {x: -4.222222, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_5
       rect:
         serializedVersion: 2
-        x: 217
-        y: 6
-        width: 110
-        height: 39
+        x: 272
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.290909, y: 0.692308}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Thrust_6
       rect:
         serializedVersion: 2
-        x: 328
-        y: 18
-        width: 6
-        height: 27
+        x: 274
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: -9.833333, y: 1.037037}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_0
       rect:
         serializedVersion: 2
-        x: 385
-        y: 513
-        width: 104
-        height: 111
+        x: 1
+        y: 2
+        width: 32
+        height: 26
       alignment: 9
-      pivot: {x: 0.538462, y: 0.486486}
+      pivot: {x: 0.687500, y: 0.153846}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_1
       rect:
         serializedVersion: 2
-        x: 379
-        y: 631
-        width: 112
-        height: 125
+        x: 343
+        y: 45
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.500000, y: 0.504000}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_2
       rect:
         serializedVersion: 2
-        x: 126
-        y: 626
-        width: 119
-        height: 130
+        x: 103
+        y: 36
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.504202, y: 0.530769}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 757
-        width: 117
-        height: 138
+        x: 253
+        y: 43
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.538462, y: 0.528986}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_4
       rect:
         serializedVersion: 2
-        x: 241
-        y: 763
-        width: 119
-        height: 132
+        x: 143
+        y: 36
+        width: 36
+        height: 44
       alignment: 9
-      pivot: {x: 0.546218, y: 0.515152}
+      pivot: {x: 0.611111, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +646,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_5
       rect:
         serializedVersion: 2
-        x: 119
-        y: 757
-        width: 121
-        height: 138
+        x: 388
+        y: 45
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.545455, y: 0.507246}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_6
       rect:
         serializedVersion: 2
-        x: 361
-        y: 763
-        width: 126
-        height: 132
+        x: 180
+        y: 36
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.555556, y: 0.507576}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 625
-        width: 124
-        height: 131
+        x: 298
+        y: 43
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.540323, y: 0.526718}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_8
       rect:
         serializedVersion: 2
-        x: 246
-        y: 627
-        width: 132
-        height: 129
+        x: 220
+        y: 36
+        width: 32
+        height: 44
       alignment: 9
-      pivot: {x: 0.530303, y: 0.496124}
+      pivot: {x: 0.687500, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_9
       rect:
         serializedVersion: 2
-        x: 1
-        y: 505
-        width: 132
-        height: 119
+        x: 461
+        y: 50
+        width: 32
+        height: 30
       alignment: 9
-      pivot: {x: 0.545455, y: 0.495798}
+      pivot: {x: 0.718750, y: 0.233333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_Spin_10
       rect:
         serializedVersion: 2
-        x: 134
-        y: 511
-        width: 122
-        height: 113
+        x: 236
+        y: 24
+        width: 20
+        height: 4
       alignment: 9
-      pivot: {x: 0.500000, y: 0.460177}
+      pivot: {x: 0.600000, y: -4.750000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -769,57 +769,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BattleStaffAttack_Base_Lightning_Spin_11
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 394
-        width: 126
-        height: 110
-      alignment: 9
-      pivot: {x: 0.492063, y: 0.445455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e62aa349c3498c60800000000000000
-      internalID: 19706014
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffAttack_Base_Lightning_Spin_12
-      rect:
-        serializedVersion: 2
-        x: 257
-        y: 512
-        width: 127
-        height: 112
-      alignment: 9
-      pivot: {x: 0.503937, y: 0.419643}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e09e1f550f841f1b0800000000000000
-      internalID: 179565409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: BattleStaffAttack_Base_Lightning_DashSwing_0
       rect:
         serializedVersion: 2
-        x: 78
-        y: 196
-        width: 130
-        height: 96
+        x: 1
+        y: 81
+        width: 95
+        height: 62
       alignment: 9
-      pivot: {x: 0.515385, y: 0.427083}
+      pivot: {x: 0.505263, y: 0.483871}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -835,12 +793,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 294
-        width: 142
-        height: 99
+        x: 79
+        y: 148
+        width: 87
+        height: 67
       alignment: 9
-      pivot: {x: 0.485915, y: 0.494949}
+      pivot: {x: 0.494253, y: 0.462687}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -856,12 +814,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_2
       rect:
         serializedVersion: 2
-        x: 77
-        y: 105
-        width: 134
-        height: 90
+        x: 167
+        y: 149
+        width: 94
+        height: 66
       alignment: 9
-      pivot: {x: 0.470149, y: 0.466667}
+      pivot: {x: 0.468085, y: 0.560606}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +835,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_3
       rect:
         serializedVersion: 2
-        x: 207
-        y: 296
-        width: 113
-        height: 97
+        x: 1
+        y: 144
+        width: 77
+        height: 71
       alignment: 9
-      pivot: {x: 0.424779, y: 0.494845}
+      pivot: {x: 0.337662, y: 0.535211}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +856,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_4
       rect:
         serializedVersion: 2
-        x: 375
-        y: 403
-        width: 112
-        height: 101
+        x: 155
+        y: 82
+        width: 93
+        height: 61
       alignment: 9
-      pivot: {x: 0.339286, y: 0.485149}
+      pivot: {x: 0.451613, y: 0.491803}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +877,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_5
       rect:
         serializedVersion: 2
-        x: 371
-        y: 200
-        width: 110
-        height: 92
+        x: 1
+        y: 29
+        width: 51
+        height: 51
       alignment: 9
-      pivot: {x: 0.354545, y: 0.489130}
+      pivot: {x: 0.196078, y: 0.509804}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -940,12 +898,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 293
-        width: 62
-        height: 100
+        x: 84
+        y: 34
+        width: 18
+        height: 46
       alignment: 9
-      pivot: {x: 0.290323, y: 0.480000}
+      pivot: {x: -1.055556, y: 0.369565}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -961,12 +919,12 @@ TextureImporter:
       name: BattleStaffAttack_Base_Lightning_DashSwing_7
       rect:
         serializedVersion: 2
-        x: 378
-        y: 133
-        width: 87
-        height: 62
+        x: 276
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.229885, y: 0.193548}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1021,8 +979,6 @@ TextureImporter:
       BattleStaffAttack_Base_Lightning_Spin_8: 212658343
       BattleStaffAttack_Base_Lightning_Spin_9: 37435314
       BattleStaffAttack_Base_Lightning_Spin_10: 63351564
-      BattleStaffAttack_Base_Lightning_Spin_11: 19706014
-      BattleStaffAttack_Base_Lightning_Spin_12: 179565409
       BattleStaffAttack_Base_Lightning_DashSwing_0: 126718314
       BattleStaffAttack_Base_Lightning_DashSwing_1: 240940921
       BattleStaffAttack_Base_Lightning_DashSwing_2: 208540568

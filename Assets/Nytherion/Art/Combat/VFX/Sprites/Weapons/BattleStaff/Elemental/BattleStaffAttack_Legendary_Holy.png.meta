@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_0
       rect:
         serializedVersion: 2
-        x: 293
-        y: 281
-        width: 89
-        height: 95
+        x: 368
+        y: 100
+        width: 54
+        height: 58
       alignment: 9
-      pivot: {x: 0.449438, y: 0.463158}
+      pivot: {x: 0.444444, y: 0.448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 279
-        width: 83
-        height: 97
+        x: 99
+        y: 44
+        width: 51
+        height: 53
       alignment: 9
-      pivot: {x: 0.397590, y: 0.474227}
+      pivot: {x: 0.392157, y: 0.490566}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_2
       rect:
         serializedVersion: 2
-        x: 373
-        y: 380
-        width: 89
-        height: 98
+        x: 144
+        y: 99
+        width: 51
+        height: 59
       alignment: 9
-      pivot: {x: 0.393258, y: 0.479592}
+      pivot: {x: 0.411765, y: 0.508475}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_3
       rect:
         serializedVersion: 2
-        x: 383
-        y: 281
-        width: 86
-        height: 95
+        x: 45
+        y: 43
+        width: 53
+        height: 54
       alignment: 9
-      pivot: {x: 0.383721, y: 0.484211}
+      pivot: {x: 0.415094, y: 0.518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_4
       rect:
         serializedVersion: 2
-        x: 206
-        y: 280
-        width: 86
-        height: 96
+        x: 1
+        y: 42
+        width: 43
+        height: 55
       alignment: 9
-      pivot: {x: 0.383721, y: 0.489583}
+      pivot: {x: 0.255814, y: 0.527273}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_5
       rect:
         serializedVersion: 2
-        x: 140
-        y: 90
-        width: 74
-        height: 92
+        x: 151
+        y: 45
+        width: 41
+        height: 52
       alignment: 9
-      pivot: {x: 0.297297, y: 0.456522}
+      pivot: {x: 0.292683, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Swing_6
       rect:
         serializedVersion: 2
-        x: 215
-        y: 93
-        width: 39
-        height: 89
+        x: 323
+        y: 30
+        width: 12
+        height: 11
       alignment: 9
-      pivot: {x: -0.333333, y: 0.471910}
+      pivot: {x: -1.416667, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_0
       rect:
         serializedVersion: 2
-        x: 198
-        y: 379
-        width: 91
-        height: 99
+        x: 238
+        y: 166
+        width: 55
+        height: 61
       alignment: 9
-      pivot: {x: 0.461538, y: 0.474747}
+      pivot: {x: 0.454545, y: 0.508197}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_1
       rect:
         serializedVersion: 2
-        x: 290
-        y: 379
-        width: 82
-        height: 99
+        x: 180
+        y: 165
+        width: 57
+        height: 62
       alignment: 9
-      pivot: {x: 0.378049, y: 0.474747}
+      pivot: {x: 0.456140, y: 0.516129}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_2
       rect:
         serializedVersion: 2
-        x: 406
-        y: 485
-        width: 75
-        height: 101
+        x: 1
+        y: 98
+        width: 58
+        height: 60
       alignment: 9
-      pivot: {x: 0.280000, y: 0.495050}
+      pivot: {x: 0.482759, y: 0.516667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_3
       rect:
         serializedVersion: 2
-        x: 97
-        y: 482
-        width: 75
-        height: 104
+        x: 121
+        y: 164
+        width: 58
+        height: 63
       alignment: 9
-      pivot: {x: 0.280000, y: 0.519231}
+      pivot: {x: 0.465517, y: 0.492063}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_4
       rect:
         serializedVersion: 2
-        x: 173
-        y: 483
-        width: 71
-        height: 103
+        x: 47
+        y: 161
+        width: 43
+        height: 66
       alignment: 9
-      pivot: {x: 0.239437, y: 0.514563}
+      pivot: {x: 0.232558, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_5
       rect:
         serializedVersion: 2
-        x: 245
-        y: 484
-        width: 69
-        height: 102
+        x: 1
+        y: 159
+        width: 45
+        height: 68
       alignment: 9
-      pivot: {x: 0.246377, y: 0.519608}
+      pivot: {x: 0.222222, y: 0.485294}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Return_6
       rect:
         serializedVersion: 2
-        x: 255
-        y: 99
-        width: 44
-        height: 83
+        x: 91
+        y: 161
+        width: 29
+        height: 66
       alignment: 9
-      pivot: {x: -0.113636, y: 0.409639}
+      pivot: {x: -0.172414, y: 0.484848}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 96
-        height: 36
+        x: 266
+        y: 28
+        width: 56
+        height: 13
       alignment: 9
-      pivot: {x: 0.312500, y: 0.472222}
+      pivot: {x: 0.321429, y: 0.538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_1
       rect:
         serializedVersion: 2
-        x: 98
-        y: 1
-        width: 112
-        height: 36
+        x: 202
+        y: 25
+        width: 63
+        height: 16
       alignment: 9
-      pivot: {x: 0.267857, y: 0.444444}
+      pivot: {x: 0.190476, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 38
-        width: 122
-        height: 49
+        x: 336
+        y: 31
+        width: 53
+        height: 10
       alignment: 9
-      pivot: {x: 0.245902, y: 0.489796}
+      pivot: {x: 0.018868, y: 0.400000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_3
       rect:
         serializedVersion: 2
-        x: 124
-        y: 40
-        width: 110
-        height: 47
+        x: 390
+        y: 35
+        width: 26
+        height: 6
       alignment: 9
-      pivot: {x: 0.281818, y: 0.510638}
+      pivot: {x: -0.884615, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_4
       rect:
         serializedVersion: 2
-        x: 300
-        y: 131
-        width: 112
-        height: 51
+        x: 438
+        y: 39
+        width: 9
+        height: 2
       alignment: 9
-      pivot: {x: 0.294643, y: 0.549020}
+      pivot: {x: -4.222222, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_5
       rect:
         serializedVersion: 2
-        x: 345
-        y: 49
-        width: 109
-        height: 38
+        x: 448
+        y: 40
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.293578, y: 0.710526}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Thrust_6
       rect:
         serializedVersion: 2
-        x: 235
-        y: 48
-        width: 109
-        height: 39
+        x: 450
+        y: 40
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.293578, y: 0.717949}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 479
-        width: 95
-        height: 107
+        x: 169
+        y: 15
+        width: 32
+        height: 26
       alignment: 9
-      pivot: {x: 0.505263, y: 0.523364}
+      pivot: {x: 0.687500, y: 0.153846}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_1
       rect:
         serializedVersion: 2
-        x: 254
-        y: 589
-        width: 107
-        height: 116
+        x: 46
+        y: 6
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.514019, y: 0.534483}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_2
       rect:
         serializedVersion: 2
-        x: 125
-        y: 709
-        width: 114
-        height: 123
+        x: 249
+        y: 53
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.526316, y: 0.536585}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_3
       rect:
         serializedVersion: 2
-        x: 386
-        y: 839
-        width: 119
-        height: 128
+        x: 426
+        y: 60
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.537815, y: 0.523438}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 706
-        width: 123
-        height: 126
+        x: 289
+        y: 53
+        width: 36
+        height: 44
       alignment: 9
-      pivot: {x: 0.544715, y: 0.500000}
+      pivot: {x: 0.611111, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +646,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_5
       rect:
         serializedVersion: 2
-        x: 259
-        y: 836
-        width: 126
-        height: 131
+        x: 91
+        y: 6
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.539683, y: 0.503817}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 833
-        width: 131
-        height: 134
+        x: 326
+        y: 53
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.534351, y: 0.507463}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_7
       rect:
         serializedVersion: 2
-        x: 133
-        y: 835
-        width: 125
-        height: 132
+        x: 1
+        y: 4
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.512000, y: 0.522727}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_8
       rect:
         serializedVersion: 2
-        x: 129
-        y: 588
-        width: 124
-        height: 117
+        x: 366
+        y: 53
+        width: 32
+        height: 44
       alignment: 9
-      pivot: {x: 0.491935, y: 0.444444}
+      pivot: {x: 0.687500, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_9
       rect:
         serializedVersion: 2
-        x: 363
-        y: 713
-        width: 120
-        height: 119
+        x: 136
+        y: 11
+        width: 32
+        height: 30
       alignment: 9
-      pivot: {x: 0.450000, y: 0.445378}
+      pivot: {x: 0.718750, y: 0.233333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_Spin_10
       rect:
         serializedVersion: 2
-        x: 240
-        y: 711
-        width: 122
-        height: 121
+        x: 417
+        y: 37
+        width: 20
+        height: 4
       alignment: 9
-      pivot: {x: 0.459016, y: 0.446281}
+      pivot: {x: 0.600000, y: -4.750000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -769,57 +769,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BattleStaffAttack_Legendary_Holy_Spin_11
-      rect:
-        serializedVersion: 2
-        x: 362
-        y: 591
-        width: 129
-        height: 114
-      alignment: 9
-      pivot: {x: 0.480620, y: 0.491228}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e87d18e0ac4e60710800000000000000
-      internalID: 20214914
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffAttack_Legendary_Holy_Spin_12
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 587
-        width: 127
-        height: 118
-      alignment: 9
-      pivot: {x: 0.511811, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0fcd83b57fbc81060800000000000000
-      internalID: 153300952
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: BattleStaffAttack_Legendary_Holy_DashSwing_0
       rect:
         serializedVersion: 2
-        x: 252
-        y: 184
-        width: 134
-        height: 94
+        x: 60
+        y: 98
+        width: 83
+        height: 60
       alignment: 9
-      pivot: {x: 0.507463, y: 0.489362}
+      pivot: {x: 0.530120, y: 0.466667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -835,12 +793,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 183
-        width: 136
-        height: 95
+        x: 196
+        y: 99
+        width: 84
+        height: 59
       alignment: 9
-      pivot: {x: 0.492647, y: 0.484211}
+      pivot: {x: 0.523810, y: 0.491525}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -856,12 +814,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 88
-        width: 138
-        height: 94
+        x: 294
+        y: 166
+        width: 90
+        height: 61
       alignment: 9
-      pivot: {x: 0.478261, y: 0.489362}
+      pivot: {x: 0.511111, y: 0.491803}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +835,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_3
       rect:
         serializedVersion: 2
-        x: 85
-        y: 279
-        width: 120
-        height: 97
+        x: 385
+        y: 166
+        width: 92
+        height: 61
       alignment: 9
-      pivot: {x: 0.400000, y: 0.463918}
+      pivot: {x: 0.500000, y: 0.508197}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +856,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_4
       rect:
         serializedVersion: 2
-        x: 138
-        y: 183
-        width: 113
-        height: 95
+        x: 281
+        y: 99
+        width: 86
+        height: 59
       alignment: 9
-      pivot: {x: 0.362832, y: 0.463158}
+      pivot: {x: 0.488372, y: 0.474576}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +877,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_5
       rect:
         serializedVersion: 2
-        x: 87
-        y: 378
-        width: 110
-        height: 100
+        x: 423
+        y: 101
+        width: 86
+        height: 57
       alignment: 9
-      pivot: {x: 0.372727, y: 0.480000}
+      pivot: {x: 0.476744, y: 0.456140}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -940,12 +898,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_6
       rect:
         serializedVersion: 2
-        x: 315
-        y: 484
-        width: 90
-        height: 102
+        x: 193
+        y: 52
+        width: 55
+        height: 45
       alignment: 9
-      pivot: {x: 0.222222, y: 0.490196}
+      pivot: {x: 0.145455, y: 0.355556}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -961,12 +919,12 @@ TextureImporter:
       name: BattleStaffAttack_Legendary_Holy_DashSwing_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 377
-        width: 85
-        height: 101
+        x: 399
+        y: 56
+        width: 26
+        height: 41
       alignment: 9
-      pivot: {x: 0.235294, y: 0.485149}
+      pivot: {x: -0.769231, y: 0.317073}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1021,8 +979,6 @@ TextureImporter:
       BattleStaffAttack_Legendary_Holy_Spin_8: 29152399
       BattleStaffAttack_Legendary_Holy_Spin_9: 99418937
       BattleStaffAttack_Legendary_Holy_Spin_10: 76901338
-      BattleStaffAttack_Legendary_Holy_Spin_11: 20214914
-      BattleStaffAttack_Legendary_Holy_Spin_12: 153300952
       BattleStaffAttack_Legendary_Holy_DashSwing_0: 49855774
       BattleStaffAttack_Legendary_Holy_DashSwing_1: 104483684
       BattleStaffAttack_Legendary_Holy_DashSwing_2: 163253254

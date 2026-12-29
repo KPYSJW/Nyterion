@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 5253a6753ef9aa4346a768ec76b511db
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 339
+        width: 118
+        height: 132
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 780f0d058ed5c7ff0800000000000000
+      internalID: 113096154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 339
+        width: 121
+        height: 132
+      alignment: 9
+      pivot: {x: 0.388430, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b24ae77143e6dad0800000000000000
+      internalID: 114461465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 333
+        width: 96
+        height: 138
+      alignment: 9
+      pivot: {x: 0.229167, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7485d3090b6471970800000000000000
+      internalID: 150035947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 335
+        width: 77
+        height: 136
+      alignment: 9
+      pivot: {x: 0.051948, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a39ba0566fc8036b0800000000000000
+      internalID: 37950343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 340
+        width: 77
+        height: 131
+      alignment: 9
+      pivot: {x: 0.038961, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99675c86e37c656c0800000000000000
+      internalID: 97930281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 208
+        width: 60
+        height: 124
+      alignment: 9
+      pivot: {x: -0.216667, y: 0.548387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5500fc71059777150800000000000000
+      internalID: 149252642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 206
+        width: 62
+        height: 126
+      alignment: 9
+      pivot: {x: -0.177419, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87b8710e803805e0800000000000000
+      internalID: 252019291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 220
+        width: 46
+        height: 112
+      alignment: 9
+      pivot: {x: -0.326087, y: 0.633929}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73f1f031003ae0230800000000000000
+      internalID: 77536371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 340
+        width: 118
+        height: 131
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.557252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037b0d1bac6b840b0800000000000000
+      internalID: 41334931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 341
+        width: 118
+        height: 130
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.553846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7437a660ac6f0d90800000000000000
+      internalID: 188054611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 336
+        width: 98
+        height: 135
+      alignment: 9
+      pivot: {x: 0.244898, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 607ef2c6ae4753900800000000000000
+      internalID: 253716549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 334
+        width: 73
+        height: 137
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.518248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5822e9324b1b05850800000000000000
+      internalID: 135994673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 338
+        width: 56
+        height: 133
+      alignment: 9
+      pivot: {x: -0.303571, y: 0.511278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b3706d47b350b50800000000000000
+      internalID: 215414918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 212
+        width: 55
+        height: 120
+      alignment: 9
+      pivot: {x: -0.309091, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e229e73133f6d96a0800000000000000
+      internalID: 260790227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 216
+        width: 51
+        height: 116
+      alignment: 9
+      pivot: {x: -0.392157, y: 0.456897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69872368cdd0a4f30800000000000000
+      internalID: 227601583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Return_7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 224
+        width: 35
+        height: 108
+      alignment: 9
+      pivot: {x: -0.742857, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a15b917ac294b0d0800000000000000
+      internalID: 145251453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 90
+        width: 111
+        height: 15
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 224fc534557bb6340800000000000000
+      internalID: 132010101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 87
+        width: 111
+        height: 18
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faacceadd4e67b4f0800000000000000
+      internalID: 189478969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 88
+        width: 97
+        height: 17
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4079496ccdbe0e60800000000000000
+      internalID: 112431780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 88
+        width: 92
+        height: 17
+      alignment: 9
+      pivot: {x: -0.206522, y: 0.647059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c696c72dacb24d0800000000000000
+      internalID: 73505223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 92
+        width: 74
+        height: 13
+      alignment: 9
+      pivot: {x: -0.459459, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87377e477833762c0800000000000000
+      internalID: 229504431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 92
+        width: 72
+        height: 13
+      alignment: 9
+      pivot: {x: -0.458333, y: 0.923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb3dd3a4b4ac42870800000000000000
+      internalID: 239536186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 75
+        height: 11
+      alignment: 9
+      pivot: {x: -0.440000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99570c56c7ae45590800000000000000
+      internalID: 178728547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 5
+        width: 7
+        height: 7
+      alignment: 9
+      pivot: {x: -13.285714, y: 1.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 233ebc1904d9ea0b0800000000000000
+      internalID: 5292620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 13
+        width: 169
+        height: 92
+      alignment: 9
+      pivot: {x: 0.420118, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adace08b4e99043f0800000000000000
+      internalID: 89586088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 107
+        width: 170
+        height: 98
+      alignment: 9
+      pivot: {x: 0.417647, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5f8b2a2b7569730800000000000000
+      internalID: 2647323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 232
+        width: 149
+        height: 100
+      alignment: 9
+      pivot: {x: 0.328859, y: 0.470000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5afa0953399fcbf30800000000000000
+      internalID: 138994580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 233
+        width: 111
+        height: 99
+      alignment: 9
+      pivot: {x: 0.108108, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67625282d1d9b69e0800000000000000
+      internalID: 89115191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 107
+        width: 99
+        height: 98
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb37138926d494150800000000000000
+      internalID: 232644686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 233
+        width: 98
+        height: 99
+      alignment: 9
+      pivot: {x: 0.020408, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39693e93b7fd67e00800000000000000
+      internalID: 172287100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 232
+        width: 98
+        height: 100
+      alignment: 9
+      pivot: {x: 0.010204, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7633142e8657d51e0800000000000000
+      internalID: 190634899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 230
+        width: 97
+        height: 102
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 926cd612729724a60800000000000000
+      internalID: 58365667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 14
+        width: 171
+        height: 91
+      alignment: 9
+      pivot: {x: 0.426901, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8026cb8cc083c40800000000000000
+      internalID: 126615969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 112
+        width: 175
+        height: 93
+      alignment: 9
+      pivot: {x: 0.434286, y: 0.537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4029482448d59210800000000000000
+      internalID: 113303209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 110
+        width: 144
+        height: 95
+      alignment: 9
+      pivot: {x: 0.326389, y: 0.505263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15412cb8628413560800000000000000
+      internalID: 149936928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 109
+        width: 109
+        height: 96
+      alignment: 9
+      pivot: {x: 0.110092, y: 0.520833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08c2cec4928bf6f00800000000000000
+      internalID: 168429605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 106
+        width: 91
+        height: 99
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23680fc8042b5b620800000000000000
+      internalID: 84268354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 232
+        width: 88
+        height: 100
+      alignment: 9
+      pivot: {x: -0.090909, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbe864e0713a81320800000000000000
+      internalID: 22769534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 109
+        width: 88
+        height: 96
+      alignment: 9
+      pivot: {x: -0.102273, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5fdebc41fd838440800000000000000
+      internalID: 17377598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Holy_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 28
+        width: 66
+        height: 77
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.402597}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f439c83c27440f780800000000000000
+      internalID: 14621647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Base_Holy_Swing_0: 113096154
+      WhipAttack_Base_Holy_Swing_1: 114461465
+      WhipAttack_Base_Holy_Swing_2: 150035947
+      WhipAttack_Base_Holy_Swing_3: 37950343
+      WhipAttack_Base_Holy_Swing_4: 97930281
+      WhipAttack_Base_Holy_Swing_5: 149252642
+      WhipAttack_Base_Holy_Swing_6: 252019291
+      WhipAttack_Base_Holy_Swing_7: 77536371
+      WhipAttack_Base_Holy_Return_0: 41334931
+      WhipAttack_Base_Holy_Return_1: 188054611
+      WhipAttack_Base_Holy_Return_2: 253716549
+      WhipAttack_Base_Holy_Return_3: 135994673
+      WhipAttack_Base_Holy_Return_4: 215414918
+      WhipAttack_Base_Holy_Return_5: 260790227
+      WhipAttack_Base_Holy_Return_6: 227601583
+      WhipAttack_Base_Holy_Return_7: 145251453
+      WhipAttack_Base_Holy_Thrust_0: 132010101
+      WhipAttack_Base_Holy_Thrust_1: 189478969
+      WhipAttack_Base_Holy_Thrust_2: 112431780
+      WhipAttack_Base_Holy_Thrust_3: 73505223
+      WhipAttack_Base_Holy_Thrust_4: 229504431
+      WhipAttack_Base_Holy_Thrust_5: 239536186
+      WhipAttack_Base_Holy_Thrust_6: 178728547
+      WhipAttack_Base_Holy_Thrust_7: 5292620
+      WhipAttack_Base_Holy_Lash_0: 89586088
+      WhipAttack_Base_Holy_Lash_1: 2647323
+      WhipAttack_Base_Holy_Lash_2: 138994580
+      WhipAttack_Base_Holy_Lash_3: 89115191
+      WhipAttack_Base_Holy_Lash_4: 232644686
+      WhipAttack_Base_Holy_Lash_5: 172287100
+      WhipAttack_Base_Holy_Lash_6: 190634899
+      WhipAttack_Base_Holy_Lash_7: 58365667
+      WhipAttack_Base_Holy_LashBack_0: 126615969
+      WhipAttack_Base_Holy_LashBack_1: 113303209
+      WhipAttack_Base_Holy_LashBack_2: 149936928
+      WhipAttack_Base_Holy_LashBack_3: 168429605
+      WhipAttack_Base_Holy_LashBack_4: 84268354
+      WhipAttack_Base_Holy_LashBack_5: 22769534
+      WhipAttack_Base_Holy_LashBack_6: 17377598
+      WhipAttack_Base_Holy_LashBack_7: 14621647
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

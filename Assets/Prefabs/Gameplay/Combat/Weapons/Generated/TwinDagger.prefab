@@ -395,67 +395,67 @@ MonoBehaviour:
       secondReach: 4
       secondFlip: 1
     - angle: 120
-      reach: 4
+      reach: 10
       flip: 0
       grip: 21
       secondAngle: -60
-      secondReach: 4
+      secondReach: 10
       secondFlip: 1
     - angle: 70
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: 250
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: 10
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: 190
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -50
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: 130
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -110
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: 70
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -170
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: 10
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -230
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: -50
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -290
-      reach: 6
+      reach: 18
       flip: 0
       grip: 21
       secondAngle: -110
-      secondReach: 6
+      secondReach: 18
       secondFlip: 0
     - angle: -350
-      reach: 6
+      reach: 12
       flip: 0
       grip: 21
       secondAngle: -170
-      secondReach: 6
+      secondReach: 12
       secondFlip: 0
     - angle: -350
       reach: 6
@@ -466,7 +466,7 @@ MonoBehaviour:
       secondFlip: 0
     effects:
     - tick: 2
-      offset: {x: 0, y: 3}
+      offset: {x: 12, y: 3}
       frames:
       - {fileID: 140921109, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
       - {fileID: 51550497, guid: 1e65f0eb55ff91ee76efb1b7d09ebe0a, type: 3}
@@ -503,6 +503,7 @@ MonoBehaviour:
       damageRatio: 0.7
       shape: 0
       range: 36
+      forwardOffset: 12
       arcCenter: 0
       arcAngle: 360
       lineWidth: 16
@@ -512,6 +513,7 @@ MonoBehaviour:
       damageRatio: 0.7
       shape: 0
       range: 36
+      forwardOffset: 12
       arcCenter: 0
       arcAngle: 360
       lineWidth: 16

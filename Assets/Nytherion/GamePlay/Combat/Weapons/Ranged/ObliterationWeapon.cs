@@ -108,12 +108,16 @@ namespace Nytherion.GamePlay.Combat
         public override void AttackEnd()
         {
             if (!IsCharging) return;
-            int stage = data.GetChargeStage(ChargePercent);
+            float finalChargePercent = ChargePercent;
+            int stage = data.GetChargeStage(finalChargePercent);
             IsCharging = false;
             HideChargeEffect();
             heldTime = 0f;
             UpdateFirePointForStage(stage);
             ReturnToIdleAnimation();
+
+            if (finalChargePercent > 0f) ApplyChargedAttackBonus(finalChargePercent);
+            else ResetGenericChargeMultiplier();
 
             Vector2 direction = CurrentFireDirection;
             ObjectPoolManager pool = ObjectPoolManager.Instance;
@@ -137,6 +141,7 @@ namespace Nytherion.GamePlay.Combat
         {
             if (activeBeam != beam) return;
             activeBeam = null;
+            ResetGenericChargeMultiplier();
             lastAttackTime = Time.time;
             ResetFirePointPosition();
         }
@@ -149,6 +154,7 @@ namespace Nytherion.GamePlay.Combat
             ReturnToIdleAnimation();
             if (activeBeam != null) activeBeam.StopImmediately();
             activeBeam = null;
+            ResetGenericChargeMultiplier();
             ResetFirePointPosition();
         }
 

@@ -254,6 +254,10 @@ namespace Nytherion.GamePlay.Combat.Weapons
 
         private void ExecuteAttack(Vector2 direction, float chargePercent, bool charged)
         {
+            bool effectiveCharged = charged && chargePercent > 0f && IsChargingEnabled();
+            if (effectiveCharged) ApplyChargedAttackBonus(chargePercent);
+            else ResetGenericChargeMultiplier();
+
             isFiringChargedAttack = charged;
             try { FireChargedAttack(direction, chargePercent); }
             finally { isFiringChargedAttack = false; }

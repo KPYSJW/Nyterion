@@ -13,19 +13,40 @@ MonoBehaviour:
   m_Name: BrokenFan
   m_EditorClassIdentifier: 
   relicName: BrokenFan
-  koreanName: "선풍기"
+  koreanName: "\uC120\uD48D\uAE30"
   englishName: Fan
-  description_KR: "[봉 전용]\n• 공격을 누르고 있거나 연타하면 계속 회전 공격\n• 타격당 공격력의 45% 피해 (레벨당 +5%)\n• 콤보 대신 회전하며, 대시 공격과 차징 공격은 사용 불가"
-  description_EN: "[Staff Only]\n• Hold or rapidly press attack to keep spinning\n• 45% attack damage per hit (+5% / Lv)\n• Replaces the combo; dash and charged attacks are disabled"
+  description_KR: "[\uBD09 \uC804\uC6A9]\n\u2022 \uACF5\uACA9\uC744 \uB204\uB974\uACE0
+    \uC788\uAC70\uB098 \uC5F0\uD0C0\uD558\uBA74 \uACC4\uC18D \uD68C\uC804 \uACF5\uACA9\n\u2022
+    \uD0C0\uACA9\uB2F9 \uACF5\uACA9\uB825\uC758 45% \uD53C\uD574 (\uB808\uBCA8\uB2F9
+    +5%)\n\u2022 \uCF64\uBCF4 \uB300\uC2E0 \uD68C\uC804\uD558\uBA70, \uB300\uC2DC
+    \uACF5\uACA9\uACFC \uCC28\uC9D5 \uACF5\uACA9\uC740 \uC0AC\uC6A9 \uBD88\uAC00"
+  description_EN: "[Staff Only]\n\u2022 Hold or rapidly press attack to keep spinning\n\u2022
+    45% attack damage per hit (+5% / Lv)\n\u2022 Replaces the combo; dash and charged
+    attacks are disabled"
   Image: {fileID: 21300000, guid: 53546923c77d550f939314a71b116072, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -42,9 +63,8 @@ MonoBehaviour:
   - offset: {x: -1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 0
-  synergySeriesId: 
-  synergySetBonusData: {fileID: 0}
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
   unlockMilestoneID: 
   references:
     version: 2

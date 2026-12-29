@@ -284,7 +284,7 @@ namespace Nytherion.Editor.Localization
             {
                 ["Blue Mushroom"] = "Melee attack +10%, defense +5.",
                 ["Fugitive's Flask"] = "Move speed permanently +5%.",
-                ["Leather Bracelet"] = "Melee physical damage +5%.",
+                ["Leather Bracelet"] = "[Melee Weapon Equipped]\n• Attack Damage +5% (+1% / Lv)",
                 ["Mysterious Flask"] = "Dash cooldown -8%.",
                 ["Mystical Crystal"] = "All base stats +6%.",
                 ["Golden Chalice"] = "Ranged projectiles +2, ranged attack speed +10%.",
@@ -296,7 +296,7 @@ namespace Nytherion.Editor.Localization
                 ["Thread Spindle"] = "Weapon and skill charge time -15%.",
                 ["Watcher's Eye"] = "Ranged attack speed +8%.",
                 ["Golden Orb"] = "Ranged attack +10%, ranged attack speed +5%.",
-                ["Wyvern Emblem"] = "Melee attack speed +8%.",
+                ["Wyvern Emblem"] = "[Melee Weapon Equipped]\n• Attack Speed +15% (+3% / Lv)",
                 ["Wooden Totem"] = "Ranged physical damage +5%."
             };
 

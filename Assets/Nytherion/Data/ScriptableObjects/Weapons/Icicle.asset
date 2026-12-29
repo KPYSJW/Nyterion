@@ -38,7 +38,11 @@ MonoBehaviour:
   range: 0
   cooldown: 0.6
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 4a84febe084b28949ac39d4c8afab39a, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 4a84febe084b28949ac39d4c8afab39a, type: 3}
@@ -62,6 +66,9 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 1
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: cb94d641049d77043b0b1d0940c439b5, type: 3}
   fireEffectPrefab: {fileID: 7196232112675365220, guid: df626aa9ca456dd41a415292f4edfdf4, type: 3}
   chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: 117f08d1fe6b4d30abecf1f30bcab79b, type: 3}
@@ -74,6 +81,14 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1453523852295367759, guid: faa0e1fb9b693594f9f00ae2dff2402f, type: 3}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators:
+  - {fileID: 22100000, guid: 5260fe119d116ec48ab6dec3e1423112, type: 2}
+  - {fileID: 22100000, guid: 4ab1c7017a1b72a4cadcc9d1a70acaec, type: 2}
+  - {fileID: 22100000, guid: a62023cd9a651624f88eccbdef2e33d1, type: 2}
+  - {fileID: 22100000, guid: db0ddd783f3ba3547b042a10b0ef4bc4, type: 2}
+  - {fileID: 22100000, guid: a3ad7b5b8281e944d9ff06ff761705c5, type: 2}
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 5
   projectileRotationOffset: 0

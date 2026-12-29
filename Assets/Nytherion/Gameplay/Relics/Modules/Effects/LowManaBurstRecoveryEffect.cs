@@ -17,6 +17,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Range(0f, 0.2f)] public float restoreMaxManaRatioPerLevel = 0.05f;
         [Min(1f)] public float cooldownSeconds = 20f;
 
+        [NonSerialized] private PlayerManager cooldownOwner;
         [NonSerialized] private PlayerSkillManager skills;
         [NonSerialized] private PlayerHealth health;
         [NonSerialized] private float effectiveRestoreRatio;
@@ -27,12 +28,17 @@ namespace Nytherion.Gameplay.Relics.Modules
             RemoveEffect(playerManager, level);
             if (playerManager == null) return;
 
+            if (cooldownOwner != playerManager)
+            {
+                cooldownOwner = playerManager;
+                lastTriggerTime = -Mathf.Infinity;
+            }
+
             skills = playerManager.GetComponent<PlayerSkillManager>();
             if (skills == null) return;
 
             health = playerManager.GetComponent<PlayerHealth>();
             effectiveRestoreRatio = Mathf.Min(1f, restoreMaxManaRatio + restoreMaxManaRatioPerLevel * Mathf.Max(0, level - 1));
-            lastTriggerTime = -Mathf.Infinity;
 
             skills.ManaChanged += HandleManaChanged;
             HandleManaChanged(skills.CurrentMana, skills.MaxMana);
@@ -47,7 +53,6 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             skills = null;
             health = null;
-            lastTriggerTime = -Mathf.Infinity;
         }
 
         private void HandleManaChanged(float currentMana, float maxMana)

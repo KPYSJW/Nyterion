@@ -29,9 +29,14 @@ namespace Nytherion.GamePlay.Characters.Player
         public float CurrentShield { get; private set; }
         public float MaxShield { get; private set; }
         public Sprite ShieldBarSprite { get; private set; }
+        public float CustomShieldCurrent { get; private set; }
+        public float CustomShieldMax { get; private set; }
+        public Sprite CustomShieldBarSprite { get; private set; }
         /// <summary>전용 피해 흡수기가 피해를 흡수한 누적 횟수입니다. MeleeAttackCollider 등의 적중 판별에 사용됩니다.</summary>
         public int DamageAbsorbCount { get; private set; }
         public event Action<float, float> ShieldChanged;
+        /// <summary>전용 보호막의 HUD 표시 상태가 바뀔 때 발생합니다. 기존 ShieldChanged와 분리됩니다.</summary>
+        public event Action<float, float> CustomShieldDisplayChanged;
         public event Action<Vector2> ShieldHit;
         /// <summary>전용 피해 흡수기(드론 실드 등)가 피해를 흡수했을 때 발생합니다. 기존 CurrentShield의 ShieldHit과 분리됩니다.</summary>
         public event Action<Vector2> CustomShieldHit;
@@ -170,6 +175,7 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             StopHitFlash();
             ClearShield();
+            ClearCustomShieldDisplay();
             MaxHealth = health;
             CurrentHealth = MaxHealth;
             isManualInvulnerable = false;
@@ -199,6 +205,31 @@ namespace Nytherion.GamePlay.Characters.Player
             ShieldBarSprite = null;
             shieldSource = null;
             ShieldChanged?.Invoke(0f, 0f);
+        }
+
+        /// <summary>전용 보호막의 HUD 표시 상태를 갱신합니다. 값이 바뀔 때만 이벤트를 발생시킵니다.</summary>
+        public void SetCustomShieldDisplay(float current, float max, Sprite barSprite = null)
+        {
+            float clampedCurrent = Mathf.Max(0f, current);
+            float clampedMax = clampedCurrent > 0f ? Mathf.Max(clampedCurrent, max) : 0f;
+            Sprite nextSprite = clampedCurrent > 0f ? barSprite : null;
+
+            if (Mathf.Approximately(CustomShieldCurrent, clampedCurrent) &&
+                Mathf.Approximately(CustomShieldMax, clampedMax) &&
+                CustomShieldBarSprite == nextSprite)
+            {
+                return;
+            }
+
+            CustomShieldCurrent = clampedCurrent;
+            CustomShieldMax = clampedMax;
+            CustomShieldBarSprite = nextSprite;
+            CustomShieldDisplayChanged?.Invoke(CustomShieldCurrent, CustomShieldMax);
+        }
+
+        public void ClearCustomShieldDisplay()
+        {
+            SetCustomShieldDisplay(0f, 0f, null);
         }
 
         public void TakeDamage(float amount)
@@ -501,6 +532,7 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             StopHitFlash();
             ClearShield();
+            ClearCustomShieldDisplay();
         }
     }
 }

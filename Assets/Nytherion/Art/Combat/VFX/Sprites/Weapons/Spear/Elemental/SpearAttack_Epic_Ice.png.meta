@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 356
-        width: 119
-        height: 71
+        x: 91
+        y: 81
+        width: 77
+        height: 43
       alignment: 9
-      pivot: {x: 0.512605, y: 0.450704}
+      pivot: {x: 0.506494, y: 0.465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_1
       rect:
         serializedVersion: 2
-        x: 337
-        y: 441
-        width: 119
-        height: 73
+        x: 169
+        y: 81
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.495798, y: 0.465753}
+      pivot: {x: 0.500000, y: 0.465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_2
       rect:
         serializedVersion: 2
-        x: 121
-        y: 357
-        width: 121
-        height: 70
+        x: 165
+        y: 127
+        width: 74
+        height: 46
       alignment: 9
-      pivot: {x: 0.487603, y: 0.442857}
+      pivot: {x: 0.513514, y: 0.456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -164,11 +164,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 289
-        width: 122
-        height: 66
+        y: 125
+        width: 75
+        height: 48
       alignment: 9
-      pivot: {x: 0.491803, y: 0.409091}
+      pivot: {x: 0.520000, y: 0.458333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_4
       rect:
         serializedVersion: 2
-        x: 363
-        y: 360
-        width: 106
-        height: 67
+        x: 428
+        y: 180
+        width: 56
+        height: 49
       alignment: 9
-      pivot: {x: 0.405660, y: 0.388060}
+      pivot: {x: 0.285714, y: 0.469388}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_5
       rect:
         serializedVersion: 2
-        x: 135
-        y: 170
-        width: 98
-        height: 56
+        x: 384
+        y: 178
+        width: 43
+        height: 51
       alignment: 9
-      pivot: {x: 0.397959, y: 0.267857}
+      pivot: {x: 0.046512, y: 0.470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Sweep_6
       rect:
         serializedVersion: 2
-        x: 259
-        y: 172
-        width: 25
-        height: 54
+        x: 344
+        y: 16
+        width: 21
+        height: 23
       alignment: 9
-      pivot: {x: -1.000000, y: 0.240741}
+      pivot: {x: -0.952381, y: 0.478261}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 607
-        width: 76
-        height: 104
+        x: 138
+        y: 236
+        width: 51
+        height: 63
       alignment: 9
-      pivot: {x: 0.302632, y: 0.490385}
+      pivot: {x: 0.352941, y: 0.507937}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_1
       rect:
         serializedVersion: 2
-        x: 78
-        y: 608
-        width: 76
-        height: 103
+        x: 94
+        y: 235
+        width: 43
+        height: 64
       alignment: 9
-      pivot: {x: 0.289474, y: 0.466019}
+      pivot: {x: 0.232558, y: 0.484375}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_2
       rect:
         serializedVersion: 2
-        x: 155
-        y: 611
-        width: 75
-        height: 100
+        x: 233
+        y: 238
+        width: 40
+        height: 61
       alignment: 9
-      pivot: {x: 0.266667, y: 0.470000}
+      pivot: {x: 0.175000, y: 0.491803}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_3
       rect:
         serializedVersion: 2
-        x: 231
-        y: 612
-        width: 77
-        height: 99
+        x: 190
+        y: 237
+        width: 42
+        height: 62
       alignment: 9
-      pivot: {x: 0.285714, y: 0.464646}
+      pivot: {x: 0.190476, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_4
       rect:
         serializedVersion: 2
-        x: 309
-        y: 614
-        width: 79
-        height: 97
+        x: 56
+        y: 232
+        width: 37
+        height: 67
       alignment: 9
-      pivot: {x: 0.291139, y: 0.453608}
+      pivot: {x: 0.108108, y: 0.492537}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_5
       rect:
         serializedVersion: 2
-        x: 389
-        y: 614
-        width: 72
-        height: 97
+        x: 27
+        y: 231
+        width: 28
+        height: 68
       alignment: 9
-      pivot: {x: 0.333333, y: 0.453608}
+      pivot: {x: -0.107143, y: 0.485294}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Return_6
       rect:
         serializedVersion: 2
-        x: 234
-        y: 170
-        width: 24
-        height: 56
+        x: 1
+        y: 230
+        width: 25
+        height: 69
       alignment: 9
-      pivot: {x: -0.791667, y: 0.178571}
+      pivot: {x: -0.200000, y: 0.492754}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_0
       rect:
         serializedVersion: 2
-        x: 354
-        y: 36
-        width: 80
-        height: 32
+        x: 180
+        y: 14
+        width: 48
+        height: 25
       alignment: 9
-      pivot: {x: 0.387500, y: 0.437500}
+      pivot: {x: 0.375000, y: 0.520000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_1
       rect:
         serializedVersion: 2
-        x: 310
-        y: 73
-        width: 102
-        height: 43
+        x: 366
+        y: 17
+        width: 50
+        height: 22
       alignment: 9
-      pivot: {x: 0.274510, y: 0.441860}
+      pivot: {x: 0.200000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 29
-        width: 88
-        height: 39
+        x: 288
+        y: 15
+        width: 55
+        height: 24
       alignment: 9
-      pivot: {x: 0.181818, y: 0.461538}
+      pivot: {x: 0.200000, y: 0.541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_3
       rect:
         serializedVersion: 2
-        x: 90
-        y: 29
-        width: 89
-        height: 39
+        x: 229
+        y: 14
+        width: 58
+        height: 25
       alignment: 9
-      pivot: {x: 0.191011, y: 0.410256}
+      pivot: {x: 0.206897, y: 0.480000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_4
       rect:
         serializedVersion: 2
-        x: 280
-        y: 33
-        width: 73
-        height: 35
+        x: 60
+        y: 13
+        width: 59
+        height: 26
       alignment: 9
-      pivot: {x: 0.178082, y: 0.314286}
+      pivot: {x: 0.220339, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Stab_5
       rect:
         serializedVersion: 2
-        x: 89
-        y: 3
-        width: 44
-        height: 25
+        x: 120
+        y: 13
+        width: 59
+        height: 26
       alignment: 9
-      pivot: {x: 0.318182, y: 0.400000}
+      pivot: {x: 0.220339, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_0
       rect:
         serializedVersion: 2
-        x: 180
-        y: 31
-        width: 99
-        height: 37
+        x: 417
+        y: 17
+        width: 59
+        height: 22
       alignment: 9
-      pivot: {x: 0.303030, y: 0.540541}
+      pivot: {x: 0.338983, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_1
       rect:
         serializedVersion: 2
-        x: 225
-        y: 120
-        width: 107
-        height: 48
+        x: 202
+        y: 46
+        width: 70
+        height: 33
       alignment: 9
-      pivot: {x: 0.242991, y: 0.479167}
+      pivot: {x: 0.285714, y: 0.484848}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 117
-        width: 113
-        height: 51
+        x: 336
+        y: 48
+        width: 65
+        height: 31
       alignment: 9
-      pivot: {x: 0.274336, y: 0.529412}
+      pivot: {x: 0.215385, y: 0.516129}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_3
       rect:
         serializedVersion: 2
-        x: 197
-        y: 70
-        width: 112
-        height: 46
+        x: 273
+        y: 46
+        width: 62
+        height: 33
       alignment: 9
-      pivot: {x: 0.294643, y: 0.521739}
+      pivot: {x: 0.209677, y: 0.484848}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 69
-        width: 110
-        height: 47
+        x: 138
+        y: 45
+        width: 63
+        height: 34
       alignment: 9
-      pivot: {x: 0.309091, y: 0.553191}
+      pivot: {x: 0.253968, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_5
       rect:
         serializedVersion: 2
-        x: 112
-        y: 69
-        width: 84
-        height: 47
+        x: 402
+        y: 48
+        width: 60
+        height: 31
       alignment: 9
-      pivot: {x: 0.214286, y: 0.574468}
+      pivot: {x: 0.266667, y: 0.419355}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +646,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Thrust_6
       rect:
         serializedVersion: 2
-        x: 413
-        y: 74
-        width: 81
-        height: 42
+        x: 1
+        y: 2
+        width: 40
+        height: 6
       alignment: 9
-      pivot: {x: 0.197531, y: 0.690476}
+      pivot: {x: 0.450000, y: 1.833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_0
       rect:
         serializedVersion: 2
-        x: 333
-        y: 120
-        width: 115
-        height: 48
+        x: 431
+        y: 85
+        width: 75
+        height: 39
       alignment: 9
-      pivot: {x: 0.321739, y: 0.500000}
+      pivot: {x: 0.360000, y: 0.487179}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 228
-        width: 151
-        height: 60
+        x: 246
+        y: 84
+        width: 95
+        height: 40
       alignment: 9
-      pivot: {x: 0.264901, y: 0.516667}
+      pivot: {x: 0.273684, y: 0.450000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_2
       rect:
         serializedVersion: 2
-        x: 285
-        y: 172
-        width: 142
-        height: 54
+        x: 342
+        y: 84
+        width: 88
+        height: 40
       alignment: 9
-      pivot: {x: 0.211268, y: 0.518519}
+      pivot: {x: 0.215909, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_3
       rect:
         serializedVersion: 2
-        x: 280
-        y: 228
-        width: 140
-        height: 60
+        x: 240
+        y: 128
+        width: 91
+        height: 45
       alignment: 9
-      pivot: {x: 0.214286, y: 0.500000}
+      pivot: {x: 0.219780, y: 0.488889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_4
       rect:
         serializedVersion: 2
-        x: 294
-        y: 293
-        width: 135
-        height: 62
+        x: 77
+        y: 126
+        width: 87
+        height: 47
       alignment: 9
-      pivot: {x: 0.200000, y: 0.500000}
+      pivot: {x: 0.172414, y: 0.489362}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -773,11 +773,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 169
-        width: 133
-        height: 57
+        y: 80
+        width: 89
+        height: 44
       alignment: 9
-      pivot: {x: 0.210526, y: 0.438596}
+      pivot: {x: 0.168539, y: 0.409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -793,12 +793,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_Finish_6
       rect:
         serializedVersion: 2
-        x: 115
-        y: 119
-        width: 109
-        height: 49
+        x: 1
+        y: 40
+        width: 55
+        height: 39
       alignment: 9
-      pivot: {x: 0.266055, y: 0.428571}
+      pivot: {x: -0.363636, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -815,11 +815,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 1
-        width: 87
-        height: 27
+        y: 9
+        width: 58
+        height: 30
       alignment: 9
-      pivot: {x: 0.080460, y: 0.740741}
+      pivot: {x: -0.327586, y: 0.433333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -835,12 +835,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 227
-        width: 126
-        height: 61
+        x: 57
+        y: 43
+        width: 80
+        height: 36
       alignment: 9
-      pivot: {x: 0.261905, y: 0.491803}
+      pivot: {x: 0.275000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -856,12 +856,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_1
       rect:
         serializedVersion: 2
-        x: 124
-        y: 291
-        width: 169
-        height: 64
+        x: 332
+        y: 128
+        width: 101
+        height: 45
       alignment: 9
-      pivot: {x: 0.230769, y: 0.515625}
+      pivot: {x: 0.227723, y: 0.444444}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +877,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_2
       rect:
         serializedVersion: 2
-        x: 165
-        y: 434
-        width: 171
-        height: 80
+        x: 1
+        y: 174
+        width: 101
+        height: 55
       alignment: 9
-      pivot: {x: 0.228070, y: 0.437500}
+      pivot: {x: 0.217822, y: 0.545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +898,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 428
-        width: 163
-        height: 86
+        x: 279
+        y: 176
+        width: 104
+        height: 53
       alignment: 9
-      pivot: {x: 0.202454, y: 0.453488}
+      pivot: {x: 0.230769, y: 0.547170}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +919,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 515
-        width: 157
-        height: 91
+        x: 274
+        y: 243
+        width: 105
+        height: 56
       alignment: 9
-      pivot: {x: 0.210191, y: 0.538462}
+      pivot: {x: 0.238095, y: 0.535714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -940,12 +940,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_5
       rect:
         serializedVersion: 2
-        x: 307
-        y: 519
-        width: 152
-        height: 87
+        x: 103
+        y: 174
+        width: 101
+        height: 55
       alignment: 9
-      pivot: {x: 0.203947, y: 0.528736}
+      pivot: {x: 0.217822, y: 0.563636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -961,12 +961,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_6
       rect:
         serializedVersion: 2
-        x: 159
-        y: 516
-        width: 147
-        height: 90
+        x: 380
+        y: 243
+        width: 83
+        height: 56
       alignment: 9
-      pivot: {x: 0.190476, y: 0.533333}
+      pivot: {x: 0.036145, y: 0.571429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -982,12 +982,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_7
       rect:
         serializedVersion: 2
-        x: 243
-        y: 359
-        width: 119
-        height: 68
+        x: 205
+        y: 174
+        width: 36
+        height: 55
       alignment: 9
-      pivot: {x: 0.151261, y: 0.705882}
+      pivot: {x: -0.972222, y: 0.545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1003,12 +1003,12 @@ TextureImporter:
       name: SpearAttack_Epic_Ice_DashThrust_8
       rect:
         serializedVersion: 2
-        x: 134
-        y: 10
-        width: 4
-        height: 18
+        x: 242
+        y: 174
+        width: 36
+        height: 55
       alignment: 9
-      pivot: {x: -20.750000, y: 0.277778}
+      pivot: {x: -1.000000, y: 0.563636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

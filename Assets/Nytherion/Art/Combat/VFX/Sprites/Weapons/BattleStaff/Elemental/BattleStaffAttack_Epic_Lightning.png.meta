@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_0
       rect:
         serializedVersion: 2
-        x: 91
-        y: 384
-        width: 97
-        height: 102
+        x: 412
+        y: 88
+        width: 55
+        height: 55
       alignment: 9
-      pivot: {x: 0.474227, y: 0.519608}
+      pivot: {x: 0.400000, y: 0.509091}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_1
       rect:
         serializedVersion: 2
-        x: 267
-        y: 186
-        width: 85
-        height: 94
+        x: 249
+        y: 85
+        width: 55
+        height: 58
       alignment: 9
-      pivot: {x: 0.364706, y: 0.446809}
+      pivot: {x: 0.327273, y: 0.465517}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_2
       rect:
         serializedVersion: 2
-        x: 362
-        y: 285
-        width: 71
-        height: 96
+        x: 359
+        y: 87
+        width: 52
+        height: 56
       alignment: 9
-      pivot: {x: 0.253521, y: 0.447917}
+      pivot: {x: 0.423077, y: 0.482143}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_3
       rect:
         serializedVersion: 2
-        x: 429
-        y: 189
-        width: 75
-        height: 91
+        x: 60
+        y: 32
+        width: 30
+        height: 48
       alignment: 9
-      pivot: {x: 0.306667, y: 0.527473}
+      pivot: {x: -0.100000, y: 0.625000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_4
       rect:
         serializedVersion: 2
-        x: 353
-        y: 186
-        width: 75
-        height: 94
+        x: 468
+        y: 90
+        width: 42
+        height: 53
       alignment: 9
-      pivot: {x: 0.266667, y: 0.468085}
+      pivot: {x: 0.285714, y: 0.490566}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_5
       rect:
         serializedVersion: 2
-        x: 236
-        y: 125
-        width: 71
-        height: 58
+        x: 440
+        y: 48
+        width: 27
+        height: 32
       alignment: 9
-      pivot: {x: 0.309859, y: 0.275862}
+      pivot: {x: -0.074074, y: 0.843750}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Swing_6
       rect:
         serializedVersion: 2
-        x: 193
-        y: 120
-        width: 42
-        height: 63
+        x: 257
+        y: 25
+        width: 4
+        height: 3
       alignment: 9
-      pivot: {x: -0.285714, y: 0.238095}
+      pivot: {x: -6.750000, y: 4.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 382
-        width: 89
-        height: 104
+        x: 191
+        y: 82
+        width: 57
+        height: 61
       alignment: 9
-      pivot: {x: 0.415730, y: 0.480769}
+      pivot: {x: 0.421053, y: 0.540984}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_1
       rect:
         serializedVersion: 2
-        x: 243
-        y: 497
-        width: 87
-        height: 107
+        x: 262
+        y: 149
+        width: 55
+        height: 66
       alignment: 9
-      pivot: {x: 0.379310, y: 0.504673}
+      pivot: {x: 0.327273, y: 0.545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_2
       rect:
         serializedVersion: 2
-        x: 331
-        y: 497
-        width: 73
-        height: 107
+        x: 305
+        y: 85
+        width: 53
+        height: 58
       alignment: 9
-      pivot: {x: 0.273973, y: 0.495327}
+      pivot: {x: 0.471698, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_3
       rect:
         serializedVersion: 2
-        x: 405
-        y: 499
-        width: 76
-        height: 105
+        x: 318
+        y: 150
+        width: 49
+        height: 65
       alignment: 9
-      pivot: {x: 0.289474, y: 0.466667}
+      pivot: {x: 0.265306, y: 0.476923}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_4
       rect:
         serializedVersion: 2
-        x: 89
-        y: 96
-        width: 72
-        height: 87
+        x: 398
+        y: 151
+        width: 39
+        height: 64
       alignment: 9
-      pivot: {x: 0.222222, y: 0.402299}
+      pivot: {x: 0.307692, y: 0.484375}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 281
-        width: 71
-        height: 100
+        x: 368
+        y: 150
+        width: 29
+        height: 65
       alignment: 9
-      pivot: {x: 0.239437, y: 0.510000}
+      pivot: {x: -0.137931, y: 0.492308}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Return_6
       rect:
         serializedVersion: 2
-        x: 162
-        y: 114
-        width: 30
-        height: 69
+        x: 438
+        y: 152
+        width: 19
+        height: 63
       alignment: 9
-      pivot: {x: -0.666667, y: 0.391304}
+      pivot: {x: -0.421053, y: 0.523810}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_0
       rect:
         serializedVersion: 2
-        x: 370
-        y: 53
-        width: 91
-        height: 39
+        x: 34
+        y: 5
+        width: 56
+        height: 23
       alignment: 9
-      pivot: {x: 0.329670, y: 0.358974}
+      pivot: {x: 0.321429, y: 0.391304}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 42
-        width: 121
-        height: 50
+        x: 145
+        y: 12
+        width: 63
+        height: 16
       alignment: 9
-      pivot: {x: 0.322314, y: 0.480000}
+      pivot: {x: 0.190476, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_2
       rect:
         serializedVersion: 2
-        x: 230
-        y: 49
-        width: 123
-        height: 43
+        x: 91
+        y: 10
+        width: 53
+        height: 18
       alignment: 9
-      pivot: {x: 0.243902, y: 0.511628}
+      pivot: {x: 0.018868, y: 0.388889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_3
       rect:
         serializedVersion: 2
-        x: 308
-        y: 132
-        width: 110
-        height: 51
+        x: 209
+        y: 22
+        width: 26
+        height: 6
       alignment: 9
-      pivot: {x: 0.272727, y: 0.490196}
+      pivot: {x: -0.884615, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_4
       rect:
         serializedVersion: 2
-        x: 123
-        y: 43
-        width: 106
-        height: 49
+        x: 262
+        y: 26
+        width: 9
+        height: 2
       alignment: 9
-      pivot: {x: 0.264151, y: 0.510204}
+      pivot: {x: -4.222222, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 110
-        height: 39
+        x: 272
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.290909, y: 0.692308}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Thrust_6
       rect:
         serializedVersion: 2
-        x: 354
-        y: 52
-        width: 15
-        height: 40
+        x: 274
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: -3.933333, y: 0.700000}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_0
       rect:
         serializedVersion: 2
-        x: 133
-        y: 495
-        width: 109
-        height: 109
+        x: 1
+        y: 2
+        width: 32
+        height: 26
       alignment: 9
-      pivot: {x: 0.513761, y: 0.486239}
+      pivot: {x: 0.687500, y: 0.153846}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_1
       rect:
         serializedVersion: 2
-        x: 123
-        y: 732
-        width: 110
-        height: 122
+        x: 350
+        y: 45
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.500000, y: 0.491803}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_2
       rect:
         serializedVersion: 2
-        x: 371
-        y: 866
-        width: 117
-        height: 129
+        x: 110
+        y: 36
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.495726, y: 0.503876}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_3
       rect:
         serializedVersion: 2
-        x: 253
-        y: 860
-        width: 117
-        height: 135
+        x: 260
+        y: 43
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.538462, y: 0.518519}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 725
-        width: 121
-        height: 129
+        x: 150
+        y: 36
+        width: 36
+        height: 44
       alignment: 9
-      pivot: {x: 0.537190, y: 0.511628}
+      pivot: {x: 0.611111, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +646,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_5
       rect:
         serializedVersion: 2
-        x: 125
-        y: 859
-        width: 127
-        height: 136
+        x: 395
+        y: 45
+        width: 44
+        height: 35
       alignment: 9
-      pivot: {x: 0.551181, y: 0.507353}
+      pivot: {x: 0.500000, y: 0.371429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 855
-        width: 123
-        height: 140
+        x: 187
+        y: 36
+        width: 39
+        height: 44
       alignment: 9
-      pivot: {x: 0.544715, y: 0.507143}
+      pivot: {x: 0.435897, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 487
-        width: 131
-        height: 117
+        x: 305
+        y: 43
+        width: 44
+        height: 37
       alignment: 9
-      pivot: {x: 0.534351, y: 0.504274}
+      pivot: {x: 0.500000, y: 0.594595}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_8
       rect:
         serializedVersion: 2
-        x: 234
-        y: 734
-        width: 132
-        height: 120
+        x: 227
+        y: 36
+        width: 32
+        height: 44
       alignment: 9
-      pivot: {x: 0.545455, y: 0.500000}
+      pivot: {x: 0.687500, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_9
       rect:
         serializedVersion: 2
-        x: 1
-        y: 605
-        width: 127
-        height: 119
+        x: 468
+        y: 50
+        width: 32
+        height: 30
       alignment: 9
-      pivot: {x: 0.511811, y: 0.445378}
+      pivot: {x: 0.718750, y: 0.233333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_Spin_10
       rect:
         serializedVersion: 2
-        x: 367
-        y: 734
-        width: 128
-        height: 120
+        x: 236
+        y: 24
+        width: 20
+        height: 4
       alignment: 9
-      pivot: {x: 0.507812, y: 0.416667}
+      pivot: {x: 0.600000, y: -4.750000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -769,57 +769,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BattleStaffAttack_Epic_Lightning_Spin_11
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 605
-        width: 136
-        height: 119
-      alignment: 9
-      pivot: {x: 0.492647, y: 0.445378}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c5662dba426735d0800000000000000
-      internalID: 229700959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffAttack_Epic_Lightning_Spin_12
-      rect:
-        serializedVersion: 2
-        x: 266
-        y: 605
-        width: 123
-        height: 119
-      alignment: 9
-      pivot: {x: 0.471545, y: 0.428571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 28f5574b6a5650f60800000000000000
-      internalID: 214451269
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: BattleStaffAttack_Epic_Lightning_DashSwing_0
       rect:
         serializedVersion: 2
         x: 1
-        y: 184
-        width: 130
-        height: 96
+        y: 81
+        width: 95
+        height: 62
       alignment: 9
-      pivot: {x: 0.515385, y: 0.427083}
+      pivot: {x: 0.505263, y: 0.483871}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -835,12 +793,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_1
       rect:
         serializedVersion: 2
-        x: 189
-        y: 385
-        width: 143
-        height: 101
+        x: 79
+        y: 148
+        width: 87
+        height: 67
       alignment: 9
-      pivot: {x: 0.489510, y: 0.485149}
+      pivot: {x: 0.494253, y: 0.462687}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -856,12 +814,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_2
       rect:
         serializedVersion: 2
-        x: 132
-        y: 184
-        width: 134
-        height: 96
+        x: 167
+        y: 148
+        width: 94
+        height: 67
       alignment: 9
-      pivot: {x: 0.470149, y: 0.500000}
+      pivot: {x: 0.468085, y: 0.552239}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +835,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_3
       rect:
         serializedVersion: 2
-        x: 136
-        y: 283
-        width: 113
-        height: 98
+        x: 1
+        y: 144
+        width: 77
+        height: 71
       alignment: 9
-      pivot: {x: 0.424779, y: 0.489796}
+      pivot: {x: 0.337662, y: 0.535211}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +856,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_4
       rect:
         serializedVersion: 2
-        x: 333
-        y: 385
-        width: 112
-        height: 101
+        x: 97
+        y: 81
+        width: 93
+        height: 62
       alignment: 9
-      pivot: {x: 0.339286, y: 0.485149}
+      pivot: {x: 0.451613, y: 0.483871}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +877,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_5
       rect:
         serializedVersion: 2
-        x: 250
-        y: 283
-        width: 111
-        height: 98
+        x: 1
+        y: 29
+        width: 58
+        height: 51
       alignment: 9
-      pivot: {x: 0.351351, y: 0.459184}
+      pivot: {x: 0.172414, y: 0.509804}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -940,12 +898,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_6
       rect:
         serializedVersion: 2
-        x: 73
-        y: 281
-        width: 62
-        height: 100
+        x: 91
+        y: 34
+        width: 18
+        height: 46
       alignment: 9
-      pivot: {x: 0.290323, y: 0.480000}
+      pivot: {x: -1.055556, y: 0.369565}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -961,12 +919,12 @@ TextureImporter:
       name: BattleStaffAttack_Epic_Lightning_DashSwing_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 93
-        width: 87
-        height: 90
+        x: 276
+        y: 27
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: 0.229885, y: 0.444444}
+      pivot: {x: 0.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1021,8 +979,6 @@ TextureImporter:
       BattleStaffAttack_Epic_Lightning_Spin_8: 162425098
       BattleStaffAttack_Epic_Lightning_Spin_9: 235136613
       BattleStaffAttack_Epic_Lightning_Spin_10: 176387580
-      BattleStaffAttack_Epic_Lightning_Spin_11: 229700959
-      BattleStaffAttack_Epic_Lightning_Spin_12: 214451269
       BattleStaffAttack_Epic_Lightning_DashSwing_0: 236571362
       BattleStaffAttack_Epic_Lightning_DashSwing_1: 165825243
       BattleStaffAttack_Epic_Lightning_DashSwing_2: 199162995

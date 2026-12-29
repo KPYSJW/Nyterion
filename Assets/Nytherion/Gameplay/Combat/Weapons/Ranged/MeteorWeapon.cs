@@ -38,6 +38,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
             if (meteor.TryGetComponent<CollisionObject>(out var col))
             {
                 col.damage = weaponData.damage * EffectiveDamageMultiplier;
+                col.fullChargeAttackId = ActiveFullChargeAttackId;
             }
 
             PlayStaffRecoil();

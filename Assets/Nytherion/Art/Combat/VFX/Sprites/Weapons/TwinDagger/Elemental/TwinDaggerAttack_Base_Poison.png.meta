@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 83
-        width: 44
-        height: 50
+        x: 38
+        y: 14
+        width: 26
+        height: 25
       alignment: 9
-      pivot: {x: 0.295455, y: 0.540000}
+      pivot: {x: 0.269231, y: 0.760000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_1
       rect:
         serializedVersion: 2
-        x: 440
-        y: 88
-        width: 46
-        height: 45
+        x: 412
+        y: 44
+        width: 32
+        height: 27
       alignment: 9
-      pivot: {x: 0.304348, y: 0.622222}
+      pivot: {x: 0.250000, y: 0.777778}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_2
       rect:
         serializedVersion: 2
-        x: 304
-        y: 86
-        width: 49
-        height: 47
+        x: 65
+        y: 16
+        width: 28
+        height: 23
       alignment: 9
-      pivot: {x: 0.346939, y: 0.595745}
+      pivot: {x: 0.107143, y: 0.695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_3
       rect:
         serializedVersion: 2
-        x: 205
-        y: 85
-        width: 49
-        height: 48
+        x: 314
+        y: 43
+        width: 20
+        height: 28
       alignment: 9
-      pivot: {x: 0.326531, y: 0.583333}
+      pivot: {x: -0.250000, y: 0.714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_4
       rect:
         serializedVersion: 2
-        x: 354
-        y: 86
-        width: 32
-        height: 47
+        x: 126
+        y: 17
+        width: 20
+        height: 22
       alignment: 9
-      pivot: {x: 0.281250, y: 0.553191}
+      pivot: {x: -0.250000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_5
       rect:
         serializedVersion: 2
-        x: 62
-        y: 39
-        width: 16
-        height: 43
+        x: 491
+        y: 24
+        width: 15
+        height: 15
       alignment: 9
-      pivot: {x: 0.062500, y: 0.627907}
+      pivot: {x: -0.666667, y: 1.466667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash1_6
       rect:
         serializedVersion: 2
-        x: 353
-        y: 24
-        width: 14
-        height: 12
+        x: 30
+        y: 10
+        width: 1
+        height: 2
       alignment: 9
-      pivot: {x: 0.000000, y: 2.000000}
+      pivot: {x: -11.000000, y: 11.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_0
       rect:
         serializedVersion: 2
-        x: 364
-        y: 140
-        width: 44
-        height: 53
+        x: 288
+        y: 83
+        width: 26
+        height: 31
       alignment: 9
-      pivot: {x: 0.295455, y: 0.433962}
+      pivot: {x: 0.269231, y: 0.354839}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_1
       rect:
         serializedVersion: 2
-        x: 255
-        y: 85
-        width: 48
-        height: 48
+        x: 128
+        y: 42
+        width: 29
+        height: 29
       alignment: 9
-      pivot: {x: 0.333333, y: 0.354167}
+      pivot: {x: 0.241379, y: 0.310345}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_2
       rect:
         serializedVersion: 2
-        x: 99
-        y: 84
-        width: 50
-        height: 49
+        x: 158
+        y: 42
+        width: 32
+        height: 29
       alignment: 9
-      pivot: {x: 0.360000, y: 0.367347}
+      pivot: {x: 0.218750, y: 0.310345}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_3
       rect:
         serializedVersion: 2
-        x: 46
-        y: 83
-        width: 52
-        height: 50
+        x: 445
+        y: 44
+        width: 31
+        height: 27
       alignment: 9
-      pivot: {x: 0.365385, y: 0.380000}
+      pivot: {x: 0.129032, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_4
       rect:
         serializedVersion: 2
-        x: 409
-        y: 140
-        width: 55
-        height: 53
+        x: 477
+        y: 45
+        width: 25
+        height: 26
       alignment: 9
-      pivot: {x: 0.345455, y: 0.396226}
+      pivot: {x: -0.080000, y: 0.192308}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_5
       rect:
         serializedVersion: 2
-        x: 465
-        y: 142
-        width: 41
-        height: 51
+        x: 147
+        y: 17
+        width: 20
+        height: 22
       alignment: 9
-      pivot: {x: 0.121951, y: 0.431373}
+      pivot: {x: -0.300000, y: 0.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Slash2_6
       rect:
         serializedVersion: 2
-        x: 281
+        x: 484
         y: 23
-        width: 39
-        height: 13
+        width: 6
+        height: 16
       alignment: 9
-      pivot: {x: 0.076923, y: -0.307692}
+      pivot: {x: -1.666667, y: -0.375000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_0
       rect:
         serializedVersion: 2
-        x: 232
-        y: 11
-        width: 48
-        height: 25
+        x: 1
+        y: 2
+        width: 28
+        height: 10
       alignment: 9
-      pivot: {x: -0.020833, y: 0.160000}
+      pivot: {x: -0.035714, y: 0.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 37
-        width: 60
-        height: 45
+        x: 211
+        y: 18
+        width: 31
+        height: 21
       alignment: 9
-      pivot: {x: 0.166667, y: 0.488889}
+      pivot: {x: 0.000000, y: 0.476190}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_2
       rect:
         serializedVersion: 2
-        x: 79
-        y: 39
-        width: 49
-        height: 43
+        x: 94
+        y: 16
+        width: 31
+        height: 23
       alignment: 9
-      pivot: {x: -0.061224, y: 0.488372}
+      pivot: {x: -0.032258, y: 0.434783}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_3
       rect:
         serializedVersion: 2
-        x: 387
-        y: 86
-        width: 52
-        height: 47
+        x: 1
+        y: 13
+        width: 36
+        height: 26
       alignment: 9
-      pivot: {x: -0.019231, y: 0.489362}
+      pivot: {x: 0.083333, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_4
       rect:
         serializedVersion: 2
-        x: 150
-        y: 84
-        width: 54
-        height: 49
+        x: 191
+        y: 42
+        width: 38
+        height: 29
       alignment: 9
-      pivot: {x: 0.000000, y: 0.489796}
+      pivot: {x: 0.131579, y: 0.448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_5
       rect:
         serializedVersion: 2
-        x: 307
-        y: 138
-        width: 56
-        height: 55
+        x: 45
+        y: 41
+        width: 39
+        height: 30
       alignment: 9
-      pivot: {x: 0.017857, y: 0.490909}
+      pivot: {x: 0.153846, y: 0.466667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_6
       rect:
         serializedVersion: 2
-        x: 116
-        y: 136
-        width: 56
-        height: 57
+        x: 230
+        y: 42
+        width: 38
+        height: 29
       alignment: 9
-      pivot: {x: 0.000000, y: 0.473684}
+      pivot: {x: 0.131579, y: 0.517241}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_7
       rect:
         serializedVersion: 2
-        x: 173
-        y: 136
-        width: 56
-        height: 57
+        x: 335
+        y: 43
+        width: 26
+        height: 28
       alignment: 9
-      pivot: {x: 0.000000, y: 0.456140}
+      pivot: {x: -0.115385, y: 0.571429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_8
       rect:
         serializedVersion: 2
-        x: 311
-        y: 219
-        width: 43
-        height: 59
+        x: 346
+        y: 21
+        width: 21
+        height: 18
       alignment: 9
-      pivot: {x: -0.279070, y: 0.491525}
+      pivot: {x: -0.333333, y: 0.888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_9
       rect:
         serializedVersion: 2
-        x: 77
-        y: 135
-        width: 38
-        height: 58
+        x: 243
+        y: 20
+        width: 16
+        height: 19
       alignment: 9
-      pivot: {x: -0.394737, y: 0.534483}
+      pivot: {x: -0.687500, y: 0.894737}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Flurry_10
       rect:
         serializedVersion: 2
-        x: 159
-        y: 4
-        width: 35
-        height: 32
+        x: 32
+        y: 10
+        width: 1
+        height: 2
       alignment: 9
-      pivot: {x: -0.514286, y: 1.031250}
+      pivot: {x: -27.000000, y: 9.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_0
       rect:
         serializedVersion: 2
-        x: 237
-        y: 382
-        width: 103
-        height: 100
+        x: 466
+        y: 129
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.514563, y: 0.490000}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -647,11 +647,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 372
-        width: 111
-        height: 110
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.531532, y: 0.481818}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 483
-        width: 115
-        height: 118
+        x: 44
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.547826, y: 0.474576}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_3
       rect:
         serializedVersion: 2
-        x: 367
-        y: 615
-        width: 118
-        height: 124
+        x: 87
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.567797, y: 0.491935}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_4
       rect:
         serializedVersion: 2
-        x: 244
-        y: 611
-        width: 122
-        height: 128
+        x: 130
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.557377, y: 0.507812}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_5
       rect:
         serializedVersion: 2
-        x: 118
-        y: 606
-        width: 125
-        height: 133
+        x: 173
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.560000, y: 0.511278}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 602
-        width: 116
-        height: 137
+        x: 216
+        y: 72
+        width: 42
+        height: 42
       alignment: 9
-      pivot: {x: 0.500000, y: 0.510949}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -772,12 +772,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_7
       rect:
         serializedVersion: 2
-        x: 117
-        y: 485
-        width: 121
-        height: 116
+        x: 423
+        y: 127
+        width: 42
+        height: 44
       alignment: 9
-      pivot: {x: 0.495868, y: 0.500000}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -793,12 +793,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Whirl_8
       rect:
         serializedVersion: 2
-        x: 113
-        y: 373
-        width: 123
-        height: 109
+        x: 315
+        y: 83
+        width: 40
+        height: 31
       alignment: 9
-      pivot: {x: 0.512195, y: 0.431193}
+      pivot: {x: 0.525000, y: 0.516129}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -811,57 +811,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TwinDaggerAttack_Base_Poison_Whirl_9
-      rect:
-        serializedVersion: 2
-        x: 358
-        y: 487
-        width: 126
-        height: 114
-      alignment: 9
-      pivot: {x: 0.507937, y: 0.429825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b66f0c591786f040800000000000000
-      internalID: 184784936
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TwinDaggerAttack_Base_Poison_Whirl_10
-      rect:
-        serializedVersion: 2
-        x: 239
-        y: 485
-        width: 118
-        height: 116
-      alignment: 9
-      pivot: {x: 0.449153, y: 0.439655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a19110a52e4ab0cd0800000000000000
-      internalID: 116433494
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: TwinDaggerAttack_Base_Poison_Finish_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 194
-        width: 71
-        height: 84
+        x: 256
+        y: 118
+        width: 40
+        height: 53
       alignment: 9
-      pivot: {x: 0.211268, y: 0.511905}
+      pivot: {x: 0.225000, y: 0.471698}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +835,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_1
       rect:
         serializedVersion: 2
-        x: 208
-        y: 281
-        width: 85
-        height: 90
+        x: 70
+        y: 116
+        width: 54
+        height: 55
       alignment: 9
-      pivot: {x: 0.200000, y: 0.500000}
+      pivot: {x: 0.203704, y: 0.472727}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +856,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_2
       rect:
         serializedVersion: 2
-        x: 392
-        y: 283
-        width: 95
-        height: 88
+        x: 125
+        y: 117
+        width: 64
+        height: 54
       alignment: 9
-      pivot: {x: 0.210526, y: 0.522727}
+      pivot: {x: 0.203125, y: 0.462963}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +877,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_3
       rect:
         serializedVersion: 2
-        x: 294
-        y: 282
-        width: 97
-        height: 89
+        x: 190
+        y: 117
+        width: 65
+        height: 54
       alignment: 9
-      pivot: {x: 0.206186, y: 0.539326}
+      pivot: {x: 0.215385, y: 0.425926}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -941,11 +899,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 279
-        width: 101
-        height: 92
+        y: 115
+        width: 68
+        height: 56
       alignment: 9
-      pivot: {x: 0.207921, y: 0.543478}
+      pivot: {x: 0.235294, y: 0.428571}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -961,12 +919,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_5
       rect:
         serializedVersion: 2
-        x: 103
-        y: 279
-        width: 104
-        height: 92
+        x: 297
+        y: 124
+        width: 70
+        height: 47
       alignment: 9
-      pivot: {x: 0.211538, y: 0.500000}
+      pivot: {x: 0.242857, y: 0.425532}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -982,12 +940,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_6
       rect:
         serializedVersion: 2
-        x: 341
-        y: 385
-        width: 102
-        height: 97
+        x: 368
+        y: 126
+        width: 54
+        height: 45
       alignment: 9
-      pivot: {x: 0.205882, y: 0.494845}
+      pivot: {x: 0.296296, y: 0.444444}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1003,12 +961,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_Finish_7
       rect:
         serializedVersion: 2
-        x: 73
-        y: 198
-        width: 86
-        height: 80
+        x: 397
+        y: 22
+        width: 11
+        height: 17
       alignment: 9
-      pivot: {x: 0.220930, y: 0.362500}
+      pivot: {x: -2.363636, y: -0.470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1024,12 +982,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_0
       rect:
         serializedVersion: 2
-        x: 188
-        y: 40
-        width: 85
-        height: 42
+        x: 362
+        y: 43
+        width: 49
+        height: 28
       alignment: 9
-      pivot: {x: 0.576471, y: 0.523810}
+      pivot: {x: 0.632653, y: 0.571429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1045,12 +1003,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_1
       rect:
         serializedVersion: 2
-        x: 274
-        y: 42
-        width: 93
-        height: 40
+        x: 356
+        y: 83
+        width: 49
+        height: 31
       alignment: 9
-      pivot: {x: 0.580645, y: 0.550000}
+      pivot: {x: 0.612245, y: 0.483871}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1066,12 +1024,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_2
       rect:
         serializedVersion: 2
-        x: 368
-        y: 46
-        width: 93
-        height: 36
+        x: 168
+        y: 17
+        width: 42
+        height: 22
       alignment: 9
-      pivot: {x: 0.591398, y: 0.472222}
+      pivot: {x: 0.523810, y: 0.545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1087,12 +1045,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 93
-        height: 34
+        x: 409
+        y: 22
+        width: 44
+        height: 17
       alignment: 9
-      pivot: {x: 0.602151, y: 0.411765}
+      pivot: {x: 0.545455, y: 0.411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1108,12 +1066,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_4
       rect:
         serializedVersion: 2
-        x: 95
-        y: 2
-        width: 63
-        height: 34
+        x: 260
+        y: 20
+        width: 46
+        height: 19
       alignment: 9
-      pivot: {x: 0.444444, y: 0.441176}
+      pivot: {x: 0.565217, y: 0.421053}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1129,12 +1087,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_5
       rect:
         serializedVersion: 2
-        x: 195
-        y: 6
-        width: 36
-        height: 30
+        x: 307
+        y: 20
+        width: 38
+        height: 19
       alignment: 9
-      pivot: {x: 0.444444, y: 0.533333}
+      pivot: {x: 0.684211, y: 0.473684}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1150,12 +1108,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashLine_6
       rect:
         serializedVersion: 2
-        x: 368
-        y: 35
-        width: 1
-        height: 1
+        x: 454
+        y: 22
+        width: 29
+        height: 17
       alignment: 9
-      pivot: {x: 0.000000, y: 1.000000}
+      pivot: {x: 0.620690, y: 0.352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1171,12 +1129,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_0
       rect:
         serializedVersion: 2
-        x: 355
-        y: 219
-        width: 47
-        height: 59
+        x: 259
+        y: 80
+        width: 28
+        height: 34
       alignment: 9
-      pivot: {x: 0.425532, y: 0.423729}
+      pivot: {x: 0.428571, y: 0.411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1192,12 +1150,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_1
       rect:
         serializedVersion: 2
-        x: 234
-        y: 217
-        width: 76
-        height: 61
+        x: 406
+        y: 83
+        width: 42
+        height: 31
       alignment: 9
-      pivot: {x: 0.407895, y: 0.409836}
+      pivot: {x: 0.428571, y: 0.419355}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1213,12 +1171,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_2
       rect:
         serializedVersion: 2
-        x: 160
-        y: 215
-        width: 73
-        height: 63
+        x: 449
+        y: 83
+        width: 46
+        height: 31
       alignment: 9
-      pivot: {x: 0.383562, y: 0.396825}
+      pivot: {x: 0.434783, y: 0.419355}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1234,12 +1192,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_3
       rect:
         serializedVersion: 2
-        x: 403
-        y: 219
-        width: 73
-        height: 59
+        x: 269
+        y: 42
+        width: 44
+        height: 29
       alignment: 9
-      pivot: {x: 0.356164, y: 0.423729}
+      pivot: {x: 0.386364, y: 0.482759}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1255,12 +1213,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_4
       rect:
         serializedVersion: 2
-        x: 230
-        y: 136
-        width: 76
-        height: 57
+        x: 1
+        y: 40
+        width: 43
+        height: 31
       alignment: 9
-      pivot: {x: 0.355263, y: 0.456140}
+      pivot: {x: 0.395349, y: 0.483871}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1276,12 +1234,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 134
-        width: 75
-        height: 59
+        x: 85
+        y: 41
+        width: 42
+        height: 30
       alignment: 9
-      pivot: {x: 0.373333, y: 0.457627}
+      pivot: {x: 0.357143, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1297,12 +1255,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_6
       rect:
         serializedVersion: 2
-        x: 129
-        y: 39
-        width: 58
-        height: 43
+        x: 368
+        y: 21
+        width: 28
+        height: 18
       alignment: 9
-      pivot: {x: 0.482759, y: 0.255814}
+      pivot: {x: 0.285714, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1318,12 +1276,12 @@ TextureImporter:
       name: TwinDaggerAttack_Base_Poison_DashBurst_7
       rect:
         serializedVersion: 2
-        x: 321
-        y: 23
-        width: 31
-        height: 13
+        x: 34
+        y: 10
+        width: 1
+        height: 2
       alignment: 9
-      pivot: {x: 0.516129, y: -0.076923}
+      pivot: {x: -20.000000, y: -1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1380,8 +1338,6 @@ TextureImporter:
       TwinDaggerAttack_Base_Poison_Whirl_6: 265245296
       TwinDaggerAttack_Base_Poison_Whirl_7: 59167719
       TwinDaggerAttack_Base_Poison_Whirl_8: 81834417
-      TwinDaggerAttack_Base_Poison_Whirl_9: 184784936
-      TwinDaggerAttack_Base_Poison_Whirl_10: 116433494
       TwinDaggerAttack_Base_Poison_Finish_0: 265556815
       TwinDaggerAttack_Base_Poison_Finish_1: 62457636
       TwinDaggerAttack_Base_Poison_Finish_2: 86760459

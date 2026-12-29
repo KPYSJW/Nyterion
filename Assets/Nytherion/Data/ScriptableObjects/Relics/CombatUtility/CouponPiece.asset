@@ -14,32 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: CouponPiece
   koreanName: "\uCFE0\uD3F0 \uC870\uAC01"
-  description_KR: "[상점]\n• 상점 상품 가격 -15%"
-  description_EN: "[Shop]\n• Shop prices -15%"
+  englishName: 
+  description_KR: "[\uC0C1\uC810]\n\u2022 \uC0C1\uC810 \uC0C1\uD488 \uAC00\uACA9
+    -15%"
+  description_EN: "[Shop]\n\u2022 Shop prices -15%"
   Image: {fileID: 21300000, guid: dc47b380e6ad0df4087d6b086c7ee9b4, type: 3}
-  rarity: 3
+  rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
   influenceZones:
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
   - offset: {x: 0, y: 1}
-    type: 1
-    levelAmount: 2
-  - offset: {x: -1, y: 1}
-    type: 1
-    levelAmount: 1
-  - offset: {x: 1, y: 1}
-    type: 1
-    levelAmount: 1
-  - offset: {x: -2, y: 2}
     type: 2
     levelAmount: 1
-  - offset: {x: 2, y: 2}
+  - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: GoldHunterSeries
   synergySetBonusData: {fileID: 11400000, guid: 6c103d9f84564dbca326e8cbecbfb3ad, type: 2}
   unlockMilestoneID: 

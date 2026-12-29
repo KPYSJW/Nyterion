@@ -121,9 +121,9 @@ namespace Nytherion.Core.Managers
                         EquipmentData clone = Instantiate(equipmentAsset);
                         clones.Add(clone);
                         clone.instanceId = Guid.NewGuid().ToString();
-                        if (clone is WeaponData clonedWeapon && clonedWeapon.rarity < clonedWeapon.minimumRarity)
+                        if (clone is WeaponData clonedWeapon)
                         {
-                            clonedWeapon.ApplyRarityStats(clonedWeapon.minimumRarity);
+                            clonedWeapon.ApplyRarityStats(clonedWeapon.ClampRarity(clonedWeapon.rarity));
                         }
                     }
                     added = InventoryModel.TryAddEquipmentInstancesWithoutNotify(clones);
@@ -495,6 +495,10 @@ namespace Nytherion.Core.Managers
         {
             if (!IsInitialized || equipmentInstance == null) return false;
             if (equipmentInstance is WeaponData weapon && !weapon.IsRuntimeAvailable) return false;
+            if (equipmentInstance is WeaponData weaponData && !weaponData.HasAppliedRarityStats)
+            {
+                weaponData.ApplyRarityStats(weaponData.ClampRarity(weaponData.rarity));
+            }
             if (string.IsNullOrEmpty(equipmentInstance.instanceId))
             {
                 equipmentInstance.instanceId = System.Guid.NewGuid().ToString();

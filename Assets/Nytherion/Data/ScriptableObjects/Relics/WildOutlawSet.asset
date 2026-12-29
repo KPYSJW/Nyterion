@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
+  m_Name: WildOutlawSet
+  m_EditorClassIdentifier: 
+  setName_KR: "\uD669\uC57C\uC758 \uBB34\uBC95\uC790"
+  setName_EN: Wild Outlaw
+  statusIcon: {fileID: 21300000, guid: f61b1b8aba2859549a5fd0a5691f2173, type: 3}
+  badgeBackgroundColor: {r: 0.3, g: 0.13, b: 0.25, a: 0.96}
+  badgeTextColor: {r: 0.98, g: 0.96, b: 0.99, a: 1}
+  description_KR: "\uBB34\uBC95\uC790\uC758 \uC7AC\uC7A5\uC804\uACFC \uD0C4\uCC3D
+    \uC6B4\uC6A9\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Enhances Outlaw's reloading and magazine combat.
+  synergySeriesId: WildOutlawSeries
+  bonusModules:
+  - description_KR: "\uBB34\uBC95\uC790 \uC7AC\uC7A5\uC804 \uC2DC\uAC04 -20%"
+    description_EN: Outlaw reload time -20%
+    condition:
+      rid: 3880258564197711893
+    effects:
+    - rid: 3880258564197711894
+  - description_KR: "\uBB34\uBC95\uC790 \uC7AC\uC7A5\uC804 \uC2DC\uAC04 -20%, \uC7AC\uC7A5\uC804
+      \uC644\uB8CC \uC2DC 3\uCD08\uAC04 \uACF5\uACA9 \uC18D\uB3C4 +20%"
+    description_EN: Outlaw reload time -20%, +20% attack speed for 3s on reload completion
+    condition:
+      rid: 3880258564197711895
+    effects:
+    - rid: 3880258564197711896
+  - description_KR: "\uBB34\uBC95\uC790 \uC7AC\uC7A5\uC804 \uC2DC\uAC04 -20%, \uC7AC\uC7A5\uC804
+      \uC644\uB8CC \uC2DC 3\uCD08\uAC04 \uACF5\uACA9 \uC18D\uB3C4 +20%, \uB9C8\uC9C0\uB9C9
+      \uD0C4 \uD655\uC815 \uCE58\uBA85\uD0C0 \uBC0F \uD53C\uD574 +100%"
+    description_EN: Outlaw reload time -20%, +20% attack speed for 3s on reload completion,
+      last round guaranteed crit and +100% damage
+    condition:
+      rid: 3880258564197711897
+    effects:
+    - rid: 3880258564197711898
+  linkedTranscendenceEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3880258564197711893
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: WildOutlawSeries
+        measure: 1
+        requiredChainLength: 2
+    - rid: 3880258564197711894
+      type: {class: WildOutlawSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        reloadDurationReductionRatio: 0.2
+        reloadAttackSpeedBonus: 0
+        reloadAttackSpeedDuration: 0
+        lastShotGuaranteedCrit: 0
+        lastShotDamageBonus: 0
+    - rid: 3880258564197711895
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: WildOutlawSeries
+        measure: 1
+        requiredChainLength: 4
+    - rid: 3880258564197711896
+      type: {class: WildOutlawSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        reloadDurationReductionRatio: 0.2
+        reloadAttackSpeedBonus: 0.2
+        reloadAttackSpeedDuration: 3
+        lastShotGuaranteedCrit: 0
+        lastShotDamageBonus: 0
+    - rid: 3880258564197711897
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: WildOutlawSeries
+        measure: 1
+        requiredChainLength: 6
+    - rid: 3880258564197711898
+      type: {class: WildOutlawSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        reloadDurationReductionRatio: 0.2
+        reloadAttackSpeedBonus: 0.2
+        reloadAttackSpeedDuration: 3
+        lastShotGuaranteedCrit: 1
+        lastShotDamageBonus: 1

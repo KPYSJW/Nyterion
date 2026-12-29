@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_0
       rect:
         serializedVersion: 2
-        x: 254
-        y: 113
-        width: 124
-        height: 113
+        x: 1
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.500000, y: 0.433628}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 110
-        width: 124
-        height: 116
+        x: 46
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.508065, y: 0.431034}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_2
       rect:
         serializedVersion: 2
-        x: 253
-        y: 348
-        width: 126
-        height: 119
+        x: 91
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.507937, y: 0.436975}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_3
       rect:
         serializedVersion: 2
-        x: 380
-        y: 349
-        width: 114
-        height: 118
+        x: 136
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.447368, y: 0.449153}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 346
-        width: 119
-        height: 121
+        x: 181
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.462185, y: 0.446281}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_5
       rect:
         serializedVersion: 2
-        x: 247
-        y: 472
-        width: 125
-        height: 123
+        x: 226
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.472000, y: 0.455285}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 596
-        width: 127
-        height: 127
+        x: 271
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.480315, y: 0.464567}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Ice_7
       rect:
         serializedVersion: 2
-        x: 360
-        y: 730
-        width: 129
-        height: 129
+        x: 316
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.480620, y: 0.472868}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,342 +260,6 @@ TextureImporter:
       bones: []
       spriteID: c32e147b876493050800000000000000
       internalID: 103361493
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_8
-      rect:
-        serializedVersion: 2
-        x: 121
-        y: 346
-        width: 131
-        height: 121
-      alignment: 9
-      pivot: {x: 0.488550, y: 0.520661}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5826a03be2a889750800000000000000
-      internalID: 267910221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_9
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 472
-        width: 132
-        height: 123
-      alignment: 9
-      pivot: {x: 0.484848, y: 0.504065}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f6438719afe34650800000000000000
-      internalID: 223225336
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_10
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 596
-        width: 114
-        height: 127
-      alignment: 9
-      pivot: {x: 0.508772, y: 0.496063}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 095864b0ec1a28e20800000000000000
-      internalID: 218873424
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_11
-      rect:
-        serializedVersion: 2
-        x: 244
-        y: 596
-        width: 116
-        height: 127
-      alignment: 9
-      pivot: {x: 0.517241, y: 0.496063}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e44c703e5c4307a0800000000000000
-      internalID: 75203073
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_12
-      rect:
-        serializedVersion: 2
-        x: 120
-        y: 728
-        width: 119
-        height: 131
-      alignment: 9
-      pivot: {x: 0.521008, y: 0.496183}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d0ee0556a1f9b010800000000000000
-      internalID: 138256552
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_13
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 724
-        width: 118
-        height: 135
-      alignment: 9
-      pivot: {x: 0.542373, y: 0.496296}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9689919e96ea0ea80800000000000000
-      internalID: 208445063
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_14
-      rect:
-        serializedVersion: 2
-        x: 361
-        y: 596
-        width: 120
-        height: 127
-      alignment: 9
-      pivot: {x: 0.541667, y: 0.519685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 56b97ee06b00595d0800000000000000
-      internalID: 50806567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_15
-      rect:
-        serializedVersion: 2
-        x: 240
-        y: 728
-        width: 119
-        height: 131
-      alignment: 9
-      pivot: {x: 0.537815, y: 0.519084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5b9bb2cd2bc03c80800000000000000
-      internalID: 168062008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_16
-      rect:
-        serializedVersion: 2
-        x: 124
-        y: 471
-        width: 122
-        height: 124
-      alignment: 9
-      pivot: {x: 0.549180, y: 0.556452}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb28e5075cdefea90800000000000000
-      internalID: 117268771
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_17
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 468
-        width: 122
-        height: 127
-      alignment: 9
-      pivot: {x: 0.557377, y: 0.551181}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87818db1a6a3928d0800000000000000
-      internalID: 177343822
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_18
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 227
-        width: 123
-        height: 118
-      alignment: 9
-      pivot: {x: 0.552846, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc9c406cc91e2b260800000000000000
-      internalID: 30594394
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_19
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 111
-        width: 127
-        height: 115
-      alignment: 9
-      pivot: {x: 0.551181, y: 0.495652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d280da716f6e5e690800000000000000
-      internalID: 70787379
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_20
-      rect:
-        serializedVersion: 2
-        x: 257
-        y: 228
-        width: 130
-        height: 117
-      alignment: 9
-      pivot: {x: 0.546154, y: 0.495726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a0f0e258db31e79b0800000000000000
-      internalID: 218607826
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_21
-      rect:
-        serializedVersion: 2
-        x: 125
-        y: 227
-        width: 131
-        height: 118
-      alignment: 9
-      pivot: {x: 0.541985, y: 0.491525}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 356f3ae258107fef0800000000000000
-      internalID: 184496390
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_22
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 1
-        width: 122
-        height: 108
-      alignment: 9
-      pivot: {x: 0.500000, y: 0.444444}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95054dcd4e23be8f0800000000000000
-      internalID: 173704500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Ice_23
-      rect:
-        serializedVersion: 2
-        x: 379
-        y: 116
-        width: 123
-        height: 110
-      alignment: 9
-      pivot: {x: 0.495935, y: 0.436364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb901603cceae9b40800000000000000
-      internalID: 237207589
       vertices: []
       indices: 
       edges: []
@@ -619,22 +283,6 @@ TextureImporter:
       BattleStaffConstantSpin_Base_Ice_5: 171779723
       BattleStaffConstantSpin_Base_Ice_6: 74731116
       BattleStaffConstantSpin_Base_Ice_7: 103361493
-      BattleStaffConstantSpin_Base_Ice_8: 267910221
-      BattleStaffConstantSpin_Base_Ice_9: 223225336
-      BattleStaffConstantSpin_Base_Ice_10: 218873424
-      BattleStaffConstantSpin_Base_Ice_11: 75203073
-      BattleStaffConstantSpin_Base_Ice_12: 138256552
-      BattleStaffConstantSpin_Base_Ice_13: 208445063
-      BattleStaffConstantSpin_Base_Ice_14: 50806567
-      BattleStaffConstantSpin_Base_Ice_15: 168062008
-      BattleStaffConstantSpin_Base_Ice_16: 117268771
-      BattleStaffConstantSpin_Base_Ice_17: 177343822
-      BattleStaffConstantSpin_Base_Ice_18: 30594394
-      BattleStaffConstantSpin_Base_Ice_19: 70787379
-      BattleStaffConstantSpin_Base_Ice_20: 218607826
-      BattleStaffConstantSpin_Base_Ice_21: 184496390
-      BattleStaffConstantSpin_Base_Ice_22: 173704500
-      BattleStaffConstantSpin_Base_Ice_23: 237207589
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

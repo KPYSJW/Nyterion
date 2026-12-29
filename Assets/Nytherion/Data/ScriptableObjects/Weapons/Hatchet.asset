@@ -16,13 +16,18 @@ MonoBehaviour:
   itemName_KR: "\uC190\uB3C4\uB07C"
   itemName_EN: Hatchet
   icon: {fileID: 21300000, guid: 58734dfde5fa69519c977702bc00a734, type: 3}
-  description_KR: "\uC9E7\uACE0 \uBE60\uB974\uAC8C \uB450 \uBC88 \uCC0D\uC740 \uB4A4 \uD06C\uAC8C \uB0B4\uB824 \uD328\uB294 \uC190\uB3C4\uB07C\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uD55C \uBC14\uD034 \uB3CC\uBA70 \uBCB1\uB2C8\uB2E4."
-  description_EN: Two quick chops into a heavy split. Attack while dashing for a spinning cut.
+  description_KR: "\uC9E7\uACE0 \uBE60\uB974\uAC8C \uB450 \uBC88 \uCC0D\uC740 \uB4A4
+    \uD06C\uAC8C \uB0B4\uB824 \uD328\uB294 \uC190\uB3C4\uB07C\uC785\uB2C8\uB2E4.
+    \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uD55C \uBC14\uD034 \uB3CC\uBA70
+    \uBCB1\uB2C8\uB2E4."
+  description_EN: Two quick chops into a heavy split. Attack while dashing for a
+    spinning cut.
   isStackable: 0
   maxStack: 1
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
+  _rarity: 0
   traits: 
   statModifiers: []
   useDiagonalIcon: 1
@@ -34,7 +39,11 @@ MonoBehaviour:
   range: 2.5
   cooldown: 0.4
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 4aeab59ab1ceebff28dca9c4ac11ff34, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 4aeab59ab1ceebff28dca9c4ac11ff34, type: 3}
@@ -58,17 +67,24 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
   chargedFireEffectPrefab: {fileID: 0}
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: d0c15752355ed8fd694b961da9d31edc, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.4
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 0}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 20
   projectileRotationOffset: 0
@@ -99,3 +115,15 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 2168838839421096293, guid: 15172eb0c28c658d654ec7eb67e3fad5, type: 3}
   weaponPrefab: {fileID: 86682279806325827, guid: 0354ab8be01ce1e7adc08f4236b878e2, type: 3}
   isArchivable: 0
+  rarityCooldownMultipliers:
+  - 1.2032
+  - 1.0909
+  - 0.9978
+  - 0.9193
+  - 0.8523
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

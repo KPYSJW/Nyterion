@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: fb20f5937214c1a0240115743040c5ad
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b36a38aa0a8a230800000000000000
+      internalID: 87443852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 53
+        width: 58
+        height: 35
+      alignment: 9
+      pivot: {x: 0.431034, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee2ef4745c80b7540800000000000000
+      internalID: 29653033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 215
+        width: 45
+        height: 111
+      alignment: 9
+      pivot: {x: 0.844444, y: 0.054054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70934d42fd1499320800000000000000
+      internalID: 246887675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 146
+        width: 113
+        height: 60
+      alignment: 9
+      pivot: {x: 0.929204, y: 0.100000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceceafbb58301fba0800000000000000
+      internalID: 85457677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 58
+        width: 103
+        height: 30
+      alignment: 9
+      pivot: {x: 0.067961, y: 0.766667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15e3f0ec0b2ec34a0800000000000000
+      internalID: 67970244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 228
+        width: 69
+        height: 98
+      alignment: 9
+      pivot: {x: 0.086957, y: 0.918367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d713a88b228dba80800000000000000
+      internalID: 31651626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 210
+        width: 48
+        height: 116
+      alignment: 9
+      pivot: {x: 0.083333, y: 0.931034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae076ddd0d5cf5b0800000000000000
+      internalID: 226993726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 208
+        width: 36
+        height: 118
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.940678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b3bf7d1a1366600800000000000000
+      internalID: 248249706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Swing_8
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 247
+        width: 99
+        height: 79
+      alignment: 9
+      pivot: {x: 0.919192, y: 0.924051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f11d5ac11ede58d0800000000000000
+      internalID: 141639732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 154
+        width: 116
+        height: 52
+      alignment: 9
+      pivot: {x: 0.931034, y: 0.903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dbdc586896290050800000000000000
+      internalID: 87753570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 17
+        width: 103
+        height: 29
+      alignment: 9
+      pivot: {x: 0.067961, y: 0.241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 034c29d14e2c0ac30800000000000000
+      internalID: 242035532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 228
+        width: 69
+        height: 98
+      alignment: 9
+      pivot: {x: 0.086957, y: 0.081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6ab4f7521eb9aeb0800000000000000
+      internalID: 29349712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 208
+        width: 43
+        height: 118
+      alignment: 9
+      pivot: {x: 0.093023, y: 0.067797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f25410e91fbba690800000000000000
+      internalID: 238810251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 219
+        width: 48
+        height: 107
+      alignment: 9
+      pivot: {x: 0.875000, y: 0.065421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89e8e50936a9669e0800000000000000
+      internalID: 106466485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 96
+        width: 83
+        height: 42
+      alignment: 9
+      pivot: {x: 1.000000, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76445266a30c0bc30800000000000000
+      internalID: 235853487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 29
+        width: 74
+        height: 17
+      alignment: 9
+      pivot: {x: 1.054054, y: 0.235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cbd009ba459bf9b0800000000000000
+      internalID: 252030030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 32
+        width: 146
+        height: 14
+      alignment: 9
+      pivot: {x: -0.027397, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48911bbb21ede2250800000000000000
+      internalID: 65152609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 6
+        width: 147
+        height: 9
+      alignment: 9
+      pivot: {x: -0.027211, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f0cda4c583730d0800000000000000
+      internalID: 203918776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 155
+        height: 11
+      alignment: 9
+      pivot: {x: -0.025806, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68bc3778060a67c70800000000000000
+      internalID: 180032127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 24
+        width: 149
+        height: 22
+      alignment: 9
+      pivot: {x: -0.020134, y: 0.318182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bd505e435c16470800000000000000
+      internalID: 140542419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 90
+        width: 131
+        height: 48
+      alignment: 9
+      pivot: {x: 0.022901, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c1f22f92a5259990800000000000000
+      internalID: 9160310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 241
+        width: 64
+        height: 85
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.094118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5f59108d36158330800000000000000
+      internalID: 30516087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 152
+        width: 96
+        height: 54
+      alignment: 9
+      pivot: {x: 0.916667, y: 0.092593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c40e1a7a164195e0800000000000000
+      internalID: 144356247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 23
+        width: 126
+        height: 23
+      alignment: 9
+      pivot: {x: 0.936508, y: 0.173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6820f2d63aa0f1830800000000000000
+      internalID: 226964210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 27
+        width: 114
+        height: 19
+      alignment: 9
+      pivot: {x: 0.070175, y: 0.736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0f4f74cba4d71b0800000000000000
+      internalID: 116369683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 146
+        width: 75
+        height: 60
+      alignment: 9
+      pivot: {x: 0.093333, y: 0.900000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6ea0a12d73cae6f0800000000000000
+      internalID: 73450116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 249
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aab24cde5fda2bb0800000000000000
+      internalID: 36196876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 254
+        width: 44
+        height: 72
+      alignment: 9
+      pivot: {x: 0.840909, y: 0.916667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437abb891a85faeb0800000000000000
+      internalID: 259621024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 90
+        width: 110
+        height: 48
+      alignment: 9
+      pivot: {x: 0.927273, y: 0.895833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecf0e38b210543a0800000000000000
+      internalID: 15635120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 56
+        width: 125
+        height: 32
+      alignment: 9
+      pivot: {x: 0.936000, y: 0.875000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b8ef62f055cd5930800000000000000
+      internalID: 110245620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 27
+        width: 113
+        height: 19
+      alignment: 9
+      pivot: {x: 0.070796, y: 0.263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a33d0967f18d641f0800000000000000
+      internalID: 179992191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 147
+        width: 74
+        height: 59
+      alignment: 9
+      pivot: {x: 0.094595, y: 0.101695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a15a220b4a6e5eb70800000000000000
+      internalID: 34126873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 257
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.102941, y: 0.101449}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c2e06da546e1850800000000000000
+      internalID: 239324427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 253
+        width: 52
+        height: 73
+      alignment: 9
+      pivot: {x: 0.115385, y: 0.095890}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99385ebc738294a60800000000000000
+      internalID: 95262738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 250
+        width: 51
+        height: 76
+      alignment: 9
+      pivot: {x: 0.117647, y: 0.105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39632dba800a28bb0800000000000000
+      internalID: 232022922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 145
+        width: 96
+        height: 61
+      alignment: 9
+      pivot: {x: 0.062500, y: 0.131148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ff41de5ede2b0d60800000000000000
+      internalID: 64234339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 51
+        width: 101
+        height: 37
+      alignment: 9
+      pivot: {x: 0.059406, y: 0.297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c1e07b58ce79b20800000000000000
+      internalID: 158031931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 141
+        width: 54
+        height: 65
+      alignment: 9
+      pivot: {x: 0.129630, y: 0.707692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fdad23dcd078790800000000000000
+      internalID: 157880878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_9
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 93
+        width: 53
+        height: 45
+      alignment: 9
+      pivot: {x: 0.377358, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43dd3d1ecb121ca30800000000000000
+      internalID: 27092285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_10
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 90
+        width: 47
+        height: 48
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.395833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9439c5ddfee2cdcb0800000000000000
+      internalID: 244168683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_11
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 21
+        width: 58
+        height: 25
+      alignment: 9
+      pivot: {x: 0.137931, y: 0.720000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e915816bcae3f6df0800000000000000
+      internalID: 98898879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_12
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 97
+        width: 49
+        height: 41
+      alignment: 9
+      pivot: {x: 0.163265, y: 0.853659}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b31881e016b22a110800000000000000
+      internalID: 156277070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashBack_13
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24c8ad3256785bae0800000000000000
+      internalID: 59823260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_0
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 142
+        width: 109
+        height: 64
+      alignment: 9
+      pivot: {x: 0.935780, y: 0.906250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a26349181e0e27b0800000000000000
+      internalID: 87236029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_1
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 94
+        width: 100
+        height: 44
+      alignment: 9
+      pivot: {x: 0.950000, y: 0.818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c14d14a4148ade710800000000000000
+      internalID: 128114731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 140
+        width: 43
+        height: 66
+      alignment: 9
+      pivot: {x: 0.860465, y: 0.530303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9108f78e2d3935470800000000000000
+      internalID: 162826695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 49
+        width: 52
+        height: 39
+      alignment: 9
+      pivot: {x: 0.288462, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55c5d4d688c5f7f80800000000000000
+      internalID: 228433595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_4
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 57
+        width: 54
+        height: 31
+      alignment: 9
+      pivot: {x: 0.148148, y: 0.870968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39a291252d3fc8000800000000000000
+      internalID: 16368144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_SwingRewind_5
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e561db55b3b8fe70800000000000000
+      internalID: 171739500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_0
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 253
+        width: 62
+        height: 73
+      alignment: 9
+      pivot: {x: 0.967742, y: 0.082192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fff9cf24ee4f5cd20800000000000000
+      internalID: 7620881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_1
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 259
+        width: 55
+        height: 67
+      alignment: 9
+      pivot: {x: 0.309091, y: 0.119403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f62696735cc2350800000000000000
+      internalID: 193700284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_2
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 154
+        width: 42
+        height: 52
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4a9ae6662c19380800000000000000
+      internalID: 217714956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_3
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 157
+        width: 37
+        height: 49
+      alignment: 9
+      pivot: {x: 0.270270, y: 0.306122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb2ffec9c7af23790800000000000000
+      internalID: 60464765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_4
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 20
+        width: 59
+        height: 26
+      alignment: 9
+      pivot: {x: 0.152542, y: 0.692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48c7b27e25343c960800000000000000
+      internalID: 123319671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ReturnRewind_5
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1907e9c219b1d66b0800000000000000
+      internalID: 214075494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_0
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 55
+        width: 128
+        height: 33
+      alignment: 9
+      pivot: {x: 0.023438, y: 0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6386bc501c7da0070800000000000000
+      internalID: 188962717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_1
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 237
+        width: 65
+        height: 89
+      alignment: 9
+      pivot: {x: 0.076923, y: 0.842697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd98eae12a2a5a40800000000000000
+      internalID: 69874670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 48
+        width: 68
+        height: 40
+      alignment: 9
+      pivot: {x: 0.441176, y: 0.800000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e034b69c7e4920f00800000000000000
+      internalID: 46310950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_3
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 150
+        width: 38
+        height: 56
+      alignment: 9
+      pivot: {x: 0.184211, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 835bf41d7b4f463b0800000000000000
+      internalID: 252565271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_4
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 20
+        width: 60
+        height: 26
+      alignment: 9
+      pivot: {x: 0.116667, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f80fddc3dd5c21c0800000000000000
+      internalID: 96720505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_ThrustRewind_5
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ae1ef82a551fe10800000000000000
+      internalID: 230638871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_0
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 96
+        width: 120
+        height: 42
+      alignment: 9
+      pivot: {x: 0.933333, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 412671c24f83a5aa0800000000000000
+      internalID: 257964901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_1
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 51
+        width: 109
+        height: 37
+      alignment: 9
+      pivot: {x: 0.944954, y: 0.783784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05803f05ea768ee50800000000000000
+      internalID: 197210755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_2
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 152
+        width: 45
+        height: 54
+      alignment: 9
+      pivot: {x: 0.888889, y: 0.574074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ad6f6e3f7b10fd40800000000000000
+      internalID: 101763170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_3
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 52
+        width: 54
+        height: 36
+      alignment: 9
+      pivot: {x: 0.314815, y: 0.805556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f95d31ff002d3890800000000000000
+      internalID: 198659978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_4
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 56
+        width: 54
+        height: 32
+      alignment: 9
+      pivot: {x: 0.148148, y: 0.843750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e045ab8dfb4765dc0800000000000000
+      internalID: 192671302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Epic_LashRewind_5
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 95
+        width: 47
+        height: 43
+      alignment: 9
+      pivot: {x: 0.170213, y: 0.860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7780e1069c91fad10800000000000000
+      internalID: 265718384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipBody_Epic_Swing_0: 87443852
+      WhipBody_Epic_Swing_1: 29653033
+      WhipBody_Epic_Swing_2: 246887675
+      WhipBody_Epic_Swing_3: 85457677
+      WhipBody_Epic_Swing_4: 67970244
+      WhipBody_Epic_Swing_5: 31651626
+      WhipBody_Epic_Swing_6: 226993726
+      WhipBody_Epic_Swing_7: 248249706
+      WhipBody_Epic_Swing_8: 141639732
+      WhipBody_Epic_Return_0: 87753570
+      WhipBody_Epic_Return_1: 242035532
+      WhipBody_Epic_Return_2: 29349712
+      WhipBody_Epic_Return_3: 238810251
+      WhipBody_Epic_Return_4: 106466485
+      WhipBody_Epic_Return_5: 235853487
+      WhipBody_Epic_Thrust_0: 252030030
+      WhipBody_Epic_Thrust_1: 65152609
+      WhipBody_Epic_Thrust_2: 203918776
+      WhipBody_Epic_Thrust_3: 180032127
+      WhipBody_Epic_Thrust_4: 140542419
+      WhipBody_Epic_Thrust_5: 9160310
+      WhipBody_Epic_Lash_0: 30516087
+      WhipBody_Epic_Lash_1: 144356247
+      WhipBody_Epic_Lash_2: 226964210
+      WhipBody_Epic_Lash_3: 116369683
+      WhipBody_Epic_Lash_4: 73450116
+      WhipBody_Epic_Lash_5: 36196876
+      WhipBody_Epic_Lash_6: 259621024
+      WhipBody_Epic_Lash_7: 15635120
+      WhipBody_Epic_LashBack_0: 110245620
+      WhipBody_Epic_LashBack_1: 179992191
+      WhipBody_Epic_LashBack_2: 34126873
+      WhipBody_Epic_LashBack_3: 239324427
+      WhipBody_Epic_LashBack_4: 95262738
+      WhipBody_Epic_LashBack_5: 232022922
+      WhipBody_Epic_LashBack_6: 64234339
+      WhipBody_Epic_LashBack_7: 158031931
+      WhipBody_Epic_LashBack_8: 157880878
+      WhipBody_Epic_LashBack_9: 27092285
+      WhipBody_Epic_LashBack_10: 244168683
+      WhipBody_Epic_LashBack_11: 98898879
+      WhipBody_Epic_LashBack_12: 156277070
+      WhipBody_Epic_LashBack_13: 59823260
+      WhipBody_Epic_SwingRewind_0: 87236029
+      WhipBody_Epic_SwingRewind_1: 128114731
+      WhipBody_Epic_SwingRewind_2: 162826695
+      WhipBody_Epic_SwingRewind_3: 228433595
+      WhipBody_Epic_SwingRewind_4: 16368144
+      WhipBody_Epic_SwingRewind_5: 171739500
+      WhipBody_Epic_ReturnRewind_0: 7620881
+      WhipBody_Epic_ReturnRewind_1: 193700284
+      WhipBody_Epic_ReturnRewind_2: 217714956
+      WhipBody_Epic_ReturnRewind_3: 60464765
+      WhipBody_Epic_ReturnRewind_4: 123319671
+      WhipBody_Epic_ReturnRewind_5: 214075494
+      WhipBody_Epic_ThrustRewind_0: 188962717
+      WhipBody_Epic_ThrustRewind_1: 69874670
+      WhipBody_Epic_ThrustRewind_2: 46310950
+      WhipBody_Epic_ThrustRewind_3: 252565271
+      WhipBody_Epic_ThrustRewind_4: 96720505
+      WhipBody_Epic_ThrustRewind_5: 230638871
+      WhipBody_Epic_LashRewind_0: 257964901
+      WhipBody_Epic_LashRewind_1: 197210755
+      WhipBody_Epic_LashRewind_2: 101763170
+      WhipBody_Epic_LashRewind_3: 198659978
+      WhipBody_Epic_LashRewind_4: 192671302
+      WhipBody_Epic_LashRewind_5: 265718384
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

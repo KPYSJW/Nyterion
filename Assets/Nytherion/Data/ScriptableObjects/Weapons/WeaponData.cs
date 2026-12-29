@@ -205,12 +205,25 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Tooltip("이 무기의 투사체가 랜덤 아카이브 무기의 풀에 포함될지 여부")]
         public bool isArchivable = true;
 
+        [Tooltip("무기별 등급 공격 간격 배율(Common~Legendary 5개). 5개가 모두 0보다 클 때만 적용하며, 비어 있으면 공용 등급 간격 배율을 사용합니다.")]
+        public float[] rarityCooldownMultipliers;
+
         [System.NonSerialized] private float originalDamage;
         [System.NonSerialized] private float originalCooldown;
         [System.NonSerialized] private int originalBaseValue;
         [System.NonSerialized] private Sprite originalWeaponSprite;
         [System.NonSerialized] private Sprite originalIcon;
         [System.NonSerialized] private bool isStatsCached = false;
+
+        // 등급이 이미 적용된 런타임 인스턴스를 Instantiate로 복제해도 원본 수치를 유지합니다.
+        [SerializeField, HideInInspector] private bool hasAppliedRarityStats;
+        [SerializeField, HideInInspector] private float appliedOriginalDamage;
+        [SerializeField, HideInInspector] private float appliedOriginalCooldown;
+        [SerializeField, HideInInspector] private int appliedOriginalBaseValue;
+        [SerializeField, HideInInspector] private Sprite appliedOriginalWeaponSprite;
+        [SerializeField, HideInInspector] private Sprite appliedOriginalIcon;
+
+        public bool HasAppliedRarityStats => hasAppliedRarityStats;
 
         protected override void OnEnable()
         {
@@ -221,12 +234,83 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         private void CacheOriginalStats()
         {
             if (isStatsCached) return;
-            originalDamage = damage;
-            originalCooldown = cooldown;
-            originalBaseValue = baseValue;
-            originalWeaponSprite = weaponSprite;
-            originalIcon = icon;
+            if (hasAppliedRarityStats)
+            {
+                originalDamage = appliedOriginalDamage;
+                originalCooldown = appliedOriginalCooldown;
+                originalBaseValue = appliedOriginalBaseValue;
+                originalWeaponSprite = appliedOriginalWeaponSprite;
+                originalIcon = appliedOriginalIcon;
+            }
+            else
+            {
+                originalDamage = damage;
+                originalCooldown = cooldown;
+                originalBaseValue = baseValue;
+                originalWeaponSprite = weaponSprite;
+                originalIcon = icon;
+            }
             isStatsCached = true;
+        }
+
+        /// <summary>등급별 공용 피해 배율을 반환합니다.</summary>
+        public static float GetDamageMultiplier(Rarity targetRarity)
+        {
+            switch (targetRarity)
+            {
+                case Rarity.Uncommon: return 1.2f;
+                case Rarity.Rare: return 1.5f;
+                case Rarity.Epic: return 1.95f;
+                case Rarity.Legendary: return 2.5f;
+                default: return 1.0f;
+            }
+        }
+
+        /// <summary>등급별 공용 공격 간격 배율을 반환합니다.</summary>
+        public static float GetCooldownMultiplier(Rarity targetRarity)
+        {
+            switch (targetRarity)
+            {
+                case Rarity.Uncommon: return 1.10f;
+                case Rarity.Rare: return 1.07f;
+                case Rarity.Epic: return 1.02f;
+                case Rarity.Legendary: return 0.98f;
+                default: return 1.15f;
+            }
+        }
+
+        /// <summary>무기별 등급 공격 간격 배율 5개가 모두 0보다 크게 지정돼 있는지 반환합니다.</summary>
+        public bool HasCustomRarityCooldownMultipliers()
+        {
+            if (rarityCooldownMultipliers == null || rarityCooldownMultipliers.Length != 5)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < 5; i++)
+            {
+                if (rarityCooldownMultipliers[i] <= 0f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>이 무기에 적용할 등급별 공격 간격 배율을 반환합니다. 개별 배율이 유효하면 우선 사용하고, 아니면 공용 배율을 사용합니다.</summary>
+        public float ResolveCooldownMultiplier(Rarity targetRarity)
+        {
+            if (HasCustomRarityCooldownMultipliers())
+            {
+                int index = (int)targetRarity;
+                if (index >= 0 && index < rarityCooldownMultipliers.Length)
+                {
+                    return rarityCooldownMultipliers[index];
+                }
+            }
+
+            return GetCooldownMultiplier(targetRarity);
         }
 
         public bool TryGetTierVisual(Rarity targetRarity, out WeaponTierVisual visual)
@@ -291,8 +375,18 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             base.ApplyRarityStats(targetRarity);
             CacheOriginalStats();
 
-            float damageMultiplier = 1f;
-            float cooldownMultiplier = 1f;
+            if (!hasAppliedRarityStats)
+            {
+                appliedOriginalDamage = originalDamage;
+                appliedOriginalCooldown = originalCooldown;
+                appliedOriginalBaseValue = originalBaseValue;
+                appliedOriginalWeaponSprite = originalWeaponSprite;
+                appliedOriginalIcon = originalIcon;
+                hasAppliedRarityStats = true;
+            }
+
+            float damageMultiplier = GetDamageMultiplier(targetRarity);
+            float cooldownMultiplier = ResolveCooldownMultiplier(targetRarity);
 
             int minPrice = 140;
             int maxPrice = 160;
@@ -300,32 +394,22 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             switch (targetRarity)
             {
                 case Rarity.Common:
-                    damageMultiplier = 1.0f;
-                    cooldownMultiplier = 1.0f;
                     minPrice = 140;
                     maxPrice = 160;
                     break;
                 case Rarity.Uncommon:
-                    damageMultiplier = 1.2f;
-                    cooldownMultiplier = 0.92f;
                     minPrice = 260;
                     maxPrice = 300;
                     break;
                 case Rarity.Rare:
-                    damageMultiplier = 1.5f;
-                    cooldownMultiplier = 0.85f;
                     minPrice = 480;
                     maxPrice = 560;
                     break;
                 case Rarity.Epic:
-                    damageMultiplier = 1.95f;
-                    cooldownMultiplier = 0.78f;
                     minPrice = 900;
                     maxPrice = 1050;
                     break;
                 case Rarity.Legendary:
-                    damageMultiplier = 2.5f;
-                    cooldownMultiplier = 0.70f;
                     minPrice = 1600;
                     maxPrice = 1850;
                     break;

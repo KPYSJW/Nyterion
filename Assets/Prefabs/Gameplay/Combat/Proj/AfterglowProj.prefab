@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4989565250847269483}
   - component: {fileID: 3562371343273806626}
   - component: {fileID: -1892721244787872312}
+  - component: {fileID: 1646272389635862103}
   m_Layer: 0
   m_Name: AfterglowProj
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -213996661, guid: 6c64f42261de01f4c9abb16800b49558, type: 3}
+  m_Sprite: {fileID: 345089628, guid: 47765e477a9b19e488124f829249eb96, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -151,8 +152,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5078125, y: 0.4875}
+    oldSize: {x: 2, y: 1.25}
     newSize: {x: 0.5, y: 0.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -179,6 +180,7 @@ MonoBehaviour:
   traits: 
   hitEffectPrefab: {fileID: 8931144520979107329, guid: c5d247e72f571b04d8dc22e29a94d90c, type: 3}
   playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 0
   isChainDamage: 0
   poolTag: Player_SlowMultiHit
 --- !u!114 &3562371343273806626
@@ -207,7 +209,7 @@ Animator:
   m_GameObject: {fileID: 3514501862146727550}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f6df190b9989bde4493125057ee3efcd, type: 2}
+  m_Controller: {fileID: 9100000, guid: f895b90637c172343b5ad4e9d91328a8, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -218,3 +220,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1646272389635862103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514501862146727550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

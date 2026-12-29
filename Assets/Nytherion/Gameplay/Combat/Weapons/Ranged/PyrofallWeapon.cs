@@ -114,7 +114,8 @@ namespace Nytherion.GamePlay.Combat
                     Mathf.Max(0.1f, weaponData.projectileSpeed),
                     weaponData.projectilePrefab.name,
                     weaponData.hitEffectPrefab,
-                    this);
+                    this,
+                    ActiveFullChargeAttackId);
             }
         }
 

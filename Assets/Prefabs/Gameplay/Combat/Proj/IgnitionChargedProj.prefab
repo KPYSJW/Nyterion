@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3163372041018133781}
   - component: {fileID: 6048687731820860793}
   - component: {fileID: 7279404858060246609}
+  - component: {fileID: 5154798497505543974}
   m_Layer: 0
   m_Name: IgnitionChargedProj
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300701, guid: 78b8ab688ab94cb6895ba6cfc9628aae, type: 3}
+  m_Sprite: {fileID: -168853027, guid: e93002727f041a04d942277de74e03b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,7 +100,7 @@ Animator:
   m_GameObject: {fileID: 5436712931287769894}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d33dcba1504f44ea8f9c553dcef862c1, type: 2}
+  m_Controller: {fileID: 9100000, guid: af8be466e99a00546b665e43cfab932d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -172,8 +173,8 @@ BoxCollider2D:
   m_Offset: {x: 0.12, y: 0.02}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.84375, y: 0.4921875}
+    oldSize: {x: 4, y: 2.6666667}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -200,6 +201,7 @@ MonoBehaviour:
   traits: 03000000
   hitEffectPrefab: {fileID: 0}
   playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 1
   isChainDamage: 0
   poolTag: IgnitionChargedProj
 --- !u!114 &7279404858060246609
@@ -216,3 +218,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pierceEnemies: 0
   spriteRotationOffset: 0
+--- !u!114 &5154798497505543974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5436712931287769894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -119,8 +119,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
             visual.SetPropertyBlock(outlineProperties);
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             initialized = upgradeAttempted = upgraded = upgrading = false;
             ApplyOutline(false);
         }

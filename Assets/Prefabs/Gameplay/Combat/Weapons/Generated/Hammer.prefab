@@ -808,28 +808,46 @@ MonoBehaviour:
       angle: 0
       frames:
       - {fileID: 366816763, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
-      - {fileID: 366816764, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
+      - {fileID: 154007795, guid: 0eae586eccb7892d8bc30d419b51411d, type: 3}
+      - {fileID: 257544237, guid: 0eae586eccb7892d8bc30d419b51411d, type: 3}
+      epicFrames:
+      - {fileID: 289084084, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 221642169, guid: 7a4a0c6ba462e4f939e79e000007a9dd, type: 3}
+      - {fileID: 84049207, guid: 7a4a0c6ba462e4f939e79e000007a9dd, type: 3}
+      legendaryFrames:
+      - {fileID: 363663530, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 255067571, guid: 2273b39c1280aaa5c4863d86c156da1e, type: 3}
+      - {fileID: 207865964, guid: 2273b39c1280aaa5c4863d86c156da1e, type: 3}
+      ground: 0
+      groundCenter: 0
+      groundPull: 0
+    - tick: 22
+      offset: {x: 0, y: 0}
+      angle: 0
+      frames:
+      - {fileID: 33270958, guid: 0eae586eccb7892d8bc30d419b51411d, type: 3}
       - {fileID: 366816765, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
       - {fileID: 366816766, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
       - {fileID: 366816767, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
       - {fileID: 366816768, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
       - {fileID: 366816769, guid: fe74cf1df6708a03b728c0aea25ef04e, type: 3}
       epicFrames:
-      - {fileID: 289084084, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
-      - {fileID: 289084085, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
+      - {fileID: 175314487, guid: 7a4a0c6ba462e4f939e79e000007a9dd, type: 3}
       - {fileID: 289084086, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
       - {fileID: 289084087, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
       - {fileID: 289084088, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
       - {fileID: 289084089, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
       - {fileID: 289084090, guid: b4531aa16d03b8a7068430ce87ea6bb3, type: 3}
       legendaryFrames:
-      - {fileID: 363663530, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
-      - {fileID: 363663531, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      - {fileID: 206060904, guid: 2273b39c1280aaa5c4863d86c156da1e, type: 3}
       - {fileID: 363663532, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
       - {fileID: 363663533, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
       - {fileID: 363663534, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
       - {fileID: 363663535, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
       - {fileID: 363663536, guid: fb72fa0a92d8d4c3606ee61a70227542, type: 3}
+      ground: 1
+      groundCenter: 43
+      groundPull: 7
     hits:
     - tick: 21
       activeTicks: 2

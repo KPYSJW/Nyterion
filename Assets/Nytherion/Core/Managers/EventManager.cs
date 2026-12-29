@@ -21,6 +21,7 @@ namespace Nytherion.Core.Managers
         public bool IsDamageOverTime { get; }
         public IReadOnlyList<EquipmentTrait> AttackTraits { get; }
         public bool TargetWasChilled { get; }
+        public bool TargetWasCursed { get; }
 
         public PlayerDamageEventData(
             EnemyBase target,
@@ -29,7 +30,8 @@ namespace Nytherion.Core.Managers
             bool isChainDamage,
             bool isDamageOverTime = false,
             IReadOnlyList<EquipmentTrait> attackTraits = null,
-            bool targetWasChilled = false)
+            bool targetWasChilled = false,
+            bool targetWasCursed = false)
         {
             Target = target;
             DamageAmount = damageAmount;
@@ -38,6 +40,7 @@ namespace Nytherion.Core.Managers
             IsDamageOverTime = isDamageOverTime;
             AttackTraits = attackTraits;
             TargetWasChilled = targetWasChilled;
+            TargetWasCursed = targetWasCursed;
         }
 
         public bool HasAttackTrait(EquipmentTrait trait)
@@ -96,7 +99,8 @@ namespace Nytherion.Core.Managers
             bool isChainDamage,
             bool isDamageOverTime = false,
             IReadOnlyList<EquipmentTrait> attackTraits = null,
-            bool targetWasChilled = false)
+            bool targetWasChilled = false,
+            bool targetWasCursed = false)
         {
             OnEnemyDamagedByPlayerWithCrit?.Invoke(damageAmount, isCritical);
             OnEnemyDamagedByPlayerDetailed?.Invoke(new PlayerDamageEventData(
@@ -106,7 +110,8 @@ namespace Nytherion.Core.Managers
                 isChainDamage,
                 isDamageOverTime,
                 attackTraits,
-                targetWasChilled));
+                targetWasChilled,
+                targetWasCursed));
         }
         public void TriggerOpenInventoryForShop()
         {

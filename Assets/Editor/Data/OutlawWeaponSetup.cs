@@ -26,6 +26,7 @@ namespace Nytherion.Editor
     public static class OutlawWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Outlaw.asset";
+        public const string ElementVisualDataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/OutlawElementVisuals.asset";
         public const string WeaponPrefabPath = "Assets/Prefabs/Gameplay/Combat/Weapons/Generated/Outlaw.prefab";
         public const string ProjectilePrefabPath = "Assets/Prefabs/Gameplay/Combat/Proj/OutlawProj.prefab";
         public const string MuzzlePrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/OutlawMuzzle_Common.prefab";
@@ -81,6 +82,17 @@ namespace Nytherion.Editor
             (Rarity.Legendary, "Legendary", new Vector3(0.53125f, 0.078125f, 0f))
         };
 
+        private static readonly (EquipmentTrait trait, string suffix)[] ElementSpecs =
+        {
+            (EquipmentTrait.Fire, "Fire"),
+            (EquipmentTrait.Ice, "Ice"),
+            (EquipmentTrait.Lightning, "Lightning"),
+            (EquipmentTrait.Poison, "Poison"),
+            (EquipmentTrait.Curse, "Curse"),
+            (EquipmentTrait.Holy, "Holy"),
+            (EquipmentTrait.Demonic, "Demonic")
+        };
+
         static OutlawWeaponSetup() => EditorApplication.update += ProcessRequest;
 
         private static void ProcessRequest()
@@ -104,6 +116,10 @@ namespace Nytherion.Editor
                 else if (request == "tierfx")
                 {
                     UpdateTierEffects();
+                }
+                else if (request == "elementfx")
+                {
+                    UpdateElementEffects();
                 }
                 else if (request == "all")
                 {
@@ -157,6 +173,300 @@ namespace Nytherion.Editor
         private static string GetMuzzlePrefabPath(string suffix) => $"{VfxPrefabFolder}/OutlawMuzzle_{suffix}.prefab";
         private static string GetHitPrefabPath(string suffix) => $"{VfxPrefabFolder}/OutlawHit_{suffix}.prefab";
 
+        [MenuItem("Tools/Nytherion/Outlaw/무법자 속성탄 이펙트·HUD 생성 및 갱신")]
+        public static void UpdateElementEffects()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("무법자(Outlaw) 속성탄 이펙트는 편집 모드에서 갱신해 주세요.");
+            }
+
+            Directory.CreateDirectory(OutputDir);
+            EnsureFolder(AnimationFolder);
+            EnsureFolder(VfxPrefabFolder);
+
+            Material spriteMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            OutlawWeaponData data = AssetDatabase.LoadAssetAtPath<OutlawWeaponData>(DataPath);
+            if (spriteMaterial == null || data == null)
+            {
+                throw new InvalidOperationException("Sprites-Default 또는 Outlaw.asset을 찾을 수 없습니다.");
+            }
+
+            ApplyElementEffects(data, spriteMaterial);
+
+            int elementCount = data.elementVisuals != null && data.elementVisuals.elements != null
+                ? data.elementVisuals.elements.Length
+                : 0;
+            string summary = "PASS 무법자(Outlaw) 속성탄 이펙트·HUD 생성 및 연결 완료\n" +
+                $"Data={DataPath} (ID={data.ID})\n" +
+                $"ElementVisualData={ElementVisualDataPath}\n" +
+                $"Elements={elementCount}, TiersPerElement={TierSpecs.Length}\n";
+            File.WriteAllText(OutputDir + "/setup.txt", summary, Encoding.UTF8);
+            Debug.Log("[OutlawWeaponSetup] " + summary, data);
+        }
+
+        private static void ApplyElementEffects(OutlawWeaponData data, Material spriteMaterial)
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+            Vector2 centerPivot = new Vector2(0.5f, 0.5f);
+            Vector2Int ammoFullCell = new Vector2Int(16, 6);
+            Vector2Int ammoEffectCell = new Vector2Int(32, 10);
+            Vector2Int ammoShineCell = new Vector2Int(16, 6);
+
+            // 1. 7속성 x 7시트(49장) 임포터 일괄 설정
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                for (int e = 0; e < ElementSpecs.Length; e++)
+                {
+                    string elem = ElementSpecs[e].suffix;
+                    ConfigureSheetImporter($"{VfxSpriteFolder}/OutlawBullet_Element_{elem}.png", BulletCellSize, BulletPivot);
+                    ConfigureSheetImporter($"{VfxSpriteFolder}/OutlawMuzzle_Element_{elem}.png", MuzzleCellSize, MuzzlePivot);
+                    ConfigureSheetImporter($"{VfxSpriteFolder}/OutlawHit_Element_{elem}.png", HitCellSize, HitPivot);
+                    ConfigureSheetImporter($"{HudSpriteFolder}/Ammo_Full_Element_{elem}.png", ammoFullCell, centerPivot);
+                    ConfigureSheetImporter($"{HudSpriteFolder}/Ammo_Spend_Element_{elem}.png", ammoEffectCell, centerPivot);
+                    ConfigureSheetImporter($"{HudSpriteFolder}/Ammo_Load_Element_{elem}.png", ammoEffectCell, centerPivot);
+                    ConfigureSheetImporter($"{HudSpriteFolder}/Ammo_Shine_Element_{elem}.png", ammoShineCell, centerPivot);
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+
+            // 2. 임포트된 스프라이트 로드 및 행 분할 검증
+            int elementCount = ElementSpecs.Length;
+            int tierCount = TierSpecs.Length;
+            Sprite[][][] bulletRowFrames = new Sprite[elementCount][][];
+            Sprite[][][] muzzleRowFrames = new Sprite[elementCount][][];
+            Sprite[][][] hitRowFrames = new Sprite[elementCount][][];
+            Sprite[][] ammoFullRows = new Sprite[elementCount][];
+            Sprite[][][] ammoSpendRows = new Sprite[elementCount][][];
+            Sprite[][][] ammoLoadRows = new Sprite[elementCount][][];
+            Sprite[][] ammoShineSheets = new Sprite[elementCount][];
+
+            for (int e = 0; e < elementCount; e++)
+            {
+                string elem = ElementSpecs[e].suffix;
+                Sprite[] bulletSheet = LoadOrderedSheetSprites($"{VfxSpriteFolder}/OutlawBullet_Element_{elem}.png");
+                Sprite[] muzzleSheet = LoadOrderedSheetSprites($"{VfxSpriteFolder}/OutlawMuzzle_Element_{elem}.png");
+                Sprite[] hitSheet = LoadOrderedSheetSprites($"{VfxSpriteFolder}/OutlawHit_Element_{elem}.png");
+                Sprite[] fullSheet = LoadOrderedSheetSprites($"{HudSpriteFolder}/Ammo_Full_Element_{elem}.png");
+                Sprite[] spendSheet = LoadOrderedSheetSprites($"{HudSpriteFolder}/Ammo_Spend_Element_{elem}.png");
+                Sprite[] loadSheet = LoadOrderedSheetSprites($"{HudSpriteFolder}/Ammo_Load_Element_{elem}.png");
+                Sprite[] shineSheet = LoadOrderedSheetSprites($"{HudSpriteFolder}/Ammo_Shine_Element_{elem}.png");
+
+                if (bulletSheet.Length != 8 * tierCount || muzzleSheet.Length != 6 * tierCount || hitSheet.Length != 6 * tierCount ||
+                    fullSheet.Length != tierCount || spendSheet.Length != 4 * tierCount || loadSheet.Length != 4 * tierCount ||
+                    shineSheet.Length != 8)
+                {
+                    throw new InvalidOperationException(
+                        $"무법자 {elem} 속성 시트 프레임 수 불일치 " +
+                        $"(bullet={bulletSheet.Length}, muzzle={muzzleSheet.Length}, hit={hitSheet.Length}, " +
+                        $"full={fullSheet.Length}, spend={spendSheet.Length}, load={loadSheet.Length}, shine={shineSheet.Length})");
+                }
+
+                bulletRowFrames[e] = new Sprite[tierCount][];
+                muzzleRowFrames[e] = new Sprite[tierCount][];
+                hitRowFrames[e] = new Sprite[tierCount][];
+                ammoFullRows[e] = fullSheet;
+                ammoSpendRows[e] = new Sprite[tierCount][];
+                ammoLoadRows[e] = new Sprite[tierCount][];
+                ammoShineSheets[e] = shineSheet;
+
+                for (int t = 0; t < tierCount; t++)
+                {
+                    bulletRowFrames[e][t] = SliceRow(bulletSheet, t, 8);
+                    muzzleRowFrames[e][t] = SliceRow(muzzleSheet, t, 6);
+                    hitRowFrames[e][t] = SliceRow(hitSheet, t, 6);
+                    ammoSpendRows[e][t] = SliceRow(spendSheet, t, 4);
+                    ammoLoadRows[e][t] = SliceRow(loadSheet, t, 4);
+                }
+            }
+
+            // 3. 애니메이션 클립 & 컨트롤러 일괄 생성/갱신
+            AnimatorController[,] bulletControllers = new AnimatorController[elementCount, tierCount];
+            AnimatorController[,] muzzleControllers = new AnimatorController[elementCount, tierCount];
+            AnimationClip[,] muzzleClips = new AnimationClip[elementCount, tierCount];
+            AnimatorController[,] hitControllers = new AnimatorController[elementCount, tierCount];
+
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                for (int e = 0; e < elementCount; e++)
+                {
+                    string elem = ElementSpecs[e].suffix;
+                    for (int t = 0; t < tierCount; t++)
+                    {
+                        string suffix = $"{elem}_{TierSpecs[t].suffix}";
+                        bulletControllers[e, t] = CreateTimedAnimation(
+                            $"OutlawBullet_{suffix}", bulletRowFrames[e][t], BulletFrameDurations, true, null, out _, false);
+                        muzzleControllers[e, t] = CreateTimedAnimation(
+                            $"OutlawMuzzle_{suffix}", muzzleRowFrames[e][t], MuzzleFrameDurations, false,
+                            nameof(SpriteMuzzleFlashEffect.AnimationFinished), out muzzleClips[e, t], false);
+                        hitControllers[e, t] = CreateTimedAnimation(
+                            $"OutlawHit_{suffix}", hitRowFrames[e][t], HitFrameDurations, false,
+                            nameof(PooledVFXAnimationEvent.AnimationFinished), out _, false);
+                    }
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+            AssetDatabase.SaveAssets();
+
+            // 4. 발사·피격 프리팹 생성/갱신 (PrefabUtility.SaveAsPrefabAsset은 StartAssetEditing 밖에서 실행)
+            GameObject[,] muzzlePrefabs = new GameObject[elementCount, tierCount];
+            GameObject[,] hitPrefabs = new GameObject[elementCount, tierCount];
+
+            for (int e = 0; e < elementCount; e++)
+            {
+                string elem = ElementSpecs[e].suffix;
+                for (int t = 0; t < tierCount; t++)
+                {
+                    string suffix = $"{elem}_{TierSpecs[t].suffix}";
+                    string hitTag = $"OutlawHit_{suffix}";
+                    Sprite hitFirst = hitRowFrames[e][t][0];
+                    AnimatorController hitCtrl = hitControllers[e, t];
+                    hitPrefabs[e, t] = CreateOrUpdatePrefab(GetHitPrefabPath(suffix), root =>
+                        ConfigureHitEffectPrefab(root, hitFirst, spriteMaterial, hitCtrl, hitTag));
+
+                    Sprite muzzleFirst = muzzleRowFrames[e][t][0];
+                    AnimatorController muzzleCtrl = muzzleControllers[e, t];
+                    AnimationClip muzzleClip = muzzleClips[e, t];
+                    muzzlePrefabs[e, t] = CreateOrUpdatePrefab(GetMuzzlePrefabPath(suffix), root =>
+                        ConfigureMuzzleEffectPrefab(root, muzzleFirst, spriteMaterial, muzzleCtrl, muzzleClip));
+                }
+            }
+
+            // 5. OutlawElementVisualData 생성/갱신 및 Outlaw.asset 연결
+            OutlawElementVisualData visualData = LoadOrCreateElementVisualData();
+            OutlawElementEntry[] entries = new OutlawElementEntry[elementCount];
+            for (int e = 0; e < elementCount; e++)
+            {
+                OutlawElementTierVisual[] tiers = new OutlawElementTierVisual[tierCount];
+                for (int t = 0; t < tierCount; t++)
+                {
+                    Rarity rarity = TierSpecs[t].rarity;
+                    tiers[t] = new OutlawElementTierVisual
+                    {
+                        rarity = rarity,
+                        projectileAnimator = bulletControllers[e, t],
+                        fireEffectPrefab = muzzlePrefabs[e, t],
+                        hitEffectPrefab = hitPrefabs[e, t],
+                        ammoFullSprite = ammoFullRows[e][t],
+                        ammoSpendFrames = ammoSpendRows[e][t],
+                        ammoLoadFrames = ammoLoadRows[e][t],
+                        ammoShineFrames = rarity == Rarity.Legendary ? ammoShineSheets[e] : Array.Empty<Sprite>()
+                    };
+                }
+
+                entries[e] = new OutlawElementEntry
+                {
+                    trait = ElementSpecs[e].trait,
+                    tiers = tiers
+                };
+            }
+
+            visualData.elements = entries;
+            EditorUtility.SetDirty(visualData);
+
+            data.elementVisuals = visualData;
+            EditorUtility.SetDirty(data);
+
+            AssetDatabase.SaveAssets();
+        }
+
+        private static OutlawElementVisualData LoadOrCreateElementVisualData()
+        {
+            Object existing = AssetDatabase.LoadMainAssetAtPath(ElementVisualDataPath);
+            if (existing != null && !(existing is OutlawElementVisualData))
+            {
+                throw new InvalidOperationException($"기존 속성탄 데이터 타입 불일치: {ElementVisualDataPath}");
+            }
+
+            OutlawElementVisualData visualData = existing as OutlawElementVisualData;
+            if (visualData != null)
+            {
+                return visualData;
+            }
+
+            visualData = ScriptableObject.CreateInstance<OutlawElementVisualData>();
+            EnsureFolder(Path.GetDirectoryName(ElementVisualDataPath).Replace('\\', '/'));
+            AssetDatabase.CreateAsset(visualData, ElementVisualDataPath);
+            return visualData;
+        }
+
+        private static Sprite[] SliceRow(Sprite[] sheet, int rowIndex, int framesPerRow)
+        {
+            Sprite[] result = new Sprite[framesPerRow];
+            Array.Copy(sheet, rowIndex * framesPerRow, result, 0, framesPerRow);
+            return result;
+        }
+
+        private static void ConfigureHitEffectPrefab(
+            GameObject root,
+            Sprite firstFrame,
+            Material spriteMaterial,
+            AnimatorController hitController,
+            string hitTag)
+        {
+            root.transform.localScale = Vector3.one * HitEffectScale;
+            SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
+            renderer.sprite = firstFrame;
+            renderer.sharedMaterial = spriteMaterial;
+            renderer.color = Color.white;
+            renderer.sortingOrder = WeaponVFXHelper.HitEffectSortingOrder;
+
+            Animator animator = EnsureComponent<Animator>(root);
+            animator.runtimeAnimatorController = hitController;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.applyRootMotion = false;
+
+            PooledVFXAnimationEvent pooled = EnsureComponent<PooledVFXAnimationEvent>(root);
+            SerializedObject so = new SerializedObject(pooled);
+            so.FindProperty("poolTag").stringValue = hitTag;
+            so.FindProperty("animationStates").arraySize = 0;
+            so.FindProperty("useUprightTravelDirection").boolValue = false;
+            so.FindProperty("additionalContactInsetPixels").floatValue = 0f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void ConfigureMuzzleEffectPrefab(
+            GameObject root,
+            Sprite firstFrame,
+            Material spriteMaterial,
+            AnimatorController muzzleController,
+            AnimationClip muzzleClip)
+        {
+            // inheritMuzzleTransform=false로 두고 자체 스케일 0.6만 적용해 이중 스케일을 방지합니다.
+            root.transform.localScale = Vector3.one * WorldScale;
+            SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
+            renderer.sprite = firstFrame;
+            renderer.sharedMaterial = spriteMaterial;
+            renderer.color = Color.white;
+            renderer.flipX = false;
+            renderer.flipY = false;
+            renderer.enabled = true;
+
+            Animator animator = EnsureComponent<Animator>(root);
+            animator.runtimeAnimatorController = muzzleController;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.enabled = false;
+
+            SpriteMuzzleFlashEffect flash = EnsureComponent<SpriteMuzzleFlashEffect>(root);
+            SerializedObject so = new SerializedObject(flash);
+            so.FindProperty("animationClip").objectReferenceValue = muzzleClip;
+            so.FindProperty("muzzleOffset").vector3Value = Vector3.zero;
+            so.FindProperty("inheritMuzzleTransform").boolValue = false;
+            so.FindProperty("usePrefabPositionOffset").boolValue = false;
+            so.FindProperty("preserveVerticalOrientation").boolValue = true;
+            so.FindProperty("sortingOrderOffset").intValue = 2;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void ApplyTierEffects(OutlawWeaponData data, Material spriteMaterial)
         {
             RuntimeAnimatorController[] bulletControllers = new RuntimeAnimatorController[TierSpecs.Length];
@@ -197,55 +507,10 @@ namespace Nytherion.Editor
 
                 string hitTag = $"OutlawHit_{spec.suffix}";
                 hitPrefabs[i] = CreateOrUpdatePrefab(GetHitPrefabPath(spec.suffix), root =>
-                {
-                    root.transform.localScale = Vector3.one * HitEffectScale;
-                    SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
-                    renderer.sprite = hitFrames[0];
-                    renderer.sharedMaterial = spriteMaterial;
-                    renderer.color = Color.white;
-                    renderer.sortingOrder = WeaponVFXHelper.HitEffectSortingOrder;
-
-                    Animator animator = EnsureComponent<Animator>(root);
-                    animator.runtimeAnimatorController = hitController;
-                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                    animator.applyRootMotion = false;
-
-                    PooledVFXAnimationEvent pooled = EnsureComponent<PooledVFXAnimationEvent>(root);
-                    SerializedObject so = new SerializedObject(pooled);
-                    so.FindProperty("poolTag").stringValue = hitTag;
-                    so.FindProperty("animationStates").arraySize = 0;
-                    so.FindProperty("useUprightTravelDirection").boolValue = false;
-                    so.FindProperty("additionalContactInsetPixels").floatValue = 0f;
-                    so.ApplyModifiedPropertiesWithoutUndo();
-                });
+                    ConfigureHitEffectPrefab(root, hitFrames[0], spriteMaterial, hitController, hitTag));
 
                 muzzlePrefabs[i] = CreateOrUpdatePrefab(GetMuzzlePrefabPath(spec.suffix), root =>
-                {
-                    // inheritMuzzleTransform=false로 두고 자체 스케일 0.6만 적용해 이중 스케일을 방지합니다.
-                    root.transform.localScale = Vector3.one * WorldScale;
-                    SpriteRenderer renderer = EnsureComponent<SpriteRenderer>(root);
-                    renderer.sprite = muzzleFrames[0];
-                    renderer.sharedMaterial = spriteMaterial;
-                    renderer.color = Color.white;
-                    renderer.flipX = false;
-                    renderer.flipY = false;
-                    renderer.enabled = true;
-
-                    Animator animator = EnsureComponent<Animator>(root);
-                    animator.runtimeAnimatorController = muzzleController;
-                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                    animator.enabled = false;
-
-                    SpriteMuzzleFlashEffect flash = EnsureComponent<SpriteMuzzleFlashEffect>(root);
-                    SerializedObject so = new SerializedObject(flash);
-                    so.FindProperty("animationClip").objectReferenceValue = muzzleClip;
-                    so.FindProperty("muzzleOffset").vector3Value = Vector3.zero;
-                    so.FindProperty("inheritMuzzleTransform").boolValue = false;
-                    so.FindProperty("usePrefabPositionOffset").boolValue = false;
-                    so.FindProperty("preserveVerticalOrientation").boolValue = true;
-                    so.FindProperty("sortingOrderOffset").intValue = 2;
-                    so.ApplyModifiedPropertiesWithoutUndo();
-                });
+                    ConfigureMuzzleEffectPrefab(root, muzzleFrames[0], spriteMaterial, muzzleController, muzzleClip));
             }
 
             GameObject projectilePrefab = CreateOrUpdatePrefab(ProjectilePrefabPath, root =>
@@ -626,6 +891,7 @@ namespace Nytherion.Editor
 
             VerifyAssetsAndReferences(data, results);
             VerifyReloadAndCombatBehavior(data, results);
+            VerifyElementAmmoBehavior(data, results);
 
             string report = string.Join("\n", results) + "\n";
             File.WriteAllText(OutputDir + "/verification.txt", report, Encoding.UTF8);
@@ -769,6 +1035,8 @@ namespace Nytherion.Editor
                 throw new InvalidOperationException("Outlaw.asset 또는 OutlawProj의 기본 fire/hit 프리팹이 Common과 다릅니다.");
             }
 
+            VerifyElementAssetsAndReferences(data, assetsToCheck, results);
+
             // 프리팹 및 데이터 내부 직렬화 참조 누락 검사
             foreach (Object asset in assetsToCheck)
             {
@@ -805,6 +1073,89 @@ namespace Nytherion.Editor
 
             results.Add($"PASS 에셋/참조 검증: 누락 0건, 5등급 스프라이트·아이콘·장전 18프레임·등급별 투사체(8f)/발사(6f)/피격(6f) 피벗·프리팹 연결, PNG {allPngs.Length}종 임포트(32PPU/Point/Uncompressed/NoMip) 확인");
             results.Add($"PASS 등록 검증: ItemDatabaseSO 및 Rare_Weapon 등록, 발사음={data.fireSound.name} (vol={data.fireSoundVolume:F2})");
+        }
+
+        private static void VerifyElementAssetsAndReferences(
+            OutlawWeaponData data,
+            List<Object> assetsToCheck,
+            List<string> results)
+        {
+            OutlawElementVisualData visualData = data.elementVisuals;
+            if (visualData == null)
+                throw new InvalidOperationException("Outlaw.asset의 elementVisuals 참조가 비어 있습니다.");
+            if (visualData.elements == null || visualData.elements.Length != ElementSpecs.Length)
+                throw new InvalidOperationException("OutlawElementVisualData 7속성 구성 누락");
+
+            assetsToCheck.Add(visualData);
+
+            Vector2 centerPivot = new Vector2(0.5f, 0.5f);
+            Vector2Int ammoFullCell = new Vector2Int(16, 6);
+            Vector2Int ammoEffectCell = new Vector2Int(32, 10);
+            Vector2Int ammoShineCell = new Vector2Int(16, 6);
+
+            for (int e = 0; e < ElementSpecs.Length; e++)
+            {
+                var elemSpec = ElementSpecs[e];
+                if (!visualData.HasElement(elemSpec.trait))
+                    throw new InvalidOperationException($"속성탄 데이터 HasElement({elemSpec.trait}) 실패");
+
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawBullet_Element_{elemSpec.suffix}.png", 8 * TierSpecs.Length, BulletCellSize, BulletPivot);
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawMuzzle_Element_{elemSpec.suffix}.png", 6 * TierSpecs.Length, MuzzleCellSize, MuzzlePivot);
+                VerifySheetFramesAndPivot($"{VfxSpriteFolder}/OutlawHit_Element_{elemSpec.suffix}.png", 6 * TierSpecs.Length, HitCellSize, HitPivot);
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Full_Element_{elemSpec.suffix}.png", TierSpecs.Length, ammoFullCell, centerPivot);
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Spend_Element_{elemSpec.suffix}.png", 4 * TierSpecs.Length, ammoEffectCell, centerPivot);
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Load_Element_{elemSpec.suffix}.png", 4 * TierSpecs.Length, ammoEffectCell, centerPivot);
+                VerifySheetFramesAndPivot($"{HudSpriteFolder}/Ammo_Shine_Element_{elemSpec.suffix}.png", 8, ammoShineCell, centerPivot);
+
+                for (int t = 0; t < TierSpecs.Length; t++)
+                {
+                    var tierSpec = TierSpecs[t];
+                    string expectedSuffix = $"{elemSpec.suffix}_{tierSpec.suffix}";
+                    if (!visualData.TryGet(elemSpec.trait, tierSpec.rarity, out OutlawElementTierVisual visual))
+                        throw new InvalidOperationException($"속성탄 데이터 TryGet({elemSpec.trait}, {tierSpec.rarity}) 실패");
+
+                    if (visual.projectileAnimator == null || visual.projectileAnimator.name != $"OutlawBullet_{expectedSuffix}")
+                        throw new InvalidOperationException($"속성탄 투사체 애니메이터 불일치: {expectedSuffix}");
+                    if (visual.fireEffectPrefab == null || visual.fireEffectPrefab.name != $"OutlawMuzzle_{expectedSuffix}")
+                        throw new InvalidOperationException($"속성탄 발사 프리팹 불일치: {expectedSuffix}");
+                    if (Vector3.Distance(visual.fireEffectPrefab.transform.localScale, Vector3.one * WorldScale) > 0.0001f)
+                        throw new InvalidOperationException($"속성탄 발사 프리팹 스케일 불일치: {expectedSuffix}");
+                    if (visual.hitEffectPrefab == null || visual.hitEffectPrefab.name != $"OutlawHit_{expectedSuffix}")
+                        throw new InvalidOperationException($"속성탄 피격 프리팹 불일치: {expectedSuffix}");
+                    if (Vector3.Distance(visual.hitEffectPrefab.transform.localScale, Vector3.one * HitEffectScale) > 0.0001f)
+                        throw new InvalidOperationException($"속성탄 피격 프리팹 스케일 불일치: {expectedSuffix}");
+
+                    PooledVFXAnimationEvent hitPooled = visual.hitEffectPrefab.GetComponent<PooledVFXAnimationEvent>();
+                    if (hitPooled == null ||
+                        new SerializedObject(hitPooled).FindProperty("poolTag").stringValue != $"OutlawHit_{expectedSuffix}")
+                    {
+                        throw new InvalidOperationException($"속성탄 피격 프리팹 poolTag 불일치: {expectedSuffix}");
+                    }
+
+                    if (visual.ammoFullSprite == null ||
+                        visual.ammoSpendFrames == null || visual.ammoSpendFrames.Length != 4 || visual.ammoSpendFrames.Any(f => f == null) ||
+                        visual.ammoLoadFrames == null || visual.ammoLoadFrames.Length != 4 || visual.ammoLoadFrames.Any(f => f == null))
+                    {
+                        throw new InvalidOperationException($"속성탄 HUD 스프라이트 누락: {expectedSuffix}");
+                    }
+
+                    if (tierSpec.rarity == Rarity.Legendary)
+                    {
+                        if (visual.ammoShineFrames == null || visual.ammoShineFrames.Length != 8 || visual.ammoShineFrames.Any(f => f == null))
+                            throw new InvalidOperationException($"속성탄 전설 반짝임 8프레임 누락: {expectedSuffix}");
+                    }
+                    else if (visual.ammoShineFrames != null && visual.ammoShineFrames.Length > 0)
+                    {
+                        throw new InvalidOperationException($"속성탄 비전설 등급에 불필요한 반짝임 프레임 존재: {expectedSuffix}");
+                    }
+
+                    assetsToCheck.Add(visual.projectileAnimator);
+                    assetsToCheck.Add(visual.fireEffectPrefab);
+                    assetsToCheck.Add(visual.hitEffectPrefab);
+                }
+            }
+
+            results.Add("PASS 속성탄 에셋/참조 검증: 7속성 x 5등급 투사체(8f)/발사(6f)/피격(6f)/HUD(full·spend4·load4·전설shine8) 참조·프레임·피벗·poolTag 일치 확인");
         }
 
         private static void VerifySheetFramesAndPivot(string path, int expectedCount, Vector2Int expectedCell, Vector2 expectedPivot)
@@ -1367,6 +1718,294 @@ namespace Nytherion.Editor
             }
         }
 
+        private static void VerifyElementAmmoBehavior(OutlawWeaponData sourceData, List<string> results)
+        {
+            const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+            Scene preview = EditorSceneManager.NewPreviewScene();
+            OutlawWeaponData data = Object.Instantiate(sourceData);
+            try
+            {
+                data.cooldown = 0f;
+                data.fireSound = null;
+                data.ApplyRarityStats(Rarity.Common);
+
+                GameObject poolRoot = new GameObject("OutlawElementVerifyPool");
+                SceneManager.MoveGameObjectToScene(poolRoot, preview);
+                ObjectPoolManager pool = poolRoot.AddComponent<ObjectPoolManager>();
+                typeof(ObjectPoolManager).GetMethod("Awake", privateInstance).Invoke(pool, null);
+                pool.pools = new List<ObjectPoolManager.Pool>
+                {
+                    new ObjectPoolManager.Pool { tag = data.projectilePrefab.name, prefab = data.projectilePrefab, size = 16 }
+                };
+                pool.Initialize();
+                foreach (CollisionObject proj in poolRoot.GetComponentsInChildren<CollisionObject>(true))
+                {
+                    typeof(CollisionObject).GetMethod("Awake", privateInstance).Invoke(proj, null);
+                }
+                foreach (ProjectileRarityVisual visual in poolRoot.GetComponentsInChildren<ProjectileRarityVisual>(true))
+                {
+                    typeof(ProjectileRarityVisual).GetMethod("Awake", privateInstance).Invoke(visual, null);
+                }
+
+                GameObject ownerObj = new GameObject("OutlawElementVerifyOwner");
+                SceneManager.MoveGameObjectToScene(ownerObj, preview);
+                PlayerManager mockPlayerManager = ownerObj.AddComponent<PlayerManager>();
+                mockPlayerManager.currentPlayerData = ScriptableObject.CreateInstance<Nytherion.Data.ScriptableObjects.Player.PlayerData>();
+                mockPlayerManager.currentPlayerData.rangedSpeed = 1f;
+                mockPlayerManager.currentPlayerData.projectileSizeMultiplier = 1f;
+                mockPlayerManager.currentPlayerData.extraProjectiles = 0f;
+
+                GameObject weaponObj = (GameObject)PrefabUtility.InstantiatePrefab(data.weaponPrefab.gameObject, preview);
+                weaponObj.transform.SetParent(ownerObj.transform, false);
+                OutlawWeapon weapon = weaponObj.GetComponent<OutlawWeapon>();
+                typeof(OutlawWeapon).GetMethod("Awake", privateInstance).Invoke(weapon, null);
+                MethodInfo weaponUpdate = typeof(OutlawWeapon).GetMethod("Update", privateInstance);
+                MethodInfo getFireEffect = typeof(OutlawWeapon).GetMethod("GetFireEffectPrefab", privateInstance);
+
+                OutlawElementVisualData elementVisuals = sourceData.elementVisuals;
+                sourceData.TryGetTierConfig(Rarity.Common, out OutlawTierConfig commonTier);
+                RuntimeAnimatorController commonBulletCtrl = sourceData.rarityProjectileAnimators[(int)Rarity.Common];
+
+                // 1. 속성 없음 -> 기존 등급 외형 유지
+                data.traits = new List<EquipmentTrait>();
+                weapon.Initialize(data);
+                for (int i = 0; i < 6; i++)
+                {
+                    if (weapon.GetChamberElement(i) != EquipmentTrait.None)
+                        throw new InvalidOperationException("속성 없음 상태에서 탄창에 속성이 배정되었습니다.");
+                    if (weapon.AmmoHudInstance.GetSlotBulletSprite(i) != commonTier.ammoFullSprite)
+                        throw new InvalidOperationException("속성 없음 상태에서 HUD 그림이 기본 등급 그림과 다릅니다.");
+                }
+                ResetWeaponCooldown(weapon);
+                weapon.Attack(Vector2.right);
+                CollisionObject noneProj = poolRoot.GetComponentsInChildren<CollisionObject>(true).First(p => p.gameObject.activeSelf);
+                if (noneProj.GetComponent<Animator>().runtimeAnimatorController != commonBulletCtrl ||
+                    noneProj.hitEffectPrefab != commonTier.hitEffectPrefab ||
+                    (GameObject)getFireEffect.Invoke(weapon, null) != commonTier.fireEffectPrefab)
+                {
+                    throw new InvalidOperationException("속성 없음 발사 시 기본 등급 외형 유지 실패");
+                }
+                ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+
+                // 2. 세 속성(불·얼음·번개) 순환 순서 및 HUD·발사·투사체·피격 외형 확인
+                data.traits = new List<EquipmentTrait> { EquipmentTrait.Fire, EquipmentTrait.Ice, EquipmentTrait.Lightning };
+                weapon.Initialize(data);
+                EquipmentTrait[] expectedOrder =
+                {
+                    EquipmentTrait.Fire, EquipmentTrait.Ice, EquipmentTrait.Lightning,
+                    EquipmentTrait.Fire, EquipmentTrait.Ice, EquipmentTrait.Lightning
+                };
+                for (int slot = 0; slot < 6; slot++)
+                {
+                    int bulletIndex = 5 - slot;
+                    if (weapon.GetChamberElement(bulletIndex) != expectedOrder[slot])
+                        throw new InvalidOperationException($"세 속성 초기 순환 배정 불일치: slot={slot}");
+                    elementVisuals.TryGet(expectedOrder[slot], Rarity.Common, out OutlawElementTierVisual expectedVis);
+                    if (weapon.AmmoHudInstance.GetSlotBulletSprite(slot) != expectedVis.ammoFullSprite)
+                        throw new InvalidOperationException($"세 속성 HUD 초기 칸 그림 불일치: slot={slot}");
+                }
+
+                // 첫 두 발(불, 얼음) 발사 검증 + 소모 연출 색 확인
+                for (int shot = 0; shot < 2; shot++)
+                {
+                    ResetWeaponCooldown(weapon);
+                    weapon.Attack(Vector2.right);
+                    EquipmentTrait expectedElem = expectedOrder[shot];
+                    elementVisuals.TryGet(expectedElem, Rarity.Common, out OutlawElementTierVisual expectedVis);
+
+                    if (weapon.CurrentShotElement != expectedElem)
+                        throw new InvalidOperationException($"발사 속성 기록 불일치: shot={shot}");
+                    if ((GameObject)getFireEffect.Invoke(weapon, null) != expectedVis.fireEffectPrefab)
+                        throw new InvalidOperationException($"발사 이펙트 속성 프리팹 불일치: shot={shot}");
+
+                    CollisionObject firedProj = poolRoot.GetComponentsInChildren<CollisionObject>(true).First(p => p.gameObject.activeSelf);
+                    if (firedProj.GetComponent<Animator>().runtimeAnimatorController != expectedVis.projectileAnimator ||
+                        firedProj.hitEffectPrefab != expectedVis.hitEffectPrefab)
+                    {
+                        throw new InvalidOperationException($"발사된 투사체 컨트롤러/피격 프리팹 속성 불일치: shot={shot}");
+                    }
+                    if (weapon.AmmoHudInstance.GetSlotEffectSprite(shot) != expectedVis.ammoSpendFrames[0])
+                        throw new InvalidOperationException($"소모 연출 색 불일치: slot={shot}");
+
+                    ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+                }
+
+                // 3. 유휴 장전 취소 시 불변, 완료 시 남은 4발 유지 + 위 2칸(불, 얼음) 순환 배정 및 장전 연출 색 확인
+                weapon.TickReload(1.55f);
+                if (weapon.CurrentReloadState != OutlawReloadState.ReloadingIdle)
+                    throw new InvalidOperationException("속성탄 유휴 장전 진입 실패");
+                weapon.OnGenericChargePressStarted();
+                if (weapon.CurrentAmmo != 4 ||
+                    weapon.GetChamberElement(3) != EquipmentTrait.Lightning ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning)
+                {
+                    throw new InvalidOperationException("유휴 장전 취소 시 남은 탄 속성 불변 검증 실패");
+                }
+
+                weapon.TickReload(1.55f);
+                weapon.TickReload(1.15f);
+                if (weapon.CurrentAmmo != 6 ||
+                    weapon.GetChamberElement(5) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(4) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(3) != EquipmentTrait.Lightning ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning)
+                {
+                    throw new InvalidOperationException("유휴 장전 완료 시 남은 탄 유지 및 신규 탄 순환 배정 실패");
+                }
+                elementVisuals.TryGet(EquipmentTrait.Fire, Rarity.Common, out OutlawElementTierVisual fireCommon);
+                elementVisuals.TryGet(EquipmentTrait.Ice, Rarity.Common, out OutlawElementTierVisual iceCommon);
+                if (weapon.AmmoHudInstance.GetSlotEffectSprite(0) != fireCommon.ammoLoadFrames[0] ||
+                    weapon.AmmoHudInstance.GetSlotEffectSprite(1) != iceCommon.ammoLoadFrames[0])
+                {
+                    throw new InvalidOperationException("장전 연출 색이 새로 채운 탄 속성과 일치하지 않음");
+                }
+
+                // 4. 속성 획득·상실은 남은 탄에 영향 없고 다음 장전에서 채우는 탄부터 반영
+                for (int i = 0; i < 2; i++)
+                {
+                    ResetWeaponCooldown(weapon);
+                    weapon.Attack(Vector2.right);
+                    ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+                }
+                data.traits = new List<EquipmentTrait> { EquipmentTrait.Holy, EquipmentTrait.Poison };
+                if (weapon.GetChamberElement(3) != EquipmentTrait.Lightning ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning)
+                {
+                    throw new InvalidOperationException("보유 속성 변경 직후 남은 탄 속성이 바뀌었습니다.");
+                }
+                weapon.TickReload(1.55f);
+                weapon.TickReload(1.15f);
+                if (weapon.GetChamberElement(5) != EquipmentTrait.Holy ||
+                    weapon.GetChamberElement(4) != EquipmentTrait.Poison ||
+                    weapon.GetChamberElement(3) != EquipmentTrait.Lightning ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning)
+                {
+                    throw new InvalidOperationException("보유 속성 변경 후 다음 장전 반영 검증 실패");
+                }
+
+                // 5. 탄창 크기 증감(6 -> 8 -> 3) 시 남은 탄 속성 및 HUD 그림 유지
+                for (int i = 0; i < 2; i++)
+                {
+                    ResetWeaponCooldown(weapon);
+                    weapon.Attack(Vector2.right);
+                    ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+                }
+                // 남은 4발: [3]=Lightning, [2]=Fire, [1]=Ice, [0]=Lightning
+                data.magazineSize = 8;
+                weaponUpdate.Invoke(weapon, null);
+                elementVisuals.TryGet(EquipmentTrait.Lightning, Rarity.Common, out OutlawElementTierVisual lightningCommon);
+                if (weapon.CurrentAmmo != 4 || weapon.AmmoHudInstance.SlotCount != 8 ||
+                    weapon.GetChamberElement(3) != EquipmentTrait.Lightning ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(4) != lightningCommon.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(5) != fireCommon.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(6) != iceCommon.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(7) != lightningCommon.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("탄창 크기 증가(8칸) 시 남은 탄 속성/HUD 유지 실패");
+                }
+
+                data.magazineSize = 3;
+                weaponUpdate.Invoke(weapon, null);
+                if (weapon.CurrentAmmo != 3 || weapon.AmmoHudInstance.SlotCount != 3 ||
+                    weapon.GetChamberElement(2) != EquipmentTrait.Fire ||
+                    weapon.GetChamberElement(1) != EquipmentTrait.Ice ||
+                    weapon.GetChamberElement(0) != EquipmentTrait.Lightning ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(0) != fireCommon.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(1) != iceCommon.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(2) != lightningCommon.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("탄창 크기 감소(3칸) 시 남은 탄 속성/HUD 유지 실패");
+                }
+
+                // 6. 등급 변경(Common -> Legendary) 시 같은 속성의 새 등급 그림 갱신 및 칸별 반짝임 확인
+                data.magazineSize = 6;
+                data.traits = new List<EquipmentTrait> { EquipmentTrait.Fire, EquipmentTrait.Ice, EquipmentTrait.Lightning };
+                data.ApplyRarityStats(Rarity.Common);
+                weapon.Initialize(data);
+
+                data.ApplyRarityStats(Rarity.Legendary);
+                weaponUpdate.Invoke(weapon, null);
+                elementVisuals.TryGet(EquipmentTrait.Fire, Rarity.Legendary, out OutlawElementTierVisual fireLegendary);
+                elementVisuals.TryGet(EquipmentTrait.Ice, Rarity.Legendary, out OutlawElementTierVisual iceLegendary);
+                elementVisuals.TryGet(EquipmentTrait.Lightning, Rarity.Legendary, out OutlawElementTierVisual lightningLegendary);
+
+                if (weapon.AmmoHudInstance.GetSlotBulletSprite(0) != fireLegendary.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(1) != iceLegendary.ammoFullSprite ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(2) != lightningLegendary.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("등급 변경 시 속성별 새 등급 HUD 그림 갱신 실패");
+                }
+
+                weapon.AmmoHudInstance.TickEffects(4.01f);
+                if (weapon.AmmoHudInstance.GetSlotBulletSprite(0) != fireLegendary.ammoShineFrames[0] ||
+                    weapon.AmmoHudInstance.GetSlotBulletSprite(1) != iceLegendary.ammoFullSprite)
+                {
+                    throw new InvalidOperationException("전설 등급 속성탄 반짝임(0번 칸 Fire) 검증 실패");
+                }
+                weapon.AmmoHudInstance.TickEffects(0.06f);
+                if (weapon.AmmoHudInstance.GetSlotBulletSprite(1) != iceLegendary.ammoShineFrames[0])
+                {
+                    throw new InvalidOperationException("전설 등급 속성탄 반짝임(1번 칸 Ice) 검증 실패");
+                }
+
+                // 7. 풀 재사용 시 이전 속성 컨트롤러/피격 프리팹이 남지 않는지 확인
+                data.ApplyRarityStats(Rarity.Common);
+                data.traits = new List<EquipmentTrait> { EquipmentTrait.Fire };
+                weapon.Initialize(data);
+                ResetWeaponCooldown(weapon);
+                weapon.Attack(Vector2.right);
+                CollisionObject fireBullet = poolRoot.GetComponentsInChildren<CollisionObject>(true).First(p => p.gameObject.activeSelf);
+                if (fireBullet.GetComponent<Animator>().runtimeAnimatorController != fireCommon.projectileAnimator ||
+                    fireBullet.hitEffectPrefab != fireCommon.hitEffectPrefab)
+                {
+                    throw new InvalidOperationException("풀 재사용 전 Fire 속성 투사체 적용 실패");
+                }
+                ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+
+                // 풀 전체(16개)를 None으로 다시 발사해 방금 반환한 탄이 재사용되어도 Fire가 남지 않는지 확인
+                data.traits = new List<EquipmentTrait>();
+                weapon.Initialize(data);
+                for (int i = 0; i < 16; i++)
+                {
+                    if (weapon.CurrentAmmo <= 0)
+                    {
+                        weapon.TickReload(0.25f);
+                        weapon.TickReload(1.15f);
+                    }
+                    ResetWeaponCooldown(weapon);
+                    weapon.Attack(Vector2.right);
+                    CollisionObject reused = poolRoot.GetComponentsInChildren<CollisionObject>(true).First(p => p.gameObject.activeSelf);
+                    if (reused.GetComponent<Animator>().runtimeAnimatorController != commonBulletCtrl ||
+                        reused.hitEffectPrefab != commonTier.hitEffectPrefab)
+                    {
+                        throw new InvalidOperationException($"풀 재사용 시 이전 속성 잔류 발견 (회차={i})");
+                    }
+                    ReturnAllActiveProjectiles(poolRoot, pool, data.projectilePrefab.name, out _);
+                }
+
+                typeof(OutlawWeapon).GetMethod("OnDisable", privateInstance).Invoke(weapon, null);
+                typeof(OutlawWeapon).GetMethod("OnDestroy", privateInstance).Invoke(weapon, null);
+                Object.DestroyImmediate(mockPlayerManager.currentPlayerData);
+                results.Add("PASS 시나리오 10(속성탄): 무속성 기본 외형, 3속성 순환, 유휴 장전 유지/취소 불변, 속성 변경 다음 장전 반영, 탄창 증감 유지, 등급 변경·칸별 소모/장전/반짝임 HUD, 투사체 속성 적용 및 풀 재사용 초기화 확인");
+            }
+            finally
+            {
+                Object.DestroyImmediate(data);
+                EditorSceneManager.ClosePreviewScene(preview);
+            }
+        }
+
         private static void ResetWeaponCooldown(WeaponBase weapon)
         {
             FieldInfo field = typeof(WeaponBase).GetField("lastAttackTime", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -1480,6 +2119,12 @@ namespace Nytherion.Editor
         private static Sprite[] ImportSheet(string path, Vector2Int cellSize, Vector2 pivot)
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            ConfigureSheetImporter(path, cellSize, pivot);
+            return LoadOrderedSheetSprites(path);
+        }
+
+        private static void ConfigureSheetImporter(string path, Vector2Int cellSize, Vector2 pivot)
+        {
             Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (texture == null || importer == null)
@@ -1528,7 +2173,10 @@ namespace Nytherion.Editor
                 rects.Select(entry => new SpriteNameFileIdPair(entry.name, entry.spriteID)));
             provider.Apply();
             importer.SaveAndReimport();
+        }
 
+        private static Sprite[] LoadOrderedSheetSprites(string path)
+        {
             return AssetDatabase.LoadAllAssetsAtPath(path)
                 .OfType<Sprite>()
                 .OrderByDescending(sprite => sprite.rect.y)
@@ -1553,7 +2201,8 @@ namespace Nytherion.Editor
             float[] durations,
             bool loop,
             string endEventMethod,
-            out AnimationClip createdClip)
+            out AnimationClip createdClip,
+            bool saveImmediately = true)
         {
             string basePath = $"{AnimationFolder}/{name}";
             AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(basePath + ".anim");
@@ -1604,7 +2253,7 @@ namespace Nytherion.Editor
             }
 
             EditorUtility.SetDirty(clip);
-            AssetDatabase.SaveAssetIfDirty(clip);
+            if (saveImmediately) AssetDatabase.SaveAssetIfDirty(clip);
             createdClip = clip;
 
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(basePath + ".controller");
@@ -1624,7 +2273,7 @@ namespace Nytherion.Editor
             EditorUtility.SetDirty(state);
             EditorUtility.SetDirty(stateMachine);
             EditorUtility.SetDirty(controller);
-            AssetDatabase.SaveAssetIfDirty(controller);
+            if (saveImmediately) AssetDatabase.SaveAssetIfDirty(controller);
             return controller;
         }
 

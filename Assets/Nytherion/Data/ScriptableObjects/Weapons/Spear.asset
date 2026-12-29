@@ -16,13 +16,17 @@ MonoBehaviour:
   itemName_KR: "\uCC3D"
   itemName_EN: Spear
   icon: {fileID: 21300000, guid: 1ee72312c01522f2ddc5d4a4d8cf6d86, type: 3}
-  description_KR: "\uD718\uB450\uB978 \uB4A4 \uC810\uC810 \uAC15\uD574\uC9C0\uB294 \uCC0C\uB974\uAE30\uB85C \uC774\uC5B4\uC9C0\uB294 \uCC3D\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uBA40\uB9AC \uAFF0\uB6AB\uC2B5\uB2C8\uB2E4."
-  description_EN: Sweeps, then thrusts harder with each hit. Attack while dashing to pierce far ahead.
+  description_KR: "\uD718\uB450\uB978 \uB4A4 \uC810\uC810 \uAC15\uD574\uC9C0\uB294
+    \uCC0C\uB974\uAE30\uB85C \uC774\uC5B4\uC9C0\uB294 \uCC3D\uC785\uB2C8\uB2E4. \uB300\uC2DC
+    \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uBA40\uB9AC \uAFF0\uB6AB\uC2B5\uB2C8\uB2E4."
+  description_EN: Sweeps, then thrusts harder with each hit. Attack while dashing
+    to pierce far ahead.
   isStackable: 0
   maxStack: 1
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
+  _rarity: 0
   traits: 
   statModifiers: []
   useDiagonalIcon: 1
@@ -34,7 +38,11 @@ MonoBehaviour:
   range: 3.9
   cooldown: 0.52
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
@@ -58,17 +66,24 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
   chargedFireEffectPrefab: {fileID: 0}
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.4
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 0}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 20
   projectileRotationOffset: 0
@@ -99,3 +114,15 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 2168838839421096293, guid: d8b7f552ef222c9f9c3eaad95f311dce, type: 3}
   weaponPrefab: {fileID: -2914722070659980993, guid: 9d630630cad87e0b6295816f9ec102c8, type: 3}
   isArchivable: 0
+  rarityCooldownMultipliers:
+  - 1.2074
+  - 1.1364
+  - 1.0732
+  - 1.0167
+  - 0.9659
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

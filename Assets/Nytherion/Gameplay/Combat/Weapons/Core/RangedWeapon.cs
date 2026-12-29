@@ -122,7 +122,7 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
 
-            ProjectileRarityVisual.Apply(projectile, weaponData, useChargedProjectile);
+            ApplyProjectileVisual(projectile, useChargedProjectile);
 
             Vector2 normalizedDir = GetProjectileDirection(direction).normalized;
             float angle = Mathf.Atan2(normalizedDir.y, normalizedDir.x) * Mathf.Rad2Deg;
@@ -219,7 +219,11 @@ namespace Nytherion.GamePlay.Combat
             ApplyProjectileAnimation(projectile, animationVariantIndex);
             // 풀은 발사마다 원본 스케일을 복원합니다. 차징 보정 뒤에 한 번만 적용합니다.
             projectile.transform.localScale *= EffectSizeMultiplier;
-            if (collisionObj != null) collisionObj.effectSizeMultiplier = EffectSizeMultiplier;
+            if (collisionObj != null)
+            {
+                collisionObj.effectSizeMultiplier = EffectSizeMultiplier;
+                collisionObj.fullChargeAttackId = ActiveFullChargeAttackId;
+            }
             PlayFireSound();
             return projectile; 
         }
@@ -554,6 +558,12 @@ namespace Nytherion.GamePlay.Combat
             }
             if (projectile.TryGetComponent(out SpiritsGuidanceTrail trail))
                 trail.SetVariant(variantIndex);
+        }
+
+        /// <summary>발사된 투사체에 무기 등급 또는 속성 외형과 피격 이펙트를 적용합니다.</summary>
+        public virtual void ApplyProjectileVisual(GameObject projectile, bool useChargedProjectile = false)
+        {
+            ProjectileRarityVisual.Apply(projectile, weaponData, useChargedProjectile);
         }
 
         protected virtual void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent) { }

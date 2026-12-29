@@ -86,3 +86,10 @@ MonoBehaviour:
         mountedCapacityMultiplier: 1.5
         baseRegenDelay: 10
         mountedRegenDelay: 7
+        shieldBarSprite: {fileID: 21300000, guid: a6bebfb6b3db461498d845a61d54ce3b, type: 3}
+        hitEffectPrefab: {fileID: 5368819878935445956, guid: a31abc6703e0e1c41891d0a24fe567e4, type: 3}
+        hitSound: {fileID: 8300000, guid: 152289a86f484cffb70edf0e77e93c2b, type: 3}
+        hitSoundVolume: 0.46
+        hitSurfaceRadius: 0.21875
+        boostHitSurfaceRadius: 0.265625
+        hitEffectScale: 1.5

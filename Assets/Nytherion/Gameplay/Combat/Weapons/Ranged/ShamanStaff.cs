@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Nytherion.Core.Enums;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.Data.ScriptableObjects.Weapons;
-using System.Linq;
 
 namespace Nytherion.GamePlay.Combat
 {
@@ -54,15 +53,12 @@ namespace Nytherion.GamePlay.Combat
         {
             if (playerManager == null) return false;
 
-            PlayerRelicManager relicManager = playerManager.GetComponent<PlayerRelicManager>();
+            PlayerRelicManager relicManager = playerManager.playerRelicManager != null
+                ? playerManager.playerRelicManager
+                : playerManager.GetComponent<PlayerRelicManager>();
             if (relicManager == null) return false;
 
-            // "Eye of Abyss" 또는 "심연의 눈" 유물이 있는지 체크
-            bool hasAbyssEye = relicManager.GetCurrentRelics().Any(relic => 
-                relic != null && (relic.relicName == "Eye of Abyss" || relic.koreanName == "심연의 눈")
-            );
-
-            return hasAbyssEye;
+            return relicManager.IsRelicActive("Eye of Abyss");
         }
 
         private void CheckAbyssRelicAndSwapProjectile()

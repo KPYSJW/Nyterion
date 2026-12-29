@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_0
       rect:
         serializedVersion: 2
-        x: 369
-        y: 290
-        width: 130
-        height: 118
+        x: 278
+        y: 137
+        width: 83
+        height: 75
       alignment: 9
-      pivot: {x: 0.492308, y: 0.491525}
+      pivot: {x: 0.481928, y: 0.520000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 288
-        width: 125
-        height: 120
+        x: 362
+        y: 137
+        width: 81
+        height: 75
       alignment: 9
-      pivot: {x: 0.472000, y: 0.491667}
+      pivot: {x: 0.469136, y: 0.520000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_2
       rect:
         serializedVersion: 2
-        x: 237
-        y: 413
-        width: 112
-        height: 122
+        x: 1
+        y: 56
+        width: 70
+        height: 75
       alignment: 9
-      pivot: {x: 0.410714, y: 0.491803}
+      pivot: {x: 0.414286, y: 0.520000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 170
-        width: 109
-        height: 117
+        x: 204
+        y: 136
+        width: 73
+        height: 76
       alignment: 9
-      pivot: {x: 0.394495, y: 0.478632}
+      pivot: {x: 0.410959, y: 0.473684}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_4
       rect:
         serializedVersion: 2
-        x: 350
-        y: 414
-        width: 110
-        height: 121
+        x: 72
+        y: 56
+        width: 74
+        height: 75
       alignment: 9
-      pivot: {x: 0.390909, y: 0.471074}
+      pivot: {x: 0.418919, y: 0.466667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_5
       rect:
         serializedVersion: 2
-        x: 173
-        y: 175
-        width: 89
-        height: 112
+        x: 181
+        y: 33
+        width: 69
+        height: 22
       alignment: 9
-      pivot: {x: 0.370787, y: 0.419643}
+      pivot: {x: 0.449275, y: -0.863636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Cleave_6
       rect:
         serializedVersion: 2
-        x: 111
-        y: 174
-        width: 61
-        height: 113
+        x: 251
+        y: 36
+        width: 52
+        height: 19
       alignment: 9
-      pivot: {x: 0.081967, y: 0.424779}
+      pivot: {x: 0.288462, y: -1.210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_0
       rect:
         serializedVersion: 2
-        x: 127
-        y: 288
-        width: 127
-        height: 120
+        x: 147
+        y: 57
+        width: 81
+        height: 74
       alignment: 9
-      pivot: {x: 0.464567, y: 0.508333}
+      pivot: {x: 0.444444, y: 0.527027}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_1
       rect:
         serializedVersion: 2
-        x: 108
-        y: 411
-        width: 128
-        height: 124
+        x: 229
+        y: 57
+        width: 84
+        height: 74
       alignment: 9
-      pivot: {x: 0.468750, y: 0.491935}
+      pivot: {x: 0.464286, y: 0.527027}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_2
       rect:
         serializedVersion: 2
-        x: 255
-        y: 289
-        width: 113
-        height: 119
+        x: 383
+        y: 61
+        width: 57
+        height: 70
       alignment: 9
-      pivot: {x: 0.415929, y: 0.470588}
+      pivot: {x: 0.280702, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 409
-        width: 106
-        height: 126
+        x: 58
+        y: 135
+        width: 56
+        height: 77
       alignment: 9
-      pivot: {x: 0.377358, y: 0.500000}
+      pivot: {x: 0.214286, y: 0.480519}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_4
       rect:
         serializedVersion: 2
-        x: 283
-        y: 668
-        width: 102
-        height: 130
+        x: 441
+        y: 68
+        width: 48
+        height: 63
       alignment: 9
-      pivot: {x: 0.323529, y: 0.500000}
+      pivot: {x: 0.125000, y: 0.365079}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_5
       rect:
         serializedVersion: 2
-        x: 334
-        y: 804
-        width: 56
-        height: 131
+        x: 88
+        y: 22
+        width: 46
+        height: 33
       alignment: 9
-      pivot: {x: -0.017857, y: 0.511450}
+      pivot: {x: 0.108696, y: -0.272727}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_Return_6
       rect:
         serializedVersion: 2
-        x: 386
-        y: 668
-        width: 57
-        height: 130
+        x: 135
+        y: 27
+        width: 45
+        height: 28
       alignment: 9
-      pivot: {x: -0.017544, y: 0.507692}
+      pivot: {x: 0.088889, y: -0.535714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -391,232 +391,190 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_0
-      rect:
-        serializedVersion: 2
-        x: 263
-        y: 202
-        width: 129
-        height: 85
-      alignment: 9
-      pivot: {x: 0.465116, y: 0.117647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e56542a1fdaa9130800000000000000
-      internalID: 147121514
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_1
+      name: GreatSwordAttack_Base_Curse_Spin_0
       rect:
         serializedVersion: 2
         x: 1
-        y: 84
-        width: 121
-        height: 85
+        y: 2
+        width: 57
+        height: 53
       alignment: 9
-      pivot: {x: 0.264463, y: 0.117647}
+      pivot: {x: 0.807018, y: 0.094340}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45a711a71fd0dec80800000000000000
-      internalID: 59551658
+      spriteID: f068ad9a02fa28620800000000000000
+      internalID: 239474033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_2
+      name: GreatSwordAttack_Base_Curse_Spin_1
       rect:
         serializedVersion: 2
-        x: 123
-        y: 84
-        width: 104
-        height: 85
-      alignment: 9
-      pivot: {x: 0.000000, y: 0.117647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c3fcaaee865f8d630800000000000000
-      internalID: 212558227
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_3
-      rect:
-        serializedVersion: 2
-        x: 228
-        y: 88
-        width: 102
-        height: 81
-      alignment: 9
-      pivot: {x: -0.029412, y: 0.123457}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2408f107fb5a5f260800000000000000
-      internalID: 1152983
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_4
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 4
-        width: 106
-        height: 79
-      alignment: 9
-      pivot: {x: -0.009434, y: 0.126582}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8320f73d1b361ce0800000000000000
-      internalID: 187668291
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_5
-      rect:
-        serializedVersion: 2
-        x: 331
-        y: 89
-        width: 106
-        height: 80
-      alignment: 9
-      pivot: {x: 0.000000, y: 0.125000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d54f7c40f6d13e850800000000000000
-      internalID: 234149695
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_6
-      rect:
-        serializedVersion: 2
-        x: 108
-        y: 8
+        x: 115
+        y: 135
         width: 88
-        height: 75
+        height: 77
       alignment: 9
-      pivot: {x: -0.204545, y: 0.133333}
+      pivot: {x: 0.511364, y: 0.363636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2583abcf9f27b9960800000000000000
-      internalID: 125459112
+      spriteID: 49f1edc1eb35660f0800000000000000
+      internalID: 45394154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_7
+      name: GreatSwordAttack_Base_Curse_Spin_2
       rect:
         serializedVersion: 2
-        x: 197
-        y: 55
-        width: 75
-        height: 28
+        x: 1
+        y: 301
+        width: 86
+        height: 98
       alignment: 9
-      pivot: {x: -0.360000, y: 0.357143}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abdc95bb0ff846dc0800000000000000
-      internalID: 111243454
+      spriteID: ee9919f664217f8f0800000000000000
+      internalID: 231239286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_8
+      name: GreatSwordAttack_Base_Curse_Spin_3
       rect:
         serializedVersion: 2
-        x: 273
-        y: 55
-        width: 66
-        height: 28
+        x: 88
+        y: 301
+        width: 93
+        height: 98
       alignment: 9
-      pivot: {x: -0.545455, y: 0.357143}
+      pivot: {x: 0.537634, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44b0bef5570ca98b0800000000000000
-      internalID: 8342179
+      spriteID: e0ff9544d28589530800000000000000
+      internalID: 240761909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_9
+      name: GreatSwordAttack_Base_Curse_Spin_4
       rect:
         serializedVersion: 2
-        x: 340
-        y: 78
-        width: 11
-        height: 5
+        x: 364
+        y: 306
+        width: 92
+        height: 93
       alignment: 9
-      pivot: {x: -6.727273, y: -0.800000}
+      pivot: {x: 0.532609, y: 0.526882}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86718f3ecc917c800800000000000000
-      internalID: 36418628
+      spriteID: 3eea8cd88f0afdc30800000000000000
+      internalID: 23370967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Base_Curse_Slam_10
+      name: GreatSwordAttack_Base_Curse_Spin_5
       rect:
         serializedVersion: 2
-        x: 352
-        y: 82
-        width: 1
-        height: 1
+        x: 272
+        y: 303
+        width: 91
+        height: 96
       alignment: 9
-      pivot: {x: -75.000000, y: -7.000000}
+      pivot: {x: 0.527473, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8d379e7f29ad9680800000000000000
-      internalID: 255090005
+      spriteID: 09ab0dc5aef1014a0800000000000000
+      internalID: 40286153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Curse_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 302
+        width: 89
+        height: 97
+      alignment: 9
+      pivot: {x: 0.516854, y: 0.484536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e51008c831864b0800000000000000
+      internalID: 110180168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Curse_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 58
+        width: 68
+        height: 73
+      alignment: 9
+      pivot: {x: 0.647059, y: 0.643836}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6f576ea979336bf0800000000000000
+      internalID: 87703799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Curse_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 45
+        width: 3
+        height: 10
+      alignment: 9
+      pivot: {x: 14.666667, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ab2e6a2373873bf0800000000000000
+      internalID: 242601176
       vertices: []
       indices: 
       edges: []
@@ -625,12 +583,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_0
       rect:
         serializedVersion: 2
-        x: 136
-        y: 537
-        width: 155
-        height: 129
+        x: 416
+        y: 219
+        width: 94
+        height: 81
       alignment: 9
-      pivot: {x: 0.470968, y: 0.503876}
+      pivot: {x: 0.446809, y: 0.456790}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -647,11 +605,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 667
-        width: 146
-        height: 131
+        y: 213
+        width: 80
+        height: 87
       alignment: 9
-      pivot: {x: 0.431507, y: 0.503817}
+      pivot: {x: 0.337500, y: 0.494253}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +625,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 536
-        width: 134
-        height: 130
+        x: 82
+        y: 213
+        width: 85
+        height: 87
       alignment: 9
-      pivot: {x: 0.380597, y: 0.507692}
+      pivot: {x: 0.352941, y: 0.505747}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +646,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_3
       rect:
         serializedVersion: 2
-        x: 148
-        y: 667
-        width: 134
-        height: 131
+        x: 327
+        y: 217
+        width: 88
+        height: 83
       alignment: 9
-      pivot: {x: 0.380597, y: 0.503817}
+      pivot: {x: 0.363636, y: 0.518072}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +667,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_4
       rect:
         serializedVersion: 2
-        x: 292
-        y: 537
-        width: 133
-        height: 129
+        x: 168
+        y: 213
+        width: 90
+        height: 87
       alignment: 9
-      pivot: {x: 0.383459, y: 0.511628}
+      pivot: {x: 0.377778, y: 0.505747}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +688,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_5
       rect:
         serializedVersion: 2
-        x: 201
-        y: 803
-        width: 132
-        height: 132
+        x: 259
+        y: 214
+        width: 67
+        height: 86
       alignment: 9
-      pivot: {x: 0.386364, y: 0.515152}
+      pivot: {x: 0.373134, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -752,11 +710,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 799
-        width: 106
-        height: 136
+        y: 132
+        width: 56
+        height: 80
       alignment: 9
-      pivot: {x: 0.320755, y: 0.514706}
+      pivot: {x: 0.250000, y: 0.512500}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -772,12 +730,12 @@ TextureImporter:
       name: GreatSwordAttack_Base_Curse_DashRise_7
       rect:
         serializedVersion: 2
-        x: 108
-        y: 799
-        width: 92
-        height: 136
+        x: 59
+        y: 13
+        width: 28
+        height: 42
       alignment: 9
-      pivot: {x: 0.358696, y: 0.514706}
+      pivot: {x: -0.428571, y: 0.547619}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -814,17 +772,15 @@ TextureImporter:
       GreatSwordAttack_Base_Curse_Return_4: 201263993
       GreatSwordAttack_Base_Curse_Return_5: 185904554
       GreatSwordAttack_Base_Curse_Return_6: 120421375
-      GreatSwordAttack_Base_Curse_Slam_0: 147121514
-      GreatSwordAttack_Base_Curse_Slam_1: 59551658
-      GreatSwordAttack_Base_Curse_Slam_2: 212558227
-      GreatSwordAttack_Base_Curse_Slam_3: 1152983
-      GreatSwordAttack_Base_Curse_Slam_4: 187668291
-      GreatSwordAttack_Base_Curse_Slam_5: 234149695
-      GreatSwordAttack_Base_Curse_Slam_6: 125459112
-      GreatSwordAttack_Base_Curse_Slam_7: 111243454
-      GreatSwordAttack_Base_Curse_Slam_8: 8342179
-      GreatSwordAttack_Base_Curse_Slam_9: 36418628
-      GreatSwordAttack_Base_Curse_Slam_10: 255090005
+      GreatSwordAttack_Base_Curse_Spin_0: 239474033
+      GreatSwordAttack_Base_Curse_Spin_1: 45394154
+      GreatSwordAttack_Base_Curse_Spin_2: 231239286
+      GreatSwordAttack_Base_Curse_Spin_3: 240761909
+      GreatSwordAttack_Base_Curse_Spin_4: 23370967
+      GreatSwordAttack_Base_Curse_Spin_5: 40286153
+      GreatSwordAttack_Base_Curse_Spin_6: 110180168
+      GreatSwordAttack_Base_Curse_Spin_7: 87703799
+      GreatSwordAttack_Base_Curse_Spin_8: 242601176
       GreatSwordAttack_Base_Curse_DashRise_0: 203888381
       GreatSwordAttack_Base_Curse_DashRise_1: 96908509
       GreatSwordAttack_Base_Curse_DashRise_2: 158014688

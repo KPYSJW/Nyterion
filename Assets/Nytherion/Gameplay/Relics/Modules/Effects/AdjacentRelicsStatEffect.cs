@@ -21,18 +21,72 @@ namespace Nytherion.Gameplay.Relics.Modules
         public bool isPercentage = true;
 
         [NonSerialized] private PlayerManager cachedPlayerManager;
+        [NonSerialized] private RelicManager subscribedRelicManager;
         [NonSerialized] private StatModifier activeModifier;
+        [NonSerialized] private int appliedLevel;
+        [NonSerialized] private int lastAdjacentCount = -1;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
         {
-            RemoveEffect(cachedPlayerManager, level);
+            RemoveEffect(cachedPlayerManager != null ? cachedPlayerManager : playerManager, level);
             if (playerManager == null) return;
 
             cachedPlayerManager = playerManager;
+            appliedLevel = level;
+            lastAdjacentCount = -1;
+
+            subscribedRelicManager = UnityEngine.Object.FindObjectOfType<RelicManager>();
+            if (subscribedRelicManager != null)
+            {
+                subscribedRelicManager.OnRelicStateChanged -= HandleBoardStateChanged;
+                subscribedRelicManager.OnRelicStateChanged += HandleBoardStateChanged;
+            }
+
+            RefreshModifier();
+        }
+
+        public override void RemoveEffect(PlayerManager playerManager, int level)
+        {
+            if (subscribedRelicManager != null)
+            {
+                subscribedRelicManager.OnRelicStateChanged -= HandleBoardStateChanged;
+                subscribedRelicManager = null;
+            }
+
+            PlayerManager targetPlayer = cachedPlayerManager != null ? cachedPlayerManager : playerManager;
+            if (targetPlayer != null && activeModifier != null)
+            {
+                targetPlayer.RemoveTemporaryStatModifier(activeModifier);
+            }
+
+            activeModifier = null;
+            cachedPlayerManager = null;
+            lastAdjacentCount = -1;
+        }
+
+        private void HandleBoardStateChanged()
+        {
+            if (cachedPlayerManager == null) return;
+            RefreshModifier();
+        }
+
+        private void RefreshModifier()
+        {
+            if (cachedPlayerManager == null) return;
+
             int adjacentCount = CountAdjacentRelics();
+            if (adjacentCount == lastAdjacentCount) return;
+
+            if (activeModifier != null)
+            {
+                cachedPlayerManager.RemoveTemporaryStatModifier(activeModifier);
+                activeModifier = null;
+            }
+
+            lastAdjacentCount = adjacentCount;
             if (adjacentCount <= 0) return;
 
-            float perUnit = bonusPerAdjacent + bonusPerAdjacentPerLevel * Mathf.Max(0, level - 1);
+            float perUnit = bonusPerAdjacent + bonusPerAdjacentPerLevel * Mathf.Max(0, appliedLevel - 1);
             float totalBonus = perUnit * adjacentCount;
             if (Mathf.Approximately(totalBonus, 0f)) return;
 
@@ -46,19 +100,11 @@ namespace Nytherion.Gameplay.Relics.Modules
             cachedPlayerManager.AddTemporaryStatModifier(activeModifier);
         }
 
-        public override void RemoveEffect(PlayerManager playerManager, int level)
-        {
-            if (cachedPlayerManager != null && activeModifier != null)
-            {
-                cachedPlayerManager.RemoveTemporaryStatModifier(activeModifier);
-                activeModifier = null;
-            }
-            cachedPlayerManager = null;
-        }
-
         private int CountAdjacentRelics()
         {
-            RelicManager relicManager = UnityEngine.Object.FindObjectOfType<RelicManager>();
+            RelicManager relicManager = subscribedRelicManager != null
+                ? subscribedRelicManager
+                : UnityEngine.Object.FindObjectOfType<RelicManager>();
             if (relicManager == null) return 0;
 
             foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())

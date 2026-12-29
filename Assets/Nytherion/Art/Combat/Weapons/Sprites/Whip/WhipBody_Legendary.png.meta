@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: 61cc0a363da544096361176e44aaf578
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 122
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b2ff35431714d350800000000000000
+      internalID: 255462785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 72
+        width: 62
+        height: 39
+      alignment: 9
+      pivot: {x: 0.435484, y: 0.487179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e58a3175caadc350800000000000000
+      internalID: 186161121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 249
+        width: 48
+        height: 117
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.059829}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20eee800f75ccd460800000000000000
+      internalID: 5038051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 179
+        width: 117
+        height: 62
+      alignment: 9
+      pivot: {x: 0.931624, y: 0.096774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae60f8bc89a7ad10800000000000000
+      internalID: 157643356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 32
+        width: 106
+        height: 31
+      alignment: 9
+      pivot: {x: 0.075472, y: 0.741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 232defdf5ea82e150800000000000000
+      internalID: 94701344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 266
+        width: 71
+        height: 100
+      alignment: 9
+      pivot: {x: 0.098592, y: 0.920000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a4f4f03b0ede270800000000000000
+      internalID: 249614433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 246
+        width: 51
+        height: 120
+      alignment: 9
+      pivot: {x: 0.098039, y: 0.933333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: add3b1cce63e089c0800000000000000
+      internalID: 74900689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 244
+        width: 38
+        height: 122
+      alignment: 9
+      pivot: {x: 0.815789, y: 0.934426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eff96c05c8bd683f0800000000000000
+      internalID: 261077766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Swing_8
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 282
+        width: 103
+        height: 84
+      alignment: 9
+      pivot: {x: 0.922330, y: 0.916667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c48b24c8be41b60800000000000000
+      internalID: 181919706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 113
+        width: 120
+        height: 55
+      alignment: 9
+      pivot: {x: 0.933333, y: 0.890909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f03d8e8d7603b10800000000000000
+      internalID: 113522320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_1
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 32
+        width: 106
+        height: 31
+      alignment: 9
+      pivot: {x: 0.075472, y: 0.258065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c3d925f0b5a3b00800000000000000
+      internalID: 160641983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 266
+        width: 71
+        height: 100
+      alignment: 9
+      pivot: {x: 0.098592, y: 0.080000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ba020acf097012d0800000000000000
+      internalID: 38541542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 243
+        width: 46
+        height: 123
+      alignment: 9
+      pivot: {x: 0.108696, y: 0.065041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e831c7a1dc624d0800000000000000
+      internalID: 211600671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_4
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 252
+        width: 52
+        height: 114
+      alignment: 9
+      pivot: {x: 0.865385, y: 0.070175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dce1ff7f2ea732c0800000000000000
+      internalID: 65725425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Return_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 122
+        width: 85
+        height: 46
+      alignment: 9
+      pivot: {x: 1.000000, y: 0.130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf4fcf4ddfe067e00800000000000000
+      internalID: 60200020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 8
+        width: 77
+        height: 18
+      alignment: 9
+      pivot: {x: 1.051948, y: 0.277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d31b55759ac6120800000000000000
+      internalID: 239596998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 10
+        width: 149
+        height: 16
+      alignment: 9
+      pivot: {x: -0.026846, y: 0.312500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec419244265801e90800000000000000
+      internalID: 245911172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 15
+        width: 150
+        height: 11
+      alignment: 9
+      pivot: {x: -0.026667, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9b462989b23a2530800000000000000
+      internalID: 57431284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 12
+        width: 161
+        height: 14
+      alignment: 9
+      pivot: {x: -0.024845, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ad11bc54ee55afc0800000000000000
+      internalID: 78685689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 41
+        width: 155
+        height: 22
+      alignment: 9
+      pivot: {x: -0.019355, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5530b57eec0a9f390800000000000000
+      internalID: 83158474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 118
+        width: 137
+        height: 50
+      alignment: 9
+      pivot: {x: 0.029197, y: 0.160000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31e255ef01b9aa260800000000000000
+      internalID: 37161139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 279
+        width: 69
+        height: 87
+      alignment: 9
+      pivot: {x: 0.246377, y: 0.091954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73519e358c78a20c0800000000000000
+      internalID: 216132123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 183
+        width: 98
+        height: 58
+      alignment: 9
+      pivot: {x: 0.918367, y: 0.103448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613ad24a717129be0800000000000000
+      internalID: 229189622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 37
+        width: 132
+        height: 26
+      alignment: 9
+      pivot: {x: 0.939394, y: 0.192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c78b2e91fa27af010800000000000000
+      internalID: 164580741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 116
+        height: 21
+      alignment: 9
+      pivot: {x: 0.068966, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7d94f1ec626f2db0800000000000000
+      internalID: 18891247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 179
+        width: 78
+        height: 62
+      alignment: 9
+      pivot: {x: 0.102564, y: 0.887097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f8db0c6b9354ea80800000000000000
+      internalID: 241589924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 285
+        width: 53
+        height: 81
+      alignment: 9
+      pivot: {x: 0.113208, y: 0.901235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8c42f3c4c51fb2a0800000000000000
+      internalID: 45334756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 289
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.829787, y: 0.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7cc11fd506f27700800000000000000
+      internalID: 159814963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 116
+        width: 113
+        height: 52
+      alignment: 9
+      pivot: {x: 0.929204, y: 0.884615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 511c42596358050b0800000000000000
+      internalID: 8745750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 76
+        width: 131
+        height: 35
+      alignment: 9
+      pivot: {x: 0.938931, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1c8b009866bdbc10800000000000000
+      internalID: 130676684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 41
+        width: 115
+        height: 22
+      alignment: 9
+      pivot: {x: 0.069565, y: 0.318182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71587a7dabb72b0a0800000000000000
+      internalID: 170215880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 181
+        width: 76
+        height: 60
+      alignment: 9
+      pivot: {x: 0.105263, y: 0.116667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccaab8b1c667511a0800000000000000
+      internalID: 186199309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 293
+        width: 71
+        height: 73
+      alignment: 9
+      pivot: {x: 0.098592, y: 0.095890}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a9b39dd9a555bf0800000000000000
+      internalID: 132897369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 288
+        width: 55
+        height: 78
+      alignment: 9
+      pivot: {x: 0.127273, y: 0.102564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 303b155f03912f3a0800000000000000
+      internalID: 10501568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 286
+        width: 54
+        height: 80
+      alignment: 9
+      pivot: {x: 0.129630, y: 0.100000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdc26a95caf400550800000000000000
+      internalID: 265570314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 178
+        width: 101
+        height: 63
+      alignment: 9
+      pivot: {x: 0.069307, y: 0.126984}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e574e5fbebfbf4790800000000000000
+      internalID: 52987953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 69
+        width: 106
+        height: 42
+      alignment: 9
+      pivot: {x: 0.066038, y: 0.309524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a4f22d0dbaf04b0800000000000000
+      internalID: 264049677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_8
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 171
+        width: 54
+        height: 70
+      alignment: 9
+      pivot: {x: 0.129630, y: 0.700000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d28ba795dd05460800000000000000
+      internalID: 119310369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_9
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 122
+        width: 56
+        height: 46
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c14f2c2c52f6f1a70800000000000000
+      internalID: 77504281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_10
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 114
+        width: 49
+        height: 54
+      alignment: 9
+      pivot: {x: 0.163265, y: 0.407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c07a8e22bb45e9880800000000000000
+      internalID: 14353889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_11
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 34
+        width: 62
+        height: 29
+      alignment: 9
+      pivot: {x: 0.129032, y: 0.655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c39963de3de4ff30800000000000000
+      internalID: 247034498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_12
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 67
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.156863, y: 0.840909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 684da98a027e8ac00800000000000000
+      internalID: 66764113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashBack_13
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 122
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f4b49ae2c558f580800000000000000
+      internalID: 86246263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_0
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 173
+        width: 114
+        height: 68
+      alignment: 9
+      pivot: {x: 0.929825, y: 0.897059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 711257dfc8eec87c0800000000000000
+      internalID: 72982655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_1
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 122
+        width: 106
+        height: 46
+      alignment: 9
+      pivot: {x: 0.943396, y: 0.826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22d6a260ad9152c0800000000000000
+      internalID: 29999004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 170
+        width: 47
+        height: 71
+      alignment: 9
+      pivot: {x: 0.851064, y: 0.521127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c72c4e99f2ee22230800000000000000
+      internalID: 257922390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 69
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.272727, y: 0.738095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a652c5540a8a4c0800000000000000
+      internalID: 207687324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 28
+        width: 57
+        height: 35
+      alignment: 9
+      pivot: {x: 0.140351, y: 0.828571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5857c04395f0620800000000000000
+      internalID: 265197394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_SwingRewind_5
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 122
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15a6881e3068d04b0800000000000000
+      internalID: 229281804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_0
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 288
+        width: 66
+        height: 78
+      alignment: 9
+      pivot: {x: 0.969697, y: 0.089744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f5e814eb8076380800000000000000
+      internalID: 24924414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 171
+        width: 63
+        height: 70
+      alignment: 9
+      pivot: {x: 0.317460, y: 0.114286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41e208f5cf2752100800000000000000
+      internalID: 91288047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_2
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 185
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4b7445f9a370d8f0800000000000000
+      internalID: 150266180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_3
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 113
+        width: 37
+        height: 55
+      alignment: 9
+      pivot: {x: 0.297297, y: 0.309091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e438e1c814f09b0800000000000000
+      internalID: 257104361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 33
+        width: 63
+        height: 30
+      alignment: 9
+      pivot: {x: 0.142857, y: 0.633333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cab1472202547250800000000000000
+      internalID: 19731655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ReturnRewind_5
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 122
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba5cd8c799bc9ac0800000000000000
+      internalID: 5642282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_0
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 74
+        width: 133
+        height: 37
+      alignment: 9
+      pivot: {x: 0.030075, y: 0.270270}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c3c21b2ae64afe70800000000000000
+      internalID: 182564075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 271
+        width: 68
+        height: 95
+      alignment: 9
+      pivot: {x: 0.073529, y: 0.831579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 535dfa632beeb6c50800000000000000
+      internalID: 147299205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_2
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 67
+        width: 76
+        height: 44
+      alignment: 9
+      pivot: {x: 0.460526, y: 0.818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b41b82791f85b5660800000000000000
+      internalID: 220703135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_3
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 178
+        width: 39
+        height: 63
+      alignment: 9
+      pivot: {x: 0.179487, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83aa1042967346a90800000000000000
+      internalID: 225638594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_4
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 33
+        width: 63
+        height: 30
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.700000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f0ece1dc25302f0800000000000000
+      internalID: 18512014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_ThrustRewind_5
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 122
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0292341e02590360800000000000000
+      internalID: 51448355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 66
+        width: 124
+        height: 45
+      alignment: 9
+      pivot: {x: 0.935484, y: 0.844444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0769f129d95489900800000000000000
+      internalID: 227618488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_1
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 73
+        width: 115
+        height: 38
+      alignment: 9
+      pivot: {x: 0.939130, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c54f73c42f44780800000000000000
+      internalID: 53888698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_2
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 180
+        width: 48
+        height: 61
+      alignment: 9
+      pivot: {x: 0.875000, y: 0.557377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16110a491a1b8a900800000000000000
+      internalID: 252148118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_3
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 74
+        width: 55
+        height: 37
+      alignment: 9
+      pivot: {x: 0.272727, y: 0.783784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3015cb808d744ec0800000000000000
+      internalID: 196509562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_4
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 28
+        width: 58
+        height: 35
+      alignment: 9
+      pivot: {x: 0.137931, y: 0.828571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc99122712a877d0800000000000000
+      internalID: 233679575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Legendary_LashRewind_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 65
+        width: 50
+        height: 46
+      alignment: 9
+      pivot: {x: 0.160000, y: 0.869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a015daff405eea0800000000000000
+      internalID: 1299235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipBody_Legendary_Swing_0: 255462785
+      WhipBody_Legendary_Swing_1: 186161121
+      WhipBody_Legendary_Swing_2: 5038051
+      WhipBody_Legendary_Swing_3: 157643356
+      WhipBody_Legendary_Swing_4: 94701344
+      WhipBody_Legendary_Swing_5: 249614433
+      WhipBody_Legendary_Swing_6: 74900689
+      WhipBody_Legendary_Swing_7: 261077766
+      WhipBody_Legendary_Swing_8: 181919706
+      WhipBody_Legendary_Return_0: 113522320
+      WhipBody_Legendary_Return_1: 160641983
+      WhipBody_Legendary_Return_2: 38541542
+      WhipBody_Legendary_Return_3: 211600671
+      WhipBody_Legendary_Return_4: 65725425
+      WhipBody_Legendary_Return_5: 60200020
+      WhipBody_Legendary_Thrust_0: 239596998
+      WhipBody_Legendary_Thrust_1: 245911172
+      WhipBody_Legendary_Thrust_2: 57431284
+      WhipBody_Legendary_Thrust_3: 78685689
+      WhipBody_Legendary_Thrust_4: 83158474
+      WhipBody_Legendary_Thrust_5: 37161139
+      WhipBody_Legendary_Lash_0: 216132123
+      WhipBody_Legendary_Lash_1: 229189622
+      WhipBody_Legendary_Lash_2: 164580741
+      WhipBody_Legendary_Lash_3: 18891247
+      WhipBody_Legendary_Lash_4: 241589924
+      WhipBody_Legendary_Lash_5: 45334756
+      WhipBody_Legendary_Lash_6: 159814963
+      WhipBody_Legendary_Lash_7: 8745750
+      WhipBody_Legendary_LashBack_0: 130676684
+      WhipBody_Legendary_LashBack_1: 170215880
+      WhipBody_Legendary_LashBack_2: 186199309
+      WhipBody_Legendary_LashBack_3: 132897369
+      WhipBody_Legendary_LashBack_4: 10501568
+      WhipBody_Legendary_LashBack_5: 265570314
+      WhipBody_Legendary_LashBack_6: 52987953
+      WhipBody_Legendary_LashBack_7: 264049677
+      WhipBody_Legendary_LashBack_8: 119310369
+      WhipBody_Legendary_LashBack_9: 77504281
+      WhipBody_Legendary_LashBack_10: 14353889
+      WhipBody_Legendary_LashBack_11: 247034498
+      WhipBody_Legendary_LashBack_12: 66764113
+      WhipBody_Legendary_LashBack_13: 86246263
+      WhipBody_Legendary_SwingRewind_0: 72982655
+      WhipBody_Legendary_SwingRewind_1: 29999004
+      WhipBody_Legendary_SwingRewind_2: 257922390
+      WhipBody_Legendary_SwingRewind_3: 207687324
+      WhipBody_Legendary_SwingRewind_4: 265197394
+      WhipBody_Legendary_SwingRewind_5: 229281804
+      WhipBody_Legendary_ReturnRewind_0: 24924414
+      WhipBody_Legendary_ReturnRewind_1: 91288047
+      WhipBody_Legendary_ReturnRewind_2: 150266180
+      WhipBody_Legendary_ReturnRewind_3: 257104361
+      WhipBody_Legendary_ReturnRewind_4: 19731655
+      WhipBody_Legendary_ReturnRewind_5: 5642282
+      WhipBody_Legendary_ThrustRewind_0: 182564075
+      WhipBody_Legendary_ThrustRewind_1: 147299205
+      WhipBody_Legendary_ThrustRewind_2: 220703135
+      WhipBody_Legendary_ThrustRewind_3: 225638594
+      WhipBody_Legendary_ThrustRewind_4: 18512014
+      WhipBody_Legendary_ThrustRewind_5: 51448355
+      WhipBody_Legendary_LashRewind_0: 227618488
+      WhipBody_Legendary_LashRewind_1: 53888698
+      WhipBody_Legendary_LashRewind_2: 252148118
+      WhipBody_Legendary_LashRewind_3: 196509562
+      WhipBody_Legendary_LashRewind_4: 233679575
+      WhipBody_Legendary_LashRewind_5: 1299235
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -7,6 +7,7 @@ using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.GamePlay.Skills;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,8 +37,11 @@ namespace Nytherion.Gameplay.Relics.Modules
         private PlayerManager subscribedPlayerManager;
         private PlayerCombat subscribedPlayerCombat;
         private PlayerHealth subscribedShieldHealth;
+        private PlayerHealth displayedShieldHealth;
         private DungeonManager subscribedDungeonManager;
         private bool subscribedPlayerDeath;
+        private bool subscribedPlayerHealthChanged;
+        private float lastObservedMaxHealth = -1f;
 
         private Vector3 lastPlayerPosition;
         private bool hasLastPlayerPosition;
@@ -88,6 +92,17 @@ namespace Nytherion.Gameplay.Relics.Modules
         private float shieldActiveRegenTotal = 10f;
         private bool shieldIsUp;
         private ValkyrieShieldVFX shieldVfxInstance;
+        private Sprite shieldBarSprite;
+        private BubbleShieldHitEffect shieldHitEffectPrefab;
+        private AudioClip shieldHitSound;
+        private float shieldHitSoundVolume = 0.46f;
+        private float shieldHitSurfaceRadius = 0.21875f;
+        private float shieldBoostHitSurfaceRadius = 0.265625f;
+        private float shieldHitEffectScale = 1.5f;
+        private readonly List<BubbleShieldHitEffect> shieldHitEffects = new List<BubbleShieldHitEffect>(4);
+        private AudioSource shieldHitAudioSource;
+        private float lastShieldHitSoundTime = float.NegativeInfinity;
+        private int shieldHitEffectPlayCount;
 
         // === B4. 집속 수정 (DroneFocusCrystal) ===
         private object crystalSource;
@@ -143,6 +158,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         public float LaserCooldownRemaining => laserCooldownRemaining;
         public int LaserFireCount => laserFireCount;
         public ValkyrieShieldVFX ShieldVfxInstance => shieldVfxInstance;
+        public Sprite ShieldBarSprite => shieldBarSprite;
+        public int ShieldHitEffectPlayCount => shieldHitEffectPlayCount;
+        public IReadOnlyList<BubbleShieldHitEffect> ShieldHitEffects => shieldHitEffects;
         public ValkyrieLaser LaserInstance => laserInstance;
         public IReadOnlyList<ValkyrieBombBot> ActiveBombBots => activeBombBots;
 
@@ -568,7 +586,14 @@ namespace Nytherion.Gameplay.Relics.Modules
             float baseMaxHealthRatio,
             float mountedCapacityMultiplier,
             float baseRegenDelay,
-            float mountedRegenDelay)
+            float mountedRegenDelay,
+            Sprite barSprite = null,
+            BubbleShieldHitEffect hitEffectPrefab = null,
+            AudioClip hitSound = null,
+            float hitSoundVolume = 0.46f,
+            float hitSurfaceRadius = 0.21875f,
+            float boostHitSurfaceRadius = 0.265625f,
+            float hitEffectScale = 1.5f)
         {
             bool wasEquipped = shieldEquipped;
 
@@ -580,9 +605,17 @@ namespace Nytherion.Gameplay.Relics.Modules
             shieldMountedCapacityMult = Mathf.Max(1f, mountedCapacityMultiplier);
             shieldBaseRegenDelay = Mathf.Max(0.5f, baseRegenDelay);
             shieldMountedRegenDelay = Mathf.Max(0.5f, mountedRegenDelay);
+            shieldBarSprite = barSprite;
+            shieldHitEffectPrefab = hitEffectPrefab;
+            shieldHitSound = hitSound;
+            shieldHitSoundVolume = Mathf.Clamp01(hitSoundVolume);
+            shieldHitSurfaceRadius = Mathf.Clamp(hitSurfaceRadius, 0.05f, 0.5f);
+            shieldBoostHitSurfaceRadius = Mathf.Clamp(boostHitSurfaceRadius, 0.05f, 0.5f);
+            shieldHitEffectScale = Mathf.Max(0.1f, hitEffectScale);
 
             RefreshOwnerComponentReferences();
             SyncSubscriptions();
+            lastObservedMaxHealth = playerHealth != null ? playerHealth.MaxHealth : -1f;
             RecalculateShieldCapacity(wasEquipped);
 
             if (!wasEquipped)
@@ -592,9 +625,11 @@ namespace Nytherion.Gameplay.Relics.Modules
                 shieldCurrent = 0f;
                 shieldActiveRegenTotal = GetCurrentShieldRegenDelay();
                 shieldRegenRemaining = shieldActiveRegenTotal;
+                DeactivateShieldHitEffects();
                 shieldVfxInstance?.HideImmediate();
             }
 
+            SyncShieldDisplay();
             SyncDroneVisuals();
         }
 
@@ -614,7 +649,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             shieldMax = 0f;
             shieldRegenRemaining = 0f;
             SyncShieldAbsorberRegistration();
+            DeactivateShieldHitEffects();
             shieldVfxInstance?.HideImmediate();
+            SyncShieldDisplay();
             SyncDroneVisuals();
         }
 
@@ -659,6 +696,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 shieldVfxInstance.SetBoostStyle(thrusterActive && IsMounted);
             }
+            SyncShieldDisplay();
         }
 
         private float AbsorbIncomingDamage(float incomingDamage, Vector2 hitPoint)
@@ -684,7 +722,140 @@ namespace Nytherion.Gameplay.Relics.Modules
                 SyncDroneVisuals();
             }
 
+            PlayShieldHitFeedback(hitPoint);
+            SyncShieldDisplay();
+
             return remaining;
+        }
+
+        private void SyncShieldDisplay()
+        {
+            PlayerHealth targetHealth = isActiveAndEnabled && shieldEquipped && !shieldPendingRemove && IsMounted
+                ? playerHealth
+                : null;
+
+            if (displayedShieldHealth != null && displayedShieldHealth != targetHealth)
+            {
+                displayedShieldHealth.ClearCustomShieldDisplay();
+                displayedShieldHealth = null;
+            }
+
+            if (targetHealth == null)
+            {
+                return;
+            }
+
+            displayedShieldHealth = targetHealth;
+            if (shieldIsUp && shieldCurrent > 0f && shieldMax > 0f)
+            {
+                targetHealth.SetCustomShieldDisplay(shieldCurrent, shieldMax, shieldBarSprite);
+            }
+            else
+            {
+                targetHealth.ClearCustomShieldDisplay();
+            }
+        }
+
+        private void ClearDisplayedShield()
+        {
+            if (displayedShieldHealth != null)
+            {
+                displayedShieldHealth.ClearCustomShieldDisplay();
+                displayedShieldHealth = null;
+            }
+        }
+
+        private void PlayShieldHitFeedback(Vector2 hitPoint)
+        {
+            PlayShieldHitSound();
+
+            if (shieldHitEffectPrefab == null) return;
+            EnsureShieldVfxInstance();
+            if (shieldVfxInstance == null || shieldVfxInstance.Renderer == null || !shieldVfxInstance.Renderer.enabled)
+            {
+                return;
+            }
+
+            SyncShieldVfxTransform();
+            Vector2 playerCenter = playerManager != null
+                ? (Vector2)playerManager.transform.position
+                : (Vector2)transform.position;
+            Vector2 shieldCenter = shieldVfxInstance.transform.position;
+            Vector2 direction;
+            if ((hitPoint - playerCenter).sqrMagnitude < 0.0001f)
+            {
+                direction = Vector2.up;
+            }
+            else
+            {
+                direction = hitPoint - shieldCenter;
+                if (direction.sqrMagnitude < 0.0001f)
+                {
+                    direction = Vector2.up;
+                }
+            }
+
+            BubbleShieldHitEffect effect = null;
+            for (int i = 0; i < shieldHitEffects.Count; i++)
+            {
+                BubbleShieldHitEffect candidate = shieldHitEffects[i];
+                if (candidate != null && !candidate.gameObject.activeSelf)
+                {
+                    effect = candidate;
+                    break;
+                }
+            }
+
+            if (effect == null)
+            {
+                effect = Instantiate(shieldHitEffectPrefab, shieldVfxInstance.transform);
+                if (effect.gameObject.scene != gameObject.scene)
+                {
+                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(effect.gameObject, gameObject.scene);
+                }
+                shieldHitEffects.Add(effect);
+            }
+
+            float surfaceRadius = shieldVfxInstance.IsUsingBoostSheet
+                ? shieldBoostHitSurfaceRadius
+                : shieldHitSurfaceRadius;
+            effect.Play(shieldVfxInstance.Renderer, direction.normalized, surfaceRadius, shieldHitEffectScale);
+            shieldHitEffectPlayCount++;
+        }
+
+        private void PlayShieldHitSound()
+        {
+            if (!isActiveAndEnabled || shieldHitSound == null || shieldHitSoundVolume <= 0f) return;
+            if (Time.unscaledTime - lastShieldHitSoundTime < 0.1f) return;
+            float sfxVolume = UserSettings.GetSfxVolume();
+            if (sfxVolume <= 0f) return;
+
+            if (shieldHitAudioSource == null)
+            {
+                GameObject audioObj = new GameObject("ValkyrieShieldHitAudio");
+                audioObj.transform.SetParent(transform, false);
+                shieldHitAudioSource = audioObj.AddComponent<AudioSource>();
+                shieldHitAudioSource.playOnAwake = false;
+                shieldHitAudioSource.loop = false;
+                shieldHitAudioSource.spatialBlend = 0f;
+                shieldHitAudioSource.dopplerLevel = 0f;
+                shieldHitAudioSource.reverbZoneMix = 0f;
+            }
+
+            shieldHitAudioSource.volume = sfxVolume;
+            lastShieldHitSoundTime = Time.unscaledTime;
+            shieldHitAudioSource.PlayOneShot(shieldHitSound, Mathf.Clamp01(shieldHitSoundVolume));
+        }
+
+        private void DeactivateShieldHitEffects()
+        {
+            for (int i = 0; i < shieldHitEffects.Count; i++)
+            {
+                if (shieldHitEffects[i] != null)
+                {
+                    shieldHitEffects[i].gameObject.SetActive(false);
+                }
+            }
         }
 
         private void SyncShieldAbsorberRegistration()
@@ -701,6 +872,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 subscribedShieldHealth.RegisterDamageAbsorber(AbsorbIncomingDamage);
             }
+            SyncShieldDisplay();
         }
 
         private void EnsureShieldVfxInstance()
@@ -1018,6 +1190,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                         shieldIsUp = true;
                         EnsureShieldVfxInstance();
                         shieldVfxInstance?.PlaySpawn(thrusterActive);
+                        SyncShieldDisplay();
                         SyncDroneVisuals();
                     }
                 }
@@ -1047,6 +1220,11 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private void Update()
         {
+            if (shieldHitAudioSource != null && shieldHitAudioSource.isPlaying)
+            {
+                shieldHitAudioSource.volume = UserSettings.GetSfxVolume();
+            }
+
             if (Time.timeScale <= 0f) return;
 
             RefreshOwnerComponentReferences();
@@ -1113,8 +1291,10 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 // 드론 해제/다른 무기 교체 시 즉시 로봇 무폭발 회수, 보호막 VFX 숨김(파괴 연출 없음), 진행 중 레이저 취소
                 DespawnAllBombBotsWithoutExplosion();
+                DeactivateShieldHitEffects();
                 shieldVfxInstance?.HideImmediate();
                 laserInstance?.CancelImmediate();
+                SyncShieldDisplay();
             }
             else
             {
@@ -1129,6 +1309,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                     }
                     SyncShieldVfxTransform();
                 }
+                SyncShieldDisplay();
                 ValkyrieWeapon mountedDrone = GetMountedDrone();
                 if (mountedDrone != null)
                 {
@@ -1232,6 +1413,17 @@ namespace Nytherion.Gameplay.Relics.Modules
                 subscribedPlayerDeath = false;
             }
 
+            if (active && !subscribedPlayerHealthChanged)
+            {
+                PlayerHealth.OnHealthChanged += HandlePlayerHealthChanged;
+                subscribedPlayerHealthChanged = true;
+            }
+            else if (!active && subscribedPlayerHealthChanged)
+            {
+                PlayerHealth.OnHealthChanged -= HandlePlayerHealthChanged;
+                subscribedPlayerHealthChanged = false;
+            }
+
             SyncShieldAbsorberRegistration();
         }
 
@@ -1258,6 +1450,11 @@ namespace Nytherion.Gameplay.Relics.Modules
                 PlayerHealth.OnPlayerDied -= HandlePlayerDied;
                 subscribedPlayerDeath = false;
             }
+            if (subscribedPlayerHealthChanged)
+            {
+                PlayerHealth.OnHealthChanged -= HandlePlayerHealthChanged;
+                subscribedPlayerHealthChanged = false;
+            }
             if (subscribedShieldHealth != null)
             {
                 subscribedShieldHealth.UnregisterDamageAbsorber(AbsorbIncomingDamage);
@@ -1279,9 +1476,18 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             if (shieldEquipped)
             {
+                lastObservedMaxHealth = playerHealth != null ? playerHealth.MaxHealth : -1f;
                 RecalculateShieldCapacity(preserveState: true);
             }
             GetMountedDrone()?.RequestPoolPrewarm();
+        }
+
+        private void HandlePlayerHealthChanged(float current, float max)
+        {
+            if (!shieldEquipped || playerHealth == null) return;
+            if (Mathf.Approximately(lastObservedMaxHealth, playerHealth.MaxHealth)) return;
+            lastObservedMaxHealth = playerHealth.MaxHealth;
+            RecalculateShieldCapacity(preserveState: true);
         }
 
         private void HandlePlayerEnteredRoom(RoomFirstDungeonGenerator.Room current, RoomFirstDungeonGenerator.Room previous)
@@ -1313,7 +1519,9 @@ namespace Nytherion.Gameplay.Relics.Modules
                 shieldActiveRegenTotal = GetCurrentShieldRegenDelay();
                 shieldRegenRemaining = shieldActiveRegenTotal;
             }
+            DeactivateShieldHitEffects();
             shieldVfxInstance?.HideImmediate();
+            SyncShieldDisplay();
             SyncDroneVisuals();
         }
 
@@ -1321,6 +1529,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             RefreshOwnerComponentReferences();
             SyncSubscriptions();
+            lastObservedMaxHealth = playerHealth != null ? playerHealth.MaxHealth : -1f;
             lastMountedState = IsMounted;
             if (playerManager != null)
             {
@@ -1344,6 +1553,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 SyncShieldVfxTransform();
             }
 
+            SyncShieldDisplay();
             SyncDroneVisuals();
             ValkyrieWeapon mountedOnEnable = GetMountedDrone();
             if (mountedOnEnable != null)
@@ -1356,6 +1566,10 @@ namespace Nytherion.Gameplay.Relics.Modules
         private void OnDisable()
         {
             UnsubscribeEvents();
+            ClearDisplayedShield();
+            DeactivateShieldHitEffects();
+            if (shieldHitAudioSource != null) shieldHitAudioSource.Stop();
+            lastShieldHitSoundTime = float.NegativeInfinity;
             DespawnAllBombBotsWithoutExplosion();
             laserInstance?.CancelImmediate();
             shieldVfxInstance?.HideImmediate();
@@ -1378,7 +1592,14 @@ namespace Nytherion.Gameplay.Relics.Modules
         private void OnDestroy()
         {
             UnsubscribeEvents();
+            ClearDisplayedShield();
             DespawnAllBombBotsWithoutExplosion();
+            shieldHitEffects.Clear();
+            if (shieldHitAudioSource != null)
+            {
+                DestroySafe(shieldHitAudioSource.gameObject);
+                shieldHitAudioSource = null;
+            }
             if (shieldVfxInstance != null)
             {
                 DestroySafe(shieldVfxInstance.gameObject);

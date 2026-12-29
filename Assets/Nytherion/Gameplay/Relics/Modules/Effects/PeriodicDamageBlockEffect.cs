@@ -16,6 +16,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Min(0f)] public float cooldownReductionPerLevel = 0.4f;
         [Min(0.5f)] public float minCooldownSeconds = 2f;
 
+        [NonSerialized] private PlayerManager cooldownOwner;
         [NonSerialized] private PlayerHealth health;
         [NonSerialized] private float effectiveCooldown;
         [NonSerialized] private float lastBlockTime = -Mathf.Infinity;
@@ -25,11 +26,16 @@ namespace Nytherion.Gameplay.Relics.Modules
             RemoveEffect(playerManager, level);
             if (playerManager == null) return;
 
+            if (cooldownOwner != playerManager)
+            {
+                cooldownOwner = playerManager;
+                lastBlockTime = -Mathf.Infinity;
+            }
+
             health = playerManager.playerHealth != null ? playerManager.playerHealth : playerManager.GetComponent<PlayerHealth>();
             effectiveCooldown = Mathf.Max(
                 minCooldownSeconds,
                 cooldownSeconds - cooldownReductionPerLevel * Mathf.Max(0, level - 1));
-            lastBlockTime = -Mathf.Infinity;
 
             if (health != null)
             {
@@ -44,7 +50,6 @@ namespace Nytherion.Gameplay.Relics.Modules
                 health.UnregisterDamageBlocker(TryBlockDamage);
             }
             health = null;
-            lastBlockTime = -Mathf.Infinity;
         }
 
         private bool TryBlockDamage(float damage, Vector2 hitPoint)

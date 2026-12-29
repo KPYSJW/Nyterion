@@ -14,7 +14,9 @@ using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.GamePlay.Skills;
 using Nytherion.Gameplay.Relics.Modules;
+using Nytherion.UI.Components;
 using Nytherion.UI.Test;
 using TMPro;
 using UnityEditor;
@@ -24,6 +26,7 @@ using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using VContainer;
 using Object = UnityEngine.Object;
 
@@ -57,6 +60,9 @@ namespace Nytherion.Editor
         private const string PlayerPrefabPath = "Assets/Prefabs/Gameplay/Characters/Player/Player.prefab";
         private const string OutlawDataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Outlaw.asset";
         private const string ManaChargerRelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/CombatUtility/ManaCharger.asset";
+        private const string ShieldBarSpritePath = "Assets/Nytherion/Art/UI/HUD/ShieldBarFill.png";
+        private const string BubbleShieldHitPrefabPath = "Assets/Prefabs/Gameplay/Skills/BubbleShieldHit.prefab";
+        private const string BubbleShieldImpactSoundPath = "Assets/Nytherion/Audio/Skills/BubbleShield_Impact.wav";
 
         private const string OutputDir = "output/valkyrie2";
         private const string RequestFile = OutputDir + "/setup.request";
@@ -805,7 +811,24 @@ namespace Nytherion.Editor
                 {
                     throw new InvalidOperationException("Rare/Epic 유물 가챠 풀 등록 횟수가 1회가 아닙니다.");
                 }
-                results.Add("PASS 유물 DB/가챠 풀 등록: RelicDatabase 4종 각 1회, Rare_Relic(DroneThruster 1회), Epic_Relic(BombBay/ShieldCore/FocusCrystal 각 1회), 세트·해금조건 없음");
+
+                DroneShieldCoreRelicEffect shieldCoreEffect = shieldCore.effectModules != null &&
+                    shieldCore.effectModules.Count > 0 &&
+                    shieldCore.effectModules[0].effects != null &&
+                    shieldCore.effectModules[0].effects.Count > 0
+                        ? shieldCore.effectModules[0].effects[0] as DroneShieldCoreRelicEffect
+                        : null;
+                if (shieldCoreEffect == null ||
+                    shieldCoreEffect.shieldBarSprite == null ||
+                    shieldCoreEffect.hitEffectPrefab == null ||
+                    shieldCoreEffect.hitSound == null ||
+                    shieldCoreEffect.hitSurfaceRadius <= 0f ||
+                    shieldCoreEffect.boostHitSurfaceRadius <= 0f ||
+                    shieldCoreEffect.hitEffectScale <= 0f)
+                {
+                    throw new InvalidOperationException("DroneShieldCore.asset의 실드바 스프라이트 또는 피격 반응 참조가 누락되었습니다.");
+                }
+                results.Add("PASS 유물 DB/가챠 풀 등록: RelicDatabase 4종 각 1회, Rare_Relic(DroneThruster 1회), Epic_Relic(BombBay/ShieldCore/FocusCrystal 각 1회), DroneShieldCore HUD·피격 참조 Missing 0개, 세트·해금조건 없음");
             });
 
             RunVerificationStep(results, "2단계 임포트 및 참조 검증", () =>
@@ -1336,6 +1359,187 @@ namespace Nytherion.Editor
                         throw new InvalidOperationException("B3 레벨 변경 재적용 시 재생 대기 시간이 초기화되었습니다.");
                     }
                     results.Add("PASS B3 보호막 발생기: 흡수기 미등록 시 기존 동일, 장착 초기 대기, 흡수·CurrentShield 미혼합·초과피해 전달·파괴/글로우 즉시소등·탑승/해제 10회 실드비율 및 재생진행도 유지·레벨변경 타이머보존 확인");
+                });
+
+                // ===== B3-HUD & 피격 반응: 실드바 합산/숨김/복원/제거 + 피격 이펙트/파괴 타격 =====
+                RunVerificationStep(results, "B3 실드바 HUD 및 피격 반응", () =>
+                {
+                    resetMountedBaseline();
+                    shieldEffect.RemoveEffect(pm, 1);
+                    shieldEffect.RemoveEffect(pm, 2);
+                    runtime.FlushPendingRemovals();
+                    health.InitializeHealth(100f);
+
+                    GameObject uiRoot = new GameObject("VerifyHPBarRoot", typeof(RectTransform));
+                    SceneManager.MoveGameObjectToScene(uiRoot, testScene);
+                    int displayEventCount = 0;
+                    Action<float, float> onDisplayChanged = (_, __) => displayEventCount++;
+                    health.CustomShieldDisplayChanged += onDisplayChanged;
+                    try
+                    {
+                        GameObject hpFillObj = new GameObject("HPFill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                        hpFillObj.transform.SetParent(uiRoot.transform, false);
+                        Image hpFillImage = hpFillObj.GetComponent<Image>();
+                        hpFillImage.type = Image.Type.Filled;
+
+                        GameObject hpTextObj = new GameObject("HPText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                        hpTextObj.transform.SetParent(uiRoot.transform, false);
+                        TextMeshProUGUI hpText = hpTextObj.GetComponent<TextMeshProUGUI>();
+
+                        HPBarUI hpBar = uiRoot.AddComponent<HPBarUI>();
+                        FieldInfo hpFillField = typeof(HPBarUI).GetField("hpFillImage", privateInstance);
+                        FieldInfo hpTextField = typeof(HPBarUI).GetField("hpText", privateInstance);
+                        FieldInfo shieldFillField = typeof(HPBarUI).GetField("shieldFillImage", privateInstance);
+                        hpFillField.SetValue(hpBar, hpFillImage);
+                        hpTextField.SetValue(hpBar, hpText);
+                        hpBar.Construct(health);
+                        InvokeOptionalLifecycle(hpBar, "OnEnable");
+
+                        Func<Image> getShieldBar = () => shieldFillField.GetValue(hpBar) as Image;
+
+                        // 1. 유물 장착 후 생성 시 표시값 확인
+                        shieldEffect.ApplyEffect(pm, 1);
+                        runtime.FlushPendingRemovals();
+                        Image shieldBar = getShieldBar();
+                        if (shieldBar == null || shieldBar.gameObject.activeSelf || hpText.text != "100")
+                        {
+                            throw new InvalidOperationException($"생성 전 실드바 상태 불일치: active={shieldBar?.gameObject.activeSelf}, text={hpText.text}");
+                        }
+
+                        runtime.StepSimulation(7.05f);
+                        shieldBar = getShieldBar();
+                        if (Mathf.Abs(health.CustomShieldCurrent - 22.5f) > 0.05f ||
+                            Mathf.Abs(health.CustomShieldMax - 22.5f) > 0.05f ||
+                            Mathf.Abs(health.CurrentShield) > 0.01f ||
+                            !shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount - 1f) > 0.01f ||
+                            shieldBar.sprite != shieldEffect.shieldBarSprite ||
+                            hpText.text != "22.5")
+                        {
+                            throw new InvalidOperationException(
+                                $"생성 시 실드바 불일치: custom={health.CustomShieldCurrent}/{health.CustomShieldMax}, active={shieldBar.gameObject.activeSelf}, fill={shieldBar.fillAmount}, text={hpText.text}");
+                        }
+
+                        // 값이 바뀌지 않는 시뮬레이션 스텝에서는 이벤트가 중복 발생하지 않아야 함
+                        int eventsBeforeIdle = displayEventCount;
+                        runtime.StepSimulation(0.05f);
+                        if (displayEventCount != eventsBeforeIdle)
+                        {
+                            throw new InvalidOperationException($"값 미변경 스텝에서 CustomShieldDisplayChanged 중복 발생: +{displayEventCount - eventsBeforeIdle}");
+                        }
+
+                        // 2. 부분 흡수 1회 -> 표시값 갱신 + 피격 이펙트 1회 (오른쪽 방향)
+                        int hitPlaysBefore = runtime.ShieldHitEffectPlayCount;
+                        Vector2 rightHit = (Vector2)playerObj.transform.position + Vector2.right * 1.2f;
+                        health.TakeDamage(10f, rightHit);
+                        if (runtime.ShieldHitEffectPlayCount != hitPlaysBefore + 1 ||
+                            runtime.ShieldHitEffects.Count != 1 ||
+                            !runtime.ShieldHitEffects[0].gameObject.activeSelf ||
+                            runtime.ShieldHitEffects[0].transform.position.x <= runtime.ShieldVfxInstance.transform.position.x + 0.1f ||
+                            Mathf.Abs(health.CustomShieldCurrent - 12.5f) > 0.05f ||
+                            !shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount - (12.5f / 22.5f)) > 0.01f ||
+                            hpText.text != "12.5")
+                        {
+                            throw new InvalidOperationException(
+                                $"부분 흡수 HUD/이펙트 불일치: plays={runtime.ShieldHitEffectPlayCount - hitPlaysBefore}, fill={shieldBar.fillAmount}, text={hpText.text}");
+                        }
+
+                        // 3. hitPoint == 플레이어 중심이면 위쪽 방향 + 비활성 인스턴스 재활용
+                        runtime.ShieldHitEffects[0].gameObject.SetActive(false);
+                        health.TakeDamage(2.5f, playerObj.transform.position);
+                        if (runtime.ShieldHitEffectPlayCount != hitPlaysBefore + 2 ||
+                            runtime.ShieldHitEffects.Count != 1 ||
+                            !runtime.ShieldHitEffects[0].gameObject.activeSelf ||
+                            runtime.ShieldHitEffects[0].transform.position.y <= runtime.ShieldVfxInstance.transform.position.y + 0.1f ||
+                            Mathf.Abs(health.CustomShieldCurrent - 10f) > 0.05f ||
+                            hpText.text != "10")
+                        {
+                            throw new InvalidOperationException(
+                                $"중심 타격 방향/재활용 불일치: count={runtime.ShieldHitEffects.Count}, y={runtime.ShieldHitEffects[0].transform.position.y}, shieldY={runtime.ShieldVfxInstance.transform.position.y}, text={hpText.text}");
+                        }
+
+                        // 4. 무기 해제 시 숨김 & 재탑승 시 복원
+                        combat.currentWeapon = null;
+                        runtime.StepSimulation(0f);
+                        if (Mathf.Abs(health.CustomShieldCurrent) > 0.01f ||
+                            shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount) > 0.01f ||
+                            hpText.text != "100")
+                        {
+                            throw new InvalidOperationException(
+                                $"무기 해제 시 실드바 숨김 실패: custom={health.CustomShieldCurrent}, active={shieldBar.gameObject.activeSelf}, text={hpText.text}");
+                        }
+
+                        combat.currentWeapon = drone;
+                        runtime.StepSimulation(0f);
+                        if (Mathf.Abs(health.CustomShieldCurrent - 10f) > 0.05f ||
+                            !shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount - (10f / 22.5f)) > 0.01f ||
+                            hpText.text != "10")
+                        {
+                            throw new InvalidOperationException(
+                                $"무기 재탑승 시 실드바 복원 실패: custom={health.CustomShieldCurrent}, active={shieldBar.gameObject.activeSelf}, fill={shieldBar.fillAmount}, text={hpText.text}");
+                        }
+
+                        // 5. 기존 실드(CurrentShield)와 동시 보유 시 합산 표시 (CurrentShield 분리는 유지)
+                        health.ApplyShield(10f, pm);
+                        float expectedCombinedFill = (10f + 10f) / (10f + 22.5f);
+                        if (Mathf.Abs(health.CurrentShield - 10f) > 0.01f ||
+                            Mathf.Abs(health.CustomShieldCurrent - 10f) > 0.05f ||
+                            !shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount - expectedCombinedFill) > 0.01f ||
+                            hpText.text != "20")
+                        {
+                            throw new InvalidOperationException(
+                                $"기존+전용 실드 합산 불일치: fill={shieldBar.fillAmount} (기대 {expectedCombinedFill}), text={hpText.text}");
+                        }
+
+                        // 6. 파괴되는 타격 처리: 피격 이펙트 1회 + 기존 파괴 연출(Breaking) 유지 + 전용 표시값 0 + 기존 실드만 남음
+                        int playsBeforeBreak = runtime.ShieldHitEffectPlayCount;
+                        health.TakeDamage(10f, (Vector2)playerObj.transform.position + Vector2.left);
+                        if (runtime.ShieldHitEffectPlayCount != playsBeforeBreak + 1 ||
+                            runtime.ShieldVfxInstance.State != ValkyrieShieldVisualState.Breaking ||
+                            Mathf.Abs(health.CustomShieldCurrent) > 0.01f ||
+                            Mathf.Abs(health.CurrentShield - 10f) > 0.01f ||
+                            !shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount - 1f) > 0.01f ||
+                            hpText.text != "10")
+                        {
+                            throw new InvalidOperationException(
+                                $"파괴 타격 처리 불일치: state={runtime.ShieldVfxInstance.State}, plays={runtime.ShieldHitEffectPlayCount - playsBeforeBreak}, custom={health.CustomShieldCurrent}, base={health.CurrentShield}, text={hpText.text}");
+                        }
+
+                        // 기존 실드 해제 시 바 완전 비활성화
+                        health.ClearShield(pm);
+                        if (shieldBar.gameObject.activeSelf || Mathf.Abs(shieldBar.fillAmount) > 0.01f || hpText.text != "100")
+                        {
+                            throw new InvalidOperationException($"실드 모두 소진 후 숨김 실패: active={shieldBar.gameObject.activeSelf}, text={hpText.text}");
+                        }
+
+                        // 7. 재생성 후 유물 제거 시 0 및 숨김
+                        runtime.StepSimulation(7.05f);
+                        if (!shieldBar.gameObject.activeSelf || hpText.text != "22.5")
+                        {
+                            throw new InvalidOperationException($"재생성 후 실드바 표시 실패: active={shieldBar.gameObject.activeSelf}, text={hpText.text}");
+                        }
+                        shieldEffect.RemoveEffect(pm, 1);
+                        runtime.FlushPendingRemovals();
+                        if (Mathf.Abs(health.CustomShieldCurrent) > 0.01f ||
+                            shieldBar.gameObject.activeSelf ||
+                            Mathf.Abs(shieldBar.fillAmount) > 0.01f ||
+                            hpText.text != "100")
+                        {
+                            throw new InvalidOperationException(
+                                $"유물 제거 시 실드바 초기화 실패: custom={health.CustomShieldCurrent}, active={shieldBar.gameObject.activeSelf}, text={hpText.text}");
+                        }
+                    }
+                    finally
+                    {
+                        health.CustomShieldDisplayChanged -= onDisplayChanged;
+                        Object.DestroyImmediate(uiRoot);
+                    }
+                    results.Add("PASS B3 실드바 HUD 및 피격 반응: 생성/부분흡수/중심타격 위쪽방향·인스턴스재활용/해제숨김·재탑승복원/기존실드합산/파괴타격 Breaking유지+이펙트1회/유물제거0 및 실제 HPBarUI 활성·fillAmount·숫자·스프라이트 검증 완료");
                 });
 
                 // ===== B2: 폭탄 투하기 & 폭탄 로봇 =====
@@ -2941,6 +3145,14 @@ namespace Nytherion.Editor
 
         private static RelicData CreateOrUpdateShieldCoreRelic(Sprite icon, GameObject shieldPrefab)
         {
+            Sprite shieldBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ShieldBarSpritePath);
+            BubbleShieldHitEffect hitEffectPrefab = AssetDatabase.LoadAssetAtPath<BubbleShieldHitEffect>(BubbleShieldHitPrefabPath);
+            AudioClip hitSound = AssetDatabase.LoadAssetAtPath<AudioClip>(BubbleShieldImpactSoundPath);
+            if (shieldBarSprite == null || hitEffectPrefab == null || hitSound == null)
+            {
+                throw new InvalidOperationException("보호막 발생기 HUD/피격 반응 에셋(ShieldBarFill, BubbleShieldHit, BubbleShield_Impact)을 찾을 수 없습니다.");
+            }
+
             RelicData relic = LoadOrCreateRelic(ShieldCoreRelicPath);
             relic.name = "DroneShieldCore";
             relic.relicName = "DroneShieldCore";
@@ -2972,7 +3184,14 @@ namespace Nytherion.Editor
                             maxHealthShieldRatioPerLevel = 0.02f,
                             mountedCapacityMultiplier = 1.5f,
                             baseRegenDelay = 10f,
-                            mountedRegenDelay = 7f
+                            mountedRegenDelay = 7f,
+                            shieldBarSprite = shieldBarSprite,
+                            hitEffectPrefab = hitEffectPrefab,
+                            hitSound = hitSound,
+                            hitSoundVolume = 0.46f,
+                            hitSurfaceRadius = 0.21875f,
+                            boostHitSurfaceRadius = 0.265625f,
+                            hitEffectScale = 1.5f
                         }
                     }
                 }

@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: 9f22511ef679d8839cc56a871a0830de
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d42ebb074d0955a0800000000000000
+      internalID: 95493065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 45
+        width: 54
+        height: 33
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e042d93b91ebf1ba0800000000000000
+      internalID: 37076434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 199
+        width: 43
+        height: 107
+      alignment: 9
+      pivot: {x: 0.837209, y: 0.056075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acc3c89bab6591d0800000000000000
+      internalID: 263735357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 132
+        width: 109
+        height: 58
+      alignment: 9
+      pivot: {x: 0.926606, y: 0.103448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd5442bdcd93d68f0800000000000000
+      internalID: 30953444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 49
+        width: 102
+        height: 29
+      alignment: 9
+      pivot: {x: 0.068627, y: 0.758621}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17796f275036cd120800000000000000
+      internalID: 258306239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 209
+        width: 67
+        height: 97
+      alignment: 9
+      pivot: {x: 0.089552, y: 0.917526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 009c50d7aeabf0900800000000000000
+      internalID: 17229468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 194
+        width: 46
+        height: 112
+      alignment: 9
+      pivot: {x: 0.086957, y: 0.928571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92e384ed7bd124810800000000000000
+      internalID: 96637220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 193
+        width: 34
+        height: 113
+      alignment: 9
+      pivot: {x: 0.823529, y: 0.938053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0cba60f901b41060800000000000000
+      internalID: 15745171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Swing_8
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 230
+        width: 96
+        height: 76
+      alignment: 9
+      pivot: {x: 0.916667, y: 0.921053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88f52dbd58fb92140800000000000000
+      internalID: 264074314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_0
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 140
+        width: 112
+        height: 50
+      alignment: 9
+      pivot: {x: 0.928571, y: 0.900000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 283cdae9a7c1ec360800000000000000
+      internalID: 65522819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_1
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 49
+        width: 101
+        height: 29
+      alignment: 9
+      pivot: {x: 0.069307, y: 0.241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048ce92f66df25c70800000000000000
+      internalID: 99667477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 209
+        width: 67
+        height: 97
+      alignment: 9
+      pivot: {x: 0.089552, y: 0.082474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ac7ca24beea7d950800000000000000
+      internalID: 2687760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 192
+        width: 41
+        height: 114
+      alignment: 9
+      pivot: {x: 0.097561, y: 0.070175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45c4fe96bf4f67f00800000000000000
+      internalID: 23686047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_4
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 203
+        width: 47
+        height: 103
+      alignment: 9
+      pivot: {x: 0.872340, y: 0.067961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0cb0477e4352aa0800000000000000
+      internalID: 224515588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Return_5
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 87
+        width: 80
+        height: 39
+      alignment: 9
+      pivot: {x: 1.000000, y: 0.128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cceace42f1a5b4de0800000000000000
+      internalID: 94180332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 23
+        width: 72
+        height: 16
+      alignment: 9
+      pivot: {x: 1.055556, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f5bb11cf557a5c50800000000000000
+      internalID: 199386856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 25
+        width: 144
+        height: 14
+      alignment: 9
+      pivot: {x: -0.027778, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8a35674281a5d410800000000000000
+      internalID: 199899829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 4
+        width: 144
+        height: 7
+      alignment: 9
+      pivot: {x: -0.027778, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b24869263f7777fb0800000000000000
+      internalID: 152328498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 149
+        height: 9
+      alignment: 9
+      pivot: {x: -0.026846, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9477dcb6ee03e70800000000000000
+      internalID: 186504686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 21
+        width: 145
+        height: 18
+      alignment: 9
+      pivot: {x: -0.020690, y: 0.277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f4f40e84a1bedd0800000000000000
+      internalID: 207202091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 80
+        width: 126
+        height: 46
+      alignment: 9
+      pivot: {x: 0.023810, y: 0.152174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46827027fb4884140800000000000000
+      internalID: 110556386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 222
+        width: 58
+        height: 84
+      alignment: 9
+      pivot: {x: 0.241379, y: 0.095238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 440263f6f62a64fb0800000000000000
+      internalID: 33525913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 140
+        width: 93
+        height: 50
+      alignment: 9
+      pivot: {x: 0.913978, y: 0.100000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9409b2086b86ee200800000000000000
+      internalID: 112588631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 17
+        width: 122
+        height: 22
+      alignment: 9
+      pivot: {x: 0.934426, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6303cecdb9211ed60800000000000000
+      internalID: 138909789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 20
+        width: 113
+        height: 19
+      alignment: 9
+      pivot: {x: 0.070796, y: 0.736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2951ab1948f6f77d0800000000000000
+      internalID: 148970819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 131
+        width: 74
+        height: 59
+      alignment: 9
+      pivot: {x: 0.094595, y: 0.898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6e5d7667709b1d20800000000000000
+      internalID: 63127124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 232
+        width: 48
+        height: 74
+      alignment: 9
+      pivot: {x: 0.104167, y: 0.891892}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74c56a5b1f5ac5340800000000000000
+      internalID: 32946157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 238
+        width: 42
+        height: 68
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.911765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e21601bbf827cddc0800000000000000
+      internalID: 218974919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 81
+        width: 106
+        height: 45
+      alignment: 9
+      pivot: {x: 0.924528, y: 0.888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f368e40832b24b2b0800000000000000
+      internalID: 171328599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 48
+        width: 121
+        height: 30
+      alignment: 9
+      pivot: {x: 0.933884, y: 0.866667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56b50883cde0cc2c0800000000000000
+      internalID: 150195233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 20
+        width: 112
+        height: 19
+      alignment: 9
+      pivot: {x: 0.071429, y: 0.263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18880cf3247399d0800000000000000
+      internalID: 223773787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 132
+        width: 73
+        height: 58
+      alignment: 9
+      pivot: {x: 0.095890, y: 0.103448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f93576fd09d32c4c0800000000000000
+      internalID: 186851246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 240
+        width: 66
+        height: 66
+      alignment: 9
+      pivot: {x: 0.106061, y: 0.106061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e3d251f2e9decd0800000000000000
+      internalID: 159657677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 236
+        width: 51
+        height: 70
+      alignment: 9
+      pivot: {x: 0.117647, y: 0.100000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e3a20bc6c79d43e0800000000000000
+      internalID: 156002333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 234
+        width: 49
+        height: 72
+      alignment: 9
+      pivot: {x: 0.122449, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae460b1e2e03f850800000000000000
+      internalID: 181400206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 131
+        width: 92
+        height: 59
+      alignment: 9
+      pivot: {x: 0.065217, y: 0.135593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d23931dd490e6c50800000000000000
+      internalID: 266117473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 43
+        width: 98
+        height: 35
+      alignment: 9
+      pivot: {x: 0.061224, y: 0.257143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bff42166d79d20b0800000000000000
+      internalID: 202119748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_8
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 129
+        width: 52
+        height: 61
+      alignment: 9
+      pivot: {x: 0.134615, y: 0.704918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c8c7a57769f7970800000000000000
+      internalID: 46057733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_9
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 86
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.346939, y: 0.525000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a0d8bebdcdba2c90800000000000000
+      internalID: 22121321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_10
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 82
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.409091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be67c2e417432a0a0800000000000000
+      internalID: 71271647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_11
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 14
+        width: 56
+        height: 25
+      alignment: 9
+      pivot: {x: 0.142857, y: 0.720000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2af3b8b3b9224b130800000000000000
+      internalID: 139714686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 41
+        width: 46
+        height: 37
+      alignment: 9
+      pivot: {x: 0.173913, y: 0.864865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b32f9c6231b2580800000000000000
+      internalID: 66775550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashBack_13
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a5d62921cf58cd0800000000000000
+      internalID: 163425001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 128
+        width: 105
+        height: 62
+      alignment: 9
+      pivot: {x: 0.933333, y: 0.903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e7400973a4e64110800000000000000
+      internalID: 85476909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_1
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 83
+        width: 97
+        height: 43
+      alignment: 9
+      pivot: {x: 0.948454, y: 0.813953}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65edc9449957ee900800000000000000
+      internalID: 22775883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_2
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 128
+        width: 42
+        height: 62
+      alignment: 9
+      pivot: {x: 0.857143, y: 0.564516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e2f5f522d1961750800000000000000
+      internalID: 79428794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_3
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 41
+        width: 48
+        height: 37
+      alignment: 9
+      pivot: {x: 0.291667, y: 0.810811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93c5a97a14167cff0800000000000000
+      internalID: 170819611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_4
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 48
+        width: 51
+        height: 30
+      alignment: 9
+      pivot: {x: 0.156863, y: 0.866667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8610980f992fad340800000000000000
+      internalID: 241582673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_SwingRewind_5
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d0ede5c0478d70d0800000000000000
+      internalID: 11225880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_0
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 237
+        width: 61
+        height: 69
+      alignment: 9
+      pivot: {x: 0.967213, y: 0.086957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1440cdd7e9f0ef390800000000000000
+      internalID: 125925338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_1
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 241
+        width: 52
+        height: 65
+      alignment: 9
+      pivot: {x: 0.326923, y: 0.123077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a175e5a7b2e100710800000000000000
+      internalID: 195393628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_2
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 142
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e04dee3833c0c7b0800000000000000
+      internalID: 245848190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_3
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 80
+        width: 35
+        height: 46
+      alignment: 9
+      pivot: {x: 0.285714, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d713c08b56397cbe0800000000000000
+      internalID: 110741323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 13
+        width: 55
+        height: 26
+      alignment: 9
+      pivot: {x: 0.163636, y: 0.692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4b0319e15d85ca10800000000000000
+      internalID: 138180895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ReturnRewind_5
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c800db120df1e460800000000000000
+      internalID: 259946692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_0
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 47
+        width: 123
+        height: 31
+      alignment: 9
+      pivot: {x: 0.024390, y: 0.258065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7387e69be62b6fc0800000000000000
+      internalID: 73288036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_1
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 223
+        width: 63
+        height: 83
+      alignment: 9
+      pivot: {x: 0.079365, y: 0.843373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f95c67bb1aa9eb40800000000000000
+      internalID: 234005494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_2
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 87
+        width: 65
+        height: 39
+      alignment: 9
+      pivot: {x: 0.415385, y: 0.794872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a5cc36830641d480800000000000000
+      internalID: 5132834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_3
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 138
+        width: 36
+        height: 52
+      alignment: 9
+      pivot: {x: 0.194444, y: 0.442308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aebd5181c3ad4e830800000000000000
+      internalID: 257276676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_4
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 13
+        width: 56
+        height: 26
+      alignment: 9
+      pivot: {x: 0.125000, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aa6bfd985295ae40800000000000000
+      internalID: 141044104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_ThrustRewind_5
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a59183f9b70f46930800000000000000
+      internalID: 7418582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_0
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 86
+        width: 116
+        height: 40
+      alignment: 9
+      pivot: {x: 0.931034, y: 0.850000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba593b0761b89c90800000000000000
+      internalID: 123552647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_1
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 43
+        width: 104
+        height: 35
+      alignment: 9
+      pivot: {x: 0.942308, y: 0.771429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 997236353f16490a0800000000000000
+      internalID: 64260265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_2
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 139
+        width: 44
+        height: 51
+      alignment: 9
+      pivot: {x: 0.886364, y: 0.607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3413d0113af1a4cb0800000000000000
+      internalID: 14601596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_3
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 43
+        width: 48
+        height: 35
+      alignment: 9
+      pivot: {x: 0.291667, y: 0.800000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57dee92bc00ee2c30800000000000000
+      internalID: 125648839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_4
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 47
+        width: 51
+        height: 31
+      alignment: 9
+      pivot: {x: 0.156863, y: 0.838710}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 544d365270962a240800000000000000
+      internalID: 247248678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipBody_Rare_LashRewind_5
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 88
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69155e6dd4f9e6b70800000000000000
+      internalID: 8042118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipBody_Rare_Swing_0: 95493065
+      WhipBody_Rare_Swing_1: 37076434
+      WhipBody_Rare_Swing_2: 263735357
+      WhipBody_Rare_Swing_3: 30953444
+      WhipBody_Rare_Swing_4: 258306239
+      WhipBody_Rare_Swing_5: 17229468
+      WhipBody_Rare_Swing_6: 96637220
+      WhipBody_Rare_Swing_7: 15745171
+      WhipBody_Rare_Swing_8: 264074314
+      WhipBody_Rare_Return_0: 65522819
+      WhipBody_Rare_Return_1: 99667477
+      WhipBody_Rare_Return_2: 2687760
+      WhipBody_Rare_Return_3: 23686047
+      WhipBody_Rare_Return_4: 224515588
+      WhipBody_Rare_Return_5: 94180332
+      WhipBody_Rare_Thrust_0: 199386856
+      WhipBody_Rare_Thrust_1: 199899829
+      WhipBody_Rare_Thrust_2: 152328498
+      WhipBody_Rare_Thrust_3: 186504686
+      WhipBody_Rare_Thrust_4: 207202091
+      WhipBody_Rare_Thrust_5: 110556386
+      WhipBody_Rare_Lash_0: 33525913
+      WhipBody_Rare_Lash_1: 112588631
+      WhipBody_Rare_Lash_2: 138909789
+      WhipBody_Rare_Lash_3: 148970819
+      WhipBody_Rare_Lash_4: 63127124
+      WhipBody_Rare_Lash_5: 32946157
+      WhipBody_Rare_Lash_6: 218974919
+      WhipBody_Rare_Lash_7: 171328599
+      WhipBody_Rare_LashBack_0: 150195233
+      WhipBody_Rare_LashBack_1: 223773787
+      WhipBody_Rare_LashBack_2: 186851246
+      WhipBody_Rare_LashBack_3: 159657677
+      WhipBody_Rare_LashBack_4: 156002333
+      WhipBody_Rare_LashBack_5: 181400206
+      WhipBody_Rare_LashBack_6: 266117473
+      WhipBody_Rare_LashBack_7: 202119748
+      WhipBody_Rare_LashBack_8: 46057733
+      WhipBody_Rare_LashBack_9: 22121321
+      WhipBody_Rare_LashBack_10: 71271647
+      WhipBody_Rare_LashBack_11: 139714686
+      WhipBody_Rare_LashBack_12: 66775550
+      WhipBody_Rare_LashBack_13: 163425001
+      WhipBody_Rare_SwingRewind_0: 85476909
+      WhipBody_Rare_SwingRewind_1: 22775883
+      WhipBody_Rare_SwingRewind_2: 79428794
+      WhipBody_Rare_SwingRewind_3: 170819611
+      WhipBody_Rare_SwingRewind_4: 241582673
+      WhipBody_Rare_SwingRewind_5: 11225880
+      WhipBody_Rare_ReturnRewind_0: 125925338
+      WhipBody_Rare_ReturnRewind_1: 195393628
+      WhipBody_Rare_ReturnRewind_2: 245848190
+      WhipBody_Rare_ReturnRewind_3: 110741323
+      WhipBody_Rare_ReturnRewind_4: 138180895
+      WhipBody_Rare_ReturnRewind_5: 259946692
+      WhipBody_Rare_ThrustRewind_0: 73288036
+      WhipBody_Rare_ThrustRewind_1: 234005494
+      WhipBody_Rare_ThrustRewind_2: 5132834
+      WhipBody_Rare_ThrustRewind_3: 257276676
+      WhipBody_Rare_ThrustRewind_4: 141044104
+      WhipBody_Rare_ThrustRewind_5: 7418582
+      WhipBody_Rare_LashRewind_0: 123552647
+      WhipBody_Rare_LashRewind_1: 64260265
+      WhipBody_Rare_LashRewind_2: 14601596
+      WhipBody_Rare_LashRewind_3: 125648839
+      WhipBody_Rare_LashRewind_4: 247248678
+      WhipBody_Rare_LashRewind_5: 8042118
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

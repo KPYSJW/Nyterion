@@ -73,7 +73,13 @@ namespace Nytherion.Gameplay.Relics.Modules
                 if (cloneProj == null) continue;
                 if (cachedPlayerManager != null && cachedPlayerManager.PlayerCombat != null &&
                     cachedPlayerManager.PlayerCombat.currentWeapon != null)
-                    ProjectileRarityVisual.Apply(cloneProj, cachedPlayerManager.PlayerCombat.currentWeapon.weaponData, false);
+                {
+                    WeaponBase currentWeapon = cachedPlayerManager.PlayerCombat.currentWeapon;
+                    if (currentWeapon is RangedWeapon rangedWeapon)
+                        rangedWeapon.ApplyProjectileVisual(cloneProj, false);
+                    else
+                        ProjectileRarityVisual.Apply(cloneProj, currentWeapon.weaponData, false);
+                }
                 float size = cachedPlayerManager != null && cachedPlayerManager.currentPlayerData != null
                     ? Mathf.Max(0.01f, cachedPlayerManager.currentPlayerData.projectileSizeMultiplier) : 1f;
                 cloneProj.transform.localScale *= size;

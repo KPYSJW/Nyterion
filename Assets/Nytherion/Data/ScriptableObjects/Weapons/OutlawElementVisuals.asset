@@ -1,0 +1,645 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80925fc0c0c22c741a942cae2806325a, type: 3}
+  m_Name: OutlawElementVisuals
+  m_EditorClassIdentifier: 
+  elements:
+  - trait: 3
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: 25cacc1efaef2d945ba08eecfa5ac849, type: 2}
+      fireEffectPrefab: {fileID: 6885050702865733534, guid: 4151433c32e56fd47ad4b526a46b37d5, type: 3}
+      hitEffectPrefab: {fileID: 226148638487464969, guid: cc17f2ec3a507f14d8bb63516f787d8f, type: 3}
+      ammoFullSprite: {fileID: 860781996, guid: 6fab1852354b50747a414212a23e3446, type: 3}
+      ammoSpendFrames:
+      - {fileID: 885452197, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -1206074161, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -732481984, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 1757016414, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      ammoLoadFrames:
+      - {fileID: -674216363, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: -1920164250, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 1831194600, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 499534369, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: 31cfd143cc21d0e40bd629f86c213f22, type: 2}
+      fireEffectPrefab: {fileID: 5510792164130437859, guid: e78be2e0545164e4ba60d1c3e647183d, type: 3}
+      hitEffectPrefab: {fileID: 7003965426199100608, guid: 72f1bb3f5a23e0a43a9a93621e87b00a, type: 3}
+      ammoFullSprite: {fileID: -1077815729, guid: 6fab1852354b50747a414212a23e3446, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1816812119, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -1595980039, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -1036182223, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 19787299, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1484420507, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: -163643491, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 734753556, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 1551432883, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: bb3d0beeba3a2184c8b814d0a40e2856, type: 2}
+      fireEffectPrefab: {fileID: 2230178746813554456, guid: 5245a92a90ca7294fb6d4ae110bf903d, type: 3}
+      hitEffectPrefab: {fileID: 7352180111266605838, guid: b500dace16502f844a595f9b86c22ec7, type: 3}
+      ammoFullSprite: {fileID: -1730484566, guid: 6fab1852354b50747a414212a23e3446, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1850341811, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -1185843109, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 943105458, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -298343036, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1354847711, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 1641296145, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 1222431751, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: -2050821044, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 82e51c4db1d741b43a010e3927cecd91, type: 2}
+      fireEffectPrefab: {fileID: 6608460138883590141, guid: 7421d8372bdfd5848b93be2470fade3a, type: 3}
+      hitEffectPrefab: {fileID: 7831779415412271147, guid: 4dcdbd444ce2c584fa0f186e82adc5fe, type: 3}
+      ammoFullSprite: {fileID: -297618417, guid: 6fab1852354b50747a414212a23e3446, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1301588175, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 814505403, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -169163243, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 1373920830, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1782633540, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 15589085, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 541058487, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: -437968163, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: 9773cb776076a2b468acc54905a60fa3, type: 2}
+      fireEffectPrefab: {fileID: 438584203946643846, guid: 1770353599cadb144a712fac605a8673, type: 3}
+      hitEffectPrefab: {fileID: 6840228825725340469, guid: b008c13e66bd07247a7f58d0b39e8c1d, type: 3}
+      ammoFullSprite: {fileID: 212068269, guid: 6fab1852354b50747a414212a23e3446, type: 3}
+      ammoSpendFrames:
+      - {fileID: 672991496, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: 1754976480, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -1292040019, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      - {fileID: -830462825, guid: 5e9f292c5063e3d458bfc8dec2bb7374, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1543509596, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: -2022283843, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 527319904, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      - {fileID: 311064371, guid: 7b0dfeacefdd70947b6a617fcdb0e850, type: 3}
+      ammoShineFrames:
+      - {fileID: 1428550375, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: 1321287698, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: -131272042, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: -1703393285, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: 1758036013, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: 289296534, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: -512950483, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+      - {fileID: 1755688228, guid: 37eeb964b4cc1fe45805e34cdd3781b0, type: 3}
+  - trait: 4
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: 446c777c7d52b134bb454ac016aae055, type: 2}
+      fireEffectPrefab: {fileID: 1000890340880535248, guid: 8c43f8300e6b7d5459283ae74eb1b767, type: 3}
+      hitEffectPrefab: {fileID: 603352864097807696, guid: 164eabd5b8bd669418a44edb50ca291a, type: 3}
+      ammoFullSprite: {fileID: 316248267, guid: 02f082a052fe5424f9bce7ee36895774, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1150784288, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 526950855, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 1369310903, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 859301598, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1021356052, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -1975244194, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -300928308, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 1891638907, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: abfef615217facb4882130cb02b73edc, type: 2}
+      fireEffectPrefab: {fileID: 2514516406599370821, guid: 08bf0301ff55674488d30949f95c5e50, type: 3}
+      hitEffectPrefab: {fileID: 3807026234670272739, guid: bff49600410f2f34dbccc2b475850e48, type: 3}
+      ammoFullSprite: {fileID: -240165964, guid: 02f082a052fe5424f9bce7ee36895774, type: 3}
+      ammoSpendFrames:
+      - {fileID: -818745433, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: -1564864934, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 482067976, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: -1629819235, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1793885225, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 1457598011, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 971626920, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 664072356, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: d64d5970a513c5c4792e846d91e5dabf, type: 2}
+      fireEffectPrefab: {fileID: 4842497060931402153, guid: b18c2317bc0b040458f71b457bd72533, type: 3}
+      hitEffectPrefab: {fileID: 1445979730653299474, guid: b9e68c623e1e1b845b51bd4ccd0340ca, type: 3}
+      ammoFullSprite: {fileID: 1772396568, guid: 02f082a052fe5424f9bce7ee36895774, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1693473315, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 1588064293, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 185946785, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: -1804505090, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1245727219, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -840429585, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -1221575894, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 1997874301, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 63e4d7b0483901d46b467da770dd59ad, type: 2}
+      fireEffectPrefab: {fileID: 3984263133719071443, guid: cf209ab70e9ccf34c87c0dd37082fee9, type: 3}
+      hitEffectPrefab: {fileID: 1740466700853208984, guid: 44b37ea8fa27daa4ba5d72a1b71eb44b, type: 3}
+      ammoFullSprite: {fileID: 2120261188, guid: 02f082a052fe5424f9bce7ee36895774, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1366685227, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 1535759241, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 696257209, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 738165974, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1654263234, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -693166195, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -1886019266, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: 1919582065, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: 837e349e6898da84d8c705a5a8f716a8, type: 2}
+      fireEffectPrefab: {fileID: 5421755708361066881, guid: 741e6dbbaddce5b4f9b7829afd757581, type: 3}
+      hitEffectPrefab: {fileID: 7729303143406031837, guid: 54f11d5c4c71af941b9bd296a0a2a927, type: 3}
+      ammoFullSprite: {fileID: -1435772254, guid: 02f082a052fe5424f9bce7ee36895774, type: 3}
+      ammoSpendFrames:
+      - {fileID: -409878192, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: -1207361767, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: 1133471162, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      - {fileID: -1022146061, guid: 83068b296edd1ec419b3bcb25e8f09b9, type: 3}
+      ammoLoadFrames:
+      - {fileID: 85246249, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -101792714, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -2041745998, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      - {fileID: -735846697, guid: 0d520c6516faa88449cf7c7c00633780, type: 3}
+      ammoShineFrames:
+      - {fileID: 23320578, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: -161687765, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: 1232266259, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: -774870267, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: 1706277206, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: 294466328, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: 1326359284, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+      - {fileID: 331925224, guid: 194be2e536690b743b7ea65761fdf45a, type: 3}
+  - trait: 5
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: e8fe903c90c23934e9537d9fabed537f, type: 2}
+      fireEffectPrefab: {fileID: 3880088328069667926, guid: 511c75f938f7aa8489626034c5b84134, type: 3}
+      hitEffectPrefab: {fileID: 8312392685396754591, guid: cefbbae02fd7cbf439597349a860a660, type: 3}
+      ammoFullSprite: {fileID: 722469315, guid: 70f113e16527d9144a717bf44568d0ad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 969921499, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -411499680, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -1051064359, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -1400495080, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      ammoLoadFrames:
+      - {fileID: -507686984, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -1193935452, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 526830962, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 18080482, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: aa1fd4c9701604243a3f3ba42eb47a7d, type: 2}
+      fireEffectPrefab: {fileID: 1052417474124071369, guid: 0dbd13d3215c024408416ccc9b650b1f, type: 3}
+      hitEffectPrefab: {fileID: 3127321112547203640, guid: 2605426663e5e1a47a9bcf19fda53238, type: 3}
+      ammoFullSprite: {fileID: 1636154229, guid: 70f113e16527d9144a717bf44568d0ad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 828792295, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 985718625, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 1466792839, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -1809083095, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1884420580, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -681055407, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 86750453, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -513017753, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: 2f3c172297244a04da549859a10ac2ba, type: 2}
+      fireEffectPrefab: {fileID: 3361352959857663740, guid: 6cd7ed3b15268a445ae1bd71c1a77fbd, type: 3}
+      hitEffectPrefab: {fileID: 7124981656203023996, guid: e2d3fdcc320749646a7568859fdf6035, type: 3}
+      ammoFullSprite: {fileID: -869440109, guid: 70f113e16527d9144a717bf44568d0ad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1669319551, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 727164331, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -88410387, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -1036751005, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      ammoLoadFrames:
+      - {fileID: 176134661, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 323440996, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -1032821387, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 1094185334, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 4e4a60b01c587b14b9d9ea4a0905dd85, type: 2}
+      fireEffectPrefab: {fileID: 162690475902662639, guid: a672022467e4bd245857dbec69b493b6, type: 3}
+      hitEffectPrefab: {fileID: 764584585246889967, guid: 625b741fedff91f4db0dc9df904d4932, type: 3}
+      ammoFullSprite: {fileID: 1561943484, guid: 70f113e16527d9144a717bf44568d0ad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 176214656, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 1432591759, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 495626303, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 100640646, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      ammoLoadFrames:
+      - {fileID: 863180833, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -254817142, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: 34931788, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -1578561042, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: dcef9d429221428448db7ba8061b4144, type: 2}
+      fireEffectPrefab: {fileID: 2562692757170200272, guid: 547f56c03deaf2848adf6ad2defa04ff, type: 3}
+      hitEffectPrefab: {fileID: 1542903364624868065, guid: 6f89b6232f6959a45bcc1bdc7c9e09af, type: 3}
+      ammoFullSprite: {fileID: -1015494139, guid: 70f113e16527d9144a717bf44568d0ad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 909744065, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: 4557099, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -1520974027, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      - {fileID: -75515131, guid: 2213685039d91a346bfebd75418ae275, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1952455206, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -2120375574, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -868030397, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      - {fileID: -596093228, guid: 3d84a75feba684d4ca9ff6a15982b327, type: 3}
+      ammoShineFrames:
+      - {fileID: -1845468506, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: -451927139, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: 1610982835, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: -237064260, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: -1207022106, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: 357077635, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: 1250675019, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+      - {fileID: -2001420045, guid: 04634f1302eda2843ae43991cdbbc698, type: 3}
+  - trait: 8
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: f01518afbac6f2c45a9cccccb626116b, type: 2}
+      fireEffectPrefab: {fileID: 6090581682533604983, guid: 804eea0a239c4a34cb6e40fe1a15daba, type: 3}
+      hitEffectPrefab: {fileID: 9188039688929550413, guid: 2ae658575180b4d44a101d73334e600d, type: 3}
+      ammoFullSprite: {fileID: -1536958611, guid: 609229772b6454b459fc22b09dd2c4a6, type: 3}
+      ammoSpendFrames:
+      - {fileID: -350011957, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -600110026, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -207233048, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 1548601979, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      ammoLoadFrames:
+      - {fileID: -791585840, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -284417470, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 49322081, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 1912425016, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: d41d6a3887b97584ea048edd50eebe98, type: 2}
+      fireEffectPrefab: {fileID: 5933212956233418829, guid: 005cf6b2ffe620247aa64f21e359365b, type: 3}
+      hitEffectPrefab: {fileID: 755464201179973982, guid: bf75d894931d41241878ef68dd3c46db, type: 3}
+      ammoFullSprite: {fileID: 1799352649, guid: 609229772b6454b459fc22b09dd2c4a6, type: 3}
+      ammoSpendFrames:
+      - {fileID: -670443485, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 654648555, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 303062753, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -2137770483, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      ammoLoadFrames:
+      - {fileID: 2041339975, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -429077956, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -22077414, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 2103900225, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: 07435a8a67eac124a8d823b7eac07070, type: 2}
+      fireEffectPrefab: {fileID: 6846003587903239781, guid: e9320656f6b707d4d8a3f65a4e17cc0d, type: 3}
+      hitEffectPrefab: {fileID: 3332426850524800070, guid: 0c85f959838fbe045b80284e6a19c615, type: 3}
+      ammoFullSprite: {fileID: 1501350872, guid: 609229772b6454b459fc22b09dd2c4a6, type: 3}
+      ammoSpendFrames:
+      - {fileID: -666951964, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -454944131, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 438345620, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 943082000, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      ammoLoadFrames:
+      - {fileID: -865082019, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -773357466, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -412535445, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 1195732537, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 0e559f5cc3b20b24099f0f640576e5a0, type: 2}
+      fireEffectPrefab: {fileID: 213716038359687051, guid: 14adc6681323e084cb680973cba7ff24, type: 3}
+      hitEffectPrefab: {fileID: 4119148336308338724, guid: b281e5084338b8e4ea11897280bdf05c, type: 3}
+      ammoFullSprite: {fileID: 1381500458, guid: 609229772b6454b459fc22b09dd2c4a6, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1260582196, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -1059022108, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 1681422905, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: 1146104011, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1236652352, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 621163511, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 431960228, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 1209318856, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: 6ffc223df6bd5cd4c9a2d2bde69efdf5, type: 2}
+      fireEffectPrefab: {fileID: 3988917604529142004, guid: de52d9316e8683c40b8e760aa6e85f3d, type: 3}
+      hitEffectPrefab: {fileID: 7156686741933142084, guid: e747e98c1c59d6e4faf41e58318dd3d5, type: 3}
+      ammoFullSprite: {fileID: -1996535965, guid: 609229772b6454b459fc22b09dd2c4a6, type: 3}
+      ammoSpendFrames:
+      - {fileID: 281514609, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -1453577929, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -936121108, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      - {fileID: -328149346, guid: 321c3423ef063204380e4208e942b533, type: 3}
+      ammoLoadFrames:
+      - {fileID: -49278992, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 1766083748, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: 1127672765, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      - {fileID: -614299629, guid: c501ddc9a1f21e947aeae518cc04eab0, type: 3}
+      ammoShineFrames:
+      - {fileID: -1280097463, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: 1059643653, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: -13422524, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: -991570550, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: -1687240401, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: 1731503539, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: 95230240, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+      - {fileID: -548321768, guid: 9b909df609d29f04cbd4ac9e35cec54a, type: 3}
+  - trait: 2
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: 35a901c3a19d29e4d908e1c8331e5e82, type: 2}
+      fireEffectPrefab: {fileID: 3582476755014417630, guid: 48278a78d9c6f344f94a54ba4a0dbafe, type: 3}
+      hitEffectPrefab: {fileID: 6173511893051283808, guid: 0304c5250a49ee247be5903152bf22e7, type: 3}
+      ammoFullSprite: {fileID: 908005791, guid: cdf2c11c21bf865459554ed8e129ea4a, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1770736664, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 255691485, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 2983153, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 270205627, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      ammoLoadFrames:
+      - {fileID: 450414174, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 362485463, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 387419029, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: -496362102, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: 9a8604e889f27814ca9024a97192b64e, type: 2}
+      fireEffectPrefab: {fileID: 6300746760167930437, guid: 960d67d3a7b0a3a48b77e1cd3a5f7f97, type: 3}
+      hitEffectPrefab: {fileID: 5402931639729330689, guid: 8fbf4aaa9324bb0478f996d1776b21ee, type: 3}
+      ammoFullSprite: {fileID: 558460286, guid: cdf2c11c21bf865459554ed8e129ea4a, type: 3}
+      ammoSpendFrames:
+      - {fileID: 844278219, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -261664614, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 2035383181, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 1625943357, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1624182464, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 1608475767, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 1374340888, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 1216076937, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: 5a61c145605c3eb4c90c92d453827734, type: 2}
+      fireEffectPrefab: {fileID: 5261074468955081047, guid: a20228f4d93324047b691a6d46b9a24b, type: 3}
+      hitEffectPrefab: {fileID: 3163770912534071395, guid: ce1eb1f5ce1c94149bdacc0101fa9ccb, type: 3}
+      ammoFullSprite: {fileID: 1462796877, guid: cdf2c11c21bf865459554ed8e129ea4a, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1092080083, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -169191788, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 1846840435, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -459486000, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      ammoLoadFrames:
+      - {fileID: -418639032, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: -784582632, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: -255180333, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: -110009211, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 10e037c0d48b298438234f13d40c7da5, type: 2}
+      fireEffectPrefab: {fileID: 5199428826194207298, guid: ee29883366f9c6341aa96ca780e57dd8, type: 3}
+      hitEffectPrefab: {fileID: 4336019964528053721, guid: 8f44fbb09f0b8784cab42e77ac9bba5d, type: 3}
+      ammoFullSprite: {fileID: 375591428, guid: cdf2c11c21bf865459554ed8e129ea4a, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1893832174, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 797903887, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -1770084124, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: 670246522, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1970280600, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 109015049, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 852143482, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: -1647364102, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: 10a9a342ce9910d4b94904d2546642bb, type: 2}
+      fireEffectPrefab: {fileID: 2158927741763716721, guid: f4549a45cea7a3947879e1008aa0a248, type: 3}
+      hitEffectPrefab: {fileID: 2986617153648579912, guid: 6099dad8fd4c6174689ccd3eca3fe23b, type: 3}
+      ammoFullSprite: {fileID: 113565420, guid: cdf2c11c21bf865459554ed8e129ea4a, type: 3}
+      ammoSpendFrames:
+      - {fileID: -2010313425, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -1084304, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -583556776, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      - {fileID: -2019668768, guid: 4605b0509b66a2140b2915c465ff6fdd, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1526692072, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 374281706, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 2028623211, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      - {fileID: 1658301312, guid: 1992238d6f27ad04bb68e0e078034f48, type: 3}
+      ammoShineFrames:
+      - {fileID: 352531633, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: -1007143237, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: 1497296623, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: -896993299, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: 897323521, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: -1467276432, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: -333635491, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+      - {fileID: -758726214, guid: 90afc952a19c3f6418911223e83539bb, type: 3}
+  - trait: 6
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: 5c1c86c6cd13e3b458a66839952c4c98, type: 2}
+      fireEffectPrefab: {fileID: 7857441327715347506, guid: 058c2bd3fb159ae42859b0e3bbb45f37, type: 3}
+      hitEffectPrefab: {fileID: 6128416191615657038, guid: 6ffe0f7047e770848a5145ea30cfbddb, type: 3}
+      ammoFullSprite: {fileID: -2038815881, guid: 5105c2cfd2beb92429beac5741de8aad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 362964583, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: -1403060946, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 529540965, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 683316357, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      ammoLoadFrames:
+      - {fileID: 890811039, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 2133571166, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -787184700, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1681008020, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: 77dcf432df06c8f4ca003950db58a272, type: 2}
+      fireEffectPrefab: {fileID: 7432898034420091190, guid: a8b4d05bd38181e4ea157903b0d4790d, type: 3}
+      hitEffectPrefab: {fileID: 2312102105160552812, guid: b2a46dbe69567be4fba532efea3dbdcc, type: 3}
+      ammoFullSprite: {fileID: 599802506, guid: 5105c2cfd2beb92429beac5741de8aad, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1264887555, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 1610738015, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 568359684, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: -1038543271, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1652933411, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1571428350, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -208152065, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -1063048484, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: e3c70436eaa320f4d9dffadd8d80434b, type: 2}
+      fireEffectPrefab: {fileID: 2309004788514426881, guid: ef2fc48037d798240927bd4d5aa08b35, type: 3}
+      hitEffectPrefab: {fileID: 4075951642572077460, guid: d676ba8b56a5c7649af619f7f497bcdb, type: 3}
+      ammoFullSprite: {fileID: -1607837815, guid: 5105c2cfd2beb92429beac5741de8aad, type: 3}
+      ammoSpendFrames:
+      - {fileID: -591508809, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 598994796, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 1164321829, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: -931502963, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1678627783, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1316031565, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -1545270593, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1904937084, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 7f4bb8d606f5ecb45a21399270e42a6d, type: 2}
+      fireEffectPrefab: {fileID: 3007045007841824849, guid: 9707f0d24648b324eaf057dba37962f6, type: 3}
+      hitEffectPrefab: {fileID: 3035221610473511629, guid: f0d366e994840154fbcbdf7b78e83b88, type: 3}
+      ammoFullSprite: {fileID: -151552197, guid: 5105c2cfd2beb92429beac5741de8aad, type: 3}
+      ammoSpendFrames:
+      - {fileID: -695070518, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: -1335127298, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 109762801, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 1210250, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1150744995, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1048820920, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -95871941, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: 1635051409, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: b7ee8abcba139704eac4588dc4e49e3b, type: 2}
+      fireEffectPrefab: {fileID: 6396085075917696629, guid: 6e8162b901d929c4d97c5558f4e1e959, type: 3}
+      hitEffectPrefab: {fileID: 6067367984867518029, guid: 2cf6e93c36546f24b9456f45febe9460, type: 3}
+      ammoFullSprite: {fileID: 559491205, guid: 5105c2cfd2beb92429beac5741de8aad, type: 3}
+      ammoSpendFrames:
+      - {fileID: -1163252031, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: -973217206, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 1104006538, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      - {fileID: 1732387299, guid: 7ddf684c25513de4fa2c35635cec3c83, type: 3}
+      ammoLoadFrames:
+      - {fileID: -43996830, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -1215800342, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -599214778, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      - {fileID: -139003455, guid: cbb340883360efd4cbed89e9748b78a4, type: 3}
+      ammoShineFrames:
+      - {fileID: 275206526, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: -993936329, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: -929534630, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: 1608066533, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: -1906857643, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: 1176615784, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: 1293919020, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+      - {fileID: 2120368605, guid: 495858c875c48044688eb24bace2a10d, type: 3}
+  - trait: 7
+    tiers:
+    - rarity: 0
+      projectileAnimator: {fileID: 9100000, guid: 7473d51cac0295f4a83d18288f645983, type: 2}
+      fireEffectPrefab: {fileID: 2263083347737914193, guid: 9f7b92a572bc97846b779e7d264acf84, type: 3}
+      hitEffectPrefab: {fileID: 8650331919987672720, guid: a1faee96c9af90648a79b8ba0b58b5af, type: 3}
+      ammoFullSprite: {fileID: 1586312829, guid: 294610e47cd29d04da9f4d46f704a98e, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1475677599, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -555787264, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -825555488, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -440723413, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      ammoLoadFrames:
+      - {fileID: 764463082, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 111428309, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 170811784, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1990201786, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      ammoShineFrames: []
+    - rarity: 1
+      projectileAnimator: {fileID: 9100000, guid: fb19d03e22b3de04abdc3e7fad1df2b6, type: 2}
+      fireEffectPrefab: {fileID: 4339975717940667834, guid: effc7c8614c0f2641ab3a94000f58763, type: 3}
+      hitEffectPrefab: {fileID: 515863426833513495, guid: e3dcc378b6c2b3c449bdf40604a8644d, type: 3}
+      ammoFullSprite: {fileID: 846134801, guid: 294610e47cd29d04da9f4d46f704a98e, type: 3}
+      ammoSpendFrames:
+      - {fileID: -551039999, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: 1986429085, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -744776228, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: 476644408, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      ammoLoadFrames:
+      - {fileID: -2015829947, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 1473940845, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 736401297, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1315682654, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      ammoShineFrames: []
+    - rarity: 2
+      projectileAnimator: {fileID: 9100000, guid: 52b11f5a1e24ea144aa093a7f74de2ce, type: 2}
+      fireEffectPrefab: {fileID: 3786770655791073173, guid: 2e0667623e0f5274fb33a21eb6ad2e03, type: 3}
+      hitEffectPrefab: {fileID: 5174909270644114109, guid: 60468507960ecd2468352ec2339298eb, type: 3}
+      ammoFullSprite: {fileID: 671299621, guid: 294610e47cd29d04da9f4d46f704a98e, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1062465479, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: 1556910135, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: 1824502578, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -1100776754, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      ammoLoadFrames:
+      - {fileID: 1845536179, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 1844669844, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 1592960255, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1619574887, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      ammoShineFrames: []
+    - rarity: 3
+      projectileAnimator: {fileID: 9100000, guid: 44808839ffbfd4740a27b0cd4a030e34, type: 2}
+      fireEffectPrefab: {fileID: 1676639932005577658, guid: b9acbbeaf6bcad2448a2499bef972616, type: 3}
+      hitEffectPrefab: {fileID: 3083633803645637297, guid: 56bd1a1c76498ac43a0e20a174cfdcba, type: 3}
+      ammoFullSprite: {fileID: -217945963, guid: 294610e47cd29d04da9f4d46f704a98e, type: 3}
+      ammoSpendFrames:
+      - {fileID: 1985358607, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -1837408228, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -1695435233, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -1743970555, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      ammoLoadFrames:
+      - {fileID: -1271946704, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1961505922, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1720203479, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -823573584, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      ammoShineFrames: []
+    - rarity: 4
+      projectileAnimator: {fileID: 9100000, guid: df095aad837e6c04e933fe2beb987c0f, type: 2}
+      fireEffectPrefab: {fileID: 1862916250658740643, guid: 708a2a12c84126d49b8ae25efebc3682, type: 3}
+      hitEffectPrefab: {fileID: 6537764226597477694, guid: 4e23a743a1e9c3e478c8e4ffa175edc3, type: 3}
+      ammoFullSprite: {fileID: -1739271394, guid: 294610e47cd29d04da9f4d46f704a98e, type: 3}
+      ammoSpendFrames:
+      - {fileID: 68553313, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -964202566, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: -485837188, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      - {fileID: 175645528, guid: f7fad32cf2c97a247bbbc7ec6645d128, type: 3}
+      ammoLoadFrames:
+      - {fileID: -919786037, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: 1583749471, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -763887824, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      - {fileID: -1845835201, guid: b0e0d71050f3e564caa9589632eb3304, type: 3}
+      ammoShineFrames:
+      - {fileID: -597110097, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: 1803916518, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: -2132440663, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: 533968076, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: 137407972, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: 2079309619, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: -1696316873, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}
+      - {fileID: 2024489289, guid: 7b6c6171bfd7e254c8ef6b0ed0972a3f, type: 3}

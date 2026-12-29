@@ -12,7 +12,7 @@ using UnityEngine;
 namespace Nytherion.GamePlay.Combat
 {
     /// <summary>
-    /// 창, 봉, 쌍검, 대검이 함께 쓰는 근접 콤보 무기입니다.
+    /// 창, 봉, 쌍검, 대검, 채찍이 함께 쓰는 근접 콤보 무기입니다.
     /// 동작은 틱(1/30초) 단위의 자세 목록이며, 이펙트와 피해 판정도 같은 틱에 맞춰 나옵니다.
     /// 등급이 높거나 효과 범위가 커지면 이펙트와 판정만 커지고 무기 이미지는 그대로 유지합니다.
     /// </summary>
@@ -28,6 +28,19 @@ namespace Nytherion.GamePlay.Combat
         private const string FlurryRelicId = "FlurryBracelet";
         private const float FlurryLingerTime = 0.05f;
         private const string SwordWaveRelicId = "AncientBlade";
+        private const float AfterimageDelay = 0.2f;
+        private const float AfterimageFrameTicks = 2f;
+        private static readonly Color32[] AfterimageTintPalette =
+        {
+            new Color32(143, 150, 255, 215),
+            new Color32(118, 120, 235, 190),
+            new Color32(96, 92, 205, 160),
+            new Color32(78, 72, 170, 125),
+            new Color32(66, 60, 140, 90)
+        };
+        // 45도까지는 바닥 선을 당기지 않고, 67.5도 이상 위로 찍을 때만 상하를 뒤집습니다.
+        private const float GroundPullStartSin = 0.7072f;
+        private const float GroundUpwardFlipSin = 0.9238f;
 
         [Serializable]
         public struct Pose
@@ -57,6 +70,14 @@ namespace Nytherion.GamePlay.Combat
             public Sprite[] frames;
             public Sprite[] epicFrames;
             public Sprite[] legendaryFrames;
+            [Tooltip("바닥 충격파입니다. 조준 방향으로 돌리지 않고 별도 렌더러에서 수평으로 그립니다.")]
+            public bool ground;
+            [Tooltip("그림 안 충격파 중심의 가로 위치(픽셀, 피벗 기준)입니다. 이 거리만큼 조준 방향으로 떨어진 곳에 중심을 둡니다.")]
+            public float groundCenter;
+            [Tooltip("위아래로 찍을 때 바닥 선을 무기 끝에 붙이기 위해 손 쪽으로 당기는 최대 거리(픽셀)입니다.")]
+            public float groundPull;
+            [Tooltip("다음 동작이 시작돼도 끝까지 재생합니다.")]
+            public bool keepPlaying;
 
             public Sprite[] GetFrames(Rarity rarity)
             {
@@ -78,6 +99,8 @@ namespace Nytherion.GamePlay.Combat
             public HitShape shape;
             [Tooltip("부채꼴의 반지름 또는 찌르기가 닿는 거리(픽셀)")]
             [Min(1f)] public float range = 40f;
+            [Tooltip("부채꼴(Arc) 판정의 원 중심을 조준 방향으로 옮기는 거리(픽셀)입니다.")]
+            public float forwardOffset;
             [Tooltip("부채꼴의 중심 각도")]
             public float arcCenter;
             [Tooltip("부채꼴의 전체 각도")]
@@ -86,6 +109,16 @@ namespace Nytherion.GamePlay.Combat
             [Min(1f)] public float lineWidth = 16f;
             [Tooltip("찌르기 판정이 시작되는 위치(픽셀). 음수면 등 뒤까지 닿습니다.")]
             public float lineStart = -8f;
+            [Tooltip("반대로 휘두르는 동작에서 타격 이펙트를 조준축 기준으로 뒤집습니다.")]
+            public bool reverseHitEffect;
+            [Tooltip("이 타격에만 쓸 타격 이펙트입니다. 비워 두면 무기의 기본 타격 이펙트를 씁니다.")]
+            public GameObject hitEffectPrefab;
+        }
+
+        [Serializable]
+        public sealed class BodyFrameSet
+        {
+            public Sprite[] frames;
         }
 
         [Serializable]
@@ -104,6 +137,14 @@ namespace Nytherion.GamePlay.Combat
             public EffectCue[] effects;
             public HitCue[] hits;
             public SoundCue[] sounds;
+            [Tooltip("일반~전설 순서로 틱마다 보여 줄 무기 본체 그림입니다. 비워 두면 기본 무기 그림을 회전해 그립니다.")]
+            public BodyFrameSet[] bodyFrames;
+            [Tooltip("콤보를 이 동작에서 멈췄을 때 원래 모양으로 되감는 그림입니다. 일반~전설 순서입니다.")]
+            public BodyFrameSet[] rewindFrames;
+            [Tooltip("이 틱 동안 본체 크기를 1에서 범위 배율까지 키웁니다. 0이면 처음부터 범위 배율을 씁니다.")]
+            [Min(0)] public int bodyGrowTicks;
+            [Tooltip("동작의 마지막 이 틱 동안 본체 크기를 범위 배율에서 1로 줄입니다. 0이면 줄이지 않습니다.")]
+            [Min(0)] public int bodyShrinkTicks;
         }
 
         [Serializable]
@@ -173,6 +214,8 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField, Range(0f, 1f)] private float constantSpinVolume = 0.4f;
         [Tooltip("계속 도는 동안의 타격 이펙트 크기")]
         [SerializeField, Min(0.1f)] private float constantSpinHitEffectScale = 0.7f;
+        [Tooltip("계속 도는 동안 쓸 타격 이펙트입니다. 비우면 무기 기본 타격 이펙트를 씁니다.")]
+        [SerializeField] private GameObject constantSpinHitEffectPrefab;
 
         [Header("고대의 칼날 유물")]
         [Tooltip("유물을 장착한 동안 번갈아 쓸 콤보 동작의 번호입니다. 비워 두면 이 무기에는 유물이 적용되지 않습니다.")]
@@ -217,16 +260,20 @@ namespace Nytherion.GamePlay.Combat
         private Collider2D[] overlapBuffer = new Collider2D[32];
         private SpriteRenderer weaponRenderer;
         private SpriteRenderer secondRenderer;
+        private SpriteRenderer bodyRenderer;
         private SpriteRenderer effectRenderer;
+        private SpriteRenderer groundRenderer;
         private SpriteRenderer ownerRenderer;
         private PlayerController playerController;
         private Transform owner;
 
         private Step currentStep;
+        private Step lastEndedStep;
         private float stepTime;
         private float pace = 1f;
         private float damageAtStart;
         private float sizeAtStart = 1f;
+        private int fullChargeAttackIdAtStart;
         private float swingAngle;
         private float swingMirror = 1f;
         private int processedTick;
@@ -245,6 +292,13 @@ namespace Nytherion.GamePlay.Combat
         private float effectAngle;
         private float effectTime;
         private bool effectLoops;
+        private Sprite[] groundFrames;
+        private float groundAngle;
+        private float groundMirror = 1f;
+        private float groundSize = 1f;
+        private float groundCenter;
+        private float groundPull;
+        private float groundTime;
         private float spinCarryTime;
         private float spinAngle;
         private float spinLinger;
@@ -259,6 +313,11 @@ namespace Nytherion.GamePlay.Combat
         private int swordWaveLevelAtStart;
         private bool swordWaveFired;
         private readonly List<StabEffect> stabEffects = new List<StabEffect>();
+        private readonly List<AfterimageInstance> afterimages = new List<AfterimageInstance>();
+        private readonly List<AfterimageVisual> afterimageVisuals = new List<AfterimageVisual>();
+        private AfterimageInstance activeAttackAfterimage;
+        private int activeAttackAfterimageGeneration;
+        private int nextAfterimageGeneration;
         private readonly List<EquipmentTrait> elementCandidates = new List<EquipmentTrait>();
         private EquipmentTrait swingElement;
         private int elementCycleIndex;
@@ -273,6 +332,65 @@ namespace Nytherion.GamePlay.Combat
             public float mirror;
             public float size;
             public float time;
+        }
+
+        private readonly struct AimChange
+        {
+            public readonly int tick;
+            public readonly float angle;
+            public readonly float mirror;
+
+            public AimChange(int tick, float angle, float mirror)
+            {
+                this.tick = tick;
+                this.angle = angle;
+                this.mirror = mirror;
+            }
+        }
+
+        /// <summary>잔상 세트 효과로 0.2초 뒤 독립 재생되는 공격 1회 상태입니다.</summary>
+        private sealed class AfterimageInstance
+        {
+            public bool active;
+            public int generation;
+            public Step step;
+            public float delayRemaining;
+            public float stepTime;
+            public float pace;
+            public int processedTick;
+            public int sourceLastProcessedTick;
+            public bool sourceEnded;
+            public int hitWindowCue;
+            public readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+            public readonly List<AimChange> aimChanges = new List<AimChange>();
+            public int nextAimChangeIndex;
+            public Vector2 origin;
+            public float damageAtStart;
+            public float levelDamageBonus;
+            public float afterimageDamageRatio;
+            public float sizeAtStart;
+            public float swingAngle;
+            public float swingMirror;
+            public bool isFlurry;
+            public bool isConstantSpin;
+        }
+
+        /// <summary>잔상 이펙트 1개를 2틱당 1프레임으로 재생하는 재사용 슬롯입니다.</summary>
+        private sealed class AfterimageVisual
+        {
+            public SpriteRenderer renderer;
+            public Sprite[] frames;
+            public Vector2 origin;
+            public Vector2 offset;
+            public float angle;
+            public float mirror;
+            public float size;
+            public float pace;
+            public float time;
+            public bool ground;
+            public float groundCenter;
+            public float groundPull;
+            public bool isConstantSpin;
         }
 
         // 분신이 복제한 무기는 이미지가 꺼져 있으므로 피해만 주고 그림과 소리는 내지 않습니다.
@@ -381,6 +499,7 @@ namespace Nytherion.GamePlay.Combat
                 // 짝수 레벨에는 피해가, 3레벨부터 홀수 레벨에는 범위가 오릅니다.
                 sizeAtStart *= lockedStepSize + lockedStepSizePerLevel * ((lockedStepLevel - 1) / 2);
                 lockedStepBonus = lockedStepDamageBonus + lockedStepDamagePerLevel * (lockedStepLevel / 2);
+                SyncScheduledAfterimageModifiers();
                 return;
             }
 
@@ -420,6 +539,7 @@ namespace Nytherion.GamePlay.Combat
             isFlurrying = currentStep != null;
             stepTime = carryTime;
             flurryBonus = flurryDamagePerLevel * Mathf.Max(0, level - 1);
+            SyncScheduledAfterimageModifiers();
         }
 
         public override void AttackEnd() { }
@@ -439,9 +559,16 @@ namespace Nytherion.GamePlay.Combat
             if (!HasPoses(step)) return;
             if (direction.sqrMagnitude < 0.0001f) direction = Vector2.right;
 
+            // 대시 공격 등으로 진행 중인 이전 공격을 끊는 경우, 실제로 처리된 틱까지만 잔상을 제한합니다.
+            if (currentStep != null)
+            {
+                FinishActiveAttackAfterimage(processedTick);
+            }
+
             bool wasSpinning = IsSpinShown;
             lastAttackTime = Time.time;
             currentStep = step;
+            lastEndedStep = null;
             stepTime = 0f;
             processedTick = -1;
             hitWindowCue = -1;
@@ -456,6 +583,22 @@ namespace Nytherion.GamePlay.Combat
             pace = Mathf.Clamp(referenceCooldown / Mathf.Max(0.02f, EffectiveCooldown), 0.5f, maxPace);
             damageAtStart = weaponData.damage * EffectiveDamageMultiplier;
             sizeAtStart = GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
+            float scheduledAfterimageRatio = 0f;
+            if (!IsCloneWeapon && playerManager != null &&
+                playerManager.TryGetComponent(out AfterimageRelicRuntime afterimageRuntime))
+            {
+                MeleeAttackTriggerResult trigger = afterimageRuntime.RegisterMeleeAttack(this);
+                if (trigger.TriggerMetronome)
+                {
+                    damageAtStart *= trigger.MetronomeDamageMultiplier;
+                    sizeAtStart *= trigger.MetronomeSizeMultiplier;
+                }
+                if (trigger.TriggerAfterimage && trigger.AfterimageDamageRatio > 0f)
+                {
+                    scheduledAfterimageRatio = trigger.AfterimageDamageRatio;
+                }
+            }
+            fullChargeAttackIdAtStart = ActiveFullChargeAttackId;
             swingAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             swingMirror = direction.x < 0f ? -1f : 1f;
             swingElement = SelectSwingElement();
@@ -481,6 +624,17 @@ namespace Nytherion.GamePlay.Combat
             flurryBonus = 0f;
             swordWaveLevelAtStart = 0;
             swordWaveFired = false;
+            if (scheduledAfterimageRatio > 0f)
+            {
+                AfterimageInstance scheduled = ScheduleAfterimage(step, scheduledAfterimageRatio, constantSpin);
+                activeAttackAfterimage = scheduled;
+                activeAttackAfterimageGeneration = scheduled.generation;
+            }
+            else
+            {
+                activeAttackAfterimage = null;
+                activeAttackAfterimageGeneration = 0;
+            }
         }
 
         private float GetRaritySize()
@@ -550,7 +704,9 @@ namespace Nytherion.GamePlay.Combat
 
             DrawWeapon();
             DrawEffect(Time.deltaTime * pace);
+            DrawGroundEffect(Time.deltaTime * pace);
             DrawStabEffects(Time.deltaTime * pace);
+            StepAfterimages(Time.deltaTime);
         }
 
         private void AdvanceStep(float deltaTime)
@@ -560,16 +716,16 @@ namespace Nytherion.GamePlay.Combat
             // 프레임이 끊겨도 건너뛴 틱의 판정과 이펙트를 빠짐없이 처리합니다.
             while (processedTick < Mathf.Min(tick, lastTick))
             {
-                processedTick++;
+                int nextTick = processedTick + 1;
                 // 버튼을 놓았으면 반 바퀴 지점에서 멈춥니다. 타격 횟수가 늘지 않도록 이 지점과 주기의 끝에서만 확인합니다.
-                if (IsConstantSpinning && processedTick == currentStep.poses.Length / 2 && !KeepsSpinning)
+                if (IsConstantSpinning && nextTick == currentStep.poses.Length / 2 && !KeepsSpinning)
                 {
                     spinCarryTime = 0f;
                     spinLinger = 0f;
                     EndStep();
                     return;
                 }
-                if (isFlurrying && processedTick > 0 && processedTick % flurryTicksPerStab == 0)
+                if (isFlurrying && nextTick > 0 && nextTick % flurryTicksPerStab == 0)
                 {
                     // 공격을 멈췄으면 지금 찌르기까지만 하고 끝냅니다.
                     if (!KeepsFlurrying)
@@ -578,10 +734,12 @@ namespace Nytherion.GamePlay.Combat
                         EndStep();
                         return;
                     }
-                    AimNextStab();
+                    AimNextStab(nextTick);
                 }
+                processedTick = nextTick;
                 ProcessTick(processedTick);
                 if (currentStep == null) return; // 타격 이벤트로 무기가 꺼진 경우
+                RecordActiveAttackProcessedTick(processedTick);
             }
 
             if (tick > lastTick)
@@ -618,16 +776,23 @@ namespace Nytherion.GamePlay.Combat
         }
 
         /// <summary>연속으로 찌르는 동안 조준을 따라가도록 찌르기마다 방향을 다시 정합니다.</summary>
-        private void AimNextStab()
+        private void AimNextStab(int tick)
         {
             Transform aimPoint = transform.parent;
             if (aimPoint == null) return;
             swingAngle = aimPoint.eulerAngles.z;
             swingMirror = aimPoint.localScale.y < 0f ? -1f : 1f;
+            AfterimageInstance instance = GetActiveAttackAfterimage();
+            if (instance != null)
+            {
+                instance.aimChanges.Add(new AimChange(tick, swingAngle, swingMirror));
+            }
         }
 
         private void EndStep()
         {
+            FinishActiveAttackAfterimage(processedTick);
+            lastEndedStep = !IsConstantSpinning && !isFlurrying ? currentStep : null;
             stepStartPose = shownPose;
             currentStep = null;
             isFlurrying = false;
@@ -691,16 +856,24 @@ namespace Nytherion.GamePlay.Combat
             wave.Launch(this, HandPosition, direction, waveDamage, sizeAtStart, weaponRenderer, elementEffects, swingElement);
         }
 
+        private static Vector2 GetArcHitCenter(Vector2 handOrigin, HitCue hit, float aimAngle, float size)
+        {
+            if (hit.shape != HitShape.Arc || Mathf.Approximately(hit.forwardOffset, 0f)) return handOrigin;
+            Vector2 forward = Quaternion.Euler(0f, 0f, aimAngle) * Vector2.right;
+            return handOrigin + forward * (hit.forwardOffset / PixelsPerUnit * size);
+        }
+
         private void DealHit(HitCue hit)
         {
-            Vector2 origin = HandPosition;
+            Vector2 handOrigin = HandPosition;
+            Vector2 hitCenter = GetArcHitCenter(handOrigin, hit, swingAngle, sizeAtStart);
             float range = hit.range / PixelsPerUnit * sizeAtStart;
             int count;
             do
             {
                 count = hit.shape == HitShape.Line
-                    ? OverlapLine(hit, origin, range)
-                    : Physics2D.OverlapCircleNonAlloc(origin, range, overlapBuffer);
+                    ? OverlapLine(hit, handOrigin, range)
+                    : Physics2D.OverlapCircleNonAlloc(hitCenter, range, overlapBuffer);
                 if (count < overlapBuffer.Length) break;
                 Array.Resize(ref overlapBuffer, overlapBuffer.Length * 2);
             } while (true);
@@ -710,23 +883,33 @@ namespace Nytherion.GamePlay.Combat
                 Collider2D target = overlapBuffer[i];
                 // 앞선 타격으로 파괴되거나 꺼진 대상은 건너뜁니다.
                 if (target == null || !target.enabled || !target.gameObject.activeInHierarchy) continue;
-                if (hit.shape == HitShape.Arc && !IsInsideArc(hit, origin, target)) continue;
-                TryHit(target, origin, damageAtStart * (hit.damageRatio + lockedStepBonus + flurryBonus + (IsConstantSpinning ? constantSpinBonus : 0f)));
+                if (hit.shape == HitShape.Arc && !IsInsideArc(hit, hitCenter, target)) continue;
+                TryHit(target, handOrigin, hitCenter, damageAtStart * (hit.damageRatio + lockedStepBonus + flurryBonus + (IsConstantSpinning ? constantSpinBonus : 0f)), hit.reverseHitEffect, hit.hitEffectPrefab);
             }
             Array.Clear(overlapBuffer, 0, count);
         }
 
         private int OverlapLine(HitCue hit, Vector2 origin, float range)
         {
-            float start = hit.lineStart / PixelsPerUnit * sizeAtStart;
-            float width = hit.lineWidth / PixelsPerUnit * sizeAtStart;
-            Vector2 forward = Quaternion.Euler(0f, 0f, swingAngle) * Vector2.right;
+            return OverlapLine(hit, origin, range, sizeAtStart, swingAngle);
+        }
+
+        private int OverlapLine(HitCue hit, Vector2 origin, float range, float size, float angle)
+        {
+            float start = hit.lineStart / PixelsPerUnit * size;
+            float width = hit.lineWidth / PixelsPerUnit * size;
+            Vector2 forward = Quaternion.Euler(0f, 0f, angle) * Vector2.right;
             Vector2 center = origin + forward * ((start + range) * 0.5f);
             return Physics2D.OverlapBoxNonAlloc(center, new Vector2(Mathf.Max(0.01f, range - start), width),
-                swingAngle, overlapBuffer);
+                angle, overlapBuffer);
         }
 
         private bool IsInsideArc(HitCue hit, Vector2 origin, Collider2D target)
+        {
+            return IsInsideArc(hit, origin, target, swingAngle, swingMirror);
+        }
+
+        private bool IsInsideArc(HitCue hit, Vector2 origin, Collider2D target, float aimAngle, float mirror)
         {
             if (hit.arcAngle >= 359f || target.OverlapPoint(origin)) return true;
             Bounds bounds = target.bounds;
@@ -736,19 +919,19 @@ namespace Nytherion.GamePlay.Combat
             if (distance <= radius) return true;
             // 몸이 부채꼴에 걸치기만 해도 맞도록 대상의 두께만큼 각도를 넓힙니다.
             float margin = Mathf.Asin(Mathf.Clamp01(radius / distance)) * Mathf.Rad2Deg;
-            float center = swingAngle + hit.arcCenter * swingMirror;
+            float center = aimAngle + hit.arcCenter * mirror;
             float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
             return Mathf.Abs(Mathf.DeltaAngle(center, angle)) <= hit.arcAngle * 0.5f + margin;
         }
 
-        private void TryHit(Collider2D collision, Vector2 origin, float damage)
+        private void TryHit(Collider2D collision, Vector2 wallOrigin, Vector2 hitOrigin, float damage, bool reverseHitEffect, GameObject cueHitEffectPrefab)
         {
             if (!MeleeHitFilter.TryGetTarget(collision, out IDamageable target, out DestructibleObstacle obstacle) ||
                 hitTargets.Contains(target)) return;
 
             // 마지막 타격으로 충돌체가 꺼지기 전에 맞은 위치를 구합니다.
-            Vector2 hitPoint = collision.ClosestPoint(origin);
-            if (MeleeHitFilter.IsBehindWall(origin, hitPoint, collision)) return;
+            Vector2 hitPoint = collision.ClosestPoint(hitOrigin);
+            if (MeleeHitFilter.IsBehindWall(wallOrigin, hitPoint, collision)) return;
             hitTargets.Add(target);
             Vector2 effectPoint = Vector2.Lerp(hitPoint, collision.bounds.center, 0.5f);
 
@@ -758,22 +941,26 @@ namespace Nytherion.GamePlay.Combat
             }
             else
             {
-                DealAttackDamage(target, damage, hitPoint);
+                DealAttackDamage(target, damage, hitPoint, fullChargeAttackIdAtStart);
                 ApplyStatusEffects(target);
             }
 
-            if (weaponData != null && weaponData.hitEffectPrefab != null)
+            GameObject hitEffectPrefab = IsConstantSpinning && constantSpinHitEffectPrefab != null
+                ? constantSpinHitEffectPrefab
+                : (cueHitEffectPrefab != null ? cueHitEffectPrefab : (weaponData != null ? weaponData.hitEffectPrefab : null));
+            if (hitEffectPrefab != null)
             {
-                bool alignHitEffect = weaponData.hitEffectPrefab.TryGetComponent(out PooledVFXAnimationEvent directionalEffect) &&
+                bool alignHitEffect = hitEffectPrefab.TryGetComponent(out PooledVFXAnimationEvent directionalEffect) &&
                     directionalEffect.UseUprightTravelDirection;
                 // PlayHitEffect는 입사 반대 방향을 받아 내부에서 부호를 뒤집어 진행 방향에 맞춥니다.
                 Vector2 hitDirection = alignHitEffect
                     ? -(Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * Vector2.right)
-                    : hitPoint - origin;
-                WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, effectPoint,
+                    : hitPoint - hitOrigin;
+                WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectPoint,
                     direction: hitDirection,
                     alignToDirection: alignHitEffect,
-                    fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : isFlurrying ? flurryHitEffectScale : 1f);
+                    fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : isFlurrying ? flurryHitEffectScale : 1f,
+                    mirrored: reverseHitEffect);
             }
         }
 
@@ -794,6 +981,7 @@ namespace Nytherion.GamePlay.Combat
             if (!IsVisible)
             {
                 if (secondRenderer != null) secondRenderer.enabled = false;
+                if (bodyRenderer != null) bodyRenderer.enabled = false;
                 return;
             }
 
@@ -835,6 +1023,106 @@ namespace Nytherion.GamePlay.Combat
             PlaceBlade(transform, weaponRenderer.sprite, aim, mirror,
                 shownPose.angle, shownPose.reach, shownPose.flip, shownPose.grip);
             if (hasSecondBlade) DrawSecondBlade(aim, mirror);
+            if (TryDrawBody(aim, mirror))
+            {
+                weaponRenderer.forceRenderingOff = true;
+            }
+            else if (bodyRenderer != null)
+            {
+                bodyRenderer.enabled = false;
+            }
+        }
+
+        private bool TryDrawBody(float aim, float mirror)
+        {
+            if (IsSpinShown || IsFlurryShown) return false;
+
+            if (currentStep != null)
+            {
+                Sprite[] body = GetRarityFrames(currentStep.bodyFrames);
+                if (body == null || body.Length == 0) return false;
+                int tick = Mathf.Clamp(processedTick, 0, body.Length - 1);
+                Sprite frame = body[tick];
+                if (frame == null) return false;
+                DrawBodySprite(frame, aim, mirror, GetBodyScale(currentStep, tick));
+                return true;
+            }
+
+            if (lastEndedStep == null) return false;
+            Sprite[] rewind = GetRarityFrames(lastEndedStep.rewindFrames);
+            if (rewind == null || rewind.Length == 0)
+            {
+                lastEndedStep = null;
+                return false;
+            }
+
+            int rewindTick = Mathf.FloorToInt(recoverElapsed / TickTime);
+            if (rewindTick > rewind.Length)
+            {
+                lastEndedStep = null;
+                return false;
+            }
+
+            Sprite rewindFrame;
+            float scale;
+            if (rewindTick <= 0)
+            {
+                Sprite[] endedBody = GetRarityFrames(lastEndedStep.bodyFrames);
+                rewindFrame = endedBody != null && endedBody.Length > 0 ? endedBody[endedBody.Length - 1] : null;
+                scale = sizeAtStart;
+            }
+            else
+            {
+                rewindFrame = rewind[rewindTick - 1];
+                float shrinkProgress = Mathf.Clamp01((float)rewindTick / rewind.Length);
+                scale = Mathf.Lerp(sizeAtStart, 1f, shrinkProgress);
+            }
+
+            if (rewindFrame == null) return false;
+            DrawBodySprite(rewindFrame, aim, mirror, scale);
+            return true;
+        }
+
+        private void DrawBodySprite(Sprite frame, float aim, float mirror, float scale)
+        {
+            if (bodyRenderer == null) bodyRenderer = CreateRenderer("WeaponBody");
+            bodyRenderer.enabled = true;
+            bodyRenderer.sprite = frame;
+            bodyRenderer.color = weaponRenderer.color;
+            bodyRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
+            bodyRenderer.sortingOrder = weaponRenderer.sortingOrder;
+            Place(bodyRenderer.transform, HandPosition, aim, scale, mirror);
+        }
+
+        private float GetBodyScale(Step step, int tick)
+        {
+            float factor = 1f;
+            if (step.bodyGrowTicks > 0 && tick < step.bodyGrowTicks)
+            {
+                factor = Mathf.Min(factor, (float)tick / step.bodyGrowTicks);
+            }
+
+            int totalTicks = step.poses != null ? step.poses.Length : 0;
+            if (step.bodyShrinkTicks > 0 && totalTicks > 0)
+            {
+                int shrinkStart = totalTicks - step.bodyShrinkTicks;
+                if (tick >= shrinkStart)
+                {
+                    float shrinkProgress = Mathf.Clamp01((float)(tick - shrinkStart + 1) / step.bodyShrinkTicks);
+                    factor = Mathf.Min(factor, 1f - shrinkProgress);
+                }
+            }
+
+            return Mathf.Lerp(1f, sizeAtStart, factor);
+        }
+
+        private Sprite[] GetRarityFrames(BodyFrameSet[] sets)
+        {
+            if (sets == null || sets.Length == 0) return null;
+            int rarityIndex = weaponData != null ? (int)weaponData.rarity : 0;
+            int index = Mathf.Clamp(rarityIndex, 0, sets.Length - 1);
+            BodyFrameSet set = sets[index];
+            return set != null && set.frames != null && set.frames.Length > 0 ? set.frames : null;
         }
 
         private static Pose Blend(Pose from, Pose to, float progress, bool shortestAngle)
@@ -897,7 +1185,12 @@ namespace Nytherion.GamePlay.Combat
         private void StartEffect(EffectCue cue)
         {
             if (!IsVisible) return;
-            if (isFlurrying)
+            if (cue.ground)
+            {
+                StartGroundEffect(cue);
+                return;
+            }
+            if (isFlurrying || cue.keepPlaying)
             {
                 StartStabEffect(cue);
                 return;
@@ -909,6 +1202,18 @@ namespace Nytherion.GamePlay.Combat
             effectOffset = cue.offset;
             effectAngle = cue.angle;
             effectTime = 0f;
+        }
+
+        private void StartGroundEffect(EffectCue cue)
+        {
+            // 재생 중 다음 공격이 시작돼도 충격파 방향과 위치가 바뀌지 않도록 시작 값을 저장합니다.
+            groundFrames = ResolveEffectFrames(cue);
+            groundAngle = swingAngle;
+            groundMirror = swingMirror;
+            groundSize = sizeAtStart;
+            groundCenter = cue.groundCenter;
+            groundPull = cue.groundPull;
+            groundTime = 0f;
         }
 
         private void DrawEffect(float deltaTime)
@@ -945,6 +1250,36 @@ namespace Nytherion.GamePlay.Combat
             Vector2 position = HandPosition + (Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * offset);
             Place(effectRenderer.transform, position, swingAngle + effectAngle * swingMirror, sizeAtStart, swingMirror);
             effectTime += deltaTime;
+        }
+
+        private void DrawGroundEffect(float deltaTime)
+        {
+            int frame = Mathf.FloorToInt(groundTime / TickTime);
+            if (groundFrames == null || frame >= groundFrames.Length || !IsVisible)
+            {
+                groundFrames = null;
+                if (groundRenderer != null) groundRenderer.enabled = false;
+                return;
+            }
+
+            if (groundRenderer == null) groundRenderer = CreateRenderer("GroundEffect");
+            groundRenderer.enabled = true;
+            groundRenderer.sprite = groundFrames[frame];
+            groundRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
+            groundRenderer.sortingOrder = (ownerRenderer != null
+                ? Mathf.Max(weaponRenderer.sortingOrder, ownerRenderer.sortingOrder)
+                : weaponRenderer.sortingOrder) + 3;
+
+            float rad = groundAngle * Mathf.Deg2Rad;
+            float c = Mathf.Cos(rad);
+            float s = Mathf.Sin(rad);
+            float pull = groundPull * Mathf.Max(0f, (Mathf.Abs(s) - GroundPullStartSin) / (1f - GroundPullStartSin)) * Mathf.Sign(s);
+            Vector2 offset = new Vector2(groundCenter * c - groundCenter * groundMirror, groundCenter * s - pull) * (groundSize / PixelsPerUnit);
+            Vector2 position = HandPosition + offset;
+            // 왼쪽 조준에서는 180도 회전과 상하 반전을 합쳐 좌우만 뒤집습니다.
+            bool flipUpward = s > GroundUpwardFlipSin;
+            Place(groundRenderer.transform, position, groundMirror < 0f ? 180f : 0f, groundSize, groundMirror * (flipUpward ? -1f : 1f));
+            groundTime += deltaTime;
         }
 
         /// <summary>앞선 찌르기의 잔상이 끊기지 않도록 찌르기마다 이펙트를 따로 재생합니다.</summary>
@@ -1006,9 +1341,393 @@ namespace Nytherion.GamePlay.Combat
             return itemRenderer;
         }
 
+        private AfterimageInstance ScheduleAfterimage(Step step, float ratio, bool isConstantSpin)
+        {
+            AfterimageInstance instance = null;
+            for (int i = 0; i < afterimages.Count; i++)
+            {
+                if (!afterimages[i].active)
+                {
+                    instance = afterimages[i];
+                    break;
+                }
+            }
+            if (instance == null)
+            {
+                instance = new AfterimageInstance();
+                afterimages.Add(instance);
+            }
+
+            instance.active = true;
+            instance.generation = ++nextAfterimageGeneration;
+            instance.step = step;
+            instance.delayRemaining = AfterimageDelay;
+            instance.stepTime = 0f;
+            instance.pace = pace;
+            instance.processedTick = -1;
+            instance.sourceLastProcessedTick = -1;
+            instance.sourceEnded = false;
+            instance.hitWindowCue = -1;
+            instance.hitTargets.Clear();
+            instance.aimChanges.Clear();
+            instance.nextAimChangeIndex = 0;
+            instance.origin = HandPosition;
+            instance.damageAtStart = damageAtStart;
+            instance.levelDamageBonus = isConstantSpin ? constantSpinBonus : 0f;
+            instance.afterimageDamageRatio = ratio;
+            instance.sizeAtStart = sizeAtStart;
+            instance.swingAngle = swingAngle;
+            instance.swingMirror = swingMirror;
+            instance.isFlurry = false;
+            instance.isConstantSpin = isConstantSpin;
+            return instance;
+        }
+
+        private AfterimageInstance GetActiveAttackAfterimage()
+        {
+            if (activeAttackAfterimage == null ||
+                !activeAttackAfterimage.active ||
+                activeAttackAfterimage.generation != activeAttackAfterimageGeneration)
+            {
+                return null;
+            }
+            return activeAttackAfterimage;
+        }
+
+        private void RecordActiveAttackProcessedTick(int tick)
+        {
+            AfterimageInstance instance = GetActiveAttackAfterimage();
+            if (instance != null && tick > instance.sourceLastProcessedTick)
+            {
+                instance.sourceLastProcessedTick = tick;
+            }
+        }
+
+        private void FinishActiveAttackAfterimage(int lastExecutedTick)
+        {
+            AfterimageInstance instance = GetActiveAttackAfterimage();
+            if (instance != null)
+            {
+                instance.sourceLastProcessedTick = lastExecutedTick;
+                instance.sourceEnded = true;
+            }
+            activeAttackAfterimage = null;
+            activeAttackAfterimageGeneration = 0;
+        }
+
+        private void SyncScheduledAfterimageModifiers()
+        {
+            AfterimageInstance instance = GetActiveAttackAfterimage();
+            if (instance == null) return;
+            instance.pace = pace;
+            instance.sizeAtStart = sizeAtStart;
+            instance.isFlurry = isFlurrying;
+            instance.levelDamageBonus = lockedStepBonus + flurryBonus + (instance.isConstantSpin ? constantSpinBonus : 0f);
+        }
+
+        public void StepAfterimages(float deltaTime)
+        {
+            if (deltaTime < 0f) return;
+            for (int i = 0; i < afterimages.Count; i++)
+            {
+                AfterimageInstance instance = afterimages[i];
+                if (!instance.active) continue;
+                AdvanceAfterimage(instance, deltaTime);
+            }
+            DrawAfterimageVisuals(deltaTime);
+        }
+
+        private static void DeactivateAfterimage(AfterimageInstance instance)
+        {
+            instance.active = false;
+            instance.step = null;
+            instance.hitTargets.Clear();
+            instance.aimChanges.Clear();
+            instance.nextAimChangeIndex = 0;
+        }
+
+        private void AdvanceAfterimage(AfterimageInstance instance, float deltaTime)
+        {
+            if (instance.step == null || instance.step.poses == null || instance.step.poses.Length == 0)
+            {
+                DeactivateAfterimage(instance);
+                return;
+            }
+
+            if (instance.sourceEnded && instance.sourceLastProcessedTick < 0)
+            {
+                DeactivateAfterimage(instance);
+                return;
+            }
+
+            if (instance.delayRemaining > 0f)
+            {
+                instance.delayRemaining -= deltaTime;
+                if (instance.delayRemaining > 0f) return;
+                deltaTime = -instance.delayRemaining;
+                instance.delayRemaining = 0f;
+            }
+
+            float scaledDelta = deltaTime * instance.pace;
+            int stepLastTick = instance.step.poses.Length - 1;
+            int allowedLastTick = Mathf.Min(stepLastTick, instance.sourceLastProcessedTick);
+            int tick = Mathf.FloorToInt(instance.stepTime / TickTime);
+
+            while (instance.processedTick < Mathf.Min(tick, allowedLastTick))
+            {
+                instance.processedTick++;
+                ApplyAfterimageAimChanges(instance, instance.processedTick);
+                ProcessAfterimageTick(instance, instance.processedTick);
+                if (!instance.active || !isActiveAndEnabled) return;
+            }
+
+            if (instance.sourceEnded && tick > allowedLastTick)
+            {
+                DeactivateAfterimage(instance);
+                return;
+            }
+
+            // 원래 공격이 아직 진행 중이면 프레임이 밀려도 원래 공격의 처리 틱을 앞지르지 않게 합니다.
+            float nextStepTime = instance.stepTime + scaledDelta;
+            if (!instance.sourceEnded)
+            {
+                float maxAllowedTime = (allowedLastTick + 1) * TickTime;
+                if (nextStepTime > maxAllowedTime) nextStepTime = maxAllowedTime;
+            }
+            instance.stepTime = nextStepTime;
+        }
+
+        private static void ApplyAfterimageAimChanges(AfterimageInstance instance, int tick)
+        {
+            while (instance.nextAimChangeIndex < instance.aimChanges.Count &&
+                   instance.aimChanges[instance.nextAimChangeIndex].tick <= tick)
+            {
+                AimChange change = instance.aimChanges[instance.nextAimChangeIndex];
+                instance.swingAngle = change.angle;
+                instance.swingMirror = change.mirror;
+                instance.nextAimChangeIndex++;
+            }
+        }
+
+        private void ProcessAfterimageTick(AfterimageInstance instance, int tick)
+        {
+            Step step = instance.step;
+            if (step.effects != null && IsVisible)
+            {
+                for (int i = 0; i < step.effects.Length; i++)
+                {
+                    EffectCue cue = step.effects[i];
+                    if (cue != null && cue.tick == tick) StartAfterimageVisual(instance, cue);
+                }
+            }
+
+            if (step.hits != null)
+            {
+                for (int i = 0; i < step.hits.Length; i++)
+                {
+                    HitCue hit = step.hits[i];
+                    if (hit == null || tick < hit.tick || tick >= hit.tick + Mathf.Max(1, hit.activeTicks)) continue;
+                    if (i < instance.hitWindowCue) continue;
+                    if (i > instance.hitWindowCue)
+                    {
+                        instance.hitWindowCue = i;
+                        instance.hitTargets.Clear();
+                    }
+                    DealAfterimageHit(instance, hit);
+                    if (!instance.active || !isActiveAndEnabled) return;
+                }
+            }
+        }
+
+        private void DealAfterimageHit(AfterimageInstance instance, HitCue hit)
+        {
+            Vector2 handOrigin = instance.origin;
+            Vector2 hitCenter = GetArcHitCenter(handOrigin, hit, instance.swingAngle, instance.sizeAtStart);
+            float range = hit.range / PixelsPerUnit * instance.sizeAtStart;
+            int count;
+            do
+            {
+                count = hit.shape == HitShape.Line
+                    ? OverlapLine(hit, handOrigin, range, instance.sizeAtStart, instance.swingAngle)
+                    : Physics2D.OverlapCircleNonAlloc(hitCenter, range, overlapBuffer);
+                if (count < overlapBuffer.Length) break;
+                Array.Resize(ref overlapBuffer, overlapBuffer.Length * 2);
+            } while (true);
+
+            float damage = instance.damageAtStart * (hit.damageRatio + instance.levelDamageBonus) * instance.afterimageDamageRatio;
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D target = overlapBuffer[i];
+                if (target == null || !target.enabled || !target.gameObject.activeInHierarchy) continue;
+                if (hit.shape == HitShape.Arc && !IsInsideArc(hit, hitCenter, target, instance.swingAngle, instance.swingMirror)) continue;
+                TryAfterimageHit(instance, target, hitCenter, damage, hit.reverseHitEffect, hit.hitEffectPrefab);
+                if (!instance.active || !isActiveAndEnabled) break;
+            }
+            Array.Clear(overlapBuffer, 0, count);
+        }
+
+        private void TryAfterimageHit(AfterimageInstance instance, Collider2D collision, Vector2 hitOrigin, float damage, bool reverseHitEffect, GameObject cueHitEffectPrefab)
+        {
+            if (!MeleeHitFilter.TryGetTarget(collision, out IDamageable target, out DestructibleObstacle obstacle) ||
+                instance.hitTargets.Contains(target)) return;
+
+            // 잔상은 파괴 가능한 장애물을 치지 않습니다.
+            if (obstacle != null) return;
+
+            Vector2 hitPoint = collision.ClosestPoint(hitOrigin);
+            if (MeleeHitFilter.IsBehindWall(instance.origin, hitPoint, collision)) return;
+            instance.hitTargets.Add(target);
+            Vector2 effectPoint = Vector2.Lerp(hitPoint, collision.bounds.center, 0.5f);
+
+            // 치명타·피해 이벤트는 동일하게 처리하되 상태 이상과 최대 충전 공격 ID는 전달하지 않습니다.
+            DealAttackDamage(target, damage, hitPoint, 0);
+
+            GameObject hitEffectPrefab = instance.isConstantSpin && constantSpinHitEffectPrefab != null
+                ? constantSpinHitEffectPrefab
+                : (cueHitEffectPrefab != null ? cueHitEffectPrefab : (weaponData != null ? weaponData.hitEffectPrefab : null));
+            if (hitEffectPrefab != null)
+            {
+                bool alignHitEffect = hitEffectPrefab.TryGetComponent(out PooledVFXAnimationEvent directionalEffect) &&
+                    directionalEffect.UseUprightTravelDirection;
+                Vector2 hitDirection = alignHitEffect
+                    ? -(Vector2)(Quaternion.Euler(0f, 0f, instance.swingAngle) * Vector2.right)
+                    : hitPoint - hitOrigin;
+                WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectPoint,
+                    direction: hitDirection,
+                    alignToDirection: alignHitEffect,
+                    fixedScale: instance.isConstantSpin ? constantSpinHitEffectScale : instance.isFlurry ? flurryHitEffectScale : 1f,
+                    mirrored: reverseHitEffect);
+            }
+        }
+
+        private void StartAfterimageVisual(AfterimageInstance instance, EffectCue cue)
+        {
+            if (cue.frames == null || cue.frames.Length == 0 || !IsVisible) return;
+
+            AfterimageVisual visual = null;
+            for (int i = 0; i < afterimageVisuals.Count; i++)
+            {
+                if (afterimageVisuals[i].frames == null)
+                {
+                    visual = afterimageVisuals[i];
+                    break;
+                }
+            }
+            if (visual == null)
+            {
+                visual = new AfterimageVisual { renderer = CreateRenderer("AfterimageEffect") };
+                afterimageVisuals.Add(visual);
+            }
+
+            visual.frames = cue.frames;
+            visual.origin = instance.origin;
+            visual.mirror = instance.swingMirror;
+            visual.size = instance.sizeAtStart;
+            visual.pace = instance.pace;
+            visual.time = 0f;
+            visual.ground = cue.ground;
+            visual.groundCenter = cue.groundCenter;
+            visual.groundPull = cue.groundPull;
+            visual.isConstantSpin = instance.isConstantSpin;
+            if (cue.ground)
+            {
+                visual.angle = instance.swingAngle;
+                visual.offset = Vector2.zero;
+            }
+            else
+            {
+                visual.angle = instance.swingAngle + cue.angle * instance.swingMirror;
+                visual.offset = Quaternion.Euler(0f, 0f, instance.swingAngle) *
+                    (new Vector2(cue.offset.x, cue.offset.y * instance.swingMirror) * (instance.sizeAtStart / PixelsPerUnit));
+            }
+        }
+
+        private void DrawAfterimageVisuals(float deltaTime)
+        {
+            float frameDuration = TickTime * AfterimageFrameTicks;
+            for (int i = 0; i < afterimageVisuals.Count; i++)
+            {
+                AfterimageVisual visual = afterimageVisuals[i];
+                if (visual.frames == null) continue;
+
+                int frame = Mathf.FloorToInt(visual.time / frameDuration);
+                if (frame >= visual.frames.Length || !IsVisible || visual.renderer == null)
+                {
+                    visual.frames = null;
+                    if (visual.renderer != null) visual.renderer.enabled = false;
+                    continue;
+                }
+
+                visual.renderer.enabled = true;
+                visual.renderer.sprite = visual.frames[frame];
+                visual.renderer.color = GetAfterimageColor(frame, visual.frames.Length);
+                visual.renderer.sortingLayerID = weaponRenderer.sortingLayerID;
+
+                int baseOrder = ownerRenderer != null
+                    ? Mathf.Max(weaponRenderer.sortingOrder, ownerRenderer.sortingOrder)
+                    : weaponRenderer.sortingOrder;
+                if (visual.ground)
+                {
+                    visual.renderer.sortingOrder = baseOrder + 2;
+                    float rad = visual.angle * Mathf.Deg2Rad;
+                    float c = Mathf.Cos(rad);
+                    float s = Mathf.Sin(rad);
+                    float pull = visual.groundPull * Mathf.Max(0f, (Mathf.Abs(s) - GroundPullStartSin) / (1f - GroundPullStartSin)) * Mathf.Sign(s);
+                    Vector2 offset = new Vector2(visual.groundCenter * c - visual.groundCenter * visual.mirror, visual.groundCenter * s - pull) * (visual.size / PixelsPerUnit);
+                    bool flipUpward = s > GroundUpwardFlipSin;
+                    Place(visual.renderer.transform, visual.origin + offset, visual.mirror < 0f ? 180f : 0f, visual.size, visual.mirror * (flipUpward ? -1f : 1f));
+                }
+                else
+                {
+                    int order = baseOrder + 1;
+                    if (visual.isConstantSpin && constantSpinEffectBehindOwner && ownerRenderer != null)
+                        order = ownerRenderer.sortingOrder - 2;
+                    visual.renderer.sortingOrder = order;
+                    Place(visual.renderer.transform, visual.origin + visual.offset, visual.angle, visual.size, visual.mirror);
+                }
+
+                visual.time += deltaTime * visual.pace;
+            }
+        }
+
+        public static Color32 GetAfterimageColor(int frame, int totalFrames)
+        {
+            if (frame < 0) frame = 0;
+            if (frame < AfterimageTintPalette.Length) return AfterimageTintPalette[frame];
+
+            Color32 last = AfterimageTintPalette[AfterimageTintPalette.Length - 1];
+            int extraFrames = Mathf.Max(1, totalFrames - (AfterimageTintPalette.Length - 1));
+            int stepPastLast = frame - (AfterimageTintPalette.Length - 1);
+            float ratio = Mathf.Clamp01(1f - (float)stepPastLast / extraFrames);
+            return new Color32(last.r, last.g, last.b, (byte)Mathf.RoundToInt(last.a * ratio));
+        }
+
+        public void ClearAfterimages()
+        {
+            activeAttackAfterimage = null;
+            activeAttackAfterimageGeneration = 0;
+            for (int i = 0; i < afterimages.Count; i++)
+            {
+                DeactivateAfterimage(afterimages[i]);
+            }
+            for (int i = 0; i < afterimageVisuals.Count; i++)
+            {
+                AfterimageVisual visual = afterimageVisuals[i];
+                visual.frames = null;
+                if (visual.renderer != null) visual.renderer.enabled = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            PlayerHealth.OnPlayerDied += ClearAfterimages;
+        }
+
         private void OnDisable()
         {
+            PlayerHealth.OnPlayerDied -= ClearAfterimages;
             currentStep = null;
+            lastEndedStep = null;
             isFlurrying = false;
             flurryCarryTime = 0f;
             flurryLinger = 0f;
@@ -1016,6 +1735,7 @@ namespace Nytherion.GamePlay.Combat
             swordWaveFired = false;
             effectFrames = null;
             effectLoops = false;
+            groundFrames = null;
             swingElement = EquipmentTrait.None;
             spinCarryTime = 0f;
             spinLinger = 0f;
@@ -1029,20 +1749,35 @@ namespace Nytherion.GamePlay.Combat
                 secondRenderer.enabled = false;
                 secondRenderer.forceRenderingOff = false;
             }
+            if (bodyRenderer != null) bodyRenderer.enabled = false;
             if (effectRenderer != null) effectRenderer.enabled = false;
+            if (groundRenderer != null) groundRenderer.enabled = false;
             foreach (StabEffect stab in stabEffects)
             {
                 stab.frames = null;
                 if (stab.renderer != null) stab.renderer.enabled = false;
             }
+            ClearAfterimages();
         }
 
         private void OnDestroy()
         {
+            PlayerHealth.OnPlayerDied -= ClearAfterimages;
             foreach (StabEffect stab in stabEffects)
-                if (stab.renderer != null) Destroy(stab.renderer.gameObject);
-            if (secondRenderer != null) Destroy(secondRenderer.gameObject);
-            if (effectRenderer != null) Destroy(effectRenderer.gameObject);
+                if (stab.renderer != null) DestroyRendererObject(stab.renderer.gameObject);
+            foreach (AfterimageVisual visual in afterimageVisuals)
+                if (visual.renderer != null) DestroyRendererObject(visual.renderer.gameObject);
+            if (secondRenderer != null) DestroyRendererObject(secondRenderer.gameObject);
+            if (bodyRenderer != null) DestroyRendererObject(bodyRenderer.gameObject);
+            if (effectRenderer != null) DestroyRendererObject(effectRenderer.gameObject);
+            if (groundRenderer != null) DestroyRendererObject(groundRenderer.gameObject);
+        }
+
+        private static void DestroyRendererObject(GameObject target)
+        {
+            if (target == null) return;
+            if (Application.isPlaying) Destroy(target);
+            else DestroyImmediate(target);
         }
     }
 }

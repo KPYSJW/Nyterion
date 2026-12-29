@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -44,7 +44,7 @@ Animator:
   m_GameObject: {fileID: 6716736704492513234}
   m_Enabled: 0
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4b2656f589c8510469fb3e79ab56f4f5, type: 2}
+  m_Controller: {fileID: 9100000, guid: a936b7392c61a354b8a506321a25c664, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -96,7 +96,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 38818630, guid: f2b6f0f8b3ddc5d4395701389e3b14df, type: 3}
+  m_Sprite: {fileID: 548301853, guid: 6c45d0b85ad75194ca3132ff3996bce8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -119,9 +119,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c97913295b3f4e4195e4aeb1d2598e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationClip: {fileID: 7400000, guid: b7ad424a62b57c046bf95a3fdac8c072, type: 2}
+  animationClip: {fileID: 7400000, guid: c22ff3c927895ba4e980dac649da43bb, type: 2}
   muzzleOffset: {x: -0.3, y: 0, z: 0}
   inheritMuzzleTransform: 0
   usePrefabPositionOffset: 0
+  preserveVerticalOrientation: 1
   sortingOrderOffset: 2
   minimumSortingOrder: -32768

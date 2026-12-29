@@ -11,14 +11,17 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: WindupKey
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: WindupKey
-  koreanName: "\ud0dc\uc5fd"
-  englishName: "Windup Key"
-  description_KR: "[체력 30% 이하 · 쿨타임 25초]\n• 최대 체력의 +25% 즉시 회복 (레벨당 +4%)"
-  description_EN: "[Below 30% Health · 25s CD]\n• Instantly restore +25% Max Health (+4% / Lv)"
+  koreanName: "\uD0DC\uC5FD"
+  englishName: Windup Key
+  description_KR: "[\uCCB4\uB825 30% \uC774\uD558 \xB7 \uCFE8\uD0C0\uC784 25\uCD08]\n\u2022
+    \uCD5C\uB300 \uCCB4\uB825\uC758 +25% \uC989\uC2DC \uD68C\uBCF5 (\uB808\uBCA8\uB2F9
+    +4%)"
+  description_EN: "[Below 30% Health \xB7 25s CD]\n\u2022 Instantly restore +25%
+    Max Health (+4% / Lv)"
   Image: {fileID: 21300000, guid: e101a006b1c24d3e8f4a5b6c7d8e9f06, type: 3}
-  rarity: 3
+  rarity: 1
   level: 1
   isDisabled: 0
   saveOnly: 0
@@ -31,28 +34,35 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
   influenceZones:
-  - offset: {x: 0, y: 1}
-    type: 1
-    levelAmount: 2
   - offset: {x: 1, y: 0}
     type: 1
     levelAmount: 1
-  - offset: {x: 0, y: -1}
-    type: 1
+  - offset: {x: 0, y: 1}
+    type: 2
     levelAmount: 1
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  - offset: {x: -1, y: -1}
-    type: 2
-    levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
   references:
     version: 2
     RefIds:

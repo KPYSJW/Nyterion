@@ -137,6 +137,10 @@ namespace Nytherion.Core.Managers
                                 itemToPlace.instanceId = !string.IsNullOrEmpty(entry.instanceId)
                                     ? entry.instanceId
                                     : Guid.NewGuid().ToString();
+                                if (itemToPlace is EquipmentData clonedEquipment)
+                                {
+                                    clonedEquipment.ApplyRarityStats(entry.rarity);
+                                }
                             }
 
                             if (entry.slotIndex >= 0 && entry.slotIndex < InventoryModel.MaxSlots)

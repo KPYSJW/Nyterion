@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -101,11 +101,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 233
-        width: 121
-        height: 119
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.495868, y: 0.495798}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_1
       rect:
         serializedVersion: 2
-        x: 378
-        y: 357
-        width: 124
-        height: 121
+        x: 46
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.491935, y: 0.495868}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 115
-        width: 123
-        height: 117
+        x: 91
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.504065, y: 0.478632}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 124
-        height: 111
+        x: 136
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.500000, y: 0.477477}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_4
       rect:
         serializedVersion: 2
-        x: 382
-        y: 118
-        width: 127
-        height: 114
+        x: 181
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.488189, y: 0.464912}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_5
       rect:
         serializedVersion: 2
-        x: 258
-        y: 234
-        width: 126
-        height: 118
+        x: 226
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.476190, y: 0.466102}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_6
       rect:
         serializedVersion: 2
-        x: 123
-        y: 354
-        width: 124
-        height: 124
+        x: 271
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.508065, y: 0.467742}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Lightning_7
       rect:
         serializedVersion: 2
-        x: 356
-        y: 614
-        width: 128
-        height: 130
+        x: 316
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.507812, y: 0.484615}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,342 +260,6 @@ TextureImporter:
       bones: []
       spriteID: 32da5b90c9114fe30800000000000000
       internalID: 2411853
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_8
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 479
-        width: 130
-        height: 130
-      alignment: 9
-      pivot: {x: 0.507692, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f98f59ff29d9c0d0800000000000000
-      internalID: 138567113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_9
-      rect:
-        serializedVersion: 2
-        x: 132
-        y: 479
-        width: 131
-        height: 130
-      alignment: 9
-      pivot: {x: 0.511450, y: 0.484615}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed6bd431aab4b4160800000000000000
-      internalID: 114663264
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_10
-      rect:
-        serializedVersion: 2
-        x: 120
-        y: 612
-        width: 114
-        height: 132
-      alignment: 9
-      pivot: {x: 0.517544, y: 0.484848}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f737ea988c0337a10800000000000000
-      internalID: 231131248
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_11
-      rect:
-        serializedVersion: 2
-        x: 244
-        y: 749
-        width: 122
-        height: 134
-      alignment: 9
-      pivot: {x: 0.483607, y: 0.485075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1cc9b896b227bad0800000000000000
-      internalID: 9757703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_12
-      rect:
-        serializedVersion: 2
-        x: 367
-        y: 749
-        width: 125
-        height: 134
-      alignment: 9
-      pivot: {x: 0.488000, y: 0.485075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc1be599851221fc0800000000000000
-      internalID: 179755694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_13
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 610
-        width: 118
-        height: 134
-      alignment: 9
-      pivot: {x: 0.533898, y: 0.492537}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7fda2954ebf229f00800000000000000
-      internalID: 198436969
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_14
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 745
-        width: 121
-        height: 138
-      alignment: 9
-      pivot: {x: 0.537190, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e3920a5674e268c0800000000000000
-      internalID: 249923222
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_15
-      rect:
-        serializedVersion: 2
-        x: 389
-        y: 482
-        width: 122
-        height: 127
-      alignment: 9
-      pivot: {x: 0.540984, y: 0.519685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5440403cc1ca8d50800000000000000
-      internalID: 86280031
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_16
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 613
-        width: 120
-        height: 131
-      alignment: 9
-      pivot: {x: 0.533333, y: 0.519084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65d86bbad96065040800000000000000
-      internalID: 11806405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_17
-      rect:
-        serializedVersion: 2
-        x: 123
-        y: 748
-        width: 120
-        height: 135
-      alignment: 9
-      pivot: {x: 0.533333, y: 0.518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b717ea398b9590b0800000000000000
-      internalID: 222702572
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_18
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 353
-        width: 121
-        height: 125
-      alignment: 9
-      pivot: {x: 0.553719, y: 0.568000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7aadd53849a95cb0800000000000000
-      internalID: 144407738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_19
-      rect:
-        serializedVersion: 2
-        x: 264
-        y: 480
-        width: 124
-        height: 129
-      alignment: 9
-      pivot: {x: 0.540323, y: 0.550388}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44840fe20df4006a0800000000000000
-      internalID: 89808934
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_20
-      rect:
-        serializedVersion: 2
-        x: 257
-        y: 117
-        width: 124
-        height: 115
-      alignment: 9
-      pivot: {x: 0.556452, y: 0.478261}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca1c0449e19afafc0800000000000000
-      internalID: 61556341
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_21
-      rect:
-        serializedVersion: 2
-        x: 248
-        y: 356
-        width: 129
-        height: 122
-      alignment: 9
-      pivot: {x: 0.542636, y: 0.483607}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1da8bd1e8b9809dd0800000000000000
-      internalID: 77135695
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_22
-      rect:
-        serializedVersion: 2
-        x: 123
-        y: 233
-        width: 134
-        height: 119
-      alignment: 9
-      pivot: {x: 0.529851, y: 0.512605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 387a2a403522c3c80800000000000000
-      internalID: 39432016
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Lightning_23
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 114
-        width: 131
-        height: 118
-      alignment: 9
-      pivot: {x: 0.549618, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11cf8d08cb8b0a830800000000000000
-      internalID: 5873057
       vertices: []
       indices: 
       edges: []
@@ -619,22 +283,6 @@ TextureImporter:
       BattleStaffConstantSpin_Base_Lightning_5: 19558277
       BattleStaffConstantSpin_Base_Lightning_6: 14119954
       BattleStaffConstantSpin_Base_Lightning_7: 2411853
-      BattleStaffConstantSpin_Base_Lightning_8: 138567113
-      BattleStaffConstantSpin_Base_Lightning_9: 114663264
-      BattleStaffConstantSpin_Base_Lightning_10: 231131248
-      BattleStaffConstantSpin_Base_Lightning_11: 9757703
-      BattleStaffConstantSpin_Base_Lightning_12: 179755694
-      BattleStaffConstantSpin_Base_Lightning_13: 198436969
-      BattleStaffConstantSpin_Base_Lightning_14: 249923222
-      BattleStaffConstantSpin_Base_Lightning_15: 86280031
-      BattleStaffConstantSpin_Base_Lightning_16: 11806405
-      BattleStaffConstantSpin_Base_Lightning_17: 222702572
-      BattleStaffConstantSpin_Base_Lightning_18: 144407738
-      BattleStaffConstantSpin_Base_Lightning_19: 89808934
-      BattleStaffConstantSpin_Base_Lightning_20: 61556341
-      BattleStaffConstantSpin_Base_Lightning_21: 77135695
-      BattleStaffConstantSpin_Base_Lightning_22: 39432016
-      BattleStaffConstantSpin_Base_Lightning_23: 5873057
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

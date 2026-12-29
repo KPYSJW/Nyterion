@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_0
       rect:
         serializedVersion: 2
-        x: 115
-        y: 20
-        width: 87
-        height: 22
+        x: 146
+        y: 5
+        width: 50
+        height: 12
       alignment: 9
-      pivot: {x: 0.540230, y: 0.363636}
+      pivot: {x: 0.540000, y: 0.583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_1
       rect:
         serializedVersion: 2
-        x: 264
-        y: 77
-        width: 89
-        height: 26
+        x: 267
+        y: 20
+        width: 55
+        height: 15
       alignment: 9
-      pivot: {x: 0.539326, y: 0.423077}
+      pivot: {x: 0.490909, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_2
       rect:
         serializedVersion: 2
-        x: 368
-        y: 45
-        width: 86
-        height: 24
+        x: 105
+        y: 19
+        width: 54
+        height: 16
       alignment: 9
-      pivot: {x: 0.488372, y: 0.541667}
+      pivot: {x: 0.481481, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_3
       rect:
         serializedVersion: 2
-        x: 354
-        y: 77
-        width: 89
-        height: 26
+        x: 1
+        y: 18
+        width: 51
+        height: 17
       alignment: 9
-      pivot: {x: 0.505618, y: 0.538462}
+      pivot: {x: 0.450980, y: 0.470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -185,11 +185,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 43
-        width: 91
-        height: 26
+        y: 3
+        width: 48
+        height: 14
       alignment: 9
-      pivot: {x: 0.516484, y: 0.538462}
+      pivot: {x: 0.395833, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_5
       rect:
         serializedVersion: 2
-        x: 174
-        y: 75
-        width: 89
-        height: 28
+        x: 323
+        y: 20
+        width: 46
+        height: 15
       alignment: 9
-      pivot: {x: 0.539326, y: 0.464286}
+      pivot: {x: 0.413043, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 18
-        width: 69
-        height: 24
+        x: 370
+        y: 20
+        width: 37
+        height: 15
       alignment: 9
-      pivot: {x: 0.434783, y: 0.416667}
+      pivot: {x: 0.513514, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_7
       rect:
         serializedVersion: 2
-        x: 294
-        y: 21
-        width: 64
-        height: 21
+        x: 197
+        y: 5
+        width: 27
+        height: 12
       alignment: 9
-      pivot: {x: 0.484375, y: 0.285714}
+      pivot: {x: 0.370370, y: 0.666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_8
       rect:
         serializedVersion: 2
-        x: 71
-        y: 19
-        width: 43
-        height: 23
+        x: 296
+        y: 10
+        width: 14
+        height: 7
       alignment: 9
-      pivot: {x: 0.511628, y: 0.304348}
+      pivot: {x: 0.785714, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabA_9
       rect:
         serializedVersion: 2
-        x: 430
-        y: 26
-        width: 31
-        height: 16
+        x: 317
+        y: 15
+        width: 1
+        height: 2
       alignment: 9
-      pivot: {x: 0.677419, y: 0.125000}
+      pivot: {x: 11.000000, y: 1.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_0
       rect:
         serializedVersion: 2
-        x: 88
-        y: 74
-        width: 85
-        height: 29
+        x: 50
+        y: 3
+        width: 46
+        height: 14
       alignment: 9
-      pivot: {x: 0.529412, y: 0.586207}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 70
-        width: 86
-        height: 33
+        x: 160
+        y: 19
+        width: 51
+        height: 16
       alignment: 9
-      pivot: {x: 0.523256, y: 0.575758}
+      pivot: {x: 0.450980, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_2
       rect:
         serializedVersion: 2
-        x: 93
-        y: 43
-        width: 90
-        height: 26
+        x: 212
+        y: 19
+        width: 54
+        height: 16
       alignment: 9
-      pivot: {x: 0.511111, y: 0.500000}
+      pivot: {x: 0.481481, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_3
       rect:
         serializedVersion: 2
-        x: 276
-        y: 44
-        width: 91
-        height: 25
+        x: 53
+        y: 18
+        width: 51
+        height: 17
       alignment: 9
-      pivot: {x: 0.516484, y: 0.560000}
+      pivot: {x: 0.450980, y: 0.470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_4
       rect:
         serializedVersion: 2
-        x: 184
-        y: 43
-        width: 91
-        height: 26
+        x: 97
+        y: 3
+        width: 48
+        height: 14
       alignment: 9
-      pivot: {x: 0.516484, y: 0.538462}
+      pivot: {x: 0.395833, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_5
       rect:
         serializedVersion: 2
-        x: 203
+        x: 408
         y: 20
-        width: 90
-        height: 22
+        width: 46
+        height: 15
       alignment: 9
-      pivot: {x: 0.533333, y: 0.454545}
+      pivot: {x: 0.413043, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_6
       rect:
         serializedVersion: 2
-        x: 359
-        y: 22
-        width: 70
-        height: 20
+        x: 455
+        y: 20
+        width: 50
+        height: 15
       alignment: 9
-      pivot: {x: 0.428571, y: 0.500000}
+      pivot: {x: 0.380000, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 66
-        height: 16
+        x: 225
+        y: 5
+        width: 38
+        height: 12
       alignment: 9
-      pivot: {x: 0.469697, y: 0.500000}
+      pivot: {x: 0.157895, y: 0.666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_8
       rect:
         serializedVersion: 2
-        x: 68
-        y: 3
+        x: 264
+        y: 8
         width: 31
-        height: 14
+        height: 9
       alignment: 9
-      pivot: {x: 0.387097, y: 0.500000}
+      pivot: {x: -0.064516, y: 0.777778}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Poison_StabB_9
       rect:
         serializedVersion: 2
-        x: 100
+        x: 311
         y: 13
-        width: 4
+        width: 5
         height: 4
       alignment: 9
-      pivot: {x: 2.750000, y: 0.500000}
+      pivot: {x: -5.200000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

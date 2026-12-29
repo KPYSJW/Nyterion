@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1198305472107613714}
   - component: {fileID: 4587837829277257698}
   - component: {fileID: 6660887421060656467}
+  - component: {fileID: 5435201656607363603}
   m_Layer: 0
   m_Name: EmberProj
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 485985521, guid: e99e989f5b8d2854494ba489009bbace, type: 3}
+  m_Sprite: {fileID: -947307071, guid: 123380414e815674e96e4cae98405bc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,7 +100,7 @@ Animator:
   m_GameObject: {fileID: 5301615534894341398}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9311af317f70fc741a07d6d4348125fe, type: 2}
+  m_Controller: {fileID: 9100000, guid: 25a00d7b67cd21d41b301af1c26335dc, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -207,3 +208,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   poolTag: Spark
   returnDelay: 2
+--- !u!114 &5435201656607363603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5301615534894341398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

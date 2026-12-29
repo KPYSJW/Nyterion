@@ -14,32 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Gem Pile
   koreanName: "\uBCF4\uC11D \uBB34\uB354\uAE30"
-  description_KR: "[골드 획득 시]\n• 10% 확률로 획득량 2배"
-  description_EN: "[On Gold Gain]\n• 10% chance to double Gold gained"
+  englishName: 
+  description_KR: "[\uACE8\uB4DC \uD68D\uB4DD \uC2DC]\n\u2022 10% \uD655\uB960\uB85C
+    \uD68D\uB4DD\uB7C9 2\uBC30"
+  description_EN: "[On Gold Gain]\n\u2022 10% chance to double Gold gained"
   Image: {fileID: 21300000, guid: c2009cbf9fbe0254da0e8d51a915e725, type: 3}
-  rarity: 3
+  rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
   influenceZones:
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
   - offset: {x: 0, y: 1}
-    type: 1
-    levelAmount: 2
-  - offset: {x: -1, y: 1}
-    type: 1
-    levelAmount: 1
-  - offset: {x: 1, y: 1}
-    type: 1
-    levelAmount: 1
-  - offset: {x: -2, y: 2}
     type: 2
     levelAmount: 1
-  - offset: {x: 2, y: 2}
+  - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: GoldHunterSeries
   synergySetBonusData: {fileID: 11400000, guid: 6c103d9f84564dbca326e8cbecbfb3ad, type: 2}
   unlockMilestoneID: 

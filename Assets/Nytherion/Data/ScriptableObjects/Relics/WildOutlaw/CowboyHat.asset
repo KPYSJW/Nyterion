@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: CowboyHat
+  m_EditorClassIdentifier: 
+  relicName: CowboyHat
+  koreanName: "\uCE74\uC6B0\uBCF4\uC774 \uBAA8\uC790"
+  englishName: Cowboy Hat
+  description_KR: "[\uBB34\uBC95\uC790 \uC7A5\uCC29 \uC2DC]\n\u2022 \uAC00\uB4DD
+    \uCC2C \uD0C4\uCC3D\uC758 \uCCAB \uBC1C \uD53C\uD574 +50% (\uB808\uBCA8\uB2F9
+    +10%)"
+  description_EN: "[Outlaw Equipped]\n\u2022 First shot from a full magazine deals
+    +50% damage (+10% / Lv)"
+  Image: {fileID: 21300000, guid: 60ec45dd89b78dd40b6e259688525a96, type: 3}
+  rarity: 2
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258564197711905
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: WildOutlawSeries
+  synergySetBonusData: {fileID: 11400000, guid: 1d60c21cb7b560a4dba6afc156e12475, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258564197711905
+      type: {class: OutlawCowboyHatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        baseFirstShotDamageBonus: 0.5
+        firstShotDamageBonusPerLevel: 0.1

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_0
       rect:
         serializedVersion: 2
-        x: 94
-        y: 28
-        width: 90
-        height: 28
+        x: 170
+        y: 27
+        width: 54
+        height: 16
       alignment: 9
-      pivot: {x: 0.488889, y: 0.464286}
+      pivot: {x: 0.574074, y: 0.687500}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 57
-        width: 85
-        height: 34
+        x: 327
+        y: 28
+        width: 59
+        height: 15
       alignment: 9
-      pivot: {x: 0.517647, y: 0.470588}
+      pivot: {x: 0.457627, y: 0.466667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_2
       rect:
         serializedVersion: 2
-        x: 369
-        y: 33
-        width: 90
+        x: 59
+        y: 20
+        width: 57
         height: 23
       alignment: 9
-      pivot: {x: 0.466667, y: 0.521739}
+      pivot: {x: 0.473684, y: 0.521739}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_3
       rect:
         serializedVersion: 2
-        x: 87
-        y: 58
-        width: 87
-        height: 33
+        x: 195
+        y: 8
+        width: 50
+        height: 9
       alignment: 9
-      pivot: {x: 0.494253, y: 0.515152}
+      pivot: {x: 0.460000, y: 0.888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_4
       rect:
         serializedVersion: 2
-        x: 262
-        y: 61
-        width: 91
-        height: 30
+        x: 225
+        y: 27
+        width: 50
+        height: 16
       alignment: 9
-      pivot: {x: 0.516484, y: 0.433333}
+      pivot: {x: 0.380000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_5
       rect:
         serializedVersion: 2
-        x: 137
-        y: 10
-        width: 65
-        height: 16
+        x: 95
+        y: 5
+        width: 41
+        height: 12
       alignment: 9
-      pivot: {x: 0.369231, y: 0.500000}
+      pivot: {x: 0.243902, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_6
       rect:
         serializedVersion: 2
-        x: 203
-        y: 10
-        width: 60
-        height: 16
+        x: 1
+        y: 4
+        width: 38
+        height: 13
       alignment: 9
-      pivot: {x: 0.216667, y: 0.625000}
+      pivot: {x: 0.526316, y: 0.615385}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_7
       rect:
         serializedVersion: 2
-        x: 320
-        y: 18
-        width: 49
-        height: 8
+        x: 137
+        y: 7
+        width: 30
+        height: 10
       alignment: 9
-      pivot: {x: 0.326531, y: 0.500000}
+      pivot: {x: 0.366667, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_8
       rect:
         serializedVersion: 2
-        x: 370
-        y: 23
+        x: 326
+        y: 14
         width: 4
         height: 3
       alignment: 9
-      pivot: {x: -0.750000, y: -1.666667}
+      pivot: {x: -0.250000, y: 2.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabA_9
       rect:
         serializedVersion: 2
-        x: 380
-        y: 25
-        width: 1
-        height: 1
+        x: 331
+        y: 14
+        width: 4
+        height: 3
       alignment: 9
-      pivot: {x: 0.000000, y: 1.000000}
+      pivot: {x: 3.000000, y: 0.666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_0
       rect:
         serializedVersion: 2
-        x: 354
-        y: 61
-        width: 96
-        height: 30
+        x: 387
+        y: 28
+        width: 52
+        height: 15
       alignment: 9
-      pivot: {x: 0.520833, y: 0.500000}
+      pivot: {x: 0.557692, y: 0.733333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_1
       rect:
         serializedVersion: 2
-        x: 175
-        y: 58
-        width: 86
-        height: 33
+        x: 117
+        y: 25
+        width: 52
+        height: 18
       alignment: 9
-      pivot: {x: 0.523256, y: 0.545455}
+      pivot: {x: 0.384615, y: 0.722222}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_2
       rect:
         serializedVersion: 2
-        x: 185
-        y: 28
-        width: 95
-        height: 28
+        x: 1
+        y: 18
+        width: 57
+        height: 25
       alignment: 9
-      pivot: {x: 0.494737, y: 0.464286}
+      pivot: {x: 0.473684, y: 0.480000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_3
       rect:
         serializedVersion: 2
-        x: 281
-        y: 30
-        width: 87
-        height: 26
+        x: 246
+        y: 8
+        width: 50
+        height: 9
       alignment: 9
-      pivot: {x: 0.494253, y: 0.615385}
+      pivot: {x: 0.460000, y: 0.888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_4
       rect:
         serializedVersion: 2
-        x: 1
+        x: 276
         y: 27
-        width: 92
-        height: 29
+        width: 50
+        height: 16
       alignment: 9
-      pivot: {x: 0.521739, y: 0.482759}
+      pivot: {x: 0.380000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 3
-        width: 66
-        height: 23
+        x: 40
+        y: 4
+        width: 54
+        height: 13
       alignment: 9
-      pivot: {x: 0.363636, y: 0.347826}
+      pivot: {x: 0.425926, y: 0.538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_6
       rect:
         serializedVersion: 2
-        x: 68
-        y: 5
-        width: 68
-        height: 21
+        x: 440
+        y: 29
+        width: 51
+        height: 14
       alignment: 9
-      pivot: {x: 0.323529, y: 0.476190}
+      pivot: {x: 0.392157, y: 0.571429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_7
       rect:
         serializedVersion: 2
-        x: 264
-        y: 10
-        width: 55
-        height: 16
+        x: 168
+        y: 7
+        width: 26
+        height: 10
       alignment: 9
-      pivot: {x: 0.363636, y: 0.250000}
+      pivot: {x: 0.269231, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_8
       rect:
         serializedVersion: 2
-        x: 375
-        y: 23
-        width: 4
-        height: 3
+        x: 297
+        y: 9
+        width: 28
+        height: 8
       alignment: 9
-      pivot: {x: -0.750000, y: -1.666667}
+      pivot: {x: -0.035714, y: 0.875000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,8 +499,8 @@ TextureImporter:
       name: TwinDaggerStabFlurry_Legendary_Lightning_StabB_9
       rect:
         serializedVersion: 2
-        x: 382
-        y: 25
+        x: 336
+        y: 16
         width: 1
         height: 1
       alignment: 9

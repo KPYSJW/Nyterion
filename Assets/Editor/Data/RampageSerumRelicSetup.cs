@@ -65,21 +65,24 @@ namespace Nytherion.Editor
             };
             RelicDescriptionSetup.GetSkillDescriptions(skill, out serum.description_KR, out serum.description_EN);
 
-            // 저장 ID와 GUID, 기존 아이콘 및 영향 칸은 그대로 유지합니다.
+            // 저장 ID와 GUID, 기존 아이콘은 그대로 유지합니다.
             mandrake.koreanName = "맨드레이크";
             mandrake.englishName = "Mandrake";
-            mandrake.description_KR = "최대 체력 +60 (레벨당 +12).";
-            mandrake.description_EN = "Max health +60 (+12 per level).";
+            mandrake.description_KR = "• 최대 체력 +40 (레벨당 +8)";
+            mandrake.description_EN = "• Max Health +40 (+8 / Lv)";
+            mandrake.rarity = Rarity.Uncommon;
+            mandrake.preserveCustomInfluenceZones = false;
             mandrake.effectModules = new List<RelicEffectModule>
             {
                 new RelicEffectModule { effects = new List<RelicEffectBase>
                 {
                     new StatRelicEffect { statModifiers = new List<StatModifier>
                     {
-                        new StatModifier { stat = StatType.MaxHealth, value = 60f, valuePerLevel = 12f }
+                        new StatModifier { stat = StatType.MaxHealth, value = 40f, valuePerLevel = 8f }
                     } }
                 } }
             };
+            RelicInfluencePolicy.Normalize(mandrake);
 
             if (!database.allRelics.Contains(serum)) database.allRelics.Add(serum);
             GachaPoolSO pool = AssetDatabase.LoadAssetAtPath<GachaPoolSO>(Root + "Gacha/GachaPool/Relic/" + serum.rarity + "_Relic.asset");
@@ -102,7 +105,7 @@ namespace Nytherion.Editor
             Directory.CreateDirectory("output/rampage-serum");
             File.WriteAllText("output/rampage-serum/result.txt",
                 "PASS 폭주 혈청: 전용 아이콘, 한영 표시, 오버드라이브, DB·가챠 연결\n" +
-                "PASS 맨드레이크: 기존 ID·GUID 유지, 최대 체력 +60 / 레벨당 +12, 스킬 부여 제거\n");
+                "PASS 맨드레이크: 기존 ID·GUID 유지, 최대 체력 +40 / 레벨당 +8, 스킬 부여 제거\n");
         }
 
         private static void Require(bool condition, string message)

@@ -16,13 +16,17 @@ MonoBehaviour:
   itemName_KR: "\uC30D\uAC80"
   itemName_EN: Twin Daggers
   icon: {fileID: 21300000, guid: fb96b07d701eb419d135a05612544a59, type: 3}
-  description_KR: "\uBE60\uB978 \uBCA0\uAE30\uC640 \uC5F0\uC18D \uCC0C\uB974\uAE30\uB85C \uBAB0\uC544\uCE5C \uB4A4 \uB450 \uAC80\uC744 \uAD50\uCC28\uD574 \uB9C8\uBB34\uB9AC\uD569\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uC9C0\uB098\uAC00\uBA70 \uBCB1\uB2C8\uB2E4."
-  description_EN: Rapid slashes and stabs that end in a crossing finisher. Attack while dashing to cut through enemies.
+  description_KR: "\uBE60\uB978 \uBCA0\uAE30\uC640 \uC5F0\uC18D \uCC0C\uB974\uAE30\uB85C
+    \uBAB0\uC544\uCE5C \uB4A4 \uB450 \uAC80\uC744 \uAD50\uCC28\uD574 \uB9C8\uBB34\uB9AC\uD569\uB2C8\uB2E4.
+    \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uC9C0\uB098\uAC00\uBA70 \uBCB1\uB2C8\uB2E4."
+  description_EN: Rapid slashes and stabs that end in a crossing finisher. Attack
+    while dashing to cut through enemies.
   isStackable: 0
   maxStack: 1
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
+  _rarity: 0
   traits: 
   statModifiers: []
   useDiagonalIcon: 0
@@ -34,7 +38,11 @@ MonoBehaviour:
   range: 2.4
   cooldown: 0.31
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 682f4817ba55d29836eaba77ecaa4d88, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 682f4817ba55d29836eaba77ecaa4d88, type: 3}
@@ -58,17 +66,24 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
   chargedFireEffectPrefab: {fileID: 0}
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 3124f137591a9d5b435d7820028f767b, type: 3}
+  fireSoundVariants: []
   fireSoundVolume: 0.4
   animatorController: {fileID: 0}
   projectilePrefab: {fileID: 0}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 20
   projectileRotationOffset: 0
@@ -99,3 +114,15 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 2168838839421096293, guid: 8b81007e981de277a1c56c18316a0d9c, type: 3}
   weaponPrefab: {fileID: -2914722070659980993, guid: 9e86d05d4de1d3ccbfc0203c3eb972a0, type: 3}
   isArchivable: 0
+  rarityCooldownMultipliers:
+  - 1.2766
+  - 1.2015
+  - 1.1348
+  - 1.075
+  - 1.0213
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

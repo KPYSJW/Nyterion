@@ -306,7 +306,8 @@ namespace Nytherion.GamePlay.Combat
                         
                         // 방금 맞춘 적과의 충돌 무시 처리
                         childProj.SetIgnoredCollider(target);
-                        
+
+                        ProjectileRarityVisual.Copy(this, fragment);
                         childProj.LaunchProjectile(); // 즉시 발사 및 Repeat 애니메이션 재생
                     }
 

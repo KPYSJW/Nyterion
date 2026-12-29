@@ -14,15 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Wyvern Emblem
   koreanName: "\uBE44\uB8E1\uC758 \uBB38\uC591"
-  description_KR: "근접 공격 속도 +8%."
-  description_EN: "Melee attack speed +8%."
+  englishName: Wyvern Emblem
+  description_KR: "[\uADFC\uC811 \uBB34\uAE30 \uC7A5\uCC29 \uC2DC]\n\u2022 \uACF5\uACA9
+    \uC18D\uB3C4 +15% (\uB808\uBCA8\uB2F9 +3%)"
+  description_EN: "[Melee Weapon Equipped]\n\u2022 Attack Speed +15% (+3% / Lv)"
   Image: {fileID: 21300000, guid: c27ae965c5f1c094693caeccb8cdd709, type: 3}
   rarity: 2
   level: 1
-  isDisabled: 1
-  effectModules: []
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 3880258569263382532
+    effects:
+    - rid: 3880258569263382533
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 1, y: 0}
     type: 1
@@ -36,10 +61,21 @@ MonoBehaviour:
   - offset: {x: -1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
-  synergySeriesId: 
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
   unlockMilestoneID: 
   simpleStatModifiers: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3880258569263382532
+      type: {class: MeleeWeaponCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 3880258569263382533
+      type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        statModifiers:
+        - stat: 6
+          value: 0.15
+          valuePerLevel: 0.03
+          isPercentage: 1

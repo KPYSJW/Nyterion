@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: abb8907018c20e4ce3c0b1665a4657ae
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 348
+        width: 117
+        height: 131
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6017c2a503d8ab0800000000000000
+      internalID: 103559384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 348
+        width: 122
+        height: 131
+      alignment: 9
+      pivot: {x: 0.401639, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bca5864c20a43de0800000000000000
+      internalID: 115930702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 342
+        width: 99
+        height: 137
+      alignment: 9
+      pivot: {x: 0.262626, y: 0.467153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db41204df47055460800000000000000
+      internalID: 116819196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 344
+        width: 75
+        height: 135
+      alignment: 9
+      pivot: {x: 0.040000, y: 0.474074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 085abb5486f179b30800000000000000
+      internalID: 44934214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 347
+        width: 76
+        height: 132
+      alignment: 9
+      pivot: {x: 0.052632, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3db1eb8bc09ad70800000000000000
+      internalID: 85778971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 212
+        width: 61
+        height: 125
+      alignment: 9
+      pivot: {x: -0.196721, y: 0.552000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1248ed817c9e8ea60800000000000000
+      internalID: 105676300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 209
+        width: 62
+        height: 128
+      alignment: 9
+      pivot: {x: -0.177419, y: 0.554688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4985e1047e3badaa0800000000000000
+      internalID: 44620690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 222
+        width: 46
+        height: 115
+      alignment: 9
+      pivot: {x: -0.304348, y: 0.626087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a258fd83ec911e060800000000000000
+      internalID: 92485516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_0
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 347
+        width: 117
+        height: 132
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c120cfe2ad46ae00800000000000000
+      internalID: 227009097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 347
+        width: 118
+        height: 132
+      alignment: 9
+      pivot: {x: 0.381356, y: 0.560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2334f93a3cc35040800000000000000
+      internalID: 176898895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 338
+        width: 97
+        height: 141
+      alignment: 9
+      pivot: {x: 0.247423, y: 0.524823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce56f6f838f304d0800000000000000
+      internalID: 37577967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 338
+        width: 72
+        height: 141
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d279d6956e08196e0800000000000000
+      internalID: 225828714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_4
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 347
+        width: 60
+        height: 132
+      alignment: 9
+      pivot: {x: -0.166667, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4d981280cee02010800000000000000
+      internalID: 77103897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_5
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 219
+        width: 54
+        height: 118
+      alignment: 9
+      pivot: {x: -0.314815, y: 0.449153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e502bc96d506a740800000000000000
+      internalID: 88001985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_6
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 221
+        width: 51
+        height: 116
+      alignment: 9
+      pivot: {x: -0.392157, y: 0.456897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: befaf112199b984e0800000000000000
+      internalID: 234846119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Return_7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 232
+        width: 35
+        height: 105
+      alignment: 9
+      pivot: {x: -0.714286, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006337a7a3cedfd80800000000000000
+      internalID: 30757170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 89
+        width: 111
+        height: 19
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7088d9c4f175d4550800000000000000
+      internalID: 268056579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 84
+        width: 111
+        height: 24
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 584c0c1443ed23dd0800000000000000
+      internalID: 174119070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 87
+        width: 97
+        height: 21
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccf5015da7a50900800000000000000
+      internalID: 97710999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 89
+        width: 92
+        height: 19
+      alignment: 9
+      pivot: {x: -0.206522, y: 0.631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4238d3ddd1e8bc9d0800000000000000
+      internalID: 192387285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 88
+        width: 75
+        height: 20
+      alignment: 9
+      pivot: {x: -0.440000, y: 0.650000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3159b0f67a2040ef0800000000000000
+      internalID: 38973292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 89
+        width: 72
+        height: 19
+      alignment: 9
+      pivot: {x: -0.458333, y: 0.631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff9cea0233a55e7a0800000000000000
+      internalID: 10669121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 76
+        height: 11
+      alignment: 9
+      pivot: {x: -0.421053, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4982436e743fe3ad0800000000000000
+      internalID: 137659721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 11
+        width: 3
+        height: 4
+      alignment: 9
+      pivot: {x: -31.333333, y: 1.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9652a2881e92a8b00800000000000000
+      internalID: 76047171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 16
+        width: 173
+        height: 92
+      alignment: 9
+      pivot: {x: 0.410405, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e736b3076f5f63e0800000000000000
+      internalID: 176196132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 110
+        width: 173
+        height: 98
+      alignment: 9
+      pivot: {x: 0.410405, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48220f43746685110800000000000000
+      internalID: 236464700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 237
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.324503, y: 0.490000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 478cbc42b3507df20800000000000000
+      internalID: 166070164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 237
+        width: 113
+        height: 100
+      alignment: 9
+      pivot: {x: 0.106195, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 359129fa07d7b7750800000000000000
+      internalID: 97327953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 109
+        width: 100
+        height: 99
+      alignment: 9
+      pivot: {x: -0.010000, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9af61f121fd099820800000000000000
+      internalID: 233403113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 236
+        width: 98
+        height: 101
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0855b1d51d78cf180800000000000000
+      internalID: 93965789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 236
+        width: 101
+        height: 101
+      alignment: 9
+      pivot: {x: 0.009901, y: 0.455446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63e43ce9623fa6bc0800000000000000
+      internalID: 91150294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 235
+        width: 98
+        height: 102
+      alignment: 9
+      pivot: {x: 0.010204, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c8b7427cd03721c0800000000000000
+      internalID: 201839012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 17
+        width: 175
+        height: 91
+      alignment: 9
+      pivot: {x: 0.417143, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b548a7bff7e211b0800000000000000
+      internalID: 156400912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 115
+        width: 182
+        height: 93
+      alignment: 9
+      pivot: {x: 0.439560, y: 0.537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5169b61d0f3a69ee0800000000000000
+      internalID: 37396102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 112
+        width: 149
+        height: 96
+      alignment: 9
+      pivot: {x: 0.315436, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8305ae24855648dd0800000000000000
+      internalID: 107994702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 113
+        width: 110
+        height: 95
+      alignment: 9
+      pivot: {x: 0.109091, y: 0.515789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46f9f8b24bd8a6f10800000000000000
+      internalID: 40969463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 110
+        width: 92
+        height: 98
+      alignment: 9
+      pivot: {x: -0.086957, y: 0.520408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f977eb8eb7f49cb40800000000000000
+      internalID: 255270349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 237
+        width: 90
+        height: 100
+      alignment: 9
+      pivot: {x: -0.088889, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0deceac0bd8759fb0800000000000000
+      internalID: 69426533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 111
+        width: 91
+        height: 97
+      alignment: 9
+      pivot: {x: -0.098901, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec2ca398b7aa6b660800000000000000
+      internalID: 118797849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Curse_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 31
+        width: 67
+        height: 77
+      alignment: 9
+      pivot: {x: -0.477612, y: 0.389610}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9131ab11de06057a0800000000000000
+      internalID: 101705006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Legendary_Curse_Swing_0: 103559384
+      WhipAttack_Legendary_Curse_Swing_1: 115930702
+      WhipAttack_Legendary_Curse_Swing_2: 116819196
+      WhipAttack_Legendary_Curse_Swing_3: 44934214
+      WhipAttack_Legendary_Curse_Swing_4: 85778971
+      WhipAttack_Legendary_Curse_Swing_5: 105676300
+      WhipAttack_Legendary_Curse_Swing_6: 44620690
+      WhipAttack_Legendary_Curse_Swing_7: 92485516
+      WhipAttack_Legendary_Curse_Return_0: 227009097
+      WhipAttack_Legendary_Curse_Return_1: 176898895
+      WhipAttack_Legendary_Curse_Return_2: 37577967
+      WhipAttack_Legendary_Curse_Return_3: 225828714
+      WhipAttack_Legendary_Curse_Return_4: 77103897
+      WhipAttack_Legendary_Curse_Return_5: 88001985
+      WhipAttack_Legendary_Curse_Return_6: 234846119
+      WhipAttack_Legendary_Curse_Return_7: 30757170
+      WhipAttack_Legendary_Curse_Thrust_0: 268056579
+      WhipAttack_Legendary_Curse_Thrust_1: 174119070
+      WhipAttack_Legendary_Curse_Thrust_2: 97710999
+      WhipAttack_Legendary_Curse_Thrust_3: 192387285
+      WhipAttack_Legendary_Curse_Thrust_4: 38973292
+      WhipAttack_Legendary_Curse_Thrust_5: 10669121
+      WhipAttack_Legendary_Curse_Thrust_6: 137659721
+      WhipAttack_Legendary_Curse_Thrust_7: 76047171
+      WhipAttack_Legendary_Curse_Lash_0: 176196132
+      WhipAttack_Legendary_Curse_Lash_1: 236464700
+      WhipAttack_Legendary_Curse_Lash_2: 166070164
+      WhipAttack_Legendary_Curse_Lash_3: 97327953
+      WhipAttack_Legendary_Curse_Lash_4: 233403113
+      WhipAttack_Legendary_Curse_Lash_5: 93965789
+      WhipAttack_Legendary_Curse_Lash_6: 91150294
+      WhipAttack_Legendary_Curse_Lash_7: 201839012
+      WhipAttack_Legendary_Curse_LashBack_0: 156400912
+      WhipAttack_Legendary_Curse_LashBack_1: 37396102
+      WhipAttack_Legendary_Curse_LashBack_2: 107994702
+      WhipAttack_Legendary_Curse_LashBack_3: 40969463
+      WhipAttack_Legendary_Curse_LashBack_4: 255270349
+      WhipAttack_Legendary_Curse_LashBack_5: 69426533
+      WhipAttack_Legendary_Curse_LashBack_6: 118797849
+      WhipAttack_Legendary_Curse_LashBack_7: 101705006
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

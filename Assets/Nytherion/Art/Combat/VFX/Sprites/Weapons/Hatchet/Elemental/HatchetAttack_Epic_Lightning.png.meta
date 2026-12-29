@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Chop_0
       rect:
         serializedVersion: 2
-        x: 113
-        y: 76
-        width: 50
-        height: 91
+        x: 1
+        y: 4
+        width: 34
+        height: 53
       alignment: 9
-      pivot: {x: -0.020000, y: 0.373626}
+      pivot: {x: -0.029412, y: 0.471698}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -122,11 +122,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 373
-        y: 87
-        width: 43
-        height: 80
+        y: 71
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: -0.302326, y: 0.500000}
+      pivot: {x: -0.114286, y: 0.553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Chop_2
       rect:
         serializedVersion: 2
-        x: 467
-        y: 96
-        width: 36
-        height: 71
+        x: 237
+        y: 20
+        width: 17
+        height: 37
       alignment: 9
-      pivot: {x: -0.500000, y: 0.591549}
+      pivot: {x: -0.647059, y: 0.675676}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Chop_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 4
-        width: 29
-        height: 70
+        x: 57
+        y: 10
+        width: 26
+        height: 47
       alignment: 9
-      pivot: {x: -0.551724, y: 0.742857}
+      pivot: {x: -0.307692, y: 0.595745}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Chop_4
       rect:
         serializedVersion: 2
-        x: 162
-        y: 52
-        width: 29
-        height: 22
+        x: 84
+        y: 12
+        width: 12
+        height: 45
       alignment: 9
-      pivot: {x: -0.965517, y: 0.454545}
+      pivot: {x: -0.833333, y: 0.711111}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Chop_5
       rect:
         serializedVersion: 2
-        x: 192
-        y: 71
-        width: 4
-        height: 3
+        x: 268
+        y: 46
+        width: 24
+        height: 11
       alignment: 9
-      pivot: {x: -6.750000, y: -5.333333}
+      pivot: {x: -0.291667, y: 2.636364}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_0
       rect:
         serializedVersion: 2
-        x: 328
-        y: 86
-        width: 44
-        height: 81
+        x: 150
+        y: 67
+        width: 36
+        height: 60
       alignment: 9
-      pivot: {x: -0.159091, y: 0.543210}
+      pivot: {x: 0.027778, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_1
       rect:
         serializedVersion: 2
-        x: 417
-        y: 88
-        width: 49
-        height: 79
+        x: 280
+        y: 70
+        width: 33
+        height: 57
       alignment: 9
-      pivot: {x: -0.142857, y: 0.468354}
+      pivot: {x: -0.181818, y: 0.473684}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_2
       rect:
         serializedVersion: 2
-        x: 31
-        y: 7
-        width: 45
-        height: 67
+        x: 151
+        y: 14
+        width: 24
+        height: 43
       alignment: 9
-      pivot: {x: -0.200000, y: 0.343284}
+      pivot: {x: -0.333333, y: 0.372093}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_3
       rect:
         serializedVersion: 2
-        x: 114
-        y: 30
-        width: 47
-        height: 44
+        x: 36
+        y: 8
+        width: 20
+        height: 49
       alignment: 9
-      pivot: {x: -0.085106, y: -0.136364}
+      pivot: {x: -0.700000, y: 0.510204}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_4
       rect:
         serializedVersion: 2
-        x: 77
-        y: 21
-        width: 36
-        height: 53
+        x: 255
+        y: 44
+        width: 12
+        height: 13
       alignment: 9
-      pivot: {x: -0.555556, y: 0.226415}
+      pivot: {x: -0.583333, y: -0.153846}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Hook_5
       rect:
         serializedVersion: 2
-        x: 197
-        y: 71
+        x: 293
+        y: 54
         width: 4
         height: 3
       alignment: 9
-      pivot: {x: -12.250000, y: -3.666667}
+      pivot: {x: -3.750000, y: 8.666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 75
-        width: 111
-        height: 92
+        x: 409
+        y: 71
+        width: 69
+        height: 56
       alignment: 9
-      pivot: {x: 0.459459, y: 0.271739}
+      pivot: {x: 0.376812, y: 0.267857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_1
       rect:
         serializedVersion: 2
-        x: 201
-        y: 282
-        width: 92
-        height: 109
+        x: 1
+        y: 58
+        width: 48
+        height: 69
       alignment: 9
-      pivot: {x: 0.336957, y: 0.394495}
+      pivot: {x: 0.145833, y: 0.391304}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_2
       rect:
         serializedVersion: 2
-        x: 294
-        y: 284
-        width: 55
-        height: 107
+        x: 101
+        y: 65
+        width: 48
+        height: 62
       alignment: 9
-      pivot: {x: -0.127273, y: 0.467290}
+      pivot: {x: 0.062500, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 274
-        width: 100
-        height: 117
+        x: 187
+        y: 68
+        width: 36
+        height: 59
       alignment: 9
-      pivot: {x: 0.350000, y: 0.504274}
+      pivot: {x: -0.111111, y: 0.542373}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_4
       rect:
         serializedVersion: 2
-        x: 343
-        y: 177
-        width: 62
-        height: 96
+        x: 50
+        y: 60
+        width: 50
+        height: 67
       alignment: 9
-      pivot: {x: -0.032258, y: 0.656250}
+      pivot: {x: 0.100000, y: 0.567164}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_5
       rect:
         serializedVersion: 2
-        x: 219
-        y: 171
-        width: 45
-        height: 102
+        x: 217
+        y: 17
+        width: 19
+        height: 40
       alignment: 9
-      pivot: {x: -0.377778, y: 0.509804}
+      pivot: {x: -0.631579, y: 0.800000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_6
       rect:
         serializedVersion: 2
-        x: 202
-        y: 71
+        x: 298
+        y: 54
         width: 4
         height: 3
       alignment: 9
-      pivot: {x: -7.750000, y: 9.000000}
+      pivot: {x: -8.250000, y: 6.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_Split_7
       rect:
         serializedVersion: 2
-        x: 207
-        y: 71
+        x: 303
+        y: 54
         width: 4
         height: 3
       alignment: 9
-      pivot: {x: -7.750000, y: 8.000000}
+      pivot: {x: -6.750000, y: 10.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_DashSpin_0
       rect:
         serializedVersion: 2
-        x: 224
-        y: 85
-        width: 103
-        height: 82
+        x: 97
+        y: 13
+        width: 53
+        height: 44
       alignment: 9
-      pivot: {x: 0.485437, y: 0.341463}
+      pivot: {x: 0.452830, y: 0.318182}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_DashSpin_1
       rect:
         serializedVersion: 2
-        x: 102
-        y: 281
-        width: 98
-        height: 110
+        x: 224
+        y: 68
+        width: 55
+        height: 59
       alignment: 9
-      pivot: {x: 0.418367, y: 0.518182}
+      pivot: {x: 0.472727, y: 0.491525}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_DashSpin_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 168
-        width: 110
-        height: 105
+        x: 314
+        y: 70
+        width: 58
+        height: 57
       alignment: 9
-      pivot: {x: 0.490909, y: 0.523810}
+      pivot: {x: 0.517241, y: 0.508772}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_DashSpin_3
       rect:
         serializedVersion: 2
-        x: 350
-        y: 285
-        width: 87
-        height: 106
+        x: 176
+        y: 14
+        width: 40
+        height: 43
       alignment: 9
-      pivot: {x: 0.632184, y: 0.509434}
+      pivot: {x: 0.750000, y: 0.302326}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: HatchetAttack_Epic_Lightning_DashSpin_4
       rect:
         serializedVersion: 2
-        x: 112
-        y: 168
-        width: 106
-        height: 105
+        x: 308
+        y: 54
+        width: 22
+        height: 3
       alignment: 9
-      pivot: {x: 0.443396, y: 0.466667}
+      pivot: {x: 0.500000, y: -9.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -617,48 +617,6 @@ TextureImporter:
       bones: []
       spriteID: c31c38f8ebc8887b0800000000000000
       internalID: 69072243
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HatchetAttack_Epic_Lightning_DashSpin_5
-      rect:
-        serializedVersion: 2
-        x: 265
-        y: 172
-        width: 77
-        height: 101
-      alignment: 9
-      pivot: {x: 0.623377, y: 0.554455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa858f1a214c550e0800000000000000
-      internalID: 6013741
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HatchetAttack_Epic_Lightning_DashSpin_6
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 79
-        width: 59
-        height: 88
-      alignment: 9
-      pivot: {x: 0.813559, y: 0.386364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc50636474da16b60800000000000000
-      internalID: 238337578
       vertices: []
       indices: 
       edges: []
@@ -699,8 +657,6 @@ TextureImporter:
       HatchetAttack_Epic_Lightning_DashSpin_2: 93073466
       HatchetAttack_Epic_Lightning_DashSpin_3: 163982548
       HatchetAttack_Epic_Lightning_DashSpin_4: 69072243
-      HatchetAttack_Epic_Lightning_DashSpin_5: 6013741
-      HatchetAttack_Epic_Lightning_DashSpin_6: 238337578
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

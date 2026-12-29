@@ -73,10 +73,20 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Tooltip("화면 오른쪽 아래에 표시되는 탄약 HUD 프리팹입니다.")]
         public GameObject ammoHudPrefab;
 
+        [Header("속성탄 외형 데이터")]
+        [Tooltip("속성별·등급별 투사체, 발사·피격 이펙트, 탄약 HUD 그림 데이터입니다. 비어 있으면 기본 등급 외형을 사용합니다.")]
+        public OutlawElementVisualData elementVisuals;
+
         [NonSerialized] private Vector3 originalFirePointOffset;
         [NonSerialized] private GameObject originalFireEffectPrefab;
         [NonSerialized] private GameObject originalHitEffectPrefab;
         [NonSerialized] private bool isOutlawStatsCached;
+
+        // 등급이 이미 적용된 무법자 인스턴스를 Instantiate로 복제해도 원본 총구·이펙트 참조를 유지합니다.
+        [SerializeField, HideInInspector] private bool hasAppliedOutlawRarityStats;
+        [SerializeField, HideInInspector] private Vector3 appliedOriginalFirePointOffset;
+        [SerializeField, HideInInspector] private GameObject appliedOriginalFireEffectPrefab;
+        [SerializeField, HideInInspector] private GameObject appliedOriginalHitEffectPrefab;
 
         protected override void OnEnable()
         {
@@ -87,9 +97,18 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         private void CacheOutlawOriginalStats()
         {
             if (isOutlawStatsCached) return;
-            originalFirePointOffset = firePointOffset;
-            originalFireEffectPrefab = fireEffectPrefab;
-            originalHitEffectPrefab = hitEffectPrefab;
+            if (hasAppliedOutlawRarityStats)
+            {
+                originalFirePointOffset = appliedOriginalFirePointOffset;
+                originalFireEffectPrefab = appliedOriginalFireEffectPrefab;
+                originalHitEffectPrefab = appliedOriginalHitEffectPrefab;
+            }
+            else
+            {
+                originalFirePointOffset = firePointOffset;
+                originalFireEffectPrefab = fireEffectPrefab;
+                originalHitEffectPrefab = hitEffectPrefab;
+            }
             isOutlawStatsCached = true;
         }
 
@@ -97,6 +116,14 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         {
             CacheOutlawOriginalStats();
             base.ApplyRarityStats(targetRarity);
+
+            if (!hasAppliedOutlawRarityStats)
+            {
+                appliedOriginalFirePointOffset = originalFirePointOffset;
+                appliedOriginalFireEffectPrefab = originalFireEffectPrefab;
+                appliedOriginalHitEffectPrefab = originalHitEffectPrefab;
+                hasAppliedOutlawRarityStats = true;
+            }
 
             Vector3 resolvedFirePointOffset = originalFirePointOffset;
             GameObject resolvedFireEffectPrefab = originalFireEffectPrefab;

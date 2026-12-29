@@ -138,8 +138,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (navigation != null) navigation.radius = demon ? demonAgentRadius : slimeAgentRadius;
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             if (transformation != null) StopCoroutine(transformation);
             transformation = null;
         }

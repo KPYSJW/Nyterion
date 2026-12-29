@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3092143191177155897}
   - component: {fileID: 535738075191179512}
   - component: {fileID: -391381567085621271}
+  - component: {fileID: 6976435008869925136}
   m_Layer: 0
   m_Name: CorrosionProj
   m_TagString: Weapon
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1079639000, guid: 8258391eb45a8b945980d15672fb58ee, type: 3}
+  m_Sprite: {fileID: -1771364806, guid: 00696757a1320b145a585443898afe5a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,6 +108,7 @@ MonoBehaviour:
   traits: 
   hitEffectPrefab: {fileID: 6051215695420182853, guid: bdfe3fa95f522f547b9bc5b453d44c2d, type: 3}
   playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 0
   isChainDamage: 0
   poolTag: Player_AcidicLarva
 --- !u!50 &-1744505625959751428
@@ -168,18 +170,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.02, y: 0.21}
+  m_Offset: {x: 0.21, y: 0.02}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.78125, y: 0.4875}
+    oldSize: {x: 2.6666667, y: 1.6666666}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.6, y: 0.45}
+  m_Size: {x: 0.45, y: 0.6}
   m_EdgeRadius: 0
 --- !u!114 &535738075191179512
 MonoBehaviour:
@@ -195,7 +197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   poisonDamagePerSecond: 2
   poisonDuration: 3.1
-  spriteRotationOffset: -90
+  spriteRotationOffset: 0
 --- !u!95 &-391381567085621271
 Animator:
   serializedVersion: 5
@@ -206,7 +208,7 @@ Animator:
   m_GameObject: {fileID: 3778041586713616541}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3e7ab7fbc4500b7489d544e007c86c67, type: 2}
+  m_Controller: {fileID: 9100000, guid: 5ae1e8d3097c83d45afeea0a59636e10, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -217,3 +219,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6976435008869925136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3778041586713616541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

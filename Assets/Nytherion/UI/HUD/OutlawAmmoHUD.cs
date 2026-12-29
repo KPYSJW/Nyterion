@@ -22,6 +22,10 @@ namespace Nytherion.UI.HUD
             public RectTransform Root;
             public Image BulletImage;
             public Image EffectImage;
+            public Sprite OverrideFullSprite;
+            public Sprite[] OverrideSpendFrames;
+            public Sprite[] OverrideLoadFrames;
+            public Sprite[] OverrideShineFrames;
             public Sprite[] ActiveFrames;
             public float[] ActiveDurations;
             public float Elapsed;
@@ -77,11 +81,10 @@ namespace Nytherion.UI.HUD
         private Sprite ResolvedEmptySprite => activeEmptySprite != null ? activeEmptySprite : ammoEmptySprite;
         private Sprite[] ResolvedSpendFrames => activeSpendFrames != null && activeSpendFrames.Length > 0 ? activeSpendFrames : spendFrames;
         private Sprite[] ResolvedLoadFrames => activeLoadFrames != null && activeLoadFrames.Length > 0 ? activeLoadFrames : loadFrames;
-        private bool HasShineFrames => activeShineFrames != null && activeShineFrames.Length > 0;
 
         public int SlotCount => slotViews.Count;
         public int DisplayedFullCount => displayedFullCount;
-        public bool HasShine => HasShineFrames;
+        public bool HasShine => HasAnyShineFrames();
         public bool IsShinePlaying => isShineWaveActive;
 
         public Sprite GetSlotBulletSprite(int slotIndex)
@@ -89,9 +92,92 @@ namespace Nytherion.UI.HUD
             return slotIndex >= 0 && slotIndex < slotViews.Count ? slotViews[slotIndex].BulletImage.sprite : null;
         }
 
+        public Sprite GetSlotEffectSprite(int slotIndex)
+        {
+            return slotIndex >= 0 && slotIndex < slotViews.Count && slotViews[slotIndex].EffectImage != null
+                ? slotViews[slotIndex].EffectImage.sprite
+                : null;
+        }
+
         public bool IsSlotEffectPlaying(int slotIndex)
         {
             return slotIndex >= 0 && slotIndex < slotViews.Count && slotViews[slotIndex].IsPlayingEffect;
+        }
+
+        /// <summary>특정 탄약 칸의 속성별 그림을 설정합니다. 비어 있는 항목은 현재 등급의 기본 그림을 사용합니다.</summary>
+        public void SetSlotSprites(
+            int slotIndex,
+            Sprite fullSprite,
+            Sprite[] slotSpendFrames,
+            Sprite[] slotLoadFrames,
+            Sprite[] slotShineFrames)
+        {
+            if (slotIndex < 0 || slotIndex >= slotViews.Count) return;
+
+            AmmoSlotView slot = slotViews[slotIndex];
+            slot.OverrideFullSprite = fullSprite;
+            slot.OverrideSpendFrames = slotSpendFrames != null && slotSpendFrames.Length > 0 ? slotSpendFrames : null;
+            slot.OverrideLoadFrames = slotLoadFrames != null && slotLoadFrames.Length > 0 ? slotLoadFrames : null;
+            slot.OverrideShineFrames = slotShineFrames != null && slotShineFrames.Length > 0 ? slotShineFrames : null;
+
+            int emptyCount = slotViews.Count - Mathf.Clamp(displayedFullCount, 0, slotViews.Count);
+            if (slotIndex >= emptyCount && !slot.IsShining)
+            {
+                slot.BulletImage.sprite = ResolveSlotFullSprite(slot);
+            }
+        }
+
+        /// <summary>모든 탄약 칸의 개별 그림 재정의를 해제하고 기본 등급 그림으로 되돌립니다.</summary>
+        public void ClearAllSlotSprites()
+        {
+            for (int i = 0; i < slotViews.Count; i++)
+            {
+                AmmoSlotView slot = slotViews[i];
+                slot.OverrideFullSprite = null;
+                slot.OverrideSpendFrames = null;
+                slot.OverrideLoadFrames = null;
+                slot.OverrideShineFrames = null;
+            }
+        }
+
+        private Sprite ResolveSlotFullSprite(AmmoSlotView slot)
+        {
+            return slot != null && slot.OverrideFullSprite != null ? slot.OverrideFullSprite : ResolvedFullSprite;
+        }
+
+        private Sprite[] ResolveSlotSpendFrames(AmmoSlotView slot)
+        {
+            return slot != null && slot.OverrideSpendFrames != null && slot.OverrideSpendFrames.Length > 0
+                ? slot.OverrideSpendFrames
+                : ResolvedSpendFrames;
+        }
+
+        private Sprite[] ResolveSlotLoadFrames(AmmoSlotView slot)
+        {
+            return slot != null && slot.OverrideLoadFrames != null && slot.OverrideLoadFrames.Length > 0
+                ? slot.OverrideLoadFrames
+                : ResolvedLoadFrames;
+        }
+
+        private Sprite[] ResolveSlotShineFrames(AmmoSlotView slot)
+        {
+            return slot != null && slot.OverrideShineFrames != null && slot.OverrideShineFrames.Length > 0
+                ? slot.OverrideShineFrames
+                : activeShineFrames;
+        }
+
+        private bool HasAnyShineFrames()
+        {
+            if (activeShineFrames != null && activeShineFrames.Length > 0) return true;
+            for (int i = 0; i < slotViews.Count; i++)
+            {
+                if (slotViews[i].OverrideShineFrames != null && slotViews[i].OverrideShineFrames.Length > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>무기 등급에 맞는 탄약 HUD 그림을 설정합니다. 비어 있는 항목은 프리팹 기본 그림을 사용합니다.</summary>
@@ -155,7 +241,6 @@ namespace Nytherion.UI.HUD
                 ResetShine();
             }
 
-            Sprite fullSprite = ResolvedFullSprite;
             Sprite emptySprite = ResolvedEmptySprite;
             int emptyCount = clampedSize - clampedAmmo;
             for (int i = 0; i < slotViews.Count; i++)
@@ -169,7 +254,7 @@ namespace Nytherion.UI.HUD
                 }
                 else if (!slot.IsShining || stopEffects)
                 {
-                    slot.BulletImage.sprite = fullSprite;
+                    slot.BulletImage.sprite = ResolveSlotFullSprite(slot);
                 }
             }
 
@@ -179,7 +264,8 @@ namespace Nytherion.UI.HUD
         public void OnAmmoSpent(int spentSlotIndex, int currentAmmo, int magazineSize)
         {
             SyncAmmo(currentAmmo, magazineSize, false);
-            PlaySlotEffect(spentSlotIndex, ResolvedSpendFrames, spendFrameDurations);
+            AmmoSlotView slot = spentSlotIndex >= 0 && spentSlotIndex < slotViews.Count ? slotViews[spentSlotIndex] : null;
+            PlaySlotEffect(spentSlotIndex, ResolveSlotSpendFrames(slot), spendFrameDurations);
         }
 
         public void OnReloadCompleted(int previousAmmo, int currentAmmo, int magazineSize)
@@ -190,12 +276,11 @@ namespace Nytherion.UI.HUD
 
             SyncAmmo(clampedCurrent, clampedSize, false);
 
-            Sprite[] activeLoad = ResolvedLoadFrames;
             int firstRefilled = clampedSize - clampedCurrent;
             int lastRefilledExclusive = clampedSize - clampedPrev;
             for (int i = firstRefilled; i < lastRefilledExclusive; i++)
             {
-                PlaySlotEffect(i, activeLoad, loadFrameDurations);
+                PlaySlotEffect(i, ResolveSlotLoadFrames(slotViews[i]), loadFrameDurations);
             }
         }
 
@@ -249,7 +334,7 @@ namespace Nytherion.UI.HUD
         private void TickShine(float deltaTime)
         {
             int slotCount = slotViews.Count;
-            if (!HasShineFrames || slotCount == 0) return;
+            if (!HasAnyShineFrames() || slotCount == 0) return;
 
             float interval = Mathf.Max(0.1f, shineInterval);
             if (!isShineWaveActive)
@@ -268,15 +353,22 @@ namespace Nytherion.UI.HUD
 
             int emptyCount = slotCount - Mathf.Clamp(displayedFullCount, 0, slotCount);
             float frameDuration = Mathf.Max(0.01f, shineFrameDuration);
-            float slotDuration = activeShineFrames.Length * frameDuration;
             float delay = Mathf.Max(0f, shineSlotDelay);
-            float waveTotalDuration = (slotCount - 1) * delay + slotDuration;
-            Sprite fullSprite = ResolvedFullSprite;
+            float waveTotalDuration = 0f;
             Sprite emptySprite = ResolvedEmptySprite;
 
             for (int i = 0; i < slotCount; i++)
             {
                 AmmoSlotView slot = slotViews[i];
+                Sprite[] slotShineFrames = ResolveSlotShineFrames(slot);
+                int slotFrameCount = slotShineFrames != null ? slotShineFrames.Length : 0;
+                float slotDuration = slotFrameCount * frameDuration;
+                if (slotFrameCount > 0)
+                {
+                    float slotEnd = i * delay + slotDuration;
+                    if (slotEnd > waveTotalDuration) waveTotalDuration = slotEnd;
+                }
+
                 bool isFull = i >= emptyCount;
                 if (!isFull)
                 {
@@ -288,12 +380,13 @@ namespace Nytherion.UI.HUD
                     continue;
                 }
 
-                if (slot.IsPlayingEffect)
+                Sprite slotFullSprite = ResolveSlotFullSprite(slot);
+                if (slot.IsPlayingEffect || slotFrameCount == 0)
                 {
                     if (slot.IsShining)
                     {
                         slot.IsShining = false;
-                        slot.BulletImage.sprite = fullSprite;
+                        slot.BulletImage.sprite = slotFullSprite;
                     }
                     continue;
                 }
@@ -301,8 +394,8 @@ namespace Nytherion.UI.HUD
                 float localTime = shineWaveElapsed - i * delay;
                 if (localTime >= 0f && localTime < slotDuration)
                 {
-                    int frameIndex = Mathf.Clamp(Mathf.FloorToInt(localTime / frameDuration), 0, activeShineFrames.Length - 1);
-                    Sprite shineSprite = activeShineFrames[frameIndex];
+                    int frameIndex = Mathf.Clamp(Mathf.FloorToInt(localTime / frameDuration), 0, slotFrameCount - 1);
+                    Sprite shineSprite = slotShineFrames[frameIndex];
                     if (shineSprite != null)
                     {
                         slot.BulletImage.sprite = shineSprite;
@@ -312,11 +405,11 @@ namespace Nytherion.UI.HUD
                 else if (slot.IsShining)
                 {
                     slot.IsShining = false;
-                    slot.BulletImage.sprite = fullSprite;
+                    slot.BulletImage.sprite = slotFullSprite;
                 }
             }
 
-            if (shineWaveElapsed >= waveTotalDuration)
+            if (waveTotalDuration <= 0f || shineWaveElapsed >= waveTotalDuration)
             {
                 isShineWaveActive = false;
                 shineWaveElapsed = 0f;
@@ -328,14 +421,13 @@ namespace Nytherion.UI.HUD
         {
             if (slotViews.Count == 0) return;
 
-            Sprite fullSprite = ResolvedFullSprite;
             Sprite emptySprite = ResolvedEmptySprite;
             int emptyCount = slotViews.Count - Mathf.Clamp(displayedFullCount, 0, slotViews.Count);
             for (int i = 0; i < slotViews.Count; i++)
             {
                 AmmoSlotView slot = slotViews[i];
                 slot.IsShining = false;
-                slot.BulletImage.sprite = i >= emptyCount ? fullSprite : emptySprite;
+                slot.BulletImage.sprite = i >= emptyCount ? ResolveSlotFullSprite(slot) : emptySprite;
             }
         }
 
@@ -347,7 +439,6 @@ namespace Nytherion.UI.HUD
 
             if (slotViews.Count == 0) return;
 
-            Sprite fullSprite = ResolvedFullSprite;
             Sprite emptySprite = ResolvedEmptySprite;
             int emptyCount = slotViews.Count - Mathf.Clamp(displayedFullCount, 0, slotViews.Count);
             for (int i = 0; i < slotViews.Count; i++)
@@ -355,7 +446,7 @@ namespace Nytherion.UI.HUD
                 AmmoSlotView slot = slotViews[i];
                 if (!slot.IsShining) continue;
                 slot.IsShining = false;
-                slot.BulletImage.sprite = i >= emptyCount ? fullSprite : emptySprite;
+                slot.BulletImage.sprite = i >= emptyCount ? ResolveSlotFullSprite(slot) : emptySprite;
             }
         }
 
@@ -461,7 +552,7 @@ namespace Nytherion.UI.HUD
             {
                 slot.IsShining = false;
                 int emptyCount = slotViews.Count - Mathf.Clamp(displayedFullCount, 0, slotViews.Count);
-                slot.BulletImage.sprite = slotIndex >= emptyCount ? ResolvedFullSprite : ResolvedEmptySprite;
+                slot.BulletImage.sprite = slotIndex >= emptyCount ? ResolveSlotFullSprite(slot) : ResolvedEmptySprite;
             }
 
             slot.ActiveFrames = frames;

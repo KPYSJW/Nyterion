@@ -340,6 +340,7 @@ MonoBehaviour:
       arcAngle: 215
       lineWidth: 16
       lineStart: -8
+      reverseHitEffect: 1
     sounds:
     - tick: 2
       set: 0
@@ -969,7 +970,8 @@ MonoBehaviour:
   constantSpinHidesWeapon: 1
   constantSpinEffectBehindOwner: 0
   constantSpinVolume: 0.4
-  constantSpinHitEffectScale: 0.7
+  constantSpinHitEffectScale: 1
+  constantSpinHitEffectPrefab: {fileID: 2168838839421096293, guid: 936eac4c49b5a102b5e63253deb86c49, type: 3}
   idlePose:
     angle: 35
     reach: 4

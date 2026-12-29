@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 7359960de62412ffcc8a4d5e86086c4c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 356
+        width: 118
+        height: 131
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b93f7d54eeb7465f0800000000000000
+      internalID: 147430112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 214
+        width: 122
+        height: 131
+      alignment: 9
+      pivot: {x: 0.393443, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 473eac280cfe0b8d0800000000000000
+      internalID: 132711240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 353
+        width: 99
+        height: 134
+      alignment: 9
+      pivot: {x: 0.252525, y: 0.462687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd19fee5d0f4cae0800000000000000
+      internalID: 200383123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 350
+        width: 80
+        height: 137
+      alignment: 9
+      pivot: {x: 0.087500, y: 0.467153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 077790540d840a380800000000000000
+      internalID: 30341097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 350
+        width: 79
+        height: 137
+      alignment: 9
+      pivot: {x: 0.088608, y: 0.474453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e794fb764a94450800000000000000
+      internalID: 179965568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 348
+        width: 76
+        height: 139
+      alignment: 9
+      pivot: {x: 0.052632, y: 0.482014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20bfc8b3593835f80800000000000000
+      internalID: 229991390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 352
+        width: 77
+        height: 135
+      alignment: 9
+      pivot: {x: 0.051948, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0969edbb97aa07f60800000000000000
+      internalID: 240309349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 351
+        width: 78
+        height: 136
+      alignment: 9
+      pivot: {x: 0.064103, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd98f64fe0d231dd0800000000000000
+      internalID: 27577609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_0
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 215
+        width: 117
+        height: 130
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.553846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f768c13662aa012c0800000000000000
+      internalID: 240774766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_1
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 353
+        width: 118
+        height: 134
+      alignment: 9
+      pivot: {x: 0.381356, y: 0.537313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c59b0e1ec2a316ac0800000000000000
+      internalID: 112730535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 346
+        width: 97
+        height: 141
+      alignment: 9
+      pivot: {x: 0.247423, y: 0.517730}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bacfa90f942a3e380800000000000000
+      internalID: 8627520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_3
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 348
+        width: 73
+        height: 139
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.510791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71f82edcb0a209310800000000000000
+      internalID: 236943779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_4
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 354
+        width: 66
+        height: 133
+      alignment: 9
+      pivot: {x: -0.075758, y: 0.511278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b3d02c297d49bbb0800000000000000
+      internalID: 113548681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_5
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 219
+        width: 66
+        height: 126
+      alignment: 9
+      pivot: {x: -0.075758, y: 0.484127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c97b2b894a35e2c30800000000000000
+      internalID: 195133140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_6
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 219
+        width: 69
+        height: 126
+      alignment: 9
+      pivot: {x: -0.057971, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadd4eed555419bb0800000000000000
+      internalID: 129708284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Return_7
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 238
+        width: 48
+        height: 107
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.485981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd179b9f623d86fb0800000000000000
+      internalID: 113147009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 5
+        width: 111
+        height: 17
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e6b5dd6611044f30800000000000000
+      internalID: 178669604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 91
+        width: 111
+        height: 23
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4db6d1b42628d73a0800000000000000
+      internalID: 43538537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 108
+        height: 21
+      alignment: 9
+      pivot: {x: -0.027778, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a871417bba5c83a30800000000000000
+      internalID: 37262903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 91
+        width: 109
+        height: 23
+      alignment: 9
+      pivot: {x: -0.018349, y: 0.565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f6f59de4f3643620800000000000000
+      internalID: 59716874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 90
+        width: 105
+        height: 24
+      alignment: 9
+      pivot: {x: -0.028571, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a37f82933d02b50800000000000000
+      internalID: 176826314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 1
+        width: 81
+        height: 21
+      alignment: 9
+      pivot: {x: -0.395062, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aca0662f49f95fc20800000000000000
+      internalID: 64915518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 9
+        width: 82
+        height: 13
+      alignment: 9
+      pivot: {x: -0.402439, y: 0.846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd32b2a8b2d8ed2a0800000000000000
+      internalID: 195488765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 14
+        width: 27
+        height: 8
+      alignment: 9
+      pivot: {x: -3.259259, y: 0.875000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2cbe8f0804c81860800000000000000
+      internalID: 24639361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 23
+        width: 173
+        height: 91
+      alignment: 9
+      pivot: {x: 0.410405, y: 0.439560}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1161ba4eb21b9310800000000000000
+      internalID: 59140591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 118
+        width: 174
+        height: 95
+      alignment: 9
+      pivot: {x: 0.413793, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45b1d8d071234efc0800000000000000
+      internalID: 14179213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 246
+        width: 157
+        height: 99
+      alignment: 9
+      pivot: {x: 0.350318, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2449a01c175626c0800000000000000
+      internalID: 59511492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 115
+        width: 119
+        height: 98
+      alignment: 9
+      pivot: {x: 0.151261, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71c596c7663d2bf20800000000000000
+      internalID: 40047997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 115
+        width: 120
+        height: 98
+      alignment: 9
+      pivot: {x: 0.158333, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b587388111b994050800000000000000
+      internalID: 30449367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 246
+        width: 120
+        height: 99
+      alignment: 9
+      pivot: {x: 0.158333, y: 0.464646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 115e16b56d6ac01e0800000000000000
+      internalID: 164541146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 115
+        width: 100
+        height: 98
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aeb45468ca337b20800000000000000
+      internalID: 168931247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 245
+        width: 102
+        height: 100
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9656e4884514e70800000000000000
+      internalID: 134019748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 24
+        width: 174
+        height: 90
+      alignment: 9
+      pivot: {x: 0.419540, y: 0.544444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61aa264a80ab531f0800000000000000
+      internalID: 178027913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 23
+        width: 179
+        height: 91
+      alignment: 9
+      pivot: {x: 0.435754, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 711846b165dcf0050800000000000000
+      internalID: 116501896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 118
+        width: 148
+        height: 95
+      alignment: 9
+      pivot: {x: 0.317568, y: 0.515789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ad3c533c7255cf90800000000000000
+      internalID: 165836736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 117
+        width: 113
+        height: 96
+      alignment: 9
+      pivot: {x: 0.115044, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdde6846f573c21d0800000000000000
+      internalID: 69709486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 115
+        width: 115
+        height: 98
+      alignment: 9
+      pivot: {x: 0.121739, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5627a00ba1c806fa0800000000000000
+      internalID: 256996921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 246
+        width: 93
+        height: 99
+      alignment: 9
+      pivot: {x: -0.086022, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d54dea35ba42ab80800000000000000
+      internalID: 63316538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 243
+        width: 91
+        height: 102
+      alignment: 9
+      pivot: {x: -0.098901, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c93a495f3ec8050800000000000000
+      internalID: 160200739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Legendary_Ice_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 28
+        width: 82
+        height: 86
+      alignment: 9
+      pivot: {x: -0.243902, y: 0.383721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a73c9ff6d314c760800000000000000
+      internalID: 150644278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Legendary_Ice_Swing_0: 147430112
+      WhipAttack_Legendary_Ice_Swing_1: 132711240
+      WhipAttack_Legendary_Ice_Swing_2: 200383123
+      WhipAttack_Legendary_Ice_Swing_3: 30341097
+      WhipAttack_Legendary_Ice_Swing_4: 179965568
+      WhipAttack_Legendary_Ice_Swing_5: 229991390
+      WhipAttack_Legendary_Ice_Swing_6: 240309349
+      WhipAttack_Legendary_Ice_Swing_7: 27577609
+      WhipAttack_Legendary_Ice_Return_0: 240774766
+      WhipAttack_Legendary_Ice_Return_1: 112730535
+      WhipAttack_Legendary_Ice_Return_2: 8627520
+      WhipAttack_Legendary_Ice_Return_3: 236943779
+      WhipAttack_Legendary_Ice_Return_4: 113548681
+      WhipAttack_Legendary_Ice_Return_5: 195133140
+      WhipAttack_Legendary_Ice_Return_6: 129708284
+      WhipAttack_Legendary_Ice_Return_7: 113147009
+      WhipAttack_Legendary_Ice_Thrust_0: 178669604
+      WhipAttack_Legendary_Ice_Thrust_1: 43538537
+      WhipAttack_Legendary_Ice_Thrust_2: 37262903
+      WhipAttack_Legendary_Ice_Thrust_3: 59716874
+      WhipAttack_Legendary_Ice_Thrust_4: 176826314
+      WhipAttack_Legendary_Ice_Thrust_5: 64915518
+      WhipAttack_Legendary_Ice_Thrust_6: 195488765
+      WhipAttack_Legendary_Ice_Thrust_7: 24639361
+      WhipAttack_Legendary_Ice_Lash_0: 59140591
+      WhipAttack_Legendary_Ice_Lash_1: 14179213
+      WhipAttack_Legendary_Ice_Lash_2: 59511492
+      WhipAttack_Legendary_Ice_Lash_3: 40047997
+      WhipAttack_Legendary_Ice_Lash_4: 30449367
+      WhipAttack_Legendary_Ice_Lash_5: 164541146
+      WhipAttack_Legendary_Ice_Lash_6: 168931247
+      WhipAttack_Legendary_Ice_Lash_7: 134019748
+      WhipAttack_Legendary_Ice_LashBack_0: 178027913
+      WhipAttack_Legendary_Ice_LashBack_1: 116501896
+      WhipAttack_Legendary_Ice_LashBack_2: 165836736
+      WhipAttack_Legendary_Ice_LashBack_3: 69709486
+      WhipAttack_Legendary_Ice_LashBack_4: 256996921
+      WhipAttack_Legendary_Ice_LashBack_5: 63316538
+      WhipAttack_Legendary_Ice_LashBack_6: 160200739
+      WhipAttack_Legendary_Ice_LashBack_7: 150644278
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

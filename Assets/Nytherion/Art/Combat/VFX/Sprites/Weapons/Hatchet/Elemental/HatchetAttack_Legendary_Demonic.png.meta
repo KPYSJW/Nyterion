@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 84
-        width: 54
-        height: 94
+        x: 270
+        y: 14
+        width: 39
+        height: 52
       alignment: 9
-      pivot: {x: 0.000000, y: 0.446809}
+      pivot: {x: 0.102564, y: 0.423077}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_1
       rect:
         serializedVersion: 2
-        x: 56
-        y: 88
-        width: 36
-        height: 90
+        x: 282
+        y: 79
+        width: 27
+        height: 60
       alignment: 9
-      pivot: {x: -0.472222, y: 0.466667}
+      pivot: {x: -0.296296, y: 0.516667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_2
       rect:
         serializedVersion: 2
-        x: 139
-        y: 11
-        width: 35
-        height: 72
+        x: 215
+        y: 13
+        width: 27
+        height: 53
       alignment: 9
-      pivot: {x: -0.514286, y: 0.569444}
+      pivot: {x: -0.259259, y: 0.566038}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_3
       rect:
         serializedVersion: 2
-        x: 99
-        y: 7
-        width: 39
-        height: 76
+        x: 243
+        y: 13
+        width: 26
+        height: 53
       alignment: 9
-      pivot: {x: -0.384615, y: 0.565789}
+      pivot: {x: -0.269231, y: 0.566038}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_4
       rect:
         serializedVersion: 2
-        x: 175
-        y: 13
-        width: 38
-        height: 70
+        x: 157
+        y: 11
+        width: 25
+        height: 55
       alignment: 9
-      pivot: {x: -0.447368, y: 0.528571}
+      pivot: {x: -0.320000, y: 0.581818}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Chop_5
       rect:
         serializedVersion: 2
-        x: 245
-        y: 28
-        width: 18
-        height: 55
+        x: 478
+        y: 53
+        width: 21
+        height: 13
       alignment: 9
-      pivot: {x: -1.555556, y: 0.381818}
+      pivot: {x: -0.380952, y: 2.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_0
       rect:
         serializedVersion: 2
-        x: 160
-        y: 91
-        width: 44
-        height: 87
+        x: 398
+        y: 81
+        width: 30
+        height: 58
       alignment: 9
-      pivot: {x: -0.136364, y: 0.517241}
+      pivot: {x: -0.033333, y: 0.551724}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_1
       rect:
         serializedVersion: 2
-        x: 410
-        y: 96
-        width: 35
-        height: 82
+        x: 429
+        y: 81
+        width: 28
+        height: 58
       alignment: 9
-      pivot: {x: -0.457143, y: 0.487805}
+      pivot: {x: -0.107143, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_2
       rect:
         serializedVersion: 2
-        x: 205
-        y: 94
-        width: 42
-        height: 84
+        x: 367
+        y: 80
+        width: 30
+        height: 59
       alignment: 9
-      pivot: {x: -0.261905, y: 0.452381}
+      pivot: {x: -0.066667, y: 0.508475}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_3
       rect:
         serializedVersion: 2
-        x: 248
-        y: 94
-        width: 43
-        height: 84
+        x: 183
+        y: 12
+        width: 31
+        height: 54
       alignment: 9
-      pivot: {x: -0.232558, y: 0.464286}
+      pivot: {x: -0.064516, y: 0.537037}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_4
       rect:
         serializedVersion: 2
-        x: 446
-        y: 97
-        width: 40
-        height: 81
+        x: 310
+        y: 21
+        width: 24
+        height: 45
       alignment: 9
-      pivot: {x: -0.350000, y: 0.493827}
+      pivot: {x: -0.333333, y: 0.555556}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Hook_5
       rect:
         serializedVersion: 2
-        x: 214
-        y: 27
-        width: 30
-        height: 56
+        x: 26
+        y: 6
+        width: 1
+        height: 1
       alignment: 9
-      pivot: {x: -0.700000, y: 0.267857}
+      pivot: {x: -16.000000, y: 25.000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_0
       rect:
         serializedVersion: 2
-        x: 292
-        y: 94
-        width: 117
-        height: 84
+        x: 61
+        y: 9
+        width: 63
+        height: 57
       alignment: 9
-      pivot: {x: 0.452991, y: 0.250000}
+      pivot: {x: 0.365079, y: 0.245614}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_1
       rect:
         serializedVersion: 2
-        x: 298
-        y: 293
-        width: 95
-        height: 110
+        x: 215
+        y: 70
+        width: 66
+        height: 69
       alignment: 9
-      pivot: {x: 0.326316, y: 0.418182}
+      pivot: {x: 0.393939, y: 0.391304}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_2
       rect:
         serializedVersion: 2
-        x: 99
-        y: 288
-        width: 98
-        height: 115
+        x: 72
+        y: 68
+        width: 69
+        height: 71
       alignment: 9
-      pivot: {x: 0.346939, y: 0.504348}
+      pivot: {x: 0.405797, y: 0.450704}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -416,11 +416,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 287
-        width: 97
-        height: 116
+        y: 67
+        width: 70
+        height: 72
       alignment: 9
-      pivot: {x: 0.350515, y: 0.500000}
+      pivot: {x: 0.400000, y: 0.458333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_4
       rect:
         serializedVersion: 2
-        x: 198
-        y: 288
-        width: 99
-        height: 115
+        x: 142
+        y: 68
+        width: 72
+        height: 71
       alignment: 9
-      pivot: {x: 0.363636, y: 0.486957}
+      pivot: {x: 0.402778, y: 0.464789}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_5
       rect:
         serializedVersion: 2
-        x: 213
-        y: 181
-        width: 58
-        height: 105
+        x: 125
+        y: 9
+        width: 31
+        height: 57
       alignment: 9
-      pivot: {x: -0.034483, y: 0.533333}
+      pivot: {x: -0.290323, y: 0.578947}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_6
       rect:
         serializedVersion: 2
-        x: 264
-        y: 30
-        width: 46
-        height: 53
+        x: 432
+        y: 28
+        width: 26
+        height: 38
       alignment: 9
-      pivot: {x: -0.282609, y: 0.490566}
+      pivot: {x: -0.538462, y: 0.789474}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_Split_7
       rect:
         serializedVersion: 2
-        x: 311
-        y: 30
-        width: 39
-        height: 53
+        x: 459
+        y: 48
+        width: 18
+        height: 18
       alignment: 9
-      pivot: {x: -0.435897, y: 0.452830}
+      pivot: {x: -1.222222, y: 1.666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_DashSpin_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 3
-        width: 97
-        height: 80
+        x: 335
+        y: 22
+        width: 54
+        height: 44
       alignment: 9
-      pivot: {x: 0.443299, y: 0.312500}
+      pivot: {x: 0.462963, y: 0.318182}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_DashSpin_1
       rect:
         serializedVersion: 2
-        x: 272
-        y: 181
-        width: 103
-        height: 105
+        x: 310
+        y: 79
+        width: 56
+        height: 60
       alignment: 9
-      pivot: {x: 0.475728, y: 0.485714}
+      pivot: {x: 0.482143, y: 0.483333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_DashSpin_2
       rect:
         serializedVersion: 2
-        x: 376
-        y: 183
-        width: 110
-        height: 103
+        x: 1
+        y: 8
+        width: 59
+        height: 58
       alignment: 9
-      pivot: {x: 0.500000, y: 0.514563}
+      pivot: {x: 0.508475, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: HatchetAttack_Legendary_Demonic_DashSpin_3
       rect:
         serializedVersion: 2
-        x: 394
-        y: 296
-        width: 109
-        height: 107
+        x: 390
+        y: 22
+        width: 41
+        height: 44
       alignment: 9
-      pivot: {x: 0.486239, y: 0.504673}
+      pivot: {x: 0.756098, y: 0.318182}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -605,11 +605,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 179
-        width: 110
-        height: 107
+        y: 2
+        width: 24
+        height: 5
       alignment: 9
-      pivot: {x: 0.481818, y: 0.504673}
+      pivot: {x: 0.500000, y: -5.200000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -617,48 +617,6 @@ TextureImporter:
       bones: []
       spriteID: e6823b7d449912160800000000000000
       internalID: 53227372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HatchetAttack_Legendary_Demonic_DashSpin_5
-      rect:
-        serializedVersion: 2
-        x: 112
-        y: 179
-        width: 100
-        height: 107
-      alignment: 9
-      pivot: {x: 0.530000, y: 0.514019}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58404d86c694f11d0800000000000000
-      internalID: 56481065
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HatchetAttack_Legendary_Demonic_DashSpin_6
-      rect:
-        serializedVersion: 2
-        x: 93
-        y: 89
-        width: 66
-        height: 89
-      alignment: 9
-      pivot: {x: 0.818182, y: 0.404494}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f44a88da79db9ac0800000000000000
-      internalID: 36727485
       vertices: []
       indices: 
       edges: []
@@ -699,8 +657,6 @@ TextureImporter:
       HatchetAttack_Legendary_Demonic_DashSpin_2: 75353756
       HatchetAttack_Legendary_Demonic_DashSpin_3: 47541114
       HatchetAttack_Legendary_Demonic_DashSpin_4: 53227372
-      HatchetAttack_Legendary_Demonic_DashSpin_5: 56481065
-      HatchetAttack_Legendary_Demonic_DashSpin_6: 36727485
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

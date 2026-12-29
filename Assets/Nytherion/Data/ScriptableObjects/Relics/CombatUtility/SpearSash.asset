@@ -13,19 +13,41 @@ MonoBehaviour:
   m_Name: SpearSash
   m_EditorClassIdentifier: 
   relicName: SpearSash
-  koreanName: "붉은 창끈"
+  koreanName: "\uBD89\uC740 \uCC3D\uB048"
   englishName: Red Spear Sash
-  description_KR: "[창 전용]\n• 공격이 가장 강한 찌르기로 고정\n• 찌르기 피해가 공격력의 300% (2·4·6레벨에 +40%씩)\n• 찌르기 범위 +10% (3·5·7레벨에 +5%씩, 최대 +25%)\n• 공격 속도 -60%, 대시 공격은 그대로 사용 가능"
-  description_EN: "[Spear Only]\n• Every attack becomes the strongest thrust\n• Thrust deals 300% attack damage (+40% at Lv 2, 4, 6)\n• +10% thrust range (+5% at Lv 3, 5, 7; max +25%)\n• -60% attack speed; dash attack is unchanged"
+  description_KR: "[\uCC3D \uC804\uC6A9]\n\u2022 \uACF5\uACA9\uC774 \uAC00\uC7A5
+    \uAC15\uD55C \uCC0C\uB974\uAE30\uB85C \uACE0\uC815\n\u2022 \uCC0C\uB974\uAE30
+    \uD53C\uD574\uAC00 \uACF5\uACA9\uB825\uC758 300% (2\xB74\xB76\uB808\uBCA8\uC5D0
+    +40%\uC529)\n\u2022 \uCC0C\uB974\uAE30 \uBC94\uC704 +10% (3\xB75\xB77\uB808\uBCA8\uC5D0
+    +5%\uC529, \uCD5C\uB300 +25%)\n\u2022 \uACF5\uACA9 \uC18D\uB3C4 -60%, \uB300\uC2DC
+    \uACF5\uACA9\uC740 \uADF8\uB300\uB85C \uC0AC\uC6A9 \uAC00\uB2A5"
+  description_EN: "[Spear Only]\n\u2022 Every attack becomes the strongest thrust\n\u2022
+    Thrust deals 300% attack damage (+40% at Lv 2, 4, 6)\n\u2022 +10% thrust range
+    (+5% at Lv 3, 5, 7; max +25%)\n\u2022 -60% attack speed; dash attack is unchanged"
   Image: {fileID: 21300000, guid: 5b8e02f1d7c64a39b0f4e6a2193d7c85, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -42,9 +64,8 @@ MonoBehaviour:
   - offset: {x: -1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 0
-  synergySeriesId: 
-  synergySetBonusData: {fileID: 0}
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
   unlockMilestoneID: 
   references:
     version: 2

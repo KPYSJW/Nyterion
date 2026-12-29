@@ -1,6 +1,7 @@
 using System;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Utils;
+using Nytherion.GamePlay.Skills;
 using UnityEngine;
 
 namespace Nytherion.Gameplay.Relics.Modules
@@ -26,6 +27,22 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("발키리 장착 시 재생성 대기 시간(초)")]
         [Min(0.5f)] public float mountedRegenDelay = 7f;
 
+        [Header("HUD 및 피격 반응")]
+        [Tooltip("체력바 위에 겹쳐 표시할 전용 보호막 바 스프라이트")]
+        public Sprite shieldBarSprite;
+        [Tooltip("보호막이 피해를 흡수할 때 표면에 재생할 피격 이펙트 프리팹")]
+        public BubbleShieldHitEffect hitEffectPrefab;
+        [Tooltip("보호막이 피해를 흡수할 때 재생할 타격 효과음")]
+        public AudioClip hitSound;
+        [Tooltip("보호막 타격 효과음 볼륨")]
+        [Range(0f, 1f)] public float hitSoundVolume = 0.46f;
+        [Tooltip("기본 보호막 스프라이트(128x128, 실제 지름 56px)의 테두리 반경 비율")]
+        [Range(0.05f, 0.5f)] public float hitSurfaceRadius = 0.21875f;
+        [Tooltip("추진기 강화 보호막 스프라이트(128x128, 실제 지름 68px)의 테두리 반경 비율")]
+        [Range(0.05f, 0.5f)] public float boostHitSurfaceRadius = 0.265625f;
+        [Tooltip("보호막 피격 이펙트 크기 배율")]
+        [Min(0.1f)] public float hitEffectScale = 1.5f;
+
         [NonSerialized] private ValkyrieRelicRuntime runtime;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
@@ -39,7 +56,14 @@ namespace Nytherion.Gameplay.Relics.Modules
                 maxHealthShieldRatio + maxHealthShieldRatioPerLevel * levelSteps,
                 mountedCapacityMultiplier,
                 baseRegenDelay,
-                mountedRegenDelay);
+                mountedRegenDelay,
+                shieldBarSprite,
+                hitEffectPrefab,
+                hitSound,
+                hitSoundVolume,
+                hitSurfaceRadius,
+                boostHitSurfaceRadius,
+                hitEffectScale);
         }
 
         public override void RemoveEffect(PlayerManager playerManager, int level)

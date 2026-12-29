@@ -41,7 +41,7 @@ namespace Nytherion.GamePlay.Combat
         }
 
         public static void PlayHitEffect(GameObject effectPrefab, Vector3 position, float chargePercent = 0f, Vector3? direction = null,
-            bool alignToDirection = false, Transform contactTarget = null, float? fixedScale = null)
+            bool alignToDirection = false, Transform contactTarget = null, float? fixedScale = null, bool mirrored = false)
         {
             if (effectPrefab == null) return;
 
@@ -80,7 +80,7 @@ namespace Nytherion.GamePlay.Combat
                     directionalEffect.UseUprightTravelDirection)
                 {
                     // 충돌 코드에서 받은 입사 방향의 반대가 실제 탄환 진행 방향입니다.
-                    directionalEffect.AlignToTravelDirection(-(Vector2)direction.Value);
+                    directionalEffect.AlignToTravelDirection(-(Vector2)direction.Value, mirrored);
                     directionalEffect.FollowContact(contactTarget, position);
                 }
 

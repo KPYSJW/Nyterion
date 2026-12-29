@@ -37,11 +37,67 @@ namespace Nytherion.GamePlay.Characters.Enemy
         public int EliteProjectileCount => EliteSettings.projectileCount > 0 ? EliteSettings.projectileCount :
             ElitePattern == EliteAttackPattern.Eel ? 5 : 3;
 
+        private static readonly HashSet<EnemyBase> activeBosses = new HashSet<EnemyBase>();
+        private static bool lastReportedBossActive;
+
+        public static event System.Action<bool> OnActiveBossStateChanged;
+
+        public static bool HasActiveBoss
+        {
+            get
+            {
+                PruneActiveBosses();
+                return activeBosses.Count > 0;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticBossState()
+        {
+            activeBosses.Clear();
+            lastReportedBossActive = false;
+            OnActiveBossStateChanged = null;
+        }
+
+        /// <summary>
+        /// 실제 보스 개체인지 판정합니다. 보스 소환물·투사체·기둥은 제외합니다.
+        /// </summary>
+        public bool IsBoss =>
+            (enemyData != null && !string.IsNullOrEmpty(enemyData.enemyName) &&
+             enemyData.enemyName.StartsWith("Boss_", System.StringComparison.Ordinal)) ||
+            this is BossDemonSlimeEnemy ||
+            this is BossGameMasterEnemy;
+
+        private static void PruneActiveBosses()
+        {
+            activeBosses.RemoveWhere(boss => boss == null || boss.isDead || !boss.gameObject.activeInHierarchy || !boss.IsBoss);
+        }
+
+        private static void NotifyBossStateIfChanged()
+        {
+            PruneActiveBosses();
+            bool hasBoss = activeBosses.Count > 0;
+            if (hasBoss == lastReportedBossActive) return;
+            lastReportedBossActive = hasBoss;
+            OnActiveBossStateChanged?.Invoke(hasBoss);
+        }
+
+        private void UpdateActiveBossRegistration(bool allowRegister)
+        {
+            if (allowRegister && IsBoss && !isDead && gameObject.activeInHierarchy)
+            {
+                activeBosses.Add(this);
+            }
+            else
+            {
+                activeBosses.Remove(this);
+            }
+            NotifyBossStateIfChanged();
+        }
+
         public void SetElite(bool elite)
         {
-            elite = elite && enemyData != null && EliteSettings.enabled && !HasUnlimitedHealth &&
-                !string.IsNullOrEmpty(enemyData.enemyName) &&
-                !enemyData.enemyName.StartsWith("Boss_", System.StringComparison.Ordinal);
+            elite = elite && enemyData != null && EliteSettings.enabled && !HasUnlimitedHealth && !IsBoss;
             if (IsElite == elite) return;
             float healthRatio = MaxHealth > 0f ? currentHealth / MaxHealth : 1f;
             IsElite = elite;
@@ -225,6 +281,23 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 statusEffectManager.ClearAllEffects();
                 statusEffectManager.ConfigureCombatContext(playerManager);
             }
+
+            UpdateActiveBossRegistration(true);
+        }
+
+        protected virtual void OnEnable()
+        {
+            UpdateActiveBossRegistration(true);
+        }
+
+        protected virtual void OnDisable()
+        {
+            UpdateActiveBossRegistration(false);
+        }
+
+        protected virtual void OnDestroy()
+        {
+            UpdateActiveBossRegistration(false);
         }
 
         public void TakeDamage(float damageAmount, bool isChain = false)
@@ -237,6 +310,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
             ApplyDamage(damageAmount, isChain, false, attackTraits, hitPoint);
         }
 
+        public void TakeDamage(float damageAmount, bool isChain, IReadOnlyList<EquipmentTrait> attackTraits, Vector2? hitPoint, bool forceCritical)
+        {
+            ApplyDamage(damageAmount, isChain, false, attackTraits, hitPoint, forceCritical);
+        }
+
         public void TakeDamageOverTime(float damageAmount)
         {
             ApplyDamage(damageAmount, false, true);
@@ -245,19 +323,28 @@ namespace Nytherion.GamePlay.Characters.Enemy
         protected virtual float ModifyIncomingDamage(float damageAmount, Vector2? hitPoint) => damageAmount;
 
         private void ApplyDamage(float damageAmount, bool isChain, bool isDamageOverTime,
-            IReadOnlyList<EquipmentTrait> attackTraits = null, Vector2? hitPoint = null)
+            IReadOnlyList<EquipmentTrait> attackTraits = null, Vector2? hitPoint = null, bool forceCritical = false)
         {
             if (isDead || !CanReceiveDamage) return;
 
-            // 치명타 계산 전에 냉기 상태를 한 번 저장해 이벤트 구독 순서에 따른 차이를 막습니다.
+            // 치명타 계산 전에 상태이상과 타격 전 체력 비율을 저장해 이벤트 순서에 따른 차이를 막습니다.
             bool targetWasChilled = statusEffectManager != null && statusEffectManager.TryGetEffect(out IceEffect _);
+            bool targetWasCursed = statusEffectManager != null && statusEffectManager.TryGetEffect(out CurseEffect _);
+            float preHitHealthRatio = MaxHealth > 0f ? Mathf.Clamp01(currentHealth / MaxHealth) : 1f;
 
             // 같은 적중 안에서 합산하므로 치명타와 적중 효과를 다시 발동시키지 않습니다.
-            // 지속 피해와 유물·번개의 연쇄 피해는 새 주사위 추첨에서 제외합니다.
-            if (!isDamageOverTime && !isChain && damageAmount > 0f && playerManager != null &&
-                playerManager.TryGetComponent(out PipCompletionRuntime diceBonus))
+            // 지속 피해와 유물·번개의 연쇄 피해는 주사위 추첨과 조건부 피해 보너스에서 제외합니다.
+            if (!isDamageOverTime && !isChain && damageAmount > 0f && playerManager != null)
             {
-                damageAmount *= diceBonus.RollDamageMultiplier();
+                if (playerManager.TryGetComponent(out PipCompletionRuntime diceBonus))
+                {
+                    damageAmount *= diceBonus.RollDamageMultiplier();
+                }
+
+                if (playerManager.TryGetComponent(out ConditionalDamageBonusRuntime conditionalDamageBonus))
+                {
+                    damageAmount *= conditionalDamageBonus.GetDamageMultiplier(this, preHitHealthRatio);
+                }
             }
 
             // StatusEffectManager를 통한 데미지 배율 적용
@@ -269,13 +356,19 @@ namespace Nytherion.GamePlay.Characters.Enemy
             bool isCritical = false;
             if (playerManager != null && playerManager.currentPlayerData != null)
             {
+                bool guaranteedDirectCrit = forceCritical && !isChain && !isDamageOverTime && damageAmount > 0f;
                 float chance = playerManager.currentPlayerData.critChance;
                 if (!isChain && !isDamageOverTime && damageAmount > 0f && targetWasChilled &&
                     playerManager.TryGetComponent(out ChilledTargetCritRuntime chilledCritBonus))
                 {
                     chance += chilledCritBonus.CritChanceBonus;
                 }
-                if (UnityEngine.Random.value <= chance)
+                if (!isChain && !isDamageOverTime && damageAmount > 0f && targetWasCursed &&
+                    playerManager.TryGetComponent(out CursedTargetCritRuntime cursedCritBonus))
+                {
+                    chance += cursedCritBonus.CritChanceBonus;
+                }
+                if (guaranteedDirectCrit || UnityEngine.Random.value <= chance)
                 {
                     isCritical = true;
                     float multiplier = playerManager.currentPlayerData.critDamageMultiplier;
@@ -300,7 +393,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                     isChain,
                     isDamageOverTime,
                     attackTraits,
-                    targetWasChilled);
+                    targetWasChilled,
+                    targetWasCursed);
             }
 
             // 신성 가호 타격 회복 트리거
@@ -338,6 +432,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (isDead) return;
 
             isDead = true;
+            UpdateActiveBossRegistration(false);
             IsDeathPresentationPlaying = true;
             if (grantKillRewards) DropItems();
             else currentHealth = 0f;

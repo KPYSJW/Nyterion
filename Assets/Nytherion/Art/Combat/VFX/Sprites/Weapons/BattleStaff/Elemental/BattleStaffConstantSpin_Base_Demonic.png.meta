@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_0
       rect:
         serializedVersion: 2
-        x: 130
-        y: 112
-        width: 125
-        height: 110
+        x: 1
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.504000, y: 0.436364}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_1
       rect:
         serializedVersion: 2
-        x: 256
-        y: 112
-        width: 126
-        height: 110
+        x: 48
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.507937, y: 0.427273}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 109
-        width: 128
-        height: 113
+        x: 95
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.507812, y: 0.424779}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_3
       rect:
         serializedVersion: 2
-        x: 259
-        y: 225
-        width: 114
-        height: 116
+        x: 142
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.447368, y: 0.431034}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_4
       rect:
         serializedVersion: 2
-        x: 266
-        y: 344
-        width: 118
-        height: 118
+        x: 189
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.466102, y: 0.423729}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_5
       rect:
         serializedVersion: 2
-        x: 125
-        y: 465
-        width: 123
-        height: 123
+        x: 236
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.479675, y: 0.447154}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_6
       rect:
         serializedVersion: 2
-        x: 364
-        y: 592
-        width: 128
-        height: 125
+        x: 283
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.484375, y: 0.456000}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Demonic_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 589
-        width: 131
-        height: 128
+        x: 330
+        y: 1
+        width: 46
+        height: 46
       alignment: 9
-      pivot: {x: 0.488550, y: 0.468750}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,342 +260,6 @@ TextureImporter:
       bones: []
       spriteID: 0d1dc51cbf8c6e1c0800000000000000
       internalID: 55137989
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_8
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 342
-        width: 132
-        height: 120
-      alignment: 9
-      pivot: {x: 0.492424, y: 0.516667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 832e5c484894965f0800000000000000
-      internalID: 150572819
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_9
-      rect:
-        serializedVersion: 2
-        x: 249
-        y: 465
-        width: 133
-        height: 123
-      alignment: 9
-      pivot: {x: 0.488722, y: 0.520325}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f742e8e4db33de4a0800000000000000
-      internalID: 162032907
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_10
-      rect:
-        serializedVersion: 2
-        x: 251
-        y: 590
-        width: 112
-        height: 127
-      alignment: 9
-      pivot: {x: 0.517857, y: 0.503937}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 990aaf31e8c21b2f0800000000000000
-      internalID: 184952855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_11
-      rect:
-        serializedVersion: 2
-        x: 362
-        y: 722
-        width: 114
-        height: 129
-      alignment: 9
-      pivot: {x: 0.526316, y: 0.496124}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b1ef81c17ab05080800000000000000
-      internalID: 205054738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_12
-      rect:
-        serializedVersion: 2
-        x: 133
-        y: 589
-        width: 117
-        height: 128
-      alignment: 9
-      pivot: {x: 0.529915, y: 0.484375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ef019492bd8b4ed50800000000000000
-      internalID: 56832791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_13
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 718
-        width: 119
-        height: 133
-      alignment: 9
-      pivot: {x: 0.537815, y: 0.488722}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 34f565bd2cf315c90800000000000000
-      internalID: 236299497
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_14
-      rect:
-        serializedVersion: 2
-        x: 240
-        y: 721
-        width: 121
-        height: 130
-      alignment: 9
-      pivot: {x: 0.537190, y: 0.515385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d68d578fdd33ba650800000000000000
-      internalID: 130150674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_15
-      rect:
-        serializedVersion: 2
-        x: 121
-        y: 718
-        width: 118
-        height: 133
-      alignment: 9
-      pivot: {x: 0.533898, y: 0.518797}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b24e431e571a4b050800000000000000
-      internalID: 134176541
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_16
-      rect:
-        serializedVersion: 2
-        x: 383
-        y: 466
-        width: 120
-        height: 122
-      alignment: 9
-      pivot: {x: 0.541667, y: 0.565574}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c004ad7f24bae2c30800000000000000
-      internalID: 84450266
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_17
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 463
-        width: 123
-        height: 125
-      alignment: 9
-      pivot: {x: 0.544715, y: 0.560000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f477042e78fb2f820800000000000000
-      internalID: 64170440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_18
-      rect:
-        serializedVersion: 2
-        x: 374
-        y: 226
-        width: 124
-        height: 115
-      alignment: 9
-      pivot: {x: 0.548387, y: 0.504348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 632a7c9027a711400800000000000000
-      internalID: 66815791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_19
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 223
-        width: 127
-        height: 118
-      alignment: 9
-      pivot: {x: 0.551181, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed3394c05f3738ba0800000000000000
-      internalID: 168177391
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_20
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 223
-        width: 129
-        height: 118
-      alignment: 9
-      pivot: {x: 0.550388, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d20097fb070e28070800000000000000
-      internalID: 179590877
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_21
-      rect:
-        serializedVersion: 2
-        x: 134
-        y: 343
-        width: 131
-        height: 119
-      alignment: 9
-      pivot: {x: 0.541985, y: 0.495798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b715f2d0832f31130800000000000000
-      internalID: 226468550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_22
-      rect:
-        serializedVersion: 2
-        x: 383
-        y: 115
-        width: 123
-        height: 107
-      alignment: 9
-      pivot: {x: 0.504065, y: 0.439252}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6280c90cc35608fc0800000000000000
-      internalID: 215346589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Demonic_23
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 1
-        width: 123
-        height: 107
-      alignment: 9
-      pivot: {x: 0.495935, y: 0.448598}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 803e01556464e9150800000000000000
-      internalID: 53126262
       vertices: []
       indices: 
       edges: []
@@ -619,22 +283,6 @@ TextureImporter:
       BattleStaffConstantSpin_Base_Demonic_5: 150532147
       BattleStaffConstantSpin_Base_Demonic_6: 159026624
       BattleStaffConstantSpin_Base_Demonic_7: 55137989
-      BattleStaffConstantSpin_Base_Demonic_8: 150572819
-      BattleStaffConstantSpin_Base_Demonic_9: 162032907
-      BattleStaffConstantSpin_Base_Demonic_10: 184952855
-      BattleStaffConstantSpin_Base_Demonic_11: 205054738
-      BattleStaffConstantSpin_Base_Demonic_12: 56832791
-      BattleStaffConstantSpin_Base_Demonic_13: 236299497
-      BattleStaffConstantSpin_Base_Demonic_14: 130150674
-      BattleStaffConstantSpin_Base_Demonic_15: 134176541
-      BattleStaffConstantSpin_Base_Demonic_16: 84450266
-      BattleStaffConstantSpin_Base_Demonic_17: 64170440
-      BattleStaffConstantSpin_Base_Demonic_18: 66815791
-      BattleStaffConstantSpin_Base_Demonic_19: 168177391
-      BattleStaffConstantSpin_Base_Demonic_20: 179590877
-      BattleStaffConstantSpin_Base_Demonic_21: 226468550
-      BattleStaffConstantSpin_Base_Demonic_22: 215346589
-      BattleStaffConstantSpin_Base_Demonic_23: 53126262
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

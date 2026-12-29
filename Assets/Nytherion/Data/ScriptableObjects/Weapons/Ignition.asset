@@ -34,7 +34,11 @@ MonoBehaviour:
   range: 5
   cooldown: 0.3
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: b10664b33d40548479c889881bcd263f, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: b10664b33d40548479c889881bcd263f, type: 3}
@@ -58,6 +62,9 @@ MonoBehaviour:
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 1
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: dd4a8661b5e3dac43b8d7395a450fcf2, type: 3}
   fireEffectPrefab: {fileID: 6716736704492513234, guid: 85429d9760b62c94d9b2fd120966ffff, type: 3}
   chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: cff4d5b7568b4098bbc3dbe840484deb, type: 3}
@@ -70,6 +77,19 @@ MonoBehaviour:
   projectilePrefab: {fileID: 5436712931287769894, guid: 6fa2d79781527d446b45d12445b98292, type: 3}
   chargedProjectilePrefab: {fileID: 5436712931287769894, guid: 249464f6f6f445cea821168bd3220399, type: 3}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators:
+  - {fileID: 9100000, guid: 9b4816dfec9cb504fb324f37e2984a93, type: 2}
+  - {fileID: 9100000, guid: b5f2cd516c4f1ec4f81c98e597a3fe30, type: 2}
+  - {fileID: 9100000, guid: 0dbc8ab08162346449d794c17bf10bf0, type: 2}
+  - {fileID: 9100000, guid: 5d49f6e986230594a993529a34331a29, type: 2}
+  - {fileID: 9100000, guid: d4fb014e777d3fc488c6f954f96db4a4, type: 2}
+  rarityChargedProjectileAnimators:
+  - {fileID: 9100000, guid: af8be466e99a00546b665e43cfab932d, type: 2}
+  - {fileID: 9100000, guid: 5fab1b0905a7f424d976fd4006a482a4, type: 2}
+  - {fileID: 9100000, guid: 28ed1478a98e6554390bd7bfa24ccfe4, type: 2}
+  - {fileID: 9100000, guid: 5fe5305e52382f647aaab9483a16486d, type: 2}
+  - {fileID: 9100000, guid: 7fda1dcf0a1b30e45864eaee4d4c9081, type: 2}
   projectileStartEffectVariants: []
   projectileSpeed: 8
   projectileRotationOffset: 0
@@ -97,6 +117,6 @@ MonoBehaviour:
   homingLifetime: 4
   chargeThresholdTime: 0.15
   requiredRelicId: 
-  hitEffectPrefab: {fileID: 8898539355576231548, guid: e0b13f6003df5254686bfa87c5a49070, type: 3}
+  hitEffectPrefab: {fileID: 1970385439399660263, guid: 302af0c89de78644282b609dc6b5fed5, type: 3}
   weaponPrefab: {fileID: 1472925551449637739, guid: 4f8e25e862823d44bb7a3ccd6f73f7c1, type: 3}
   isArchivable: 1

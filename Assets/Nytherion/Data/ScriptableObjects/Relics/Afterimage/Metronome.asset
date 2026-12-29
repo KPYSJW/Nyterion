@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: Metronome
+  m_EditorClassIdentifier: 
+  relicName: Metronome
+  koreanName: "\uBA54\uD2B8\uB85C\uB188"
+  englishName: Metronome
+  description_KR: "[\uADFC\uC811 \uBB34\uAE30 \uC7A5\uCC29 \uC2DC]\n\u2022 \uADFC\uC811
+    \uACF5\uACA9 4\uD68C\uB9C8\uB2E4 \uB124 \uBC88\uC9F8 \uACF5\uACA9\uC758 \uD53C\uD574
+    +100% (\uB808\uBCA8\uB2F9 +15%), \uBC94\uC704 +30%"
+  description_EN: "[Melee Weapon Equipped]\n\u2022 Every 4th melee attack deals +100%
+    damage (+15% / Lv) with +30% range"
+  Image: {fileID: 21300000, guid: f7d8b9d8f24e2aa489c2c005a3f41010, type: 3}
+  rarity: 4
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 3880258569263382544
+    effects:
+    - rid: 3880258569263382545
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 3
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3880258569263382544
+      type: {class: MeleeWeaponCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 3880258569263382545
+      type: {class: MetronomeRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        attackInterval: 4
+        baseDamageBonus: 1
+        damageBonusPerLevel: 0.15
+        sizeBonus: 0.3

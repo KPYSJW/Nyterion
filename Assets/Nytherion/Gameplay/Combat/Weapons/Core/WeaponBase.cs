@@ -5,6 +5,7 @@ using Nytherion.Core.Interfaces;
 using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Core.Managers;
 using Nytherion.GamePlay.Characters.Enemy;
+using Nytherion.Gameplay.Relics.Modules;
 
 namespace Nytherion.GamePlay.Combat
 {
@@ -73,7 +74,11 @@ namespace Nytherion.GamePlay.Combat
 
         public float damageMultiplier = 1.0f;
         private float genericChargeDamageMultiplier = 1.0f;
+        private float activeChargedDamageBonusMultiplier = 1.0f;
+        private float activeChargedSizeBonusMultiplier = 1.0f;
+        private int activeFullChargeAttackId = 0;
         protected bool IsFiringGenericChargedAttack { get; private set; }
+        protected int ActiveFullChargeAttackId => activeFullChargeAttackId;
 
         // 무기별 충전 배율이 바뀌어도 분신의 피해 비율은 유지합니다.
         internal float CloneDamageRatio { get; set; } = 1f;
@@ -85,12 +90,14 @@ namespace Nytherion.GamePlay.Combat
         protected float EffectiveCooldown =>
             weaponData != null ? Mathf.Max(0.02f, weaponData.cooldown / PlayerAttackSpeedMultiplier) : 0f;
         protected float EffectiveDamageMultiplier =>
-            damageMultiplier * genericChargeDamageMultiplier * CloneDamageRatio * PlayerAttackDamageMultiplier;
+            damageMultiplier * genericChargeDamageMultiplier * activeChargedDamageBonusMultiplier * CloneDamageRatio * PlayerAttackDamageMultiplier;
         public float CurrentDamageMultiplier => EffectiveDamageMultiplier;
 
         /// <summary>공격 연출과 실제 피해 판정에 함께 적용할 효과 크기입니다.</summary>
-        public float EffectSizeMultiplier => playerManager != null && playerManager.currentPlayerData != null
-            ? Mathf.Max(0.01f, playerManager.currentPlayerData.projectileSizeMultiplier) : 1f;
+        public float EffectSizeMultiplier =>
+            (playerManager != null && playerManager.currentPlayerData != null
+                ? Mathf.Max(0.01f, playerManager.currentPlayerData.projectileSizeMultiplier) : 1f) *
+            activeChargedSizeBonusMultiplier;
 
         protected PlayerManager playerManager;
         [SerializeField] protected Animator animator;
@@ -197,7 +204,7 @@ namespace Nytherion.GamePlay.Combat
             weaponData = data;
             lastFireSoundVariantIndex = -1;
             lastAttackTime = -EffectiveCooldown;
-            genericChargeDamageMultiplier = 1f;
+            ResetGenericChargeMultiplier();
             ConfigureStaffRecoil(data);
 
             if (data.weaponSprite != null)
@@ -326,9 +333,34 @@ namespace Nytherion.GamePlay.Combat
             staffMotion = null;
         }
 
+        protected void ApplyChargedAttackBonus(float chargePercent)
+        {
+            if (chargePercent <= 0f || IsCloneWeapon || playerManager == null ||
+                !playerManager.TryGetComponent(out ChargedAttackBonusRuntime chargedRuntime))
+            {
+                activeChargedDamageBonusMultiplier = 1f;
+                activeChargedSizeBonusMultiplier = 1f;
+                activeFullChargeAttackId = 0;
+                return;
+            }
+
+            ChargedAttackContext context = chargedRuntime.ConsumeChargedAttack(chargePercent);
+            activeChargedDamageBonusMultiplier = context.DamageMultiplier;
+            activeChargedSizeBonusMultiplier = context.EffectSizeMultiplier;
+            activeFullChargeAttackId = context.FullChargeAttackId;
+        }
+
         public virtual void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
         {
-            genericChargeDamageMultiplier = Mathf.Lerp(1f, 2f, Mathf.Clamp01(chargePercent));
+            float clampedCharge = Mathf.Clamp01(chargePercent);
+            genericChargeDamageMultiplier = Mathf.Lerp(1f, 2f, clampedCharge);
+            if (clampedCharge > 0f) ApplyChargedAttackBonus(clampedCharge);
+            else
+            {
+                activeChargedDamageBonusMultiplier = 1f;
+                activeChargedSizeBonusMultiplier = 1f;
+                activeFullChargeAttackId = 0;
+            }
             // 범위 공격과 지팡이도 충전량이 0인 차징 시작 프레임을 일반 클릭과 구분합니다.
             bool previousState = IsFiringGenericChargedAttack;
             IsFiringGenericChargedAttack = true;
@@ -353,6 +385,9 @@ namespace Nytherion.GamePlay.Combat
         public void ResetGenericChargeMultiplier()
         {
             genericChargeDamageMultiplier = 1f;
+            activeChargedDamageBonusMultiplier = 1f;
+            activeChargedSizeBonusMultiplier = 1f;
+            activeFullChargeAttackId = 0;
         }
 
         public virtual List<EquipmentTrait> GetTraits()
@@ -366,10 +401,22 @@ namespace Nytherion.GamePlay.Combat
         }
 
         // 상태 효과를 적용하기 전에도 이번 타격의 속성을 적중 이벤트에 전달합니다.
-        public void DealAttackDamage(IDamageable target, float damage, Vector2? hitPoint = null)
+        public void DealAttackDamage(IDamageable target, float damage, Vector2? hitPoint = null, int? fullChargeAttackIdOverride = null)
         {
-            if (target is EnemyBase enemy) enemy.TakeDamage(damage, false, GetTraits(), hitPoint);
-            else target?.TakeDamage(damage);
+            int attackId = fullChargeAttackIdOverride ?? activeFullChargeAttackId;
+            ChargedAttackBonusRuntime chargedRuntime = attackId > 0 && playerManager != null
+                ? playerManager.GetComponent<ChargedAttackBonusRuntime>()
+                : null;
+            int previousAttackId = chargedRuntime != null ? chargedRuntime.BeginHitScope(attackId) : 0;
+            try
+            {
+                if (target is EnemyBase enemy) enemy.TakeDamage(damage, false, GetTraits(), hitPoint);
+                else target?.TakeDamage(damage);
+            }
+            finally
+            {
+                if (chargedRuntime != null) chargedRuntime.EndHitScope(previousAttackId);
+            }
         }
 
         public void ApplyStatusEffects(IDamageable target)

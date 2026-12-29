@@ -20,6 +20,8 @@ namespace Nytherion.GamePlay.Combat
         [HideInInspector] public float damage;
         [HideInInspector] public float chargePercent = 0f;
         [HideInInspector] public float effectSizeMultiplier = 1f;
+        [HideInInspector] public int fullChargeAttackId = 0;
+        [HideInInspector] public bool guaranteedCritical;
 
         [Header("Projectile Traits")]
         public List<EquipmentTrait> traits = new List<EquipmentTrait>();
@@ -69,6 +71,8 @@ namespace Nytherion.GamePlay.Combat
             output.projectileOwner = ProjectileOwner;
             output.HasPassedProjectileGate = true;
             output.isChainDamage = isChainDamage;
+            output.fullChargeAttackId = fullChargeAttackId;
+            output.guaranteedCritical = guaranteedCritical;
             output.hitEffectPrefab = hitEffectPrefab;
             output.alignHitEffectToIncomingDirection = alignHitEffectToIncomingDirection;
             output.useObstacleCollision = useObstacleCollision;
@@ -116,6 +120,8 @@ namespace Nytherion.GamePlay.Combat
             HasPassedProjectileGate = false;
             previousGatePosition = transform.position;
             effectSizeMultiplier = 1f;
+            fullChargeAttackId = 0;
+            guaranteedCritical = false;
             hasReturnedToPool = false;
             useObstacleCollision = false;
             obstacleCollisionLayers = 0;
@@ -142,6 +148,7 @@ namespace Nytherion.GamePlay.Combat
             suppressBounce = disableBounce;
             extraProjectileSourceTarget = null;
             isSecondaryProjectile = secondaryProjectile;
+            guaranteedCritical = false;
             damage = projectileDamage;
             traits = projectileTraits;
             chargePercent = projectileChargePercent;
@@ -301,8 +308,19 @@ namespace Nytherion.GamePlay.Combat
                 if (isEnemy)
                 {
                     IDamageable target = collision.GetComponentInParent<IDamageable>();
-                    if (target is EnemyBase enemy) enemy.TakeDamage(damage, isChainDamage, traits, hitPoint);
-                    else target?.TakeDamage(damage, isChainDamage);
+                    ChargedAttackBonusRuntime chargedRuntime = !isChainDamage && fullChargeAttackId > 0 && playerManager != null
+                        ? playerManager.GetComponent<ChargedAttackBonusRuntime>()
+                        : null;
+                    int previousAttackId = chargedRuntime != null ? chargedRuntime.BeginHitScope(fullChargeAttackId) : 0;
+                    try
+                    {
+                        if (target is EnemyBase enemy) enemy.TakeDamage(damage, isChainDamage, traits, hitPoint, guaranteedCritical && !isChainDamage);
+                        else target?.TakeDamage(damage, isChainDamage);
+                    }
+                    finally
+                    {
+                        if (chargedRuntime != null) chargedRuntime.EndHitScope(previousAttackId);
+                    }
                     if (!isSecondaryProjectile && bounceModifier.enabled)
                         SpawnRicochetExtraProjectiles(hitPoint, target);
                     if (TryGetComponent(out HomingProj homingProjectile))
@@ -411,6 +429,7 @@ namespace Nytherion.GamePlay.Combat
         {
             if (hasReturnedToPool) return;
             hasReturnedToPool = true;
+            guaranteedCritical = false;
             if (ObjectPoolManager.Instance != null && !string.IsNullOrEmpty(poolTag))
             {
                 ObjectPoolManager.Instance.ReturnToPool(poolTag, gameObject);

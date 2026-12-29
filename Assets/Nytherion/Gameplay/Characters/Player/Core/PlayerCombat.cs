@@ -741,10 +741,13 @@ namespace Nytherion.GamePlay.Characters.Player
             OnPlayerAttackEnd?.Invoke();
         }
 
-        private float GetGenericMaxChargeTime()
+        public float GetGenericMaxChargeTime()
         {
             if (currentWeapon == null || currentWeapon.weaponData == null) return 1f;
-            return Mathf.Max(0.01f, currentWeapon.weaponData.maxChargeTime);
+            float reduction = playerManager != null && playerManager.currentPlayerData != null
+                ? playerManager.currentPlayerData.chargeTimeReduction
+                : 0f;
+            return Mathf.Max(0.01f, currentWeapon.weaponData.maxChargeTime * (1f - reduction));
         }
 
         private void ShowGenericChargeEffect()

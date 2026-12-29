@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7931533849313023578}
   - component: {fileID: 4901818466195207681}
   - component: {fileID: 3535878081888782905}
+  - component: {fileID: 3724491643213991434}
   m_Layer: 0
   m_Name: IcicleProj
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -575797275, guid: 84ebc2b13bb937a458e878b2454a2ac7, type: 3}
+  m_Sprite: {fileID: -1923457502, guid: 0a25e84ac62580a44bae2d9f550304ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,7 +100,7 @@ Animator:
   m_GameObject: {fileID: 1453523852295367759}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b9a27dc4cd8a7a8469d4aa0acc5bdbf3, type: 2}
+  m_Controller: {fileID: 22100000, guid: 5260fe119d116ec48ab6dec3e1423112, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -190,6 +191,7 @@ MonoBehaviour:
   traits: 04000000
   hitEffectPrefab: {fileID: 0}
   playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 0
   isChainDamage: 0
   poolTag: Player_Icicle
 --- !u!114 &3535878081888782905
@@ -221,3 +223,15 @@ MonoBehaviour:
   splitAngle: 60
   splitSpeedMultiplier: 1
   splitDamageMultiplier: 0.5
+--- !u!114 &3724491643213991434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453523852295367759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

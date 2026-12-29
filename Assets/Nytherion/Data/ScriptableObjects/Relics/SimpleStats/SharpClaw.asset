@@ -14,20 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Sharp Claw
   koreanName: "\uB0A0\uCE74\uB85C\uC6B4 \uBC1C\uD1B1"
-  description_KR: "\uADFC\uC811 \uACF5\uACA9\uB825 +2 (\uB808\uBCA8\uB2F9 +0.5),
-    \uADFC\uC811 \uACF5\uACA9 \uC18D\uB3C4 +5% (\uB808\uBCA8\uB2F9 +1%)"
-  description_EN: Slightly increases melee damage and attack speed.
+  englishName: Sharp Claw
+  description_KR: "[\uADFC\uC811 \uBB34\uAE30 \uC7A5\uCC29 \uC2DC]\n\u2022 \uACF5\uACA9\uB825
+    +3% (\uB808\uBCA8\uB2F9 +0.6%)\n\u2022 \uACF5\uACA9 \uC18D\uB3C4 +5% (\uB808\uBCA8\uB2F9
+    +1%)"
+  description_EN: "[Melee Weapon Equipped]\n\u2022 Attack Damage +3% (+0.6% / Lv)\n\u2022
+    Attack Speed +5% (+1% / Lv)"
   Image: {fileID: 21300000, guid: 6c29142b6d73bc240a8532f60777e931, type: 3}
   rarity: 0
   level: 1
-  isDisabled: 1
+  isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
-      rid: -2
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 3880258569263382530
     effects:
-    - rid: 2313384106650501120
+    - rid: 3880258569263382531
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -41,32 +63,25 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
-  synergySeriesId: 
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
   unlockMilestoneID: 
-  simpleStatModifiers:
-  - stat: 3
-    value: 2
-    valuePerLevel: 0.5
-    isPercentage: 0
-  - stat: 5
-    value: 0.05
-    valuePerLevel: 0.01
-    isPercentage: 1
+  simpleStatModifiers: []
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 2313384106650501120
+    - rid: 3880258569263382530
+      type: {class: MeleeWeaponCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 3880258569263382531
       type: {class: StatRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         statModifiers:
-        - stat: 3
-          value: 2
-          valuePerLevel: 0.5
-          isPercentage: 0
-        - stat: 5
+        - stat: 4
+          value: 0.03
+          valuePerLevel: 0.006
+          isPercentage: 1
+        - stat: 6
           value: 0.05
           valuePerLevel: 0.01
           isPercentage: 1

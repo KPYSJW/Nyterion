@@ -11,14 +11,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: TriCore
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: TriCore
-  koreanName: "\uc0bc\uac01 \ucf54\uc5b4"
-  englishName: "Tri Core"
-  description_KR: "• 스킬 피해 +18% (레벨당 +3%)\n• 스킬 쿨타임 -8% (레벨당 -1%)"
-  description_EN: "• Skill Damage +18% (+3% / Lv)\n• Skill Cooldown -8% (-1% / Lv)"
+  koreanName: "\uC0BC\uAC01 \uCF54\uC5B4"
+  englishName: Tri Core
+  description_KR: "\u2022 \uC2A4\uD0AC \uD53C\uD574 +10% (\uB808\uBCA8\uB2F9 +1.7%)\n\u2022
+    \uC2A4\uD0AC \uCFE8\uD0C0\uC784 -5% (\uB808\uBCA8\uB2F9 -0.6%)"
+  description_EN: "\u2022 Skill Damage +10% (+1.7% / Lv)\n\u2022 Skill Cooldown -5%
+    (-0.6% / Lv)"
   Image: {fileID: 21300000, guid: e505a006b1c24d3e8f4a5b6c7d8e9f06, type: 3}
-  rarity: 3
+  rarity: 1
   level: 1
   isDisabled: 0
   saveOnly: 0
@@ -31,28 +33,35 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
   influenceZones:
-  - offset: {x: 0, y: 1}
-    type: 1
-    levelAmount: 2
   - offset: {x: 1, y: 0}
     type: 1
     levelAmount: 1
-  - offset: {x: 0, y: -1}
-    type: 1
+  - offset: {x: 0, y: 1}
+    type: 2
     levelAmount: 1
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  - offset: {x: -1, y: -1}
-    type: 2
-    levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
   references:
     version: 2
     RefIds:
@@ -63,10 +72,10 @@ MonoBehaviour:
       data:
         statModifiers:
         - stat: 19
-          value: 0.18
-          valuePerLevel: 0.03
+          value: 0.1
+          valuePerLevel: 0.017
           isPercentage: 1
         - stat: 20
-          value: -0.08
-          valuePerLevel: -0.01
+          value: -0.05
+          valuePerLevel: -0.006
           isPercentage: 1

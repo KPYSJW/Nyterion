@@ -38,7 +38,11 @@ MonoBehaviour:
   range: 0
   cooldown: 0.8
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 43a530548401d884d87bf647474bb3d3, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 43a530548401d884d87bf647474bb3d3, type: 3}
@@ -77,6 +81,14 @@ MonoBehaviour:
   projectilePrefab: {fileID: 3778041586713616541, guid: daba46b979c3edd449d69086ab4b4663, type: 3}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators:
+  - {fileID: 9100000, guid: 5ae1e8d3097c83d45afeea0a59636e10, type: 2}
+  - {fileID: 9100000, guid: 11437b9114c41e3468a483ccde7baeea, type: 2}
+  - {fileID: 9100000, guid: 59fb281a7eaa15f4f877d486f8bbb9af, type: 2}
+  - {fileID: 9100000, guid: acd18c13989266646859ae8219e0cd54, type: 2}
+  - {fileID: 9100000, guid: 00122609cecd2fe4596ee25072dad739, type: 2}
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 5
   projectileRotationOffset: 0

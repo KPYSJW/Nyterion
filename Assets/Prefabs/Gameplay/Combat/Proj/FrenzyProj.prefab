@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3929502518856841303}
   - component: {fileID: 7465720504988201504}
   - component: {fileID: 769366497057274678}
+  - component: {fileID: 7399857369619696959}
   m_Layer: 0
   m_Name: FrenzyProj
   m_TagString: Untagged
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 9b0595195a1f8ce419ee589cde467386, type: 3}
+  m_Sprite: {fileID: 1773526116, guid: f34892f5938a5ad449076f1d0aecf873, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -96,9 +97,9 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4388211735977503658}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4bca094940cdeed4cb2ee2ff40058f1c, type: 2}
+  m_Controller: {fileID: 9100000, guid: c910090bceb0a034b932a7362bc87f86, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -123,8 +124,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 0
   chargePercent: 0
+  effectSizeMultiplier: 1
   traits: 
   hitEffectPrefab: {fileID: 0}
+  playHitEffectOnWall: 0
+  alignHitEffectToIncomingDirection: 0
+  isChainDamage: 0
   poolTag: PlayerProj
 --- !u!50 &7465720504988201504
 Rigidbody2D:
@@ -188,3 +193,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.4
+--- !u!114 &7399857369619696959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4388211735977503658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

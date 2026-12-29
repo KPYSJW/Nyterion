@@ -20,6 +20,10 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
         {
+            if (appliedModifiers.Count > 0)
+            {
+                RemoveEffect(playerManager, level);
+            }
             if (playerManager == null || statModifiers == null) return;
 
             appliedModifiers.Clear();

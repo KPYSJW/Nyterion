@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: d6066a055b3cbe68cc7ce5cb3035e250
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 206
+        width: 116
+        height: 130
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.446154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc90300f7912e01b0800000000000000
+      internalID: 41522693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 351
+        width: 117
+        height: 132
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1c2a1b4c014021c0800000000000000
+      internalID: 132663601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 348
+        width: 95
+        height: 135
+      alignment: 9
+      pivot: {x: 0.231579, y: 0.459259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 987bac8bcf4667f70800000000000000
+      internalID: 144570664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 348
+        width: 78
+        height: 135
+      alignment: 9
+      pivot: {x: 0.076923, y: 0.474074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a692d838ae6d2f50800000000000000
+      internalID: 205465406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 346
+        width: 80
+        height: 137
+      alignment: 9
+      pivot: {x: 0.087500, y: 0.474453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad16f2d420a154970800000000000000
+      internalID: 200614514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 339
+        width: 72
+        height: 144
+      alignment: 9
+      pivot: {x: -0.027778, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe29c60c917d12c0800000000000000
+      internalID: 246545619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 205
+        width: 65
+        height: 131
+      alignment: 9
+      pivot: {x: -0.123077, y: 0.534351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13d9ab034b342290800000000000000
+      internalID: 256771402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 350
+        width: 59
+        height: 133
+      alignment: 9
+      pivot: {x: -0.237288, y: 0.541353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab128be0b77af1820800000000000000
+      internalID: 68979594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 351
+        width: 116
+        height: 132
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5e56f0e4a7f08840800000000000000
+      internalID: 222261712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 348
+        width: 119
+        height: 135
+      alignment: 9
+      pivot: {x: 0.386555, y: 0.570370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa2188df630a832d0800000000000000
+      internalID: 107113281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 339
+        width: 97
+        height: 144
+      alignment: 9
+      pivot: {x: 0.247423, y: 0.534722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc8fd824e7f248410800000000000000
+      internalID: 8270428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 337
+        width: 73
+        height: 146
+      alignment: 9
+      pivot: {x: 0.013699, y: 0.513699}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495fa4fe088c41cd0800000000000000
+      internalID: 170581584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 349
+        width: 66
+        height: 134
+      alignment: 9
+      pivot: {x: -0.090909, y: 0.514925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd9d80475c5ff84a0800000000000000
+      internalID: 194023766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 209
+        width: 56
+        height: 127
+      alignment: 9
+      pivot: {x: -0.303571, y: 0.488189}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2144fbd99fa1eda50800000000000000
+      internalID: 264552898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 210
+        width: 52
+        height: 126
+      alignment: 9
+      pivot: {x: -0.384615, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092af8133ada23290800000000000000
+      internalID: 183537015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Return_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 228
+        width: 46
+        height: 108
+      alignment: 9
+      pivot: {x: -0.565217, y: 0.490741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df4ed69bae0c29200800000000000000
+      internalID: 75394830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 90
+        width: 111
+        height: 15
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cc8ccd322e694020800000000000000
+      internalID: 9437765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 84
+        width: 111
+        height: 21
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb01642e65dbf3860800000000000000
+      internalID: 237768826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 88
+        width: 97
+        height: 17
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e31be798d7d40970800000000000000
+      internalID: 95642795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 86
+        width: 92
+        height: 19
+      alignment: 9
+      pivot: {x: -0.206522, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a79aede40a97a290800000000000000
+      internalID: 2648271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 84
+        width: 74
+        height: 21
+      alignment: 9
+      pivot: {x: -0.459459, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4447f06a9d359c0800000000000000
+      internalID: 251540700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 84
+        width: 72
+        height: 21
+      alignment: 9
+      pivot: {x: -0.458333, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77fab6d293a513490800000000000000
+      internalID: 14966911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 75
+        height: 12
+      alignment: 9
+      pivot: {x: -0.440000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c7e5a40be1bb390800000000000000
+      internalID: 133245027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 10
+        width: 4
+        height: 4
+      alignment: 9
+      pivot: {x: -23.750000, y: 1.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad183c21e3e0b0ca0800000000000000
+      internalID: 67321453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 114
+        width: 170
+        height: 90
+      alignment: 9
+      pivot: {x: 0.417647, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82a01c35afbd91520800000000000000
+      internalID: 112145256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 107
+        width: 172
+        height: 97
+      alignment: 9
+      pivot: {x: 0.412791, y: 0.463918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a3633529ab57ac0800000000000000
+      internalID: 169430257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 106
+        width: 150
+        height: 98
+      alignment: 9
+      pivot: {x: 0.326667, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6547479f23416090800000000000000
+      internalID: 126442322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 106
+        width: 115
+        height: 98
+      alignment: 9
+      pivot: {x: 0.121739, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f10365739edff780800000000000000
+      internalID: 81276874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 237
+        width: 117
+        height: 99
+      alignment: 9
+      pivot: {x: 0.128205, y: 0.464646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 716bb5f8e6781f960800000000000000
+      internalID: 4263979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 237
+        width: 117
+        height: 99
+      alignment: 9
+      pivot: {x: 0.119658, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d3bd063d4b9ce820800000000000000
+      internalID: 257086577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 235
+        width: 100
+        height: 101
+      alignment: 9
+      pivot: {x: 0.010000, y: 0.455446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d89d344f2ec3c3a00800000000000000
+      internalID: 253958008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 236
+        width: 98
+        height: 100
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5392ba8dd30f6e480800000000000000
+      internalID: 65696217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 17
+        width: 174
+        height: 88
+      alignment: 9
+      pivot: {x: 0.419540, y: 0.534091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11c0bc6e6794cace0800000000000000
+      internalID: 49182422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 15
+        width: 185
+        height: 90
+      alignment: 9
+      pivot: {x: 0.443243, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9a18e4fb6fd84a00800000000000000
+      internalID: 158395763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 109
+        width: 150
+        height: 95
+      alignment: 9
+      pivot: {x: 0.313333, y: 0.505263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2218d51eacf0cda0800000000000000
+      internalID: 108576325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 109
+        width: 113
+        height: 95
+      alignment: 9
+      pivot: {x: 0.106195, y: 0.515789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae55820353860f80800000000000000
+      internalID: 73740204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 107
+        width: 107
+        height: 97
+      alignment: 9
+      pivot: {x: 0.046729, y: 0.515464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f400fac2a81bba0b0800000000000000
+      internalID: 134569766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 236
+        width: 95
+        height: 100
+      alignment: 9
+      pivot: {x: -0.084211, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0263785f3b421c890800000000000000
+      internalID: 206948912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 232
+        width: 90
+        height: 104
+      alignment: 9
+      pivot: {x: -0.100000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f33721faae9c9eab0800000000000000
+      internalID: 262343291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Poison_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 17
+        width: 81
+        height: 88
+      alignment: 9
+      pivot: {x: -0.246914, y: 0.386364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4da079fe556607ba0800000000000000
+      internalID: 181580357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Epic_Poison_Swing_0: 41522693
+      WhipAttack_Epic_Poison_Swing_1: 132663601
+      WhipAttack_Epic_Poison_Swing_2: 144570664
+      WhipAttack_Epic_Poison_Swing_3: 205465406
+      WhipAttack_Epic_Poison_Swing_4: 200614514
+      WhipAttack_Epic_Poison_Swing_5: 246545619
+      WhipAttack_Epic_Poison_Swing_6: 256771402
+      WhipAttack_Epic_Poison_Swing_7: 68979594
+      WhipAttack_Epic_Poison_Return_0: 222261712
+      WhipAttack_Epic_Poison_Return_1: 107113281
+      WhipAttack_Epic_Poison_Return_2: 8270428
+      WhipAttack_Epic_Poison_Return_3: 170581584
+      WhipAttack_Epic_Poison_Return_4: 194023766
+      WhipAttack_Epic_Poison_Return_5: 264552898
+      WhipAttack_Epic_Poison_Return_6: 183537015
+      WhipAttack_Epic_Poison_Return_7: 75394830
+      WhipAttack_Epic_Poison_Thrust_0: 9437765
+      WhipAttack_Epic_Poison_Thrust_1: 237768826
+      WhipAttack_Epic_Poison_Thrust_2: 95642795
+      WhipAttack_Epic_Poison_Thrust_3: 2648271
+      WhipAttack_Epic_Poison_Thrust_4: 251540700
+      WhipAttack_Epic_Poison_Thrust_5: 14966911
+      WhipAttack_Epic_Poison_Thrust_6: 133245027
+      WhipAttack_Epic_Poison_Thrust_7: 67321453
+      WhipAttack_Epic_Poison_Lash_0: 112145256
+      WhipAttack_Epic_Poison_Lash_1: 169430257
+      WhipAttack_Epic_Poison_Lash_2: 126442322
+      WhipAttack_Epic_Poison_Lash_3: 81276874
+      WhipAttack_Epic_Poison_Lash_4: 4263979
+      WhipAttack_Epic_Poison_Lash_5: 257086577
+      WhipAttack_Epic_Poison_Lash_6: 253958008
+      WhipAttack_Epic_Poison_Lash_7: 65696217
+      WhipAttack_Epic_Poison_LashBack_0: 49182422
+      WhipAttack_Epic_Poison_LashBack_1: 158395763
+      WhipAttack_Epic_Poison_LashBack_2: 108576325
+      WhipAttack_Epic_Poison_LashBack_3: 73740204
+      WhipAttack_Epic_Poison_LashBack_4: 134569766
+      WhipAttack_Epic_Poison_LashBack_5: 206948912
+      WhipAttack_Epic_Poison_LashBack_6: 262343291
+      WhipAttack_Epic_Poison_LashBack_7: 181580357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

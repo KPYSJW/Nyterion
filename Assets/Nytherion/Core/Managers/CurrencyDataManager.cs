@@ -89,8 +89,8 @@ namespace Nytherion.Core.Managers
                         switch (block.RelicId)
                         {
                             case "Gem Pile": if (gemPile == null) gemPile = block; break;
-                            case "TreasureMap": if (treasureMap == null) treasureMap = block; break;
-                            case "LuckyCoin": if (luckyCoin == null) luckyCoin = block; break;
+                            case "Treasure Map": if (treasureMap == null) treasureMap = block; break;
+                            case "Lucky Coin": if (luckyCoin == null) luckyCoin = block; break;
                         }
                     }
                     // 1. 보석 무더기 (Gem Pile) 효과: 골드 획득 시 10% 확률로 획득량 2배

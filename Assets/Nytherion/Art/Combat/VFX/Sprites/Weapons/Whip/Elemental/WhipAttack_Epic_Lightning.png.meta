@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 7eee7cb6c490761771a92b7777daa2d6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 327
+        width: 118
+        height: 136
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.426471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 946994c063485a9d0800000000000000
+      internalID: 124670920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 331
+        width: 125
+        height: 132
+      alignment: 9
+      pivot: {x: 0.408000, y: 0.446970}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f22e48e0deaa280800000000000000
+      internalID: 97794008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 324
+        width: 97
+        height: 139
+      alignment: 9
+      pivot: {x: 0.226804, y: 0.496403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 260679a1fc4eb57c0800000000000000
+      internalID: 181340179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 332
+        width: 77
+        height: 131
+      alignment: 9
+      pivot: {x: 0.025974, y: 0.488550}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083f828469d3e42c0800000000000000
+      internalID: 235368952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 330
+        width: 56
+        height: 133
+      alignment: 9
+      pivot: {x: -0.303571, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb35e06ed20091640800000000000000
+      internalID: 61159171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 336
+        width: 65
+        height: 127
+      alignment: 9
+      pivot: {x: -0.123077, y: 0.551181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31086c0081e28e090800000000000000
+      internalID: 223284772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 216
+        width: 65
+        height: 103
+      alignment: 9
+      pivot: {x: -0.153846, y: 0.679612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697acdc05002c6950800000000000000
+      internalID: 61349805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 12
+        width: 18
+        height: 81
+      alignment: 9
+      pivot: {x: -2.444444, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390d1e85e4d635700800000000000000
+      internalID: 69717183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 193
+        width: 118
+        height: 126
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97cc7dc9bc26e23f0800000000000000
+      internalID: 221629877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 320
+        width: 124
+        height: 143
+      alignment: 9
+      pivot: {x: 0.403226, y: 0.524476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044169fd4013567d0800000000000000
+      internalID: 99887404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 330
+        width: 99
+        height: 133
+      alignment: 9
+      pivot: {x: 0.242424, y: 0.533835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 334b6af74b7418710800000000000000
+      internalID: 183929678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 332
+        width: 71
+        height: 131
+      alignment: 9
+      pivot: {x: -0.056338, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b81c6e6231d4717f0800000000000000
+      internalID: 147082072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 326
+        width: 66
+        height: 137
+      alignment: 9
+      pivot: {x: -0.106061, y: 0.503650}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7efcdbc7b8db2620800000000000000
+      internalID: 21904469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 214
+        width: 59
+        height: 105
+      alignment: 9
+      pivot: {x: -0.288136, y: 0.380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d92a073658d61a00800000000000000
+      internalID: 60815166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 198
+        width: 57
+        height: 121
+      alignment: 9
+      pivot: {x: -0.280702, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af675f16728699790800000000000000
+      internalID: 207972175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Return_7
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 12
+        width: 30
+        height: 81
+      alignment: 9
+      pivot: {x: -1.066667, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f45a779f7a6683f80800000000000000
+      internalID: 68558889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 80
+        width: 113
+        height: 13
+      alignment: 9
+      pivot: {x: 0.035398, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415d3209e525b5e10800000000000000
+      internalID: 158762663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 67
+        width: 111
+        height: 26
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9120a4ed96d94e440800000000000000
+      internalID: 187792527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 76
+        width: 101
+        height: 17
+      alignment: 9
+      pivot: {x: -0.138614, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b2179b32db2d61e0800000000000000
+      internalID: 132341237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 76
+        width: 93
+        height: 17
+      alignment: 9
+      pivot: {x: -0.193548, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5533a79dce741f2c0800000000000000
+      internalID: 206143935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 83
+        width: 42
+        height: 10
+      alignment: 9
+      pivot: {x: -1.571429, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a15d7456825cb9e0800000000000000
+      internalID: 41362113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 81
+        width: 73
+        height: 12
+      alignment: 9
+      pivot: {x: -0.438356, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c605c8ea2424b1f20800000000000000
+      internalID: 240938821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 89
+        width: 19
+        height: 4
+      alignment: 9
+      pivot: {x: -4.684211, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c38a9c0bd4843e90800000000000000
+      internalID: 222158701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 92
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41c18955548d4e030800000000000000
+      internalID: 67121981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 167
+        height: 90
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999aa4564cf6f7c20800000000000000
+      internalID: 4010519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 97
+        width: 174
+        height: 95
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8b2327cefdb6df60800000000000000
+      internalID: 236786673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 97
+        width: 157
+        height: 95
+      alignment: 9
+      pivot: {x: 0.369427, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6ee21f6f0e039f60800000000000000
+      internalID: 37371298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 219
+        width: 111
+        height: 100
+      alignment: 9
+      pivot: {x: 0.108108, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 059a922d4e3b8d7f0800000000000000
+      internalID: 31315284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: -0.009615, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b562db8f93620340800000000000000
+      internalID: 181276791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 220
+        width: 99
+        height: 99
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.494949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47d42a8f5ddccd430800000000000000
+      internalID: 34062362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 219
+        width: 103
+        height: 100
+      alignment: 9
+      pivot: {x: 0.009709, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f046af4594a06a970800000000000000
+      internalID: 6811427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 11
+        width: 73
+        height: 82
+      alignment: 9
+      pivot: {x: -0.356164, y: 0.426829}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7597e489c767150800000000000000
+      internalID: 147716847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 101
+        width: 169
+        height: 91
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ce5854a45bb9f50800000000000000
+      internalID: 108944019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 94
+        width: 169
+        height: 98
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 067a18396ad6f5870800000000000000
+      internalID: 151205500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.326389, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a113797db52615080800000000000000
+      internalID: 159044544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 220
+        width: 120
+        height: 99
+      alignment: 9
+      pivot: {x: 0.183333, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b5f56cca334ff30800000000000000
+      internalID: 173138048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 94
+        width: 96
+        height: 98
+      alignment: 9
+      pivot: {x: -0.093750, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47b49d649c9311bd0800000000000000
+      internalID: 5638440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 217
+        width: 97
+        height: 102
+      alignment: 9
+      pivot: {x: -0.072165, y: 0.480392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9577909e6b916f660800000000000000
+      internalID: 198716592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 219
+        width: 94
+        height: 100
+      alignment: 9
+      pivot: {x: -0.085106, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d0319a48cff73a0800000000000000
+      internalID: 181150804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Lightning_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 14
+        width: 66
+        height: 79
+      alignment: 9
+      pivot: {x: -0.484848, y: 0.405063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8383824935c5bf60800000000000000
+      internalID: 263178254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Epic_Lightning_Swing_0: 124670920
+      WhipAttack_Epic_Lightning_Swing_1: 97794008
+      WhipAttack_Epic_Lightning_Swing_2: 181340179
+      WhipAttack_Epic_Lightning_Swing_3: 235368952
+      WhipAttack_Epic_Lightning_Swing_4: 61159171
+      WhipAttack_Epic_Lightning_Swing_5: 223284772
+      WhipAttack_Epic_Lightning_Swing_6: 61349805
+      WhipAttack_Epic_Lightning_Swing_7: 69717183
+      WhipAttack_Epic_Lightning_Return_0: 221629877
+      WhipAttack_Epic_Lightning_Return_1: 99887404
+      WhipAttack_Epic_Lightning_Return_2: 183929678
+      WhipAttack_Epic_Lightning_Return_3: 147082072
+      WhipAttack_Epic_Lightning_Return_4: 21904469
+      WhipAttack_Epic_Lightning_Return_5: 60815166
+      WhipAttack_Epic_Lightning_Return_6: 207972175
+      WhipAttack_Epic_Lightning_Return_7: 68558889
+      WhipAttack_Epic_Lightning_Thrust_0: 158762663
+      WhipAttack_Epic_Lightning_Thrust_1: 187792527
+      WhipAttack_Epic_Lightning_Thrust_2: 132341237
+      WhipAttack_Epic_Lightning_Thrust_3: 206143935
+      WhipAttack_Epic_Lightning_Thrust_4: 41362113
+      WhipAttack_Epic_Lightning_Thrust_5: 240938821
+      WhipAttack_Epic_Lightning_Thrust_6: 222158701
+      WhipAttack_Epic_Lightning_Thrust_7: 67121981
+      WhipAttack_Epic_Lightning_Lash_0: 4010519
+      WhipAttack_Epic_Lightning_Lash_1: 236786673
+      WhipAttack_Epic_Lightning_Lash_2: 37371298
+      WhipAttack_Epic_Lightning_Lash_3: 31315284
+      WhipAttack_Epic_Lightning_Lash_4: 181276791
+      WhipAttack_Epic_Lightning_Lash_5: 34062362
+      WhipAttack_Epic_Lightning_Lash_6: 6811427
+      WhipAttack_Epic_Lightning_Lash_7: 147716847
+      WhipAttack_Epic_Lightning_LashBack_0: 108944019
+      WhipAttack_Epic_Lightning_LashBack_1: 151205500
+      WhipAttack_Epic_Lightning_LashBack_2: 159044544
+      WhipAttack_Epic_Lightning_LashBack_3: 173138048
+      WhipAttack_Epic_Lightning_LashBack_4: 5638440
+      WhipAttack_Epic_Lightning_LashBack_5: 198716592
+      WhipAttack_Epic_Lightning_LashBack_6: 181150804
+      WhipAttack_Epic_Lightning_LashBack_7: 263178254
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

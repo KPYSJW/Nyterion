@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_0
       rect:
         serializedVersion: 2
-        x: 247
-        y: 372
-        width: 130
-        height: 120
+        x: 61
+        y: 153
+        width: 80
+        height: 80
       alignment: 9
-      pivot: {x: 0.492308, y: 0.483333}
+      pivot: {x: 0.475000, y: 0.512500}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_1
       rect:
         serializedVersion: 2
-        x: 133
-        y: 495
-        width: 133
-        height: 125
+        x: 292
+        y: 74
+        width: 80
+        height: 77
       alignment: 9
-      pivot: {x: 0.481203, y: 0.496000}
+      pivot: {x: 0.475000, y: 0.467532}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_2
       rect:
         serializedVersion: 2
-        x: 267
-        y: 496
-        width: 123
-        height: 124
+        x: 227
+        y: 154
+        width: 79
+        height: 79
       alignment: 9
-      pivot: {x: 0.463415, y: 0.467742}
+      pivot: {x: 0.481013, y: 0.493671}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 249
-        width: 125
-        height: 118
+        x: 252
+        y: 239
+        width: 82
+        height: 81
       alignment: 9
-      pivot: {x: 0.472000, y: 0.491525}
+      pivot: {x: 0.487805, y: 0.493827}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_4
       rect:
         serializedVersion: 2
-        x: 378
-        y: 372
-        width: 126
-        height: 120
+        x: 402
+        y: 155
+        width: 83
+        height: 78
       alignment: 9
-      pivot: {x: 0.468254, y: 0.483333}
+      pivot: {x: 0.493976, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_5
       rect:
         serializedVersion: 2
-        x: 131
-        y: 370
-        width: 115
-        height: 122
+        x: 1
+        y: 73
+        width: 81
+        height: 78
       alignment: 9
-      pivot: {x: 0.408696, y: 0.475410}
+      pivot: {x: 0.518519, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Cleave_6
       rect:
         serializedVersion: 2
-        x: 127
-        y: 256
-        width: 117
-        height: 111
+        x: 83
+        y: 73
+        width: 54
+        height: 78
       alignment: 9
-      pivot: {x: 0.410256, y: 0.414414}
+      pivot: {x: 0.259259, y: 0.487179}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 368
-        width: 129
-        height: 124
+        x: 138
+        y: 73
+        width: 82
+        height: 78
       alignment: 9
-      pivot: {x: 0.480620, y: 0.524194}
+      pivot: {x: 0.439024, y: 0.512821}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_1
       rect:
         serializedVersion: 2
-        x: 302
-        y: 754
-        width: 137
-        height: 132
+        x: 142
+        y: 153
+        width: 84
+        height: 80
       alignment: 9
-      pivot: {x: 0.489051, y: 0.507576}
+      pivot: {x: 0.464286, y: 0.487500}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_2
       rect:
         serializedVersion: 2
-        x: 328
-        y: 624
-        width: 129
-        height: 128
+        x: 221
+        y: 73
+        width: 70
+        height: 78
       alignment: 9
-      pivot: {x: 0.488372, y: 0.507812}
+      pivot: {x: 0.400000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_3
       rect:
         serializedVersion: 2
-        x: 1
-        y: 493
-        width: 131
-        height: 127
+        x: 335
+        y: 239
+        width: 71
+        height: 81
       alignment: 9
-      pivot: {x: 0.488550, y: 0.496063}
+      pivot: {x: 0.394366, y: 0.506173}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_4
       rect:
         serializedVersion: 2
-        x: 89
-        y: 623
-        width: 132
-        height: 129
+        x: 407
+        y: 239
+        width: 71
+        height: 81
       alignment: 9
-      pivot: {x: 0.484848, y: 0.503876}
+      pivot: {x: 0.394366, y: 0.506173}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_Return_5
       rect:
         serializedVersion: 2
-        x: 222
-        y: 623
-        width: 105
-        height: 129
+        x: 189
+        y: 238
+        width: 62
+        height: 82
       alignment: 9
-      pivot: {x: 0.333333, y: 0.503876}
+      pivot: {x: 0.322581, y: 0.512195}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -374,11 +374,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 621
-        width: 87
-        height: 131
+        y: 152
+        width: 59
+        height: 81
       alignment: 9
-      pivot: {x: 0.183908, y: 0.503817}
+      pivot: {x: 0.305085, y: 0.493827}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -391,232 +391,190 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_0
+      name: GreatSwordAttack_Legendary_Fire_Spin_0
       rect:
         serializedVersion: 2
-        x: 245
-        y: 277
-        width: 149
-        height: 90
+        x: 98
+        y: 11
+        width: 58
+        height: 61
       alignment: 9
-      pivot: {x: 0.469799, y: 0.111111}
+      pivot: {x: 0.810345, y: 0.229508}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f426988fdd9172c0800000000000000
-      internalID: 173056703
+      spriteID: 5480548cb58529d80800000000000000
+      internalID: 191103009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_1
+      name: GreatSwordAttack_Legendary_Fire_Spin_1
       rect:
         serializedVersion: 2
-        x: 145
-        y: 162
-        width: 154
-        height: 86
+        x: 373
+        y: 76
+        width: 95
+        height: 75
       alignment: 9
-      pivot: {x: 0.402597, y: 0.116279}
+      pivot: {x: 0.494737, y: 0.360000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 479d9cf4b07d22440800000000000000
-      internalID: 152095171
+      spriteID: e437e50ce7024ecb0800000000000000
+      internalID: 140646381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_2
+      name: GreatSwordAttack_Legendary_Fire_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 420
+        width: 93
+        height: 95
+      alignment: 9
+      pivot: {x: 0.473118, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9578b135948444d0800000000000000
+      internalID: 252944821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Fire_Spin_3
       rect:
         serializedVersion: 2
         x: 1
-        y: 75
-        width: 166
-        height: 85
+        y: 416
+        width: 100
+        height: 99
       alignment: 9
-      pivot: {x: 0.379518, y: 0.117647}
+      pivot: {x: 0.500000, y: 0.484848}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fafcc9b42bc9320a0800000000000000
-      internalID: 148701684
+      spriteID: eb48ff29b8558a100800000000000000
+      internalID: 143197267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_3
+      name: GreatSwordAttack_Legendary_Fire_Spin_4
       rect:
         serializedVersion: 2
-        x: 300
-        y: 162
-        width: 172
-        height: 86
+        x: 102
+        y: 417
+        width: 98
+        height: 98
       alignment: 9
-      pivot: {x: 0.372093, y: 0.116279}
+      pivot: {x: 0.500000, y: 0.510204}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cf054523dd729e60800000000000000
-      internalID: 258765561
+      spriteID: 7e44bd964b694ad40800000000000000
+      internalID: 86088810
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_4
+      name: GreatSwordAttack_Legendary_Fire_Spin_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 161
-        width: 143
-        height: 87
+        x: 201
+        y: 418
+        width: 95
+        height: 97
       alignment: 9
-      pivot: {x: 0.237762, y: 0.114943}
+      pivot: {x: 0.505263, y: 0.505155}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f5021a3425195550800000000000000
-      internalID: 15710608
+      spriteID: 8a8c057fc8e5d7000800000000000000
+      internalID: 209045651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_5
+      name: GreatSwordAttack_Legendary_Fire_Spin_6
       rect:
         serializedVersion: 2
-        x: 168
-        y: 77
-        width: 142
-        height: 83
+        x: 391
+        y: 420
+        width: 96
+        height: 95
       alignment: 9
-      pivot: {x: 0.253521, y: 0.120482}
+      pivot: {x: 0.489583, y: 0.494737}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9554fcc8b5928820800000000000000
-      internalID: 70326225
+      spriteID: 547335a48fd55c120800000000000000
+      internalID: 238765643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_6
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 86
-        width: 102
-        height: 74
-      alignment: 9
-      pivot: {x: -0.058824, y: 0.135135}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5f546cc6cc59d000800000000000000
-      internalID: 1361818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_7
+      name: GreatSwordAttack_Legendary_Fire_Spin_7
       rect:
         serializedVersion: 2
         x: 1
-        y: 4
-        width: 106
-        height: 70
+        y: 3
+        width: 96
+        height: 69
       alignment: 9
-      pivot: {x: -0.047170, y: 0.142857}
+      pivot: {x: 0.468750, y: 0.652174}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 409d00faee57a3f80800000000000000
-      internalID: 239188476
+      spriteID: cbd919ffe1eb94900800000000000000
+      internalID: 6149084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_8
+      name: GreatSwordAttack_Legendary_Fire_Spin_8
       rect:
         serializedVersion: 2
-        x: 173
-        y: 30
-        width: 89
-        height: 44
+        x: 157
+        y: 62
+        width: 4
+        height: 10
       alignment: 9
-      pivot: {x: -0.157303, y: 0.227273}
+      pivot: {x: 11.250000, y: 0.800000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc7bf259f279ddf80800000000000000
-      internalID: 33392099
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_9
-      rect:
-        serializedVersion: 2
-        x: 108
-        y: 29
-        width: 64
-        height: 45
-      alignment: 9
-      pivot: {x: -0.484375, y: 0.222222}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe4c93c88250e8950800000000000000
-      internalID: 24280652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GreatSwordAttack_Legendary_Fire_Slam_10
-      rect:
-        serializedVersion: 2
-        x: 263
-        y: 56
-        width: 42
-        height: 18
-      alignment: 9
-      pivot: {x: -0.809524, y: 0.555556}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 875fadcb260dc2d70800000000000000
-      internalID: 71088356
+      spriteID: 17ccecaeb36faf810800000000000000
+      internalID: 41051011
       vertices: []
       indices: 
       edges: []
@@ -625,12 +583,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_0
       rect:
         serializedVersion: 2
-        x: 275
-        y: 1026
-        width: 165
-        height: 137
+        x: 92
+        y: 324
+        width: 93
+        height: 91
       alignment: 9
-      pivot: {x: 0.484848, y: 0.496350}
+      pivot: {x: 0.451613, y: 0.505495}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +604,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 753
-        width: 160
-        height: 133
+        x: 377
+        y: 329
+        width: 89
+        height: 86
       alignment: 9
-      pivot: {x: 0.475000, y: 0.488722}
+      pivot: {x: 0.382022, y: 0.511628}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -668,11 +626,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 1024
-        width: 143
-        height: 139
+        y: 321
+        width: 90
+        height: 94
       alignment: 9
-      pivot: {x: 0.405594, y: 0.510791}
+      pivot: {x: 0.388889, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -689,11 +647,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 887
-        width: 142
-        height: 136
+        y: 234
+        width: 92
+        height: 86
       alignment: 9
-      pivot: {x: 0.415493, y: 0.492647}
+      pivot: {x: 0.391304, y: 0.523256}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +667,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_4
       rect:
         serializedVersion: 2
-        x: 162
-        y: 753
-        width: 139
-        height: 133
+        x: 94
+        y: 234
+        width: 94
+        height: 86
       alignment: 9
-      pivot: {x: 0.395683, y: 0.503759}
+      pivot: {x: 0.393617, y: 0.511628}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +688,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_5
       rect:
         serializedVersion: 2
-        x: 144
-        y: 888
-        width: 140
-        height: 135
+        x: 186
+        y: 324
+        width: 94
+        height: 91
       alignment: 9
-      pivot: {x: 0.400000, y: 0.503704}
+      pivot: {x: 0.404255, y: 0.494505}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +709,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_6
       rect:
         serializedVersion: 2
-        x: 285
-        y: 888
-        width: 128
-        height: 135
+        x: 281
+        y: 327
+        width: 95
+        height: 88
       alignment: 9
-      pivot: {x: 0.335938, y: 0.511111}
+      pivot: {x: 0.410526, y: 0.522727}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -772,12 +730,12 @@ TextureImporter:
       name: GreatSwordAttack_Legendary_Fire_DashRise_7
       rect:
         serializedVersion: 2
-        x: 145
-        y: 1025
-        width: 129
-        height: 138
+        x: 307
+        y: 154
+        width: 94
+        height: 79
       alignment: 9
-      pivot: {x: 0.333333, y: 0.507246}
+      pivot: {x: 0.404255, y: 0.455696}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -814,17 +772,15 @@ TextureImporter:
       GreatSwordAttack_Legendary_Fire_Return_4: 208584486
       GreatSwordAttack_Legendary_Fire_Return_5: 247972554
       GreatSwordAttack_Legendary_Fire_Return_6: 203655089
-      GreatSwordAttack_Legendary_Fire_Slam_0: 173056703
-      GreatSwordAttack_Legendary_Fire_Slam_1: 152095171
-      GreatSwordAttack_Legendary_Fire_Slam_2: 148701684
-      GreatSwordAttack_Legendary_Fire_Slam_3: 258765561
-      GreatSwordAttack_Legendary_Fire_Slam_4: 15710608
-      GreatSwordAttack_Legendary_Fire_Slam_5: 70326225
-      GreatSwordAttack_Legendary_Fire_Slam_6: 1361818
-      GreatSwordAttack_Legendary_Fire_Slam_7: 239188476
-      GreatSwordAttack_Legendary_Fire_Slam_8: 33392099
-      GreatSwordAttack_Legendary_Fire_Slam_9: 24280652
-      GreatSwordAttack_Legendary_Fire_Slam_10: 71088356
+      GreatSwordAttack_Legendary_Fire_Spin_0: 191103009
+      GreatSwordAttack_Legendary_Fire_Spin_1: 140646381
+      GreatSwordAttack_Legendary_Fire_Spin_2: 252944821
+      GreatSwordAttack_Legendary_Fire_Spin_3: 143197267
+      GreatSwordAttack_Legendary_Fire_Spin_4: 86088810
+      GreatSwordAttack_Legendary_Fire_Spin_5: 209045651
+      GreatSwordAttack_Legendary_Fire_Spin_6: 238765643
+      GreatSwordAttack_Legendary_Fire_Spin_7: 6149084
+      GreatSwordAttack_Legendary_Fire_Spin_8: 41051011
       GreatSwordAttack_Legendary_Fire_DashRise_0: 107734653
       GreatSwordAttack_Legendary_Fire_DashRise_1: 17103071
       GreatSwordAttack_Legendary_Fire_DashRise_2: 11484155

@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: ce3bff7f5dd015dde8b78d11a7d50a6e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.460317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd34c2c5ecae41ce0800000000000000
+      internalID: 178433466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.460317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8455e9d792d9eb60800000000000000
+      internalID: 1790840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 196
+        width: 89
+        height: 130
+      alignment: 9
+      pivot: {x: 0.247191, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f22d2732e10e9840800000000000000
+      internalID: 126555090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 195
+        width: 63
+        height: 131
+      alignment: 9
+      pivot: {x: -0.063492, y: 0.488550}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a96dc73e8bac3b20800000000000000
+      internalID: 64295206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 204
+        width: 50
+        height: 122
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.532787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51c1b7f63db6aee0800000000000000
+      internalID: 53362720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 220
+        width: 50
+        height: 106
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.613208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d2bec678127a4c0800000000000000
+      internalID: 1609778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 34
+        width: 51
+        height: 68
+      alignment: 9
+      pivot: {x: -0.313725, y: 0.955882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2702cecee88e02f10800000000000000
+      internalID: 75914092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_0
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb6208b1187c64330800000000000000
+      internalID: 90059451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_1
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c54412e6e3c1cf0800000000000000
+      internalID: 137963332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_2
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 196
+        width: 91
+        height: 130
+      alignment: 9
+      pivot: {x: 0.263736, y: 0.523077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ab2af5f340254dc0800000000000000
+      internalID: 111431938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 195
+        width: 63
+        height: 131
+      alignment: 9
+      pivot: {x: -0.063492, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bc7e6cb134c86be0800000000000000
+      internalID: 104121035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_4
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 204
+        width: 50
+        height: 122
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.467213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879971645cd9a8a10800000000000000
+      internalID: 111343139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 221
+        width: 50
+        height: 105
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d278461938a47770800000000000000
+      internalID: 203123566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Return_6
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 34
+        width: 47
+        height: 68
+      alignment: 9
+      pivot: {x: -0.425532, y: 0.073529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d6ed72df66bd2d50800000000000000
+      internalID: 258038055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 89
+        width: 111
+        height: 13
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0467018779baaa20800000000000000
+      internalID: 74821792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 89
+        width: 111
+        height: 13
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c05ba6a57c766a0800000000000000
+      internalID: 268197391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 97
+        height: 11
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1df0181fe2565f050800000000000000
+      internalID: 56953981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 9
+        width: 80
+        height: 5
+      alignment: 9
+      pivot: {x: -0.387500, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba726fb19202b9340800000000000000
+      internalID: 3433805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 13
+        width: 42
+        height: 1
+      alignment: 9
+      pivot: {x: -1.571429, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa89ee118113b280800000000000000
+      internalID: 205629090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 13
+        width: 38
+        height: 1
+      alignment: 9
+      pivot: {x: -1.763158, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc7b432c02509a390800000000000000
+      internalID: 261399079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 13
+        width: 15
+        height: 1
+      alignment: 9
+      pivot: {x: -6.200000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e03d07762fb15ae0800000000000000
+      internalID: 30365173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 107
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f76fed6aef2c880800000000000000
+      internalID: 218593578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 107
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0c39572f964b0c30800000000000000
+      internalID: 201774992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 105
+        width: 145
+        height: 88
+      alignment: 9
+      pivot: {x: 0.337931, y: 0.477273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc075e8dd31081f0800000000000000
+      internalID: 53100528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 104
+        width: 108
+        height: 89
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.483146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de2f8b5a36221b570800000000000000
+      internalID: 119768299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 106
+        width: 73
+        height: 87
+      alignment: 9
+      pivot: {x: -0.315068, y: 0.505747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecf5a16bc18c97380800000000000000
+      internalID: 98300277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 25
+        width: 75
+        height: 77
+      alignment: 9
+      pivot: {x: -0.280000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad5e08c6330c63650800000000000000
+      internalID: 198542078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 47
+        width: 74
+        height: 55
+      alignment: 9
+      pivot: {x: -0.283784, y: 0.781818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07dedee3605da84d0800000000000000
+      internalID: 166093198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 16
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.523256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5991f8ff8c4835e70800000000000000
+      internalID: 66846685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 16
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.523256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923f9bd5b90f48c90800000000000000
+      internalID: 159370929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 105
+        width: 143
+        height: 88
+      alignment: 9
+      pivot: {x: 0.328671, y: 0.511364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c08d5a2fe84bb1320800000000000000
+      internalID: 72960347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 104
+        width: 108
+        height: 89
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.505618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b17da5b081319d3f0800000000000000
+      internalID: 7547816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 106
+        width: 73
+        height: 87
+      alignment: 9
+      pivot: {x: -0.315068, y: 0.482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 128cde65b6acbd5d0800000000000000
+      internalID: 81031787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 25
+        width: 75
+        height: 77
+      alignment: 9
+      pivot: {x: -0.280000, y: 0.415584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f90da470f472332d0800000000000000
+      internalID: 97363129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Base_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 48
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: -0.319444, y: 0.185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0b055bbe46e02770800000000000000
+      internalID: 101216859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Base_Swing_0: 178433466
+      WhipAttack_Base_Swing_1: 1790840
+      WhipAttack_Base_Swing_2: 126555090
+      WhipAttack_Base_Swing_3: 64295206
+      WhipAttack_Base_Swing_4: 53362720
+      WhipAttack_Base_Swing_5: 1609778
+      WhipAttack_Base_Swing_6: 75914092
+      WhipAttack_Base_Return_0: 90059451
+      WhipAttack_Base_Return_1: 137963332
+      WhipAttack_Base_Return_2: 111431938
+      WhipAttack_Base_Return_3: 104121035
+      WhipAttack_Base_Return_4: 111343139
+      WhipAttack_Base_Return_5: 203123566
+      WhipAttack_Base_Return_6: 258038055
+      WhipAttack_Base_Thrust_0: 74821792
+      WhipAttack_Base_Thrust_1: 268197391
+      WhipAttack_Base_Thrust_2: 56953981
+      WhipAttack_Base_Thrust_3: 3433805
+      WhipAttack_Base_Thrust_4: 205629090
+      WhipAttack_Base_Thrust_5: 261399079
+      WhipAttack_Base_Thrust_6: 30365173
+      WhipAttack_Base_Lash_0: 218593578
+      WhipAttack_Base_Lash_1: 201774992
+      WhipAttack_Base_Lash_2: 53100528
+      WhipAttack_Base_Lash_3: 119768299
+      WhipAttack_Base_Lash_4: 98300277
+      WhipAttack_Base_Lash_5: 198542078
+      WhipAttack_Base_Lash_6: 166093198
+      WhipAttack_Base_LashBack_0: 66846685
+      WhipAttack_Base_LashBack_1: 159370929
+      WhipAttack_Base_LashBack_2: 72960347
+      WhipAttack_Base_LashBack_3: 7547816
+      WhipAttack_Base_LashBack_4: 81031787
+      WhipAttack_Base_LashBack_5: 97363129
+      WhipAttack_Base_LashBack_6: 101216859
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

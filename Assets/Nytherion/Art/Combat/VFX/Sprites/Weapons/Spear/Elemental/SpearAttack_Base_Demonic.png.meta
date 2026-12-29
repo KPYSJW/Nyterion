@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_0
       rect:
         serializedVersion: 2
-        x: 322
-        y: 400
-        width: 118
-        height: 72
+        x: 91
+        y: 76
+        width: 80
+        height: 43
       alignment: 9
-      pivot: {x: 0.516949, y: 0.444444}
+      pivot: {x: 0.512500, y: 0.441860}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 313
-        width: 121
-        height: 71
+        x: 172
+        y: 76
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.504132, y: 0.436620}
+      pivot: {x: 0.500000, y: 0.418605}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_2
       rect:
         serializedVersion: 2
-        x: 230
-        y: 316
-        width: 121
-        height: 68
+        x: 165
+        y: 122
+        width: 74
+        height: 46
       alignment: 9
-      pivot: {x: 0.487603, y: 0.441176}
+      pivot: {x: 0.513514, y: 0.456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -164,11 +164,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 245
-        width: 122
-        height: 67
+        y: 120
+        width: 76
+        height: 48
       alignment: 9
-      pivot: {x: 0.491803, y: 0.417910}
+      pivot: {x: 0.513158, y: 0.458333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_4
       rect:
         serializedVersion: 2
-        x: 123
-        y: 315
-        width: 106
-        height: 69
+        x: 305
+        y: 176
+        width: 56
+        height: 49
       alignment: 9
-      pivot: {x: 0.405660, y: 0.405797}
+      pivot: {x: 0.285714, y: 0.469388}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 38
-        width: 98
-        height: 40
+        x: 261
+        y: 174
+        width: 43
+        height: 51
       alignment: 9
-      pivot: {x: 0.397959, y: -0.025000}
+      pivot: {x: 0.046512, y: 0.470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Sweep_6
       rect:
         serializedVersion: 2
-        x: 176
-        y: 6
-        width: 12
-        height: 31
+        x: 332
+        y: 10
+        width: 21
+        height: 23
       alignment: 9
-      pivot: {x: -3.166667, y: -0.096774}
+      pivot: {x: -0.952381, y: 0.478261}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_0
       rect:
         serializedVersion: 2
-        x: 69
-        y: 566
-        width: 75
-        height: 101
+        x: 72
+        y: 227
+        width: 50
+        height: 68
       alignment: 9
-      pivot: {x: 0.306667, y: 0.465347}
+      pivot: {x: 0.360000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -269,11 +269,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 564
-        width: 67
-        height: 103
+        y: 226
+        width: 44
+        height: 69
       alignment: 9
-      pivot: {x: 0.208955, y: 0.466019}
+      pivot: {x: 0.272727, y: 0.478261}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -289,12 +289,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_2
       rect:
         serializedVersion: 2
-        x: 145
-        y: 566
-        width: 69
-        height: 101
+        x: 233
+        y: 234
+        width: 40
+        height: 61
       alignment: 9
-      pivot: {x: 0.202899, y: 0.475248}
+      pivot: {x: 0.175000, y: 0.491803}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,12 +310,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_3
       rect:
         serializedVersion: 2
-        x: 215
-        y: 571
-        width: 70
-        height: 96
+        x: 191
+        y: 230
+        width: 41
+        height: 65
       alignment: 9
-      pivot: {x: 0.214286, y: 0.437500}
+      pivot: {x: 0.170732, y: 0.476923}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_4
       rect:
         serializedVersion: 2
-        x: 286
-        y: 572
-        width: 71
-        height: 95
+        x: 152
+        y: 228
+        width: 38
+        height: 67
       alignment: 9
-      pivot: {x: 0.211268, y: 0.421053}
+      pivot: {x: 0.131579, y: 0.492537}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_5
       rect:
         serializedVersion: 2
-        x: 358
-        y: 575
-        width: 51
-        height: 92
+        x: 123
+        y: 227
+        width: 28
+        height: 68
       alignment: 9
-      pivot: {x: 0.313725, y: 0.423913}
+      pivot: {x: -0.107143, y: 0.485294}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Return_6
       rect:
         serializedVersion: 2
-        x: 427
-        y: 188
-        width: 17
-        height: 56
+        x: 46
+        y: 226
+        width: 25
+        height: 69
       alignment: 9
-      pivot: {x: -1.117647, y: 0.178571}
+      pivot: {x: -0.200000, y: 0.492754}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_0
       rect:
         serializedVersion: 2
-        x: 96
-        y: 4
-        width: 79
-        height: 33
+        x: 66
+        y: 5
+        width: 49
+        height: 28
       alignment: 9
-      pivot: {x: 0.367089, y: 0.454545}
+      pivot: {x: 0.367347, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_1
       rect:
         serializedVersion: 2
-        x: 100
-        y: 38
-        width: 93
-        height: 40
+        x: 116
+        y: 5
+        width: 54
+        height: 28
       alignment: 9
-      pivot: {x: 0.268817, y: 0.375000}
+      pivot: {x: 0.240741, y: 0.464286}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_2
       rect:
         serializedVersion: 2
-        x: 280
-        y: 42
-        width: 84
-        height: 36
+        x: 411
+        y: 11
+        width: 54
+        height: 22
       alignment: 9
-      pivot: {x: 0.190476, y: 0.416667}
+      pivot: {x: 0.222222, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_3
       rect:
         serializedVersion: 2
-        x: 194
-        y: 40
-        width: 85
-        height: 38
+        x: 171
+        y: 7
+        width: 54
+        height: 26
       alignment: 9
-      pivot: {x: 0.200000, y: 0.394737}
+      pivot: {x: 0.222222, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_4
       rect:
         serializedVersion: 2
-        x: 365
-        y: 43
-        width: 57
-        height: 35
+        x: 226
+        y: 7
+        width: 27
+        height: 26
       alignment: 9
-      pivot: {x: 0.228070, y: 0.314286}
+      pivot: {x: 0.481481, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Stab_5
       rect:
         serializedVersion: 2
-        x: 251
-        y: 13
-        width: 28
-        height: 24
+        x: 254
+        y: 7
+        width: 15
+        height: 26
       alignment: 9
-      pivot: {x: 0.500000, y: 0.416667}
+      pivot: {x: 0.866667, y: 0.461538}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 94
-        height: 35
+        x: 270
+        y: 9
+        width: 61
+        height: 24
       alignment: 9
-      pivot: {x: 0.329787, y: 0.514286}
+      pivot: {x: 0.344262, y: 0.583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_1
       rect:
         serializedVersion: 2
-        x: 378
-        y: 81
-        width: 108
-        height: 46
+        x: 343
+        y: 43
+        width: 74
+        height: 31
       alignment: 9
-      pivot: {x: 0.250000, y: 0.434783}
+      pivot: {x: 0.310811, y: 0.451613}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_2
       rect:
         serializedVersion: 2
-        x: 63
-        y: 80
-        width: 114
-        height: 47
+        x: 214
+        y: 39
+        width: 64
+        height: 35
       alignment: 9
-      pivot: {x: 0.280702, y: 0.446809}
+      pivot: {x: 0.187500, y: 0.514286}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_3
       rect:
         serializedVersion: 2
-        x: 365
-        y: 133
-        width: 113
-        height: 50
+        x: 279
+        y: 41
+        width: 63
+        height: 33
       alignment: 9
-      pivot: {x: 0.300885, y: 0.500000}
+      pivot: {x: 0.206349, y: 0.484848}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -604,12 +604,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_4
       rect:
         serializedVersion: 2
-        x: 254
-        y: 130
-        width: 110
-        height: 53
+        x: 1
+        y: 4
+        width: 64
+        height: 29
       alignment: 9
-      pivot: {x: 0.309091, y: 0.490566}
+      pivot: {x: 0.250000, y: 0.586207}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -625,12 +625,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_5
       rect:
         serializedVersion: 2
-        x: 178
-        y: 80
-        width: 82
-        height: 47
+        x: 354
+        y: 10
+        width: 56
+        height: 23
       alignment: 9
-      pivot: {x: 0.219512, y: 0.574468}
+      pivot: {x: 0.285714, y: 0.565217}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -646,12 +646,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Thrust_6
       rect:
         serializedVersion: 2
-        x: 189
-        y: 7
-        width: 61
-        height: 30
+        x: 466
+        y: 27
+        width: 40
+        height: 6
       alignment: 9
-      pivot: {x: -0.065574, y: 0.966667}
+      pivot: {x: 0.450000, y: 1.833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_0
       rect:
         serializedVersion: 2
-        x: 261
-        y: 80
-        width: 116
-        height: 47
+        x: 84
+        y: 36
+        width: 73
+        height: 38
       alignment: 9
-      pivot: {x: 0.310345, y: 0.531915}
+      pivot: {x: 0.342466, y: 0.447368}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -688,12 +688,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 184
-        width: 150
-        height: 60
+        x: 336
+        y: 79
+        width: 98
+        height: 40
       alignment: 9
-      pivot: {x: 0.253333, y: 0.500000}
+      pivot: {x: 0.285714, y: 0.450000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_2
       rect:
         serializedVersion: 2
-        x: 112
-        y: 129
-        width: 141
-        height: 54
+        x: 249
+        y: 77
+        width: 86
+        height: 42
       alignment: 9
-      pivot: {x: 0.184397, y: 0.518519}
+      pivot: {x: 0.209302, y: 0.523810}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -730,12 +730,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_3
       rect:
         serializedVersion: 2
-        x: 152
-        y: 184
-        width: 139
-        height: 60
+        x: 240
+        y: 123
+        width: 89
+        height: 45
       alignment: 9
-      pivot: {x: 0.194245, y: 0.500000}
+      pivot: {x: 0.202247, y: 0.488889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_4
       rect:
         serializedVersion: 2
-        x: 292
-        y: 184
-        width: 134
-        height: 60
+        x: 78
+        y: 121
+        width: 86
+        height: 47
       alignment: 9
-      pivot: {x: 0.179104, y: 0.516667}
+      pivot: {x: 0.174419, y: 0.489362}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -773,11 +773,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 128
-        width: 110
-        height: 55
+        y: 75
+        width: 89
+        height: 44
       alignment: 9
-      pivot: {x: 0.027273, y: 0.490909}
+      pivot: {x: 0.168539, y: 0.409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -793,12 +793,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 79
-        width: 61
-        height: 48
+        x: 158
+        y: 38
+        width: 55
+        height: 36
       alignment: 9
-      pivot: {x: -0.311475, y: 0.437500}
+      pivot: {x: -0.363636, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -814,12 +814,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_Finish_7
       rect:
         serializedVersion: 2
-        x: 285
-        y: 36
-        width: 1
-        height: 1
+        x: 418
+        y: 44
+        width: 58
+        height: 30
       alignment: 9
-      pivot: {x: -79.000000, y: 10.000000}
+      pivot: {x: -0.327586, y: 0.433333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -835,12 +835,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_0
       rect:
         serializedVersion: 2
-        x: 290
-        y: 251
-        width: 125
-        height: 61
+        x: 1
+        y: 34
+        width: 82
+        height: 40
       alignment: 9
-      pivot: {x: 0.248000, y: 0.524590}
+      pivot: {x: 0.280488, y: 0.525000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -856,12 +856,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_1
       rect:
         serializedVersion: 2
-        x: 124
-        y: 247
-        width: 165
-        height: 65
+        x: 330
+        y: 123
+        width: 104
+        height: 45
       alignment: 9
-      pivot: {x: 0.224242, y: 0.507692}
+      pivot: {x: 0.240385, y: 0.488889}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -877,12 +877,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_2
       rect:
         serializedVersion: 2
-        x: 154
-        y: 392
-        width: 167
-        height: 80
+        x: 362
+        y: 176
+        width: 103
+        height: 49
       alignment: 9
-      pivot: {x: 0.221557, y: 0.462500}
+      pivot: {x: 0.223301, y: 0.510204}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -898,12 +898,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_3
       rect:
         serializedVersion: 2
-        x: 307
-        y: 476
-        width: 162
-        height: 87
+        x: 274
+        y: 239
+        width: 105
+        height: 56
       alignment: 9
-      pivot: {x: 0.203704, y: 0.448276}
+      pivot: {x: 0.238095, y: 0.553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -919,12 +919,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_4
       rect:
         serializedVersion: 2
-        x: 149
-        y: 474
-        width: 157
-        height: 89
+        x: 380
+        y: 239
+        width: 105
+        height: 56
       alignment: 9
-      pivot: {x: 0.210191, y: 0.516854}
+      pivot: {x: 0.238095, y: 0.535714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -940,12 +940,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 385
-        width: 152
-        height: 87
+        x: 85
+        y: 170
+        width: 101
+        height: 55
       alignment: 9
-      pivot: {x: 0.203947, y: 0.528736}
+      pivot: {x: 0.217822, y: 0.563636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -962,11 +962,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 473
-        width: 147
-        height: 90
+        y: 169
+        width: 83
+        height: 56
       alignment: 9
-      pivot: {x: 0.190476, y: 0.533333}
+      pivot: {x: 0.036145, y: 0.571429}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -982,12 +982,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_7
       rect:
         serializedVersion: 2
-        x: 352
-        y: 316
-        width: 114
-        height: 68
+        x: 187
+        y: 170
+        width: 36
+        height: 55
       alignment: 9
-      pivot: {x: 0.114035, y: 0.705882}
+      pivot: {x: -0.972222, y: 0.545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1003,12 +1003,12 @@ TextureImporter:
       name: SpearAttack_Base_Demonic_DashThrust_8
       rect:
         serializedVersion: 2
-        x: 280
-        y: 19
-        width: 4
-        height: 18
+        x: 224
+        y: 170
+        width: 36
+        height: 55
       alignment: 9
-      pivot: {x: -20.750000, y: 0.277778}
+      pivot: {x: -1.000000, y: 0.563636}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

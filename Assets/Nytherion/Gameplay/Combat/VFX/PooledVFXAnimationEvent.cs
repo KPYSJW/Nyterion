@@ -101,11 +101,11 @@ namespace Nytherion.GamePlay.Combat
 
         private void OnDisable() => contactTarget = null;
 
-        public void AlignToTravelDirection(Vector2 direction)
+        public void AlignToTravelDirection(Vector2 direction, bool mirrored = false)
         {
             if (!useUprightTravelDirection || direction.sqrMagnitude < 0.000001f) return;
             transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-            if (TryGetComponent<SpriteRenderer>(out var renderer)) renderer.flipY = direction.x < 0f;
+            if (TryGetComponent<SpriteRenderer>(out var renderer)) renderer.flipY = (direction.x < 0f) != mirrored;
         }
 
         private void Awake()

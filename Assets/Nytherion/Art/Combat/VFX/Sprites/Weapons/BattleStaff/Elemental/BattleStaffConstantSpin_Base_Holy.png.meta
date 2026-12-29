@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_0
       rect:
         serializedVersion: 2
-        x: 126
-        y: 2
-        width: 122
-        height: 108
+        x: 1
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.500000, y: 0.435185}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 124
-        height: 109
+        x: 46
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.508065, y: 0.422018}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_2
       rect:
         serializedVersion: 2
-        x: 365
-        y: 115
-        width: 125
-        height: 111
+        x: 91
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.512000, y: 0.423423}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 112
-        width: 112
-        height: 114
+        x: 136
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.446429, y: 0.429825}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 227
-        width: 116
-        height: 117
+        x: 181
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.456897, y: 0.427350}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_5
       rect:
         serializedVersion: 2
-        x: 380
-        y: 349
-        width: 121
-        height: 118
+        x: 226
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.471074, y: 0.440678}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 345
-        width: 126
-        height: 122
+        x: 271
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.476190, y: 0.450820}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Holy_7
       rect:
         serializedVersion: 2
-        x: 120
-        y: 470
-        width: 128
-        height: 125
+        x: 316
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.484375, y: 0.464000}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,342 +260,6 @@ TextureImporter:
       bones: []
       spriteID: e65976908beb72a40800000000000000
       internalID: 14298522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_8
-      rect:
-        serializedVersion: 2
-        x: 118
-        y: 227
-        width: 130
-        height: 117
-      alignment: 9
-      pivot: {x: 0.492308, y: 0.512821}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8aff57d556a56cba0800000000000000
-      internalID: 47897822
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_9
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 346
-        width: 131
-        height: 121
-      alignment: 9
-      pivot: {x: 0.488550, y: 0.512397}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1722c238c92738800800000000000000
-      internalID: 98861564
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_10
-      rect:
-        serializedVersion: 2
-        x: 249
-        y: 470
-        width: 110
-        height: 125
-      alignment: 9
-      pivot: {x: 0.518182, y: 0.504000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3bb2fca5f16dfad0800000000000000
-      internalID: 155521751
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_11
-      rect:
-        serializedVersion: 2
-        x: 237
-        y: 600
-        width: 113
-        height: 127
-      alignment: 9
-      pivot: {x: 0.530973, y: 0.496063}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 099aa119de8630f20800000000000000
-      internalID: 150567291
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_12
-      rect:
-        serializedVersion: 2
-        x: 351
-        y: 600
-        width: 116
-        height: 127
-      alignment: 9
-      pivot: {x: 0.534483, y: 0.488189}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da89e2a936b391f00800000000000000
-      internalID: 5503062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_13
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 596
-        width: 117
-        height: 131
-      alignment: 9
-      pivot: {x: 0.538462, y: 0.488550}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 47eb5e4aa9fe5c900800000000000000
-      internalID: 193434777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_14
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 468
-        width: 118
-        height: 127
-      alignment: 9
-      pivot: {x: 0.542373, y: 0.519685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52a9759d1aff64e60800000000000000
-      internalID: 199337652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_15
-      rect:
-        serializedVersion: 2
-        x: 119
-        y: 596
-        width: 117
-        height: 131
-      alignment: 9
-      pivot: {x: 0.538462, y: 0.519084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66bf9d940d66fb870800000000000000
-      internalID: 227216397
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_16
-      rect:
-        serializedVersion: 2
-        x: 260
-        y: 346
-        width: 119
-        height: 121
-      alignment: 9
-      pivot: {x: 0.546218, y: 0.561983}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b3bb916091dd59d0800000000000000
-      internalID: 70385208
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_17
-      rect:
-        serializedVersion: 2
-        x: 360
-        y: 471
-        width: 122
-        height: 124
-      alignment: 9
-      pivot: {x: 0.549180, y: 0.556452}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aed9316e66d090bf0800000000000000
-      internalID: 57749776
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_18
-      rect:
-        serializedVersion: 2
-        x: 241
-        y: 114
-        width: 123
-        height: 112
-      alignment: 9
-      pivot: {x: 0.552846, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de9236b521f6ea540800000000000000
-      internalID: 220600321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_19
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 111
-        width: 126
-        height: 115
-      alignment: 9
-      pivot: {x: 0.547619, y: 0.495652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dcafc946dbcdb9c90800000000000000
-      internalID: 264131355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_20
-      rect:
-        serializedVersion: 2
-        x: 249
-        y: 227
-        width: 129
-        height: 117
-      alignment: 9
-      pivot: {x: 0.542636, y: 0.495726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b788e77b0d42fde50800000000000000
-      internalID: 148518601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_21
-      rect:
-        serializedVersion: 2
-        x: 379
-        y: 227
-        width: 130
-        height: 117
-      alignment: 9
-      pivot: {x: 0.538462, y: 0.495726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 182c0482dd0f39090800000000000000
-      internalID: 87883804
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_22
-      rect:
-        serializedVersion: 2
-        x: 249
-        y: 4
-        width: 121
-        height: 106
-      alignment: 9
-      pivot: {x: 0.495868, y: 0.443396}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d260696ff6bcccb80800000000000000
-      internalID: 22962822
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Holy_23
-      rect:
-        serializedVersion: 2
-        x: 371
-        y: 5
-        width: 121
-        height: 105
-      alignment: 9
-      pivot: {x: 0.495868, y: 0.447619}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4cc041bbcb3555a20800000000000000
-      internalID: 238102229
       vertices: []
       indices: 
       edges: []
@@ -619,22 +283,6 @@ TextureImporter:
       BattleStaffConstantSpin_Base_Holy_5: 186380086
       BattleStaffConstantSpin_Base_Holy_6: 26003675
       BattleStaffConstantSpin_Base_Holy_7: 14298522
-      BattleStaffConstantSpin_Base_Holy_8: 47897822
-      BattleStaffConstantSpin_Base_Holy_9: 98861564
-      BattleStaffConstantSpin_Base_Holy_10: 155521751
-      BattleStaffConstantSpin_Base_Holy_11: 150567291
-      BattleStaffConstantSpin_Base_Holy_12: 5503062
-      BattleStaffConstantSpin_Base_Holy_13: 193434777
-      BattleStaffConstantSpin_Base_Holy_14: 199337652
-      BattleStaffConstantSpin_Base_Holy_15: 227216397
-      BattleStaffConstantSpin_Base_Holy_16: 70385208
-      BattleStaffConstantSpin_Base_Holy_17: 57749776
-      BattleStaffConstantSpin_Base_Holy_18: 220600321
-      BattleStaffConstantSpin_Base_Holy_19: 264131355
-      BattleStaffConstantSpin_Base_Holy_20: 148518601
-      BattleStaffConstantSpin_Base_Holy_21: 87883804
-      BattleStaffConstantSpin_Base_Holy_22: 22962822
-      BattleStaffConstantSpin_Base_Holy_23: 238102229
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

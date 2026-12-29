@@ -17,6 +17,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Min(0.1f)] public float invulnerabilitySeconds = 2f;
         [Min(1f)] public float cooldownSeconds = 60f;
 
+        [NonSerialized] private PlayerManager cooldownOwner;
         [NonSerialized] private PlayerHealth health;
         [NonSerialized] private float effectiveReviveRatio;
         [NonSerialized] private float lastReviveTime = -Mathf.Infinity;
@@ -26,9 +27,14 @@ namespace Nytherion.Gameplay.Relics.Modules
             RemoveEffect(playerManager, level);
             if (playerManager == null) return;
 
+            if (cooldownOwner != playerManager)
+            {
+                cooldownOwner = playerManager;
+                lastReviveTime = -Mathf.Infinity;
+            }
+
             health = playerManager.playerHealth != null ? playerManager.playerHealth : playerManager.GetComponent<PlayerHealth>();
             effectiveReviveRatio = Mathf.Min(1f, reviveHealthRatio + reviveHealthRatioPerLevel * Mathf.Max(0, level - 1));
-            lastReviveTime = -Mathf.Infinity;
 
             if (health != null)
             {
@@ -43,7 +49,6 @@ namespace Nytherion.Gameplay.Relics.Modules
                 health.UnregisterDeathPreventer(TryPreventDeath);
             }
             health = null;
-            lastReviveTime = -Mathf.Infinity;
         }
 
         private bool TryPreventDeath()

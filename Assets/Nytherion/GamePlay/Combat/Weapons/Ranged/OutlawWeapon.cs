@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using Nytherion.Core.Enums;
 using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.GamePlay.Characters.Player;
+using Nytherion.Gameplay.Relics.Modules;
 using Nytherion.UI.HUD;
 using UnityEngine;
 
@@ -40,13 +42,43 @@ namespace Nytherion.GamePlay.Combat
         private Rarity appliedHudRarity;
         private bool hasAppliedHudTier;
 
+        private readonly List<EquipmentTrait> elementCandidates = new List<EquipmentTrait>(8);
+        private EquipmentTrait[] chamberElements = Array.Empty<EquipmentTrait>();
+        private EquipmentTrait lastAssignedElement = EquipmentTrait.None;
+        private EquipmentTrait currentShotElement = EquipmentTrait.None;
+        private bool hasFiredSinceInitialize;
+        private bool needsInitialElementRefresh;
+        private OutlawRelicRuntime cachedRelicRuntime;
+        private bool currentShotGuaranteedCrit;
+
         public override bool UseHandPivotAim => true;
         public override Vector2 HandPivotOffset => outlawData != null ? outlawData.handPivotOffset : DefaultHandPivotOffset;
         public override float HandPivotFacingHysteresis => outlawData != null ? outlawData.handPivotFacingHysteresis : 0.08f;
         public override float HandPivotDeadZoneRadius => outlawData != null ? outlawData.handPivotDeadZoneRadius : 0.15f;
 
-        public int MagazineSize => outlawData != null ? Mathf.Max(1, outlawData.magazineSize) : 6;
-        public float ReloadDuration => outlawData != null ? Mathf.Max(0.05f, outlawData.reloadDuration) : 1.1f;
+        public int MagazineSize
+        {
+            get
+            {
+                int baseSize = outlawData != null ? Mathf.Max(1, outlawData.magazineSize) : 6;
+                if (IsCloneWeapon) return baseSize;
+                OutlawRelicRuntime runtime = ResolveRelicRuntime();
+                int bonus = runtime != null ? runtime.BonusMagazineSize : 0;
+                return Mathf.Max(1, baseSize + bonus);
+            }
+        }
+
+        public float ReloadDuration
+        {
+            get
+            {
+                float baseDuration = outlawData != null ? Mathf.Max(0.05f, outlawData.reloadDuration) : 1.1f;
+                if (IsCloneWeapon) return baseDuration;
+                OutlawRelicRuntime runtime = ResolveRelicRuntime();
+                float multiplier = runtime != null ? runtime.ReloadDurationMultiplier : 1f;
+                return Mathf.Max(0.05f, baseDuration * multiplier);
+            }
+        }
         public float IdleReloadDelay => outlawData != null ? Mathf.Max(0f, outlawData.idleReloadDelay) : 1.5f;
         public float EmptyReloadDelay => outlawData != null ? Mathf.Max(0f, outlawData.emptyReloadDelay) : 0.2f;
 
@@ -57,6 +89,15 @@ namespace Nytherion.GamePlay.Combat
         public bool HasAmmoHudInstance => ammoHudInstance != null;
         public OutlawReloadBar ReloadBarInstance => reloadBarInstance;
         public OutlawAmmoHUD AmmoHudInstance => ammoHudInstance;
+        public EquipmentTrait CurrentShotElement => currentShotElement;
+
+        /// <summary>아래에서부터 센 탄 번호(0이 맨 아래, currentAmmo - 1이 다음 발사 탄)의 속성을 반환합니다.</summary>
+        public EquipmentTrait GetChamberElement(int bulletIndex)
+        {
+            return bulletIndex >= 0 && bulletIndex < chamberElements.Length
+                ? chamberElements[bulletIndex]
+                : EquipmentTrait.None;
+        }
 
         protected override void Awake()
         {
@@ -113,7 +154,14 @@ namespace Nytherion.GamePlay.Combat
             reloadState = OutlawReloadState.Ready;
             stateTimer = 0f;
             idleTimer = 0f;
-            currentAmmo = MagazineSize;
+            int magazineSize = MagazineSize;
+            currentAmmo = magazineSize;
+            lastAssignedElement = EquipmentTrait.None;
+            currentShotElement = EquipmentTrait.None;
+            currentShotGuaranteedCrit = false;
+            hasFiredSinceInitialize = false;
+            needsInitialElementRefresh = !IsCloneWeapon;
+            AssignChamberElements(0, magazineSize);
             initialized = true;
 
             RestoreBaseWeaponSprite();
@@ -123,6 +171,8 @@ namespace Nytherion.GamePlay.Combat
                 CleanupUIInstances();
                 return;
             }
+
+            ResolveRelicRuntime()?.NotifyReloadStateChanged(this, reloadState);
 
             EnsureUIInstances();
             if (reloadBarInstance != null)
@@ -135,7 +185,8 @@ namespace Nytherion.GamePlay.Combat
             {
                 ApplyAmmoHudTierSprites();
                 ammoHudInstance.SetVisible(isActiveAndEnabled);
-                ammoHudInstance.SyncAmmo(currentAmmo, MagazineSize, true);
+                ammoHudInstance.SyncAmmo(currentAmmo, magazineSize, true);
+                ApplyAmmoHudSlotSprites(magazineSize);
             }
         }
 
@@ -178,6 +229,8 @@ namespace Nytherion.GamePlay.Combat
             if (IsCloneWeapon)
             {
                 if (!base.CanAttack()) return;
+                CollectElementCandidates();
+                currentShotElement = NextCycledElement();
                 FireProjectiles(direction, 1, aimPoint: targetPosition);
                 lastAttackTime = Time.time;
                 return;
@@ -198,11 +251,33 @@ namespace Nytherion.GamePlay.Combat
             if (currentAmmo <= 0) return;
 
             int magazineSize = MagazineSize;
+            EnsureChamberCapacity(magazineSize);
+            bool isFirstShot = currentAmmo == magazineSize;
+            bool isLastShot = currentAmmo == 1;
+            OutlawRelicRuntime relicRuntime = ResolveRelicRuntime();
+            float shotDamageMultiplier = relicRuntime != null
+                ? relicRuntime.EvaluateShotDamageMultiplier(isFirstShot, isLastShot)
+                : 1f;
+            bool shotGuaranteedCrit = relicRuntime != null && relicRuntime.ShouldGuaranteeCrit(isLastShot);
+
+            int bulletIndex = currentAmmo - 1;
+            currentShotElement = GetChamberElement(bulletIndex);
+
             int spentSlotIndex = Mathf.Clamp(magazineSize - currentAmmo, 0, magazineSize - 1);
             currentAmmo = Mathf.Max(0, currentAmmo - 1);
+            hasFiredSinceInitialize = true;
+            needsInitialElementRefresh = false;
             idleTimer = 0f;
 
-            FireProjectiles(direction, 1, aimPoint: targetPosition);
+            currentShotGuaranteedCrit = shotGuaranteedCrit;
+            try
+            {
+                FireProjectiles(direction, 1, projectileDamageMultiplier: shotDamageMultiplier, aimPoint: targetPosition);
+            }
+            finally
+            {
+                currentShotGuaranteedCrit = false;
+            }
             lastAttackTime = Time.time;
 
             ammoHudInstance?.OnAmmoSpent(spentSlotIndex, currentAmmo, magazineSize);
@@ -215,7 +290,7 @@ namespace Nytherion.GamePlay.Combat
                 }
                 else
                 {
-                    reloadState = OutlawReloadState.PendingEmpty;
+                    SetReloadState(OutlawReloadState.PendingEmpty);
                     stateTimer = 0f;
                 }
             }
@@ -230,20 +305,41 @@ namespace Nytherion.GamePlay.Combat
             if (IsCloneWeapon || !initialized) return;
 
             int magazineSize = MagazineSize;
+            EnsureChamberCapacity(magazineSize);
             if (currentAmmo > magazineSize)
             {
                 currentAmmo = magazineSize;
+            }
+
+            if (needsInitialElementRefresh)
+            {
+                needsInitialElementRefresh = false;
+                if (!hasFiredSinceInitialize && reloadState == OutlawReloadState.Ready && currentAmmo > 0)
+                {
+                    lastAssignedElement = EquipmentTrait.None;
+                    AssignChamberElements(0, currentAmmo);
+                    if (ammoHudInstance != null)
+                    {
+                        if (ammoHudInstance.SlotCount != magazineSize)
+                        {
+                            ammoHudInstance.SyncAmmo(currentAmmo, magazineSize, false);
+                        }
+                        ApplyAmmoHudSlotSprites(magazineSize);
+                    }
+                }
             }
 
             if (outlawData != null && ammoHudInstance != null &&
                 (!hasAppliedHudTier || appliedHudRarity != outlawData.rarity))
             {
                 ApplyAmmoHudTierSprites();
+                ApplyAmmoHudSlotSprites(magazineSize);
             }
 
             if (ammoHudInstance != null && ammoHudInstance.SlotCount != magazineSize)
             {
                 ammoHudInstance.SyncAmmo(currentAmmo, magazineSize, false);
+                ApplyAmmoHudSlotSprites(magazineSize);
             }
 
             TickReload(Time.deltaTime);
@@ -309,7 +405,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void StartReload(bool isEmptyReload)
         {
-            reloadState = isEmptyReload ? OutlawReloadState.ReloadingEmpty : OutlawReloadState.ReloadingIdle;
+            SetReloadState(isEmptyReload ? OutlawReloadState.ReloadingEmpty : OutlawReloadState.ReloadingIdle);
             stateTimer = 0f;
             idleTimer = 0f;
             ApplyReloadVisuals(0f);
@@ -332,7 +428,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void CancelIdleReload()
         {
-            reloadState = OutlawReloadState.Ready;
+            SetReloadState(OutlawReloadState.Ready);
             stateTimer = 0f;
             idleTimer = 0f;
             RestoreBaseWeaponSprite();
@@ -344,14 +440,313 @@ namespace Nytherion.GamePlay.Combat
         {
             int previousAmmo = currentAmmo;
             int magazineSize = MagazineSize;
+            int loadedCount = Mathf.Max(0, magazineSize - previousAmmo);
+            AssignChamberElements(previousAmmo, magazineSize);
             currentAmmo = magazineSize;
-            reloadState = OutlawReloadState.Ready;
+            SetReloadState(OutlawReloadState.Ready);
             stateTimer = 0f;
             idleTimer = 0f;
 
             RestoreBaseWeaponSprite();
             reloadBarInstance?.PlayCompleteFlash();
-            ammoHudInstance?.OnReloadCompleted(previousAmmo, currentAmmo, magazineSize);
+            if (ammoHudInstance != null)
+            {
+                if (ammoHudInstance.SlotCount != magazineSize)
+                {
+                    ammoHudInstance.SyncAmmo(previousAmmo, magazineSize, false);
+                }
+                ApplyAmmoHudSlotSprites(magazineSize);
+                ammoHudInstance.OnReloadCompleted(previousAmmo, currentAmmo, magazineSize);
+            }
+
+            if (!IsCloneWeapon && loadedCount > 0)
+            {
+                ResolveRelicRuntime()?.NotifyReloadCompleted(this, loadedCount, magazineSize);
+            }
+        }
+
+        public void BindRelicRuntime(OutlawRelicRuntime runtime)
+        {
+            if (IsCloneWeapon) return;
+            cachedRelicRuntime = runtime;
+        }
+
+        /// <summary>
+        /// 총집(Holster) 등 대시 장전 효과로 탄창 크기까지만 탄약을 즉시 채웁니다.
+        /// 재장전 완료 이벤트는 발생시키지 않습니다.
+        /// </summary>
+        public int TryLoadAmmoFromDash(int amount)
+        {
+            if (IsCloneWeapon || !initialized || amount <= 0) return 0;
+
+            int magazineSize = MagazineSize;
+            EnsureChamberCapacity(magazineSize);
+            if (currentAmmo >= magazineSize) return 0;
+
+            int previousAmmo = currentAmmo;
+            int nextAmmo = Mathf.Min(magazineSize, previousAmmo + amount);
+            int loadedCount = nextAmmo - previousAmmo;
+            if (loadedCount <= 0) return 0;
+
+            AssignChamberElements(previousAmmo, nextAmmo);
+            currentAmmo = nextAmmo;
+            idleTimer = 0f;
+
+            if (ammoHudInstance != null)
+            {
+                if (ammoHudInstance.SlotCount != magazineSize)
+                {
+                    ammoHudInstance.SyncAmmo(previousAmmo, magazineSize, false);
+                }
+                ApplyAmmoHudSlotSprites(magazineSize);
+                ammoHudInstance.OnReloadCompleted(previousAmmo, currentAmmo, magazineSize);
+            }
+
+            if (currentAmmo >= magazineSize)
+            {
+                SetReloadState(OutlawReloadState.Ready);
+                stateTimer = 0f;
+                idleTimer = 0f;
+                RestoreBaseWeaponSprite();
+                reloadBarInstance?.HideImmediate();
+            }
+            else if (reloadState == OutlawReloadState.PendingEmpty)
+            {
+                SetReloadState(OutlawReloadState.ReloadingIdle);
+                stateTimer = 0f;
+                ApplyReloadVisuals(0f);
+            }
+            else if (reloadState == OutlawReloadState.ReloadingEmpty)
+            {
+                SetReloadState(OutlawReloadState.ReloadingIdle);
+                ApplyReloadVisuals(Mathf.Clamp01(stateTimer / ReloadDuration));
+            }
+
+            return loadedCount;
+        }
+
+        /// <summary>
+        /// 탄띠·세트 효과 변동 시 탄창 크기와 HUD를 즉시 동기화합니다.
+        /// 늘어날 때는 빈 칸만 추가하고, 줄어들 때는 초과 탄만 잘라냅니다.
+        /// </summary>
+        public void OnRelicRuntimeChanged()
+        {
+            if (IsCloneWeapon || !initialized) return;
+
+            int magazineSize = MagazineSize;
+            EnsureChamberCapacity(magazineSize);
+            if (currentAmmo > magazineSize)
+            {
+                currentAmmo = magazineSize;
+            }
+
+            if (ammoHudInstance != null)
+            {
+                ammoHudInstance.SyncAmmo(currentAmmo, magazineSize, false);
+                ApplyAmmoHudSlotSprites(magazineSize);
+            }
+
+            if (reloadState == OutlawReloadState.ReloadingEmpty || reloadState == OutlawReloadState.ReloadingIdle)
+            {
+                if (currentAmmo >= magazineSize)
+                {
+                    SetReloadState(OutlawReloadState.Ready);
+                    stateTimer = 0f;
+                    idleTimer = 0f;
+                    RestoreBaseWeaponSprite();
+                    reloadBarInstance?.HideImmediate();
+                }
+                else
+                {
+                    ApplyReloadVisuals(Mathf.Clamp01(stateTimer / ReloadDuration));
+                }
+            }
+
+            ResolveRelicRuntime()?.NotifyReloadStateChanged(this, reloadState);
+        }
+
+        private void SetReloadState(OutlawReloadState nextState)
+        {
+            if (reloadState == nextState) return;
+            reloadState = nextState;
+            if (!IsCloneWeapon)
+            {
+                ResolveRelicRuntime()?.NotifyReloadStateChanged(this, reloadState);
+            }
+        }
+
+        private OutlawRelicRuntime ResolveRelicRuntime()
+        {
+            if (IsCloneWeapon) return null;
+            if (cachedRelicRuntime != null &&
+                (playerManager == null || cachedRelicRuntime.gameObject == playerManager.gameObject))
+            {
+                return cachedRelicRuntime;
+            }
+
+            cachedRelicRuntime = playerManager != null ? playerManager.GetComponent<OutlawRelicRuntime>() : null;
+            return cachedRelicRuntime;
+        }
+
+        protected override void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent)
+        {
+            if (!IsCloneWeapon && currentShotGuaranteedCrit && projectile != null &&
+                projectile.TryGetComponent(out CollisionObject collisionObj))
+            {
+                collisionObj.guaranteedCritical = true;
+            }
+        }
+
+        protected override GameObject GetFireEffectPrefab()
+        {
+            if (TryGetCurrentShotElementVisual(out OutlawElementTierVisual elementVisual) &&
+                elementVisual.fireEffectPrefab != null)
+            {
+                return elementVisual.fireEffectPrefab;
+            }
+
+            return base.GetFireEffectPrefab();
+        }
+
+        public override void ApplyProjectileVisual(GameObject projectile, bool useChargedProjectile = false)
+        {
+            if (projectile == null || weaponData == null) return;
+
+            if (TryGetCurrentShotElementVisual(out OutlawElementTierVisual elementVisual))
+            {
+                RuntimeAnimatorController controller = elementVisual.projectileAnimator != null
+                    ? elementVisual.projectileAnimator
+                    : weaponData.GetRarityProjectileAnimator(useChargedProjectile);
+                GameObject hitEffect = elementVisual.hitEffectPrefab != null
+                    ? elementVisual.hitEffectPrefab
+                    : weaponData.GetRarityProjectileHitEffect();
+
+                if (projectile.TryGetComponent(out ProjectileRarityVisual visual))
+                {
+                    if (controller != null) visual.SetOverride(controller);
+                    if (hitEffect != null) visual.SetHitEffectOverride(hitEffect);
+                }
+                return;
+            }
+
+            base.ApplyProjectileVisual(projectile, useChargedProjectile);
+        }
+
+        private bool TryGetCurrentShotElementVisual(out OutlawElementTierVisual visual)
+        {
+            if (outlawData != null &&
+                currentShotElement != EquipmentTrait.None &&
+                outlawData.elementVisuals != null &&
+                outlawData.elementVisuals.TryGet(currentShotElement, outlawData.rarity, out visual))
+            {
+                return true;
+            }
+
+            visual = default;
+            return false;
+        }
+
+        private void EnsureChamberCapacity(int magazineSize)
+        {
+            int required = Mathf.Max(1, magazineSize);
+            if (chamberElements.Length >= required) return;
+
+            int oldLength = chamberElements.Length;
+            Array.Resize(ref chamberElements, required);
+            for (int i = oldLength; i < required; i++)
+            {
+                chamberElements[i] = EquipmentTrait.None;
+            }
+        }
+
+        private void AssignChamberElements(int previousAmmo, int targetAmmo)
+        {
+            int clampedTarget = Mathf.Max(0, targetAmmo);
+            int clampedPrevious = Mathf.Clamp(previousAmmo, 0, clampedTarget);
+            if (clampedTarget <= clampedPrevious) return;
+
+            EnsureChamberCapacity(clampedTarget);
+            CollectElementCandidates();
+
+            for (int bulletIndex = clampedTarget - 1; bulletIndex >= clampedPrevious; bulletIndex--)
+            {
+                chamberElements[bulletIndex] = NextCycledElement();
+            }
+        }
+
+        private void CollectElementCandidates()
+        {
+            elementCandidates.Clear();
+            if (outlawData == null || outlawData.elementVisuals == null) return;
+
+            List<EquipmentTrait> traits = GetTraits();
+            if (traits != null)
+            {
+                for (int i = 0; i < traits.Count; i++)
+                {
+                    AddElementCandidate(traits[i]);
+                }
+            }
+
+            if (playerManager != null &&
+                playerManager.TryGetComponent(out FrostSetBonusRuntime frostSet) &&
+                frostSet.AppliesChill)
+            {
+                AddElementCandidate(EquipmentTrait.Ice);
+            }
+        }
+
+        private void AddElementCandidate(EquipmentTrait trait)
+        {
+            if (outlawData.elementVisuals.HasElement(trait) && !elementCandidates.Contains(trait))
+            {
+                elementCandidates.Add(trait);
+            }
+        }
+
+        private EquipmentTrait NextCycledElement()
+        {
+            if (elementCandidates.Count == 0)
+            {
+                lastAssignedElement = EquipmentTrait.None;
+                return EquipmentTrait.None;
+            }
+
+            int lastIndex = elementCandidates.IndexOf(lastAssignedElement);
+            int nextIndex = lastIndex >= 0 ? (lastIndex + 1) % elementCandidates.Count : 0;
+            EquipmentTrait chosen = elementCandidates[nextIndex];
+            lastAssignedElement = chosen;
+            return chosen;
+        }
+
+        private void ApplyAmmoHudSlotSprites(int magazineSize)
+        {
+            if (ammoHudInstance == null) return;
+
+            int slotCount = Mathf.Min(magazineSize, ammoHudInstance.SlotCount);
+            OutlawElementVisualData visuals = outlawData != null ? outlawData.elementVisuals : null;
+            Rarity rarity = outlawData != null ? outlawData.rarity : Rarity.Common;
+
+            for (int slotIndex = 0; slotIndex < slotCount; slotIndex++)
+            {
+                int bulletIndex = magazineSize - 1 - slotIndex;
+                EquipmentTrait element = GetChamberElement(bulletIndex);
+                if (visuals != null &&
+                    element != EquipmentTrait.None &&
+                    visuals.TryGet(element, rarity, out OutlawElementTierVisual tierVisual))
+                {
+                    ammoHudInstance.SetSlotSprites(
+                        slotIndex,
+                        tierVisual.ammoFullSprite,
+                        tierVisual.ammoSpendFrames,
+                        tierVisual.ammoLoadFrames,
+                        tierVisual.ammoShineFrames);
+                }
+                else
+                {
+                    ammoHudInstance.SetSlotSprites(slotIndex, null, null, null, null);
+                }
+            }
         }
 
         private void RestoreBaseWeaponSprite()
@@ -447,27 +842,38 @@ namespace Nytherion.GamePlay.Combat
 
             if (currentAmmo <= 0)
             {
-                reloadState = OutlawReloadState.PendingEmpty;
+                SetReloadState(OutlawReloadState.PendingEmpty);
                 stateTimer = 0f;
+            }
+            else
+            {
+                ResolveRelicRuntime()?.NotifyReloadStateChanged(this, reloadState);
             }
 
             if (ammoHudInstance != null)
             {
+                int magazineSize = MagazineSize;
                 ApplyAmmoHudTierSprites();
                 ammoHudInstance.SetVisible(true);
-                ammoHudInstance.SyncAmmo(currentAmmo, MagazineSize, true);
+                ammoHudInstance.SyncAmmo(currentAmmo, magazineSize, true);
+                ApplyAmmoHudSlotSprites(magazineSize);
             }
         }
 
         private void OnDisable()
         {
             CancelPendingProjectileSpawns();
-            reloadState = OutlawReloadState.Ready;
+            currentShotGuaranteedCrit = false;
+            SetReloadState(OutlawReloadState.Ready);
             stateTimer = 0f;
             idleTimer = 0f;
             RestoreBaseWeaponSprite();
             reloadBarInstance?.HideImmediate();
             ammoHudInstance?.SetVisible(false);
+            if (!IsCloneWeapon)
+            {
+                ResolveRelicRuntime()?.NotifyOutlawWeaponDisabled(this);
+            }
         }
 
         private void OnDestroy()

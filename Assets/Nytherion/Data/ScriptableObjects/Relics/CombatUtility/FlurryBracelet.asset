@@ -13,19 +13,41 @@ MonoBehaviour:
   m_Name: FlurryBracelet
   m_EditorClassIdentifier: 
   relicName: FlurryBracelet
-  koreanName: "쌍검 팔찌"
+  koreanName: "\uC30D\uAC80 \uD314\uCC0C"
   englishName: Twin Dagger Bracelet
-  description_KR: "[쌍검 전용]\n• 공격을 누르고 있거나 연타하면 양손으로 연속 찌르기\n• 찌르기마다 공격력의 60% 피해 (레벨당 +6.7%)\n• 콤보 대신 사용하며, 차징 공격은 사용 불가\n• 대시 공격은 그대로 사용 가능"
-  description_EN: "[Twin Daggers Only]\n• Hold or rapidly press attack to stab nonstop with both hands\n• 60% attack damage per stab (+6.7% / Lv)\n• Replaces the combo; charged attacks are disabled\n• Dash attack is unchanged"
+  description_KR: "[\uC30D\uAC80 \uC804\uC6A9]\n\u2022 \uACF5\uACA9\uC744 \uB204\uB974\uACE0
+    \uC788\uAC70\uB098 \uC5F0\uD0C0\uD558\uBA74 \uC591\uC190\uC73C\uB85C \uC5F0\uC18D
+    \uCC0C\uB974\uAE30\n\u2022 \uCC0C\uB974\uAE30\uB9C8\uB2E4 \uACF5\uACA9\uB825\uC758
+    60% \uD53C\uD574 (\uB808\uBCA8\uB2F9 +6.7%)\n\u2022 \uCF64\uBCF4 \uB300\uC2E0
+    \uC0AC\uC6A9\uD558\uBA70, \uCC28\uC9D5 \uACF5\uACA9\uC740 \uC0AC\uC6A9 \uBD88\uAC00\n\u2022
+    \uB300\uC2DC \uACF5\uACA9\uC740 \uADF8\uB300\uB85C \uC0AC\uC6A9 \uAC00\uB2A5"
+  description_EN: "[Twin Daggers Only]\n\u2022 Hold or rapidly press attack to stab
+    nonstop with both hands\n\u2022 60% attack damage per stab (+6.7% / Lv)\n\u2022
+    Replaces the combo; charged attacks are disabled\n\u2022 Dash attack is unchanged"
   Image: {fileID: 21300000, guid: 288240d1a41753a7adaaa5c670205818, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -42,9 +64,8 @@ MonoBehaviour:
   - offset: {x: -1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 0
-  synergySeriesId: 
-  synergySetBonusData: {fileID: 0}
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
   unlockMilestoneID: 
   references:
     version: 2

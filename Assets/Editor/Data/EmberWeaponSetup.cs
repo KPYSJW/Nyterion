@@ -90,6 +90,7 @@ namespace Nytherion.Editor
                 root.transform.localScale = Vector3.one * 0.65f;
                 root.AddComponent<SpriteRenderer>().sprite = bullets[0];
                 root.AddComponent<Animator>().runtimeAnimatorController = bulletController;
+                root.AddComponent<ProjectileRarityVisual>();
                 Rigidbody2D body = root.AddComponent<Rigidbody2D>();
                 body.gravityScale = 0f;
                 body.freezeRotation = true;
@@ -190,6 +191,7 @@ namespace Nytherion.Editor
             if (bullets.Length != 8 || hits.Length != 8 || flashes.Length != 8 ||
                 data.weaponPrefab == null || data.projectilePrefab == null || data.fireEffectPrefab == null)
                 throw new InvalidOperationException("불씨 프레임 또는 프리팹 연결 검증 실패");
+            RangedProjectileTierSetup.ReapplyIfTierAssetsExist("Ember");
             File.WriteAllText(Output + "/setup.txt", "PASS 불씨 생성 및 아이템/희귀 뽑기 등록\n" +
                 "일반 1발 / 충전량에 따라 최대 5발, 45도 산탄 / 유물 없이 차징\n" +
                 "총알·타격·머즐 각각 8프레임 / 탄두 충돌체·비관통·풀 반환 연결\n");

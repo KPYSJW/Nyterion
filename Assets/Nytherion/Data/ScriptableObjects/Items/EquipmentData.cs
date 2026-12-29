@@ -10,7 +10,8 @@ namespace Nytherion.Data.ScriptableObjects.Items
     {
         [Header("Equipment Settings")]
         public EquipmentType equipmentType;
-        public Rarity rarity { get; private set; } = Rarity.Common;
+        [SerializeField, HideInInspector] private Rarity _rarity = Rarity.Common;
+        public Rarity rarity { get => _rarity; private set => _rarity = value; }
 
         [Header("Synergy & Traits")]
         [Tooltip("이 장비가 가지고 있는 특성(태그)들. 시너지 및 조건 발동에 사용됩니다.")]

@@ -17,6 +17,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Range(0f, 0.2f)] public float healMaxHealthRatioPerLevel = 0.04f;
         [Min(1f)] public float cooldownSeconds = 25f;
 
+        [NonSerialized] private PlayerManager cooldownOwner;
         [NonSerialized] private PlayerHealth health;
         [NonSerialized] private float effectiveHealRatio;
         [NonSerialized] private float lastTriggerTime = -Mathf.Infinity;
@@ -26,9 +27,14 @@ namespace Nytherion.Gameplay.Relics.Modules
             RemoveEffect(playerManager, level);
             if (playerManager == null) return;
 
+            if (cooldownOwner != playerManager)
+            {
+                cooldownOwner = playerManager;
+                lastTriggerTime = -Mathf.Infinity;
+            }
+
             health = playerManager.playerHealth != null ? playerManager.playerHealth : playerManager.GetComponent<PlayerHealth>();
             effectiveHealRatio = Mathf.Min(1f, healMaxHealthRatio + healMaxHealthRatioPerLevel * Mathf.Max(0, level - 1));
-            lastTriggerTime = -Mathf.Infinity;
 
             if (health != null)
             {
@@ -43,7 +49,6 @@ namespace Nytherion.Gameplay.Relics.Modules
                 health.DamageTaken -= HandleDamageTaken;
             }
             health = null;
-            lastTriggerTime = -Mathf.Infinity;
         }
 
         private void HandleDamageTaken(float damage)

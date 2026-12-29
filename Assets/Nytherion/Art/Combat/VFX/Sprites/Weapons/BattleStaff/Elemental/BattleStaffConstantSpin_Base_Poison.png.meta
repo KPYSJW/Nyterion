@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,12 +100,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_0
       rect:
         serializedVersion: 2
-        x: 252
-        y: 111
-        width: 123
-        height: 108
+        x: 1
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.504065, y: 0.435185}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_1
       rect:
         serializedVersion: 2
-        x: 127
-        y: 110
-        width: 124
-        height: 109
+        x: 46
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.516129, y: 0.422018}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 108
-        width: 125
-        height: 111
+        x: 91
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.512000, y: 0.414414}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_3
       rect:
         serializedVersion: 2
-        x: 252
-        y: 223
-        width: 112
-        height: 114
+        x: 136
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.446429, y: 0.421053}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_4
       rect:
         serializedVersion: 2
-        x: 133
-        y: 222
-        width: 118
-        height: 115
+        x: 181
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.457627, y: 0.426087}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_5
       rect:
         serializedVersion: 2
-        x: 380
-        y: 460
-        width: 123
-        height: 120
+        x: 226
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.471545, y: 0.450000}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_6
       rect:
         serializedVersion: 2
-        x: 1
-        y: 457
-        width: 126
-        height: 123
+        x: 271
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.484127, y: 0.455285}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: BattleStaffConstantSpin_Base_Poison_7
       rect:
         serializedVersion: 2
-        x: 1
-        y: 581
-        width: 129
-        height: 126
+        x: 316
+        y: 3
+        width: 44
+        height: 44
       alignment: 9
-      pivot: {x: 0.488372, y: 0.468254}
+      pivot: {x: 0.500000, y: 0.500000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,342 +260,6 @@ TextureImporter:
       bones: []
       spriteID: f88784c675368adc0800000000000000
       internalID: 195465280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_8
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 338
-        width: 131
-        height: 118
-      alignment: 9
-      pivot: {x: 0.496183, y: 0.516949}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44fa18517b9c5ee30800000000000000
-      internalID: 3996721
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_9
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 458
-        width: 131
-        height: 122
-      alignment: 9
-      pivot: {x: 0.488550, y: 0.516393}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a5dc9c5a5b122580800000000000000
-      internalID: 210546782
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_10
-      rect:
-        serializedVersion: 2
-        x: 354
-        y: 712
-        width: 110
-        height: 127
-      alignment: 9
-      pivot: {x: 0.518182, y: 0.503937}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75f89247c60895470800000000000000
-      internalID: 128582959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_11
-      rect:
-        serializedVersion: 2
-        x: 131
-        y: 581
-        width: 114
-        height: 126
-      alignment: 9
-      pivot: {x: 0.526316, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24a73022f3cb1de80800000000000000
-      internalID: 33885580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_12
-      rect:
-        serializedVersion: 2
-        x: 246
-        y: 581
-        width: 116
-        height: 126
-      alignment: 9
-      pivot: {x: 0.525862, y: 0.484127}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df0abe2dea5b64510800000000000000
-      internalID: 35198007
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_13
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 708
-        width: 116
-        height: 131
-      alignment: 9
-      pivot: {x: 0.543103, y: 0.488550}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7abccd0ec1e3b50a0800000000000000
-      internalID: 165456559
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_14
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 711
-        width: 118
-        height: 128
-      alignment: 9
-      pivot: {x: 0.542373, y: 0.515625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf2d732ed3a527b10800000000000000
-      internalID: 223496883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_15
-      rect:
-        serializedVersion: 2
-        x: 118
-        y: 708
-        width: 116
-        height: 131
-      alignment: 9
-      pivot: {x: 0.534483, y: 0.519084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 308269091aaa29d80800000000000000
-      internalID: 31493331
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_16
-      rect:
-        serializedVersion: 2
-        x: 260
-        y: 458
-        width: 119
-        height: 122
-      alignment: 9
-      pivot: {x: 0.546218, y: 0.565574}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72ce64e2b06a5d910800000000000000
-      internalID: 247835141
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_17
-      rect:
-        serializedVersion: 2
-        x: 363
-        y: 582
-        width: 122
-        height: 125
-      alignment: 9
-      pivot: {x: 0.549180, y: 0.560000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a0ade61eea9869bd0800000000000000
-      internalID: 241137279
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_18
-      rect:
-        serializedVersion: 2
-        x: 365
-        y: 223
-        width: 123
-        height: 114
-      alignment: 9
-      pivot: {x: 0.544715, y: 0.500000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a60d155235d1b8200800000000000000
-      internalID: 202261987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_19
-      rect:
-        serializedVersion: 2
-        x: 133
-        y: 339
-        width: 126
-        height: 117
-      alignment: 9
-      pivot: {x: 0.547619, y: 0.495726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 222162ecb9d6086b0800000000000000
-      internalID: 61370700
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_20
-      rect:
-        serializedVersion: 2
-        x: 260
-        y: 339
-        width: 129
-        height: 117
-      alignment: 9
-      pivot: {x: 0.542636, y: 0.504274}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c13d2673a10c9110800000000000000
-      internalID: 56221693
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_21
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 220
-        width: 131
-        height: 117
-      alignment: 9
-      pivot: {x: 0.534351, y: 0.495726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e248fbefdf8ca9eb0800000000000000
-      internalID: 242880811
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_22
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 113
-        width: 120
-        height: 106
-      alignment: 9
-      pivot: {x: 0.500000, y: 0.443396}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9fbf927c263ab5d10800000000000000
-      internalID: 66805982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BattleStaffConstantSpin_Base_Poison_23
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 2
-        width: 121
-        height: 105
-      alignment: 9
-      pivot: {x: 0.495868, y: 0.447619}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6333fd5b592037190800000000000000
-      internalID: 157069830
       vertices: []
       indices: 
       edges: []
@@ -619,22 +283,6 @@ TextureImporter:
       BattleStaffConstantSpin_Base_Poison_5: 222933244
       BattleStaffConstantSpin_Base_Poison_6: 26975185
       BattleStaffConstantSpin_Base_Poison_7: 195465280
-      BattleStaffConstantSpin_Base_Poison_8: 3996721
-      BattleStaffConstantSpin_Base_Poison_9: 210546782
-      BattleStaffConstantSpin_Base_Poison_10: 128582959
-      BattleStaffConstantSpin_Base_Poison_11: 33885580
-      BattleStaffConstantSpin_Base_Poison_12: 35198007
-      BattleStaffConstantSpin_Base_Poison_13: 165456559
-      BattleStaffConstantSpin_Base_Poison_14: 223496883
-      BattleStaffConstantSpin_Base_Poison_15: 31493331
-      BattleStaffConstantSpin_Base_Poison_16: 247835141
-      BattleStaffConstantSpin_Base_Poison_17: 241137279
-      BattleStaffConstantSpin_Base_Poison_18: 202261987
-      BattleStaffConstantSpin_Base_Poison_19: 61370700
-      BattleStaffConstantSpin_Base_Poison_20: 56221693
-      BattleStaffConstantSpin_Base_Poison_21: 242880811
-      BattleStaffConstantSpin_Base_Poison_22: 66805982
-      BattleStaffConstantSpin_Base_Poison_23: 157069830
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

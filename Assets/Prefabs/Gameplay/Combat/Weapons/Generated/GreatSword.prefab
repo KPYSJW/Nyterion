@@ -611,7 +611,7 @@ MonoBehaviour:
     sounds:
     - tick: 14
       set: 0
-  - name: "\uB0B4\uB824\uCC0D\uAE30"
+  - name: "\uB300\uD68C\uC804"
     poses:
     - angle: 86.49
       reach: 3.94
@@ -767,117 +767,117 @@ MonoBehaviour:
       secondAngle: 168.0
       secondReach: -6.0
       secondFlip: 0
-    - angle: 0
-      reach: 10
+    - angle: 75
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 10
+      secondAngle: 75
+      secondReach: 4
       secondFlip: 0
-    - angle: 3
-      reach: 10
-      flip: 0
-      grip: 10
-      secondAngle: 3
-      secondReach: 10
-      secondFlip: 0
-    - angle: 1
-      reach: 9
-      flip: 0
-      grip: 10
-      secondAngle: 1
-      secondReach: 9
-      secondFlip: 0
-    - angle: 0
+    - angle: -40
       reach: 8
       flip: 0
       grip: 10
-      secondAngle: 0
+      secondAngle: -40
       secondReach: 8
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -140
+      reach: 2
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -140
+      secondReach: 2
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -205
+      reach: 0
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -205
+      secondReach: 0
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -228
+      reach: 2
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -228
+      secondReach: 2
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -238
+      reach: 3
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -238
+      secondReach: 3
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
-    - angle: 0
-      reach: 8
+    - angle: -242
+      reach: 4
       flip: 0
       grip: 10
-      secondAngle: 0
-      secondReach: 8
+      secondAngle: -242
+      secondReach: 4
+      secondFlip: 0
+    - angle: -242
+      reach: 4
+      flip: 0
+      grip: 10
+      secondAngle: -242
+      secondReach: 4
+      secondFlip: 0
+    - angle: -242
+      reach: 4
+      flip: 0
+      grip: 10
+      secondAngle: -242
+      secondReach: 4
       secondFlip: 0
     effects:
     - tick: 22
@@ -914,24 +914,15 @@ MonoBehaviour:
       - {fileID: 313599349, guid: cbb445e22407df882f158720e45155e4, type: 3}
       - {fileID: 313599350, guid: cbb445e22407df882f158720e45155e4, type: 3}
     hits:
-    - tick: 22
-      activeTicks: 2
-      damageRatio: 1.7
+    - tick: 23
+      activeTicks: 3
+      damageRatio: 2.4
       shape: 0
-      range: 68
-      arcCenter: 40
-      arcAngle: 170
+      range: 70
+      arcCenter: 0
+      arcAngle: 360
       lineWidth: 16
       lineStart: -8
-    - tick: 24
-      activeTicks: 2
-      damageRatio: 0.7
-      shape: 1
-      range: 92
-      arcCenter: 0
-      arcAngle: 180
-      lineWidth: 52
-      lineStart: 20
     sounds:
     - tick: 20
       set: 1

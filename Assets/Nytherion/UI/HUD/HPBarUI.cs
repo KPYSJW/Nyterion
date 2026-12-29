@@ -135,12 +135,24 @@ namespace Nytherion.UI.Components
         [Inject]
         public void Construct(PlayerHealth playerHealth)
         {
-            if (this.playerHealth != null) this.playerHealth.ShieldChanged -= UpdateShield;
+            if (this.playerHealth != null)
+            {
+                this.playerHealth.ShieldChanged -= UpdateShield;
+                this.playerHealth.CustomShieldDisplayChanged -= UpdateShield;
+            }
             this.playerHealth = playerHealth;
             if (playerHealth != null)
             {
-                if (isActiveAndEnabled) playerHealth.ShieldChanged += UpdateShield;
+                if (isActiveAndEnabled)
+                {
+                    playerHealth.ShieldChanged += UpdateShield;
+                    playerHealth.CustomShieldDisplayChanged += UpdateShield;
+                }
                 UpdateHP(playerHealth.CurrentHealth, playerHealth.MaxHealth);
+            }
+            else
+            {
+                RefreshShield();
             }
         }
         private void Start()
@@ -150,7 +162,10 @@ namespace Nytherion.UI.Components
                 playerHealth = FindObjectOfType<PlayerHealth>();
                 if (playerHealth != null)
                 {
+                    playerHealth.ShieldChanged -= UpdateShield;
                     playerHealth.ShieldChanged += UpdateShield;
+                    playerHealth.CustomShieldDisplayChanged -= UpdateShield;
+                    playerHealth.CustomShieldDisplayChanged += UpdateShield;
                     UpdateHP(playerHealth.CurrentHealth, playerHealth.MaxHealth);
                 }
             }
@@ -169,6 +184,8 @@ namespace Nytherion.UI.Components
             {
                 playerHealth.ShieldChanged -= UpdateShield;
                 playerHealth.ShieldChanged += UpdateShield;
+                playerHealth.CustomShieldDisplayChanged -= UpdateShield;
+                playerHealth.CustomShieldDisplayChanged += UpdateShield;
                 UpdateHP(playerHealth.CurrentHealth, playerHealth.MaxHealth);
             }
         }
@@ -178,7 +195,11 @@ namespace Nytherion.UI.Components
             if (buffIconRoot != null) buffIconRoot.gameObject.SetActive(false);
             if (manaOwner != null) manaOwner.ManaChanged -= UpdateMana;
             PlayerHealth.OnHealthChanged -= UpdateHP;
-            if (playerHealth != null) playerHealth.ShieldChanged -= UpdateShield;
+            if (playerHealth != null)
+            {
+                playerHealth.ShieldChanged -= UpdateShield;
+                playerHealth.CustomShieldDisplayChanged -= UpdateShield;
+            }
         }
 
         private void UpdateHP(float current, float max)
@@ -189,24 +210,54 @@ namespace Nytherion.UI.Components
                 float fillRatio = max > 0f ? current / max : 0f;
                 hpFillImage.fillAmount = fillRatio;
             }
-            UpdateShield(playerHealth != null ? playerHealth.CurrentShield : 0f,
-                playerHealth != null ? playerHealth.MaxShield : 0f);
+            RefreshShield();
         }
 
         private void UpdateShield(float current, float max)
         {
+            RefreshShield();
+        }
+
+        private void RefreshShield()
+        {
+            float baseCurrent = playerHealth != null ? Mathf.Max(0f, playerHealth.CurrentShield) : 0f;
+            float baseMax = baseCurrent > 0f && playerHealth != null
+                ? Mathf.Max(baseCurrent, playerHealth.MaxShield)
+                : 0f;
+            float customCurrent = playerHealth != null ? Mathf.Max(0f, playerHealth.CustomShieldCurrent) : 0f;
+            float customMax = customCurrent > 0f && playerHealth != null
+                ? Mathf.Max(customCurrent, playerHealth.CustomShieldMax)
+                : 0f;
+
+            float totalCurrent = baseCurrent + customCurrent;
+            float totalMax = baseMax + customMax;
+
             EnsureShieldOverlay();
             if (shieldFillImage != null)
             {
-                if (current > 0f)
-                    shieldFillImage.sprite = playerHealth != null && playerHealth.ShieldBarSprite != null
-                        ? playerHealth.ShieldBarSprite : hpFillImage != null ? hpFillImage.sprite : null;
-                shieldFillImage.fillAmount = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-                shieldFillImage.gameObject.SetActive(current > 0f);
+                if (totalCurrent > 0f)
+                {
+                    Sprite barSprite = null;
+                    if (baseCurrent > 0f && playerHealth != null && playerHealth.ShieldBarSprite != null)
+                    {
+                        barSprite = playerHealth.ShieldBarSprite;
+                    }
+                    else if (customCurrent > 0f && playerHealth != null && playerHealth.CustomShieldBarSprite != null)
+                    {
+                        barSprite = playerHealth.CustomShieldBarSprite;
+                    }
+                    else if (hpFillImage != null)
+                    {
+                        barSprite = hpFillImage.sprite;
+                    }
+                    shieldFillImage.sprite = barSprite;
+                }
+                shieldFillImage.fillAmount = totalMax > 0f ? Mathf.Clamp01(totalCurrent / totalMax) : 0f;
+                shieldFillImage.gameObject.SetActive(totalCurrent > 0f);
             }
             if (hpText != null)
-                hpText.text = current > 0f
-                    ? $"{current:0.#}"
+                hpText.text = totalCurrent > 0f
+                    ? $"{totalCurrent:0.#}"
                     : $"{displayedHealth}";
         }
 

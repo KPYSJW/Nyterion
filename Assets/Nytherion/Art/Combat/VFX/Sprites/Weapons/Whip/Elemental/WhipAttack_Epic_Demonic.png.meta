@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 170993b2861f3705a99b6e2446168b28
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 359
+        width: 116
+        height: 132
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 564deecf7bcfe2140800000000000000
+      internalID: 171402295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 359
+        width: 123
+        height: 132
+      alignment: 9
+      pivot: {x: 0.414634, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b35c705971fd41680800000000000000
+      internalID: 267480439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 354
+        width: 99
+        height: 137
+      alignment: 9
+      pivot: {x: 0.272727, y: 0.459854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b4bbe53a49a50440800000000000000
+      internalID: 130967954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 353
+        width: 77
+        height: 138
+      alignment: 9
+      pivot: {x: 0.077922, y: 0.471014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cab25ad03d82f8f80800000000000000
+      internalID: 238077545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 354
+        width: 79
+        height: 137
+      alignment: 9
+      pivot: {x: 0.088608, y: 0.474453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9353982b2187180800000000000000
+      internalID: 263633999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 348
+        width: 70
+        height: 143
+      alignment: 9
+      pivot: {x: -0.028571, y: 0.496503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4489fefd2e46ff30800000000000000
+      internalID: 108910387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 216
+        width: 59
+        height: 131
+      alignment: 9
+      pivot: {x: -0.237288, y: 0.534351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d361bd46e032660800000000000000
+      internalID: 112211974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 358
+        width: 59
+        height: 133
+      alignment: 9
+      pivot: {x: -0.237288, y: 0.541353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9fff79517641c80800000000000000
+      internalID: 258966282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 216
+        width: 118
+        height: 131
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.557252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d06309e74bfcbb70800000000000000
+      internalID: 110416190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 358
+        width: 123
+        height: 133
+      alignment: 9
+      pivot: {x: 0.398374, y: 0.548872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1404be76fdf6fdcd0800000000000000
+      internalID: 172709814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 356
+        width: 98
+        height: 135
+      alignment: 9
+      pivot: {x: 0.255102, y: 0.525926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d58bb67b1966095a0800000000000000
+      internalID: 253563342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 357
+        width: 74
+        height: 134
+      alignment: 9
+      pivot: {x: 0.013514, y: 0.514925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3532f749172df1c10800000000000000
+      internalID: 145477147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 358
+        width: 67
+        height: 133
+      alignment: 9
+      pivot: {x: -0.074627, y: 0.511278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f436f73a6f9c014c0800000000000000
+      internalID: 236257764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 220
+        width: 67
+        height: 127
+      alignment: 9
+      pivot: {x: -0.074627, y: 0.480315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 586a1ec4a7102d840800000000000000
+      internalID: 89769418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_6
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 222
+        width: 69
+        height: 125
+      alignment: 9
+      pivot: {x: -0.057971, y: 0.496000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f0125b5101a1700800000000000000
+      internalID: 186130719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Return_7
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 240
+        width: 48
+        height: 107
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.485981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 174b370cc057389d0800000000000000
+      internalID: 167207062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 4
+        width: 111
+        height: 17
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ba363227b22e8ac0800000000000000
+      internalID: 119323022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 92
+        width: 112
+        height: 23
+      alignment: 9
+      pivot: {x: 0.017857, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 100b37c07f939dfc0800000000000000
+      internalID: 177386732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 95
+        width: 101
+        height: 20
+      alignment: 9
+      pivot: {x: -0.108911, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fbcd147d7b4e6f0800000000000000
+      internalID: 183027028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 93
+        width: 93
+        height: 22
+      alignment: 9
+      pivot: {x: -0.204301, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5834d77ffbb16f830800000000000000
+      internalID: 248553018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 93
+        width: 76
+        height: 22
+      alignment: 9
+      pivot: {x: -0.434211, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308f5a21f858c1500800000000000000
+      internalID: 161060412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 73
+        height: 18
+      alignment: 9
+      pivot: {x: -0.438356, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0bbf9178c0373960800000000000000
+      internalID: 96155956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 10
+        width: 75
+        height: 11
+      alignment: 9
+      pivot: {x: -0.440000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad853822a3c7b1b0800000000000000
+      internalID: 174565157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 18
+        width: 3
+        height: 3
+      alignment: 9
+      pivot: {x: -31.666667, y: 2.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96b496adf3aa47940800000000000000
+      internalID: 129710486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 23
+        width: 174
+        height: 92
+      alignment: 9
+      pivot: {x: 0.408046, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1970bdb0f3686af60800000000000000
+      internalID: 90069356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 119
+        width: 176
+        height: 96
+      alignment: 9
+      pivot: {x: 0.420455, y: 0.447917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e5d72605979f400800000000000000
+      internalID: 38576155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 246
+        width: 158
+        height: 101
+      alignment: 9
+      pivot: {x: 0.354430, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6ae03ac65a424e0800000000000000
+      internalID: 217429465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 248
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.120690, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 584f997a60dec2400800000000000000
+      internalID: 118333537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 118
+        width: 116
+        height: 97
+      alignment: 9
+      pivot: {x: 0.120690, y: 0.474227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ae59481473ca0770800000000000000
+      internalID: 21805433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 247
+        width: 115
+        height: 100
+      alignment: 9
+      pivot: {x: 0.121739, y: 0.470000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2e79efddf19d6800800000000000000
+      internalID: 228986267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 117
+        width: 101
+        height: 98
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fd50d62dd4d2f7f0800000000000000
+      internalID: 94929047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 247
+        width: 97
+        height: 100
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f51b4d53acad39710800000000000000
+      internalID: 254141869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 23
+        width: 172
+        height: 92
+      alignment: 9
+      pivot: {x: 0.424419, y: 0.554348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c644c29ec9a713bf0800000000000000
+      internalID: 174632811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 22
+        width: 176
+        height: 93
+      alignment: 9
+      pivot: {x: 0.443182, y: 0.548387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a62dfa024947b920800000000000000
+      internalID: 44969536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 119
+        width: 146
+        height: 96
+      alignment: 9
+      pivot: {x: 0.328767, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b73711b0a2ea110800000000000000
+      internalID: 75070114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 119
+        width: 113
+        height: 96
+      alignment: 9
+      pivot: {x: 0.115044, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c86087a8d739710800000000000000
+      internalID: 148151599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 117
+        width: 106
+        height: 98
+      alignment: 9
+      pivot: {x: 0.047170, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb3e793deabf5c040800000000000000
+      internalID: 134862844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 116
+        width: 93
+        height: 99
+      alignment: 9
+      pivot: {x: -0.086022, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37ab81f5b6e73140800000000000000
+      internalID: 128868003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 245
+        width: 89
+        height: 102
+      alignment: 9
+      pivot: {x: -0.101124, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b95704bb479853900800000000000000
+      internalID: 252202560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipAttack_Epic_Demonic_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 29
+        width: 80
+        height: 86
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.383721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db49d19a4c2ac200800000000000000
+      internalID: 122097595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipAttack_Epic_Demonic_Swing_0: 171402295
+      WhipAttack_Epic_Demonic_Swing_1: 267480439
+      WhipAttack_Epic_Demonic_Swing_2: 130967954
+      WhipAttack_Epic_Demonic_Swing_3: 238077545
+      WhipAttack_Epic_Demonic_Swing_4: 263633999
+      WhipAttack_Epic_Demonic_Swing_5: 108910387
+      WhipAttack_Epic_Demonic_Swing_6: 112211974
+      WhipAttack_Epic_Demonic_Swing_7: 258966282
+      WhipAttack_Epic_Demonic_Return_0: 110416190
+      WhipAttack_Epic_Demonic_Return_1: 172709814
+      WhipAttack_Epic_Demonic_Return_2: 253563342
+      WhipAttack_Epic_Demonic_Return_3: 145477147
+      WhipAttack_Epic_Demonic_Return_4: 236257764
+      WhipAttack_Epic_Demonic_Return_5: 89769418
+      WhipAttack_Epic_Demonic_Return_6: 186130719
+      WhipAttack_Epic_Demonic_Return_7: 167207062
+      WhipAttack_Epic_Demonic_Thrust_0: 119323022
+      WhipAttack_Epic_Demonic_Thrust_1: 177386732
+      WhipAttack_Epic_Demonic_Thrust_2: 183027028
+      WhipAttack_Epic_Demonic_Thrust_3: 248553018
+      WhipAttack_Epic_Demonic_Thrust_4: 161060412
+      WhipAttack_Epic_Demonic_Thrust_5: 96155956
+      WhipAttack_Epic_Demonic_Thrust_6: 174565157
+      WhipAttack_Epic_Demonic_Thrust_7: 129710486
+      WhipAttack_Epic_Demonic_Lash_0: 90069356
+      WhipAttack_Epic_Demonic_Lash_1: 38576155
+      WhipAttack_Epic_Demonic_Lash_2: 217429465
+      WhipAttack_Epic_Demonic_Lash_3: 118333537
+      WhipAttack_Epic_Demonic_Lash_4: 21805433
+      WhipAttack_Epic_Demonic_Lash_5: 228986267
+      WhipAttack_Epic_Demonic_Lash_6: 94929047
+      WhipAttack_Epic_Demonic_Lash_7: 254141869
+      WhipAttack_Epic_Demonic_LashBack_0: 174632811
+      WhipAttack_Epic_Demonic_LashBack_1: 44969536
+      WhipAttack_Epic_Demonic_LashBack_2: 75070114
+      WhipAttack_Epic_Demonic_LashBack_3: 148151599
+      WhipAttack_Epic_Demonic_LashBack_4: 134862844
+      WhipAttack_Epic_Demonic_LashBack_5: 128868003
+      WhipAttack_Epic_Demonic_LashBack_6: 252202560
+      WhipAttack_Epic_Demonic_LashBack_7: 122097595
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

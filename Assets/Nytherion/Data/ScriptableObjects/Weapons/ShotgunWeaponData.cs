@@ -47,6 +47,15 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [NonSerialized] private GameObject originalFireEffectPrefab;
         [NonSerialized] private bool isShotgunStatsCached;
 
+        // 등급이 이미 적용된 산탄총 인스턴스를 Instantiate로 복제해도 원본 범위·외형을 유지합니다.
+        [SerializeField, HideInInspector] private bool hasAppliedShotgunRarityStats;
+        [SerializeField, HideInInspector] private float appliedOriginalRange;
+        [SerializeField, HideInInspector] private float appliedOriginalConeHalfAngle;
+        [SerializeField, HideInInspector] private Sprite appliedShotgunOriginalWeaponSprite;
+        [SerializeField, HideInInspector] private Sprite appliedShotgunOriginalIcon;
+        [SerializeField, HideInInspector] private Vector3 appliedOriginalFirePointOffset;
+        [SerializeField, HideInInspector] private GameObject appliedOriginalFireEffectPrefab;
+
         public float BaseRange => isShotgunStatsCached && originalRange > 0f ? originalRange : range;
         public float CurrentRangeScale => BaseRange > 0f ? range / BaseRange : 1f;
 
@@ -59,12 +68,24 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         private void CacheShotgunOriginalStats()
         {
             if (isShotgunStatsCached) return;
-            originalRange = range;
-            originalConeHalfAngle = coneHalfAngle;
-            originalWeaponSprite = weaponSprite;
-            originalIcon = icon;
-            originalFirePointOffset = firePointOffset;
-            originalFireEffectPrefab = fireEffectPrefab;
+            if (hasAppliedShotgunRarityStats)
+            {
+                originalRange = appliedOriginalRange;
+                originalConeHalfAngle = appliedOriginalConeHalfAngle;
+                originalWeaponSprite = appliedShotgunOriginalWeaponSprite;
+                originalIcon = appliedShotgunOriginalIcon;
+                originalFirePointOffset = appliedOriginalFirePointOffset;
+                originalFireEffectPrefab = appliedOriginalFireEffectPrefab;
+            }
+            else
+            {
+                originalRange = range;
+                originalConeHalfAngle = coneHalfAngle;
+                originalWeaponSprite = weaponSprite;
+                originalIcon = icon;
+                originalFirePointOffset = firePointOffset;
+                originalFireEffectPrefab = fireEffectPrefab;
+            }
             isShotgunStatsCached = true;
         }
 
@@ -73,14 +94,25 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             CacheShotgunOriginalStats();
             base.ApplyRarityStats(targetRarity);
 
-            float rangeMultiplier = GetDefaultRangeMultiplier(targetRarity);
-            float coneAngleMultiplier = GetDefaultConeAngleMultiplier(targetRarity);
+            if (!hasAppliedShotgunRarityStats)
+            {
+                appliedOriginalRange = originalRange;
+                appliedOriginalConeHalfAngle = originalConeHalfAngle;
+                appliedShotgunOriginalWeaponSprite = originalWeaponSprite;
+                appliedShotgunOriginalIcon = originalIcon;
+                appliedOriginalFirePointOffset = originalFirePointOffset;
+                appliedOriginalFireEffectPrefab = originalFireEffectPrefab;
+                hasAppliedShotgunRarityStats = true;
+            }
+
+            float rangeMultiplier = GetDefaultRangeMultiplier(rarity);
+            float coneAngleMultiplier = GetDefaultConeAngleMultiplier(rarity);
             Sprite resolvedWeaponSprite = originalWeaponSprite;
             Sprite resolvedIcon = originalIcon;
             Vector3 resolvedFirePointOffset = originalFirePointOffset;
             GameObject resolvedFireEffectPrefab = originalFireEffectPrefab;
 
-            if (TryGetTierConfig(targetRarity, out ShotgunTierConfig tier))
+            if (TryGetTierConfig(rarity, out ShotgunTierConfig tier))
             {
                 if (tier.rangeMultiplier > 0f) rangeMultiplier = tier.rangeMultiplier;
                 if (tier.coneAngleMultiplier > 0f) coneAngleMultiplier = tier.coneAngleMultiplier;

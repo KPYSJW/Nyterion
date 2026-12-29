@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: BlackLetter
+  m_EditorClassIdentifier: 
+  relicName: BlackLetter
+  koreanName: "\uAC80\uC740 \uD3B8\uC9C0"
+  englishName: Black Letter
+  description_KR: "[\uC800\uC8FC \uB300\uC0C1]\n\u2022 \uC800\uC8FC \uC0C1\uD0DC\uC758
+    \uC801\uC5D0\uAC8C \uCE58\uBA85\uD0C0 \uD655\uB960 +15%p (\uB808\uBCA8\uB2F9
+    +3%p)"
+  description_EN: "[Against Cursed Enemies]\n\u2022 Critical Chance +15%p against
+    cursed enemies (+3%p / Lv)"
+  Image: {fileID: 21300000, guid: c37a14253d0fc104f8dbacb7135c338b, type: 3}
+  rarity: 2
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258564197711888
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258564197711888
+      type: {class: CursedTargetCritEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        critChanceBonus: 0.15
+        critChanceBonusPerLevel: 0.03
