@@ -422,13 +422,16 @@ MonoBehaviour:
   - {fileID: 379500458, guid: b80a0db5bb6a56847885b2874a7fe594, type: 3}
   - {fileID: -1941559025, guid: b80a0db5bb6a56847885b2874a7fe594, type: 3}
   - {fileID: 1147770235, guid: b80a0db5bb6a56847885b2874a7fe594, type: 3}
+  - {fileID: -1094484133, guid: b80a0db5bb6a56847885b2874a7fe594, type: 3}
+  - {fileID: 274867178, guid: b80a0db5bb6a56847885b2874a7fe594, type: 3}
   beamVisualStartOffset: 0.25
+  screenEdgeOvershoot: 0.1
   chargeFrameDuration: 0.07
   beamStartFrameDuration: 0.04
   beamLoopFrameDuration: 0.06
   beamEndFrameDuration: 0.05
   muzzleFrameDuration: 0.06
-  impactFrameDuration: 0.06
+  impactFrameDuration: 0.05
 --- !u!210 &427409538884381716
 SortingGroup:
   m_ObjectHideFlags: 0

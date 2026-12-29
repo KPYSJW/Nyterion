@@ -177,11 +177,22 @@ namespace Nytherion.GamePlay.Combat
         private int dashNextGhostIndex;
         private bool dashUsesBoost;
 
+        private int pendingBurstShots;
+        private float burstShotTimer;
+        private float currentBurstInterval;
+        private bool burstFireLeft;
+        private Vector2 burstFallbackDirection;
+        private Vector3 burstTargetPosition;
+        private float burstDamageMultiplier = 1f;
+
         public override bool OverrideRotation => true;
         public override bool AimsDirectlyAtMouse => true;
         public override bool SupportsGenericCharging => false;
         protected override bool ShouldPlayFireAnimation() => false;
         protected override bool ShouldSpawnFireEffect() => !IsCloneWeapon;
+
+        public int PendingBurstShots => pendingBurstShots;
+        public float CurrentBurstInterval => currentBurstInterval;
 
         public SpriteRenderer ShadowRenderer => shadowRenderer;
         public SpriteRenderer FlameRenderer => flameRenderer;
@@ -395,6 +406,7 @@ namespace Nytherion.GamePlay.Combat
             flameElapsed = 0f;
             lastFlameStateBand = -1;
             isDashGhostTracking = false;
+            ClearPendingBurst();
 
             if (IsCloneWeapon)
             {
@@ -448,7 +460,63 @@ namespace Nytherion.GamePlay.Combat
 
             if (!CanAttack()) return;
 
+            ClearPendingBurst();
+
             bool fireLeft = nextFireLeft;
+            lastFiredLeft = fireLeft;
+            nextFireLeft = !fireLeft;
+            lastAttackTime = Time.time;
+
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            int shotsPerMuzzle = 1;
+            float burstDmgMult = 1f;
+            float shotInterval = 0f;
+            if (runtime != null && runtime.IsBurstFeederActive)
+            {
+                shotsPerMuzzle = Mathf.Max(1, runtime.BurstShotsPerMuzzle);
+                burstDmgMult = Mathf.Max(0.01f, runtime.BurstDamageMultiplier);
+                if (shotsPerMuzzle > 1)
+                {
+                    float baseInterval = runtime.BurstBaseShotInterval;
+                    float maxInterval = EffectiveCooldown > 0f
+                        ? (EffectiveCooldown * runtime.BurstCooldownFillRatio) / shotsPerMuzzle
+                        : baseInterval;
+                    shotInterval = Mathf.Max(0.001f, Mathf.Min(baseInterval, maxInterval));
+                }
+            }
+
+            float plasmaDmgMult = runtime != null && runtime.IsPlasmaMagazineActive
+                ? runtime.PlasmaDirectDamageMultiplier
+                : 1f;
+
+            FireSingleMuzzleShot(
+                fireLeft,
+                direction,
+                targetPosition,
+                burstDmgMult * plasmaDmgMult,
+                includeExtraProjectiles: true,
+                triggerRangedAttackEvent: true);
+
+            if (shotsPerMuzzle > 1)
+            {
+                pendingBurstShots = shotsPerMuzzle - 1;
+                burstShotTimer = shotInterval;
+                currentBurstInterval = shotInterval;
+                burstFireLeft = fireLeft;
+                burstFallbackDirection = direction;
+                burstTargetPosition = targetPosition;
+                burstDamageMultiplier = burstDmgMult;
+            }
+        }
+
+        private void FireSingleMuzzleShot(
+            bool fireLeft,
+            Vector2 fallbackDirection,
+            Vector3 targetPosition,
+            float shotDamageMultiplier,
+            bool includeExtraProjectiles,
+            bool triggerRangedAttackEvent)
+        {
             Transform activeMuzzle;
 
             if (IsCloneWeapon)
@@ -475,16 +543,13 @@ namespace Nytherion.GamePlay.Combat
                 firePoint = activeMuzzle;
             }
 
-            Vector2 shotDirection = ResolveShotDirection(direction, targetPosition, activeMuzzle);
+            Vector2 shotDirection = ResolveShotDirection(fallbackDirection, targetPosition, activeMuzzle);
 
             if (!IsCloneWeapon && activeMuzzle != null)
             {
                 float angle = Mathf.Atan2(shotDirection.y, shotDirection.x) * Mathf.Rad2Deg;
                 activeMuzzle.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
             }
-
-            lastFiredLeft = fireLeft;
-            nextFireLeft = !fireLeft;
 
             if (!IsCloneWeapon)
             {
@@ -493,21 +558,144 @@ namespace Nytherion.GamePlay.Combat
                 ApplyVisualFrame();
             }
 
-            FireProjectiles(shotDirection, 1, aimPoint: targetPosition);
-            lastAttackTime = Time.time;
+            FireProjectiles(
+                shotDirection,
+                1,
+                projectileDamageMultiplier: shotDamageMultiplier,
+                aimPoint: targetPosition,
+                includeExtraProjectiles: includeExtraProjectiles,
+                triggerRangedAttackEvent: triggerRangedAttackEvent);
+        }
+
+        private void Update()
+        {
+            if (Time.timeScale <= 0f) return;
+            StepBurst(Time.deltaTime);
+        }
+
+        /// <summary>
+        /// 연발 급탄기 점사 대기 탄을 경과 시간만큼 진행합니다. (런타임 Update 및 편집 모드 검증 공용)
+        /// </summary>
+        public void StepBurst(float deltaTime)
+        {
+            if (pendingBurstShots <= 0 || deltaTime <= 0f) return;
+            if (!isActiveAndEnabled)
+            {
+                ClearPendingBurst();
+                return;
+            }
+
+            burstShotTimer -= deltaTime;
+            while (pendingBurstShots > 0 && burstShotTimer <= 0.00001f)
+            {
+                pendingBurstShots--;
+                RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+                float plasmaDmgMult = runtime != null && runtime.IsPlasmaMagazineActive
+                    ? runtime.PlasmaDirectDamageMultiplier
+                    : 1f;
+
+                FireSingleMuzzleShot(
+                    burstFireLeft,
+                    burstFallbackDirection,
+                    burstTargetPosition,
+                    burstDamageMultiplier * plasmaDmgMult,
+                    includeExtraProjectiles: false,
+                    triggerRangedAttackEvent: false);
+
+                if (pendingBurstShots > 0)
+                {
+                    burstShotTimer += currentBurstInterval;
+                }
+                else
+                {
+                    burstShotTimer = 0f;
+                    currentBurstInterval = 0f;
+                }
+            }
         }
 
         public override void AttackEnd()
         {
         }
 
+        protected override GameObject GetProjectilePrefab(bool useChargedProjectile)
+        {
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime != null && runtime.IsPlasmaMagazineActive && runtime.PlasmaProjectilePrefab != null)
+            {
+                return runtime.PlasmaProjectilePrefab;
+            }
+            return base.GetProjectilePrefab(useChargedProjectile);
+        }
+
+        protected override GameObject GetFireEffectPrefab()
+        {
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime != null && runtime.IsPlasmaMagazineActive && runtime.PlasmaMuzzlePrefab != null)
+            {
+                return runtime.PlasmaMuzzlePrefab;
+            }
+            return base.GetFireEffectPrefab();
+        }
+
+        protected override string GetProjectilePoolTag()
+        {
+            RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime != null && runtime.IsPlasmaMagazineActive && runtime.PlasmaProjectilePrefab != null)
+            {
+                return runtime.PlasmaProjectilePrefab.name;
+            }
+            return base.GetProjectilePoolTag();
+        }
+
+        protected override void CancelPendingProjectileSpawns()
+        {
+            base.CancelPendingProjectileSpawns();
+            ClearPendingBurst();
+        }
+
+        private void ClearPendingBurst()
+        {
+            pendingBurstShots = 0;
+            burstShotTimer = 0f;
+            currentBurstInterval = 0f;
+            burstDamageMultiplier = 1f;
+        }
+
+        private RideDroneRelicRuntime ResolveRelicRuntime()
+        {
+            RideDroneRelicRuntime runtime = GetComponentInParent<RideDroneRelicRuntime>();
+            if (runtime == null && IsCloneWeapon && cloneMuzzleOwner != null)
+            {
+                runtime = cloneMuzzleOwner.GetComponentInParent<RideDroneRelicRuntime>();
+            }
+            if (runtime == null && playerManager != null)
+            {
+                runtime = playerManager.GetComponent<RideDroneRelicRuntime>();
+            }
+            return runtime != null && runtime.isActiveAndEnabled ? runtime : null;
+        }
+
         protected override void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent)
         {
-            if (projectile == null || frontRenderer == null) return;
-            if (projectile.TryGetComponent(out SpriteRenderer projSprite))
+            if (projectile == null) return;
+            if (frontRenderer != null && projectile.TryGetComponent(out SpriteRenderer projSprite))
             {
                 projSprite.sortingLayerID = frontRenderer.sortingLayerID;
                 projSprite.sortingOrder = Mathf.Max(10, frontRenderer.sortingOrder + 1);
+            }
+
+            if (projectile.TryGetComponent(out PlasmaExplosionModifier plasmaModifier))
+            {
+                RideDroneRelicRuntime runtime = ResolveRelicRuntime();
+                if (runtime != null && runtime.IsPlasmaMagazineActive)
+                {
+                    plasmaModifier.Configure(runtime.PlasmaExplosionDamageRatio, runtime.PlasmaExplosionRadius);
+                }
+                else
+                {
+                    plasmaModifier.ResetState();
+                }
             }
         }
 

@@ -102,8 +102,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 64
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +111,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab32616ba7318514f8600850f7ffb5ec
+      spriteID: e55c5e3c4b502134aa2ba0936da49f01
       internalID: -898557116
       vertices: []
       indices: 
@@ -121,10 +121,10 @@ TextureImporter:
       name: RideDrone_Laser_Impact_1
       rect:
         serializedVersion: 2
-        x: 48
+        x: 64
         y: 0
-        width: 48
-        height: 48
+        width: 64
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +132,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0eb2a4492bf352546a5f6f0f63e89de8
+      spriteID: 0615cc121ae6df841ade5f896c30aff2
       internalID: 379500458
       vertices: []
       indices: 
@@ -142,10 +142,10 @@ TextureImporter:
       name: RideDrone_Laser_Impact_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 128
         y: 0
-        width: 48
-        height: 48
+        width: 64
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc2e07616ba256d429ba66d624f023f7
+      spriteID: 9ffd7d2a891998a4c9b01ca95d81fc01
       internalID: -1941559025
       vertices: []
       indices: 
@@ -163,10 +163,10 @@ TextureImporter:
       name: RideDrone_Laser_Impact_3
       rect:
         serializedVersion: 2
-        x: 144
+        x: 192
         y: 0
-        width: 48
-        height: 48
+        width: 64
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,8 +174,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52e847a7846f64f4686b7061c0230beb
+      spriteID: e74e0fde68514b4438d1a9b88bf036d2
       internalID: 1147770235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RideDrone_Laser_Impact_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 701ba056713b22545804e8faedf0541a
+      internalID: -1094484133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RideDrone_Laser_Impact_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff411173058883c449cdea69dd31b1a8
+      internalID: 274867178
       vertices: []
       indices: 
       edges: []
@@ -195,6 +237,8 @@ TextureImporter:
       RideDrone_Laser_Impact_1: 379500458
       RideDrone_Laser_Impact_2: -1941559025
       RideDrone_Laser_Impact_3: 1147770235
+      RideDrone_Laser_Impact_4: -1094484133
+      RideDrone_Laser_Impact_5: 274867178
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

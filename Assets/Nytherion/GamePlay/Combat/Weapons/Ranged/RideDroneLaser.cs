@@ -51,11 +51,15 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] private Sprite[] chargeFrames; // 48x48 x 8
         [SerializeField] private Sprite[] beamFrames;   // 32x24 x 9 (FullRect)
         [SerializeField] private Sprite[] muzzleFrames; // 48x48 x 7 (0-3 반복, 4-6 소멸)
-        [SerializeField] private Sprite[] impactFrames; // 48x48 x 4
+        [SerializeField] private Sprite[] impactFrames; // 64x64 x 6
 
         [Header("빔 시각 오프셋")]
         [Tooltip("빔 그림이 원점보다 앞쪽에서 시작하는 거리(유닛). 피해 판정과 벽 검사 원점·길이는 변하지 않습니다.")]
         [SerializeField, Min(0f)] private float beamVisualStartOffset = 0.25f;
+
+        [Header("화면 가장자리 연장")]
+        [Tooltip("벽이 없을 때 화면 가장자리에서 끝 이펙트 틈을 가리기 위해 바깥으로 넘기는 기본 거리(유닛)")]
+        [SerializeField, Min(0f)] private float screenEdgeOvershoot = 0.1f;
 
         [Header("프레임 시간(초)")]
         [SerializeField, Min(0.01f)] private float chargeFrameDuration = 0.07f;
@@ -63,7 +67,7 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField, Min(0.01f)] private float beamLoopFrameDuration = 0.06f;
         [SerializeField, Min(0.01f)] private float beamEndFrameDuration = 0.05f;
         [SerializeField, Min(0.01f)] private float muzzleFrameDuration = 0.06f;
-        [SerializeField, Min(0.01f)] private float impactFrameDuration = 0.06f;
+        [SerializeField, Min(0.01f)] private float impactFrameDuration = 0.05f;
 
         private readonly HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
 
@@ -81,6 +85,7 @@ namespace Nytherion.GamePlay.Combat
         private float currentLength;
         private bool hitWall;
         private int currentSortingOrder;
+        private Camera cachedMainCamera;
 
         public RideDroneLaserState State => state;
         public bool IsBusy => state != RideDroneLaserState.Idle;
@@ -89,6 +94,7 @@ namespace Nytherion.GamePlay.Combat
         public int TotalDamageTicks => ticksDealt;
         public int CurrentSortingOrder => currentSortingOrder;
         public float BeamVisualStartOffset => beamVisualStartOffset;
+        public float ScreenEdgeOvershoot => screenEdgeOvershoot;
         public SortingGroup RootSortingGroup => sortingGroup;
         public SpriteRenderer BeamRenderer => beamRenderer;
         public SpriteRenderer ImpactRenderer => impactRenderer;
@@ -169,6 +175,22 @@ namespace Nytherion.GamePlay.Combat
             ApplySorting(impactRenderer, sortingLayerId, ImpactInternalOrder);
             ApplySorting(muzzleRenderer, sortingLayerId, MuzzleInternalOrder);
             ApplySorting(chargeRenderer, sortingLayerId, ChargeInternalOrder);
+        }
+
+        /// <summary>
+        /// 카메라 이동 직후(LateUpdate) 피해 틱이나 애니메이션 시간을 진행하지 않고
+        /// 현재 카메라 기준으로 빔 길이·본체·충돌 이펙트 위치만 재동기화합니다.
+        /// </summary>
+        public void RefreshVisualGeometry()
+        {
+            if (state == RideDroneLaserState.Firing)
+            {
+                UpdateBeamGeometryAndFrames(isEnding: false);
+            }
+            else if (state == RideDroneLaserState.Ending)
+            {
+                UpdateBeamGeometryAndFrames(isEnding: true);
+            }
         }
 
         public void Step(float deltaTime, Vector2 origin, Vector2 direction, int sortingLayerId, int sortingOrder)
@@ -265,7 +287,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void UpdateBeamGeometryAndFrames(bool isEnding)
         {
-            ResolveWallDistance(out currentLength, out hitWall);
+            ResolveBeamLength(out currentLength, out hitWall);
 
             if (beamRenderer != null)
             {
@@ -342,7 +364,8 @@ namespace Nytherion.GamePlay.Combat
 
             if (impactRenderer != null)
             {
-                bool showImpact = !isEnding && hitWall;
+                // 발사(Firing) 중에는 벽 적중 여부와 관계없이 빔 끝(currentLength)에 끝 이펙트를 항상 표시합니다.
+                bool showImpact = !isEnding;
                 impactRenderer.enabled = showImpact;
                 if (showImpact)
                 {
@@ -356,16 +379,21 @@ namespace Nytherion.GamePlay.Combat
             }
         }
 
-        private void ResolveWallDistance(out float length, out bool wallFound)
+        private void ResolveBeamLength(out float length, out bool wallFound)
         {
-            length = maxLength;
+            // 카메라 가장자리 거리를 구할 수 있으면 이를 최대 길이로 쓰고(7보다 길어도 허용),
+            // 구할 수 없으면(카메라 없음·원점이 화면 밖) 기존 maxLength(7)를 사용합니다.
+            float targetMaxLength = TryGetCameraEdgeDistance(currentOrigin, currentDirection, out float cameraEdgeLimit)
+                ? cameraEdgeLimit
+                : maxLength;
+
+            float bestDist = targetMaxLength;
             wallFound = false;
 
             // List<RaycastHit2D> 오버로드를 사용해 경로에 적·트리거가 많아도 버퍼 잘림 없이 가장 가까운 벽을 찾습니다.
             ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
             wallHitResults.Clear();
-            int count = Physics2D.Raycast(currentOrigin, currentDirection, filter, wallHitResults, maxLength);
-            float bestDist = maxLength;
+            int count = Physics2D.Raycast(currentOrigin, currentDirection, filter, wallHitResults, targetMaxLength);
             for (int i = 0; i < count; i++)
             {
                 RaycastHit2D hit = wallHitResults[i];
@@ -380,6 +408,76 @@ namespace Nytherion.GamePlay.Combat
             }
 
             length = bestDist;
+        }
+
+        private Camera ResolveMainCamera()
+        {
+            if (cachedMainCamera == null || !cachedMainCamera.isActiveAndEnabled || !cachedMainCamera.CompareTag("MainCamera"))
+            {
+                cachedMainCamera = Camera.main;
+            }
+            return cachedMainCamera;
+        }
+
+        private bool TryGetCameraEdgeDistance(Vector2 start, Vector2 rayDirection, out float distance)
+        {
+            distance = 0f;
+            Camera targetCamera = ResolveMainCamera();
+            if (targetCamera == null) return false;
+
+            Vector3 startWorld = new Vector3(start.x, start.y, transform.position.z);
+            float planeDistance = Vector3.Dot(startWorld - targetCamera.transform.position, targetCamera.transform.forward);
+            if (planeDistance <= 0f) return false;
+
+            Vector3 bottomLeft = targetCamera.ViewportToWorldPoint(new Vector3(0f, 0f, planeDistance));
+            Vector3 topRight = targetCamera.ViewportToWorldPoint(new Vector3(1f, 1f, planeDistance));
+            Vector3 localBottomLeft = targetCamera.transform.InverseTransformPoint(bottomLeft);
+            Vector3 localTopRight = targetCamera.transform.InverseTransformPoint(topRight);
+            Vector3 localStart = targetCamera.transform.InverseTransformPoint(startWorld);
+            Vector3 localDirection = targetCamera.transform.InverseTransformDirection(new Vector3(rayDirection.x, rayDirection.y, 0f));
+
+            float minX = Mathf.Min(localBottomLeft.x, localTopRight.x);
+            float maxX = Mathf.Max(localBottomLeft.x, localTopRight.x);
+            float minY = Mathf.Min(localBottomLeft.y, localTopRight.y);
+            float maxY = Mathf.Max(localBottomLeft.y, localTopRight.y);
+
+            // 원점이 화면 밖이면 기존 길이를 그대로 사용합니다.
+            if (localStart.x < minX || localStart.x > maxX || localStart.y < minY || localStart.y > maxY)
+            {
+                return false;
+            }
+
+            float horizontalDistance = float.PositiveInfinity;
+            if (localDirection.x > 0.0001f)
+                horizontalDistance = (maxX - localStart.x) / localDirection.x;
+            else if (localDirection.x < -0.0001f)
+                horizontalDistance = (minX - localStart.x) / localDirection.x;
+
+            float verticalDistance = float.PositiveInfinity;
+            if (localDirection.y > 0.0001f)
+                verticalDistance = (maxY - localStart.y) / localDirection.y;
+            else if (localDirection.y < -0.0001f)
+                verticalDistance = (minY - localStart.y) / localDirection.y;
+
+            bool hitHorizontalEdge = horizontalDistance <= verticalDistance;
+            float edgeDistance = hitHorizontalEdge ? horizontalDistance : verticalDistance;
+            if (float.IsInfinity(edgeDistance) || float.IsNaN(edgeDistance)) return false;
+
+            // 비스듬히 쏠 때 충돌 이펙트 한쪽에 생기는 틈을 가리기 위해 min(0.35, 0.4 * tanθ)만큼 추가 연장합니다.
+            float absX = Mathf.Abs(localDirection.x);
+            float absY = Mathf.Abs(localDirection.y);
+            float angleBonus;
+            if (hitHorizontalEdge)
+            {
+                angleBonus = absX <= 0.0001f ? 0.35f : Mathf.Min(0.35f, 0.4f * (absY / absX));
+            }
+            else
+            {
+                angleBonus = absY <= 0.0001f ? 0.35f : Mathf.Min(0.35f, 0.4f * (absX / absY));
+            }
+
+            distance = edgeDistance + Mathf.Max(0f, screenEdgeOvershoot) + angleBonus;
+            return !float.IsInfinity(distance) && !float.IsNaN(distance);
         }
 
         private static bool IsWallOrObstacle(Collider2D collider)

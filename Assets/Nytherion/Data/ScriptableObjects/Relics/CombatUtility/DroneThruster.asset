@@ -15,26 +15,20 @@ MonoBehaviour:
   relicName: DroneThruster
   koreanName: "\uC30D\uBC1C \uCD94\uC9C4\uAE30"
   englishName: Twin Thruster
-  description_KR: "\uC774\uB3D9 \uC18D\uB3C4 +8% (\uB808\uBCA8\uB2F9 +2%p), \uB300\uC2DC
-    \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 -8% (\uB808\uBCA8\uB2F9 -1.5%p).\n\uD0D1\uC2B9
-    \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uCD94\uAC00\uB85C \uC774\uB3D9 \uC18D\uB3C4
-    +10%, \uB300\uC2DC \uAC70\uB9AC +20%."
-  description_EN: 'Move speed +8% (+2pp per level) and dash cooldown -8% (-1.5pp
-    per level).
-
-    While riding the Ride Drone, gain an additional +10% move speed
-    and +20% dash distance.'
+  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4
+    +18% (\uB808\uBCA8\uB2F9 +2%p), \uB300\uC2DC \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04
+    -8% (\uB808\uBCA8\uB2F9 -1.5%p), \uB300\uC2DC \uAC70\uB9AC +20%."
+  description_EN: While riding the Ride Drone, gain +18% move speed (+2pp per level),
+    -8% dash cooldown (-1.5pp per level), and +20% dash distance.
   Image: {fileID: 21300000, guid: b4abd6f5ec2d85f4eb7b8d81c5110c5f, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4\uC640 \uB300\uC2DC \uC7AC\uC0AC\uC6A9
-      \uB300\uAE30\uC2DC\uAC04\uC744 \uBCF4\uC815\uD558\uBA70, \uD0D1\uC2B9 \uB4DC\uB860
-      \uC7A5\uCC29 \uC2DC \uCD94\uAC00 \uAE30\uB3D9\uB825\uC744 \uC5BB\uC2B5\uB2C8\uB2E4."
-    description_EN: Improves move speed and dash cooldown, gaining extra mobility
-      while riding the Ride Drone.
+  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uC774\uB3D9 \uC18D\uB3C4\uC640
+      \uB300\uC2DC \uC131\uB2A5\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
+    description_EN: Improves move speed and dash mobility while riding the Ride Drone.
     condition:
       rid: -2
     effects:

@@ -98,14 +98,14 @@ namespace Nytherion.GamePlay.Combat
             GameObject projectile;
             bool useChargedProjectile = weaponData != null && weaponData.chargedProjectilePrefab != null &&
                 (IsFiringGenericChargedAttack || chargePercent > 0f);
-            GameObject projectilePrefab = useChargedProjectile ? weaponData.chargedProjectilePrefab : currentProjectilePrefab;
+            GameObject projectilePrefab = GetProjectilePrefab(useChargedProjectile);
             if (projectilePrefab != null)
             {
                 projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePrefab, spawnPos, Quaternion.identity);
             }
             else
             {
-                projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePoolTag, spawnPos, Quaternion.identity);
+                projectile = ObjectPoolManager.Instance.SpawnFromPool(GetProjectilePoolTag(), spawnPos, Quaternion.identity);
             }
 
             if (projectile == null) return null;
@@ -230,7 +230,9 @@ namespace Nytherion.GamePlay.Combat
             float spreadAngle = 15f,
             float chargePercent = 0f,
             float projectileDamageMultiplier = 1f,
-            Vector2? aimPoint = null)
+            Vector2? aimPoint = null,
+            bool includeExtraProjectiles = true,
+            bool triggerRangedAttackEvent = true)
         {
             // 충전 시작 직후 놓은 공격도 지연 발사에서 전용 투사체 선택을 유지합니다.
             if (IsFiringGenericChargedAttack && weaponData != null && weaponData.chargedProjectilePrefab != null)
@@ -250,7 +252,7 @@ namespace Nytherion.GamePlay.Combat
             }
 
             int extra = 0;
-            if (playerManager != null && playerManager.currentPlayerData != null)
+            if (includeExtraProjectiles && playerManager != null && playerManager.currentPlayerData != null)
             {
                 extra = Mathf.FloorToInt(playerManager.currentPlayerData.extraProjectiles);
             }
@@ -386,11 +388,14 @@ namespace Nytherion.GamePlay.Combat
             }
 
             // 이벤트 발생 (쉐도우 클론 각인 등에서 사용)
-            EventManager eventManager = playerManager != null ? playerManager.EventManager : null;
-            if (eventManager != null && weaponData != null)
+            if (triggerRangedAttackEvent)
             {
-                float baseDamage = weaponData.damage * EffectiveDamageMultiplier * projectileDamageMultiplier;
-                eventManager.TriggerPlayerRangedAttack(direction, totalCount, baseDamage, firePoint, projectilePoolTag);
+                EventManager eventManager = playerManager != null ? playerManager.EventManager : null;
+                if (eventManager != null && weaponData != null)
+                {
+                    float baseDamage = weaponData.damage * EffectiveDamageMultiplier * projectileDamageMultiplier;
+                    eventManager.TriggerPlayerRangedAttack(direction, totalCount, baseDamage, firePoint, GetProjectilePoolTag());
+                }
             }
 
             PlayWeaponRecoil(direction);
@@ -444,9 +449,18 @@ namespace Nytherion.GamePlay.Combat
             }
         }
 
+        protected virtual GameObject GetProjectilePrefab(bool useChargedProjectile)
+        {
+            return useChargedProjectile && weaponData != null
+                ? weaponData.chargedProjectilePrefab
+                : currentProjectilePrefab;
+        }
+
+        protected virtual string GetProjectilePoolTag() => projectilePoolTag;
+
         protected virtual Vector2 GetProjectileDirection(Vector2 direction) => direction;
 
-        protected void CancelPendingProjectileSpawns()
+        protected virtual void CancelPendingProjectileSpawns()
         {
             initializationVersion++;
             StopAllCoroutines();

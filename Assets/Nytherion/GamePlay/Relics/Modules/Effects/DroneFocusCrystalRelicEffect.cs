@@ -14,7 +14,9 @@ namespace Nytherion.Gameplay.Relics.Modules
     {
         public GameObject laserVfxPrefab;
 
+        [Tooltip("(미사용: 탑승 드론 장착 시에만 작동) 이전 비장착 쿨타임 호환 필드")]
         [Min(0.5f)] public float baseCooldown = 5f;
+        [Tooltip("탑승 드론 장착 시 레이저 쿨타임(초)")]
         [Min(0.5f)] public float mountedCooldown = 3.5f;
         [Min(0.1f)] public float beamDuration = 0.6f;
         [Min(0.02f)] public float tickInterval = 0.1f;
@@ -28,6 +30,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         [Min(0.5f)] public float beamLength = 7f;
         [Min(0.05f)] public float beamWidth = 0.4f;
+        [Tooltip("(미사용: 탑승 드론 장착 시에만 작동) 이전 비장착 발사 원점 오프셋 호환 필드")]
         [Min(0f)] public float unmountedOriginOffset = 0.4f;
 
         [NonSerialized] private RideDroneRelicRuntime runtime;

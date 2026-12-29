@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DronePlasmaMagazine
+  m_EditorClassIdentifier: 
+  relicName: DronePlasmaMagazine
+  koreanName: "\uD50C\uB77C\uC988\uB9C8 \uD0C4\uCC3D"
+  englishName: Plasma Magazine
+  description_KR: "\uD0D1\uC2B9 \uB4DC\uB860\uC758 \uCD1D\uC54C\uC744 \uD50C\uB77C\uC988\uB9C8\uD0C4\uC73C\uB85C
+    \uBC14\uAFC9\uB2C8\uB2E4.\n\uD53C\uD574 +15% (\uB808\uBCA8\uB2F9 +4%p), \uC801\uC911
+    \uC2DC \uC8FC\uBCC0 \uC801\uC5D0\uAC8C 35% (\uB808\uBCA8\uB2F9 +3%p) \uD3ED\uBC1C
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
+  description_EN: 'Replaces the Ride Drone''s bullets with plasma rounds.
+
+    +15%
+    damage (+4pp per level), and hits explode for 35% (+3pp per level) damage to
+    nearby enemies.'
+  Image: {fileID: 21300000, guid: 188bc2ccbea46e443b26b058dc814e9c, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29 \uC2DC \uAE30\uBCF8 \uD0C4\uD658\uC744
+      \uD3ED\uBC1C\uD615 \uD50C\uB77C\uC988\uB9C8\uD0C4\uC73C\uB85C \uAD50\uCCB4\uD569\uB2C8\uB2E4."
+    description_EN: While riding the Ride Drone, replaces standard bullets with explosive
+      plasma rounds.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258556538126337
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258556538126337
+      type: {class: DronePlasmaMagazineRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        plasmaProjectilePrefab: {fileID: 308922534967967460, guid: 3599b6128f4aaa346ad8a55481697e33, type: 3}
+        plasmaMuzzlePrefab: {fileID: 8014255930218170205, guid: 85d5875dacf51e749aaad1ee5e301653, type: 3}
+        baseDirectDamageBonus: 0.15
+        directDamageBonusPerLevel: 0.04
+        baseExplosionDamageRatio: 0.35
+        explosionDamageRatioPerLevel: 0.03
+        explosionRadius: 0.8

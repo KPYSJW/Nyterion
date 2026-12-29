@@ -21,7 +21,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         [Tooltip("탑승 드론 장착 시 흡수량 배율 (1.5 = +50%)")]
         [Min(1f)] public float mountedCapacityMultiplier = 1.5f;
-        [Tooltip("비탑승 시 파괴/장착 후 재생성 대기 시간(초)")]
+        [Tooltip("(미사용: 탑승 드론 장착 시에만 작동) 이전 비장착 재생성 대기 시간 호환 필드")]
         [Min(0.5f)] public float baseRegenDelay = 10f;
         [Tooltip("탑승 드론 장착 시 재생성 대기 시간(초)")]
         [Min(0.5f)] public float mountedRegenDelay = 7f;

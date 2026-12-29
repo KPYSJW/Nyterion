@@ -28,7 +28,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Min(0.1f)] public float followStopDistance = 0.9f;
         [Min(0.2f)] public float explosionRadius = 1.2f;
         [Min(0.05f)] public float armDuration = 0.55f;
+        [Tooltip("(미사용: 탑승 드론 장착 시에만 작동) 이전 비장착 최대 로봇 수 호환 필드")]
         [Min(1)] public int maxActiveBots = 2;
+        [Tooltip("탑승 드론 장착 시 동시 운용 가능한 최대 폭탄 로봇 수")]
         [Min(1)] public int mountedMaxActiveBots = 3;
 
         [NonSerialized] private RideDroneRelicRuntime runtime;

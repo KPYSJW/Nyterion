@@ -108,23 +108,56 @@ namespace Nytherion.Gameplay.Relics.Modules
         private RideDroneLaser laserInstance;
         private int laserFireCount;
 
+        // === B5. 연발 급탄기 (DroneBurstFeeder) ===
+        private object burstFeederSource;
+        private bool burstFeederActive;
+        private bool burstFeederPendingRemove;
+        private int burstShotsPerMuzzle = 1;
+        private float burstDamageMultiplier = 1f;
+        private float burstBaseShotInterval = 0.045f;
+        private float burstCooldownFillRatio = 0.8f;
+
+        // === B6. 플라즈마 탄창 (DronePlasmaMagazine) ===
+        private object plasmaMagazineSource;
+        private bool plasmaMagazineActive;
+        private bool plasmaMagazinePendingRemove;
+        private GameObject plasmaProjectilePrefab;
+        private GameObject plasmaMuzzlePrefab;
+        private float plasmaDirectDamageMultiplier = 1f;
+        private float plasmaExplosionDamageRatio;
+        private float plasmaExplosionRadius = 0.8f;
+
         private bool lastMountedState;
 
         public bool IsMounted => GetMountedDrone() != null;
         public bool IsThrusterActive => thrusterActive;
         public bool IsBombBayActive => bombBayActive;
         public bool IsShieldEquipped => shieldEquipped;
-        public bool IsShieldUp => shieldEquipped && shieldIsUp && shieldCurrent > 0f;
+        public bool IsShieldUp => shieldEquipped && IsMounted && shieldIsUp && shieldCurrent > 0f;
         public float CurrentShield => shieldCurrent;
         public float MaxShield => shieldMax;
         public float ShieldRegenRemaining => shieldRegenRemaining;
         public int ActiveBombBotCount => activeBombBots.Count;
-        public int EffectiveMaxBombBots => IsMounted ? bombMountedMaxCount : bombBaseMaxCount;
+        public int EffectiveMaxBombBots => IsMounted ? bombMountedMaxCount : 0;
+        public float BombSpawnTimer => bombSpawnTimer;
         public float LaserCooldownRemaining => laserCooldownRemaining;
         public int LaserFireCount => laserFireCount;
         public RideDroneShieldVFX ShieldVfxInstance => shieldVfxInstance;
         public RideDroneLaser LaserInstance => laserInstance;
         public IReadOnlyList<RideDroneBombBot> ActiveBombBots => activeBombBots;
+
+        public bool IsBurstFeederActive => burstFeederActive;
+        public int BurstShotsPerMuzzle => burstFeederActive ? burstShotsPerMuzzle : 1;
+        public float BurstDamageMultiplier => burstFeederActive ? burstDamageMultiplier : 1f;
+        public float BurstBaseShotInterval => burstBaseShotInterval;
+        public float BurstCooldownFillRatio => burstCooldownFillRatio;
+
+        public bool IsPlasmaMagazineActive => plasmaMagazineActive;
+        public GameObject PlasmaProjectilePrefab => plasmaMagazineActive ? plasmaProjectilePrefab : null;
+        public GameObject PlasmaMuzzlePrefab => plasmaMagazineActive ? plasmaMuzzlePrefab : null;
+        public float PlasmaDirectDamageMultiplier => plasmaMagazineActive ? plasmaDirectDamageMultiplier : 1f;
+        public float PlasmaExplosionDamageRatio => plasmaMagazineActive ? plasmaExplosionDamageRatio : 0f;
+        public float PlasmaExplosionRadius => plasmaExplosionRadius;
 
         public static RideDroneRelicRuntime GetOrCreate(PlayerManager owner)
         {
@@ -246,10 +279,10 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
             appliedThrusterModifiers.Clear();
 
-            if (!thrusterActive || !isActiveAndEnabled) return;
+            // 쌍발 추진기는 탑승 드론을 장착 중일 때만 작동합니다.
+            if (!thrusterActive || !isActiveAndEnabled || !IsMounted) return;
 
-            bool mounted = IsMounted;
-            float totalMoveSpeed = thrusterMoveSpeedPct + (mounted ? thrusterMountedMoveSpeedPct : 0f);
+            float totalMoveSpeed = thrusterMoveSpeedPct + thrusterMountedMoveSpeedPct;
             if (totalMoveSpeed > 0f)
             {
                 AddThrusterModifier(StatType.MoveSpeed, totalMoveSpeed, true);
@@ -258,7 +291,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 AddThrusterModifier(StatType.DashCooldown, -thrusterDashCooldownPct, true);
             }
-            if (mounted && thrusterMountedDashDistancePct > 0f)
+            if (thrusterMountedDashDistancePct > 0f)
             {
                 // PlayerManager.EffectiveDashDistance는 dashDuration 비율을 대시 거리에 반영합니다.
                 AddThrusterModifier(StatType.DashDuration, thrusterMountedDashDistancePct, true);
@@ -339,28 +372,16 @@ namespace Nytherion.Gameplay.Relics.Modules
         public RideDroneBombBot TrySpawnBombBot(bool forceIgnoreCombatCheck = false)
         {
             CleanupDeadBombBotReferences();
-            if (!bombBayActive || bombBotPrefab == null || playerManager == null) return null;
+            if (!bombBayActive || !IsMounted || bombBotPrefab == null || playerManager == null) return null;
             if (activeBombBots.Count >= EffectiveMaxBombBots) return null;
             if (!forceIgnoreCombatCheck && !HasAliveEnemyInCurrentRoom()) return null;
 
-            bool mounted = IsMounted;
             Vector3 playerPos = playerManager.transform.position;
-            Vector3 startPos;
-            Vector3 landPos;
-            if (mounted)
-            {
-                float verticalOffset = eightDirectionSprite != null && eightDirectionSprite.IsActive
-                    ? eightDirectionSprite.CurrentVerticalOffset : 0f;
-                float sideOffset = (activeBombBots.Count % 2 == 0 ? -0.18f : 0.18f);
-                startPos = playerPos + new Vector3(0f, -0.10f + verticalOffset, 0f);
-                landPos = playerPos + new Vector3(sideOffset, -0.45f, 0f);
-            }
-            else
-            {
-                float side = (bombSpawnSideToggle++ % 2 == 0) ? 1f : -1f;
-                startPos = playerPos + new Vector3(side * 0.45f, -0.05f, 0f);
-                landPos = playerPos + new Vector3(side * 0.45f, -0.35f, 0f);
-            }
+            float verticalOffset = eightDirectionSprite != null && eightDirectionSprite.IsActive
+                ? eightDirectionSprite.CurrentVerticalOffset : 0f;
+            float sideOffset = (activeBombBots.Count % 2 == 0 ? -0.18f : 0.18f);
+            Vector3 startPos = playerPos + new Vector3(0f, -0.10f + verticalOffset, 0f);
+            Vector3 landPos = playerPos + new Vector3(sideOffset, -0.45f, 0f);
 
             ObjectPoolManager pool = ResolveObjectPool();
             GameObject botObj = pool != null
@@ -595,7 +616,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             SyncDroneVisuals();
         }
 
-        private float GetCurrentShieldRegenDelay() => IsMounted ? shieldMountedRegenDelay : shieldBaseRegenDelay;
+        private float GetCurrentShieldRegenDelay() => shieldMountedRegenDelay;
 
         private float ComputeTargetShieldMax()
         {
@@ -603,8 +624,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 ? playerHealth.MaxHealth
                 : (playerManager != null && playerManager.currentPlayerData != null
                     ? playerManager.currentPlayerData.maxHealth : 100f);
-            float mountedMult = IsMounted ? shieldMountedCapacityMult : 1f;
-            return Mathf.Max(1f, maxHealth * shieldBaseMaxHpRatio * mountedMult);
+            return Mathf.Max(1f, maxHealth * shieldBaseMaxHpRatio * shieldMountedCapacityMult);
         }
 
         private void RecalculateShieldCapacity(bool preserveState)
@@ -641,7 +661,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private float AbsorbIncomingDamage(float incomingDamage, Vector2 hitPoint)
         {
-            if (!shieldEquipped || !shieldIsUp || shieldCurrent <= 0f || incomingDamage <= 0f)
+            if (!shieldEquipped || !IsMounted || !shieldIsUp || shieldCurrent <= 0f || incomingDamage <= 0f)
             {
                 return incomingDamage;
             }
@@ -667,7 +687,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private void SyncShieldAbsorberRegistration()
         {
-            PlayerHealth targetHealth = shieldEquipped && isActiveAndEnabled ? playerHealth : null;
+            PlayerHealth targetHealth = shieldEquipped && isActiveAndEnabled && IsMounted ? playerHealth : null;
             if (subscribedShieldHealth == targetHealth) return;
 
             if (subscribedShieldHealth != null)
@@ -743,7 +763,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private void HandlePlayerAttack(Vector2 direction, Vector3 targetPosition)
         {
-            if (!crystalActive || !isActiveAndEnabled) return;
+            if (!crystalActive || !isActiveAndEnabled || !IsMounted) return;
             if (playerHealth != null && playerHealth.CurrentHealth <= 0f) return;
             if (laserCooldownRemaining > 0f) return;
             if (laserInstance != null && laserInstance.IsBusy) return;
@@ -755,20 +775,19 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         public bool TriggerFocusLaser(Vector2 aimDirection)
         {
-            if (!crystalActive || playerManager == null) return false;
+            if (!crystalActive || !IsMounted || playerManager == null) return false;
             if (laserCooldownRemaining > 0f) return false;
             if (laserInstance != null && laserInstance.IsBusy) return false;
 
             EnsureLaserInstance();
             if (laserInstance == null) return false;
 
-            bool mounted = IsMounted;
-            laserCooldownRemaining = mounted ? crystalMountedCooldown : crystalBaseCooldown;
+            laserCooldownRemaining = crystalMountedCooldown;
             laserFireCount++;
 
             if (aimDirection.sqrMagnitude > 0.0001f) lastLaserAimDirection = aimDirection.normalized;
             float attackPower = GetPlayerAttackPower(playerManager);
-            float tickDamage = attackPower * crystalDamageRatio * (mounted ? crystalMountedDamageMult : 1f);
+            float tickDamage = attackPower * crystalDamageRatio * crystalMountedDamageMult;
 
             ResolveLaserOriginAndSorting(lastLaserAimDirection, out Vector2 origin, out int sortingLayerId, out int sortingOrder);
             laserInstance.BeginCharge(
@@ -843,6 +862,78 @@ namespace Nytherion.Gameplay.Relics.Modules
         }
 
         // ============================================================
+        // B5. 연발 급탄기 (DroneBurstFeeder)
+        // ============================================================
+        public void ApplyBurstFeeder(
+            object source,
+            int shotsPerMuzzle,
+            float damageMultiplier,
+            float baseShotInterval,
+            float cooldownFillRatio)
+        {
+            burstFeederSource = source;
+            burstFeederActive = true;
+            burstFeederPendingRemove = false;
+            burstShotsPerMuzzle = Mathf.Max(1, shotsPerMuzzle);
+            burstDamageMultiplier = Mathf.Max(0.01f, damageMultiplier);
+            burstBaseShotInterval = Mathf.Max(0.005f, baseShotInterval);
+            burstCooldownFillRatio = Mathf.Clamp(cooldownFillRatio, 0.1f, 1f);
+        }
+
+        public void RequestRemoveBurstFeeder(object source)
+        {
+            if (burstFeederSource != source) return;
+            burstFeederPendingRemove = true;
+        }
+
+        private void CompleteRemoveBurstFeeder()
+        {
+            burstFeederSource = null;
+            burstFeederActive = false;
+            burstFeederPendingRemove = false;
+            burstShotsPerMuzzle = 1;
+            burstDamageMultiplier = 1f;
+        }
+
+        // ============================================================
+        // B6. 플라즈마 탄창 (DronePlasmaMagazine)
+        // ============================================================
+        public void ApplyPlasmaMagazine(
+            object source,
+            GameObject projectilePrefab,
+            GameObject muzzlePrefab,
+            float directDamageMultiplier,
+            float explosionDamageRatio,
+            float explosionRadius)
+        {
+            plasmaMagazineSource = source;
+            plasmaMagazineActive = true;
+            plasmaMagazinePendingRemove = false;
+            plasmaProjectilePrefab = projectilePrefab;
+            plasmaMuzzlePrefab = muzzlePrefab;
+            plasmaDirectDamageMultiplier = Mathf.Max(0.01f, directDamageMultiplier);
+            plasmaExplosionDamageRatio = Mathf.Max(0f, explosionDamageRatio);
+            plasmaExplosionRadius = Mathf.Max(0.05f, explosionRadius);
+        }
+
+        public void RequestRemovePlasmaMagazine(object source)
+        {
+            if (plasmaMagazineSource != source) return;
+            plasmaMagazinePendingRemove = true;
+        }
+
+        private void CompleteRemovePlasmaMagazine()
+        {
+            plasmaMagazineSource = null;
+            plasmaMagazineActive = false;
+            plasmaMagazinePendingRemove = false;
+            plasmaProjectilePrefab = null;
+            plasmaMuzzlePrefab = null;
+            plasmaDirectDamageMultiplier = 1f;
+            plasmaExplosionDamageRatio = 0f;
+        }
+
+        // ============================================================
         // 공통 업데이트·무기 교체·방 이동·사망·정리
         // ============================================================
         public void FlushPendingRemovals()
@@ -851,6 +942,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (bombBayPendingRemove) CompleteRemoveBombBay();
             if (shieldPendingRemove) CompleteRemoveShieldCore();
             if (crystalPendingRemove) CompleteRemoveFocusCrystal();
+            if (burstFeederPendingRemove) CompleteRemoveBurstFeeder();
+            if (plasmaMagazinePendingRemove) CompleteRemovePlasmaMagazine();
         }
 
         public void StepSimulation(float deltaTime, bool forceCombatForBombSpawn = false, Vector2? overrideLaserAim = null)
@@ -863,6 +956,13 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (deltaTime <= 0f) return;
 
             if (playerHealth != null && playerHealth.CurrentHealth <= 0f)
+            {
+                return;
+            }
+
+            // 드론 유물 4종은 탑승 드론을 장착 중일 때만 타이머·투하·재생·쿨타임을 진행합니다.
+            // 비장착 중에는 보호막 잔량·재생 대기·레이저 쿨타임·폭탄 타이머를 멈춘 채 보존합니다.
+            if (!IsMounted)
             {
                 return;
             }
@@ -901,7 +1001,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                         shieldCurrent = shieldMax;
                         shieldIsUp = true;
                         EnsureShieldVfxInstance();
-                        shieldVfxInstance?.PlaySpawn(thrusterActive && IsMounted);
+                        shieldVfxInstance?.PlaySpawn(thrusterActive);
                         SyncDroneVisuals();
                     }
                 }
@@ -957,6 +1057,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             FlushPendingRemovals();
             CheckMountedStateChange();
 
+            if (!IsMounted) return;
+
             if (shieldVfxInstance != null && shieldVfxInstance.State != RideDroneShieldVisualState.Hidden)
             {
                 SyncShieldVfxTransform();
@@ -967,6 +1069,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 Vector2 aimDir = ResolveLiveMouseAimDirection();
                 ResolveLaserOriginAndSorting(aimDir, out Vector2 origin, out int layerId, out int order);
                 laserInstance.SyncPoseAndSorting(origin, aimDir, layerId, order);
+                laserInstance.RefreshVisualGeometry();
             }
         }
 
@@ -988,7 +1091,30 @@ namespace Nytherion.Gameplay.Relics.Modules
             lastMountedState = mounted;
 
             RefreshThrusterModifiers();
-            RecalculateShieldCapacity(preserveState: true);
+            SyncShieldAbsorberRegistration();
+
+            if (!mounted)
+            {
+                // 드론 해제/다른 무기 교체 시 즉시 로봇 무폭발 회수, 보호막 VFX 숨김(파괴 연출 없음), 진행 중 레이저 취소
+                DespawnAllBombBotsWithoutExplosion();
+                shieldVfxInstance?.HideImmediate();
+                laserInstance?.CancelImmediate();
+            }
+            else
+            {
+                // 드론 재장착 시 보존된 보호막 잔량·재생 대기·타이머를 이어서 복원합니다.
+                RecalculateShieldCapacity(preserveState: true);
+                if (shieldEquipped && shieldIsUp && shieldCurrent > 0f)
+                {
+                    EnsureShieldVfxInstance();
+                    if (shieldVfxInstance != null && shieldVfxInstance.State == RideDroneShieldVisualState.Hidden)
+                    {
+                        shieldVfxInstance.PlaySpawn(thrusterActive);
+                    }
+                    SyncShieldVfxTransform();
+                }
+            }
+
             SyncDroneVisuals();
         }
 
@@ -1183,13 +1309,13 @@ namespace Nytherion.Gameplay.Relics.Modules
                 RefreshThrusterModifiers();
             }
 
-            // 비활성 후 재활성 시 기존 실드가 켜져 있던 경우에만 시각 복구(꺼져 있던 실드는 재충전하지 않음)
-            if (shieldEquipped && !shieldPendingRemove && shieldIsUp && shieldCurrent > 0f)
+            // 비활성 후 재활성 시 드론 탑승 중이고 기존 실드가 켜져 있던 경우에만 시각 복구(꺼져 있던 실드는 재충전하지 않음)
+            if (IsMounted && shieldEquipped && !shieldPendingRemove && shieldIsUp && shieldCurrent > 0f)
             {
                 EnsureShieldVfxInstance();
                 if (shieldVfxInstance != null && shieldVfxInstance.State == RideDroneShieldVisualState.Hidden)
                 {
-                    shieldVfxInstance.PlaySpawn(thrusterActive && IsMounted);
+                    shieldVfxInstance.PlaySpawn(thrusterActive);
                 }
                 SyncShieldVfxTransform();
             }

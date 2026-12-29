@@ -419,11 +419,11 @@ namespace Nytherion.Editor
             Sprite[] glowBoostFrontUpRight = ImportSheet($"{WeaponSpriteFolder}/RideDrone_ShieldGlow_Boost_Front_UpRight.png", new Vector2Int(96, 96), BodyPivot, false);
             Sprite[] glowBoostFrontUp = ImportSheet($"{WeaponSpriteFolder}/RideDrone_ShieldGlow_Boost_Front_Up.png", new Vector2Int(96, 96), BodyPivot, false);
 
-            // 5. B4 집속 수정 레이저 (Charge 48x48 x 8, Beam 32x24 x 9 FullRect, Muzzle 48x48 x 7, Impact 48x48 x 4)
+            // 5. B4 집속 수정 레이저 (Charge 48x48 x 8, Beam 32x24 x 9 FullRect, Muzzle 48x48 x 7, Impact 64x64 x 6)
             Sprite[] laserChargeFrames = ImportSheet($"{VfxSpriteFolder}/RideDrone_Laser_Charge.png", new Vector2Int(48, 48), CenterPivot, false);
             Sprite[] laserBeamFrames = ImportSheet($"{VfxSpriteFolder}/RideDrone_Laser_Beam.png", new Vector2Int(32, 24), CenterPivot, forceFullRect: true);
             Sprite[] laserMuzzleFrames = ImportSheet($"{VfxSpriteFolder}/RideDrone_Laser_Muzzle.png", new Vector2Int(48, 48), CenterPivot, false);
-            Sprite[] laserImpactFrames = ImportSheet($"{VfxSpriteFolder}/RideDrone_Laser_Impact.png", new Vector2Int(48, 48), CenterPivot, false);
+            Sprite[] laserImpactFrames = ImportSheet($"{VfxSpriteFolder}/RideDrone_Laser_Impact.png", new Vector2Int(64, 64), CenterPivot, false);
 
             // 6. 유물 아이콘 4종 (32x32 Single, 32PPU/Point/Uncompressed)
             Sprite thrusterIcon = ImportSingle($"{RelicIconFolder}/DroneThruster.png");
@@ -600,7 +600,7 @@ namespace Nytherion.Editor
                 so.FindProperty("beamLoopFrameDuration").floatValue = 0.06f;
                 so.FindProperty("beamEndFrameDuration").floatValue = 0.05f;
                 so.FindProperty("muzzleFrameDuration").floatValue = 0.06f;
-                so.FindProperty("impactFrameDuration").floatValue = 0.06f;
+                so.FindProperty("impactFrameDuration").floatValue = 0.05f;
                 so.ApplyModifiedPropertiesWithoutUndo();
             });
 
@@ -888,7 +888,7 @@ namespace Nytherion.Editor
                 AssertSheet($"{VfxSpriteFolder}/RideDrone_Laser_Charge.png", 8, CenterPivot);
                 AssertSheet($"{VfxSpriteFolder}/RideDrone_Laser_Beam.png", 9, CenterPivot);
                 AssertSheet($"{VfxSpriteFolder}/RideDrone_Laser_Muzzle.png", 7, CenterPivot);
-                AssertSheet($"{VfxSpriteFolder}/RideDrone_Laser_Impact.png", 4, CenterPivot);
+                AssertSheet($"{VfxSpriteFolder}/RideDrone_Laser_Impact.png", 6, CenterPivot);
 
                 if (File.Exists($"{VfxSpriteFolder}/RideDrone_Dash_Base.png") ||
                     File.Exists($"{VfxSpriteFolder}/RideDrone_Dash_Boost.png"))
@@ -1184,15 +1184,17 @@ namespace Nytherion.Editor
                     combat.currentWeapon = null;
                     runtime.StepSimulation(0f);
                     float unmountedMove = pm.currentPlayerData.moveSpeed;
+                    float unmountedDashCd = pm.currentPlayerData.dashCooldown;
                     float unmountedDashDist = pm.EffectiveDashDistance;
-                    if (Mathf.Abs(unmountedMove - Mathf.Min(8f, baseMoveSpeed * 1.10f)) > 0.02f ||
+                    if (Mathf.Abs(unmountedMove - baseMoveSpeed) > 0.02f ||
+                        Mathf.Abs(unmountedDashCd - baseDashCooldown) > 0.01f ||
                         Mathf.Abs(unmountedDashDist - baseDashDistance) > 0.02f)
                     {
-                        throw new InvalidOperationException($"B1 비탑승 전환 시 스탯 불일치: move={unmountedMove}, dist={unmountedDashDist}");
+                        throw new InvalidOperationException($"B1 비탑승 전환 시 스탯 완전 해제 실패: move={unmountedMove}, cd={unmountedDashCd}, dist={unmountedDashDist}");
                     }
                     combat.currentWeapon = drone;
                     runtime.StepSimulation(0f);
-                    results.Add($"PASS B1 쌍발 추진기 & Boost 대시: 기본/레벨2/탑승 강화(이속 {baseMoveSpeed:F2}->{unmountedMove:F2}->{level2MountedMove:F2}, 대시거리 {baseDashDistance:F2}->{mountedDashDist:F2}), Boost 몸체·Flame·Boost 대시/방이동 정리·무기교체 즉시 전환 확인");
+                    results.Add($"PASS B1 쌍발 추진기 & Boost 대시: 탑승 전용 스탯(이속 {baseMoveSpeed:F2}->{level2MountedMove:F2}, 대시거리 {baseDashDistance:F2}->{mountedDashDist:F2}), 비탑승 시 완전 해제({unmountedMove:F2}/{unmountedDashDist:F2}), Boost 몸체·Flame·Boost 대시/방이동 정리 확인");
                 });
 
                 runtime = RideDroneRelicRuntime.GetOrCreate(pm);
@@ -1268,26 +1270,28 @@ namespace Nytherion.Editor
                         throw new InvalidOperationException("B3 부분 흡수 또는 CurrentShield 미혼합 검증 실패");
                     }
 
-                    // 탑승/해제 10회 반복 시에도 실드 비율(12.5/22.5 == 8.333/15)이 이중 보정 없이 그대로 유지되어야 합니다.
-                    float expectedRatio = 12.5f / 22.5f;
+                    // 탑승/해제 10회 반복 시 비탑승에서는 흡수·VFX가 즉시 중단되고 실드 잔량(12.5/22.5)은 변동 없이 보존되어야 합니다.
                     for (int cycle = 0; cycle < 10; cycle++)
                     {
                         combat.currentWeapon = null;
                         runtime.StepSimulation(0f);
-                        if (Mathf.Abs(runtime.MaxShield - 15f) > 0.05f ||
-                            Mathf.Abs(runtime.CurrentShield - (15f * expectedRatio)) > 0.05f)
+                        if (runtime.IsShieldUp ||
+                            (runtime.ShieldVfxInstance != null && runtime.ShieldVfxInstance.State != RideDroneShieldVisualState.Hidden) ||
+                            Mathf.Abs(runtime.MaxShield - 22.5f) > 0.05f ||
+                            Mathf.Abs(runtime.CurrentShield - 12.5f) > 0.05f)
                         {
                             throw new InvalidOperationException(
-                                $"B3 무기 해제 {cycle + 1}회차 실드 비율 유지 실패: {runtime.CurrentShield:F4}/{runtime.MaxShield:F2} (기대 {15f * expectedRatio:F4}/15)");
+                                $"B3 무기 해제 {cycle + 1}회차 실드 중단/잔량 보존 실패: up={runtime.IsShieldUp}, {runtime.CurrentShield:F4}/{runtime.MaxShield:F2}");
                         }
 
                         combat.currentWeapon = drone;
                         runtime.StepSimulation(0f);
-                        if (Mathf.Abs(runtime.MaxShield - 22.5f) > 0.05f ||
-                            Mathf.Abs(runtime.CurrentShield - (22.5f * expectedRatio)) > 0.05f)
+                        if (!runtime.IsShieldUp ||
+                            Mathf.Abs(runtime.MaxShield - 22.5f) > 0.05f ||
+                            Mathf.Abs(runtime.CurrentShield - 12.5f) > 0.05f)
                         {
                             throw new InvalidOperationException(
-                                $"B3 무기 재탑승 {cycle + 1}회차 실드 비율 유지 실패: {runtime.CurrentShield:F4}/{runtime.MaxShield:F2} (기대 {22.5f * expectedRatio:F4}/22.5)");
+                                $"B3 무기 재탑승 {cycle + 1}회차 실드 잔량 복원 실패: up={runtime.IsShieldUp}, {runtime.CurrentShield:F4}/{runtime.MaxShield:F2}");
                         }
                     }
 
@@ -1301,27 +1305,25 @@ namespace Nytherion.Editor
                         throw new InvalidOperationException($"B3 초과 피해 전달/파괴 실패: up={runtime.IsShieldUp}, glow={drone.IsShieldGlowActive}, cs={health.CurrentShield}, hp={health.CurrentHealth}");
                     }
 
-                    // 재생 대기 진행 중에도 탑승/해제 10회 반복 시 진행도(3/7)가 이중 보정 없이 유지되어야 합니다.
+                    // 재생 대기 진행 중에도 탑승/해제 10회 반복 시 남은 시간(4.0초)이 멈춘 채 보존되어야 합니다.
                     runtime.StepSimulation(3f);
-                    float expectedProgress = 3f / 7f;
+                    float expectedRemain = 4f;
                     for (int cycle = 0; cycle < 10; cycle++)
                     {
                         combat.currentWeapon = null;
-                        runtime.StepSimulation(0f);
-                        float expectedUnmountedRemain = 10f * (1f - expectedProgress);
-                        if (Mathf.Abs(runtime.ShieldRegenRemaining - expectedUnmountedRemain) > 0.08f)
+                        runtime.StepSimulation(0.5f);
+                        if (Mathf.Abs(runtime.ShieldRegenRemaining - expectedRemain) > 0.08f)
                         {
                             throw new InvalidOperationException(
-                                $"B3 재생 대기 중 해제 {cycle + 1}회차 진행도 유지 실패: remain={runtime.ShieldRegenRemaining:F3} (기대 {expectedUnmountedRemain:F3})");
+                                $"B3 재생 대기 중 해제 {cycle + 1}회차 타이머 정지/보존 실패: remain={runtime.ShieldRegenRemaining:F3} (기대 {expectedRemain:F3})");
                         }
 
                         combat.currentWeapon = drone;
                         runtime.StepSimulation(0f);
-                        float expectedMountedRemain = 7f * (1f - expectedProgress);
-                        if (Mathf.Abs(runtime.ShieldRegenRemaining - expectedMountedRemain) > 0.08f)
+                        if (Mathf.Abs(runtime.ShieldRegenRemaining - expectedRemain) > 0.08f)
                         {
                             throw new InvalidOperationException(
-                                $"B3 재생 대기 중 재탑승 {cycle + 1}회차 진행도 유지 실패: remain={runtime.ShieldRegenRemaining:F3} (기대 {expectedMountedRemain:F3})");
+                                $"B3 재생 대기 중 재탑승 {cycle + 1}회차 타이머 복원 실패: remain={runtime.ShieldRegenRemaining:F3} (기대 {expectedRemain:F3})");
                         }
                     }
 
@@ -1403,11 +1405,11 @@ namespace Nytherion.Editor
 
                     combat.currentWeapon = null;
                     runtime.StepSimulation(0f);
-                    if (runtime.EffectiveMaxBombBots != 2)
-                        throw new InvalidOperationException($"B2 비탑승 최대 로봇 수 불일치: {runtime.EffectiveMaxBombBots}");
+                    if (runtime.EffectiveMaxBombBots != 0 || runtime.TrySpawnBombBot(forceIgnoreCombatCheck: true) != null)
+                        throw new InvalidOperationException($"B2 비탑승 시 투하 차단 실패: max={runtime.EffectiveMaxBombBots}");
                     combat.currentWeapon = drone;
                     runtime.StepSimulation(0f);
-                    results.Add($"PASS B2 폭탄 투하기 & 로봇: 전투 중 투하, 최대 2기/탑승 3기, Fall→Land→Idle→Follow→Idle→Chase→Arm→Explode 전이, 적 피해({hpEnemyBeforeBlast - mockEnemy.CurrentHealth:F1})/플레이어 무피해, 방 이동 무폭발 정리 확인");
+                    results.Add($"PASS B2 폭탄 투하기 & 로봇: 탑승 전용 최대 3기/비탑승 0기·투하 차단, Fall→Land→Idle→Follow→Idle→Chase→Arm→Explode 전이, 적 피해({hpEnemyBeforeBlast - mockEnemy.CurrentHealth:F1})/플레이어 무피해, 방 이동 무폭발 정리 확인");
                 });
 
                 // ===== B4: 집속 수정 레이저 =====
@@ -2849,8 +2851,8 @@ namespace Nytherion.Editor
             relic.relicName = "DroneThruster";
             relic.koreanName = "쌍발 추진기";
             relic.englishName = "Twin Thruster";
-            relic.description_KR = "이동 속도 +8% (레벨당 +2%p), 대시 재사용 대기시간 -8% (레벨당 -1.5%p).\n탑승 드론 장착 시 추가로 이동 속도 +10%, 대시 거리 +20%.";
-            relic.description_EN = "Move speed +8% (+2pp per level) and dash cooldown -8% (-1.5pp per level).\nWhile riding the Ride Drone, gain an additional +10% move speed and +20% dash distance.";
+            relic.description_KR = "탑승 드론 장착 시 이동 속도 +18% (레벨당 +2%p), 대시 재사용 대기시간 -8% (레벨당 -1.5%p), 대시 거리 +20%.";
+            relic.description_EN = "While riding the Ride Drone, gain +18% move speed (+2pp per level), -8% dash cooldown (-1.5pp per level), and +20% dash distance.";
             relic.Image = icon;
             relic.rarity = Rarity.Rare;
             relic.level = 1;
@@ -2864,8 +2866,8 @@ namespace Nytherion.Editor
             {
                 new RelicEffectModule
                 {
-                    description_KR = "이동 속도와 대시 재사용 대기시간을 보정하며, 탑승 드론 장착 시 추가 기동력을 얻습니다.",
-                    description_EN = "Improves move speed and dash cooldown, gaining extra mobility while riding the Ride Drone.",
+                    description_KR = "탑승 드론 장착 시 이동 속도와 대시 성능을 강화합니다.",
+                    description_EN = "Improves move speed and dash mobility while riding the Ride Drone.",
                     effects = new List<RelicEffectBase>
                     {
                         new DroneThrusterRelicEffect
@@ -2892,8 +2894,8 @@ namespace Nytherion.Editor
             relic.relicName = "DroneBombBay";
             relic.koreanName = "폭탄 투하기";
             relic.englishName = "Bomb Bay";
-            relic.description_KR = "전투 중 8초마다 공격력의 180% (레벨당 +20%p) 피해를 주는 폭탄 로봇을 투하합니다 (최대 2기).\n탑승 드론 장착 시 드론 아래에서 투하하며 최대 3기까지 운용합니다.";
-            relic.description_EN = "During combat, deploys a bomb bot every 8s that deals 180% attack damage (+20pp per level), up to 2 active.\nWhile riding the Ride Drone, drops from beneath the drone with up to 3 active.";
+            relic.description_KR = "탑승 드론 장착 시 전투 중 8초마다 공격력의 180% (레벨당 +20%p) 피해를 주는 폭탄 로봇을 투하합니다 (최대 3기).";
+            relic.description_EN = "While riding the Ride Drone, deploys a bomb bot every 8s during combat that deals 180% attack damage (+20pp per level), up to 3 active.";
             relic.Image = icon;
             relic.rarity = Rarity.Epic;
             relic.level = 1;
@@ -2907,8 +2909,8 @@ namespace Nytherion.Editor
             {
                 new RelicEffectModule
                 {
-                    description_KR = "전투 중 주기적으로 적을 추적해 폭발하는 폭탄 로봇을 투하합니다.",
-                    description_EN = "Periodically deploys bomb bots during combat that chase enemies and explode.",
+                    description_KR = "탑승 드론 장착 시 전투 중 주기적으로 적을 추적해 폭발하는 폭탄 로봇을 투하합니다.",
+                    description_EN = "While riding the Ride Drone, periodically deploys bomb bots during combat that chase enemies and explode.",
                     effects = new List<RelicEffectBase>
                     {
                         new DroneBombBayRelicEffect
@@ -2943,8 +2945,8 @@ namespace Nytherion.Editor
             relic.relicName = "DroneShieldCore";
             relic.koreanName = "보호막 발생기";
             relic.englishName = "Shield Projector";
-            relic.description_KR = "최대 체력의 15% (레벨당 +2%p) 피해를 흡수하는 보호막을 생성합니다. 파괴 후 10초 뒤 재생성됩니다.\n탑승 드론 장착 시 흡수량 +50%, 재생 대기 7초.";
-            relic.description_EN = "Generates a shield absorbing 15% of max health (+2pp per level), regenerating 10s after breaking.\nWhile riding the Ride Drone, +50% capacity and 7s regeneration.";
+            relic.description_KR = "탑승 드론 장착 시 최대 체력의 22.5% (레벨당 +3%p) 피해를 흡수하는 보호막을 생성합니다. 파괴 후 7초 뒤 재생성됩니다.";
+            relic.description_EN = "While riding the Ride Drone, generates a shield absorbing 22.5% of max health (+3pp per level), regenerating 7s after breaking.";
             relic.Image = icon;
             relic.rarity = Rarity.Epic;
             relic.level = 1;
@@ -2958,8 +2960,8 @@ namespace Nytherion.Editor
             {
                 new RelicEffectModule
                 {
-                    description_KR = "최대 체력 비례 전용 보호막을 주기적으로 생성합니다.",
-                    description_EN = "Periodically generates a dedicated shield scaling with max health.",
+                    description_KR = "탑승 드론 장착 시 최대 체력 비례 전용 보호막을 주기적으로 생성합니다.",
+                    description_EN = "While riding the Ride Drone, periodically generates a dedicated shield scaling with max health.",
                     effects = new List<RelicEffectBase>
                     {
                         new DroneShieldCoreRelicEffect
@@ -2986,8 +2988,8 @@ namespace Nytherion.Editor
             relic.relicName = "DroneFocusCrystal";
             relic.koreanName = "집속 수정";
             relic.englishName = "Focusing Crystal";
-            relic.description_KR = "공격 시 5초마다 예열 후 0.6초 동안 적을 관통하는 레이저를 발사해 0.1초마다 공격력의 35% (레벨당 +4%p) 피해를 줍니다.\n탑승 드론 장착 시 쿨타임 3.5초, 피해 +25%.";
-            relic.description_EN = "On attack, every 5s charges and fires a piercing laser for 0.6s dealing 35% attack damage (+4pp per level) every 0.1s.\nWhile riding the Ride Drone, 3.5s cooldown and +25% damage.";
+            relic.description_KR = "탑승 드론 장착 시 공격하면 3.5초마다 예열 후 0.6초 동안 적을 관통하는 레이저를 발사해 0.1초마다 공격력의 43.75% (레벨당 +5%p) 피해를 줍니다.";
+            relic.description_EN = "While riding the Ride Drone, attacking every 3.5s charges and fires a piercing laser for 0.6s dealing 43.75% attack damage (+5pp per level) every 0.1s.";
             relic.Image = icon;
             relic.rarity = Rarity.Epic;
             relic.level = 1;
@@ -3001,8 +3003,8 @@ namespace Nytherion.Editor
             {
                 new RelicEffectModule
                 {
-                    description_KR = "공격 시 주기적으로 마우스 방향을 따라가는 관통 레이저를 발사합니다.",
-                    description_EN = "Periodically fires a piercing laser toward the cursor when attacking.",
+                    description_KR = "탑승 드론 장착 시 공격하면 주기적으로 마우스 방향을 따라가는 관통 레이저를 발사합니다.",
+                    description_EN = "While riding the Ride Drone, periodically fires a piercing laser toward the cursor when attacking.",
                     effects = new List<RelicEffectBase>
                     {
                         new DroneFocusCrystalRelicEffect
@@ -3083,7 +3085,7 @@ namespace Nytherion.Editor
                 glowBoostFrontD.Length != 5 || glowBoostFrontDR.Length != 5 || glowBoostFrontR.Length != 5 || glowBoostFrontUR.Length != 5 || glowBoostFrontU.Length != 5)
                 throw new InvalidOperationException("B3 보호막/글로우 스프라이트 프레임 수 불일치");
 
-            if (laserCharge.Length != 8 || laserBeam.Length != 9 || laserMuzzle.Length != 7 || laserImpact.Length != 4)
+            if (laserCharge.Length != 8 || laserBeam.Length != 9 || laserMuzzle.Length != 7 || laserImpact.Length != 6)
                 throw new InvalidOperationException("B4 레이저 스프라이트 프레임 수 불일치");
 
             if (thrusterIcon == null || bombBayIcon == null || shieldCoreIcon == null || focusCrystalIcon == null)
