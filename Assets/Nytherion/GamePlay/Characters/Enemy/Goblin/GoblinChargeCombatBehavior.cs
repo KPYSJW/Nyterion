@@ -1,6 +1,7 @@
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using UnityEngine;
+using Nytherion.Data.ScriptableObjects.Enemy;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
@@ -68,6 +69,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private bool originalAgentUpdatePosition;
         private bool changedAgentUpdatePosition;
         private bool finishDashNextFixedUpdate;
+        private int chargesRemaining;
 
         private void Awake()
         {
@@ -104,6 +106,12 @@ namespace Nytherion.GamePlay.Characters.Enemy
         }
 
         public void EnterAttackState(EnemyAIController enemy)
+        {
+            chargesRemaining = enemy.Owner.HasElitePattern(EliteAttackPattern.Goblin) ? enemy.Owner.EliteAttackCount : 1;
+            BeginCharge(enemy);
+        }
+
+        private void BeginCharge(EnemyAIController enemy)
         {
             activeEnemy = enemy;
             damagedPlayerThisCharge = false;
@@ -151,8 +159,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 case ChargePhase.Ending:
                     if (enemy.IsAnimationFinished(chargeEndAnimation))
                     {
-                        nextChargeTime = Time.time + chargeCooldown;
-                        enemy.TransitionToState(enemy.chaseState);
+                        chargesRemaining--;
+                        if (chargesRemaining > 0) BeginCharge(enemy);
+                        else
+                        {
+                            nextChargeTime = Time.time + chargeCooldown +
+                                (enemy.Owner.IsElite ? Mathf.Max(0f, enemy.Owner.EliteSettings.recoveryDuration) : 0f);
+                            enemy.TransitionToState(enemy.chaseState);
+                        }
                     }
                     break;
             }
@@ -177,6 +191,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             traveledChargeDistance = 0f;
             damagedPlayerThisCharge = false;
             nextChargeTime = 0f;
+            chargesRemaining = 0;
             finishDashNextFixedUpdate = false;
         }
 
@@ -453,7 +468,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 if (!damagedPlayerThisCharge)
                 {
                     damagedPlayerThisCharge = true;
-                    float damage = enemyBase != null && enemyBase.enemyData != null ? enemyBase.enemyData.damageAmount : 0f;
+                    float damage = enemyBase != null ? enemyBase.AttackDamage : 0f;
                     dummy.TakeDamage(damage * (statusEffectManager != null ? statusEffectManager.GetOutgoingDamageMultiplier() : 1f));
                 }
                 finishDashNextFixedUpdate = true;
@@ -539,7 +554,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (enemyBase == null || enemyBase.enemyData == null)
                 return;
 
-            float damage = enemyBase.enemyData.damageAmount;
+            float damage = enemyBase.AttackDamage;
             if (statusEffectManager != null)
             {
                 damage *= statusEffectManager.GetOutgoingDamageMultiplier();

@@ -152,6 +152,7 @@ namespace Nytherion.Core.Managers
         private void HandlePlayerDied()
         {
             CurrentRunKillCount = 0;
+            ClearStatueBonuses();
         }
 
         private void HandleEnemyDamagedWithCrit(float damageAmount, bool isCritical)
@@ -262,6 +263,36 @@ namespace Nytherion.Core.Managers
         }
 
         private List<StatModifier> temporaryModifiers = new List<StatModifier>();
+        private readonly List<StatModifier> statueBonuses = new();
+
+        public void GrantStatueBonus(StatType stat, float value)
+        {
+            if (value <= 0f || float.IsNaN(value) || float.IsInfinity(value)) return;
+            float previousMax = playerHealth != null ? playerHealth.MaxHealth : 0f;
+            var bonus = statueBonuses.Find(entry => entry.stat == stat);
+            if (bonus == null)
+                statueBonuses.Add(new StatModifier { stat = stat, value = value, isPercentage = true });
+            else bonus.value += value;
+            RecalculateStats();
+            if (stat == StatType.MaxHealth && playerHealth != null)
+                playerHealth.Heal(Mathf.Max(0f, playerHealth.MaxHealth - previousMax));
+            SyncStatueBonuses();
+        }
+
+        public void ClearStatueBonuses()
+        {
+            statueBonuses.Clear();
+            if (currentPlayerData != null) RecalculateStats();
+            SyncStatueBonuses();
+        }
+
+        private void SyncStatueBonuses()
+        {
+            var saves = FindObjectOfType<SaveLoadManager>();
+            if (saves == null) return;
+            PopulateSaveData(saves.CurrentSaveData);
+            saves.RequestDeferredSave();
+        }
         private bool debugGuaranteedCritical;
         private WeaponData appliedRangedWeaponData;
         private float cachedNonWeaponFlatRangedDamage;
@@ -440,6 +471,7 @@ namespace Nytherion.Core.Managers
             {
                 allModifiers.AddRange(temporaryModifiers);
             }
+            allModifiers.AddRange(statueBonuses);
 
             // 고정 수치 먼저 적용
             float nonWeaponFlatRangedDamage = 0f;
@@ -632,13 +664,19 @@ namespace Nytherion.Core.Managers
         public override void PopulateSaveData(SaveData saveData)
         {
             if (saveData == null) return;
-
-           
+            saveData.statueBonuses = statueBonuses.ConvertAll(bonus => new StatModifier
+                { stat = bonus.stat, value = bonus.value, isPercentage = true });
         }
 
         public override void LoadFromSaveData(SaveData saveData)
         {
             if (saveData == null) return;
+            statueBonuses.Clear();
+            foreach (var bonus in saveData.statueBonuses ?? new List<StatModifier>())
+                if (bonus != null && bonus.value > 0f && !float.IsNaN(bonus.value) && !float.IsInfinity(bonus.value) &&
+                    (bonus.stat == StatType.RangedDamage || bonus.stat == StatType.MaxHealth || bonus.stat == StatType.RangedSpeed))
+                    statueBonuses.Add(new StatModifier { stat = bonus.stat, value = bonus.value, isPercentage = true });
+            if (currentPlayerData != null) RecalculateStats();
         }
     }
 }

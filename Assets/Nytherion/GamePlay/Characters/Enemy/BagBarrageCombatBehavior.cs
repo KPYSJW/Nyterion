@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Nytherion.Data.ScriptableObjects.Enemy;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
@@ -105,6 +106,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void ExitAttackState(EnemyAIController enemy)
         {
+            StopAllCoroutines();
             activeEnemy = null;
             if (phase != BarragePhase.Cooldown)
                 phase = BarragePhase.None;
@@ -112,6 +114,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void ResetForReuse()
         {
+            StopAllCoroutines();
             activeEnemy = null;
             phase = BarragePhase.None;
             completedAnimationLoops = 0;
@@ -137,33 +140,42 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 Instantiate(firingEffectPrefab, firePoint.position, Quaternion.identity);
             }
 
-            float damage = activeEnemy.enemyData != null
-                ? activeEnemy.enemyData.damageAmount
-                : 0f;
+            float damage = activeEnemy.Owner != null ? activeEnemy.Owner.AttackDamage : 0f;
+            EnemyBase owner = activeEnemy.Owner;
+            int volleyIndex = currentAnimationLoop / Mathf.Max(1, animationLoopsPerBarrage);
+            bool focused = owner != null && owner.HasElitePattern(EliteAttackPattern.Bag) &&
+                volleyIndex > barrageCount - Mathf.Max(1, owner.EliteSettings.focusedFinalVolleys);
+            Transform target = activeEnemy.player != null ? activeEnemy.player : activeEnemy.CurrentTarget;
+            Vector2 targetPosition = target != null ? (Vector2)target.position : (Vector2)firePoint.position;
+            float scatterRadius = focused ? Mathf.Max(0f, owner.EliteSettings.targetScatterRadius) : 0f;
 
             if (projectileDelayAfterEffect > 0f)
             {
-                StartCoroutine(SpawnBarrageAfterDelay(projectileCount, damage));
+                StartCoroutine(SpawnBarrageAfterDelay(projectileCount, damage, focused, targetPosition, scatterRadius));
                 return;
             }
 
-            SpawnProjectiles(projectileCount, damage);
+            SpawnProjectiles(projectileCount, damage, focused, targetPosition, scatterRadius);
         }
 
-        private IEnumerator SpawnBarrageAfterDelay(int projectileCount, float damage)
+        private IEnumerator SpawnBarrageAfterDelay(int projectileCount, float damage,
+            bool focused, Vector2 targetPosition, float scatterRadius)
         {
             yield return new WaitForSeconds(projectileDelayAfterEffect);
-            SpawnProjectiles(projectileCount, damage);
+            SpawnProjectiles(projectileCount, damage, focused, targetPosition, scatterRadius);
         }
 
-        private void SpawnProjectiles(int projectileCount, float damage)
+        private void SpawnProjectiles(int projectileCount, float damage,
+            bool focused, Vector2 targetPosition, float scatterRadius)
         {
-            if (projectilePrefab == null || firePoint == null)
+            if (projectilePrefab == null || firePoint == null || activeEnemy == null ||
+                activeEnemy.Owner == null || activeEnemy.Owner.isDead)
                 return;
 
             for (int i = 0; i < projectileCount; i++)
             {
-                SpawnProjectile(GetRandomTarget(), damage);
+                Vector2 destination = focused ? targetPosition + Random.insideUnitCircle * scatterRadius : GetRandomTarget();
+                SpawnProjectile(destination, damage);
             }
         }
 

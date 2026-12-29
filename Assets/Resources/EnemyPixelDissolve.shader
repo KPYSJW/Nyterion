@@ -11,6 +11,14 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
         _PixelGrid ("Pixel Grid", Vector) = (16,16,0,0)
         _SpriteUVRect ("Sprite UV Rect", Vector) = (0,0,1,1)
         _Seed ("Seed", Float) = 0
+        _EliteVisualScale ("Elite Visual Scale", Float) = 1
+        [PerRendererData] _ElitePivotWS ("Elite World Pivot", Vector) = (0,0,0,1)
+        _EliteTint ("Elite Tint", Color) = (1,1,1,1)
+        _EliteTintStrength ("Elite Tint Strength", Range(0,1)) = 0
+        _OutlineEnabled ("Outline Enabled", Float) = 0
+        _OutlineColor ("Outline Color", Color) = (0,0,0,1)
+        _OutlineWidth ("Outline Width (Pixels)", Range(0,4)) = 1
+        _OutlineAlphaThreshold ("Outline Alpha Threshold", Range(0,1)) = 1
     }
 
     SubShader
@@ -74,6 +82,15 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
             float4 _SpriteUVRect;
             float _DissolveAmount;
             float _Seed;
+            float4 _MainTex_TexelSize;
+            float _EliteVisualScale;
+            float4 _ElitePivotWS;
+            half4 _EliteTint;
+            float _EliteTintStrength;
+            float _OutlineEnabled;
+            half4 _OutlineColor;
+            float _OutlineWidth;
+            float _OutlineAlphaThreshold;
 
             #if USE_SHAPE_LIGHT_TYPE_0
             SHAPE_LIGHT(0)
@@ -98,7 +115,9 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteFlip);
                 #endif
 
-                output.positionCS = TransformObjectToHClip(input.positionOS);
+                float3 positionWS = TransformObjectToWorld(input.positionOS);
+                positionWS.xy += (positionWS.xy - _ElitePivotWS.xy) * (max(1.0, _EliteVisualScale) - 1.0);
+                output.positionCS = TransformWorldToHClip(positionWS);
                 output.uv = TRANSFORM_TEX(input.uv, _MainTex);
                 output.lightingUV =
                     half2(ComputeScreenPos(output.positionCS / output.positionCS.w).xy);
@@ -152,11 +171,36 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
+            half SpriteAlpha(float2 uv)
+            {
+                float2 maximumUV = _SpriteUVRect.xy + _SpriteUVRect.zw;
+                float2 inside = step(_SpriteUVRect.xy, uv) * step(uv, maximumUV);
+                return SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).a * inside.x * inside.y;
+            }
+
+            half OutlineCoverage(float2 uv, half sourceAlpha)
+            {
+                if (_OutlineEnabled < 0.5 || _OutlineWidth <= 0.0) return 0.0h;
+                float2 pixel = _MainTex_TexelSize.xy * _OutlineWidth;
+                half adjacent = max(SpriteAlpha(uv + float2(pixel.x, 0)), SpriteAlpha(uv - float2(pixel.x, 0)));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(0, pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv - float2(0, pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv + pixel));
+                adjacent = max(adjacent, SpriteAlpha(uv - pixel));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(pixel.x, -pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(-pixel.x, pixel.y)));
+                return adjacent * (1.0h - step(_OutlineAlphaThreshold, sourceAlpha));
+            }
+
             half4 LitDissolveFragment(Varyings input) : SV_Target
             {
-                half4 mainColor =
-                    SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
-                clip(mainColor.a - 0.001h);
+                half4 sourceColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half4 mainColor = sourceColor * input.color;
+                mainColor.rgb *= lerp(half3(1,1,1), _EliteTint.rgb, _EliteTintStrength);
+                half outlineAlpha = OutlineCoverage(input.uv, sourceColor.a) *
+                    _OutlineColor.a * input.color.a * (1.0h - mainColor.a);
+                half totalAlpha = mainColor.a + outlineAlpha;
+                clip(totalAlpha - 0.001h);
 
                 float corruptionHash;
                 float dissolveHash;
@@ -175,7 +219,7 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                 half4 mask = SAMPLE_TEXTURE2D(_MaskTex, sampler_MaskTex, input.uv);
                 SurfaceData2D surfaceData;
                 InputData2D inputData;
-                InitializeSurfaceData(mainColor.rgb, mainColor.a, mask, surfaceData);
+                InitializeSurfaceData(mainColor.rgb, totalAlpha, mask, surfaceData);
                 InitializeInputData(input.uv, input.lightingUV, inputData);
 
                 half4 litColor = CombinedShapeLightShared(surfaceData, inputData);
@@ -185,6 +229,9 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                     litColor.rgb,
                     _FragmentColor.rgb * flicker,
                     corruptionMask);
+                litColor.rgb = (litColor.rgb * mainColor.a + _OutlineColor.rgb * outlineAlpha) /
+                    max(totalAlpha, 0.0001h);
+                litColor.a = totalAlpha;
                 return litColor;
             }
             ENDHLSL
@@ -228,6 +275,15 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
             float4 _SpriteUVRect;
             float _DissolveAmount;
             float _Seed;
+            float4 _MainTex_TexelSize;
+            float _EliteVisualScale;
+            float4 _ElitePivotWS;
+            half4 _EliteTint;
+            float _EliteTintStrength;
+            float _OutlineEnabled;
+            half4 _OutlineColor;
+            float _OutlineWidth;
+            float _OutlineAlphaThreshold;
 
             Varyings UnlitDissolveVertex(Attributes input)
             {
@@ -239,7 +295,9 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteFlip);
                 #endif
 
-                output.positionCS = TransformObjectToHClip(input.positionOS);
+                float3 positionWS = TransformObjectToWorld(input.positionOS);
+                positionWS.xy += (positionWS.xy - _ElitePivotWS.xy) * (max(1.0, _EliteVisualScale) - 1.0);
+                output.positionCS = TransformWorldToHClip(positionWS);
                 output.uv = TRANSFORM_TEX(input.uv, _MainTex);
                 output.color = input.color * _Color * _RendererColor;
 
@@ -256,11 +314,36 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                 return frac(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453);
             }
 
+            half SpriteAlpha(float2 uv)
+            {
+                float2 maximumUV = _SpriteUVRect.xy + _SpriteUVRect.zw;
+                float2 inside = step(_SpriteUVRect.xy, uv) * step(uv, maximumUV);
+                return SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).a * inside.x * inside.y;
+            }
+
+            half OutlineCoverage(float2 uv, half sourceAlpha)
+            {
+                if (_OutlineEnabled < 0.5 || _OutlineWidth <= 0.0) return 0.0h;
+                float2 pixel = _MainTex_TexelSize.xy * _OutlineWidth;
+                half adjacent = max(SpriteAlpha(uv + float2(pixel.x, 0)), SpriteAlpha(uv - float2(pixel.x, 0)));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(0, pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv - float2(0, pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv + pixel));
+                adjacent = max(adjacent, SpriteAlpha(uv - pixel));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(pixel.x, -pixel.y)));
+                adjacent = max(adjacent, SpriteAlpha(uv + float2(-pixel.x, pixel.y)));
+                return adjacent * (1.0h - step(_OutlineAlphaThreshold, sourceAlpha));
+            }
+
             half4 UnlitDissolveFragment(Varyings input) : SV_Target
             {
-                half4 spriteColor =
-                    SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
-                clip(spriteColor.a - 0.001h);
+                half4 sourceColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half4 spriteColor = sourceColor * input.color;
+                spriteColor.rgb *= lerp(half3(1,1,1), _EliteTint.rgb, _EliteTintStrength);
+                half outlineAlpha = OutlineCoverage(input.uv, sourceColor.a) *
+                    _OutlineColor.a * input.color.a * (1.0h - spriteColor.a);
+                half totalAlpha = spriteColor.a + outlineAlpha;
+                clip(totalAlpha - 0.001h);
 
                 float2 rectSize = max(_SpriteUVRect.zw, float2(0.00001, 0.00001));
                 float2 localUV = saturate((input.uv - _SpriteUVRect.xy) / rectSize);
@@ -305,6 +388,9 @@ Shader "Nytherion/2D/Enemy Pixel Dissolve"
                     spriteColor.rgb,
                     _FragmentColor.rgb * flicker,
                     corruptionMask);
+                spriteColor.rgb = (spriteColor.rgb * spriteColor.a + _OutlineColor.rgb * outlineAlpha) /
+                    max(totalAlpha, 0.0001h);
+                spriteColor.a = totalAlpha;
                 return spriteColor;
             }
             ENDHLSL

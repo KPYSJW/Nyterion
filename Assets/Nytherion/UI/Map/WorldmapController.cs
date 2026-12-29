@@ -296,7 +296,8 @@ namespace Nytherion.UI.Map
                 CreateBorder(highlight, roomIconSize + 6f, 1.4f, new Color(1f, 0.96f, 0.80f));
                 marker.Highlight = highlight.gameObject;
                 var symbol = CreateRoot("RoomSymbol", iconRect);
-                marker.Symbol = CreateGlyph(symbol, SymbolForRoom(room.type), 1.5f);
+                marker.Symbol = CreateGlyph(symbol, EncounterMapSymbols.HasEncounter(room) ?
+                    EncounterMapSymbols.Glyph(room) : SymbolForRoom(room.type), 1.5f);
                 marker.SymbolRoot = symbol.gameObject;
                 var question = CreateRoot("UnknownRoom", iconRect);
                 marker.Question = CreateGlyph(question, new[] { "01110", "10001", "00010", "00100", "00000", "00100" }, 1.5f);
@@ -422,7 +423,11 @@ namespace Nytherion.UI.Map
                 bool visible = visibleRooms.Contains(room);
                 bool revealed = revealedRooms.Contains(room);
                 bool current = room == currentRoom;
-                int state = (visible ? 1 : 0) | (revealed ? 2 : 0) | (current ? 4 : 0) | (room.cleared ? 8 : 0);
+                bool encounter = EncounterMapSymbols.HasEncounter(room);
+                bool finished = encounter && EncounterMapSymbols.Finished(room);
+                bool failed = encounter && EncounterMapSymbols.Failed(room);
+                int state = (visible ? 1 : 0) | (revealed ? 2 : 0) | (current ? 4 : 0) | (room.cleared ? 8 : 0) |
+                    (finished ? 16 : 0) | (failed ? 32 : 0);
                 if (marker.State == state) continue;
                 visibilityChanged |= marker.Rect.gameObject.activeSelf != visible;
                 marker.State = state;
@@ -433,12 +438,13 @@ namespace Nytherion.UI.Map
                 marker.Fill.color = current ? new Color(0.23f, 0.18f, 0.10f) :
                     room.cleared && revealed ? new Color(0.68f, 0.60f, 0.42f, 0.55f) : PaperInk;
                 foreach (var border in marker.Border) border.color = ink;
-                foreach (var pixel in marker.Symbol) pixel.color = ink;
+                Color symbolColor = encounter ? EncounterMapSymbols.ColorFor(room) : ink;
+                foreach (var pixel in marker.Symbol) pixel.color = symbolColor;
                 foreach (var pixel in marker.Question) pixel.color = Ink;
                 marker.Highlight.SetActive(current);
                 marker.SymbolRoot.SetActive(revealed);
                 marker.QuestionRoot.SetActive(!revealed);
-                marker.Check.SetActive(revealed && room.cleared);
+                marker.Check.SetActive(revealed && (encounter ? finished && !failed : room.cleared));
             }
             foreach (var line in connectionMarkers)
             {

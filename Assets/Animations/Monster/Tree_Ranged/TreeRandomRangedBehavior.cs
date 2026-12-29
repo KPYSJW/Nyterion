@@ -170,7 +170,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             fireTimer -= Time.deltaTime;
             if (fireTimer > 0f) return;
 
-            if (CanPlayFireEffect())
+            if (CanPlayFireEffect() || (enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.RangedTree)))
                 fireSequence = StartCoroutine(PlayFireSequence());
             else
                 FireVolley();
@@ -180,12 +180,25 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private IEnumerator PlayFireSequence()
         {
-            fireEffect.SetActive(true);
-            fireEffectAnimator.Play("Effect", 0, 0f);
-            yield return new WaitForSeconds(projectileSpawnDelay);
+            if (CanPlayFireEffect())
+            {
+                fireEffect.SetActive(true);
+                fireEffectAnimator.Play("Effect", 0, 0f);
+                yield return new WaitForSeconds(projectileSpawnDelay);
+            }
 
             if (enemyBase == null || !enemyBase.isDead)
                 FireVolley();
+
+            if (enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.RangedTree))
+            {
+                for (int i = 1; i < enemyBase.EliteAttackCount; i++)
+                {
+                    yield return new WaitForSeconds(Mathf.Max(0.05f, enemyBase.EliteSettings.attackInterval));
+                    if (enemyBase.isDead) break;
+                    FireVolley();
+                }
+            }
 
             fireSequence = null;
         }
@@ -246,7 +259,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             if (enemyBase != null && enemyBase.enemyData != null &&
                 enemyBase.enemyData.damageAmount > 0f)
-                return enemyBase.enemyData.damageAmount;
+                return enemyBase.AttackDamage;
 
             return fallbackDamage;
         }

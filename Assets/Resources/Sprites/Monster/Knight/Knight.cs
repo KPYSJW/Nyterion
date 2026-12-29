@@ -117,10 +117,14 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 float targetSpeed =
                     baseSpeed + stableMoveTime * SpeedGainPerSecond;
 
-                currentSpeed = Mathf.Min(targetSpeed, MaxSpeed);
+                float maximum = MaxSpeed * (enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.Knight)
+                    ? Mathf.Max(1f, enemyBase.EliteSettings.speedMultiplier) : 1f);
+                currentSpeed = Mathf.Min(targetSpeed, maximum);
             }
             else
             {
+                bool eliteTurn = enemyBase != null && enemyBase.HasElitePattern(EliteAttackPattern.Knight);
+                if (eliteTurn) stableMoveTime = 0f;
                 stableMoveTime = Mathf.Max(
                     0f,
                     stableMoveTime - Time.deltaTime * SpeedLossPerSecond);
@@ -128,7 +132,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 currentSpeed = Mathf.MoveTowards(
                     currentSpeed,
                     baseSpeed,
-                    SpeedLossPerSecond * Time.deltaTime);
+                    SpeedLossPerSecond * (eliteTurn ? 3f : 1f) * Time.deltaTime);
             }
 
             agent.speed = currentSpeed;
@@ -313,7 +317,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             if (enemyBase == null || enemyBase.enemyData == null)
                 return 0f;
 
-            float damage = enemyBase.enemyData.damageAmount;
+            float damage = enemyBase.AttackDamage;
             if (statusEffectManager != null)
             {
                 damage *= statusEffectManager.GetOutgoingDamageMultiplier();

@@ -33,6 +33,8 @@ namespace Nytherion.Core.Data
         public ProgressionState progressionState;
 
         public DungeonMapSaveData dungeonMapData;
+        public int statueSpawnCount;
+        public List<StatModifier> statueBonuses = new();
 
         public SaveData()
         {
@@ -128,6 +130,27 @@ namespace Nytherion.Core.Data
         public bool cleared;
         public List<Vector2IntSaveData> floorTiles = new();
         public CrystalDefenseSaveData crystalDefense;
+        public StatueTrialSaveData statueTrial;
+    }
+
+    [Serializable]
+    public class StatueTrialSaveData
+    {
+        public float x;
+        public float y;
+        public string title;
+        public StatType stat;
+        public List<float> bonuses = new();
+        public List<int> monsterCounts = new();
+        public List<int> eliteCounts = new();
+        public int completedStages;
+        public bool battling;
+        public bool finished;
+        public bool failed;
+        public bool rewardGranted;
+        public float countdown;
+        public List<CrystalDefenseEnemySaveData> pending = new();
+        public List<CrystalDefenseEnemySaveData> enemies = new();
     }
 
     [Serializable]
@@ -162,6 +185,7 @@ namespace Nytherion.Core.Data
     public class CrystalDefenseEnemySaveData
     {
         public string enemyName;
+        public bool isElite;
         public float health;
         public float x;
         public float y;

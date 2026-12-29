@@ -1,5 +1,6 @@
 using Nytherion.GamePlay.Combat;
 using UnityEngine;
+using Nytherion.Data.ScriptableObjects.Enemy;
 
 namespace Nytherion.GamePlay.Characters.Enemy
 {
@@ -44,10 +45,11 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 position.x = body.bounds.center.x;
                 position.y = body.bounds.min.y;
             }
-            float damage = owner.enemyData != null ? owner.enemyData.damageAmount : fallbackDamage;
+            float damage = owner.enemyData != null ? owner.AttackDamage : fallbackDamage;
             if (statusEffects != null) damage *= statusEffects.GetOutgoingDamageMultiplier();
             lastAttackTime = Time.time;
-            for (int i = 0; i < Mathf.Max(1, strikeCount); i++)
+            int count = owner.HasElitePattern(EliteAttackPattern.Eel) ? owner.EliteProjectileCount : strikeCount;
+            for (int i = 0; i < Mathf.Max(1, count); i++)
             {
                 Vector3 strikePosition = position + (Vector3)(direction * (i * Mathf.Max(0.01f, strikeSpacing)));
                 EelLightningStrike strike = Instantiate(strikePrefab, strikePosition, Quaternion.identity);

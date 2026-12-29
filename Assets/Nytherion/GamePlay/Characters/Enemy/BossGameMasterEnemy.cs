@@ -58,7 +58,6 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         protected override void PlayDeathPresentation(System.Action onComplete)
         {
-            ApplyOutline(false);
             if (deathSequence != null && deathSequence.HasEffects)
                 deathSequence.Play(BodyRenderer, onComplete);
             else base.PlayDeathPresentation(onComplete);

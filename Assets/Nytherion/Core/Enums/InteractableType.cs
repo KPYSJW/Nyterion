@@ -7,6 +7,7 @@ namespace Nytherion.Core.Enums
         RelicAltar,
         ShopDealer,
         BossPortal,
-        CrystalDefense
+        CrystalDefense,
+        StatueTrial
     }
 }

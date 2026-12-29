@@ -23,6 +23,39 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private static Material sharedHitFlashMaterial;
         
         public EnemyData enemyData;
+        private static readonly EliteEnemySettings defaultEliteSettings = new();
+        private EnemyEliteController eliteController;
+        public bool IsElite { get; private set; }
+        public EliteEnemySettings EliteSettings => enemyData?.eliteSettings ?? defaultEliteSettings;
+        public EliteAttackPattern ElitePattern => IsElite
+            ? EliteSettings.ResolvePattern(enemyData.enemyName) : EliteAttackPattern.None;
+        public bool HasElitePattern(EliteAttackPattern pattern) => IsElite && ElitePattern == pattern;
+        public float AttackDamage => enemyData == null ? 0f : enemyData.damageAmount *
+            (IsElite ? Mathf.Max(1f, EliteSettings.damageMultiplier) : 1f);
+        public int EliteAttackCount => EliteSettings.attackCount > 0 ? EliteSettings.attackCount :
+            ElitePattern == EliteAttackPattern.Shooter ? 3 : 2;
+        public int EliteProjectileCount => EliteSettings.projectileCount > 0 ? EliteSettings.projectileCount :
+            ElitePattern == EliteAttackPattern.Eel ? 5 : 3;
+
+        public void SetElite(bool elite)
+        {
+            elite = elite && enemyData != null && EliteSettings.enabled && !HasUnlimitedHealth &&
+                !string.IsNullOrEmpty(enemyData.enemyName) &&
+                !enemyData.enemyName.StartsWith("Boss_", System.StringComparison.Ordinal);
+            if (IsElite == elite) return;
+            float healthRatio = MaxHealth > 0f ? currentHealth / MaxHealth : 1f;
+            IsElite = elite;
+            MaxHealth = InitialHealth * (elite ? Mathf.Max(1f, EliteSettings.healthMultiplier) : 1f);
+            currentHealth = MaxHealth * healthRatio;
+            if (elite)
+            {
+                if (eliteController == null) eliteController = gameObject.AddComponent<EnemyEliteController>();
+                eliteController.Apply(spriteRenderer, EliteSettings);
+                if (HasElitePattern(EliteAttackPattern.SwordFish) && GetComponent<SharkThrustMovement>() == null)
+                    gameObject.AddComponent<SharkThrustMovement>();
+            }
+            else eliteController?.ResetForReuse();
+        }
         private float currentHealth;
         public float CurrentHealth => currentHealth;
         public void RestoreEncounterHealth(float health)
@@ -174,6 +207,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 hitFlashCoroutine = null;
             }
             RestoreHitFlashMaterial();
+            eliteController?.ResetForReuse();
+            IsElite = false;
             if (spriteRenderer != null)
             {
                 spriteRenderer.color = originalColor;
@@ -290,11 +325,22 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         private void Die()
         {
+            BeginDeathPresentation(true);
+        }
+
+        public void DespawnWithDeathPresentation()
+        {
+            BeginDeathPresentation(false);
+        }
+
+        private void BeginDeathPresentation(bool grantKillRewards)
+        {
             if (isDead) return;
 
             isDead = true;
             IsDeathPresentationPlaying = true;
-            DropItems();
+            if (grantKillRewards) DropItems();
+            else currentHealth = 0f;
 
             if (aiController != null)
             {
@@ -307,7 +353,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 deathRoom.enemies.Remove(this);
             }
 
-            eventManager?.TriggerEnemyDeathEvent(this);
+            if (grantKillRewards) eventManager?.TriggerEnemyDeathEvent(this);
+            else homeRoom = null;
 
             // 사망 시 전파 효과를 처리한 뒤 소멸 연출 전에 상태 이상과 이펙트를 정리합니다.
             statusEffectManager?.ClearAllEffects();
@@ -468,7 +515,9 @@ namespace Nytherion.GamePlay.Characters.Enemy
             DungeonManager dungeon = FindObjectOfType<DungeonManager>();
             // Coins belong to the dungeon, so returning the dead enemy to its pool cannot remove them.
             Transform parent = dungeon != null ? dungeon.transform : null;
-            ItemPickup.SpawnGold(prefab, GetFootPosition(), enemyData.goldDropAmount, parent, currencyDataManager);
+            int gold = Mathf.RoundToInt(enemyData.goldDropAmount *
+                (IsElite ? Mathf.Max(1f, EliteSettings.goldMultiplier) : 1f));
+            ItemPickup.SpawnGold(prefab, GetFootPosition(), gold, parent, currencyDataManager);
         }
        /* private void OnCollisionEnter2D(Collision2D collision)
         {

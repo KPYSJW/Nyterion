@@ -1,5 +1,6 @@
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Combat.Behaviors;
+using Nytherion.Data.ScriptableObjects.Enemy;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Characters.Enemy
@@ -8,6 +9,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
     [DisallowMultipleComponent]
     public sealed class BundleEnemyCombatBehavior : MonoBehaviour, IEnemyCombatBehavior
     {
+        private const float EliteAttackPlaybackSpeed = 0.75f;
         [SerializeField] private MeleeAttackBehavior melee;
         [SerializeField] private RangedAttackBehavior ranged;
         [SerializeField] private bool useCombo;
@@ -19,6 +21,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
         private bool secondAttack;
         private Vector3 comboAimPosition;
         private bool hasComboAim;
+        private Animator attackAnimator;
+        private float animatorSpeedBeforeAttack;
 
         private IAttackBehavior Select(EnemyAIController enemy)
         {
@@ -36,6 +40,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
 
         public void EnterAttackState(EnemyAIController enemy)
         {
+            RestoreAttackPlaybackSpeed();
             enemy.StopMovement();
             secondAttack = false;
             hasComboAim = useCombo && enemy.CurrentTarget != null;
@@ -49,6 +54,12 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 return;
             }
             activeState = useCombo ? "Attack" : attack == (IAttackBehavior)melee ? "ShieldAttack" : "Shoot";
+            if (useCombo && enemy.Owner.HasElitePattern(EliteAttackPattern.Shark) && enemy.animator != null)
+            {
+                attackAnimator = enemy.animator;
+                animatorSpeedBeforeAttack = attackAnimator.speed;
+                attackAnimator.speed = animatorSpeedBeforeAttack * EliteAttackPlaybackSpeed;
+            }
             enemy.PlayAnimation(activeState);
         }
 
@@ -61,6 +72,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 return;
             }
             if (!enemy.IsAnimationFinished(activeState) && !IsFirstAttackFollowUpReady(enemy)) return;
+            if (activeState == "Shoot" && ranged != null && ranged.IsBurstActive) return;
             melee?.DeactivateCollider();
             if (useCombo && !secondAttack)
             {
@@ -75,7 +87,8 @@ namespace Nytherion.GamePlay.Characters.Enemy
                 return;
             }
             secondAttackThrust?.Cancel();
-            readyAt = Time.time + recoveryDuration;
+            readyAt = Time.time + recoveryDuration +
+                (enemy.Owner.IsElite ? Mathf.Max(0f, enemy.Owner.EliteSettings.recoveryDuration) : 0f);
             // Both the combo and Police attacks chase while their cooldown runs.
             enemy.TransitionToState(enemy.chaseState);
         }
@@ -116,6 +129,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
         {
             secondAttackThrust?.Cancel();
             melee?.DeactivateCollider();
+            RestoreAttackPlaybackSpeed();
             enemy.ClearForcedFacingDirection();
             activeState = null;
             hasComboAim = false;
@@ -129,6 +143,13 @@ namespace Nytherion.GamePlay.Characters.Enemy
             secondAttack = false;
             hasComboAim = false;
             melee?.DeactivateCollider();
+            RestoreAttackPlaybackSpeed();
+        }
+
+        private void RestoreAttackPlaybackSpeed()
+        {
+            if (attackAnimator != null) attackAnimator.speed = animatorSpeedBeforeAttack;
+            attackAnimator = null;
         }
 
         private void OnDisable() => ResetForReuse();

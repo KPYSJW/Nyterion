@@ -33,6 +33,7 @@ namespace Nytherion.Core.Managers
         private CanvasGroup fadeCanvasGroup;
         private bool dungeonWaitSucceeded;
         private DungeonManager resolvedDungeon;
+        private bool playerCameraReady;
 
         protected override void Awake()
         {
@@ -89,35 +90,42 @@ namespace Nytherion.Core.Managers
         public void TransitionRoom(Action movePlayer)
         {
             if (IsTransitioning || movePlayer == null) return;
-            BeginTransition(RoomRoutine(movePlayer), false);
+            BeginTransition(null, false, movePlayer);
         }
 
-        private void BeginTransition(IEnumerator routine, bool notifySceneEvents)
+        private void BeginTransition(IEnumerator routine, bool notifySceneEvents, Action roomMove = null)
         {
             IsTransitioning = true;
-            StartCoroutine(TransitionRoutine(routine, notifySceneEvents));
+            StartCoroutine(TransitionRoutine(routine, notifySceneEvents, roomMove));
         }
 
-        private IEnumerator TransitionRoutine(IEnumerator routine, bool notifySceneEvents)
+        private IEnumerator TransitionRoutine(IEnumerator routine, bool notifySceneEvents, Action roomMove)
         {
             float previousTimeScale = Time.timeScale;
             InputManager input = InputManager.Instance;
             bool restorePlayerControls = input != null && input.PlayerControlsEnabled;
+            bool gameplayResumed = false;
+            void ResumeGameplay()
+            {
+                if (gameplayResumed) return;
+                gameplayResumed = true;
+                Time.timeScale = previousTimeScale;
+                if (restorePlayerControls && input != null) input.EnablePlayerControls();
+            }
             // Pause simulation so generation/UI can continue without hidden attacks.
             Time.timeScale = 0f;
             try
             {
                 input?.DisablePlayerControls();
                 if (notifySceneEvents) OnSceneStartLoading?.Invoke();
-                yield return routine;
+                yield return roomMove != null ? RoomRoutine(roomMove, ResumeGameplay) : routine;
             }
             finally
             {
                 LoadingScreenView.Current?.Close();
                 IsTransitioning = false;
                 SetFadeAlpha(0f);
-                Time.timeScale = previousTimeScale;
-                if (restorePlayerControls && input != null) input.EnablePlayerControls();
+                ResumeGameplay();
             }
             if (notifySceneEvents) OnSceneLoaded?.Invoke();
         }
@@ -232,11 +240,23 @@ namespace Nytherion.Core.Managers
             LoadingScreenView.Current?.SetStatus("화면 마무리 중", 1f);
             SyncFinalPresentation(dungeon);
             while (Time.realtimeSinceStartup - loadingStarted < minimumLoadingDuration) yield return null;
+            LoadingScreenView.Current?.SetStatus("화면 준비 중");
+            yield return WaitForPlayerCamera();
+            if (!playerCameraReady)
+            {
+                yield return RecoverToTitle();
+                yield break;
+            }
             yield return FadeWithDuration(1f, 0.15f);
             yield return CloseLoadingScreen();
             SyncFinalPresentation(dungeon);
-            yield return null;
-            yield return new WaitForEndOfFrame();
+            // 로딩 씬 해제 중 콜백이 실행될 수 있으므로 검은 화면에서 한 번 더 확인합니다.
+            yield return WaitForPlayerCamera();
+            if (!playerCameraReady)
+            {
+                yield return RecoverToTitle();
+                yield break;
+            }
             yield return FadeWithDuration(0f, fadeInDuration);
         }
 
@@ -249,6 +269,46 @@ namespace Nytherion.Core.Managers
 
             FindObjectOfType<FollowCamera>()?.TeleportToPlayer();
             Canvas.ForceUpdateCanvases();
+        }
+
+        private IEnumerator WaitForPlayerCamera()
+        {
+            playerCameraReady = false;
+            float deadline = Time.realtimeSinceStartup + Mathf.Max(1f, dungeonReadyTimeout);
+            int stableFrames = 0;
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                if (resolvedDungeon == null || resolvedDungeon.GenerationFailed) break;
+                GameObject player = resolvedDungeon.playerObject;
+                Camera mainCamera = Camera.main;
+                FollowCamera follow = mainCamera != null ? mainCamera.GetComponent<FollowCamera>() :
+                    FindObjectOfType<FollowCamera>();
+                if (!resolvedDungeon.IsDungeonReady || player == null ||
+                    resolvedDungeon.FindCurrentPlayerRoom() == null || follow == null ||
+                    !follow.TryPrepareForPlayer(player.transform))
+                {
+                    stableFrames = 0;
+                    yield return null;
+                    continue;
+                }
+
+                Physics2D.SyncTransforms();
+                Vector3 playerPosition = player.transform.position;
+                // Allow Start, LateUpdate and a rendered frame while the loading cover is present.
+                yield return null;
+                if (resolvedDungeon != null && resolvedDungeon.IsDungeonReady && player != null &&
+                    follow != null && follow.IsAlignedWithPlayer(player.transform) &&
+                    (player.transform.position - playerPosition).sqrMagnitude <= 0.000001f)
+                {
+                    if (++stableFrames >= 2)
+                    {
+                        playerCameraReady = true;
+                        yield break;
+                    }
+                }
+                else stableFrames = 0;
+            }
+            Debug.LogError("[SceneTransition] Player/camera preparation failed or timed out; returning to Title.");
         }
 
         private IEnumerator CloseLoadingScreen()
@@ -268,13 +328,15 @@ namespace Nytherion.Core.Managers
             yield return FadeWithDuration(0f, fadeInDuration);
         }
 
-        private IEnumerator RoomRoutine(Action movePlayer)
+        private IEnumerator RoomRoutine(Action movePlayer, Action resumeGameplay)
         {
             yield return FadeWithDuration(1f, roomFadeOutDuration);
             movePlayer();
             Physics2D.SyncTransforms();
             FindObjectOfType<FollowCamera>()?.TeleportToPlayer();
             yield return null;
+            // Movement resumes with the reveal; IsTransitioning still prevents another portal trip.
+            resumeGameplay();
             yield return FadeWithDuration(0f, roomFadeInDuration);
         }
 

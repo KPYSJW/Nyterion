@@ -60,6 +60,15 @@ namespace Nytherion.UI.Map
         // 동적 아이콘 인스턴스 및 풀
         private RectTransform playerIconInstance;
         private readonly List<RectTransform> enemyIconPool = new List<RectTransform>();
+        private readonly List<EncounterMarker> encounterMarkers = new List<EncounterMarker>();
+
+        private sealed class EncounterMarker
+        {
+            public RoomFirstDungeonGenerator.Room Room;
+            public RectTransform Rect;
+            public Image[] Pixels;
+            public int State = -1;
+        }
 
         // 의존성 주입
         private DungeonManager _dungeonManager;
@@ -91,6 +100,7 @@ namespace Nytherion.UI.Map
             List<Tuple<Vector2Int, Vector2Int>> portalLinks = null)
         {
             isInitialized = false;
+            ClearEncounterMarkers();
             if (!ValidateInitializationParameters(visualizer)) return;
 
             this.roomFloorData = roomFloorData;
@@ -110,6 +120,7 @@ namespace Nytherion.UI.Map
 
             // 플레이어, 적 등 동적 아이콘을 초기화합니다.
             InitializeDynamicIcons();
+            InitializeEncounterMarkers(allRooms);
             isInitialized = true;
 
             UpdateViewPosition();
@@ -284,7 +295,76 @@ namespace Nytherion.UI.Map
                 playerIconInstance.anchoredPosition = WorldToMinimapPosition(_dungeonManager.playerObject.transform.position);
             }
             UpdateEnemyIcons();
+            UpdateEncounterMarkers();
             if (playerIconInstance != null) playerIconInstance.SetAsLastSibling();
+        }
+
+        private void InitializeEncounterMarkers(IEnumerable<RoomFirstDungeonGenerator.Room> rooms)
+        {
+            if (rooms == null || mapImage == null) return;
+            foreach (var room in rooms)
+            {
+                if (!EncounterMapSymbols.HasEncounter(room)) continue;
+                var root = new GameObject("EncounterMarker", typeof(RectTransform)).GetComponent<RectTransform>();
+                root.SetParent(mapImage.transform, false);
+                root.anchorMin = root.anchorMax = mapImage.rectTransform.pivot;
+                root.pivot = Vector2.one * 0.5f;
+                root.sizeDelta = new Vector2(18f, 18f);
+                var backing = new GameObject("Backing", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                backing.transform.SetParent(root, false);
+                backing.rectTransform.sizeDelta = root.sizeDelta;
+                backing.color = new Color(0.015f, 0.025f, 0.04f, 0.9f);
+                backing.raycastTarget = false;
+                var pixels = new List<Image>();
+                var glyph = EncounterMapSymbols.Glyph(room);
+                for (int y = 0; y < glyph.Length; y++)
+                for (int x = 0; x < glyph[y].Length; x++)
+                {
+                    if (glyph[y][x] != '1') continue;
+                    var pixel = new GameObject("Pixel", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                    pixel.transform.SetParent(root, false);
+                    pixel.rectTransform.sizeDelta = Vector2.one * 2f;
+                    pixel.rectTransform.anchoredPosition = new Vector2(x - (glyph[y].Length - 1) * 0.5f,
+                        (glyph.Length - 1) * 0.5f - y) * 2f;
+                    pixel.raycastTarget = false;
+                    pixels.Add(pixel);
+                }
+                encounterMarkers.Add(new EncounterMarker { Room = room, Rect = root, Pixels = pixels.ToArray() });
+                root.gameObject.SetActive(false);
+            }
+        }
+
+        private void UpdateEncounterMarkers()
+        {
+            Rect bounds = mapImage.rectTransform.rect;
+            foreach (var marker in encounterMarkers)
+            {
+                var room = marker.Room;
+                Vector3 world = room.statueState != null ? new Vector3(room.statueState.x, room.statueState.y) :
+                    room.crystalDefense != null ? room.crystalDefense.transform.position : (Vector3)room.center;
+                Vector2 position = WorldToMinimapPosition(world);
+                // Keep the whole glyph inside the minimap even when its UI has no clipping mask.
+                bool visible = position.x >= bounds.xMin + 9f && position.x <= bounds.xMax - 9f &&
+                    position.y >= bounds.yMin + 9f && position.y <= bounds.yMax - 9f;
+                marker.Rect.gameObject.SetActive(visible);
+                marker.Rect.anchoredPosition = position;
+                int state = (EncounterMapSymbols.Finished(room) ? 1 : 0) | (EncounterMapSymbols.Failed(room) ? 2 : 0);
+                if (marker.State == state) continue;
+                marker.State = state;
+                Color color = EncounterMapSymbols.ColorFor(room);
+                foreach (var pixel in marker.Pixels) pixel.color = color;
+            }
+        }
+
+        private void ClearEncounterMarkers()
+        {
+            foreach (var marker in encounterMarkers)
+                if (marker.Rect != null)
+                {
+                    marker.Rect.gameObject.SetActive(false);
+                    Destroy(marker.Rect.gameObject);
+                }
+            encounterMarkers.Clear();
         }
 
         /// <summary>
@@ -400,7 +480,29 @@ namespace Nytherion.UI.Map
 
         private void OnDestroy()
         {
+            ClearEncounterMarkers();
             if (minimapTexture != null) Destroy(minimapTexture);
+        }
+    }
+
+    // Both maps read saved encounter state, including before scene objects are initialized.
+    internal static class EncounterMapSymbols
+    {
+        private static readonly string[] Crystal = { "0001000", "0011100", "0111110", "0111110", "0011100", "0001000", "0001000" };
+        private static readonly string[] Statue = { "0011100", "0011100", "0001000", "0111110", "0101010", "0011100", "1111111" };
+
+        public static bool HasEncounter(RoomFirstDungeonGenerator.Room room) => room != null &&
+            (room.statueState != null || room.type == RoomFirstDungeonGenerator.RoomType.Crystal);
+        public static string[] Glyph(RoomFirstDungeonGenerator.Room room) => room.statueState != null ? Statue : Crystal;
+        public static bool Finished(RoomFirstDungeonGenerator.Room room) => room.statueState != null ?
+            room.statueState.finished : room.crystalState?.finished == true;
+        public static bool Failed(RoomFirstDungeonGenerator.Room room) => room.statueState != null ?
+            room.statueState.failed : room.crystalState?.failed == true;
+        public static Color ColorFor(RoomFirstDungeonGenerator.Room room)
+        {
+            Color color = room.statueState != null ? new Color(1f, 0.78f, 0.25f) : new Color(0.3f, 0.9f, 1f);
+            if (Finished(room)) color.a = 0.4f;
+            return color;
         }
     }
 
