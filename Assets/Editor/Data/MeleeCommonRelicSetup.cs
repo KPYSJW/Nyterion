@@ -567,6 +567,7 @@ namespace Nytherion.Editor
             List<string> failures,
             StringBuilder report)
         {
+            using var sceneCleanup = new EditorSceneCleanupScope();
             Scene previewScene = EditorSceneManager.NewPreviewScene();
             var cleanupObjects = new List<UnityEngine.Object>();
             RelicEffectController effectController = null;

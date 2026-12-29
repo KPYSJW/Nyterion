@@ -1184,6 +1184,7 @@ namespace Nytherion.Editor
         private static void VerifyReloadAndCombatBehavior(OutlawWeaponData sourceData, List<string> results)
         {
             const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+            using var sceneCleanup = new EditorSceneCleanupScope();
             Scene preview = EditorSceneManager.NewPreviewScene();
             OutlawWeaponData data = Object.Instantiate(sourceData);
             try
@@ -1721,6 +1722,7 @@ namespace Nytherion.Editor
         private static void VerifyElementAmmoBehavior(OutlawWeaponData sourceData, List<string> results)
         {
             const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+            using var sceneCleanup = new EditorSceneCleanupScope();
             Scene preview = EditorSceneManager.NewPreviewScene();
             OutlawWeaponData data = Object.Instantiate(sourceData);
             try

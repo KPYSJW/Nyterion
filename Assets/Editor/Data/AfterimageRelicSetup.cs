@@ -644,6 +644,7 @@ namespace Nytherion.Editor
                 return;
             }
 
+            using var sceneCleanup = new EditorSceneCleanupScope();
             var cleanupObjects = new List<UnityEngine.Object>();
             RelicEffectController effectController = null;
 

@@ -118,6 +118,7 @@ namespace Nytherion.Editor
             var keys = AnimationUtility.GetObjectReferenceCurve(clip,
                 EditorCurveBinding.PPtrCurve("Visual", typeof(SpriteRenderer), "m_Sprite"));
             Require(keys.Take(6).Select(key => key.value).SequenceEqual(frames), "6프레임 순서");
+            using var sceneCleanup = new EditorSceneCleanupScope();
             Scene scene = EditorSceneManager.NewPreviewScene();
             ObjectPoolManager previousPool = ObjectPoolManager.Instance;
             PropertyInfo poolInstance = typeof(ObjectPoolManager).GetProperty("Instance");

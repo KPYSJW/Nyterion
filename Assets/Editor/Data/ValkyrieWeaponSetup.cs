@@ -561,6 +561,7 @@ namespace Nytherion.Editor
         private static void VerifyGameplayAndBehaviors(WeaponData sourceData, List<string> results)
         {
             const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+            using var sceneCleanup = new EditorSceneCleanupScope();
             Scene preview = EditorSceneManager.NewPreviewScene();
             WeaponData data = Object.Instantiate(sourceData);
             GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);

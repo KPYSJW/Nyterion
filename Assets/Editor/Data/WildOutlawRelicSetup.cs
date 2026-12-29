@@ -821,6 +821,7 @@ namespace Nytherion.Editor
             List<string> failures,
             StringBuilder report)
         {
+            using var sceneCleanup = new EditorSceneCleanupScope();
             var cleanupObjects = new List<UnityEngine.Object>();
 
             try
@@ -1408,6 +1409,7 @@ namespace Nytherion.Editor
                 return;
             }
 
+            using var sceneCleanup = new EditorSceneCleanupScope();
             GameObject instance = UnityEngine.Object.Instantiate(prefab);
             try
             {
