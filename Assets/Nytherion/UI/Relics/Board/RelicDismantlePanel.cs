@@ -7,13 +7,14 @@ using Nytherion.Core.Utils;
 using Nytherion.GamePlay.Relics;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace Nytherion.UI.RelicBoard
 {
-    public class RelicDismantlePanel : MonoBehaviour
+    public class RelicDismantlePanel : MonoBehaviour, IScrollHandler
     {
         [SerializeField] private Transform slotParent;
         [SerializeField] private Button dismantleButton;
@@ -23,8 +24,15 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private TMP_Text expectedGoldText;
         [SerializeField] private GameObject emptyHint;
         [SerializeField] private GameObject[] replacedPanels;
+        [Header("페이지 UI")]
+        [SerializeField] private Button previousPageButton;
+        [SerializeField] private Button nextPageButton;
+        [SerializeField] private TMP_Text pageText;
+        [SerializeField, Min(1)] private int slotsPerPage = 15;
 
         private readonly List<GameObject> slots = new List<GameObject>();
+        private readonly HashSet<string> trackedStagedBlockIds = new HashSet<string>();
+        private int currentPage;
         private bool[] replacedPanelStates;
         private RelicManager manager;
         private CurrencyDataManager currency;
@@ -57,8 +65,21 @@ namespace Nytherion.UI.RelicBoard
             bulkStageButton.onClick.AddListener(StageByRarity);
             maxRarityDropdown.onValueChanged.RemoveListener(OnRarityChanged);
             maxRarityDropdown.onValueChanged.AddListener(OnRarityChanged);
+            if (previousPageButton != null)
+            {
+                previousPageButton.onClick.RemoveListener(ShowPreviousPage);
+                previousPageButton.onClick.AddListener(ShowPreviousPage);
+            }
+            if (nextPageButton != null)
+            {
+                nextPageButton.onClick.RemoveListener(ShowNextPage);
+                nextPageButton.onClick.AddListener(ShowNextPage);
+            }
             manager.OnRelicStateChanged += Refresh;
             currency.OnDataChanged += OnCurrencyChanged;
+            currentPage = 0;
+            SyncTrackedBlocks();
+            UpdatePagination(1);
             RefreshLocalization();
             if (!IsOpen) gameObject.SetActive(false);
         }
@@ -76,6 +97,8 @@ namespace Nytherion.UI.RelicBoard
                 replacedPanelStates[i] = replacedPanels[i].activeSelf;
                 replacedPanels[i].SetActive(false);
             }
+            currentPage = 0;
+            SyncTrackedBlocks();
             IsOpen = true;
             gameObject.SetActive(true);
             Refresh();
@@ -88,6 +111,8 @@ namespace Nytherion.UI.RelicBoard
             if (!IsOpen) return;
             IsOpen = false;
             manager?.ResetDismantle();
+            currentPage = 0;
+            trackedStagedBlockIds.Clear();
             gameObject.SetActive(false);
             for (int i = 0; i < replacedPanels.Length; i++)
                 if (replacedPanels[i] != null) replacedPanels[i].SetActive(replacedPanelStates[i]);
@@ -95,6 +120,27 @@ namespace Nytherion.UI.RelicBoard
             tooltip?.Hide();
             audioManager?.RequestUISound(UISoundType.Close);
         }
+
+        public void OnScroll(PointerEventData eventData)
+        {
+            if (!IsOpen || eventData == null || Mathf.Approximately(eventData.scrollDelta.y, 0f)) return;
+            ChangePage(eventData.scrollDelta.y > 0f ? -1 : 1);
+        }
+
+        public void ChangePage(int direction)
+        {
+            if (!IsOpen || manager == null) return;
+            int perPage = Mathf.Max(1, slotsPerPage);
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(manager.GetDismantleBlocks().Count / (float)perPage));
+            int nextPage = Mathf.Clamp(currentPage + direction, 0, pageCount - 1);
+            if (nextPage == currentPage) return;
+            tooltip?.Hide();
+            currentPage = nextPage;
+            Refresh();
+        }
+
+        private void ShowPreviousPage() => ChangePage(-1);
+        private void ShowNextPage() => ChangePage(1);
 
         public bool TryStage(RelicBlock block)
         {
@@ -153,7 +199,20 @@ namespace Nytherion.UI.RelicBoard
             }
             slots.Clear();
             List<RelicBlock> blocks = manager.GetDismantleBlocks();
-            foreach (RelicBlock block in blocks) slots.Add(gridUI.CreateDismantleSlot(block, slotParent));
+            int perPage = Mathf.Max(1, slotsPerPage);
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(blocks.Count / (float)perPage));
+            int firstAddedIndex = FindFirstAddedIndex(blocks);
+            if (firstAddedIndex >= 0)
+                currentPage = firstAddedIndex / perPage;
+            else
+                currentPage = Mathf.Clamp(currentPage, 0, pageCount - 1);
+            UpdateTrackedBlocks(blocks);
+
+            int startIndex = currentPage * perPage;
+            int visibleCount = Mathf.Clamp(blocks.Count - startIndex, 0, perPage);
+            for (int i = 0; i < visibleCount; i++)
+                slots.Add(gridUI.CreateDismantleSlot(blocks[startIndex + i], slotParent));
+
             long gold = manager.GetDismantleGold();
             expectedGoldText.text = LocalizationText.Get(
                 LocalizationTables.UI,
@@ -165,10 +224,39 @@ namespace Nytherion.UI.RelicBoard
                 gold <= int.MaxValue - (long)currency.GetGold();
             resetButton.interactable = blocks.Count > 0;
             if (emptyHint != null) emptyHint.SetActive(blocks.Count == 0);
+            UpdatePagination(pageCount);
             Rarity maxRarity = (Rarity)maxRarityDropdown.value;
             bulkStageButton.interactable = manager.GetStorageBlocks().Any(block =>
                 gridUI.IsStorageVisible(block) &&
                 block.SourceData.rarity >= Rarity.Common && block.SourceData.rarity <= maxRarity);
+        }
+
+        private int FindFirstAddedIndex(List<RelicBlock> blocks)
+        {
+            for (int i = 0; i < blocks.Count; i++)
+                if (blocks[i] != null && !trackedStagedBlockIds.Contains(blocks[i].BlockId)) return i;
+            return -1;
+        }
+
+        private void SyncTrackedBlocks()
+        {
+            trackedStagedBlockIds.Clear();
+            if (manager == null) return;
+            UpdateTrackedBlocks(manager.GetDismantleBlocks());
+        }
+
+        private void UpdateTrackedBlocks(List<RelicBlock> blocks)
+        {
+            trackedStagedBlockIds.Clear();
+            for (int i = 0; i < blocks.Count; i++)
+                if (blocks[i] != null) trackedStagedBlockIds.Add(blocks[i].BlockId);
+        }
+
+        private void UpdatePagination(int pageCount)
+        {
+            if (previousPageButton != null) previousPageButton.interactable = currentPage > 0;
+            if (nextPageButton != null) nextPageButton.interactable = currentPage + 1 < pageCount;
+            if (pageText != null) pageText.text = $"{currentPage + 1}/{pageCount}";
         }
 
         private void CacheLocalizedLabels()
@@ -272,6 +360,12 @@ namespace Nytherion.UI.RelicBoard
             Close();
             if (manager != null) manager.OnRelicStateChanged -= Refresh;
             if (currency != null) currency.OnDataChanged -= OnCurrencyChanged;
+            if (dismantleButton != null) dismantleButton.onClick.RemoveListener(Dismantle);
+            if (resetButton != null) resetButton.onClick.RemoveListener(ResetItems);
+            if (bulkStageButton != null) bulkStageButton.onClick.RemoveListener(StageByRarity);
+            if (maxRarityDropdown != null) maxRarityDropdown.onValueChanged.RemoveListener(OnRarityChanged);
+            if (previousPageButton != null) previousPageButton.onClick.RemoveListener(ShowPreviousPage);
+            if (nextPageButton != null) nextPageButton.onClick.RemoveListener(ShowNextPage);
         }
     }
 }

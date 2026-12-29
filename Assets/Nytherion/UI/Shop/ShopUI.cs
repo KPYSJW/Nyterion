@@ -34,11 +34,38 @@ namespace Nytherion.UI.Controllers
         private Button shopAdvancedRerollButton;
         private TextMeshProUGUI shopAdvancedRerollCostText;
 
+        [Header("상점 결과 공개 연출")]
+        [Tooltip("등급 공개 전 충전 단계에서 반복 재생할 스프라이트 프레임")]
+        [SerializeField] private Sprite[] revealChargeFrames;
+        [Tooltip("영웅 등급 공개 폭발 연출 스프라이트 프레임")]
+        [SerializeField] private Sprite[] revealEpicFrames;
+        [Tooltip("전설 등급 공개 전 균열 연출 스프라이트 프레임")]
+        [SerializeField] private Sprite[] revealCrackFrames;
+        [Tooltip("전설 등급 공개 폭발 연출 스프라이트 프레임")]
+        [SerializeField] private Sprite[] revealLegendaryFrames;
+
         private ShopData currentShopData;
         private const float SELL_PRICE_RATIO = 0.7f;
         private const float RerollInputCooldown = 0.3f;
         private const float RevealSkipGuardDuration = 0.35f;
         private const float PostRevealRerollGuardDuration = 0.45f;
+        private const float RevealSlotPixelWidth = 24f;
+        private const float RevealDimmerMaxAlpha = 0.78f;
+        private const float RevealDimmerFadeInDuration = 0.15f;
+        private const float RevealDimmerFadeOutDuration = 0.42f;
+        private const float RevealLegendaryDimmerFadeOutDelay = 0.85f;
+        private const float RevealChargeDuration = 0.9f;
+        private const float RevealChargeFrameDuration = 0.06f;
+        private const float RevealEpicBurstStart = 1.05f;
+        private const float RevealLegendaryCrackStart = 1.0f;
+        private const float RevealLegendaryBurstStart = 1.6f;
+        private const float RevealCrackFrameDuration = 0.09f;
+        private const float RevealBurstFrameDuration = 0.05f;
+        private const int RevealEpicOpenFrameIndex = 2;
+        private const int RevealLegendaryOpenFrameIndex = 3;
+        private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor");
+        private static readonly Color LegendaryHoldFlashColor = new Color(60f / 255f, 34f / 255f, 20f / 255f, 1f);
         private InventoryDataManager inventoryDataManager;
         private CurrencyDataManager currencyDataManager;
         private EventManager eventManager;
@@ -59,7 +86,7 @@ namespace Nytherion.UI.Controllers
         private float nextRerollAllowedTime;
         private Coroutine revealRoutine;
         private GameObject revealOverlay;
-        private Material revealFlashMaterial;
+        private readonly List<Material> revealFlashMaterials = new List<Material>();
         private readonly List<ShopSlotUI> concealedSlots = new List<ShopSlotUI>();
 
         private void Update()
@@ -692,24 +719,25 @@ namespace Nytherion.UI.Controllers
         private void BeginReveal()
         {
             if (!IsOpen || !isActiveAndEnabled || shopSlots == null) return;
+            concealedSlots.Clear();
             foreach (ShopSlotUI slot in shopSlots)
             {
                 if (slot != null && slot.gameObject.activeInHierarchy && slot.CanPlayReveal)
                     concealedSlots.Add(slot);
             }
             if (concealedSlots.Count == 0) return;
+
             Shader flashShader = Shader.Find("Custom/SpriteFlash");
             if (flashShader == null)
             {
                 concealedSlots.Clear();
                 return;
             }
-            revealFlashMaterial = new Material(flashShader) { hideFlags = HideFlags.DontSave };
-            revealFlashMaterial.SetFloat("_FlashAmount", 1f);
+
             isRevealing = true;
             skipRevealRequested = false;
             revealSkipAllowedTime = Time.unscaledTime + RevealSkipGuardDuration;
-            revealRoutine = StartCoroutine(RevealRoutine());
+            revealRoutine = StartCoroutine(RevealRoutine(flashShader));
         }
 
         private void TrySkipReveal()
@@ -718,14 +746,36 @@ namespace Nytherion.UI.Controllers
             skipRevealRequested = true;
         }
 
-        private IEnumerator RevealRoutine()
+        private sealed class RevealSlotState
         {
-            // 별도 화면 캔버스로 암전과 흰 슬롯만 표시하여 공개 전 등급 색상을 숨긴다.
+            public ShopSlotUI slot;
+            public bool isLegendary;
+            public Vector2 center;
+            public float pixelScale;
+            public Image cover;
+            public Image iconCover;
+            public Color coverOriginalColor;
+            public Color iconOriginalColor;
+            public Material flashMaterial;
+            public Image chargeImage;
+            public Image foregroundImage;
+            public Sprite[] burstFrames;
+            public float burstStart;
+            public float burstDuration;
+            public int revealOpenFrameIndex;
+            public bool revealed;
+            public bool coverHidden;
+        }
+
+        private IEnumerator RevealRoutine(Shader flashShader)
+        {
+            // 별도 화면 캔버스에 레이어 순서(암전 < 충전 < 슬롯 덮개 < 균열/폭발)를 맞춰 공개 연출을 구성한다.
             revealOverlay = new GameObject("상점 결과 공개", typeof(RectTransform), typeof(Canvas),
                 typeof(GraphicRaycaster));
             Canvas overlayCanvas = revealOverlay.GetComponent<Canvas>();
             overlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             overlayCanvas.sortingOrder = short.MaxValue;
+
             Image dimmer = CreateRevealImage("암전", revealOverlay.transform);
             dimmer.rectTransform.anchorMin = Vector2.zero;
             dimmer.rectTransform.anchorMax = Vector2.one;
@@ -746,28 +796,52 @@ namespace Nytherion.UI.Controllers
                 }
             });
             skipTrigger.triggers.Add(pointerDownEntry);
+
+            RectTransform chargeLayer = CreateRevealLayer("충전 이펙트 레이어", revealOverlay.transform);
+            RectTransform coverLayer = CreateRevealLayer("슬롯 덮개 레이어", revealOverlay.transform);
+            RectTransform foregroundLayer = CreateRevealLayer("전경 이펙트 레이어", revealOverlay.transform);
             Canvas.ForceUpdateCanvases();
 
-            var covers = new List<Image>();
-            var coverGroups = new List<CanvasGroup>();
-            var lightRays = new List<List<RevealRayVisual>>();
-            var centers = new List<Vector2>();
+            var states = new List<RevealSlotState>(concealedSlots.Count);
             var corners = new Vector3[4];
+            bool hasLegendary = false;
+            float lastBurstStart = 0f;
+            float lastLegendaryBurstStart = 0f;
+
             foreach (ShopSlotUI slot in concealedSlots)
             {
-                RectTransform slotRect = slot.transform as RectTransform;
+                RectTransform slotRect = slot != null ? slot.transform as RectTransform : null;
+                if (slotRect == null) continue;
+
                 Canvas sourceCanvas = slot.GetComponentInParent<Canvas>();
                 Camera sourceCamera = sourceCanvas != null && sourceCanvas.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay
                     ? sourceCanvas.rootCanvas.worldCamera : null;
                 slotRect.GetWorldCorners(corners);
                 Vector2 min = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[0]);
                 Vector2 max = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[2]);
+                Vector2 slotSize = max - min;
                 Vector2 center = (min + max) * 0.5f;
-                Image cover = CreateRevealImage("등급 비공개 슬롯", revealOverlay.transform);
-                cover.rectTransform.sizeDelta = max - min;
+                float pixelScale = Mathf.Max(0f, slotSize.x) / RevealSlotPixelWidth;
+
+                Rarity rarity = slot.CurrentItem != null && slot.CurrentItem.item is EquipmentData equipment
+                    ? equipment.rarity
+                    : Rarity.Epic;
+                bool isLegendary = rarity >= Rarity.Legendary;
+
+                Material flashMaterial = new Material(flashShader) { hideFlags = HideFlags.DontSave };
+                flashMaterial.SetFloat(FlashAmountId, 1f);
+                flashMaterial.SetColor(FlashColorId, new Color(0.25f, 0.25f, 0.25f, 1f));
+                revealFlashMaterials.Add(flashMaterial);
+
+                Image sourceSlotImage = slot.GetComponent<Image>();
+                Color coverOriginalColor = sourceSlotImage != null ? sourceSlotImage.color : Color.white;
+                Image cover = CreateRevealImage("등급 비공개 슬롯", coverLayer);
+                cover.rectTransform.sizeDelta = slotSize;
                 cover.rectTransform.position = center;
-                CopyRevealSprite(slot.GetComponent<Image>(), cover);
-                coverGroups.Add(cover.gameObject.AddComponent<CanvasGroup>());
+                CopyRevealSprite(sourceSlotImage, cover, flashMaterial);
+
+                Image iconCover = null;
+                Color iconOriginalColor = Color.white;
                 Image sourceIcon = slot.RevealIconImage;
                 if (sourceIcon != null && sourceIcon.enabled && sourceIcon.sprite != null)
                 {
@@ -775,121 +849,267 @@ namespace Nytherion.UI.Controllers
                     sourceIcon.rectTransform.GetWorldCorners(corners);
                     Vector2 iconMin = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[0]);
                     Vector2 iconMax = RectTransformUtility.WorldToScreenPoint(sourceCamera, corners[2]);
-                    Image iconCover = CreateRevealImage("상품 실루엣", cover.transform);
+                    iconOriginalColor = sourceIcon.color;
+                    iconCover = CreateRevealImage("상품 실루엣", cover.transform);
                     iconCover.rectTransform.sizeDelta = iconMax - iconMin;
                     iconCover.rectTransform.position = (iconMin + iconMax) * 0.5f;
-                    CopyRevealSprite(sourceIcon, iconCover);
+                    CopyRevealSprite(sourceIcon, iconCover, flashMaterial);
                 }
-                covers.Add(cover);
-                lightRays.Add(CreateRevealRays(revealOverlay.transform, max - min));
-                centers.Add(center);
+
+                Image chargeImage = CreateRevealImage("충전 이펙트", chargeLayer);
+                chargeImage.enabled = false;
+                Image foregroundImage = CreateRevealImage("공개 이펙트", foregroundLayer);
+                foregroundImage.enabled = false;
+
+                Sprite[] burstFrames = isLegendary ? revealLegendaryFrames : revealEpicFrames;
+                int burstFrameCount = burstFrames != null ? burstFrames.Length : 0;
+                float burstStart = isLegendary ? RevealLegendaryBurstStart : RevealEpicBurstStart;
+                int targetOpenFrameIndex = isLegendary ? RevealLegendaryOpenFrameIndex : RevealEpicOpenFrameIndex;
+                int revealOpenFrameIndex = burstFrameCount > 0
+                    ? Mathf.Min(targetOpenFrameIndex, burstFrameCount)
+                    : 0;
+
+                states.Add(new RevealSlotState
+                {
+                    slot = slot,
+                    isLegendary = isLegendary,
+                    center = center,
+                    pixelScale = pixelScale,
+                    cover = cover,
+                    iconCover = iconCover,
+                    coverOriginalColor = coverOriginalColor,
+                    iconOriginalColor = iconOriginalColor,
+                    flashMaterial = flashMaterial,
+                    chargeImage = chargeImage,
+                    foregroundImage = foregroundImage,
+                    burstFrames = burstFrames,
+                    burstStart = burstStart,
+                    burstDuration = burstFrameCount * RevealBurstFrameDuration,
+                    revealOpenFrameIndex = revealOpenFrameIndex
+                });
+
+                lastBurstStart = Mathf.Max(lastBurstStart, burstStart);
+                if (isLegendary)
+                {
+                    hasLegendary = true;
+                    lastLegendaryBurstStart = Mathf.Max(lastLegendaryBurstStart, burstStart);
+                }
                 slot.SetRevealConcealed(true);
             }
 
-            const float chargeDuration = 1.05f;
-            const float peakHoldDuration = 0.72f;
-            const float burstDuration = 0.5f;
-            const float revealDelay = 0.06f;
-            const float fadeDuration = 0.42f;
-            const float burstStart = chargeDuration + peakHoldDuration;
-            float elapsed = 0f;
-            while (elapsed < burstStart + burstDuration && !skipRevealRequested)
+            if (states.Count == 0)
             {
-                float charge = Mathf.Clamp01(elapsed / chargeDuration);
-                float burstTime = elapsed - burstStart;
-                float burstProgress = Mathf.Clamp01(burstTime / burstDuration);
-                float burstExpansion = 1f - Mathf.Pow(1f - burstProgress, 3f);
-                float fade = Mathf.Clamp01((burstTime - revealDelay) / fadeDuration);
-                float brightness = Mathf.SmoothStep(0.25f, 1f, charge);
-                revealFlashMaterial.SetColor("_FlashColor", new Color(brightness, brightness, brightness, 1f));
-                dimmer.color = new Color(0f, 0f, 0f, 0.78f * Mathf.Clamp01(elapsed / 0.15f) * (1f - fade));
-                for (int i = 0; i < covers.Count; i++)
+                revealRoutine = null;
+                CancelReveal();
+                yield break;
+            }
+
+            float dimmerFadeOutStart = hasLegendary
+                ? lastLegendaryBurstStart + RevealLegendaryDimmerFadeOutDelay
+                : lastBurstStart;
+
+            float totalDuration = dimmerFadeOutStart + RevealDimmerFadeOutDuration;
+            for (int i = 0; i < states.Count; i++)
+            {
+                totalDuration = Mathf.Max(totalDuration, states[i].burstStart + states[i].burstDuration);
+            }
+
+            float elapsed = 0f;
+            while (elapsed < totalDuration && !skipRevealRequested)
+            {
+                float dimmerFadeIn = Mathf.Clamp01(elapsed / RevealDimmerFadeInDuration);
+                float dimmerFadeOut = elapsed < dimmerFadeOutStart
+                    ? 0f
+                    : Mathf.Clamp01((elapsed - dimmerFadeOutStart) / RevealDimmerFadeOutDuration);
+                float dimmerAlpha = RevealDimmerMaxAlpha * dimmerFadeIn * (1f - dimmerFadeOut);
+                dimmer.color = new Color(0f, 0f, 0f, dimmerAlpha);
+
+                for (int i = 0; i < states.Count; i++)
                 {
-                    float amplitude = burstTime < 0f ? Mathf.Lerp(1f, 5f, charge) : 0f;
-                    Vector2 shake = new Vector2(Mathf.Sin(elapsed * 83f + i * 2f),
-                        Mathf.Sin(elapsed * 107f + i * 3f)) * amplitude;
-                    Vector2 position = centers[i] + shake;
-                    covers[i].rectTransform.position = position;
-                    coverGroups[i].alpha = 1f - fade;
-                    UpdateRevealRays(lightRays[i], position, elapsed - chargeDuration,
-                        burstTime, burstExpansion, burstProgress);
-                    if (fade > 0f && concealedSlots[i] != null && concealedSlots[i].IsRevealConcealed)
-                        concealedSlots[i].SetRevealConcealed(false, playRarityEffect: false);
+                    UpdateRevealSlot(states[i], i, elapsed, dimmerAlpha);
                 }
+
                 elapsed += Time.unscaledDeltaTime;
                 yield return null;
             }
+
+            if (!skipRevealRequested)
+            {
+                // 큰 deltaTime으로 종료 시점을 한 번에 넘겼더라도 공개 처리를 보장한다.
+                for (int i = 0; i < states.Count; i++)
+                {
+                    RevealSlotState state = states[i];
+                    if (!state.revealed && state.slot != null && state.slot.IsRevealConcealed)
+                    {
+                        state.revealed = true;
+                        state.slot.SetRevealConcealed(false, playRarityEffect: false);
+                    }
+                }
+            }
+
             revealRoutine = null;
             CancelReveal();
             nextRerollAllowedTime = Mathf.Max(nextRerollAllowedTime, Time.unscaledTime + PostRevealRerollGuardDuration);
             RefreshShopUI();
         }
 
-        private sealed class RevealRayVisual
+        private void UpdateRevealSlot(RevealSlotState state, int slotIndex, float elapsed, float dimmerAlpha)
         {
-            public Image beam;
-            public Image core;
-            public Vector2 direction;
-            public float delay;
-            public float length;
-            public float width;
-            public float originRadius;
-        }
-
-        private static List<RevealRayVisual> CreateRevealRays(Transform parent, Vector2 slotSize)
-        {
-            const int rayCount = 8;
-            var rays = new List<RevealRayVisual>(rayCount);
-            float size = Mathf.Min(slotSize.x, slotSize.y);
-            for (int i = 0; i < rayCount; i++)
+            if (elapsed < RevealChargeDuration)
             {
-                // 서로 떨어진 방향으로 빛줄기를 차례로 추가한다.
-                float angle = 18f + i * 137.5f;
-                Vector2 direction = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad),
-                    Mathf.Sin(angle * Mathf.Deg2Rad));
-                Image beam = CreateRevealImage("공개 빛줄기", parent);
-                Image core = CreateRevealImage("빛줄기 중심광", parent);
-                foreach (Image image in new[] { beam, core })
+                // 0~0.9초 공통 충전 구간: 등급 차이를 드러내지 않고 흰 플래시, 흔들림, 충전 이펙트를 재생한다.
+                float chargeProgress = Mathf.Clamp01(elapsed / RevealChargeDuration);
+                float brightness = Mathf.SmoothStep(0.25f, 1f, chargeProgress);
+                state.flashMaterial.SetColor(FlashColorId, new Color(brightness, brightness, brightness, 1f));
+
+                float amplitude = Mathf.Lerp(1f, 5f, chargeProgress);
+                state.cover.rectTransform.position = state.center + ComputeRevealShake(elapsed, slotIndex, amplitude);
+
+                if (revealChargeFrames != null && revealChargeFrames.Length > 0)
                 {
-                    image.sprite = RarityLightEffect.GetGlowSprite();
-                    image.rectTransform.pivot = new Vector2(0f, 0.5f);
-                    image.rectTransform.localEulerAngles = new Vector3(0f, 0f, angle);
-                    image.color = Color.clear;
+                    int chargeIndex = Mathf.FloorToInt(elapsed / RevealChargeFrameDuration) % revealChargeFrames.Length;
+                    SetRevealEffectFrame(state.chargeImage, revealChargeFrames[chargeIndex], state.pixelScale, state.center);
                 }
-                rays.Add(new RevealRayVisual
+                else
                 {
-                    beam = beam,
-                    core = core,
-                    direction = direction,
-                    delay = i * 0.08f,
-                    length = size * (i % 2 == 0 ? 2.1f : 1.65f),
-                    width = size * (i % 3 == 0 ? 0.12f : 0.075f),
-                    originRadius = size * 0.08f
-                });
+                    state.chargeImage.enabled = false;
+                }
+
+                state.foregroundImage.enabled = false;
+                return;
             }
-            return rays;
+
+            state.chargeImage.enabled = false;
+
+            if (elapsed < state.burstStart)
+            {
+                if (!state.isLegendary)
+                {
+                    // 영웅: 흰 덮개를 유지한 채 폭발 직전까지 흔들림을 이어간다.
+                    state.flashMaterial.SetColor(FlashColorId, Color.white);
+                    state.cover.rectTransform.position = state.center + ComputeRevealShake(elapsed, slotIndex, 5f);
+                    state.foregroundImage.enabled = false;
+                }
+                else
+                {
+                    // 전설: 어두운 갈색 덮개로 전환 후 0.1초 정지했다가 균열 진행에 맞춰 흔들림을 강화한다.
+                    state.flashMaterial.SetColor(FlashColorId, LegendaryHoldFlashColor);
+                    if (elapsed < RevealLegendaryCrackStart)
+                    {
+                        state.cover.rectTransform.position = state.center;
+                        state.foregroundImage.enabled = false;
+                    }
+                    else
+                    {
+                        float crackElapsed = elapsed - RevealLegendaryCrackStart;
+                        float crackDuration = RevealLegendaryBurstStart - RevealLegendaryCrackStart;
+                        float crackProgress = Mathf.Clamp01(crackElapsed / crackDuration);
+                        float amplitude = Mathf.Lerp(1.5f, 7.5f, crackProgress);
+                        Vector2 coverPosition = state.center + ComputeRevealShake(elapsed, slotIndex, amplitude);
+                        state.cover.rectTransform.position = coverPosition;
+
+                        if (revealCrackFrames != null && revealCrackFrames.Length > 0)
+                        {
+                            int crackIndex = Mathf.Min(
+                                Mathf.FloorToInt(crackElapsed / RevealCrackFrameDuration),
+                                revealCrackFrames.Length - 1);
+                            SetRevealEffectFrame(state.foregroundImage, revealCrackFrames[crackIndex], state.pixelScale, coverPosition);
+                        }
+                        else
+                        {
+                            state.foregroundImage.enabled = false;
+                        }
+                    }
+                }
+
+                return;
+            }
+
+            // 폭발 구간: 흔들림을 멈추고 등급별 폭발 프레임을 순차 재생한다.
+            state.cover.rectTransform.position = state.center;
+            if (!state.revealed)
+            {
+                state.flashMaterial.SetColor(FlashColorId, state.isLegendary ? LegendaryHoldFlashColor : Color.white);
+            }
+
+            float burstElapsed = elapsed - state.burstStart;
+            int burstIndex = Mathf.FloorToInt(burstElapsed / RevealBurstFrameDuration);
+
+            if (!state.revealed && burstIndex >= state.revealOpenFrameIndex)
+            {
+                state.revealed = true;
+                RestoreRevealSlotCover(state);
+                if (state.slot != null && state.slot.IsRevealConcealed)
+                {
+                    state.slot.SetRevealConcealed(false, playRarityEffect: false);
+                }
+            }
+
+            if (state.revealed && !state.coverHidden && dimmerAlpha <= 0f)
+            {
+                state.coverHidden = true;
+                state.cover.gameObject.SetActive(false);
+            }
+
+            if (state.burstFrames != null && burstIndex >= 0 && burstIndex < state.burstFrames.Length)
+            {
+                SetRevealEffectFrame(state.foregroundImage, state.burstFrames[burstIndex], state.pixelScale, state.center);
+            }
+            else
+            {
+                state.foregroundImage.enabled = false;
+            }
         }
 
-        private static void UpdateRevealRays(List<RevealRayVisual> rays, Vector2 center,
-            float rayTime, float burstTime, float burstExpansion, float burstProgress)
+        private static Vector2 ComputeRevealShake(float elapsed, int slotIndex, float amplitude)
         {
-            foreach (RevealRayVisual ray in rays)
+            if (amplitude <= 0f) return Vector2.zero;
+            return new Vector2(
+                Mathf.Sin(elapsed * 83f + slotIndex * 2f),
+                Mathf.Sin(elapsed * 107f + slotIndex * 3f)) * amplitude;
+        }
+
+        private static void SetRevealEffectFrame(Image target, Sprite sprite, float pixelScale, Vector2 position)
+        {
+            if (target == null) return;
+            if (sprite == null)
             {
-                float opening = Mathf.Clamp01((rayTime - ray.delay) / 0.14f);
-                // 가느다란 빛줄기가 하나씩 뻗은 뒤, 폭발 순간 함께 굵어지고 밖으로 퍼진다.
-                float length = ray.length * Mathf.Lerp(0.12f, 1f, opening) *
-                    Mathf.Lerp(1f, 1.65f, burstExpansion);
-                float width = ray.width * Mathf.Lerp(0.15f, 1f, opening) *
-                    (burstTime < 0f ? 1f : Mathf.Lerp(3.5f, 1f, burstExpansion));
-                float alpha = opening * (1f - Mathf.SmoothStep(0f, 1f, burstProgress));
-                Vector2 origin = center + ray.direction * (ray.originRadius + burstExpansion * ray.length * 0.2f);
-                ray.beam.rectTransform.position = origin;
-                ray.core.rectTransform.position = origin;
-                ray.beam.rectTransform.sizeDelta = new Vector2(length, width);
-                ray.core.rectTransform.sizeDelta = new Vector2(length * 0.85f, width * 0.22f);
-                ray.beam.color = new Color(1f, 1f, 1f, alpha * 0.75f);
-                ray.core.color = new Color(1f, 1f, 1f, alpha);
+                target.enabled = false;
+                return;
             }
+
+            target.sprite = sprite;
+            target.rectTransform.sizeDelta = sprite.rect.size * pixelScale;
+            target.rectTransform.position = position;
+            target.enabled = true;
+        }
+
+        private static void RestoreRevealSlotCover(RevealSlotState state)
+        {
+            // 암전이 남아 있는 동안 먼저 공개된 슬롯이 어둡게 보이지 않도록 오버레이 덮개를 원래 색으로 유지한다.
+            if (state.cover != null)
+            {
+                state.cover.material = null;
+                state.cover.color = state.coverOriginalColor;
+            }
+
+            if (state.iconCover != null)
+            {
+                state.iconCover.material = null;
+                state.iconCover.color = state.iconOriginalColor;
+            }
+        }
+
+        private static RectTransform CreateRevealLayer(string objectName, Transform parent)
+        {
+            GameObject layerObject = new GameObject(objectName, typeof(RectTransform));
+            layerObject.transform.SetParent(parent, false);
+            RectTransform rect = layerObject.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            return rect;
         }
 
         private static Image CreateRevealImage(string objectName, Transform parent)
@@ -898,12 +1118,14 @@ namespace Nytherion.UI.Controllers
             visual.transform.SetParent(parent, false);
             Image image = visual.GetComponent<Image>();
             image.raycastTarget = false;
+            image.material = null;
+            image.color = Color.white;
             image.rectTransform.anchorMin = Vector2.zero;
             image.rectTransform.anchorMax = Vector2.zero;
             return image;
         }
 
-        private void CopyRevealSprite(Image source, Image target)
+        private static void CopyRevealSprite(Image source, Image target, Material flashMaterial)
         {
             // 원본 스프라이트의 알파와 UI 표시 방식을 유지하고 RGB만 플래시 색으로 대체한다.
             // 스프라이트가 없으면 사각형을 그리지 않는다.
@@ -918,7 +1140,8 @@ namespace Nytherion.UI.Controllers
             target.fillClockwise = source.fillClockwise;
             target.fillOrigin = source.fillOrigin;
             target.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
-            target.material = revealFlashMaterial;
+            target.color = source.color;
+            target.material = flashMaterial;
         }
 
         private void CancelReveal()
@@ -936,8 +1159,11 @@ namespace Nytherion.UI.Controllers
                 Destroy(revealOverlay);
             }
             revealOverlay = null;
-            if (revealFlashMaterial != null) Destroy(revealFlashMaterial);
-            revealFlashMaterial = null;
+            for (int i = 0; i < revealFlashMaterials.Count; i++)
+            {
+                if (revealFlashMaterials[i] != null) Destroy(revealFlashMaterials[i]);
+            }
+            revealFlashMaterials.Clear();
             skipRevealRequested = false;
             revealSkipAllowedTime = 0f;
             isRevealing = false;

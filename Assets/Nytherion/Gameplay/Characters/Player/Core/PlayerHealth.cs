@@ -29,8 +29,12 @@ namespace Nytherion.GamePlay.Characters.Player
         public float CurrentShield { get; private set; }
         public float MaxShield { get; private set; }
         public Sprite ShieldBarSprite { get; private set; }
+        /// <summary>전용 피해 흡수기가 피해를 흡수한 누적 횟수입니다. MeleeAttackCollider 등의 적중 판별에 사용됩니다.</summary>
+        public int DamageAbsorbCount { get; private set; }
         public event Action<float, float> ShieldChanged;
         public event Action<Vector2> ShieldHit;
+        /// <summary>전용 피해 흡수기(드론 실드 등)가 피해를 흡수했을 때 발생합니다. 기존 CurrentShield의 ShieldHit과 분리됩니다.</summary>
+        public event Action<Vector2> CustomShieldHit;
         public event Action<float> Overhealed;
         private UnityEngine.Object shieldSource;
 
@@ -68,6 +72,8 @@ namespace Nytherion.GamePlay.Characters.Player
             new System.Collections.Generic.List<float>();
         private readonly System.Collections.Generic.List<Func<float, Vector2, bool>> damageBlockers =
             new System.Collections.Generic.List<Func<float, Vector2, bool>>();
+        private readonly System.Collections.Generic.List<Func<float, Vector2, float>> damageAbsorbers =
+            new System.Collections.Generic.List<Func<float, Vector2, float>>();
         private readonly System.Collections.Generic.List<Func<bool>> deathPreventers =
             new System.Collections.Generic.List<Func<bool>>();
 
@@ -97,6 +103,19 @@ namespace Nytherion.GamePlay.Characters.Player
         public void UnregisterDamageBlocker(Func<float, Vector2, bool> blocker)
         {
             if (blocker != null) damageBlockers.Remove(blocker);
+        }
+
+        /// <summary>피해 감소 계산 뒤, 기존 CurrentShield 흡수 전에 남은 피해를 반환하는 전용 실드 흡수기를 등록합니다.</summary>
+        public void RegisterDamageAbsorber(Func<float, Vector2, float> absorber)
+        {
+            if (absorber != null && !damageAbsorbers.Contains(absorber))
+                damageAbsorbers.Add(absorber);
+        }
+
+        /// <summary>등록된 전용 실드 흡수기를 해제합니다.</summary>
+        public void UnregisterDamageAbsorber(Func<float, Vector2, float> absorber)
+        {
+            if (absorber != null) damageAbsorbers.Remove(absorber);
         }
 
         public void RegisterDeathPreventer(Func<bool> preventer)
@@ -220,6 +239,28 @@ namespace Nytherion.GamePlay.Characters.Player
                 amount *= incomingDamageMultipliers[i];
             }
             if (amount <= 0f) return;
+
+            if (damageAbsorbers.Count > 0)
+            {
+                float absorbedByCustomShield = 0f;
+                for (int i = 0; i < damageAbsorbers.Count; i++)
+                {
+                    Func<float, Vector2, float> absorber = damageAbsorbers[i];
+                    if (absorber == null) continue;
+                    float before = amount;
+                    amount = Mathf.Clamp(absorber(amount, hitPoint), 0f, before);
+                    absorbedByCustomShield += (before - amount);
+                    if (amount <= 0f) break;
+                }
+
+                if (absorbedByCustomShield > 0f)
+                {
+                    DamageAbsorbCount++;
+                    CustomShieldHit?.Invoke(hitPoint);
+                    GetComponent<PlayerController>()?.NotifyCombatActivity();
+                    if (amount <= 0f) return;
+                }
+            }
 
             float absorbed = Mathf.Min(CurrentShield, amount);
             if (absorbed > 0f)

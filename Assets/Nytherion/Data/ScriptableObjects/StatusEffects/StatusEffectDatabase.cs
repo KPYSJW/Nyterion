@@ -26,12 +26,14 @@ namespace Nytherion.Data.ScriptableObjects
 
         [Header("저주 이펙트")]
         public Nytherion.GamePlay.Combat.CurseAuraVFX curseAuraPrefab;
+        public Nytherion.GamePlay.Combat.BurnTickVFX curseParticlePrefab;
 
         [Header("신성 이펙트")]
         public Nytherion.GamePlay.Combat.HolySparkleVFX holySparklePrefab;
 
         [Header("어둠 이펙트")]
         public GameObject darknessEffectPrefab;
+        public Nytherion.GamePlay.Combat.BurnTickVFX darknessParticlePrefab;
 
         [Header("감전 이펙트")]
         public Nytherion.GamePlay.Combat.ShockStatusVFX shockStatusPrefab;

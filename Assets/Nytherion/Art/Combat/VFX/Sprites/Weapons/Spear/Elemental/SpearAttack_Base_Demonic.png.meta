@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: ba6f21648a2777647180a841798dd0c0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_0
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 400
+        width: 118
+        height: 72
+      alignment: 9
+      pivot: {x: 0.516949, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f407af3e4a7a69ff0800000000000000
+      internalID: 253494427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 313
+        width: 121
+        height: 71
+      alignment: 9
+      pivot: {x: 0.504132, y: 0.436620}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 910ba2606ffe5d650800000000000000
+      internalID: 181725097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_2
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 316
+        width: 121
+        height: 68
+      alignment: 9
+      pivot: {x: 0.487603, y: 0.441176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c9f0ed13e95e650800000000000000
+      internalID: 182363257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 245
+        width: 122
+        height: 67
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.417910}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57d19bf0ea613bfb0800000000000000
+      internalID: 12763890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 315
+        width: 106
+        height: 69
+      alignment: 9
+      pivot: {x: 0.405660, y: 0.405797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4d3edd2a9bb423f0800000000000000
+      internalID: 236001145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 38
+        width: 98
+        height: 40
+      alignment: 9
+      pivot: {x: 0.397959, y: -0.025000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ba45ef027f27ef70800000000000000
+      internalID: 163642342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Sweep_6
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 6
+        width: 12
+        height: 31
+      alignment: 9
+      pivot: {x: -3.166667, y: -0.096774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 159715f241e5ac2c0800000000000000
+      internalID: 170697241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 566
+        width: 75
+        height: 101
+      alignment: 9
+      pivot: {x: 0.306667, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ea137a2a76c96c0800000000000000
+      internalID: 142168166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 564
+        width: 67
+        height: 103
+      alignment: 9
+      pivot: {x: 0.208955, y: 0.466019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e14a504ffe8120310800000000000000
+      internalID: 223603901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 566
+        width: 69
+        height: 101
+      alignment: 9
+      pivot: {x: 0.202899, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93a485b2aa41519f0800000000000000
+      internalID: 8514761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 571
+        width: 70
+        height: 96
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f99c81bd624de970800000000000000
+      internalID: 95205852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 572
+        width: 71
+        height: 95
+      alignment: 9
+      pivot: {x: 0.211268, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5e30d69759e33b0800000000000000
+      internalID: 106980787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 575
+        width: 51
+        height: 92
+      alignment: 9
+      pivot: {x: 0.313725, y: 0.423913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f31673b2a496c36b0800000000000000
+      internalID: 147677692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Return_6
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 188
+        width: 17
+        height: 56
+      alignment: 9
+      pivot: {x: -1.117647, y: 0.178571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 581580af1c6d88520800000000000000
+      internalID: 103366208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_0
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 4
+        width: 79
+        height: 33
+      alignment: 9
+      pivot: {x: 0.367089, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712c35a16b37150e0800000000000000
+      internalID: 93731775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 38
+        width: 93
+        height: 40
+      alignment: 9
+      pivot: {x: 0.268817, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a32e0b5f8807c8a0800000000000000
+      internalID: 191422415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 42
+        width: 84
+        height: 36
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1775054f5378cc620800000000000000
+      internalID: 234827823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 40
+        width: 85
+        height: 38
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85e53d1fa940eac30800000000000000
+      internalID: 181798158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_4
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 43
+        width: 57
+        height: 35
+      alignment: 9
+      pivot: {x: 0.228070, y: 0.314286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16847acec5f7e4c10800000000000000
+      internalID: 101846466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Stab_5
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 13
+        width: 28
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52748aeb9ec103d90800000000000000
+      internalID: 117613239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 94
+        height: 35
+      alignment: 9
+      pivot: {x: 0.329787, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1b55a70862b72a30800000000000000
+      internalID: 263805423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 81
+        width: 108
+        height: 46
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc460feddc6a44bc0800000000000000
+      internalID: 267169179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 80
+        width: 114
+        height: 47
+      alignment: 9
+      pivot: {x: 0.280702, y: 0.446809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc823d6596dfdd580800000000000000
+      internalID: 82440983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 133
+        width: 113
+        height: 50
+      alignment: 9
+      pivot: {x: 0.300885, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf86459ce006a1c0800000000000000
+      internalID: 58346642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 130
+        width: 110
+        height: 53
+      alignment: 9
+      pivot: {x: 0.309091, y: 0.490566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bb20354239c36ea0800000000000000
+      internalID: 102804514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 80
+        width: 82
+        height: 47
+      alignment: 9
+      pivot: {x: 0.219512, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3df01d2841e0450800000000000000
+      internalID: 101830269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 7
+        width: 61
+        height: 30
+      alignment: 9
+      pivot: {x: -0.065574, y: 0.966667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07266b7697e427910800000000000000
+      internalID: 95150773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 80
+        width: 116
+        height: 47
+      alignment: 9
+      pivot: {x: 0.310345, y: 0.531915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d447e0846195100800000000000000
+      internalID: 18384967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 184
+        width: 150
+        height: 60
+      alignment: 9
+      pivot: {x: 0.253333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d923c43140e7d5b50800000000000000
+      internalID: 212772706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 129
+        width: 141
+        height: 54
+      alignment: 9
+      pivot: {x: 0.184397, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2e18cba3c7ba0d0800000000000000
+      internalID: 57136763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 184
+        width: 139
+        height: 60
+      alignment: 9
+      pivot: {x: 0.194245, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10917ab8cf30d49d0800000000000000
+      internalID: 216226030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 184
+        width: 134
+        height: 60
+      alignment: 9
+      pivot: {x: 0.179104, y: 0.516667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd36428842317f040800000000000000
+      internalID: 129559498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 128
+        width: 110
+        height: 55
+      alignment: 9
+      pivot: {x: 0.027273, y: 0.490909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa48cfb4c50b7c480800000000000000
+      internalID: 18917778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 79
+        width: 61
+        height: 48
+      alignment: 9
+      pivot: {x: -0.311475, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8611785298ed7cd0800000000000000
+      internalID: 170353701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 36
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: -79.000000, y: 10.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baad297d0ad89d460800000000000000
+      internalID: 143420273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_0
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 251
+        width: 125
+        height: 61
+      alignment: 9
+      pivot: {x: 0.248000, y: 0.524590}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc1fa96dff9102c0800000000000000
+      internalID: 146598780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 247
+        width: 165
+        height: 65
+      alignment: 9
+      pivot: {x: 0.224242, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee3aee396d164710800000000000000
+      internalID: 68421902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_2
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 392
+        width: 167
+        height: 80
+      alignment: 9
+      pivot: {x: 0.221557, y: 0.462500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73b672f1aa04eb470800000000000000
+      internalID: 104527240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 476
+        width: 162
+        height: 87
+      alignment: 9
+      pivot: {x: 0.203704, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45310b229158a0ee0800000000000000
+      internalID: 240039240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 474
+        width: 157
+        height: 89
+      alignment: 9
+      pivot: {x: 0.210191, y: 0.516854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b148a475fb3bd10c0800000000000000
+      internalID: 1183670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 385
+        width: 152
+        height: 87
+      alignment: 9
+      pivot: {x: 0.203947, y: 0.528736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2498641a327c63690800000000000000
+      internalID: 199810718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 473
+        width: 147
+        height: 90
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093a8a422dab4d080800000000000000
+      internalID: 227998598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 316
+        width: 114
+        height: 68
+      alignment: 9
+      pivot: {x: 0.114035, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe6ae32033966e810800000000000000
+      internalID: 38003814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Demonic_DashThrust_8
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 19
+        width: 4
+        height: 18
+      alignment: 9
+      pivot: {x: -20.750000, y: 0.277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 265fac98e70c49480800000000000000
+      internalID: 164386240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpearAttack_Base_Demonic_Sweep_0: 253494427
+      SpearAttack_Base_Demonic_Sweep_1: 181725097
+      SpearAttack_Base_Demonic_Sweep_2: 182363257
+      SpearAttack_Base_Demonic_Sweep_3: 12763890
+      SpearAttack_Base_Demonic_Sweep_4: 236001145
+      SpearAttack_Base_Demonic_Sweep_5: 163642342
+      SpearAttack_Base_Demonic_Sweep_6: 170697241
+      SpearAttack_Base_Demonic_Return_0: 142168166
+      SpearAttack_Base_Demonic_Return_1: 223603901
+      SpearAttack_Base_Demonic_Return_2: 8514761
+      SpearAttack_Base_Demonic_Return_3: 95205852
+      SpearAttack_Base_Demonic_Return_4: 106980787
+      SpearAttack_Base_Demonic_Return_5: 147677692
+      SpearAttack_Base_Demonic_Return_6: 103366208
+      SpearAttack_Base_Demonic_Stab_0: 93731775
+      SpearAttack_Base_Demonic_Stab_1: 191422415
+      SpearAttack_Base_Demonic_Stab_2: 234827823
+      SpearAttack_Base_Demonic_Stab_3: 181798158
+      SpearAttack_Base_Demonic_Stab_4: 101846466
+      SpearAttack_Base_Demonic_Stab_5: 117613239
+      SpearAttack_Base_Demonic_Thrust_0: 263805423
+      SpearAttack_Base_Demonic_Thrust_1: 267169179
+      SpearAttack_Base_Demonic_Thrust_2: 82440983
+      SpearAttack_Base_Demonic_Thrust_3: 58346642
+      SpearAttack_Base_Demonic_Thrust_4: 102804514
+      SpearAttack_Base_Demonic_Thrust_5: 101830269
+      SpearAttack_Base_Demonic_Thrust_6: 95150773
+      SpearAttack_Base_Demonic_Finish_0: 18384967
+      SpearAttack_Base_Demonic_Finish_1: 212772706
+      SpearAttack_Base_Demonic_Finish_2: 57136763
+      SpearAttack_Base_Demonic_Finish_3: 216226030
+      SpearAttack_Base_Demonic_Finish_4: 129559498
+      SpearAttack_Base_Demonic_Finish_5: 18917778
+      SpearAttack_Base_Demonic_Finish_6: 170353701
+      SpearAttack_Base_Demonic_Finish_7: 143420273
+      SpearAttack_Base_Demonic_DashThrust_0: 146598780
+      SpearAttack_Base_Demonic_DashThrust_1: 68421902
+      SpearAttack_Base_Demonic_DashThrust_2: 104527240
+      SpearAttack_Base_Demonic_DashThrust_3: 240039240
+      SpearAttack_Base_Demonic_DashThrust_4: 1183670
+      SpearAttack_Base_Demonic_DashThrust_5: 199810718
+      SpearAttack_Base_Demonic_DashThrust_6: 227998598
+      SpearAttack_Base_Demonic_DashThrust_7: 38003814
+      SpearAttack_Base_Demonic_DashThrust_8: 164386240
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

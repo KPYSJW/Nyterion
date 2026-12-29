@@ -16,6 +16,27 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("무기가 자체적으로 회전 및 스케일 제어를 제어할지 여부")]
         public virtual bool OverrideRotation => false;
 
+        /// <summary>무기 회전 대신 플레이어 위치에서 마우스 위치로의 방향을 조준 방향으로 사용할지 여부입니다.</summary>
+        public virtual bool AimsDirectlyAtMouse => false;
+
+        /// <summary>궤도 회전 대신 플레이어 손 위치에 고정해 회전할지 여부입니다.</summary>
+        public virtual bool UseHandPivotAim => false;
+
+        /// <summary>오른쪽 조준 기준 플레이어 원점 대비 손 위치 오프셋입니다.</summary>
+        public virtual Vector2 HandPivotOffset => Vector2.zero;
+
+        /// <summary>정면 위/아래 조준 시 좌우 반전 떨림을 줄이는 X축 이력 폭입니다.</summary>
+        public virtual float HandPivotFacingHysteresis => 0.08f;
+
+        /// <summary>손 위치 조준 시 마우스가 손에 너무 가까울 때 각도를 유지하는 반경입니다.</summary>
+        public virtual float HandPivotDeadZoneRadius => 0.15f;
+
+        /// <summary>분신이 복제한 무기인지 여부입니다. 분신 무기는 탄약 소모나 HUD를 생성하지 않습니다.</summary>
+        public bool IsCloneWeapon { get; set; }
+
+        /// <summary>공용 차징(마나 차저) 입력이 시작될 때 호출됩니다.</summary>
+        public virtual void OnGenericChargePressStarted() { }
+
         /// <summary>공격 버튼을 누르고 있을 때 쿨다운마다 자동으로 재공격할 수 있는지 여부입니다.</summary>
         public virtual bool AllowAutoFire => true;
 
@@ -37,7 +58,7 @@ namespace Nytherion.GamePlay.Combat
         /// <summary>공격 버튼을 마지막으로 누른 시각입니다.</summary>
         protected float LastAttackPressTime { get; private set; } = float.NegativeInfinity;
 
-        public void SetAttackHeld(bool held)
+        public virtual void SetAttackHeld(bool held)
         {
             if (held && !IsAttackHeld) LastAttackPressTime = Time.time;
             IsAttackHeld = held;
@@ -74,6 +95,7 @@ namespace Nytherion.GamePlay.Combat
         protected PlayerManager playerManager;
         [SerializeField] protected Animator animator;
         private WeaponCrossbowRecoil staffRecoil;
+        private WeaponStaffMotion staffMotion;
         private WeaponFireAudio fireAudio;
         private int lastFireSoundVariantIndex = -1;
 
@@ -215,8 +237,27 @@ namespace Nytherion.GamePlay.Combat
         }
         public abstract void AttackEnd();
 
+        /// <summary>
+        /// 진행 중인 지팡이 발사 모션을 취소하지 않고 기본 자세만 되돌립니다.
+        /// 입력 콜백 등 Update보다 먼저 실행되는 경로에서 호출합니다.
+        /// </summary>
+        public void RestoreStaffMotionPose()
+        {
+            if (staffMotion != null)
+            {
+                staffMotion.RestoreRestPose();
+            }
+        }
+
         protected bool PlayStaffRecoil(float strength = 1f)
         {
+            if (staffMotion != null && staffMotion.enabled)
+            {
+                float maxDuration = EffectiveCooldown > 0f ? EffectiveCooldown * 0.9f : 0f;
+                staffMotion.Play(strength, maxDuration);
+                return true;
+            }
+
             if (staffRecoil == null || !staffRecoil.enabled)
             {
                 return false;
@@ -230,21 +271,59 @@ namespace Nytherion.GamePlay.Combat
         {
             if (data == null || !data.useStaffRecoil)
             {
+                DisableStaffMotion();
                 staffRecoil = null;
                 return;
             }
 
-            if (staffRecoil == null)
+            if (data.staffMotionType == StaffMotionType.Recoil)
             {
-                staffRecoil = GetComponent<WeaponCrossbowRecoil>();
+                DisableStaffMotion();
+
+                if (staffRecoil == null)
+                {
+                    staffRecoil = GetComponent<WeaponCrossbowRecoil>();
+                }
+
+                if (staffRecoil == null)
+                {
+                    staffRecoil = gameObject.AddComponent<WeaponCrossbowRecoil>();
+                }
+
+                staffRecoil.enabled = true;
+                return;
             }
 
-            if (staffRecoil == null)
+            if (staffRecoil != null)
             {
-                staffRecoil = gameObject.AddComponent<WeaponCrossbowRecoil>();
+                staffRecoil.enabled = false;
+                staffRecoil = null;
             }
 
-            staffRecoil.enabled = true;
+            if (staffMotion == null)
+            {
+                staffMotion = GetComponent<WeaponStaffMotion>();
+            }
+
+            if (staffMotion == null)
+            {
+                staffMotion = gameObject.AddComponent<WeaponStaffMotion>();
+            }
+
+            staffMotion.Configure(data.staffMotionType, data.staffMotionStrength, data.staffMotionDuration);
+            staffMotion.enabled = true;
+        }
+
+        private void DisableStaffMotion()
+        {
+            WeaponStaffMotion existingMotion = staffMotion != null ? staffMotion : GetComponent<WeaponStaffMotion>();
+            if (existingMotion != null)
+            {
+                existingMotion.StopAndRestore();
+                existingMotion.enabled = false;
+            }
+
+            staffMotion = null;
         }
 
         public virtual void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)

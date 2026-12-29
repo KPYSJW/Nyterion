@@ -236,6 +236,7 @@ namespace Nytherion.GamePlay.Skills
                 // 분신의 데미지 패널티 적용
                 cloneWeapon.damageMultiplier = 1f;
                 cloneWeapon.CloneDamageRatio = currentDamageRatio;
+                cloneWeapon.IsCloneWeapon = true;
 
                 cloneWeapon.Initialize(playerWeapon.weaponData);
 
@@ -259,6 +260,11 @@ namespace Nytherion.GamePlay.Skills
                     if (playerWeapon is RangedWeapon playerRw)
                     {
                         rw.firePoint = playerRw.firePoint;
+                    }
+
+                    if (cloneWeapon is RideDroneWeapon cloneDrone && playerWeapon is RideDroneWeapon ownerDrone)
+                    {
+                        cloneDrone.BindCloneMuzzleOwner(ownerDrone);
                     }
                 }
             }

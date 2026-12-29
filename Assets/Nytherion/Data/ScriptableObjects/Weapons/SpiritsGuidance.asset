@@ -37,7 +37,11 @@ MonoBehaviour:
   range: 10
   cooldown: 0.44
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 5cf7661c1cc65c643b51a9ce6da7da25, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 5cf7661c1cc65c643b51a9ce6da7da25, type: 3}
@@ -61,6 +65,9 @@ MonoBehaviour:
   sortingOrderOffset: -1
   useFixedFacingPose: 1
   useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 0}
   chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: bc27a5c15bfc4250b17fbf23bfd9b29a, type: 3}
@@ -76,6 +83,24 @@ MonoBehaviour:
   - {fileID: 22100000, guid: 5c8cecca900445f7a314df32809e739c, type: 2}
   - {fileID: 22100000, guid: 347a69b43e244d0f8ade40662fb29529, type: 2}
   - {fileID: 22100000, guid: a3cc740fc9044b2580b5be73494caf48, type: 2}
+  rarityProjectileAnimationVariants:
+  - {fileID: 22100000, guid: e7f4875616897b742a4ed33b273710b0, type: 2}
+  - {fileID: 22100000, guid: f31cebc2df306de488194acc9d35bf2d, type: 2}
+  - {fileID: 22100000, guid: 618f58948977935458389264f1eed315, type: 2}
+  - {fileID: 22100000, guid: bdf9d06f86e689448bb47e2438195c51, type: 2}
+  - {fileID: 22100000, guid: a56ca5392fb85224180e5e4661327571, type: 2}
+  - {fileID: 22100000, guid: 5d3f6973af10cda4985568011615906c, type: 2}
+  - {fileID: 22100000, guid: c7b888c72f2d4774596d35fbe50ed8b5, type: 2}
+  - {fileID: 22100000, guid: cc5109cfbe2bf66458e08571995012fb, type: 2}
+  - {fileID: 22100000, guid: d74442403f1b78f4eb7a0a9062e6e689, type: 2}
+  - {fileID: 22100000, guid: 2be020d6e4cd7274c9c2350b08cb04df, type: 2}
+  - {fileID: 22100000, guid: 0c5e1cf8ca0a25e46bbd16f9411348fa, type: 2}
+  - {fileID: 22100000, guid: e7da9c68b053d2543a88b335d801eb5c, type: 2}
+  - {fileID: 22100000, guid: 345c6a1b8e88f6b4594b3414c559ddd5, type: 2}
+  - {fileID: 22100000, guid: 6a9c6a8d21282434db7a95b010800120, type: 2}
+  - {fileID: 22100000, guid: f133e57820f046747b0fda22218c7633, type: 2}
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants:
   - {fileID: 9206949755172105945, guid: 62505aab8d7d07e4caf2118ebc5c495b, type: 3}
   - {fileID: 8349545576521567147, guid: d8e20f905fccdc043b9e878b23bb0222, type: 3}

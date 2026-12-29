@@ -465,6 +465,47 @@ namespace Nytherion.Core.Managers
             }
         }
 
+        /// <summary>유물 ID(relicName)로 데이터베이스의 원본 RelicData를 조회합니다.</summary>
+        public RelicData FindRelicDataByName(string relicName)
+        {
+            if (string.IsNullOrEmpty(relicName)) return null;
+            if (relicDatabase != null && relicDatabase.TryGetValue(relicName, out RelicData cached) && cached != null)
+            {
+                return cached;
+            }
+            if (relicDatabaseSO != null && relicDatabaseSO.allRelics != null)
+            {
+                for (int i = 0; i < relicDatabaseSO.allRelics.Count; i++)
+                {
+                    RelicData candidate = relicDatabaseSO.allRelics[i];
+                    if (candidate != null && candidate.relicName == relicName)
+                    {
+                        return candidate;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /// <summary>해당 ID의 유물을 보관함 또는 유물 보드에 이미 보유 중인지 반환합니다.</summary>
+        public bool HasRelicOwned(string relicName)
+        {
+            if (string.IsNullOrEmpty(relicName)) return false;
+            if (storageBlocks != null && storageBlocks.Any(b => b != null && b.RelicId == relicName))
+            {
+                return true;
+            }
+            if (placedBlockPositions != null && logicGrid != null)
+            {
+                foreach (Vector2Int pos in placedBlockPositions.Values)
+                {
+                    RelicBlock block = logicGrid.GetBlockAt(pos.y, pos.x);
+                    if (block != null && block.RelicId == relicName) return true;
+                }
+            }
+            return false;
+        }
+
         /// <summary>현재 보유한 유물의 기본 레벨을 테스트용으로 1 증가시킨다.</summary>
         public int IncreaseAllRelicLevelsForTest()
         {

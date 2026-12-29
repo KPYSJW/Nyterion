@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: 7a9f6e52febce9d575d6d2c09e3f4084
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_0
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 396
+        width: 122
+        height: 67
+      alignment: 9
+      pivot: {x: 0.508197, y: 0.417910}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d990fb0ede8e550800000000000000
+      internalID: 180138386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_1
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 477
+        width: 119
+        height: 72
+      alignment: 9
+      pivot: {x: 0.495798, y: 0.402778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde0d8154d01b44b0800000000000000
+      internalID: 120202699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 393
+        width: 121
+        height: 70
+      alignment: 9
+      pivot: {x: 0.487603, y: 0.414286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ebd41d28f0e8b050800000000000000
+      internalID: 38945628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_3
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 327
+        width: 122
+        height: 65
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.415385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ca5da82a0e79eb80800000000000000
+      internalID: 82910376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 326
+        width: 109
+        height: 66
+      alignment: 9
+      pivot: {x: 0.422018, y: 0.393939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcb4c8121aae76500800000000000000
+      internalID: 244235330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 139
+        width: 101
+        height: 56
+      alignment: 9
+      pivot: {x: 0.386139, y: 0.267857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd3da7814d7a5c10800000000000000
+      internalID: 152624195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Sweep_6
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 141
+        width: 25
+        height: 54
+      alignment: 9
+      pivot: {x: -1.000000, y: 0.240741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c552c70e3e7e7e10800000000000000
+      internalID: 266831102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_0
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 644
+        width: 81
+        height: 107
+      alignment: 9
+      pivot: {x: 0.358025, y: 0.495327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6dff3b68f3fbd2e0800000000000000
+      internalID: 175336641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 643
+        width: 80
+        height: 108
+      alignment: 9
+      pivot: {x: 0.287500, y: 0.453704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bfa71f144a03a080800000000000000
+      internalID: 109735700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_2
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 646
+        width: 80
+        height: 105
+      alignment: 9
+      pivot: {x: 0.312500, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf8f8043b70bbb50800000000000000
+      internalID: 81493434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_3
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 649
+        width: 81
+        height: 102
+      alignment: 9
+      pivot: {x: 0.320988, y: 0.480392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 751180f1327ccdd80800000000000000
+      internalID: 212062593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_4
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 646
+        width: 79
+        height: 105
+      alignment: 9
+      pivot: {x: 0.291139, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bdd926f80544fca0800000000000000
+      internalID: 96742876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 647
+        width: 72
+        height: 104
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.490385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f542ac48c687ad80800000000000000
+      internalID: 21722767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Return_6
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 139
+        width: 24
+        height: 56
+      alignment: 9
+      pivot: {x: -0.791667, y: 0.178571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f95ef15852d9eb7f0800000000000000
+      internalID: 236619301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_0
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 5
+        width: 82
+        height: 37
+      alignment: 9
+      pivot: {x: 0.402439, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1820ccdd3a583600800000000000000
+      internalID: 165266933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_1
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 93
+        width: 97
+        height: 45
+      alignment: 9
+      pivot: {x: 0.329897, y: 0.488889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5fefeb58d3c46ff0800000000000000
+      internalID: 264046140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 46
+        width: 83
+        height: 42
+      alignment: 9
+      pivot: {x: 0.192771, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e4e15063e1af02a0800000000000000
+      internalID: 122391907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 84
+        height: 38
+      alignment: 9
+      pivot: {x: 0.202381, y: 0.394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9afb2338f20ed0db0800000000000000
+      internalID: 151372871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_4
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 6
+        width: 73
+        height: 36
+      alignment: 9
+      pivot: {x: 0.178082, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8f8521880cf403f0800000000000000
+      internalID: 69000754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Stab_5
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 14
+        width: 50
+        height: 28
+      alignment: 9
+      pivot: {x: 0.280000, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efff1456f0a08a250800000000000000
+      internalID: 159796724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 49
+        width: 98
+        height: 39
+      alignment: 9
+      pivot: {x: 0.367347, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce505453374fa570800000000000000
+      internalID: 62899238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 143
+        width: 107
+        height: 52
+      alignment: 9
+      pivot: {x: 0.242991, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbafef61c90b40150800000000000000
+      internalID: 247559048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 43
+        width: 113
+        height: 45
+      alignment: 9
+      pivot: {x: 0.274336, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf221a4e34bef9a30800000000000000
+      internalID: 30871459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 90
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55598b6ce7a06b8d0800000000000000
+      internalID: 234298614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 143
+        width: 110
+        height: 52
+      alignment: 9
+      pivot: {x: 0.309091, y: 0.519231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc94396740d2d9ae0800000000000000
+      internalID: 103172041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 91
+        width: 84
+        height: 47
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df6fe860ba3e2e40800000000000000
+      internalID: 104193452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 46
+        width: 81
+        height: 42
+      alignment: 9
+      pivot: {x: 0.197531, y: 0.690476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8675558c1d6b983c0800000000000000
+      internalID: 46776008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 139
+        width: 113
+        height: 56
+      alignment: 9
+      pivot: {x: 0.309735, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae8dce67b18d42fd0800000000000000
+      internalID: 109574204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 325
+        width: 158
+        height: 67
+      alignment: 9
+      pivot: {x: 0.278481, y: 0.522388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ccdedee0fc0475b0800000000000000
+      internalID: 42357298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 200
+        width: 148
+        height: 58
+      alignment: 9
+      pivot: {x: 0.236486, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09209da134ecfd7d0800000000000000
+      internalID: 29474789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 196
+        width: 148
+        height: 62
+      alignment: 9
+      pivot: {x: 0.243243, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14aa81efbd9013f0800000000000000
+      internalID: 212587670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 260
+        width: 137
+        height: 64
+      alignment: 9
+      pivot: {x: 0.189781, y: 0.515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807778cd176e14180800000000000000
+      internalID: 261305470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 259
+        width: 132
+        height: 65
+      alignment: 9
+      pivot: {x: 0.212121, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c5f47cadbf371440800000000000000
+      internalID: 231654487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 89
+        width: 110
+        height: 49
+      alignment: 9
+      pivot: {x: 0.263636, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b3c751743576a230800000000000000
+      internalID: 223054008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 44
+        width: 87
+        height: 44
+      alignment: 9
+      pivot: {x: 0.080460, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e451dd24c10ba7350800000000000000
+      internalID: 191962893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_0
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 196
+        width: 131
+        height: 62
+      alignment: 9
+      pivot: {x: 0.290076, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d1e95a9a0f2383e0800000000000000
+      internalID: 262183153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 261
+        width: 168
+        height: 63
+      alignment: 9
+      pivot: {x: 0.244048, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a538e44fd098560800000000000000
+      internalID: 98704380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 464
+        width: 168
+        height: 85
+      alignment: 9
+      pivot: {x: 0.232143, y: 0.505882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9755f2d6b57e4470800000000000000
+      internalID: 55661885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_3
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 465
+        width: 166
+        height: 84
+      alignment: 9
+      pivot: {x: 0.228916, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd64429a2860aa940800000000000000
+      internalID: 244827985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 550
+        width: 164
+        height: 92
+      alignment: 9
+      pivot: {x: 0.243902, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3153165b21358ab80800000000000000
+      internalID: 260461421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_5
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 554
+        width: 162
+        height: 88
+      alignment: 9
+      pivot: {x: 0.253086, y: 0.534091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8877e9c8fba737b0800000000000000
+      internalID: 86787709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 551
+        width: 147
+        height: 91
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c7008154d6bbd850800000000000000
+      internalID: 147878270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_7
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 395
+        width: 125
+        height: 68
+      alignment: 9
+      pivot: {x: 0.144000, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84878e3aa04285df0800000000000000
+      internalID: 30336653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Base_Fire_DashThrust_8
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 7
+        width: 37
+        height: 35
+      alignment: 9
+      pivot: {x: -1.864865, y: 0.628571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 925396db688056d90800000000000000
+      internalID: 114685642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpearAttack_Base_Fire_Sweep_0: 180138386
+      SpearAttack_Base_Fire_Sweep_1: 120202699
+      SpearAttack_Base_Fire_Sweep_2: 38945628
+      SpearAttack_Base_Fire_Sweep_3: 82910376
+      SpearAttack_Base_Fire_Sweep_4: 244235330
+      SpearAttack_Base_Fire_Sweep_5: 152624195
+      SpearAttack_Base_Fire_Sweep_6: 266831102
+      SpearAttack_Base_Fire_Return_0: 175336641
+      SpearAttack_Base_Fire_Return_1: 109735700
+      SpearAttack_Base_Fire_Return_2: 81493434
+      SpearAttack_Base_Fire_Return_3: 212062593
+      SpearAttack_Base_Fire_Return_4: 96742876
+      SpearAttack_Base_Fire_Return_5: 21722767
+      SpearAttack_Base_Fire_Return_6: 236619301
+      SpearAttack_Base_Fire_Stab_0: 165266933
+      SpearAttack_Base_Fire_Stab_1: 264046140
+      SpearAttack_Base_Fire_Stab_2: 122391907
+      SpearAttack_Base_Fire_Stab_3: 151372871
+      SpearAttack_Base_Fire_Stab_4: 69000754
+      SpearAttack_Base_Fire_Stab_5: 159796724
+      SpearAttack_Base_Fire_Thrust_0: 62899238
+      SpearAttack_Base_Fire_Thrust_1: 247559048
+      SpearAttack_Base_Fire_Thrust_2: 30871459
+      SpearAttack_Base_Fire_Thrust_3: 234298614
+      SpearAttack_Base_Fire_Thrust_4: 103172041
+      SpearAttack_Base_Fire_Thrust_5: 104193452
+      SpearAttack_Base_Fire_Thrust_6: 46776008
+      SpearAttack_Base_Fire_Finish_0: 109574204
+      SpearAttack_Base_Fire_Finish_1: 42357298
+      SpearAttack_Base_Fire_Finish_2: 29474789
+      SpearAttack_Base_Fire_Finish_3: 212587670
+      SpearAttack_Base_Fire_Finish_4: 261305470
+      SpearAttack_Base_Fire_Finish_5: 231654487
+      SpearAttack_Base_Fire_Finish_6: 223054008
+      SpearAttack_Base_Fire_Finish_7: 191962893
+      SpearAttack_Base_Fire_DashThrust_0: 262183153
+      SpearAttack_Base_Fire_DashThrust_1: 98704380
+      SpearAttack_Base_Fire_DashThrust_2: 55661885
+      SpearAttack_Base_Fire_DashThrust_3: 244827985
+      SpearAttack_Base_Fire_DashThrust_4: 260461421
+      SpearAttack_Base_Fire_DashThrust_5: 86787709
+      SpearAttack_Base_Fire_DashThrust_6: 147878270
+      SpearAttack_Base_Fire_DashThrust_7: 30336653
+      SpearAttack_Base_Fire_DashThrust_8: 114685642
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

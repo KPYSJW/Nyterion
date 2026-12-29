@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: ee0df44f56796ea3197201f9a05875ea
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 177
+        width: 90
+        height: 92
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.445652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95639620d4054c5e0800000000000000
+      internalID: 17361574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 271
+        width: 81
+        height: 93
+      alignment: 9
+      pivot: {x: 0.382716, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 446f25d66110f7c50800000000000000
+      internalID: 201219255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 365
+        width: 74
+        height: 95
+      alignment: 9
+      pivot: {x: 0.310811, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d300564107d2cf680800000000000000
+      internalID: 80999609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 271
+        width: 76
+        height: 93
+      alignment: 9
+      pivot: {x: 0.302632, y: 0.483871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3adb141591837b630800000000000000
+      internalID: 102994457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 365
+        width: 73
+        height: 95
+      alignment: 9
+      pivot: {x: 0.273973, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d0bb43bcba9fbc0800000000000000
+      internalID: 196570713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 109
+        width: 72
+        height: 66
+      alignment: 9
+      pivot: {x: 0.291667, y: 0.242424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c5b7333ab6b9820800000000000000
+      internalID: 63435397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 113
+        width: 39
+        height: 62
+      alignment: 9
+      pivot: {x: -0.307692, y: 0.225806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ce5a0f0981cc9c50800000000000000
+      internalID: 249558758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_0
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 365
+        width: 92
+        height: 95
+      alignment: 9
+      pivot: {x: 0.445652, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4af14f2d66158bb00800000000000000
+      internalID: 77933855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_1
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 365
+        width: 82
+        height: 95
+      alignment: 9
+      pivot: {x: 0.378049, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 436c48cec13b40d50800000000000000
+      internalID: 161681267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_2
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 473
+        width: 73
+        height: 96
+      alignment: 9
+      pivot: {x: 0.287671, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9da74ace13c763690800000000000000
+      internalID: 119347804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_3
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 178
+        width: 75
+        height: 91
+      alignment: 9
+      pivot: {x: 0.293333, y: 0.439560}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24131faab2be72980800000000000000
+      internalID: 83349552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_4
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 180
+        width: 70
+        height: 89
+      alignment: 9
+      pivot: {x: 0.242857, y: 0.426966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8f13d02aeb3d44c0800000000000000
+      internalID: 64873210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 89
+        width: 55
+        height: 86
+      alignment: 9
+      pivot: {x: 0.145455, y: 0.418605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f7991f96580243c0800000000000000
+      internalID: 194647330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Return_6
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 93
+        width: 43
+        height: 82
+      alignment: 9
+      pivot: {x: -0.116279, y: 0.402439}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05285a90bc431c690800000000000000
+      internalID: 208550297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 98
+        height: 36
+      alignment: 9
+      pivot: {x: 0.306122, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51841b16734f0ab80800000000000000
+      internalID: 194013129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 112
+        height: 40
+      alignment: 9
+      pivot: {x: 0.267857, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4343718d26b31bb0800000000000000
+      internalID: 47977358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 126
+        width: 119
+        height: 49
+      alignment: 9
+      pivot: {x: 0.252101, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2922d044bfa4fce0800000000000000
+      internalID: 93097645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 41
+        width: 110
+        height: 47
+      alignment: 9
+      pivot: {x: 0.281818, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce88bfee01d7719e0800000000000000
+      internalID: 247537589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 126
+        width: 108
+        height: 49
+      alignment: 9
+      pivot: {x: 0.296296, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ba59e2677f83cb30800000000000000
+      internalID: 194980089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 48
+        width: 110
+        height: 40
+      alignment: 9
+      pivot: {x: 0.300000, y: 0.700000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb7fbd89ab1b75f0800000000000000
+      internalID: 188144964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 49
+        width: 108
+        height: 39
+      alignment: 9
+      pivot: {x: 0.296296, y: 0.692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee936cd680ad0bae0800000000000000
+      internalID: 34657124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 700
+        width: 101
+        height: 119
+      alignment: 9
+      pivot: {x: 0.495050, y: 0.554622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be708e239cdfefa0800000000000000
+      internalID: 195739727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 825
+        width: 109
+        height: 130
+      alignment: 9
+      pivot: {x: 0.513761, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf7c5c10ccd2df50800000000000000
+      internalID: 215753600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 825
+        width: 112
+        height: 130
+      alignment: 9
+      pivot: {x: 0.544643, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be6961b592526c360800000000000000
+      internalID: 134441322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 693
+        width: 119
+        height: 126
+      alignment: 9
+      pivot: {x: 0.554622, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437d8b57bd681c000800000000000000
+      internalID: 105350516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 825
+        width: 125
+        height: 130
+      alignment: 9
+      pivot: {x: 0.544000, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07360a229959d9cd0800000000000000
+      internalID: 157045275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 689
+        width: 127
+        height: 130
+      alignment: 9
+      pivot: {x: 0.551181, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7e55d331ec574c50800000000000000
+      internalID: 192381690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 820
+        width: 131
+        height: 135
+      alignment: 9
+      pivot: {x: 0.541985, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96e3ebef923d5e20800000000000000
+      internalID: 96764296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 461
+        width: 126
+        height: 108
+      alignment: 9
+      pivot: {x: 0.507937, y: 0.453704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c577fffd338926250800000000000000
+      internalID: 246166984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 579
+        width: 127
+        height: 109
+      alignment: 9
+      pivot: {x: 0.496063, y: 0.431193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b1a978a2d0257690800000000000000
+      internalID: 51196615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 573
+        width: 127
+        height: 115
+      alignment: 9
+      pivot: {x: 0.511811, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07bc35b5978346e10800000000000000
+      internalID: 148599839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 570
+        width: 118
+        height: 118
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 351b8e83ca25b6f10800000000000000
+      internalID: 124975596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 698
+        width: 121
+        height: 121
+      alignment: 9
+      pivot: {x: 0.462810, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3d19fd4784b52b60800000000000000
+      internalID: 39894932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 575
+        width: 122
+        height: 113
+      alignment: 9
+      pivot: {x: 0.459016, y: 0.486726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70075c955935f0630800000000000000
+      internalID: 166945721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 176
+        width: 135
+        height: 93
+      alignment: 9
+      pivot: {x: 0.503704, y: 0.473118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2803fc59a9046f6c0800000000000000
+      internalID: 199643405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 176
+        width: 136
+        height: 93
+      alignment: 9
+      pivot: {x: 0.507353, y: 0.473118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4386a8205c4572a20800000000000000
+      internalID: 78320034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 270
+        width: 135
+        height: 94
+      alignment: 9
+      pivot: {x: 0.481481, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e979d4fe95e96a0800000000000000
+      internalID: 130701499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 365
+        width: 119
+        height: 95
+      alignment: 9
+      pivot: {x: 0.403361, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e5095b42a2269a50800000000000000
+      internalID: 139168126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 270
+        width: 109
+        height: 94
+      alignment: 9
+      pivot: {x: 0.348624, y: 0.478723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 350c2171811f69af0800000000000000
+      internalID: 49182339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 472
+        width: 106
+        height: 97
+      alignment: 9
+      pivot: {x: 0.358491, y: 0.484536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51af8d05297f7a960800000000000000
+      internalID: 241270098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 469
+        width: 91
+        height: 100
+      alignment: 9
+      pivot: {x: 0.230769, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cc1c24d39bb2fa00800000000000000
+      internalID: 111994351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Curse_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 467
+        width: 85
+        height: 102
+      alignment: 9
+      pivot: {x: 0.247059, y: 0.480392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abfcd436d891398a0800000000000000
+      internalID: 135025688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 372e79b5187ba7eb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Epic_Curse_Swing_0: 17361574
+      BattleStaffAttack_Epic_Curse_Swing_1: 201219255
+      BattleStaffAttack_Epic_Curse_Swing_2: 80999609
+      BattleStaffAttack_Epic_Curse_Swing_3: 102994457
+      BattleStaffAttack_Epic_Curse_Swing_4: 196570713
+      BattleStaffAttack_Epic_Curse_Swing_5: 63435397
+      BattleStaffAttack_Epic_Curse_Swing_6: 249558758
+      BattleStaffAttack_Epic_Curse_Return_0: 77933855
+      BattleStaffAttack_Epic_Curse_Return_1: 161681267
+      BattleStaffAttack_Epic_Curse_Return_2: 119347804
+      BattleStaffAttack_Epic_Curse_Return_3: 83349552
+      BattleStaffAttack_Epic_Curse_Return_4: 64873210
+      BattleStaffAttack_Epic_Curse_Return_5: 194647330
+      BattleStaffAttack_Epic_Curse_Return_6: 208550297
+      BattleStaffAttack_Epic_Curse_Thrust_0: 194013129
+      BattleStaffAttack_Epic_Curse_Thrust_1: 47977358
+      BattleStaffAttack_Epic_Curse_Thrust_2: 93097645
+      BattleStaffAttack_Epic_Curse_Thrust_3: 247537589
+      BattleStaffAttack_Epic_Curse_Thrust_4: 194980089
+      BattleStaffAttack_Epic_Curse_Thrust_5: 188144964
+      BattleStaffAttack_Epic_Curse_Thrust_6: 34657124
+      BattleStaffAttack_Epic_Curse_Spin_0: 195739727
+      BattleStaffAttack_Epic_Curse_Spin_1: 215753600
+      BattleStaffAttack_Epic_Curse_Spin_2: 134441322
+      BattleStaffAttack_Epic_Curse_Spin_3: 105350516
+      BattleStaffAttack_Epic_Curse_Spin_4: 157045275
+      BattleStaffAttack_Epic_Curse_Spin_5: 192381690
+      BattleStaffAttack_Epic_Curse_Spin_6: 96764296
+      BattleStaffAttack_Epic_Curse_Spin_7: 246166984
+      BattleStaffAttack_Epic_Curse_Spin_8: 51196615
+      BattleStaffAttack_Epic_Curse_Spin_9: 148599839
+      BattleStaffAttack_Epic_Curse_Spin_10: 124975596
+      BattleStaffAttack_Epic_Curse_Spin_11: 39894932
+      BattleStaffAttack_Epic_Curse_Spin_12: 166945721
+      BattleStaffAttack_Epic_Curse_DashSwing_0: 199643405
+      BattleStaffAttack_Epic_Curse_DashSwing_1: 78320034
+      BattleStaffAttack_Epic_Curse_DashSwing_2: 130701499
+      BattleStaffAttack_Epic_Curse_DashSwing_3: 139168126
+      BattleStaffAttack_Epic_Curse_DashSwing_4: 49182339
+      BattleStaffAttack_Epic_Curse_DashSwing_5: 241270098
+      BattleStaffAttack_Epic_Curse_DashSwing_6: 111994351
+      BattleStaffAttack_Epic_Curse_DashSwing_7: 135025688
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

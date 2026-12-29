@@ -1,0 +1,242 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cd594f7911f35e418f8c216eaa4a3fa, type: 3}
+  m_Name: Outlaw
+  m_EditorClassIdentifier: 
+  uniqueID: 34eee515-f552-4218-ad16-7c9b7bd5db02
+  itemName_KR: "\uBB34\uBC95\uC790"
+  itemName_EN: Outlaw
+  icon: {fileID: 21300000, guid: 81287e294e00f1145b77c881bc95c166, type: 3}
+  description_KR: "\uC5EC\uC12F \uBC1C\uC744 \uC3D8\uACE0 \uC7A5\uC804\uD558\uB294
+    \uB9AC\uBCFC\uBC84\uC785\uB2C8\uB2E4."
+  description_EN: A revolver that fires six shots before reloading.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 12
+  range: 12
+  cooldown: 0.28
+  weaponType: 0
+  isDisabled: 0
+  weaponSprite: {fileID: 21300000, guid: 0fa7fe013a169b549868733b4bff7b50, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 0fa7fe013a169b549868733b4bff7b50, type: 3}
+    icon: {fileID: 21300000, guid: 81287e294e00f1145b77c881bc95c166, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: df2c7ed2f79c1ea42a2ff3f60091906a, type: 3}
+    icon: {fileID: 21300000, guid: 9377dba710fc74346951157f6accc528, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 657745f199314244b9f38d2783722e6c, type: 3}
+    icon: {fileID: 21300000, guid: 98248a58fdd1c7d449e6d1970eeae827, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: c256b5ff403fa504db156f692916ca0c, type: 3}
+    icon: {fileID: 21300000, guid: ef5cb68bc2cdbed48836a31afbc8fd21, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 5f8b4d14ab4d60d4c9b83753859bfd1f, type: 3}
+    icon: {fileID: 21300000, guid: 0a8c2b5ab570b6d49b8b3ced37a114d0, type: 3}
+  firePointOffset: {x: 0.25, y: 0.125, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0.2531, y: 0.0656, z: 0}
+  visualScale: 0.6
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 1
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 1476053814240569016, guid: 47486b39b57b2c44b851de2f78af4f1a, type: 3}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: 7dc0affa93664015a5baf524a2f35fa1, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.65
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 8814578139277237641, guid: 41d023782bd87644ea50b0e3b9c2de2d, type: 3}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 16
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2163116892225622197, guid: ffd8af13677cf0940954d0aeaa4996b4, type: 3}
+  weaponPrefab: {fileID: 3369174338824809329, guid: 041f1c6618d2e974bb9282564880988c, type: 3}
+  isArchivable: 1
+  magazineSize: 6
+  reloadDuration: 1.1
+  idleReloadDelay: 1.5
+  emptyReloadDelay: 0.2
+  handPivotOffset: {x: 0.26, y: -0.1}
+  handPivotFacingHysteresis: 0.08
+  handPivotDeadZoneRadius: 0.15
+  tierConfigs:
+  - rarity: 0
+    reloadFrames:
+    - {fileID: -1815948171, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 1714946276, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 1901902664, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -1671966831, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -708387342, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -311217275, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 1553558321, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 915265900, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -469413819, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 1517471655, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -1507488130, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -1765956193, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 23195598, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 668142831, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -852862666, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -1398167428, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: 87972010, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    - {fileID: -1932639211, guid: 070fa6581d2f4d941aed0a1d57acc8d2, type: 3}
+    firePointOffset: {x: 0.25, y: 0.125, z: 0}
+  - rarity: 1
+    reloadFrames:
+    - {fileID: -583414963, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -1757830378, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -144542938, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -932443922, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 1270745455, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -544651502, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -1964485366, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 2090039367, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 243897213, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -1983094056, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -285138958, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -2035179465, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 1825890329, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -453990921, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 684599434, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: -1100104201, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 1564752472, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    - {fileID: 215778357, guid: 3fefff65e718be944bb2c1e34cd27a3d, type: 3}
+    firePointOffset: {x: 0.40625, y: 0.125, z: 0}
+  - rarity: 2
+    reloadFrames:
+    - {fileID: 501541493, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -398371887, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -651304233, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -1492875010, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -603815831, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 2100900109, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -2129718644, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -131200014, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 1307897443, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 318169523, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -278487742, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 15985565, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -489629855, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 2008722454, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -341434268, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -976186632, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: 518609875, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    - {fileID: -2117163420, guid: 972e88cf8ee805346b865168c336bcbf, type: 3}
+    firePointOffset: {x: 0.53125, y: 0.125, z: 0}
+  - rarity: 3
+    reloadFrames:
+    - {fileID: -2065957226, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1445032811, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 184015449, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: -2075022891, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1619099913, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1278465479, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 2082366441, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 2129963942, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: -1252224190, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1073074900, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 794238291, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1854700386, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 425141036, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1488050536, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 540074491, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: -552858598, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: -956164908, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    - {fileID: 1838050319, guid: 64ba6c18528914046ac21bbb0421985d, type: 3}
+    firePointOffset: {x: 0.53125, y: 0.140625, z: 0}
+  - rarity: 4
+    reloadFrames:
+    - {fileID: -2093013017, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1599450456, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -982008417, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: 257213350, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1283219213, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: 1184185322, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -727835136, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -550297814, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1704816969, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -2023832282, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1109191014, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1481114491, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: 1313614625, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: 2141375248, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1248463202, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: 878752699, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -1838926706, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    - {fileID: -10149134, guid: a8c1c1d83f8382b47bd22e7afee8cdec, type: 3}
+    firePointOffset: {x: 0.53125, y: 0.078125, z: 0}
+  reloadFrameWeights:
+  - 0.05
+  - 0.05
+  - 0.07
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.09
+  - 0.06
+  - 0.07
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.06
+  - 0.08
+  reloadBarPrefab: {fileID: 8295589173472262027, guid: 20a93218036e0d041b045feb54fb0d6c, type: 3}
+  ammoHudPrefab: {fileID: 849163709683856314, guid: 09b5eb60388c9404ea816807151ab58a, type: 3}

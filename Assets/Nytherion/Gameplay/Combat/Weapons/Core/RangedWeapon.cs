@@ -524,14 +524,22 @@ namespace Nytherion.GamePlay.Combat
 
             // 공격 묶음이 끝나도 순서를 유지하고 풀에서 재사용한 탄에도 다시 적용합니다.
             int index = reservedIndex ?? nextProjectileAnimationIndex;
-            RuntimeAnimatorController selected = variants[index % variants.Length];
+            int variantIndex = index % variants.Length;
+            RuntimeAnimatorController selected = weaponData.GetProjectileAnimationVariant(variantIndex);
             if (!reservedIndex.HasValue) nextProjectileAnimationIndex = (nextProjectileAnimationIndex + 1) % variants.Length;
             if (selected == null) return;
-            projectileAnimator.runtimeAnimatorController = selected;
-            projectileAnimator.Rebind();
-            projectileAnimator.Update(0f);
+            if (projectile.TryGetComponent(out ProjectileRarityVisual rarityVisual))
+            {
+                rarityVisual.SetOverride(selected);
+            }
+            else
+            {
+                projectileAnimator.runtimeAnimatorController = selected;
+                projectileAnimator.Rebind();
+                projectileAnimator.Update(0f);
+            }
             if (projectile.TryGetComponent(out SpiritsGuidanceTrail trail))
-                trail.SetVariant(index % variants.Length);
+                trail.SetVariant(variantIndex);
         }
 
         protected virtual void ConfigureSpawnedProjectile(GameObject projectile, Vector2 direction, float chargePercent) { }

@@ -51,5 +51,30 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
         [Min(0.01f), Tooltip("LaserEffect2.png 한 패턴이 반복되는 월드 길이입니다.")]
         public float textureTileLength = 1f;
+
+        [Header("등급별 레이저 외형")]
+        [Tooltip("등급별 광선 텍스처입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 재질 텍스처를 사용합니다.")]
+        public Texture2D[] rarityBeamTextures;
+
+        [Tooltip("등급별 시작/끝점 이펙트 애니메이터입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 프리팹 기본 애니메이션을 사용합니다.")]
+        public RuntimeAnimatorController[] rarityEndpointAnimators;
+
+        /// <summary>현재 등급의 광선 텍스처를 반환합니다. 지정하지 않은 등급은 null입니다.</summary>
+        public Texture2D GetRarityBeamTexture()
+        {
+            int index = (int)rarity;
+            return rarityBeamTextures != null && index >= 0 && index < rarityBeamTextures.Length
+                ? rarityBeamTextures[index]
+                : null;
+        }
+
+        /// <summary>현재 등급의 시작/끝점 애니메이터를 반환합니다. 지정하지 않은 등급은 null입니다.</summary>
+        public RuntimeAnimatorController GetRarityEndpointAnimator()
+        {
+            int index = (int)rarity;
+            return rarityEndpointAnimators != null && index >= 0 && index < rarityEndpointAnimators.Length
+                ? rarityEndpointAnimators[index]
+                : null;
+        }
     }
 }

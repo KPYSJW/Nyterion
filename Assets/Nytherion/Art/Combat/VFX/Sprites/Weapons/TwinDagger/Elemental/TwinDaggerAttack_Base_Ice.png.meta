@@ -1,0 +1,1412 @@
+fileFormatVersion: 2
+guid: af4379bab57c7a13b01189a2f5300b63
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_0
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 114
+        width: 43
+        height: 50
+      alignment: 9
+      pivot: {x: 0.279070, y: 0.540000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798c9c52bc04829f0800000000000000
+      internalID: 2028825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 116
+        width: 46
+        height: 48
+      alignment: 9
+      pivot: {x: 0.304348, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c587f00aff6f4c430800000000000000
+      internalID: 20822643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 65
+        width: 49
+        height: 46
+      alignment: 9
+      pivot: {x: 0.306122, y: 0.586957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 241f6c35591223d70800000000000000
+      internalID: 39840887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 114
+        width: 48
+        height: 50
+      alignment: 9
+      pivot: {x: 0.312500, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 582e15bdc6dc11180800000000000000
+      internalID: 256146318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 112
+        width: 50
+        height: 52
+      alignment: 9
+      pivot: {x: 0.220000, y: 0.596154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7080dc949ee1c9c70800000000000000
+      internalID: 21103657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_5
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 117
+        width: 42
+        height: 47
+      alignment: 9
+      pivot: {x: 0.023810, y: 0.659574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712c0038e0aaac0c0800000000000000
+      internalID: 244489424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash1_6
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 16
+        width: 41
+        height: 11
+      alignment: 9
+      pivot: {x: 0.000000, y: 2.090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4197d72988590afc0800000000000000
+      internalID: 141391087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_0
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 169
+        width: 43
+        height: 55
+      alignment: 9
+      pivot: {x: 0.279070, y: 0.472727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354006fed94cb0470800000000000000
+      internalID: 40810698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 116
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.395833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae5819b83bbf85b20800000000000000
+      internalID: 268205339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_2
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 116
+        width: 50
+        height: 48
+      alignment: 9
+      pivot: {x: 0.360000, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e106d209589770500800000000000000
+      internalID: 131827754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_3
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 115
+        width: 51
+        height: 49
+      alignment: 9
+      pivot: {x: 0.352941, y: 0.387755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da2a4e9d4020bd30800000000000000
+      internalID: 87021798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_4
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 114
+        width: 54
+        height: 50
+      alignment: 9
+      pivot: {x: 0.351852, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8726a6c49316827e0800000000000000
+      internalID: 2846160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 114
+        width: 40
+        height: 50
+      alignment: 9
+      pivot: {x: 0.100000, y: 0.420000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b65186ae777bf01e0800000000000000
+      internalID: 96314856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Slash2_6
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 38
+        width: 39
+        height: 25
+      alignment: 9
+      pivot: {x: 0.076923, y: -0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083f93781817c22c0800000000000000
+      internalID: 13847706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 54
+        height: 24
+      alignment: 9
+      pivot: {x: 0.092593, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43edcdef8008c0f0800000000000000
+      internalID: 104605213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 69
+        width: 59
+        height: 42
+      alignment: 9
+      pivot: {x: 0.152542, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 929bd5ef66e8f2970800000000000000
+      internalID: 85461455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 68
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.018868, y: 0.488372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6a868524c12741f0800000000000000
+      internalID: 247233911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 65
+        width: 52
+        height: 46
+      alignment: 9
+      pivot: {x: -0.019231, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a24879f9124d0cdc0800000000000000
+      internalID: 258936405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 64
+        width: 58
+        height: 47
+      alignment: 9
+      pivot: {x: 0.086207, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1515772d2e97a210800000000000000
+      internalID: 33561481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 171
+        width: 55
+        height: 53
+      alignment: 9
+      pivot: {x: 0.018182, y: 0.490566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b7847192f23c2e50800000000000000
+      internalID: 211874658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 170
+        width: 53
+        height: 54
+      alignment: 9
+      pivot: {x: -0.018868, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b80b72b18e4545700800000000000000
+      internalID: 224054708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 166
+        width: 55
+        height: 58
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d193af46889151070800000000000000
+      internalID: 197921986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 251
+        width: 42
+        height: 62
+      alignment: 9
+      pivot: {x: -0.309524, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888bc42a03ab783c0800000000000000
+      internalID: 89123496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 167
+        width: 37
+        height: 57
+      alignment: 9
+      pivot: {x: -0.432432, y: 0.561404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 649efb77da73ba0e0800000000000000
+      internalID: 204342033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 32
+        width: 34
+        height: 31
+      alignment: 9
+      pivot: {x: -0.558824, y: 1.096774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f9df6d53fa632f0800000000000000
+      internalID: 97386037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_0
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 418
+        width: 107
+        height: 104
+      alignment: 9
+      pivot: {x: 0.523364, y: 0.490385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6c568563e3fbfd0800000000000000
+      internalID: 164508173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_1
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 409
+        width: 113
+        height: 113
+      alignment: 9
+      pivot: {x: 0.539823, y: 0.477876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73e39cff695b1fc0800000000000000
+      internalID: 51293173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 523
+        width: 118
+        height: 121
+      alignment: 9
+      pivot: {x: 0.550847, y: 0.495868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a0d7428bf9843f0800000000000000
+      internalID: 34382283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_3
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 655
+        width: 124
+        height: 128
+      alignment: 9
+      pivot: {x: 0.556452, y: 0.507812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d3aba7674e0405a0800000000000000
+      internalID: 262026228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_4
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 651
+        width: 125
+        height: 132
+      alignment: 9
+      pivot: {x: 0.552000, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b965c375ad43e170800000000000000
+      internalID: 140336159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_5
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 649
+        width: 126
+        height: 134
+      alignment: 9
+      pivot: {x: 0.563492, y: 0.507463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca2c2606545b80dd0800000000000000
+      internalID: 91715378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 645
+        width: 120
+        height: 138
+      alignment: 9
+      pivot: {x: 0.508333, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ee24eec7ffbd0100800000000000000
+      internalID: 156746849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_7
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 525
+        width: 123
+        height: 119
+      alignment: 9
+      pivot: {x: 0.504065, y: 0.487395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b819d382507d92cd0800000000000000
+      internalID: 247475650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 406
+        width: 123
+        height: 116
+      alignment: 9
+      pivot: {x: 0.504065, y: 0.439655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d597311b8bfac6eb0800000000000000
+      internalID: 203687949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_9
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 523
+        width: 127
+        height: 121
+      alignment: 9
+      pivot: {x: 0.503937, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22b65c3d060fcbe20800000000000000
+      internalID: 61521320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Whirl_10
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 524
+        width: 121
+        height: 120
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.450000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 376b2389ad99088a0800000000000000
+      internalID: 136814262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 317
+        width: 83
+        height: 88
+      alignment: 9
+      pivot: {x: 0.301205, y: 0.511364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f15810bb52ad6feb0800000000000000
+      internalID: 251911438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 317
+        width: 85
+        height: 88
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.511364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2ca108ac0fb19c20800000000000000
+      internalID: 21749263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 317
+        width: 105
+        height: 88
+      alignment: 9
+      pivot: {x: 0.285714, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acae3189d267befc0800000000000000
+      internalID: 175209555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 225
+        width: 103
+        height: 88
+      alignment: 9
+      pivot: {x: 0.252427, y: 0.534091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 894ec0d97dd64ba80800000000000000
+      internalID: 194442239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 314
+        width: 100
+        height: 91
+      alignment: 9
+      pivot: {x: 0.210000, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0454d8389ad0f6380800000000000000
+      internalID: 117080200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 315
+        width: 101
+        height: 90
+      alignment: 9
+      pivot: {x: 0.207921, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 906fb32bb5502c940800000000000000
+      internalID: 67462832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 427
+        width: 102
+        height: 95
+      alignment: 9
+      pivot: {x: 0.205882, y: 0.494737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 780b2e7f8098aa150800000000000000
+      internalID: 80298524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 231
+        width: 95
+        height: 82
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.402439}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ca1ae9aabbf26c0800000000000000
+      internalID: 84460621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_0
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 68
+        width: 85
+        height: 43
+      alignment: 9
+      pivot: {x: 0.576471, y: 0.488372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b52a127486bc06300800000000000000
+      internalID: 1062968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 28
+        width: 92
+        height: 35
+      alignment: 9
+      pivot: {x: 0.586957, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfd1878f7550b420800000000000000
+      internalID: 72242498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_2
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 29
+        width: 91
+        height: 34
+      alignment: 9
+      pivot: {x: 0.604396, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d2b2b8fd0c5d4a0800000000000000
+      internalID: 72049977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_3
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 32
+        width: 92
+        height: 31
+      alignment: 9
+      pivot: {x: 0.608696, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06c47816ccf2c3540800000000000000
+      internalID: 56450809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_4
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 30
+        width: 61
+        height: 33
+      alignment: 9
+      pivot: {x: 0.459016, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff2ea6f3d6b8c4540800000000000000
+      internalID: 251702428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_5
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 34
+        width: 36
+        height: 29
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d323e277019a79960800000000000000
+      internalID: 143117960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashLine_6
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 26
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a26caccd6e5a9af50800000000000000
+      internalID: 62839773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 252
+        width: 51
+        height: 61
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.442623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66e9ab0e5475c5c10800000000000000
+      internalID: 234538607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 251
+        width: 76
+        height: 62
+      alignment: 9
+      pivot: {x: 0.421053, y: 0.419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5f28f59ac4358c30800000000000000
+      internalID: 207138142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_2
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 251
+        width: 74
+        height: 62
+      alignment: 9
+      pivot: {x: 0.405405, y: 0.387097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d06e20ea8c3ca60800000000000000
+      internalID: 239054614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 165
+        width: 71
+        height: 59
+      alignment: 9
+      pivot: {x: 0.352113, y: 0.423729}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f38f47aa41644f0800000000000000
+      internalID: 184260481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_4
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 167
+        width: 74
+        height: 57
+      alignment: 9
+      pivot: {x: 0.364865, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae680f122d946200800000000000000
+      internalID: 33728494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_5
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 165
+        width: 74
+        height: 59
+      alignment: 9
+      pivot: {x: 0.364865, y: 0.440678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c61941ccaa3d6c0800000000000000
+      internalID: 213994504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_6
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 69
+        width: 59
+        height: 42
+      alignment: 9
+      pivot: {x: 0.474576, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b020fdd143c8634d0800000000000000
+      internalID: 91184989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwinDaggerAttack_Base_Ice_DashBurst_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 38
+        width: 47
+        height: 25
+      alignment: 9
+      pivot: {x: 0.319149, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04fcc2f627e4ac570800000000000000
+      internalID: 46887592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: eac64906607b2c590800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TwinDaggerAttack_Base_Ice_Slash1_0: 2028825
+      TwinDaggerAttack_Base_Ice_Slash1_1: 20822643
+      TwinDaggerAttack_Base_Ice_Slash1_2: 39840887
+      TwinDaggerAttack_Base_Ice_Slash1_3: 256146318
+      TwinDaggerAttack_Base_Ice_Slash1_4: 21103657
+      TwinDaggerAttack_Base_Ice_Slash1_5: 244489424
+      TwinDaggerAttack_Base_Ice_Slash1_6: 141391087
+      TwinDaggerAttack_Base_Ice_Slash2_0: 40810698
+      TwinDaggerAttack_Base_Ice_Slash2_1: 268205339
+      TwinDaggerAttack_Base_Ice_Slash2_2: 131827754
+      TwinDaggerAttack_Base_Ice_Slash2_3: 87021798
+      TwinDaggerAttack_Base_Ice_Slash2_4: 2846160
+      TwinDaggerAttack_Base_Ice_Slash2_5: 96314856
+      TwinDaggerAttack_Base_Ice_Slash2_6: 13847706
+      TwinDaggerAttack_Base_Ice_Flurry_0: 104605213
+      TwinDaggerAttack_Base_Ice_Flurry_1: 85461455
+      TwinDaggerAttack_Base_Ice_Flurry_2: 247233911
+      TwinDaggerAttack_Base_Ice_Flurry_3: 258936405
+      TwinDaggerAttack_Base_Ice_Flurry_4: 33561481
+      TwinDaggerAttack_Base_Ice_Flurry_5: 211874658
+      TwinDaggerAttack_Base_Ice_Flurry_6: 224054708
+      TwinDaggerAttack_Base_Ice_Flurry_7: 197921986
+      TwinDaggerAttack_Base_Ice_Flurry_8: 89123496
+      TwinDaggerAttack_Base_Ice_Flurry_9: 204342033
+      TwinDaggerAttack_Base_Ice_Flurry_10: 97386037
+      TwinDaggerAttack_Base_Ice_Whirl_0: 164508173
+      TwinDaggerAttack_Base_Ice_Whirl_1: 51293173
+      TwinDaggerAttack_Base_Ice_Whirl_2: 34382283
+      TwinDaggerAttack_Base_Ice_Whirl_3: 262026228
+      TwinDaggerAttack_Base_Ice_Whirl_4: 140336159
+      TwinDaggerAttack_Base_Ice_Whirl_5: 91715378
+      TwinDaggerAttack_Base_Ice_Whirl_6: 156746849
+      TwinDaggerAttack_Base_Ice_Whirl_7: 247475650
+      TwinDaggerAttack_Base_Ice_Whirl_8: 203687949
+      TwinDaggerAttack_Base_Ice_Whirl_9: 61521320
+      TwinDaggerAttack_Base_Ice_Whirl_10: 136814262
+      TwinDaggerAttack_Base_Ice_Finish_0: 251911438
+      TwinDaggerAttack_Base_Ice_Finish_1: 21749263
+      TwinDaggerAttack_Base_Ice_Finish_2: 175209555
+      TwinDaggerAttack_Base_Ice_Finish_3: 194442239
+      TwinDaggerAttack_Base_Ice_Finish_4: 117080200
+      TwinDaggerAttack_Base_Ice_Finish_5: 67462832
+      TwinDaggerAttack_Base_Ice_Finish_6: 80298524
+      TwinDaggerAttack_Base_Ice_Finish_7: 84460621
+      TwinDaggerAttack_Base_Ice_DashLine_0: 1062968
+      TwinDaggerAttack_Base_Ice_DashLine_1: 72242498
+      TwinDaggerAttack_Base_Ice_DashLine_2: 72049977
+      TwinDaggerAttack_Base_Ice_DashLine_3: 56450809
+      TwinDaggerAttack_Base_Ice_DashLine_4: 251702428
+      TwinDaggerAttack_Base_Ice_DashLine_5: 143117960
+      TwinDaggerAttack_Base_Ice_DashLine_6: 62839773
+      TwinDaggerAttack_Base_Ice_DashBurst_0: 234538607
+      TwinDaggerAttack_Base_Ice_DashBurst_1: 207138142
+      TwinDaggerAttack_Base_Ice_DashBurst_2: 239054614
+      TwinDaggerAttack_Base_Ice_DashBurst_3: 184260481
+      TwinDaggerAttack_Base_Ice_DashBurst_4: 33728494
+      TwinDaggerAttack_Base_Ice_DashBurst_5: 213994504
+      TwinDaggerAttack_Base_Ice_DashBurst_6: 91184989
+      TwinDaggerAttack_Base_Ice_DashBurst_7: 46887592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

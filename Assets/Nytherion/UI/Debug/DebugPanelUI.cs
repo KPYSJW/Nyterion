@@ -21,6 +21,7 @@ using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Data.ScriptableObjects.Skill;
 using Nytherion.Data.ScriptableObjects.Relics;
 using Nytherion.Gameplay.Relics.Modules;
+using Nytherion.GamePlay.Combat;
 using System.Linq;
 
 namespace Nytherion.UI.Test
@@ -359,13 +360,22 @@ namespace Nytherion.UI.Test
                 return;
             }
 
+            List<EquipmentData> eligibleAssets = equipmentAssets
+                .Where(equipment => !(equipment is WeaponData weapon) || weapon.SupportsRarity(rarity))
+                .ToList();
+            if (eligibleAssets.Count == 0)
+            {
+                UpdateStatusText($"{GetRarityLabel(rarity)} 등급으로 지급 가능한 장비가 없습니다.");
+                return;
+            }
+
             // 기존 아이템을 보존하면서 모든 장비가 들어갈 공간을 확보한다.
             int requiredSlots = inventoryDataManager.MaxSlotCount
-                - inventoryDataManager.GetEmptySlotCount() + equipmentAssets.Count;
+                - inventoryDataManager.GetEmptySlotCount() + eligibleAssets.Count;
             inventoryDataManager.EnsureSlotCapacity(requiredSlots);
 
             int addedCount = 0;
-            foreach (EquipmentData equipmentAsset in equipmentAssets)
+            foreach (EquipmentData equipmentAsset in eligibleAssets)
             {
                 if (TryAddEquipmentWithRarity(equipmentAsset, rarity))
                 {
@@ -373,7 +383,7 @@ namespace Nytherion.UI.Test
                 }
             }
 
-            UpdateStatusText($"{GetRarityLabel(rarity)} 등급 장비 {addedCount}/{equipmentAssets.Count}개 지급 완료");
+            UpdateStatusText($"{GetRarityLabel(rarity)} 등급 장비 {addedCount}/{eligibleAssets.Count}개 지급 완료");
         }
 
         public void AddAllEquipmentAllRarities()
@@ -383,7 +393,16 @@ namespace Nytherion.UI.Test
                 return;
             }
 
-            int totalCount = equipmentAssets.Count * debugRarities.Length;
+            int totalCount = 0;
+            foreach (EquipmentData equipmentAsset in equipmentAssets)
+            {
+                foreach (var entry in debugRarities)
+                {
+                    if (equipmentAsset is WeaponData weapon && !weapon.SupportsRarity(entry.rarity)) continue;
+                    totalCount++;
+                }
+            }
+
             int requiredSlots = inventoryDataManager.MaxSlotCount
                 - inventoryDataManager.GetEmptySlotCount() + totalCount;
             inventoryDataManager.EnsureSlotCapacity(requiredSlots);
@@ -393,6 +412,7 @@ namespace Nytherion.UI.Test
             {
                 foreach (var entry in debugRarities)
                 {
+                    if (equipmentAsset is WeaponData weapon && !weapon.SupportsRarity(entry.rarity)) continue;
                     if (TryAddEquipmentWithRarity(equipmentAsset, entry.rarity))
                     {
                         addedCount++;
@@ -422,20 +442,145 @@ namespace Nytherion.UI.Test
                 return;
             }
 
+            List<Rarity> eligibleRarities = new List<Rarity>(debugRarities.Length);
+            foreach (var entry in debugRarities)
+            {
+                if (weaponAsset.SupportsRarity(entry.rarity))
+                {
+                    eligibleRarities.Add(entry.rarity);
+                }
+            }
+
+            if (eligibleRarities.Count == 0)
+            {
+                UpdateStatusText($"{weaponAsset.weaponName}에 지급 가능한 등급이 없습니다.");
+                return;
+            }
+
             int requiredSlots = inventoryDataManager.MaxSlotCount
-                - inventoryDataManager.GetEmptySlotCount() + debugRarities.Length;
+                - inventoryDataManager.GetEmptySlotCount() + eligibleRarities.Count;
             inventoryDataManager.EnsureSlotCapacity(requiredSlots);
 
             int addedCount = 0;
-            foreach (var entry in debugRarities)
+            foreach (Rarity rarity in eligibleRarities)
             {
-                if (TryAddEquipmentWithRarity(weaponAsset, entry.rarity))
+                if (TryAddEquipmentWithRarity(weaponAsset, rarity))
                 {
                     addedCount++;
                 }
             }
 
-            UpdateStatusText($"{weaponAsset.weaponName} 전등급 {addedCount}/{debugRarities.Length}개 지급 완료");
+            UpdateStatusText($"{weaponAsset.weaponName} {addedCount}/{eligibleRarities.Count}개 지급 완료");
+        }
+
+        public void AddRideDroneLegendary()
+        {
+            if (inventoryDataManager == null)
+            {
+                TryManualInject();
+            }
+
+            if (inventoryDataManager == null || !inventoryDataManager.IsInitialized)
+            {
+                UpdateStatusText("인벤토리가 아직 준비되지 않았습니다.");
+                return;
+            }
+
+            WeaponData rideDrone = FindRideDroneWeaponData();
+            if (rideDrone == null)
+            {
+                UpdateStatusText("아이템 데이터베이스에서 탑승 드론 데이터를 찾을 수 없습니다.");
+                return;
+            }
+
+            if (inventoryDataManager.GetEmptySlotCount() < 1)
+            {
+                UpdateStatusText("인벤토리 공간이 부족합니다.");
+                return;
+            }
+
+            if (TryAddEquipmentWithRarity(rideDrone, Rarity.Legendary))
+            {
+                UpdateStatusText($"{rideDrone.weaponName} (전설) 1개 지급 완료");
+            }
+            else
+            {
+                UpdateStatusText("인벤토리 공간이 부족합니다.");
+            }
+        }
+
+        private static readonly string[] DroneRelicIds =
+        {
+            "DroneThruster",
+            "DroneBombBay",
+            "DroneShieldCore",
+            "DroneFocusCrystal"
+        };
+
+        public void AddDroneRelics()
+        {
+            if (relicManager == null)
+            {
+                TryManualInject();
+            }
+
+            if (relicManager == null || !relicManager.IsInitialized)
+            {
+                UpdateStatusText("RelicManager가 준비되지 않았습니다.");
+                return;
+            }
+
+            int addedCount = 0;
+            int ownedCount = 0;
+            int missingCount = 0;
+            for (int i = 0; i < DroneRelicIds.Length; i++)
+            {
+                RelicData relic = relicManager.FindRelicDataByName(DroneRelicIds[i]);
+                if (relic == null)
+                {
+                    missingCount++;
+                    continue;
+                }
+
+                if (relicManager.HasRelicOwned(relic.relicName))
+                {
+                    ownedCount++;
+                    continue;
+                }
+
+                relicManager.AddNewRelicToStorage(relic);
+                addedCount++;
+            }
+
+            if (missingCount == DroneRelicIds.Length)
+            {
+                UpdateStatusText("유물 데이터베이스에서 드론 유물 4종을 찾을 수 없습니다.");
+                return;
+            }
+
+            if (addedCount > 0)
+            {
+                UpdateStatusText($"드론 유물 지급 완료 (신규 {addedCount}종, 이미 보유 {ownedCount}종)");
+            }
+            else
+            {
+                UpdateStatusText($"드론 유물 {ownedCount}종을 이미 보유 중입니다.");
+            }
+        }
+
+        private static WeaponData FindRideDroneWeaponData()
+        {
+            foreach (ItemData item in ItemDatabase.GetAllItems())
+            {
+                if (item is WeaponData weapon &&
+                    weapon.IsRuntimeAvailable &&
+                    weapon.weaponPrefab is RideDroneWeapon)
+                {
+                    return weapon;
+                }
+            }
+
+            return null;
         }
 
         private bool TryPrepareEquipmentInventory(out List<EquipmentData> equipmentAssets)
@@ -476,6 +621,9 @@ namespace Nytherion.UI.Test
 
         private bool TryAddEquipmentWithRarity(EquipmentData equipmentAsset, Rarity rarity)
         {
+            if (equipmentAsset == null) return false;
+            if (equipmentAsset is WeaponData weapon && !weapon.SupportsRarity(rarity)) return false;
+
             EquipmentData instance = Instantiate(equipmentAsset);
             instance.instanceId = System.Guid.NewGuid().ToString();
             instance.ApplyRarityStats(rarity);
@@ -484,7 +632,8 @@ namespace Nytherion.UI.Test
                 return true;
             }
 
-            Destroy(instance);
+            if (Application.isPlaying) Destroy(instance);
+            else DestroyImmediate(instance);
             return false;
         }
 
@@ -908,6 +1057,18 @@ namespace Nytherion.UI.Test
                 statusText.raycastTarget = false;
             }
             AddCategoryButton("유물", "IncreaseAllRelicLevelsButton", "보유 유물 전체 레벨 +1", IncreaseAllRelicLevels);
+            Button rideDroneButton = AddCategoryButton(
+                "장비·아이템",
+                "AddRideDroneLegendaryButton",
+                "탑승 드론 (전설)",
+                AddRideDroneLegendary);
+            rideDroneButton.transform.SetAsFirstSibling();
+            Button droneRelicsButton = AddCategoryButton(
+                "장비·아이템",
+                "AddDroneRelicsButton",
+                "드론 유물 4종",
+                AddDroneRelics);
+            droneRelicsButton.transform.SetSiblingIndex(1);
             CreateRelicEffectButtons();
             CreateWeaponRarityButtons();
             CreateAttackTraitButtons();

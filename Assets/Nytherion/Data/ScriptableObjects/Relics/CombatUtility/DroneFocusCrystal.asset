@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneFocusCrystal
+  m_EditorClassIdentifier: 
+  relicName: DroneFocusCrystal
+  koreanName: "\uC9D1\uC18D \uC218\uC815"
+  englishName: Focusing Crystal
+  description_KR: "\uACF5\uACA9 \uC2DC 5\uCD08\uB9C8\uB2E4 \uC608\uC5F4 \uD6C4 0.6\uCD08
+    \uB3D9\uC548 \uC801\uC744 \uAD00\uD1B5\uD558\uB294 \uB808\uC774\uC800\uB97C \uBC1C\uC0AC\uD574
+    0.1\uCD08\uB9C8\uB2E4 \uACF5\uACA9\uB825\uC758 35% (\uB808\uBCA8\uB2F9 +4%p)
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4.\n\uD0D1\uC2B9 \uB4DC\uB860 \uC7A5\uCC29
+    \uC2DC \uCFE8\uD0C0\uC784 3.5\uCD08, \uD53C\uD574 +25%."
+  description_EN: 'On attack, every 5s charges and fires a piercing laser for 0.6s
+    dealing 35% attack damage (+4pp per level) every 0.1s.
+
+    While riding the
+    Ride Drone, 3.5s cooldown and +25% damage.'
+  Image: {fileID: 21300000, guid: e6a17016b5717b9438734c795a717e75, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uACF5\uACA9 \uC2DC \uC8FC\uAE30\uC801\uC73C\uB85C \uB9C8\uC6B0\uC2A4
+      \uBC29\uD5A5\uC744 \uB530\uB77C\uAC00\uB294 \uAD00\uD1B5 \uB808\uC774\uC800\uB97C
+      \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
+    description_EN: Periodically fires a piercing laser toward the cursor when attacking.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258549420916739
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258549420916739
+      type: {class: DroneFocusCrystalRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        laserVfxPrefab: {fileID: 6176951910183901400, guid: 48830a35193f8a742b0bfb7a81823950, type: 3}
+        baseCooldown: 5
+        mountedCooldown: 3.5
+        beamDuration: 0.6
+        tickInterval: 0.1
+        damageRatio: 0.35
+        damageRatioPerLevel: 0.04
+        mountedDamageMultiplier: 1.25
+        beamLength: 7
+        beamWidth: 0.4
+        unmountedOriginOffset: 0.4

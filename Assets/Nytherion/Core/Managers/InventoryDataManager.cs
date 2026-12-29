@@ -28,7 +28,7 @@ namespace Nytherion.Core.Managers
 
         [Header("Inventory Settings")]
         [Tooltip("인벤토리의 최대 슬롯 개수를 지정")]
-        [SerializeField] private int maxSlotCount = 50;
+        [SerializeField] private int maxSlotCount = 100;
 
         public int MaxSlotCount => InventoryModel?.MaxSlots ?? maxSlotCount;
 
@@ -121,6 +121,10 @@ namespace Nytherion.Core.Managers
                         EquipmentData clone = Instantiate(equipmentAsset);
                         clones.Add(clone);
                         clone.instanceId = Guid.NewGuid().ToString();
+                        if (clone is WeaponData clonedWeapon && clonedWeapon.rarity < clonedWeapon.minimumRarity)
+                        {
+                            clonedWeapon.ApplyRarityStats(clonedWeapon.minimumRarity);
+                        }
                     }
                     added = InventoryModel.TryAddEquipmentInstancesWithoutNotify(clones);
                 }

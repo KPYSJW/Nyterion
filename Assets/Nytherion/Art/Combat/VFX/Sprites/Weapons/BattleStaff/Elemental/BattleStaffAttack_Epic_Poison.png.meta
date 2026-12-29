@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: af170e441340fa9fa8534db2faf393f8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 43
+        width: 88
+        height: 94
+      alignment: 9
+      pivot: {x: 0.477273, y: 0.436170}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7de3d75811c7f7220800000000000000
+      internalID: 34858192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 139
+        width: 82
+        height: 97
+      alignment: 9
+      pivot: {x: 0.390244, y: 0.432990}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285e4107d0b7c64a0800000000000000
+      internalID: 144275801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 238
+        width: 86
+        height: 99
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10dc5fa397ad750b0800000000000000
+      internalID: 79986834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 140
+        width: 87
+        height: 96
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.489583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a2a4b0af471bbc70800000000000000
+      internalID: 160237588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 238
+        width: 86
+        height: 99
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baa754f1d2a49fe90800000000000000
+      internalID: 252897567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 141
+        width: 75
+        height: 95
+      alignment: 9
+      pivot: {x: 0.293333, y: 0.452632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a4d038330097f8a0800000000000000
+      internalID: 39925901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 47
+        width: 39
+        height: 90
+      alignment: 9
+      pivot: {x: -0.333333, y: 0.477778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0751e66b55a504390800000000000000
+      internalID: 95625591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 140
+        width: 84
+        height: 96
+      alignment: 9
+      pivot: {x: 0.440476, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6788e85b97f58dc40800000000000000
+      internalID: 59305665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 238
+        width: 82
+        height: 99
+      alignment: 9
+      pivot: {x: 0.378049, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e400eae1abef14890800000000000000
+      internalID: 144350783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 446
+        width: 74
+        height: 102
+      alignment: 9
+      pivot: {x: 0.283784, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb6d0340f44608450800000000000000
+      internalID: 195751790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 446
+        width: 76
+        height: 102
+      alignment: 9
+      pivot: {x: 0.276316, y: 0.480392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e1bfd54fe1172320800000000000000
+      internalID: 92518168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 444
+        width: 70
+        height: 104
+      alignment: 9
+      pivot: {x: 0.228571, y: 0.480769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75efc2a405f27c3b0800000000000000
+      internalID: 135018370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 338
+        width: 68
+        height: 102
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e2aaddfe242e620800000000000000
+      internalID: 50394615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 53
+        width: 45
+        height: 84
+      alignment: 9
+      pivot: {x: -0.111111, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52940ddd64fb788d0800000000000000
+      internalID: 214273481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 9
+        width: 91
+        height: 33
+      alignment: 9
+      pivot: {x: 0.329670, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e5f86e838df70af0800000000000000
+      internalID: 39196617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 112
+        height: 39
+      alignment: 9
+      pivot: {x: 0.267857, y: 0.487179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8879ec3f39e13850800000000000000
+      internalID: 77676828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 3
+        width: 120
+        height: 39
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.435897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a294adbba87515c30800000000000000
+      internalID: 80261357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 90
+        width: 109
+        height: 47
+      alignment: 9
+      pivot: {x: 0.275229, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e26ca6cfd3430c930800000000000000
+      internalID: 167464945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 88
+        width: 109
+        height: 49
+      alignment: 9
+      pivot: {x: 0.284404, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ddbbff0c66bc2c00800000000000000
+      internalID: 142481323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 4
+        width: 110
+        height: 38
+      alignment: 9
+      pivot: {x: 0.290909, y: 0.710526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a15928a6604c9de80800000000000000
+      internalID: 60050757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 97
+        width: 109
+        height: 40
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.725000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b902d6d722becdc00800000000000000
+      internalID: 50908546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 556
+        width: 98
+        height: 109
+      alignment: 9
+      pivot: {x: 0.510204, y: 0.559633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e390e98a95a8ac80800000000000000
+      internalID: 5779621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 669
+        width: 107
+        height: 120
+      alignment: 9
+      pivot: {x: 0.523364, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34deaba1b43ed13d0800000000000000
+      internalID: 30707818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 801
+        width: 113
+        height: 126
+      alignment: 9
+      pivot: {x: 0.539823, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba5ff391126f3af50800000000000000
+      internalID: 75381341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 666
+        width: 116
+        height: 123
+      alignment: 9
+      pivot: {x: 0.560345, y: 0.487805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bdc79f69e3329b20800000000000000
+      internalID: 150790698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 801
+        width: 120
+        height: 126
+      alignment: 9
+      pivot: {x: 0.558333, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3554b008351812d00800000000000000
+      internalID: 164134965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 796
+        width: 125
+        height: 131
+      alignment: 9
+      pivot: {x: 0.552000, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be6847511e3a6df60800000000000000
+      internalID: 62410505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 790
+        width: 130
+        height: 137
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.510949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a137a5e8c37a9350800000000000000
+      internalID: 252554112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 441
+        width: 121
+        height: 107
+      alignment: 9
+      pivot: {x: 0.504132, y: 0.448598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378523c84e69e7050800000000000000
+      internalID: 11837707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 555
+        width: 125
+        height: 110
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.427273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc6ec76a15d1c4b0800000000000000
+      internalID: 184134362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 549
+        width: 128
+        height: 116
+      alignment: 9
+      pivot: {x: 0.507812, y: 0.431034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 695704fe8f0469250800000000000000
+      internalID: 153342343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 672
+        width: 119
+        height: 117
+      alignment: 9
+      pivot: {x: 0.445378, y: 0.435897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7daf0fd8928713cd0800000000000000
+      internalID: 81433987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 670
+        width: 121
+        height: 119
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.436975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf81134ad6c7f11c0800000000000000
+      internalID: 200693272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 553
+        width: 123
+        height: 112
+      alignment: 9
+      pivot: {x: 0.455285, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6386128d59058ccf0800000000000000
+      internalID: 40132547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 138
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 763667a6baa272d30800000000000000
+      internalID: 174884089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 443
+        width: 131
+        height: 105
+      alignment: 9
+      pivot: {x: 0.473282, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2d78fb037cf5d610800000000000000
+      internalID: 206138049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 237
+        width: 134
+        height: 100
+      alignment: 9
+      pivot: {x: 0.470149, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c04caf8464e9f2d50800000000000000
+      internalID: 94155695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 338
+        width: 121
+        height: 102
+      alignment: 9
+      pivot: {x: 0.396694, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a75945b5c9f656b0800000000000000
+      internalID: 168307245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 237
+        width: 113
+        height: 100
+      alignment: 9
+      pivot: {x: 0.362832, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498b0a379fc21a9c0800000000000000
+      internalID: 108140491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 338
+        width: 110
+        height: 102
+      alignment: 9
+      pivot: {x: 0.372727, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6f8923f4cd86fec0800000000000000
+      internalID: 90719045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 339
+        width: 90
+        height: 101
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df41512970060afa0800000000000000
+      internalID: 64998835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Poison_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 339
+        width: 85
+        height: 101
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e70f6b571798e3f40800000000000000
+      internalID: 131836252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 372e79b5187ba7eb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Epic_Poison_Swing_0: 34858192
+      BattleStaffAttack_Epic_Poison_Swing_1: 144275801
+      BattleStaffAttack_Epic_Poison_Swing_2: 79986834
+      BattleStaffAttack_Epic_Poison_Swing_3: 160237588
+      BattleStaffAttack_Epic_Poison_Swing_4: 252897567
+      BattleStaffAttack_Epic_Poison_Swing_5: 39925901
+      BattleStaffAttack_Epic_Poison_Swing_6: 95625591
+      BattleStaffAttack_Epic_Poison_Return_0: 59305665
+      BattleStaffAttack_Epic_Poison_Return_1: 144350783
+      BattleStaffAttack_Epic_Poison_Return_2: 195751790
+      BattleStaffAttack_Epic_Poison_Return_3: 92518168
+      BattleStaffAttack_Epic_Poison_Return_4: 135018370
+      BattleStaffAttack_Epic_Poison_Return_5: 50394615
+      BattleStaffAttack_Epic_Poison_Return_6: 214273481
+      BattleStaffAttack_Epic_Poison_Thrust_0: 39196617
+      BattleStaffAttack_Epic_Poison_Thrust_1: 77676828
+      BattleStaffAttack_Epic_Poison_Thrust_2: 80261357
+      BattleStaffAttack_Epic_Poison_Thrust_3: 167464945
+      BattleStaffAttack_Epic_Poison_Thrust_4: 142481323
+      BattleStaffAttack_Epic_Poison_Thrust_5: 60050757
+      BattleStaffAttack_Epic_Poison_Thrust_6: 50908546
+      BattleStaffAttack_Epic_Poison_Spin_0: 5779621
+      BattleStaffAttack_Epic_Poison_Spin_1: 30707818
+      BattleStaffAttack_Epic_Poison_Spin_2: 75381341
+      BattleStaffAttack_Epic_Poison_Spin_3: 150790698
+      BattleStaffAttack_Epic_Poison_Spin_4: 164134965
+      BattleStaffAttack_Epic_Poison_Spin_5: 62410505
+      BattleStaffAttack_Epic_Poison_Spin_6: 252554112
+      BattleStaffAttack_Epic_Poison_Spin_7: 11837707
+      BattleStaffAttack_Epic_Poison_Spin_8: 184134362
+      BattleStaffAttack_Epic_Poison_Spin_9: 153342343
+      BattleStaffAttack_Epic_Poison_Spin_10: 81433987
+      BattleStaffAttack_Epic_Poison_Spin_11: 200693272
+      BattleStaffAttack_Epic_Poison_Spin_12: 40132547
+      BattleStaffAttack_Epic_Poison_DashSwing_0: 174884089
+      BattleStaffAttack_Epic_Poison_DashSwing_1: 206138049
+      BattleStaffAttack_Epic_Poison_DashSwing_2: 94155695
+      BattleStaffAttack_Epic_Poison_DashSwing_3: 168307245
+      BattleStaffAttack_Epic_Poison_DashSwing_4: 108140491
+      BattleStaffAttack_Epic_Poison_DashSwing_5: 90719045
+      BattleStaffAttack_Epic_Poison_DashSwing_6: 64998835
+      BattleStaffAttack_Epic_Poison_DashSwing_7: 131836252
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -2,16 +2,17 @@ using System;
 using System.Collections.Generic;
 using Nytherion.Core.Enums;
 using Nytherion.Core.Interfaces;
+using Nytherion.Core.Managers;
 using Nytherion.Data.ScriptableObjects.Weapons;
-using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Dungeon;
+using Nytherion.Gameplay.Relics.Modules;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Combat
 {
     /// <summary>
-    /// 창, 봉, 쌍검이 함께 쓰는 근접 콤보 무기입니다.
+    /// 창, 봉, 쌍검, 대검이 함께 쓰는 근접 콤보 무기입니다.
     /// 동작은 틱(1/30초) 단위의 자세 목록이며, 이펙트와 피해 판정도 같은 틱에 맞춰 나옵니다.
     /// 등급이 높거나 효과 범위가 커지면 이펙트와 판정만 커지고 무기 이미지는 그대로 유지합니다.
     /// </summary>
@@ -26,6 +27,7 @@ namespace Nytherion.GamePlay.Combat
         private const string LockedStepRelicId = "SpearSash";
         private const string FlurryRelicId = "FlurryBracelet";
         private const float FlurryLingerTime = 0.05f;
+        private const string SwordWaveRelicId = "AncientBlade";
 
         [Serializable]
         public struct Pose
@@ -172,6 +174,20 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("계속 도는 동안의 타격 이펙트 크기")]
         [SerializeField, Min(0.1f)] private float constantSpinHitEffectScale = 0.7f;
 
+        [Header("고대의 칼날 유물")]
+        [Tooltip("유물을 장착한 동안 번갈아 쓸 콤보 동작의 번호입니다. 비워 두면 이 무기에는 유물이 적용되지 않습니다.")]
+        [SerializeField] private int[] waveStepIndices;
+        [Tooltip("발사할 검기 프리팹입니다.")]
+        [SerializeField] private SwordWaveProjectile wavePrefab;
+        [Tooltip("첫 판정이 시작된 뒤 검기가 나가기까지의 틱 수입니다.")]
+        [SerializeField, Min(0)] private int waveDelayTicks = 1;
+        [Tooltip("손에서 검기가 생기는 거리(픽셀)입니다. 범위 배율이 함께 적용됩니다.")]
+        [SerializeField, Min(0f)] private float waveStartDistance = 24f;
+        [Tooltip("1레벨 검기의 공격력 배율입니다.")]
+        [SerializeField, Min(0f)] private float waveDamageRatio = 0.7f;
+        [Tooltip("유물 레벨이 1 오를 때마다 검기 피해 비율에 더하는 값입니다. 0.1이면 공격력의 10%씩 늘어납니다.")]
+        [SerializeField, Min(0f)] private float waveDamagePerLevel = 0.1f;
+
         [Header("자세")]
         [SerializeField] private Pose idlePose;
         [Tooltip("몸 중심에서 손까지의 위치(픽셀)")]
@@ -184,6 +200,10 @@ namespace Nytherion.GamePlay.Combat
         [Header("소리")]
         [SerializeField] private SoundSet[] swingSounds;
 
+        [Header("속성 이펙트")]
+        [Tooltip("무기에 속성이 붙었을 때 대신 보여 줄 공격 이펙트 목록입니다. 비워 두면 기본 이펙트를 그대로 사용합니다.")]
+        [SerializeField] private MeleeElementEffectData elementEffects;
+
         [Header("공격 속도와 범위")]
         [Tooltip("이 쿨타임일 때 원래 속도로 휘두릅니다. 쿨타임이 짧아진 만큼 동작도 빨라집니다.")]
         [SerializeField, Min(0.05f)] private float referenceCooldown = 0.3f;
@@ -192,8 +212,6 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] private float[] raritySizeMultipliers = { 1f, 1.08f, 1.16f, 1.25f, 1.35f };
         [Tooltip("효과 범위 증가로 커질 수 있는 최대 배율입니다. 등급별 기본 범위에 곱합니다.")]
         [SerializeField, Min(1f)] private float maxSizeMultiplier = 2f;
-
-        private static int wallMask = -1;
 
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private Collider2D[] overlapBuffer = new Collider2D[32];
@@ -238,7 +256,12 @@ namespace Nytherion.GamePlay.Combat
         private float flurryCarryTime;
         private float flurryLinger;
         private float flurryBonus;
+        private int swordWaveLevelAtStart;
+        private bool swordWaveFired;
         private readonly List<StabEffect> stabEffects = new List<StabEffect>();
+        private readonly List<EquipmentTrait> elementCandidates = new List<EquipmentTrait>();
+        private EquipmentTrait swingElement;
+        private int elementCycleIndex;
 
         /// <summary>연속 찌르기에서 서로 겹쳐 보이는 찌르기 이펙트 하나입니다.</summary>
         private sealed class StabEffect
@@ -262,7 +285,6 @@ namespace Nytherion.GamePlay.Combat
             playerController = GetComponentInParent<PlayerController>();
             owner = playerController != null ? playerController.transform : transform.root;
             if (transform.parent != null) ownerRenderer = transform.parent.GetComponentInParent<SpriteRenderer>();
-            if (wallMask < 0) wallMask = LayerMask.GetMask("Wall");
             shownPose = idlePose;
             stepStartPose = idlePose;
             recoverElapsed = recoverTime;
@@ -281,6 +303,22 @@ namespace Nytherion.GamePlay.Combat
         private int FlurryLevel => flurrySteps != null && flurrySteps.Length > 0 &&
             playerManager != null && playerManager.playerRelicManager != null
             ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(FlurryRelicId) : 0;
+
+        /// <summary>고대의 칼날 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int SwordWaveLevel => HasValidWaveSteps() && playerManager != null && playerManager.playerRelicManager != null
+            ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(SwordWaveRelicId) : 0;
+
+        private bool HasValidWaveSteps()
+        {
+            if (wavePrefab == null || waveStepIndices == null || waveStepIndices.Length == 0 ||
+                comboSteps == null || comboSteps.Length == 0) return false;
+            for (int i = 0; i < waveStepIndices.Length; i++)
+            {
+                int index = waveStepIndices[i];
+                if (index < 0 || index >= comboSteps.Length || !HasPoses(comboSteps[index])) return false;
+            }
+            return true;
+        }
 
         private bool IsConstantSpinning => currentStep != null && currentStep == constantSpinStep;
 
@@ -346,6 +384,18 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
 
+            int swordWaveLevel = SwordWaveLevel;
+            if (swordWaveLevel > 0)
+            {
+                if (Time.time - lastStepEndTime > comboResetTime) nextStepIndex = 0;
+                nextStepIndex %= waveStepIndices.Length;
+                Step waveStep = comboSteps[waveStepIndices[nextStepIndex]];
+                nextStepIndex++;
+                BeginStep(waveStep, direction);
+                if (currentStep != null) swordWaveLevelAtStart = swordWaveLevel;
+                return;
+            }
+
             if (Time.time - lastStepEndTime > comboResetTime) nextStepIndex = 0;
             nextStepIndex %= comboSteps.Length;
             Step step = comboSteps[nextStepIndex];
@@ -408,6 +458,7 @@ namespace Nytherion.GamePlay.Combat
             sizeAtStart = GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
             swingAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             swingMirror = direction.x < 0f ? -1f : 1f;
+            swingElement = SelectSwingElement();
             if (constantSpin)
             {
                 constantSpinBonus = constantSpinDamagePerLevel * Mathf.Max(0, ConstantSpinLevel - 1);
@@ -428,6 +479,8 @@ namespace Nytherion.GamePlay.Combat
             flurryCarryTime = 0f;
             flurryLinger = 0f;
             flurryBonus = 0f;
+            swordWaveLevelAtStart = 0;
+            swordWaveFired = false;
         }
 
         private float GetRaritySize()
@@ -435,6 +488,48 @@ namespace Nytherion.GamePlay.Combat
             if (raritySizeMultipliers == null || raritySizeMultipliers.Length == 0) return 1f;
             int index = Mathf.Clamp((int)weaponData.rarity, 0, raritySizeMultipliers.Length - 1);
             return Mathf.Max(0.1f, raritySizeMultipliers[index]);
+        }
+
+        private EquipmentTrait SelectSwingElement()
+        {
+            if (elementEffects == null) return EquipmentTrait.None;
+
+            elementCandidates.Clear();
+            List<EquipmentTrait> traits = GetTraits();
+            if (traits != null)
+            {
+                for (int i = 0; i < traits.Count; i++)
+                {
+                    AddElementCandidate(traits[i]);
+                }
+            }
+
+            if (playerManager != null &&
+                playerManager.TryGetComponent(out FrostSetBonusRuntime frostSet) &&
+                frostSet.AppliesChill)
+            {
+                AddElementCandidate(EquipmentTrait.Ice);
+            }
+
+            if (elementCandidates.Count == 0) return EquipmentTrait.None;
+
+            int index = elementCycleIndex % elementCandidates.Count;
+            elementCycleIndex = (index + 1) % elementCandidates.Count;
+            return elementCandidates[index];
+        }
+
+        private void AddElementCandidate(EquipmentTrait trait)
+        {
+            if (elementEffects.HasElement(trait) && !elementCandidates.Contains(trait))
+            {
+                elementCandidates.Add(trait);
+            }
+        }
+
+        private Sprite[] ResolveEffectFrames(EffectCue cue)
+        {
+            Sprite[] frames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
+            return elementEffects != null ? elementEffects.GetFrames(swingElement, frames) : frames;
         }
 
         private void LateUpdate()
@@ -551,21 +646,49 @@ namespace Nytherion.GamePlay.Combat
                 foreach (SoundCue cue in step.sounds)
                     if (cue.tick == tick) PlaySwingSound(cue.set);
 
-            if (step.hits == null) return;
-            for (int i = 0; i < step.hits.Length; i++)
+            if (step.hits != null)
             {
-                HitCue hit = step.hits[i];
-                if (tick < hit.tick || tick >= hit.tick + Mathf.Max(1, hit.activeTicks)) continue;
-                if (i < hitWindowCue) continue;
-                if (i > hitWindowCue)
+                for (int i = 0; i < step.hits.Length; i++)
                 {
-                    // 다음 판정이 시작되면 같은 적을 다시 맞힐 수 있습니다.
-                    hitWindowCue = i;
-                    hitTargets.Clear();
+                    HitCue hit = step.hits[i];
+                    if (tick < hit.tick || tick >= hit.tick + Mathf.Max(1, hit.activeTicks)) continue;
+                    if (i < hitWindowCue) continue;
+                    if (i > hitWindowCue)
+                    {
+                        // 다음 판정이 시작되면 같은 적을 다시 맞힐 수 있습니다.
+                        hitWindowCue = i;
+                        hitTargets.Clear();
+                    }
+                    DealHit(hit);
+                    if (currentStep != step) return;
                 }
-                DealHit(hit);
-                if (currentStep != step) return;
             }
+
+            if (swordWaveLevelAtStart > 0 && !swordWaveFired && step.hits != null && step.hits.Length > 0)
+            {
+                int waveTick = Mathf.Clamp(step.hits[0].tick + Mathf.Max(0, waveDelayTicks), 0, step.poses.Length - 1);
+                if (tick == waveTick) FireSwordWave();
+            }
+        }
+
+        private void FireSwordWave()
+        {
+            swordWaveFired = true;
+            if (wavePrefab == null) return;
+
+            int level = swordWaveLevelAtStart;
+            Vector2 direction = Quaternion.Euler(0f, 0f, swingAngle) * Vector2.right;
+            Vector2 spawnPosition = HandPosition + direction * (waveStartDistance / PixelsPerUnit * sizeAtStart);
+            Vector3 worldPosition = new Vector3(spawnPosition.x, spawnPosition.y, owner != null ? owner.position.z : transform.position.z);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, swingAngle);
+
+            GameObject instance = ObjectPoolManager.Instance != null
+                ? ObjectPoolManager.Instance.SpawnFromPool(wavePrefab.gameObject, worldPosition, rotation)
+                : Instantiate(wavePrefab.gameObject, worldPosition, rotation);
+            if (instance == null || !instance.TryGetComponent(out SwordWaveProjectile wave)) return;
+
+            float waveDamage = damageAtStart * (waveDamageRatio + waveDamagePerLevel * Mathf.Max(0, level - 1));
+            wave.Launch(this, HandPosition, direction, waveDamage, sizeAtStart, weaponRenderer, elementEffects, swingElement);
         }
 
         private void DealHit(HitCue hit)
@@ -620,27 +743,12 @@ namespace Nytherion.GamePlay.Combat
 
         private void TryHit(Collider2D collision, Vector2 origin, float damage)
         {
-            IDamageable target = collision.GetComponentInParent<IDamageable>();
-            if (target == null || hitTargets.Contains(target)) return;
-
-            DestructibleObstacle obstacle = target as DestructibleObstacle;
-            if (obstacle != null)
-            {
-                if (obstacle.IsBroken) return;
-            }
-            else if (target is BossWitchIcePillarHazard pillar)
-            {
-                if (!pillar.CanTakeHit || !pillar.IsAttackHitbox(collision)) return;
-            }
-            else
-            {
-                if (!CollisionObject.IsEnemyCollider(collision)) return;
-                if (target is EnemyBase enemy && enemy.isDead) return;
-            }
+            if (!MeleeHitFilter.TryGetTarget(collision, out IDamageable target, out DestructibleObstacle obstacle) ||
+                hitTargets.Contains(target)) return;
 
             // 마지막 타격으로 충돌체가 꺼지기 전에 맞은 위치를 구합니다.
             Vector2 hitPoint = collision.ClosestPoint(origin);
-            if (IsBehindWall(origin, hitPoint, collision)) return;
+            if (MeleeHitFilter.IsBehindWall(origin, hitPoint, collision)) return;
             hitTargets.Add(target);
             Vector2 effectPoint = Vector2.Lerp(hitPoint, collision.bounds.center, 0.5f);
 
@@ -654,18 +762,19 @@ namespace Nytherion.GamePlay.Combat
                 ApplyStatusEffects(target);
             }
 
-            if (weaponData != null)
+            if (weaponData != null && weaponData.hitEffectPrefab != null)
+            {
+                bool alignHitEffect = weaponData.hitEffectPrefab.TryGetComponent(out PooledVFXAnimationEvent directionalEffect) &&
+                    directionalEffect.UseUprightTravelDirection;
+                // PlayHitEffect는 입사 반대 방향을 받아 내부에서 부호를 뒤집어 진행 방향에 맞춥니다.
+                Vector2 hitDirection = alignHitEffect
+                    ? -(Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * Vector2.right)
+                    : hitPoint - origin;
                 WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, effectPoint,
-                    direction: hitPoint - origin,
+                    direction: hitDirection,
+                    alignToDirection: alignHitEffect,
                     fixedScale: IsConstantSpinning ? constantSpinHitEffectScale : isFlurrying ? flurryHitEffectScale : 1f);
-        }
-
-        private static bool IsBehindWall(Vector2 origin, Vector2 point, Collider2D target)
-        {
-            if (wallMask == 0) return false;
-            RaycastHit2D wall = Physics2D.Linecast(origin, point, wallMask);
-            // 벽에 붙어 선 상태에서 시작점이 벽과 겹친 경우는 막힌 것으로 보지 않습니다.
-            return wall.collider != null && wall.collider != target && !wall.collider.isTrigger && wall.fraction > 0f;
+            }
         }
 
         private void PlaySwingSound(int set)
@@ -795,8 +904,8 @@ namespace Nytherion.GamePlay.Combat
             }
             bool keepLoop = IsConstantSpinning && effectLoops && effectFrames != null;
             effectLoops = IsConstantSpinning;
+            effectFrames = ResolveEffectFrames(cue);
             if (keepLoop) return;
-            effectFrames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
             effectOffset = cue.offset;
             effectAngle = cue.angle;
             effectTime = 0f;
@@ -853,7 +962,7 @@ namespace Nytherion.GamePlay.Combat
                 stab = new StabEffect { renderer = CreateRenderer("StabEffect") };
                 stabEffects.Add(stab);
             }
-            stab.frames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
+            stab.frames = ResolveEffectFrames(cue);
             stab.mirror = swingMirror;
             stab.size = sizeAtStart;
             stab.angle = swingAngle + cue.angle * swingMirror;
@@ -903,8 +1012,11 @@ namespace Nytherion.GamePlay.Combat
             isFlurrying = false;
             flurryCarryTime = 0f;
             flurryLinger = 0f;
+            swordWaveLevelAtStart = 0;
+            swordWaveFired = false;
             effectFrames = null;
             effectLoops = false;
+            swingElement = EquipmentTrait.None;
             spinCarryTime = 0f;
             spinLinger = 0f;
             if (weaponRenderer != null) weaponRenderer.forceRenderingOff = false;

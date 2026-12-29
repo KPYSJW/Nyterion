@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Nytherion.GamePlay.Combat;
 using UnityEngine;
 
 namespace Nytherion.GamePlay.Characters.Player
@@ -55,6 +56,14 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Play(Vector2 direction, float distance, float duration)
         {
             isPlaying = false;
+            if (TryGetActiveRideDrone(out RideDroneWeapon rideDrone))
+            {
+                sheetPlaying = false;
+                if (sheetRenderer != null) sheetRenderer.gameObject.SetActive(false);
+                rideDrone.PlayMountedDashEffect(direction, distance, duration);
+                return;
+            }
+
             if (!TryCacheSourceRenderer()) return;
             if (useSpriteSheet && dashFrames != null && dashFrames.Length > 0 && spriteSheetMaterial != null)
             {
@@ -75,6 +84,23 @@ namespace Nytherion.GamePlay.Characters.Player
         public void Stop()
         {
             isPlaying = false;
+            if (TryGetActiveRideDrone(out RideDroneWeapon rideDrone))
+            {
+                rideDrone.StopMountedDashSpawning();
+            }
+        }
+
+        private bool TryGetActiveRideDrone(out RideDroneWeapon rideDrone)
+        {
+            rideDrone = null;
+            if (TryGetComponent(out PlayerCombat combat) &&
+                combat.currentWeapon is RideDroneWeapon drone &&
+                drone != null && drone.isActiveAndEnabled)
+            {
+                rideDrone = drone;
+                return true;
+            }
+            return false;
         }
 
         private void Update()

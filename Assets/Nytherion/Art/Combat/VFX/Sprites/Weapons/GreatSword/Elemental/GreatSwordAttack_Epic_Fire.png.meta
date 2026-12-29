@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: 16a52a329eb71dbbbbbc3e2f6a64b935
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 344
+        width: 130
+        height: 120
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.483333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c95fdc9b5986e70d0800000000000000
+      internalID: 187532255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 468
+        width: 133
+        height: 124
+      alignment: 9
+      pivot: {x: 0.481203, y: 0.491935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e03fad4b27155bc50800000000000000
+      internalID: 26638158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 341
+        width: 123
+        height: 123
+      alignment: 9
+      pivot: {x: 0.463415, y: 0.463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb73365374999990800000000000000
+      internalID: 167631695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 222
+        width: 125
+        height: 118
+      alignment: 9
+      pivot: {x: 0.472000, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2590464967b8d390800000000000000
+      internalID: 54911430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 344
+        width: 126
+        height: 120
+      alignment: 9
+      pivot: {x: 0.468254, y: 0.483333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2f280301b5d07e0800000000000000
+      internalID: 25587463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 342
+        width: 115
+        height: 122
+      alignment: 9
+      pivot: {x: 0.408696, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85e4e85aef44d0230800000000000000
+      internalID: 116561249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 229
+        width: 117
+        height: 111
+      alignment: 9
+      pivot: {x: 0.410256, y: 0.414414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e32c9adcb8f4060800000000000000
+      internalID: 52035418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_0
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 468
+        width: 129
+        height: 124
+      alignment: 9
+      pivot: {x: 0.480620, y: 0.524194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d3f24611d9c5ce90800000000000000
+      internalID: 11384019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_1
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 726
+        width: 136
+        height: 132
+      alignment: 9
+      pivot: {x: 0.485294, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57415cd66f3d28840800000000000000
+      internalID: 101694203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_2
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 596
+        width: 129
+        height: 128
+      alignment: 9
+      pivot: {x: 0.488372, y: 0.507812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6057198f7ec477a50800000000000000
+      internalID: 201149232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 465
+        width: 131
+        height: 127
+      alignment: 9
+      pivot: {x: 0.488550, y: 0.496063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c74447e1d12089ac0800000000000000
+      internalID: 156496027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_4
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 595
+        width: 132
+        height: 129
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74dc74eb5e3c99440800000000000000
+      internalID: 199657834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_5
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 595
+        width: 105
+        height: 129
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d30a30156085b6f0800000000000000
+      internalID: 213446363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Return_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 593
+        width: 87
+        height: 131
+      alignment: 9
+      pivot: {x: 0.183908, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c406bcbbb3ef30210800000000000000
+      internalID: 159003272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 250
+        width: 149
+        height: 90
+      alignment: 9
+      pivot: {x: 0.469799, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94edbaaca71949410800000000000000
+      internalID: 59126216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 135
+        width: 154
+        height: 86
+      alignment: 9
+      pivot: {x: 0.402597, y: 0.116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5641d0676d708c640800000000000000
+      internalID: 50161174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 136
+        width: 166
+        height: 85
+      alignment: 9
+      pivot: {x: 0.379518, y: 0.117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04637ea9ff0328910800000000000000
+      internalID: 139385984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 135
+        width: 172
+        height: 86
+      alignment: 9
+      pivot: {x: 0.372093, y: 0.116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32baef69c184dd5f0800000000000000
+      internalID: 128538686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 50
+        width: 143
+        height: 84
+      alignment: 9
+      pivot: {x: 0.237762, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf319234d77a0e20800000000000000
+      internalID: 58209547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 54
+        width: 142
+        height: 80
+      alignment: 9
+      pivot: {x: 0.253521, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e87b0a0864c56bd00800000000000000
+      internalID: 257965938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 60
+        width: 102
+        height: 74
+      alignment: 9
+      pivot: {x: -0.058824, y: 0.135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef5939c92e40777e0800000000000000
+      internalID: 65015102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 64
+        width: 106
+        height: 70
+      alignment: 9
+      pivot: {x: -0.047170, y: 0.142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f11592e1cf79852b0800000000000000
+      internalID: 140266217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 73
+        height: 44
+      alignment: 9
+      pivot: {x: -0.410959, y: 0.227273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bcf550d25fa1cd70800000000000000
+      internalID: 62863854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 55
+        height: 45
+      alignment: 9
+      pivot: {x: -0.563636, y: 0.222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327ca024d7b18dd70800000000000000
+      internalID: 81791092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 31
+        width: 32
+        height: 18
+      alignment: 9
+      pivot: {x: -1.375000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fd7702c8ff3a81c0800000000000000
+      internalID: 54161841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 998
+        width: 161
+        height: 137
+      alignment: 9
+      pivot: {x: 0.472050, y: 0.496350}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f22c7d1d71a22d970800000000000000
+      internalID: 210740214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 725
+        width: 160
+        height: 133
+      alignment: 9
+      pivot: {x: 0.475000, y: 0.488722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a77152dd06103f0800000000000000
+      internalID: 142086897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 996
+        width: 143
+        height: 139
+      alignment: 9
+      pivot: {x: 0.405594, y: 0.510791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cd4212c93f3401c0800000000000000
+      internalID: 209956095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 859
+        width: 142
+        height: 136
+      alignment: 9
+      pivot: {x: 0.415493, y: 0.492647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 192edd2425f42f610800000000000000
+      internalID: 208517792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 725
+        width: 138
+        height: 133
+      alignment: 9
+      pivot: {x: 0.398551, y: 0.503759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2918365e7607a060800000000000000
+      internalID: 159819065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 860
+        width: 138
+        height: 135
+      alignment: 9
+      pivot: {x: 0.405797, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9490c054c1f2d890800000000000000
+      internalID: 167623339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 860
+        width: 126
+        height: 135
+      alignment: 9
+      pivot: {x: 0.341270, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e0db3e1c76ddae60800000000000000
+      internalID: 122049600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Fire_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 997
+        width: 126
+        height: 138
+      alignment: 9
+      pivot: {x: 0.341270, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7953fd24f6515da0800000000000000
+      internalID: 267661530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: f2efee8450dec2430800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Epic_Fire_Cleave_0: 187532255
+      GreatSwordAttack_Epic_Fire_Cleave_1: 26638158
+      GreatSwordAttack_Epic_Fire_Cleave_2: 167631695
+      GreatSwordAttack_Epic_Fire_Cleave_3: 54911430
+      GreatSwordAttack_Epic_Fire_Cleave_4: 25587463
+      GreatSwordAttack_Epic_Fire_Cleave_5: 116561249
+      GreatSwordAttack_Epic_Fire_Cleave_6: 52035418
+      GreatSwordAttack_Epic_Fire_Return_0: 11384019
+      GreatSwordAttack_Epic_Fire_Return_1: 101694203
+      GreatSwordAttack_Epic_Fire_Return_2: 201149232
+      GreatSwordAttack_Epic_Fire_Return_3: 156496027
+      GreatSwordAttack_Epic_Fire_Return_4: 199657834
+      GreatSwordAttack_Epic_Fire_Return_5: 213446363
+      GreatSwordAttack_Epic_Fire_Return_6: 159003272
+      GreatSwordAttack_Epic_Fire_Slam_0: 59126216
+      GreatSwordAttack_Epic_Fire_Slam_1: 50161174
+      GreatSwordAttack_Epic_Fire_Slam_2: 139385984
+      GreatSwordAttack_Epic_Fire_Slam_3: 128538686
+      GreatSwordAttack_Epic_Fire_Slam_4: 58209547
+      GreatSwordAttack_Epic_Fire_Slam_5: 257965938
+      GreatSwordAttack_Epic_Fire_Slam_6: 65015102
+      GreatSwordAttack_Epic_Fire_Slam_7: 140266217
+      GreatSwordAttack_Epic_Fire_Slam_8: 62863854
+      GreatSwordAttack_Epic_Fire_Slam_9: 81791092
+      GreatSwordAttack_Epic_Fire_Slam_10: 54161841
+      GreatSwordAttack_Epic_Fire_DashRise_0: 210740214
+      GreatSwordAttack_Epic_Fire_DashRise_1: 142086897
+      GreatSwordAttack_Epic_Fire_DashRise_2: 209956095
+      GreatSwordAttack_Epic_Fire_DashRise_3: 208517792
+      GreatSwordAttack_Epic_Fire_DashRise_4: 159819065
+      GreatSwordAttack_Epic_Fire_DashRise_5: 167623339
+      GreatSwordAttack_Epic_Fire_DashRise_6: 122049600
+      GreatSwordAttack_Epic_Fire_DashRise_7: 267661530
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

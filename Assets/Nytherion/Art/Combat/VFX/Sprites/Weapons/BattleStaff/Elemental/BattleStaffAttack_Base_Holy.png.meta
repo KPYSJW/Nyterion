@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: c2f431cf855fd3eca9387e3db14c0eb2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 183
+        width: 89
+        height: 91
+      alignment: 9
+      pivot: {x: 0.449438, y: 0.450549}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f563488faaeb6f630800000000000000
+      internalID: 232973114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 88
+        width: 81
+        height: 91
+      alignment: 9
+      pivot: {x: 0.382716, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bdcf2b19c9889cf0800000000000000
+      internalID: 46833379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 181
+        width: 78
+        height: 93
+      alignment: 9
+      pivot: {x: 0.307692, y: 0.473118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e031ad09e7816b0800000000000000
+      internalID: 133926245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 181
+        width: 76
+        height: 93
+      alignment: 9
+      pivot: {x: 0.302632, y: 0.494624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32816dafe33e61a00800000000000000
+      internalID: 58751075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 373
+        width: 73
+        height: 96
+      alignment: 9
+      pivot: {x: 0.273973, y: 0.489583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80032ef4105c69030800000000000000
+      internalID: 197241627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 113
+        width: 73
+        height: 66
+      alignment: 9
+      pivot: {x: 0.287671, y: 0.242424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eacaebe15e79df60800000000000000
+      internalID: 200462108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 118
+        width: 39
+        height: 61
+      alignment: 9
+      pivot: {x: -0.333333, y: 0.229508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8aa6ac84f064bb30800000000000000
+      internalID: 136882906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 276
+        width: 86
+        height: 94
+      alignment: 9
+      pivot: {x: 0.430233, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc88319b51ede360800000000000000
+      internalID: 182714991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 181
+        width: 82
+        height: 93
+      alignment: 9
+      pivot: {x: 0.378049, y: 0.473118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527a266c4602ab130800000000000000
+      internalID: 83020574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 371
+        width: 75
+        height: 98
+      alignment: 9
+      pivot: {x: 0.280000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dd4f82a56c1a36e0800000000000000
+      internalID: 123836482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 471
+        width: 75
+        height: 101
+      alignment: 9
+      pivot: {x: 0.280000, y: 0.504950}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc20e085b6a69ec10800000000000000
+      internalID: 115632828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 472
+        width: 70
+        height: 100
+      alignment: 9
+      pivot: {x: 0.228571, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846cfec5bfcbbd0d0800000000000000
+      internalID: 249051470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 473
+        width: 68
+        height: 99
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.505051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34530a103cde4f790800000000000000
+      internalID: 58698237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 96
+        width: 44
+        height: 83
+      alignment: 9
+      pivot: {x: -0.113636, y: 0.409639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 595edf8c4d4621ec0800000000000000
+      internalID: 111064633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 51
+        width: 91
+        height: 36
+      alignment: 9
+      pivot: {x: 0.329670, y: 0.472222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac04e5ccbd764770800000000000000
+      internalID: 140990216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 112
+        height: 36
+      alignment: 9
+      pivot: {x: 0.267857, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be03bc93f9d56ca50800000000000000
+      internalID: 104343580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 130
+        width: 122
+        height: 49
+      alignment: 9
+      pivot: {x: 0.245902, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d6f8921b7bc71a0800000000000000
+      internalID: 188773658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 40
+        width: 110
+        height: 47
+      alignment: 9
+      pivot: {x: 0.281818, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1216e3886b7a4aee0800000000000000
+      internalID: 70056109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 128
+        width: 112
+        height: 51
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.549020}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a365886ba4752e60800000000000000
+      internalID: 191898629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 49
+        width: 109
+        height: 38
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.710526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d81e32320f8606fc0800000000000000
+      internalID: 153901669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 109
+        height: 39
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c259846fda2ad2d20800000000000000
+      internalID: 62981115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 371
+        width: 104
+        height: 98
+      alignment: 9
+      pivot: {x: 0.528846, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e48c880fa780d090800000000000000
+      internalID: 115390657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 578
+        width: 111
+        height: 108
+      alignment: 9
+      pivot: {x: 0.540541, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0212f0f97bf953570800000000000000
+      internalID: 97631241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 689
+        width: 115
+        height: 117
+      alignment: 9
+      pivot: {x: 0.556522, y: 0.478632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83c8443a11298b660800000000000000
+      internalID: 90507459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 818
+        width: 118
+        height: 125
+      alignment: 9
+      pivot: {x: 0.567797, y: 0.496000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d57ef529462f260800000000000000
+      internalID: 19764190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 816
+        width: 121
+        height: 127
+      alignment: 9
+      pivot: {x: 0.561983, y: 0.511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24dc84b2dfe5f7890800000000000000
+      internalID: 248278187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 811
+        width: 124
+        height: 132
+      alignment: 9
+      pivot: {x: 0.564516, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8a5dbba917776c0800000000000000
+      internalID: 251999235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 807
+        width: 114
+        height: 136
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.507353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c06801f55894ac770800000000000000
+      internalID: 267319035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 690
+        width: 118
+        height: 116
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a7a3b22c7b9b7560800000000000000
+      internalID: 135435490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 579
+        width: 120
+        height: 107
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.448598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 882ca31f4eeede9e0800000000000000
+      internalID: 146385337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 578
+        width: 122
+        height: 108
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.435185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74edaf6a49c019300800000000000000
+      internalID: 255810085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 573
+        width: 124
+        height: 113
+      alignment: 9
+      pivot: {x: 0.516129, y: 0.433628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aeae903412cc6000800000000000000
+      internalID: 268045853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 689
+        width: 115
+        height: 117
+      alignment: 9
+      pivot: {x: 0.452174, y: 0.435897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 085836f7a7d8e18f0800000000000000
+      internalID: 133530735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 687
+        width: 120
+        height: 119
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.436975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0019258316e26c30800000000000000
+      internalID: 175902965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 276
+        width: 127
+        height: 94
+      alignment: 9
+      pivot: {x: 0.511811, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84204ca129f0a37b0800000000000000
+      internalID: 160748611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 275
+        width: 135
+        height: 95
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62d0a8286ff28430800000000000000
+      internalID: 48470082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 180
+        width: 138
+        height: 94
+      alignment: 9
+      pivot: {x: 0.478261, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d5e593965b6fe630800000000000000
+      internalID: 178185745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 372
+        width: 120
+        height: 97
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.463918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5896e44e55326470800000000000000
+      internalID: 111793644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 275
+        width: 109
+        height: 95
+      alignment: 9
+      pivot: {x: 0.339450, y: 0.463158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf6bc14446355b500800000000000000
+      internalID: 64251911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 472
+        width: 107
+        height: 100
+      alignment: 9
+      pivot: {x: 0.355140, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21aef63d507ab40a0800000000000000
+      internalID: 122196460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 470
+        width: 90
+        height: 102
+      alignment: 9
+      pivot: {x: 0.222222, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a8e5a31229757f0800000000000000
+      internalID: 174891556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Holy_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 471
+        width: 85
+        height: 101
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25fbf0ed6782d8360800000000000000
+      internalID: 166980799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Base_Holy_Swing_0: 232973114
+      BattleStaffAttack_Base_Holy_Swing_1: 46833379
+      BattleStaffAttack_Base_Holy_Swing_2: 133926245
+      BattleStaffAttack_Base_Holy_Swing_3: 58751075
+      BattleStaffAttack_Base_Holy_Swing_4: 197241627
+      BattleStaffAttack_Base_Holy_Swing_5: 200462108
+      BattleStaffAttack_Base_Holy_Swing_6: 136882906
+      BattleStaffAttack_Base_Holy_Return_0: 182714991
+      BattleStaffAttack_Base_Holy_Return_1: 83020574
+      BattleStaffAttack_Base_Holy_Return_2: 123836482
+      BattleStaffAttack_Base_Holy_Return_3: 115632828
+      BattleStaffAttack_Base_Holy_Return_4: 249051470
+      BattleStaffAttack_Base_Holy_Return_5: 58698237
+      BattleStaffAttack_Base_Holy_Return_6: 111064633
+      BattleStaffAttack_Base_Holy_Thrust_0: 140990216
+      BattleStaffAttack_Base_Holy_Thrust_1: 104343580
+      BattleStaffAttack_Base_Holy_Thrust_2: 188773658
+      BattleStaffAttack_Base_Holy_Thrust_3: 70056109
+      BattleStaffAttack_Base_Holy_Thrust_4: 191898629
+      BattleStaffAttack_Base_Holy_Thrust_5: 153901669
+      BattleStaffAttack_Base_Holy_Thrust_6: 62981115
+      BattleStaffAttack_Base_Holy_Spin_0: 115390657
+      BattleStaffAttack_Base_Holy_Spin_1: 97631241
+      BattleStaffAttack_Base_Holy_Spin_2: 90507459
+      BattleStaffAttack_Base_Holy_Spin_3: 19764190
+      BattleStaffAttack_Base_Holy_Spin_4: 248278187
+      BattleStaffAttack_Base_Holy_Spin_5: 251999235
+      BattleStaffAttack_Base_Holy_Spin_6: 267319035
+      BattleStaffAttack_Base_Holy_Spin_7: 135435490
+      BattleStaffAttack_Base_Holy_Spin_8: 146385337
+      BattleStaffAttack_Base_Holy_Spin_9: 255810085
+      BattleStaffAttack_Base_Holy_Spin_10: 268045853
+      BattleStaffAttack_Base_Holy_Spin_11: 133530735
+      BattleStaffAttack_Base_Holy_Spin_12: 175902965
+      BattleStaffAttack_Base_Holy_DashSwing_0: 160748611
+      BattleStaffAttack_Base_Holy_DashSwing_1: 48470082
+      BattleStaffAttack_Base_Holy_DashSwing_2: 178185745
+      BattleStaffAttack_Base_Holy_DashSwing_3: 111793644
+      BattleStaffAttack_Base_Holy_DashSwing_4: 64251911
+      BattleStaffAttack_Base_Holy_DashSwing_5: 122196460
+      BattleStaffAttack_Base_Holy_DashSwing_6: 174891556
+      BattleStaffAttack_Base_Holy_DashSwing_7: 166980799
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: 44d4ef9edafa6241d7f30c4d7a85d10f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 184
+        width: 97
+        height: 94
+      alignment: 9
+      pivot: {x: 0.463918, y: 0.446809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b8b7361ee2ba460800000000000000
+      internalID: 58710236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 87
+        width: 83
+        height: 94
+      alignment: 9
+      pivot: {x: 0.385542, y: 0.457447}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ce7cc09aa7e9ab0800000000000000
+      internalID: 105883964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 279
+        width: 85
+        height: 96
+      alignment: 9
+      pivot: {x: 0.388235, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60164d1379df38440800000000000000
+      internalID: 128016023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 183
+        width: 84
+        height: 95
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.494737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2552cbd80c05a8470800000000000000
+      internalID: 161195334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 378
+        width: 86
+        height: 97
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.484536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eb8368f9b906f640800000000000000
+      internalID: 234114002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 89
+        width: 73
+        height: 92
+      alignment: 9
+      pivot: {x: 0.301370, y: 0.456522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8494a2c09cbd09960800000000000000
+      internalID: 244600027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 92
+        width: 39
+        height: 89
+      alignment: 9
+      pivot: {x: -0.333333, y: 0.471910}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fa040aad371b6130800000000000000
+      internalID: 44631364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 279
+        width: 91
+        height: 96
+      alignment: 9
+      pivot: {x: 0.450549, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b8ff633b6468e3e0800000000000000
+      internalID: 71849946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 378
+        width: 83
+        height: 97
+      alignment: 9
+      pivot: {x: 0.397590, y: 0.463918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0c8822d4e13e610800000000000000
+      internalID: 228510725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 479
+        width: 73
+        height: 99
+      alignment: 9
+      pivot: {x: 0.287671, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba58b3b5c0821fd80800000000000000
+      internalID: 66344426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 479
+        width: 74
+        height: 99
+      alignment: 9
+      pivot: {x: 0.283784, y: 0.494949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6efba888fbb396f40800000000000000
+      internalID: 268326558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 478
+        width: 69
+        height: 100
+      alignment: 9
+      pivot: {x: 0.217391, y: 0.490000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 708371c1913215ae0800000000000000
+      internalID: 46041618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 479
+        width: 68
+        height: 99
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.505051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c73aef5eea3cb80800000000000000
+      internalID: 52058376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Return_6
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 98
+        width: 43
+        height: 83
+      alignment: 9
+      pivot: {x: -0.116279, y: 0.409639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac72ff9f36f26c960800000000000000
+      internalID: 44830769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 50
+        width: 95
+        height: 36
+      alignment: 9
+      pivot: {x: 0.326316, y: 0.472222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55efade3e15bcf720800000000000000
+      internalID: 50051667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 114
+        height: 35
+      alignment: 9
+      pivot: {x: 0.271930, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c86a28726bd4a1e0800000000000000
+      internalID: 184531073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 131
+        width: 122
+        height: 50
+      alignment: 9
+      pivot: {x: 0.286885, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5af19cbb447124a20800000000000000
+      internalID: 238378018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 38
+        width: 109
+        height: 48
+      alignment: 9
+      pivot: {x: 0.275229, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc2972500ad99e60800000000000000
+      internalID: 66844266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 132
+        width: 108
+        height: 49
+      alignment: 9
+      pivot: {x: 0.287037, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be99d35e326ed19f0800000000000000
+      internalID: 70020584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 49
+        width: 107
+        height: 37
+      alignment: 9
+      pivot: {x: 0.289720, y: 0.702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 124cca57a39c45150800000000000000
+      internalID: 256748713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 47
+        width: 109
+        height: 39
+      alignment: 9
+      pivot: {x: 0.293578, y: 0.717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8790b39a2d6a758e0800000000000000
+      internalID: 246299952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 476
+        width: 105
+        height: 102
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46eb42bd4b7455d30800000000000000
+      internalID: 20681106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 581
+        width: 113
+        height: 112
+      alignment: 9
+      pivot: {x: 0.530973, y: 0.482143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7204fc6e316f22d0800000000000000
+      internalID: 163105309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 696
+        width: 115
+        height: 120
+      alignment: 9
+      pivot: {x: 0.547826, y: 0.475000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e476ed0ad8a041e0800000000000000
+      internalID: 80781388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 829
+        width: 119
+        height: 126
+      alignment: 9
+      pivot: {x: 0.563025, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3beb5b4b9e6c42d20800000000000000
+      internalID: 107686938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 826
+        width: 123
+        height: 129
+      alignment: 9
+      pivot: {x: 0.560976, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ddde5e8286036ef0800000000000000
+      internalID: 93553756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 820
+        width: 126
+        height: 135
+      alignment: 9
+      pivot: {x: 0.563492, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad1a42938c5a0c9c0800000000000000
+      internalID: 195072318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 817
+        width: 114
+        height: 138
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f81ce2314e97a90800000000000000
+      internalID: 236772823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 697
+        width: 118
+        height: 119
+      alignment: 9
+      pivot: {x: 0.508475, y: 0.504202}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a1aa00f613e84460800000000000000
+      internalID: 172435281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 585
+        width: 121
+        height: 108
+      alignment: 9
+      pivot: {x: 0.504132, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02e053c52a612670800000000000000
+      internalID: 178068126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 583
+        width: 125
+        height: 110
+      alignment: 9
+      pivot: {x: 0.504000, y: 0.436364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0421fcffb1bf84090800000000000000
+      internalID: 199182796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 579
+        width: 127
+        height: 114
+      alignment: 9
+      pivot: {x: 0.511811, y: 0.429825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3ba31d3b14d3510800000000000000
+      internalID: 61105081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 698
+        width: 115
+        height: 118
+      alignment: 9
+      pivot: {x: 0.452174, y: 0.432203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ac0614e4bb98adf0800000000000000
+      internalID: 258520895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 694
+        width: 120
+        height: 122
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.434426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04456e07ddb39cec0800000000000000
+      internalID: 49406731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 279
+        width: 140
+        height: 96
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a5aa4f11ce000ad0800000000000000
+      internalID: 261413316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 183
+        width: 139
+        height: 95
+      alignment: 9
+      pivot: {x: 0.510791, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec6e2eb026e22cf0800000000000000
+      internalID: 22998884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 279
+        width: 138
+        height: 96
+      alignment: 9
+      pivot: {x: 0.492754, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4161d3423fb682530800000000000000
+      internalID: 138318435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 377
+        width: 120
+        height: 98
+      alignment: 9
+      pivot: {x: 0.408333, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73fa336ae22bcb860800000000000000
+      internalID: 254419670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 182
+        width: 114
+        height: 96
+      alignment: 9
+      pivot: {x: 0.368421, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1599845629f88720800000000000000
+      internalID: 122541649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 376
+        width: 111
+        height: 99
+      alignment: 9
+      pivot: {x: 0.369369, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b850186b6f1153860800000000000000
+      internalID: 782993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 376
+        width: 89
+        height: 99
+      alignment: 9
+      pivot: {x: 0.213483, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05f3055c3cb10d7b0800000000000000
+      internalID: 235739383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Base_Demonic_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 478
+        width: 84
+        height: 100
+      alignment: 9
+      pivot: {x: 0.226190, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed074d5470ac1ea0800000000000000
+      internalID: 44652107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 03be8dd63fd31c2e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Base_Demonic_Swing_0: 58710236
+      BattleStaffAttack_Base_Demonic_Swing_1: 105883964
+      BattleStaffAttack_Base_Demonic_Swing_2: 128016023
+      BattleStaffAttack_Base_Demonic_Swing_3: 161195334
+      BattleStaffAttack_Base_Demonic_Swing_4: 234114002
+      BattleStaffAttack_Base_Demonic_Swing_5: 244600027
+      BattleStaffAttack_Base_Demonic_Swing_6: 44631364
+      BattleStaffAttack_Base_Demonic_Return_0: 71849946
+      BattleStaffAttack_Base_Demonic_Return_1: 228510725
+      BattleStaffAttack_Base_Demonic_Return_2: 66344426
+      BattleStaffAttack_Base_Demonic_Return_3: 268326558
+      BattleStaffAttack_Base_Demonic_Return_4: 46041618
+      BattleStaffAttack_Base_Demonic_Return_5: 52058376
+      BattleStaffAttack_Base_Demonic_Return_6: 44830769
+      BattleStaffAttack_Base_Demonic_Thrust_0: 50051667
+      BattleStaffAttack_Base_Demonic_Thrust_1: 184531073
+      BattleStaffAttack_Base_Demonic_Thrust_2: 238378018
+      BattleStaffAttack_Base_Demonic_Thrust_3: 66844266
+      BattleStaffAttack_Base_Demonic_Thrust_4: 70020584
+      BattleStaffAttack_Base_Demonic_Thrust_5: 256748713
+      BattleStaffAttack_Base_Demonic_Thrust_6: 246299952
+      BattleStaffAttack_Base_Demonic_Spin_0: 20681106
+      BattleStaffAttack_Base_Demonic_Spin_1: 163105309
+      BattleStaffAttack_Base_Demonic_Spin_2: 80781388
+      BattleStaffAttack_Base_Demonic_Spin_3: 107686938
+      BattleStaffAttack_Base_Demonic_Spin_4: 93553756
+      BattleStaffAttack_Base_Demonic_Spin_5: 195072318
+      BattleStaffAttack_Base_Demonic_Spin_6: 236772823
+      BattleStaffAttack_Base_Demonic_Spin_7: 172435281
+      BattleStaffAttack_Base_Demonic_Spin_8: 178068126
+      BattleStaffAttack_Base_Demonic_Spin_9: 199182796
+      BattleStaffAttack_Base_Demonic_Spin_10: 61105081
+      BattleStaffAttack_Base_Demonic_Spin_11: 258520895
+      BattleStaffAttack_Base_Demonic_Spin_12: 49406731
+      BattleStaffAttack_Base_Demonic_DashSwing_0: 261413316
+      BattleStaffAttack_Base_Demonic_DashSwing_1: 22998884
+      BattleStaffAttack_Base_Demonic_DashSwing_2: 138318435
+      BattleStaffAttack_Base_Demonic_DashSwing_3: 254419670
+      BattleStaffAttack_Base_Demonic_DashSwing_4: 122541649
+      BattleStaffAttack_Base_Demonic_DashSwing_5: 782993
+      BattleStaffAttack_Base_Demonic_DashSwing_6: 235739383
+      BattleStaffAttack_Base_Demonic_DashSwing_7: 44652107
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

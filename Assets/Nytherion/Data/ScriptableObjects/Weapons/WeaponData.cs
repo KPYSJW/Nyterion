@@ -20,6 +20,14 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public Sprite icon;
     }
 
+    public enum StaffMotionType
+    {
+        Recoil = 0,
+        HeavyRecoil = 1,
+        Float = 2,
+        Shock = 3
+    }
+
     [CreateAssetMenu(fileName = "NewWeaponData", menuName = "Data/Item/Weapon")]
 
     
@@ -50,6 +58,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public float range;
         public float cooldown;
         public WeaponType weaponType;
+        [Tooltip("이 무기가 등장할 수 있는 최소 등급입니다. 기본값(Common)은 기존 동작과 같습니다.")]
+        public Rarity minimumRarity = Rarity.Common;
 
         [Tooltip("제외된 무기는 상점, 가챠, 장착, 디버그 지급 및 저장 데이터 복원에서 제외합니다.")]
         public bool isDisabled;
@@ -59,6 +69,13 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         /// 에셋과 저장 ID는 유지해 기존 참조가 손상되지 않도록 합니다.
         /// </summary>
         public bool IsRuntimeAvailable => !isDisabled && weaponType != WeaponType.Melee;
+
+        /// <summary>지정 등급이 이 무기의 최소 등장 등급 이상인지 여부를 반환합니다.</summary>
+        public bool SupportsRarity(Rarity targetRarity) => targetRarity >= minimumRarity;
+
+        /// <summary>지정 등급을 이 무기의 최소 등장 등급 이상으로 보정합니다.</summary>
+        public Rarity ClampRarity(Rarity targetRarity) =>
+            targetRarity < minimumRarity ? minimumRarity : targetRarity;
 
         [Header("Visual Settings")]
         public Sprite weaponSprite;
@@ -84,6 +101,17 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Header("Staff Recoil Settings")]
         [Tooltip("발사 시 Frenzy와 동일한 무기 반동을 적용합니다.")]
         public bool useStaffRecoil;
+
+        [Tooltip("지팡이 발사 모션 종류입니다. useStaffRecoil이 켜져 있을 때만 적용됩니다.")]
+        public StaffMotionType staffMotionType = StaffMotionType.Recoil;
+
+        [Min(0f)]
+        [Tooltip("새 모션(HeavyRecoil, Float, Shock)의 이동·회전량 배율입니다.")]
+        public float staffMotionStrength = 1f;
+
+        [Min(0f)]
+        [Tooltip("새 모션의 지속 시간(초)입니다. 0이면 모션별 기본 시간을 사용합니다.")]
+        public float staffMotionDuration = 0f;
 
         [Tooltip("무기 자체에 부착할 이펙트 프리팹 (예: 스태프의 파티클 시스템 등)")]
         public GameObject weaponEffectPrefab;
@@ -118,6 +146,8 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public GameObject chargedProjectilePrefab;
         [Tooltip("발사된 투사체마다 순환할 애니메이터입니다. 비어 있으면 프리팹의 애니메이션을 사용합니다.")]
         public RuntimeAnimatorController[] projectileAnimationVariants;
+        [Tooltip("등급별 순환 투사체 외형입니다. Common부터 Legendary 순서로 등급마다 projectileAnimationVariants 길이만큼 평탄 배치하며, 비어 있으면 기본 순환 외형을 사용합니다.")]
+        public RuntimeAnimatorController[] rarityProjectileAnimationVariants;
         [Tooltip("등급별 일반 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
         public RuntimeAnimatorController[] rarityProjectileAnimators;
         [Tooltip("등급별 차징 투사체 외형입니다. Common부터 Legendary 순서이며, 비어 있으면 프리팹 외형을 사용합니다. 프리팹에 ProjectileRarityVisual이 필요합니다.")]
@@ -225,8 +255,36 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             return animators != null && index >= 0 && index < animators.Length ? animators[index] : null;
         }
 
+        /// <summary>현재 등급과 순환 인덱스에 맞는 투사체 애니메이터를 반환합니다. 등급별 항목이 없거나 null이면 기본 순환 외형으로 대체합니다.</summary>
+        public RuntimeAnimatorController GetProjectileAnimationVariant(int index)
+        {
+            if (projectileAnimationVariants == null || projectileAnimationVariants.Length == 0 || index < 0)
+            {
+                return null;
+            }
+
+            int variantCount = projectileAnimationVariants.Length;
+            int colorIndex = index % variantCount;
+            if (rarityProjectileAnimationVariants != null && rarityProjectileAnimationVariants.Length > 0)
+            {
+                int rarityIndex = (int)rarity;
+                if (rarityIndex >= 0)
+                {
+                    int flatIndex = rarityIndex * variantCount + colorIndex;
+                    if (flatIndex >= 0 && flatIndex < rarityProjectileAnimationVariants.Length &&
+                        rarityProjectileAnimationVariants[flatIndex] != null)
+                    {
+                        return rarityProjectileAnimationVariants[flatIndex];
+                    }
+                }
+            }
+
+            return projectileAnimationVariants[colorIndex];
+        }
+
         public override void ApplyRarityStats(Rarity targetRarity)
         {
+            targetRarity = ClampRarity(targetRarity);
             base.ApplyRarityStats(targetRarity);
             CacheOriginalStats();
 

@@ -24,16 +24,20 @@ MonoBehaviour:
   coolDown: 10
   manaCost: 24
   damage: 8
+  baseDamageGrowthPerLevel: 0
   range: 0
   icon: {fileID: 21300000, guid: af4721d78f014a9788027272efc5f453, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 8766273169366288658, guid: dca37c8b5e1bc9f4e9e0ccf7381a862d, type: 3}
   castSound: {fileID: 8300000, guid: 4e8ef602d2df466a9373e82c4fd3a1b3, type: 3}
   castSoundVolume: 0.71
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
   unlockMilestoneID: 
   duration: 5
   tickInterval: 0.5
-  radius: 0.75
-  verticalRadius: 0.2
+  radius: 1
+  verticalRadius: 0.45
   damageOffset: {x: 0, y: -0.1}
   damagePerLevel: 1.5
   targetLayers:
@@ -67,6 +71,46 @@ MonoBehaviour:
   - {fileID: 526412313, guid: 7eeb82c477ebf6842b3af37b81b9a6f1, type: 3}
   - {fileID: -461191274, guid: 7eeb82c477ebf6842b3af37b81b9a6f1, type: 3}
   - {fileID: -471561720, guid: 7eeb82c477ebf6842b3af37b81b9a6f1, type: 3}
+  endFrames:
+  - {fileID: 1651771806, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  - {fileID: -1551434135, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  - {fileID: -1385575993, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  - {fileID: -1538078273, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  - {fileID: -1614491468, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  - {fileID: -917851624, guid: 4e263803316f51c40bfeb728c63c754a, type: 3}
+  groundSpawnFrames:
+  - {fileID: -1067150005, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: -1590066839, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: 2107611961, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: -31713241, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: -848787336, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: -614589196, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: -76953383, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  - {fileID: 175938533, guid: f80ea8ada4afc704c9ac3fcc916446e0, type: 3}
+  groundLoopFrames:
+  - {fileID: 1207689004, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1652829173, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1856928353, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1296438885, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 1695800997, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1585781551, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1455701627, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 1578392390, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1699097966, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 1191550561, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1729914001, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1137579232, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 588547749, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: -1229851358, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 1159229188, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  - {fileID: 903959725, guid: aa3a184bb9e38c74ab8c7b8f1049ebff, type: 3}
+  groundEndFrames:
+  - {fileID: 1959521472, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
+  - {fileID: 1010644545, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
+  - {fileID: 1986133492, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
+  - {fileID: 1491400311, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
+  - {fileID: 265765305, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
+  - {fileID: 354691921, guid: 8261b0c0f0856e546a7ac456b42cb44b, type: 3}
   hitFrames:
   - {fileID: -138470790, guid: 997f122b73ed760488e7c78d9888ca82, type: 3}
   - {fileID: -1443758831, guid: 997f122b73ed760488e7c78d9888ca82, type: 3}
@@ -77,6 +121,7 @@ MonoBehaviour:
   - {fileID: 500389093, guid: 997f122b73ed760488e7c78d9888ca82, type: 3}
   spawnFps: 12
   loopFps: 14.285714
+  endFps: 12
   hitFps: 14
   visualScale: 1.5
   hitVisualScale: 0.8

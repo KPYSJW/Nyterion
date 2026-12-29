@@ -31,6 +31,8 @@ namespace Nytherion.Core.Managers
         private IObjectResolver objectResolver;
         public ObjectPoolManager ObjectPool => objectResolver != null &&
             objectResolver.TryResolve<ObjectPoolManager>(out var pool) ? pool : null;
+        public Nytherion.GamePlay.Dungeon.DungeonManager DungeonManager => objectResolver != null &&
+            objectResolver.TryResolve<Nytherion.GamePlay.Dungeon.DungeonManager>(out var dungeon) ? dungeon : null;
 
         [Header("Player Data")]
         [SerializeField] private PlayerData basePlayerData;

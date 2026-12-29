@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: GreatSword
+  m_EditorClassIdentifier: 
+  uniqueID: 93ba81ff-88be-a3e1-363b-b8a0932db3c1
+  itemName_KR: "\uB300\uAC80"
+  itemName_EN: Great Sword
+  icon: {fileID: 21300000, guid: 38fa14a59a461cb4869dfbcb8a4d899b, type: 3}
+  description_KR: "\uD06C\uAC8C \uB450 \uBC88 \uBCA4 \uB4A4 \uD798\uAECF \uB0B4\uB824\uCC0D\uB294 \uB300\uAC80\uC785\uB2C8\uB2E4. \uB300\uC2DC \uC911\uC5D0 \uACF5\uACA9\uD558\uBA74 \uD06C\uAC8C \uC62C\uB824 \uBCB1\uB2C8\uB2E4."
+  description_EN: Two wide slashes into a heavy slam. Attack while dashing for a rising slash.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1.7
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 34
+  range: 2.9
+  cooldown: 1.3
+  weaponType: 0
+  weaponSprite: {fileID: 21300000, guid: f493051b80131e04c2be8c858bb9bddd, type: 3}
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: f493051b80131e04c2be8c858bb9bddd, type: 3}
+    icon: {fileID: 21300000, guid: 38fa14a59a461cb4869dfbcb8a4d899b, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 91a28124decca1aee2ff20bebd720061, type: 3}
+    icon: {fileID: 21300000, guid: 4806a985c0682ba59ccb5971556ab1ba, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 1f541e56b7393346e4a7de60fba1a431, type: 3}
+    icon: {fileID: 21300000, guid: 6b3bb3671db82370a5b1b8d55a9787cb, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 9f4fc8c69fe0f4828826e40dd56bc139, type: 3}
+    icon: {fileID: 21300000, guid: d2faff0651cb5f2c1330e3d478d8eb79, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 2be39ffd0a2550e635191b2642ffeb98, type: 3}
+    icon: {fileID: 21300000, guid: 0e2b30dce588ae3396eb000065e4e6b7, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: f17818240b4298001d1a9a0dfa374fea, type: 3}
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2168838839421096293, guid: 0422aab2b84e2a4ea95a0e4eda62a9f3, type: 3}
+  weaponPrefab: {fileID: 236825678033099461, guid: 6f40c81267536ed4fefa1e24e58e705e, type: 3}
+  isArchivable: 0

@@ -32,9 +32,45 @@ namespace Nytherion.GamePlay.Characters.Player
 
         public WeaponBase currentWeapon;
         private AimOutline aimOutline;
-        private Vector2 FireDirection => currentWeapon is CrimsonLotusWeapon laser
-            ? laser.CurrentFireDirection : (Vector2)weaponPoint.right;
+        private Vector2 FireDirection => ResolveFireDirection();
         public Vector2 LastAttackDirection { get; private set; } = Vector2.right;
+
+        private Vector2 ResolveFireDirection()
+        {
+            if (currentWeapon is CrimsonLotusWeapon laser)
+            {
+                return laser.CurrentFireDirection;
+            }
+
+            if (currentWeapon != null && currentWeapon.AimsDirectlyAtMouse)
+            {
+                return GetPlayerToMouseDirection();
+            }
+
+            return weaponPoint != null ? (Vector2)weaponPoint.right : Vector2.right;
+        }
+
+        private Vector2 GetPlayerToMouseDirection()
+        {
+            if (inputManager != null && Camera.main != null)
+            {
+                Vector2 mouseScreenPos = inputManager.MousePosition;
+                Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 0f));
+                mouseWorldPos.z = 0f;
+                Vector2 toMouse = (Vector2)(mouseWorldPos - transform.position);
+                if (toMouse.sqrMagnitude > 0.0001f)
+                {
+                    return toMouse.normalized;
+                }
+            }
+
+            if (LastAttackDirection.sqrMagnitude > 0.0001f)
+            {
+                return LastAttackDirection.normalized;
+            }
+
+            return playerController != null && !playerController.IsFacingRight ? Vector2.left : Vector2.right;
+        }
 
         public event System.Action<WeaponBase> OnWeaponEquipped;
         public event System.Action<Vector2, Vector3> OnPlayerAttack;
@@ -86,6 +122,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private PlayerEightDirectionSprite eightDirectionSprite;
 
         private float currentAngle = 0f;
+        private bool handPivotFacingRight = true;
         // 근접 콤보 무기에서 공격 중에 짧게 누른 입력을 기억하는 시간과, 짧게 누른 것으로 보는 충전 시간(초)입니다.
         private const float MeleeTapBufferTime = 0.2f;
         private const float MeleeTapMaxChargeTime = 0.15f;
@@ -165,6 +202,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void HandleAttackDown()
         {
+            if (currentWeapon != null) currentWeapon.RestoreStaffMotionPose();
             isAttackHeld = true;
             if (currentWeapon != null) currentWeapon.SetAttackHeld(true);
             if (currentWeapon != null) playerController?.NotifyCombatActivity();
@@ -180,6 +218,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void HandleAttackUp()
         {
+            if (currentWeapon != null) currentWeapon.RestoreStaffMotionPose();
             isAttackHeld = false;
             if (currentWeapon != null) currentWeapon.SetAttackHeld(false);
             if (isGenericChargePending || isGenericCharging)
@@ -296,6 +335,13 @@ namespace Nytherion.GamePlay.Characters.Player
                 if (equippedData != null && data != null)
                 {
                     currentWeapon.Initialize(equippedData);
+                }
+
+                if (currentWeapon.UseHandPivotAim)
+                {
+                    handPivotFacingRight = playerController != null
+                        ? playerController.IsFacingRight
+                        : Mathf.Abs(Mathf.DeltaAngle(0f, currentAngle)) <= 90f;
                 }
 
                 if (type != WeaponType.Melee)
@@ -491,6 +537,12 @@ namespace Nytherion.GamePlay.Characters.Player
                     return;
                 }
 
+                if (currentWeapon != null && currentWeapon.UseHandPivotAim)
+                {
+                    UpdateHandPivotAim(mouseWorldPos);
+                    return;
+                }
+
                 Vector2 mouseVector = mouseWorldPos - playerCenter;
                 float targetAngle = currentAngle;
                 if (mouseVector.magnitude >= deadZoneRadius)
@@ -527,6 +579,48 @@ namespace Nytherion.GamePlay.Characters.Player
                 if (currentWeapon is CrimsonLotusWeapon laserWeapon)
                     laserWeapon.UpdateAimAndPose(mouseWorldPos);
             }
+        }
+
+        private void UpdateHandPivotAim(Vector3 mouseWorldPos)
+        {
+            float dx = mouseWorldPos.x - transform.position.x;
+            float hysteresis = Mathf.Max(0f, currentWeapon.HandPivotFacingHysteresis);
+            bool previousFacingRight = handPivotFacingRight;
+
+            if (handPivotFacingRight)
+            {
+                if (dx < -hysteresis) handPivotFacingRight = false;
+            }
+            else
+            {
+                if (dx > hysteresis) handPivotFacingRight = true;
+            }
+
+            Vector2 offset = currentWeapon.HandPivotOffset;
+            Vector3 handPosition = transform.position + new Vector3(
+                handPivotFacingRight ? offset.x : -offset.x,
+                offset.y,
+                0f);
+            handPosition.z = weaponPoint.position.z;
+
+            Vector2 aimVector = (Vector2)mouseWorldPos - (Vector2)handPosition;
+            float handDeadZone = Mathf.Min(deadZoneRadius, Mathf.Max(0f, currentWeapon.HandPivotDeadZoneRadius));
+            float targetAngle = currentAngle;
+            if (aimVector.sqrMagnitude > 0.000001f && aimVector.magnitude >= handDeadZone)
+            {
+                targetAngle = Mathf.Atan2(aimVector.y, aimVector.x) * Mathf.Rad2Deg;
+            }
+            else if (handPivotFacingRight != previousFacingRight)
+            {
+                targetAngle = 180f - currentAngle;
+            }
+
+            currentAngle = Mathf.LerpAngle(currentAngle, targetAngle, Time.deltaTime * orbitSpeed);
+            weaponPoint.position = handPosition;
+            weaponPoint.rotation = Quaternion.Euler(0f, 0f, currentAngle);
+            weaponPoint.localScale = handPivotFacingRight
+                ? new Vector3(1f, 1f, 1f)
+                : new Vector3(1f, -1f, 1f);
         }
 
         public void Attack()
@@ -569,6 +663,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void BeginGenericCharge()
         {
+            currentWeapon?.OnGenericChargePressStarted();
             isGenericChargePending = true;
             genericChargePressStartedAt = Time.time;
             isGenericCharging = false;

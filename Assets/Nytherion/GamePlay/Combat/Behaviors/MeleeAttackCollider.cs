@@ -28,11 +28,14 @@ public class MeleeAttackCollider : MonoBehaviour
             ? other.GetComponentInParent<PlayerHealth>() : null;
         float previousHealth = player != null ? player.CurrentHealth : 0f;
         float previousShield = player != null ? player.CurrentShield : 0f;
+        int previousAbsorbCount = player != null ? player.DamageAbsorbCount : 0;
         bool canKnockBack = player != null && !player.IsInvulnerable && previousHealth > 0f;
         hashit = EnemyAttackTarget.TryDamage(other, damage, other.ClosestPoint(transform.position));
         if (!hashit || !canKnockBack || player.CurrentHealth <= 0f) return;
         // Ignore rejected damage; shield absorption still counts as a successful hit.
-        if (player.CurrentHealth >= previousHealth && player.CurrentShield >= previousShield) return;
+        if (player.CurrentHealth >= previousHealth &&
+            player.CurrentShield >= previousShield &&
+            player.DamageAbsorbCount == previousAbsorbCount) return;
         PlayerController controller = player.GetComponent<PlayerController>();
         if (controller == null) return;
         Vector2 origin = knockbackOrigin != null ? knockbackOrigin.position : transform.position;

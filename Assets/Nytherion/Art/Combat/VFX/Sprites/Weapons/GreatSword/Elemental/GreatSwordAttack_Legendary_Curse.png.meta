@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: e8edd193fabdde837c5f89f9bff0e037
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 319
+        width: 130
+        height: 120
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.483333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b984a55023b0765a0800000000000000
+      internalID: 69768603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 444
+        width: 125
+        height: 122
+      alignment: 9
+      pivot: {x: 0.472000, y: 0.483607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f92b69187dc9810800000000000000
+      internalID: 62578503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 443
+        width: 118
+        height: 123
+      alignment: 9
+      pivot: {x: 0.440678, y: 0.487805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2785012b8b2c682d0800000000000000
+      internalID: 2409353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 200
+        width: 118
+        height: 117
+      alignment: 9
+      pivot: {x: 0.440678, y: 0.478632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e34068551062e650800000000000000
+      internalID: 220486494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 318
+        width: 119
+        height: 121
+      alignment: 9
+      pivot: {x: 0.436975, y: 0.471074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95e6efc64ac9c2fa0800000000000000
+      internalID: 1136487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 205
+        width: 89
+        height: 112
+      alignment: 9
+      pivot: {x: 0.370787, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c59489fb2db9c4a0800000000000000
+      internalID: 13845211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 204
+        width: 65
+        height: 113
+      alignment: 9
+      pivot: {x: 0.138462, y: 0.424779}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ab53e50707091a70800000000000000
+      internalID: 164023061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 318
+        width: 130
+        height: 121
+      alignment: 9
+      pivot: {x: 0.476923, y: 0.504132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cce51c43ea31555a0800000000000000
+      internalID: 51903807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 441
+        width: 128
+        height: 125
+      alignment: 9
+      pivot: {x: 0.468750, y: 0.488000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c74e8f352a845dac0800000000000000
+      internalID: 137141280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_2
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 320
+        width: 113
+        height: 119
+      alignment: 9
+      pivot: {x: 0.415929, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8e2be18715275f0800000000000000
+      internalID: 243596277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 440
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.405405, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a55beb63df944c7f0800000000000000
+      internalID: 25730830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 567
+        width: 115
+        height: 130
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0947a74e154cb2f20800000000000000
+      internalID: 139146570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_5
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 699
+        width: 93
+        height: 131
+      alignment: 9
+      pivot: {x: 0.387097, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 193a939eab1813ea0800000000000000
+      internalID: 32362533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Return_6
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 699
+        width: 74
+        height: 131
+      alignment: 9
+      pivot: {x: 0.216216, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a647c0e1f62aba0800000000000000
+      internalID: 77200148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 232
+        width: 132
+        height: 85
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edc2758135fea85c0800000000000000
+      internalID: 151825668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 114
+        width: 153
+        height: 85
+      alignment: 9
+      pivot: {x: 0.405229, y: 0.117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b9406631f6541ff0800000000000000
+      internalID: 260768299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 114
+        width: 167
+        height: 85
+      alignment: 9
+      pivot: {x: 0.377246, y: 0.117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658de3bf07bc8b240800000000000000
+      internalID: 30489304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 30
+        width: 169
+        height: 83
+      alignment: 9
+      pivot: {x: 0.378698, y: 0.120482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a6dc9a62c29ebd0800000000000000
+      internalID: 17094116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 115
+        width: 120
+        height: 84
+      alignment: 9
+      pivot: {x: 0.108333, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d5d397914f65df60800000000000000
+      internalID: 75366108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 33
+        width: 119
+        height: 80
+      alignment: 9
+      pivot: {x: 0.109244, y: 0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbc87f68fc58b6870800000000000000
+      internalID: 198321854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 38
+        width: 101
+        height: 75
+      alignment: 9
+      pivot: {x: -0.049505, y: 0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2814623ce12f1f4e0800000000000000
+      internalID: 116298800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 85
+        width: 97
+        height: 28
+      alignment: 9
+      pivot: {x: -0.051546, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dfb2e9abb5f26e70800000000000000
+      internalID: 72314668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 66
+        height: 28
+      alignment: 9
+      pivot: {x: -0.545455, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95adbc6066cb5f830800000000000000
+      internalID: 101772037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 10
+        width: 15
+        height: 19
+      alignment: 9
+      pivot: {x: -4.666667, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f96cd538fa186b470800000000000000
+      internalID: 19593290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 11
+        width: 5
+        height: 18
+      alignment: 9
+      pivot: {x: -14.200000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15eaedaa44bd2ed0800000000000000
+      internalID: 50184643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 568
+        width: 155
+        height: 129
+      alignment: 9
+      pivot: {x: 0.470968, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df303b6c1b6e980e0800000000000000
+      internalID: 160501987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 699
+        width: 146
+        height: 131
+      alignment: 9
+      pivot: {x: 0.431507, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd03ca73c0988830800000000000000
+      internalID: 62916013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 567
+        width: 134
+        height: 130
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98640181aecb46b50800000000000000
+      internalID: 14907090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 698
+        width: 134
+        height: 132
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 706cf5e1b33c9bc30800000000000000
+      internalID: 77658853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 834
+        width: 133
+        height: 133
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.496241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05c577d8dfbf93f80800000000000000
+      internalID: 157563856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 832
+        width: 132
+        height: 135
+      alignment: 9
+      pivot: {x: 0.386364, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a7f2f3d7479ebf80800000000000000
+      internalID: 37881597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 831
+        width: 116
+        height: 136
+      alignment: 9
+      pivot: {x: 0.327586, y: 0.514706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dca3c9474c44d560800000000000000
+      internalID: 205101027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Legendary_Curse_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 831
+        width: 115
+        height: 136
+      alignment: 9
+      pivot: {x: 0.321739, y: 0.514706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc6b301e534e9210800000000000000
+      internalID: 135584511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 632fd08b604f6bed0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Legendary_Curse_Cleave_0: 69768603
+      GreatSwordAttack_Legendary_Curse_Cleave_1: 62578503
+      GreatSwordAttack_Legendary_Curse_Cleave_2: 2409353
+      GreatSwordAttack_Legendary_Curse_Cleave_3: 220486494
+      GreatSwordAttack_Legendary_Curse_Cleave_4: 1136487
+      GreatSwordAttack_Legendary_Curse_Cleave_5: 13845211
+      GreatSwordAttack_Legendary_Curse_Cleave_6: 164023061
+      GreatSwordAttack_Legendary_Curse_Return_0: 51903807
+      GreatSwordAttack_Legendary_Curse_Return_1: 137141280
+      GreatSwordAttack_Legendary_Curse_Return_2: 243596277
+      GreatSwordAttack_Legendary_Curse_Return_3: 25730830
+      GreatSwordAttack_Legendary_Curse_Return_4: 139146570
+      GreatSwordAttack_Legendary_Curse_Return_5: 32362533
+      GreatSwordAttack_Legendary_Curse_Return_6: 77200148
+      GreatSwordAttack_Legendary_Curse_Slam_0: 151825668
+      GreatSwordAttack_Legendary_Curse_Slam_1: 260768299
+      GreatSwordAttack_Legendary_Curse_Slam_2: 30489304
+      GreatSwordAttack_Legendary_Curse_Slam_3: 17094116
+      GreatSwordAttack_Legendary_Curse_Slam_4: 75366108
+      GreatSwordAttack_Legendary_Curse_Slam_5: 198321854
+      GreatSwordAttack_Legendary_Curse_Slam_6: 116298800
+      GreatSwordAttack_Legendary_Curse_Slam_7: 72314668
+      GreatSwordAttack_Legendary_Curse_Slam_8: 101772037
+      GreatSwordAttack_Legendary_Curse_Slam_9: 19593290
+      GreatSwordAttack_Legendary_Curse_Slam_10: 50184643
+      GreatSwordAttack_Legendary_Curse_DashRise_0: 160501987
+      GreatSwordAttack_Legendary_Curse_DashRise_1: 62916013
+      GreatSwordAttack_Legendary_Curse_DashRise_2: 14907090
+      GreatSwordAttack_Legendary_Curse_DashRise_3: 77658853
+      GreatSwordAttack_Legendary_Curse_DashRise_4: 157563856
+      GreatSwordAttack_Legendary_Curse_DashRise_5: 37881597
+      GreatSwordAttack_Legendary_Curse_DashRise_6: 205101027
+      GreatSwordAttack_Legendary_Curse_DashRise_7: 135584511
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

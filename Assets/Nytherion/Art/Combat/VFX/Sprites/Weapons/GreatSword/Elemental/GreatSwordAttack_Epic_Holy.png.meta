@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: a430dcc966fa777d338fddddfcf84a46
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 442
+        width: 126
+        height: 123
+      alignment: 9
+      pivot: {x: 0.484127, y: 0.463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f7067b7876663be0800000000000000
+      internalID: 125957706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 440
+        width: 125
+        height: 125
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.472000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbbfcd7cb89106740800000000000000
+      internalID: 5104397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 314
+        width: 116
+        height: 123
+      alignment: 9
+      pivot: {x: 0.439655, y: 0.463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cc5d3d807ed02490800000000000000
+      internalID: 54131584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 195
+        width: 116
+        height: 118
+      alignment: 9
+      pivot: {x: 0.439655, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d1383e137ac4aa90800000000000000
+      internalID: 206917779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 315
+        width: 118
+        height: 122
+      alignment: 9
+      pivot: {x: 0.440678, y: 0.467213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a463f628369f3020800000000000000
+      internalID: 233603998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 199
+        width: 118
+        height: 114
+      alignment: 9
+      pivot: {x: 0.406780, y: 0.429825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72268e6e187791cc0800000000000000
+      internalID: 245656010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 201
+        width: 118
+        height: 112
+      alignment: 9
+      pivot: {x: 0.406780, y: 0.419643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a57f04a526d6ea0800000000000000
+      internalID: 9737297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 316
+        width: 129
+        height: 121
+      alignment: 9
+      pivot: {x: 0.480620, y: 0.479339}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad4a48b2327669a40800000000000000
+      internalID: 67760455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 439
+        width: 127
+        height: 126
+      alignment: 9
+      pivot: {x: 0.472441, y: 0.468254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3640b8574ae09e020800000000000000
+      internalID: 23067391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 315
+        width: 112
+        height: 122
+      alignment: 9
+      pivot: {x: 0.419643, y: 0.459016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d6b81bd00a8ac250800000000000000
+      internalID: 94519370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 438
+        width: 111
+        height: 127
+      alignment: 9
+      pivot: {x: 0.405405, y: 0.496063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69f39eb7ade020e30800000000000000
+      internalID: 91264153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 698
+        width: 113
+        height: 131
+      alignment: 9
+      pivot: {x: 0.398230, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d15071ba8c5421520800000000000000
+      internalID: 253777653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 566
+        width: 107
+        height: 130
+      alignment: 9
+      pivot: {x: 0.327103, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00deaa9a5bbb1060800000000000000
+      internalID: 36406428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 698
+        width: 88
+        height: 131
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa4daf7357e8e490800000000000000
+      internalID: 211831280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 226
+        width: 129
+        height: 87
+      alignment: 9
+      pivot: {x: 0.457364, y: 0.114943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65bef7af31b9e4440800000000000000
+      internalID: 190385222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 110
+        width: 151
+        height: 84
+      alignment: 9
+      pivot: {x: 0.410596, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b6c5314ede49c490800000000000000
+      internalID: 114528976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 110
+        width: 164
+        height: 84
+      alignment: 9
+      pivot: {x: 0.384146, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c0792b148e434d0800000000000000
+      internalID: 106114095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 108
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.378698, y: 0.116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a04a989246b10540800000000000000
+      internalID: 17737059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 23
+        width: 120
+        height: 84
+      alignment: 9
+      pivot: {x: 0.108333, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679377b385482e9d0800000000000000
+      internalID: 251162676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 28
+        width: 117
+        height: 79
+      alignment: 9
+      pivot: {x: 0.102564, y: 0.126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cea312e192ca1c80800000000000000
+      internalID: 263147030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 33
+        width: 101
+        height: 74
+      alignment: 9
+      pivot: {x: -0.049505, y: 0.135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc331ebdbf3e65d80800000000000000
+      internalID: 33371267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 80
+        width: 98
+        height: 27
+      alignment: 9
+      pivot: {x: -0.051020, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e8d1433ced917f0800000000000000
+      internalID: 188375751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 80
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b1e01f0ae8a1ef30800000000000000
+      internalID: 25360845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 16
+        height: 19
+      alignment: 9
+      pivot: {x: -4.375000, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a82996d1ba81fa360800000000000000
+      internalID: 76145587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 4
+        width: 4
+        height: 18
+      alignment: 9
+      pivot: {x: -18.000000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea4c194525a0ea8a0800000000000000
+      internalID: 5424969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 567
+        width: 157
+        height: 129
+      alignment: 9
+      pivot: {x: 0.477707, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8652344d69bc3d630800000000000000
+      internalID: 122645180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 698
+        width: 148
+        height: 131
+      alignment: 9
+      pivot: {x: 0.425676, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30128f323755a88e0800000000000000
+      internalID: 64403355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 567
+        width: 135
+        height: 129
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c13e2619601521a0800000000000000
+      internalID: 18829931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 697
+        width: 134
+        height: 132
+      alignment: 9
+      pivot: {x: 0.380597, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76ff5f4f64c0fbfd0800000000000000
+      internalID: 178998035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 834
+        width: 135
+        height: 133
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.496241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f3ff26e951f0e990800000000000000
+      internalID: 126182854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 830
+        width: 133
+        height: 137
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.510949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c2aedfd8a74db1b0800000000000000
+      internalID: 160821241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 832
+        width: 117
+        height: 135
+      alignment: 9
+      pivot: {x: 0.324786, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ec7005e15a97da0800000000000000
+      internalID: 107321430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Epic_Holy_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 832
+        width: 115
+        height: 135
+      alignment: 9
+      pivot: {x: 0.313043, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60943643abdf13200800000000000000
+      internalID: 218789396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: f2efee8450dec2430800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Epic_Holy_Cleave_0: 125957706
+      GreatSwordAttack_Epic_Holy_Cleave_1: 5104397
+      GreatSwordAttack_Epic_Holy_Cleave_2: 54131584
+      GreatSwordAttack_Epic_Holy_Cleave_3: 206917779
+      GreatSwordAttack_Epic_Holy_Cleave_4: 233603998
+      GreatSwordAttack_Epic_Holy_Cleave_5: 245656010
+      GreatSwordAttack_Epic_Holy_Cleave_6: 9737297
+      GreatSwordAttack_Epic_Holy_Return_0: 67760455
+      GreatSwordAttack_Epic_Holy_Return_1: 23067391
+      GreatSwordAttack_Epic_Holy_Return_2: 94519370
+      GreatSwordAttack_Epic_Holy_Return_3: 91264153
+      GreatSwordAttack_Epic_Holy_Return_4: 253777653
+      GreatSwordAttack_Epic_Holy_Return_5: 36406428
+      GreatSwordAttack_Epic_Holy_Return_6: 211831280
+      GreatSwordAttack_Epic_Holy_Slam_0: 190385222
+      GreatSwordAttack_Epic_Holy_Slam_1: 114528976
+      GreatSwordAttack_Epic_Holy_Slam_2: 106114095
+      GreatSwordAttack_Epic_Holy_Slam_3: 17737059
+      GreatSwordAttack_Epic_Holy_Slam_4: 251162676
+      GreatSwordAttack_Epic_Holy_Slam_5: 263147030
+      GreatSwordAttack_Epic_Holy_Slam_6: 33371267
+      GreatSwordAttack_Epic_Holy_Slam_7: 188375751
+      GreatSwordAttack_Epic_Holy_Slam_8: 25360845
+      GreatSwordAttack_Epic_Holy_Slam_9: 76145587
+      GreatSwordAttack_Epic_Holy_Slam_10: 5424969
+      GreatSwordAttack_Epic_Holy_DashRise_0: 122645180
+      GreatSwordAttack_Epic_Holy_DashRise_1: 64403355
+      GreatSwordAttack_Epic_Holy_DashRise_2: 18829931
+      GreatSwordAttack_Epic_Holy_DashRise_3: 178998035
+      GreatSwordAttack_Epic_Holy_DashRise_4: 126182854
+      GreatSwordAttack_Epic_Holy_DashRise_5: 160821241
+      GreatSwordAttack_Epic_Holy_DashRise_6: 107321430
+      GreatSwordAttack_Epic_Holy_DashRise_7: 218789396
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: 433f8529d50bf3fdf7e0758643db5893
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 403
+        width: 134
+        height: 124
+      alignment: 9
+      pivot: {x: 0.492537, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006fd31f40efa1b80800000000000000
+      internalID: 157892860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 404
+        width: 129
+        height: 123
+      alignment: 9
+      pivot: {x: 0.472868, y: 0.504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27555aa3e7a4f2af0800000000000000
+      internalID: 58233670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 404
+        width: 118
+        height: 123
+      alignment: 9
+      pivot: {x: 0.432203, y: 0.504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 980c05a84d1f69cb0800000000000000
+      internalID: 182142937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_3
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 283
+        width: 118
+        height: 119
+      alignment: 9
+      pivot: {x: 0.432203, y: 0.487395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a9ebf1d3bff72000800000000000000
+      internalID: 234559991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_4
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 407
+        width: 119
+        height: 120
+      alignment: 9
+      pivot: {x: 0.436975, y: 0.475000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 211fbce647dafb290800000000000000
+      internalID: 198893682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_5
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 291
+        width: 115
+        height: 111
+      alignment: 9
+      pivot: {x: 0.408696, y: 0.423423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 144633cb602024c80800000000000000
+      internalID: 81348156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Cleave_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 170
+        width: 117
+        height: 111
+      alignment: 9
+      pivot: {x: 0.410256, y: 0.414414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3784511d7941b780800000000000000
+      internalID: 82942844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 282
+        width: 131
+        height: 120
+      alignment: 9
+      pivot: {x: 0.473282, y: 0.516667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73db9744c243ab8f0800000000000000
+      internalID: 11677145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 531
+        width: 132
+        height: 126
+      alignment: 9
+      pivot: {x: 0.477273, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 209725a9eaaa1b120800000000000000
+      internalID: 137147207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_2
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 283
+        width: 130
+        height: 119
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a7ad8e40f1da4d0800000000000000
+      internalID: 80916486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 531
+        width: 130
+        height: 126
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.492063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1fc731803011c0f0800000000000000
+      internalID: 118227119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 528
+        width: 132
+        height: 129
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 077a94d0a63f49850800000000000000
+      internalID: 252185788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_5
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 659
+        width: 105
+        height: 130
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f64b23700e0faf50800000000000000
+      internalID: 242173948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Return_6
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 792
+        width: 87
+        height: 131
+      alignment: 9
+      pivot: {x: 0.183908, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 887eea13d5070a760800000000000000
+      internalID: 113892683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 193
+        width: 131
+        height: 88
+      alignment: 9
+      pivot: {x: 0.473282, y: 0.113636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6410e9420ec085dd0800000000000000
+      internalID: 243087772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 193
+        width: 151
+        height: 88
+      alignment: 9
+      pivot: {x: 0.410596, y: 0.113636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f66639e5da6b0dbd0800000000000000
+      internalID: 205817779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 84
+        width: 169
+        height: 85
+      alignment: 9
+      pivot: {x: 0.372781, y: 0.117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3bc26d23fde2cac0800000000000000
+      internalID: 69025830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 83
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.378698, y: 0.116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4145f380be102a30800000000000000
+      internalID: 167873991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 85
+        width: 141
+        height: 84
+      alignment: 9
+      pivot: {x: 0.241135, y: 0.119048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17b17e13950533a40800000000000000
+      internalID: 112308872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 142
+        height: 79
+      alignment: 9
+      pivot: {x: 0.253521, y: 0.126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df87d2af1e4d5ebe0800000000000000
+      internalID: 239704018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_6
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 8
+        width: 100
+        height: 74
+      alignment: 9
+      pivot: {x: -0.060000, y: 0.135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5154a24def9ea2620800000000000000
+      internalID: 169257772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_7
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 56
+        width: 97
+        height: 26
+      alignment: 9
+      pivot: {x: -0.051546, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19352787cd0eb0e60800000000000000
+      internalID: 265706566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_8
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 55
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: -0.537313, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc8985ec2cf7b1380800000000000000
+      internalID: 62737393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_9
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 63
+        width: 17
+        height: 19
+      alignment: 9
+      pivot: {x: -4.058824, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 784170487b485e470800000000000000
+      internalID: 162589256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_Slam_10
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 64
+        width: 4
+        height: 18
+      alignment: 9
+      pivot: {x: -18.000000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2048c34e34163b210800000000000000
+      internalID: 154684339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_0
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 792
+        width: 156
+        height: 131
+      alignment: 9
+      pivot: {x: 0.467949, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd983c3f3c98e1d20800000000000000
+      internalID: 176026311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 924
+        width: 146
+        height: 135
+      alignment: 9
+      pivot: {x: 0.431507, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c9bcff59bf17d2f0800000000000000
+      internalID: 46866719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_2
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 792
+        width: 140
+        height: 131
+      alignment: 9
+      pivot: {x: 0.414286, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9696e6d25f7b67580800000000000000
+      internalID: 35239950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 658
+        width: 141
+        height: 131
+      alignment: 9
+      pivot: {x: 0.418440, y: 0.503817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eb755f2da1d5b4e0800000000000000
+      internalID: 147737204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_4
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 658
+        width: 132
+        height: 131
+      alignment: 9
+      pivot: {x: 0.386364, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 077d3904ad46c9d10800000000000000
+      internalID: 264668878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_5
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 924
+        width: 133
+        height: 135
+      alignment: 9
+      pivot: {x: 0.383459, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89b2b647e28cc000800000000000000
+      internalID: 192769440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 790
+        width: 115
+        height: 133
+      alignment: 9
+      pivot: {x: 0.321739, y: 0.518797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bc0f1bc5056d91e0800000000000000
+      internalID: 40974595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GreatSwordAttack_Base_Ice_DashRise_7
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 924
+        width: 114
+        height: 135
+      alignment: 9
+      pivot: {x: 0.315789, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2de5525f75b474790800000000000000
+      internalID: 77246875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9b1493965ed0072f0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GreatSwordAttack_Base_Ice_Cleave_0: 157892860
+      GreatSwordAttack_Base_Ice_Cleave_1: 58233670
+      GreatSwordAttack_Base_Ice_Cleave_2: 182142937
+      GreatSwordAttack_Base_Ice_Cleave_3: 234559991
+      GreatSwordAttack_Base_Ice_Cleave_4: 198893682
+      GreatSwordAttack_Base_Ice_Cleave_5: 81348156
+      GreatSwordAttack_Base_Ice_Cleave_6: 82942844
+      GreatSwordAttack_Base_Ice_Return_0: 11677145
+      GreatSwordAttack_Base_Ice_Return_1: 137147207
+      GreatSwordAttack_Base_Ice_Return_2: 80916486
+      GreatSwordAttack_Base_Ice_Return_3: 118227119
+      GreatSwordAttack_Base_Ice_Return_4: 252185788
+      GreatSwordAttack_Base_Ice_Return_5: 242173948
+      GreatSwordAttack_Base_Ice_Return_6: 113892683
+      GreatSwordAttack_Base_Ice_Slam_0: 243087772
+      GreatSwordAttack_Base_Ice_Slam_1: 205817779
+      GreatSwordAttack_Base_Ice_Slam_2: 69025830
+      GreatSwordAttack_Base_Ice_Slam_3: 167873991
+      GreatSwordAttack_Base_Ice_Slam_4: 112308872
+      GreatSwordAttack_Base_Ice_Slam_5: 239704018
+      GreatSwordAttack_Base_Ice_Slam_6: 169257772
+      GreatSwordAttack_Base_Ice_Slam_7: 265706566
+      GreatSwordAttack_Base_Ice_Slam_8: 62737393
+      GreatSwordAttack_Base_Ice_Slam_9: 162589256
+      GreatSwordAttack_Base_Ice_Slam_10: 154684339
+      GreatSwordAttack_Base_Ice_DashRise_0: 176026311
+      GreatSwordAttack_Base_Ice_DashRise_1: 46866719
+      GreatSwordAttack_Base_Ice_DashRise_2: 35239950
+      GreatSwordAttack_Base_Ice_DashRise_3: 147737204
+      GreatSwordAttack_Base_Ice_DashRise_4: 264668878
+      GreatSwordAttack_Base_Ice_DashRise_5: 192769440
+      GreatSwordAttack_Base_Ice_DashRise_6: 40974595
+      GreatSwordAttack_Base_Ice_DashRise_7: 77246875
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

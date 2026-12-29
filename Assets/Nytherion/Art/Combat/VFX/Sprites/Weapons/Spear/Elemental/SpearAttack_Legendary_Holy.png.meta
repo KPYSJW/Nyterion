@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: 8a75f29046392ec19aa538a20de88e43
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_0
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 450
+        width: 119
+        height: 70
+      alignment: 9
+      pivot: {x: 0.504202, y: 0.442857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c357e4de8190f9c0800000000000000
+      internalID: 150743104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 366
+        width: 120
+        height: 69
+      alignment: 9
+      pivot: {x: 0.491667, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8465cf425b4fc70800000000000000
+      internalID: 129011612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 366
+        width: 123
+        height: 69
+      alignment: 9
+      pivot: {x: 0.479675, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2e836d194e8e78f0800000000000000
+      internalID: 216569072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_3
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 299
+        width: 123
+        height: 66
+      alignment: 9
+      pivot: {x: 0.487805, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95b608582912df5e0800000000000000
+      internalID: 200652219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 299
+        width: 106
+        height: 66
+      alignment: 9
+      pivot: {x: 0.405660, y: 0.393939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e777b6c34e9f8610800000000000000
+      internalID: 196133604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_5
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 80
+        width: 98
+        height: 39
+      alignment: 9
+      pivot: {x: 0.397959, y: -0.051282}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fecaa6a29cf53ab0800000000000000
+      internalID: 241726904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Sweep_6
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 37
+        width: 14
+        height: 32
+      alignment: 9
+      pivot: {x: -2.642857, y: -0.093750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36bf042ee91fc4c70800000000000000
+      internalID: 120887406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 614
+        width: 75
+        height: 105
+      alignment: 9
+      pivot: {x: 0.306667, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc2ba7b77e6eca140800000000000000
+      internalID: 91121580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 617
+        width: 72
+        height: 102
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa9e527847cf88a60800000000000000
+      internalID: 264838010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 620
+        width: 78
+        height: 99
+      alignment: 9
+      pivot: {x: 0.269231, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78a4d5845b4df0a50800000000000000
+      internalID: 199664484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 618
+        width: 80
+        height: 101
+      alignment: 9
+      pivot: {x: 0.300000, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a64af5f2e88df3db0800000000000000
+      internalID: 144358665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 620
+        width: 80
+        height: 99
+      alignment: 9
+      pivot: {x: 0.300000, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b47dc5d8b31b99020800000000000000
+      internalID: 168296943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 622
+        width: 72
+        height: 97
+      alignment: 9
+      pivot: {x: 0.333333, y: 0.453608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1babaac55c2a8ba60800000000000000
+      internalID: 90550707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 176
+        width: 17
+        height: 56
+      alignment: 9
+      pivot: {x: -1.117647, y: 0.178571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d83bc96105dc9c880800000000000000
+      internalID: 54811748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_0
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 35
+        width: 77
+        height: 34
+      alignment: 9
+      pivot: {x: 0.350649, y: 0.441176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0096ac2bab5471a0800000000000000
+      internalID: 128249704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_1
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 80
+        width: 95
+        height: 39
+      alignment: 9
+      pivot: {x: 0.263158, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a51389ed2a73d2d90800000000000000
+      internalID: 222650339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_2
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 31
+        width: 84
+        height: 38
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd748dad97b0c8220800000000000000
+      internalID: 80228098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_3
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 31
+        width: 85
+        height: 38
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a417378b421a1b1a0800000000000000
+      internalID: 94153335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 34
+        width: 73
+        height: 35
+      alignment: 9
+      pivot: {x: 0.178082, y: 0.314286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f060d0af342271b0800000000000000
+      internalID: 183258642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Stab_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb3f68f22fab9b20800000000000000
+      internalID: 99091741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 30
+        width: 96
+        height: 39
+      alignment: 9
+      pivot: {x: 0.312500, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fad003ac045f68130800000000000000
+      internalID: 149836748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 121
+        width: 107
+        height: 51
+      alignment: 9
+      pivot: {x: 0.242991, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 126d461c0c95463e0800000000000000
+      internalID: 70721265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 180
+        width: 113
+        height: 52
+      alignment: 9
+      pivot: {x: 0.274336, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c6df7aa756d84550800000000000000
+      internalID: 8513915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 121
+        width: 112
+        height: 51
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ea7ccd11dfc7b820800000000000000
+      internalID: 36270593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 123
+        width: 110
+        height: 49
+      alignment: 9
+      pivot: {x: 0.309091, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b5bde15696281380800000000000000
+      internalID: 234862983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 71
+        width: 84
+        height: 48
+      alignment: 9
+      pivot: {x: 0.214286, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437bfddd2fc2533a0800000000000000
+      internalID: 69521935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 39
+        width: 61
+        height: 30
+      alignment: 9
+      pivot: {x: -0.065574, y: 0.966667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4543ee79a9edfd0800000000000000
+      internalID: 108782475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 70
+        width: 111
+        height: 49
+      alignment: 9
+      pivot: {x: 0.297297, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa6812940fd37d460800000000000000
+      internalID: 176671270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 233
+        width: 148
+        height: 64
+      alignment: 9
+      pivot: {x: 0.243243, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d1b2b775d6bd6da0800000000000000
+      internalID: 234113921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 177
+        width: 150
+        height: 55
+      alignment: 9
+      pivot: {x: 0.213333, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13b9e00a30a30daa0800000000000000
+      internalID: 177527708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 234
+        width: 143
+        height: 63
+      alignment: 9
+      pivot: {x: 0.216783, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8390deeb3728a2ed0800000000000000
+      internalID: 53480917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 173
+        width: 139
+        height: 59
+      alignment: 9
+      pivot: {x: 0.208633, y: 0.525424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e19db0ea153f6800800000000000000
+      internalID: 172069722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 120
+        width: 135
+        height: 52
+      alignment: 9
+      pivot: {x: 0.214815, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f611a18ca33d70c50800000000000000
+      internalID: 161074172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_6
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 70
+        width: 109
+        height: 49
+      alignment: 9
+      pivot: {x: 0.266055, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8674ebdcdfb2b54d0800000000000000
+      internalID: 195758509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_Finish_7
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 12
+        width: 87
+        height: 17
+      alignment: 9
+      pivot: {x: 0.080460, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4bbf53300e2ade0800000000000000
+      internalID: 3670349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_0
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 234
+        width: 128
+        height: 63
+      alignment: 9
+      pivot: {x: 0.242188, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66cf635d9252d720800000000000000
+      internalID: 176436311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 298
+        width: 168
+        height: 67
+      alignment: 9
+      pivot: {x: 0.220238, y: 0.492537}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc14c2bbad13cfd70800000000000000
+      internalID: 155459941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 442
+        width: 169
+        height: 78
+      alignment: 9
+      pivot: {x: 0.213018, y: 0.448718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d1fd775ecb56610800000000000000
+      internalID: 60376048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 436
+        width: 164
+        height: 84
+      alignment: 9
+      pivot: {x: 0.195122, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7a8d03cfcbde4e0800000000000000
+      internalID: 33771879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 521
+        width: 157
+        height: 92
+      alignment: 9
+      pivot: {x: 0.210191, y: 0.532609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92f3b1c39c2d12960800000000000000
+      internalID: 226810857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 525
+        width: 152
+        height: 88
+      alignment: 9
+      pivot: {x: 0.203947, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f78dc0f168903c6f0800000000000000
+      internalID: 224144005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_6
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 523
+        width: 147
+        height: 90
+      alignment: 9
+      pivot: {x: 0.190476, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e7b7240369897d0800000000000000
+      internalID: 29921635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_7
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 367
+        width: 119
+        height: 68
+      alignment: 9
+      pivot: {x: 0.151261, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b909aa9a1127e970800000000000000
+      internalID: 221038082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpearAttack_Legendary_Holy_DashThrust_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 10
+        width: 5
+        height: 19
+      alignment: 9
+      pivot: {x: -16.600000, y: 0.263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30567609d3250fe30800000000000000
+      internalID: 234028784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ad6653a8c518cd9e0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpearAttack_Legendary_Holy_Sweep_0: 150743104
+      SpearAttack_Legendary_Holy_Sweep_1: 129011612
+      SpearAttack_Legendary_Holy_Sweep_2: 216569072
+      SpearAttack_Legendary_Holy_Sweep_3: 200652219
+      SpearAttack_Legendary_Holy_Sweep_4: 196133604
+      SpearAttack_Legendary_Holy_Sweep_5: 241726904
+      SpearAttack_Legendary_Holy_Sweep_6: 120887406
+      SpearAttack_Legendary_Holy_Return_0: 91121580
+      SpearAttack_Legendary_Holy_Return_1: 264838010
+      SpearAttack_Legendary_Holy_Return_2: 199664484
+      SpearAttack_Legendary_Holy_Return_3: 144358665
+      SpearAttack_Legendary_Holy_Return_4: 168296943
+      SpearAttack_Legendary_Holy_Return_5: 90550707
+      SpearAttack_Legendary_Holy_Return_6: 54811748
+      SpearAttack_Legendary_Holy_Stab_0: 128249704
+      SpearAttack_Legendary_Holy_Stab_1: 222650339
+      SpearAttack_Legendary_Holy_Stab_2: 80228098
+      SpearAttack_Legendary_Holy_Stab_3: 94153335
+      SpearAttack_Legendary_Holy_Stab_4: 183258642
+      SpearAttack_Legendary_Holy_Stab_5: 99091741
+      SpearAttack_Legendary_Holy_Thrust_0: 149836748
+      SpearAttack_Legendary_Holy_Thrust_1: 70721265
+      SpearAttack_Legendary_Holy_Thrust_2: 8513915
+      SpearAttack_Legendary_Holy_Thrust_3: 36270593
+      SpearAttack_Legendary_Holy_Thrust_4: 234862983
+      SpearAttack_Legendary_Holy_Thrust_5: 69521935
+      SpearAttack_Legendary_Holy_Thrust_6: 108782475
+      SpearAttack_Legendary_Holy_Finish_0: 176671270
+      SpearAttack_Legendary_Holy_Finish_1: 234113921
+      SpearAttack_Legendary_Holy_Finish_2: 177527708
+      SpearAttack_Legendary_Holy_Finish_3: 53480917
+      SpearAttack_Legendary_Holy_Finish_4: 172069722
+      SpearAttack_Legendary_Holy_Finish_5: 161074172
+      SpearAttack_Legendary_Holy_Finish_6: 195758509
+      SpearAttack_Legendary_Holy_Finish_7: 3670349
+      SpearAttack_Legendary_Holy_DashThrust_0: 176436311
+      SpearAttack_Legendary_Holy_DashThrust_1: 155459941
+      SpearAttack_Legendary_Holy_DashThrust_2: 60376048
+      SpearAttack_Legendary_Holy_DashThrust_3: 33771879
+      SpearAttack_Legendary_Holy_DashThrust_4: 226810857
+      SpearAttack_Legendary_Holy_DashThrust_5: 224144005
+      SpearAttack_Legendary_Holy_DashThrust_6: 29921635
+      SpearAttack_Legendary_Holy_DashThrust_7: 221038082
+      SpearAttack_Legendary_Holy_DashThrust_8: 234028784
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

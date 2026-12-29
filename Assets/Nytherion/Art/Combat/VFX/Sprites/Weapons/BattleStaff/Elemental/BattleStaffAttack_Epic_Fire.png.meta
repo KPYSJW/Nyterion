@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: eec89cb2e2a00ae782ebffbbeae19e64
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 201
+        width: 87
+        height: 96
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.427083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c4617bd7a18f710800000000000000
+      internalID: 102553282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 103
+        width: 86
+        height: 95
+      alignment: 9
+      pivot: {x: 0.406977, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bacdb5d800ea6090800000000000000
+      internalID: 20233186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 103
+        width: 84
+        height: 95
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c56127fd2feee3b0800000000000000
+      internalID: 247348956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 201
+        width: 84
+        height: 96
+      alignment: 9
+      pivot: {x: 0.380952, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c030aa812abd25760800000000000000
+      internalID: 156769882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 401
+        width: 86
+        height: 100
+      alignment: 9
+      pivot: {x: 0.383721, y: 0.510000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b513bf884dc552d0800000000000000
+      internalID: 142246797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 507
+        width: 73
+        height: 102
+      alignment: 9
+      pivot: {x: 0.301370, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aaa60699868c2d90800000000000000
+      internalID: 56442088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 401
+        width: 44
+        height: 100
+      alignment: 9
+      pivot: {x: -0.181818, y: 0.530000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e16ca43cea52eb7c0800000000000000
+      internalID: 229018168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 298
+        width: 91
+        height: 100
+      alignment: 9
+      pivot: {x: 0.461538, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f50396aec99bfdd30800000000000000
+      internalID: 220079035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_1
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 506
+        width: 94
+        height: 103
+      alignment: 9
+      pivot: {x: 0.436170, y: 0.466019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b416fdc6c3c33ec0800000000000000
+      internalID: 61809294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_2
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 300
+        width: 95
+        height: 98
+      alignment: 9
+      pivot: {x: 0.452632, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a1d5b3b434e5c3b0800000000000000
+      internalID: 171230362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 399
+        width: 97
+        height: 102
+      alignment: 9
+      pivot: {x: 0.453608, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d796f88c7afdf2160800000000000000
+      internalID: 19838646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_4
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 503
+        width: 99
+        height: 106
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac750ef7f31d6d000800000000000000
+      internalID: 222498891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_5
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 399
+        width: 75
+        height: 102
+      alignment: 9
+      pivot: {x: 0.306667, y: 0.519608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b8bd97f384aef50800000000000000
+      internalID: 134257693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Return_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 506
+        width: 57
+        height: 103
+      alignment: 9
+      pivot: {x: 0.157895, y: 0.524272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dce3c3dae2a286a0800000000000000
+      internalID: 959358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 9
+        width: 99
+        height: 39
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.487179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef948f34c9b48c150800000000000000
+      internalID: 154908568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 117
+        height: 47
+      alignment: 9
+      pivot: {x: 0.299145, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43d7bf5ebda126b10800000000000000
+      internalID: 204842779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 53
+        width: 119
+        height: 49
+      alignment: 9
+      pivot: {x: 0.285714, y: 0.448980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c7a07d56acab0000800000000000000
+      internalID: 168430959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 3
+        width: 115
+        height: 45
+      alignment: 9
+      pivot: {x: 0.260870, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cdce959623244df0800000000000000
+      internalID: 53060211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 53
+        width: 118
+        height: 49
+      alignment: 9
+      pivot: {x: 0.271186, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82be9638392c12760800000000000000
+      internalID: 249479514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 52
+        width: 119
+        height: 50
+      alignment: 9
+      pivot: {x: 0.277311, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9bbd27f162b32ca0800000000000000
+      internalID: 200400774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 49
+        width: 111
+        height: 53
+      alignment: 9
+      pivot: {x: 0.306306, y: 0.528302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e851c1f6d861b85c0800000000000000
+      internalID: 101618923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 502
+        width: 93
+        height: 107
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.542056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56817de1fcd56570800000000000000
+      internalID: 116866815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 611
+        width: 104
+        height: 115
+      alignment: 9
+      pivot: {x: 0.509615, y: 0.539130}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bd1898e3b21df710800000000000000
+      internalID: 48448553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 729
+        width: 112
+        height: 123
+      alignment: 9
+      pivot: {x: 0.526786, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d98f4c01e94aa3c50800000000000000
+      internalID: 179170596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 859
+        width: 118
+        height: 128
+      alignment: 9
+      pivot: {x: 0.533898, y: 0.523438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 800d98047e5d35af0800000000000000
+      internalID: 165963136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 727
+        width: 121
+        height: 125
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.496000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c2947bd2064b4f50800000000000000
+      internalID: 240284272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 858
+        width: 125
+        height: 129
+      alignment: 9
+      pivot: {x: 0.544000, y: 0.503876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 661bc7c0da2622130800000000000000
+      internalID: 17195182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 853
+        width: 130
+        height: 134
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.507463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda92674c60a5d900800000000000000
+      internalID: 127821879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_7
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 856
+        width: 125
+        height: 131
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.526718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4e3601b4567036f0800000000000000
+      internalID: 229153109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 610
+        width: 123
+        height: 116
+      alignment: 9
+      pivot: {x: 0.495935, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2edbd41fc8f8160800000000000000
+      internalID: 211415605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_9
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 733
+        width: 118
+        height: 119
+      alignment: 9
+      pivot: {x: 0.449153, y: 0.445378}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f88fe4777a60ea820800000000000000
+      internalID: 124249235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_10
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 732
+        width: 122
+        height: 120
+      alignment: 9
+      pivot: {x: 0.459016, y: 0.441667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c41eda2a2e42e10800000000000000
+      internalID: 108555679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_11
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 613
+        width: 129
+        height: 113
+      alignment: 9
+      pivot: {x: 0.480620, y: 0.486726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc8cf3e1d960c2810800000000000000
+      internalID: 160072531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_Spin_12
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 610
+        width: 125
+        height: 116
+      alignment: 9
+      pivot: {x: 0.512000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a58824cb2652a31a0800000000000000
+      internalID: 208037029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_0
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 104
+        width: 136
+        height: 94
+      alignment: 9
+      pivot: {x: 0.507353, y: 0.457447}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778ff9a8badb57d00800000000000000
+      internalID: 172657445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 199
+        width: 139
+        height: 98
+      alignment: 9
+      pivot: {x: 0.510791, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 759d8fa59fa64c5a0800000000000000
+      internalID: 112137636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_2
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 103
+        width: 140
+        height: 95
+      alignment: 9
+      pivot: {x: 0.485714, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ef7a797493a28080800000000000000
+      internalID: 17986244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_3
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 199
+        width: 140
+        height: 98
+      alignment: 9
+      pivot: {x: 0.492857, y: 0.479592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5232ac5c524a84190800000000000000
+      internalID: 48135364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_4
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 400
+        width: 142
+        height: 101
+      alignment: 9
+      pivot: {x: 0.492958, y: 0.485149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb4a82160949eb10800000000000000
+      internalID: 104687695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_5
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 298
+        width: 111
+        height: 100
+      alignment: 9
+      pivot: {x: 0.369369, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093e4d0b55bdc8e20800000000000000
+      internalID: 38377236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_6
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 299
+        width: 92
+        height: 99
+      alignment: 9
+      pivot: {x: 0.206522, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead468a4f1da4eed0800000000000000
+      internalID: 132455456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BattleStaffAttack_Epic_Fire_DashSwing_7
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 298
+        width: 93
+        height: 100
+      alignment: 9
+      pivot: {x: 0.204301, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 363ee064149caa260800000000000000
+      internalID: 23649159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 372e79b5187ba7eb0800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BattleStaffAttack_Epic_Fire_Swing_0: 102553282
+      BattleStaffAttack_Epic_Fire_Swing_1: 20233186
+      BattleStaffAttack_Epic_Fire_Swing_2: 247348956
+      BattleStaffAttack_Epic_Fire_Swing_3: 156769882
+      BattleStaffAttack_Epic_Fire_Swing_4: 142246797
+      BattleStaffAttack_Epic_Fire_Swing_5: 56442088
+      BattleStaffAttack_Epic_Fire_Swing_6: 229018168
+      BattleStaffAttack_Epic_Fire_Return_0: 220079035
+      BattleStaffAttack_Epic_Fire_Return_1: 61809294
+      BattleStaffAttack_Epic_Fire_Return_2: 171230362
+      BattleStaffAttack_Epic_Fire_Return_3: 19838646
+      BattleStaffAttack_Epic_Fire_Return_4: 222498891
+      BattleStaffAttack_Epic_Fire_Return_5: 134257693
+      BattleStaffAttack_Epic_Fire_Return_6: 959358
+      BattleStaffAttack_Epic_Fire_Thrust_0: 154908568
+      BattleStaffAttack_Epic_Fire_Thrust_1: 204842779
+      BattleStaffAttack_Epic_Fire_Thrust_2: 168430959
+      BattleStaffAttack_Epic_Fire_Thrust_3: 53060211
+      BattleStaffAttack_Epic_Fire_Thrust_4: 249479514
+      BattleStaffAttack_Epic_Fire_Thrust_5: 200400774
+      BattleStaffAttack_Epic_Fire_Thrust_6: 101618923
+      BattleStaffAttack_Epic_Fire_Spin_0: 116866815
+      BattleStaffAttack_Epic_Fire_Spin_1: 48448553
+      BattleStaffAttack_Epic_Fire_Spin_2: 179170596
+      BattleStaffAttack_Epic_Fire_Spin_3: 165963136
+      BattleStaffAttack_Epic_Fire_Spin_4: 240284272
+      BattleStaffAttack_Epic_Fire_Spin_5: 17195182
+      BattleStaffAttack_Epic_Fire_Spin_6: 127821879
+      BattleStaffAttack_Epic_Fire_Spin_7: 229153109
+      BattleStaffAttack_Epic_Fire_Spin_8: 211415605
+      BattleStaffAttack_Epic_Fire_Spin_9: 124249235
+      BattleStaffAttack_Epic_Fire_Spin_10: 108555679
+      BattleStaffAttack_Epic_Fire_Spin_11: 160072531
+      BattleStaffAttack_Epic_Fire_Spin_12: 208037029
+      BattleStaffAttack_Epic_Fire_DashSwing_0: 172657445
+      BattleStaffAttack_Epic_Fire_DashSwing_1: 112137636
+      BattleStaffAttack_Epic_Fire_DashSwing_2: 17986244
+      BattleStaffAttack_Epic_Fire_DashSwing_3: 48135364
+      BattleStaffAttack_Epic_Fire_DashSwing_4: 104687695
+      BattleStaffAttack_Epic_Fire_DashSwing_5: 38377236
+      BattleStaffAttack_Epic_Fire_DashSwing_6: 132455456
+      BattleStaffAttack_Epic_Fire_DashSwing_7: 23649159
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
