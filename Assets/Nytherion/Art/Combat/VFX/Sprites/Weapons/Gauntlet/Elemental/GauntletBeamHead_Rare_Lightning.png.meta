@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: f864a4b06412f4f5733d6535a478957e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_0
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 51
+        width: 67
+        height: 47
+      alignment: 9
+      pivot: {x: 0.611940, y: 0.617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d4fdf7703fef2730800000000000000
+      internalID: 217041725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_1
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 108
+        width: 114
+        height: 50
+      alignment: 9
+      pivot: {x: 0.771930, y: 0.580000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae906df0ae4e3b230800000000000000
+      internalID: 184490358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 100
+        width: 114
+        height: 58
+      alignment: 9
+      pivot: {x: 0.771930, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb16cc796f0dccb70800000000000000
+      internalID: 109740368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_3
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 101
+        width: 108
+        height: 57
+      alignment: 9
+      pivot: {x: 0.759259, y: 0.508772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b67bbd7cfc848bc90800000000000000
+      internalID: 246576389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_4
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 106
+        width: 118
+        height: 52
+      alignment: 9
+      pivot: {x: 0.779661, y: 0.557692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0102ac777f1fa12d0800000000000000
+      internalID: 34726901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_One_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 57
+        height: 44
+      alignment: 9
+      pivot: {x: 0.701754, y: 0.477273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f955227ec960e0010800000000000000
+      internalID: 2509274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_One_1
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 52
+        width: 65
+        height: 46
+      alignment: 9
+      pivot: {x: 0.676923, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd4bdae3042ec2e0800000000000000
+      internalID: 54007886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_One_2
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 5
+        width: 67
+        height: 43
+      alignment: 9
+      pivot: {x: 0.671642, y: 0.534884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49925c661f56af560800000000000000
+      internalID: 247764882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_One_3
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 7
+        width: 60
+        height: 41
+      alignment: 9
+      pivot: {x: 0.616667, y: 0.487805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb4b6169543c66350800000000000000
+      internalID: 16621852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_One_4
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 42
+        width: 30
+        height: 6
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c295ee7cae255b510800000000000000
+      internalID: 24589460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 52
+        width: 75
+        height: 46
+      alignment: 9
+      pivot: {x: 0.760000, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff66da12ed1b22890800000000000000
+      internalID: 91103256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 52
+        width: 83
+        height: 46
+      alignment: 9
+      pivot: {x: 0.698795, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4f38f8923de7a50800000000000000
+      internalID: 83849563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 50
+        width: 88
+        height: 48
+      alignment: 9
+      pivot: {x: 0.659091, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f08647941b0c531a0800000000000000
+      internalID: 214987527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_3
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 53
+        width: 81
+        height: 45
+      alignment: 9
+      pivot: {x: 0.641975, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e425870e844d0da0800000000000000
+      internalID: 155648464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 8
+        width: 75
+        height: 40
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 504eb02f009552ef0800000000000000
+      internalID: 159323822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Rare_Lightning_Two_5
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 20
+        width: 39
+        height: 28
+      alignment: 9
+      pivot: {x: 1.153846, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9c81d8a3e20b0c0800000000000000
+      internalID: 68582560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Rare_Lightning_0: 217041725
+      GauntletBeamHead_Rare_Lightning_1: 184490358
+      GauntletBeamHead_Rare_Lightning_2: 109740368
+      GauntletBeamHead_Rare_Lightning_3: 246576389
+      GauntletBeamHead_Rare_Lightning_4: 34726901
+      GauntletBeamHead_Rare_Lightning_One_0: 2509274
+      GauntletBeamHead_Rare_Lightning_One_1: 54007886
+      GauntletBeamHead_Rare_Lightning_One_2: 247764882
+      GauntletBeamHead_Rare_Lightning_One_3: 16621852
+      GauntletBeamHead_Rare_Lightning_One_4: 24589460
+      GauntletBeamHead_Rare_Lightning_Two_0: 91103256
+      GauntletBeamHead_Rare_Lightning_Two_1: 83849563
+      GauntletBeamHead_Rare_Lightning_Two_2: 214987527
+      GauntletBeamHead_Rare_Lightning_Two_3: 155648464
+      GauntletBeamHead_Rare_Lightning_Two_4: 159323822
+      GauntletBeamHead_Rare_Lightning_Two_5: 68582560
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

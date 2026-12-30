@@ -26,6 +26,23 @@ namespace Nytherion.UI.RelicBoard
             new Color32(255, 196, 0, 255)
         };
 
+        // 확정 유물창 단계별 받침·이름 색
+        public static readonly Color32 WindowNoneColor = new Color32(0x9A, 0x9A, 0xA2, 0xFF);  // #9A9AA2
+        public static readonly Color32[] WindowTierColors =
+        {
+            new Color32(0x3C, 0xF0, 0x7E, 0xFF), // Tier1 #3CF07E
+            new Color32(0x4C, 0xB8, 0xF8, 0xFF), // Tier2 #4CB8F8
+            new Color32(0xC7, 0x7D, 0xFF, 0xFF), // Tier3 #C77DFF
+            new Color32(0xFF, 0xC9, 0x4A, 0xFF)  // Tier4 #FFC94A
+        };
+
+        public static Color32 GetWindowTierColor(int tierIndex)
+        {
+            return tierIndex < 0
+                ? WindowNoneColor
+                : WindowTierColors[Mathf.Min(tierIndex, WindowTierColors.Length - 1)];
+        }
+
         private sealed class SetStatusDisplayData
         {
             public RelicSetBonusData Source { get; }
@@ -33,7 +50,9 @@ namespace Nytherion.UI.RelicBoard
             public string Label { get; }
             public string TooltipTitle { get; }
             public string TooltipBody { get; }
+            public string TooltipCount { get; }
             public Color NameColor { get; }
+            public int TierIndex { get; }
 
             public SetStatusDisplayData(
                 RelicSetBonusData source,
@@ -41,14 +60,18 @@ namespace Nytherion.UI.RelicBoard
                 string label,
                 string tooltipTitle,
                 string tooltipBody,
-                Color nameColor)
+                Color nameColor,
+                int tierIndex = -1,
+                string tooltipCount = null)
             {
                 Source = source;
                 Icon = icon;
                 Label = label;
                 TooltipTitle = tooltipTitle;
                 TooltipBody = tooltipBody;
+                TooltipCount = tooltipCount;
                 NameColor = nameColor;
+                TierIndex = tierIndex;
             }
         }
 
@@ -97,6 +120,14 @@ namespace Nytherion.UI.RelicBoard
         private bool initialized;
         private bool isLocalizationSubscribed;
 
+        // 확정 유물창 세트 패널 상태
+        private bool isWindowMode;
+        private TextMeshProUGUI windowTitleLabel;
+        private GameObject windowScrollHint;
+        private int windowScrollIndex;
+        private const int WindowVisibleSetCount = RelicWindowLayout.SetVisibleCount;
+        private const float WindowItemStepPx = RelicWindowLayout.SetItemStepPx; // 17도트 = 85px
+
         public void Initialize(
             RelicManager manager,
             RectTransform assignedSetStatusPanel,
@@ -108,11 +139,10 @@ namespace Nytherion.UI.RelicBoard
             if (initialized) return;
 
             if (manager == null || assignedSetStatusPanel == null ||
-                assignedTranscendenceStatusPanel == null || assignedSetEntryPrefab == null ||
-                assignedTranscendenceEntryPrefab == null || assignedTooltip == null)
+                assignedSetEntryPrefab == null || assignedTooltip == null)
             {
                 Debug.LogWarning(
-                    "[RelicEffectStatusUI] GameSceneUIRefs의 현황 Panel, 세트/초월 항목 프리팹 또는 RelicTooltip 참조가 비어 있습니다.");
+                    "[RelicEffectStatusUI] GameSceneUIRefs의 현황 Panel, 세트 항목 프리팹 또는 RelicTooltip 참조가 비어 있습니다.");
                 return;
             }
 
@@ -122,6 +152,21 @@ namespace Nytherion.UI.RelicBoard
             setEntryPrefab = assignedSetEntryPrefab;
             transcendenceEntryPrefab = assignedTranscendenceEntryPrefab;
             tooltip = assignedTooltip;
+            isWindowMode = tooltip.IsFixedWindowPanel;
+
+            if (isWindowMode)
+            {
+                Transform panelRoot = setStatusPanel.parent != null ? setStatusPanel.parent.parent : null;
+                if (panelRoot != null)
+                {
+                    windowTitleLabel = panelRoot.Find("Title")?.GetComponent<TextMeshProUGUI>();
+                    windowScrollHint = panelRoot.Find("ScrollHint")?.gameObject;
+                    RelicWindowScrollRelay relay = panelRoot.GetComponent<RelicWindowScrollRelay>();
+                    if (relay == null) relay = panelRoot.gameObject.AddComponent<RelicWindowScrollRelay>();
+                    relay.Bind(ScrollWindowSets);
+                }
+            }
+
             tooltip.EffectPreviewChanged += Refresh;
 
             relicManager.OnRelicStateChanged += Refresh;
@@ -134,6 +179,28 @@ namespace Nytherion.UI.RelicBoard
             }
             initialized = true;
             Refresh();
+        }
+
+        private void ScrollWindowSets(int delta)
+        {
+            int maxScroll = Mathf.Max(0, displayedSets.Count - WindowVisibleSetCount);
+            if (maxScroll == 0) return;
+            int next = Mathf.Clamp(windowScrollIndex + delta, 0, maxScroll);
+            if (next == windowScrollIndex) return;
+            windowScrollIndex = next;
+            ApplyWindowScroll();
+        }
+
+        private void ApplyWindowScroll()
+        {
+            if (!isWindowMode || setStatusPanel == null) return;
+            int maxScroll = Mathf.Max(0, displayedSets.Count - WindowVisibleSetCount);
+            windowScrollIndex = Mathf.Clamp(windowScrollIndex, 0, maxScroll);
+            setStatusPanel.anchoredPosition = new Vector2(0f, windowScrollIndex * WindowItemStepPx);
+            if (windowScrollHint != null)
+            {
+                windowScrollHint.SetActive(windowScrollIndex + WindowVisibleSetCount < displayedSets.Count);
+            }
         }
 
         private void OnDestroy()
@@ -170,6 +237,12 @@ namespace Nytherion.UI.RelicBoard
         {
             if (!initialized || relicManager == null) return;
 
+            if (isWindowMode && windowTitleLabel != null)
+            {
+                windowTitleLabel.text = LocalizationText.Get(
+                    LocalizationTables.UI, "ui.relic.set_effects_title", "세트 효과", "Set Effects");
+            }
+
             HashSet<RelicSetBonusData> equippedSets = new HashSet<RelicSetBonusData>(
                 relicManager.GetEquippedRelics()
                     .Where(relic => relic != null && relic.synergySetBonusData != null)
@@ -184,39 +257,69 @@ namespace Nytherion.UI.RelicBoard
 
             List<SetStatusDisplayData> setDisplays = equippedSets
                 .OrderBy(setBonus => setBonus.DisplayName)
-                .Select(setBonus => new SetStatusDisplayData(
-                    setBonus,
-                    setBonus.statusIcon,
-                    $"{setBonus.DisplayName} ({setBonus.GetEquippedCount(relicManager)})",
-                    setBonus.DisplayName,
-                    setBonus.BuildTooltipText(relicManager),
-                    GetSetNameColor(setBonus.GetActiveTierIndex(relicManager))))
+                .Select(setBonus =>
+                {
+                    int tierIndex = setBonus.GetActiveTierIndex(relicManager);
+                    int equippedCount = setBonus.GetEquippedCount(relicManager);
+                    int maxRequired = setBonus.GetMaximumActivationCount();
+                    if (isWindowMode)
+                    {
+                        return new SetStatusDisplayData(
+                            setBonus,
+                            setBonus.WindowEmblem,
+                            setBonus.DisplayName,
+                            setBonus.DisplayName,
+                            setBonus.BuildWindowTooltipText(relicManager),
+                            GetWindowTierColor(tierIndex),
+                            tierIndex,
+                            $"{equippedCount}/{maxRequired}");
+                    }
+                    return new SetStatusDisplayData(
+                        setBonus,
+                        setBonus.statusIcon,
+                        $"{setBonus.DisplayName} ({equippedCount})",
+                        setBonus.DisplayName,
+                        setBonus.BuildTooltipText(relicManager),
+                        GetSetNameColor(tierIndex),
+                        tierIndex);
+                })
                 .ToList();
 
             UpdateSetEntries(setDisplays);
 
-            HashSet<RelicTranscendenceData> transcendenceEffects = new HashSet<RelicTranscendenceData>();
-            foreach (RelicSetBonusData setBonus in equippedSets)
+            if (!isWindowMode && transcendenceStatusPanel != null && transcendenceEntryPrefab != null)
             {
-                if (setBonus?.linkedTranscendenceEffects == null) continue;
-
-                foreach (RelicTranscendenceData transcendence in setBonus.linkedTranscendenceEffects)
+                HashSet<RelicTranscendenceData> transcendenceEffects = new HashSet<RelicTranscendenceData>();
+                foreach (RelicSetBonusData setBonus in equippedSets)
                 {
-                    if (transcendence != null)
+                    if (setBonus?.linkedTranscendenceEffects == null) continue;
+
+                    foreach (RelicTranscendenceData transcendence in setBonus.linkedTranscendenceEffects)
                     {
-                        transcendenceEffects.Add(transcendence);
+                        if (transcendence != null)
+                        {
+                            transcendenceEffects.Add(transcendence);
+                        }
                     }
                 }
+
+                List<TranscendenceStatusDisplayData> transcendenceDisplays = transcendenceEffects
+                    .OrderBy(effect => effect.DisplayName)
+                    .Select(BuildTranscendenceDisplayData)
+                    .ToList();
+
+                UpdateTranscendenceEntries(transcendenceDisplays);
             }
 
-            List<TranscendenceStatusDisplayData> transcendenceDisplays = transcendenceEffects
-                .OrderBy(effect => effect.DisplayName)
-                .Select(BuildTranscendenceDisplayData)
-                .ToList();
-
-            UpdateTranscendenceEntries(transcendenceDisplays);
             UpdateHighlights(previewSet);
-            RebuildStatusLayouts();
+            if (isWindowMode)
+            {
+                ApplyWindowScroll();
+            }
+            else
+            {
+                RebuildStatusLayouts();
+            }
         }
 
         private void UpdateHighlights(RelicSetBonusData hoveredSet)
@@ -309,8 +412,13 @@ namespace Nytherion.UI.RelicBoard
             for (int i = 0; i < displayData.Count; i++)
             {
                 SetStatusDisplayData data = displayData[i];
+                if (isWindowMode)
+                {
+                    RectTransform entryRect = (RectTransform)setEntries[i].transform;
+                    entryRect.anchoredPosition = new Vector2(0f, -i * WindowItemStepPx);
+                }
                 setEntries[i].Bind(data.Icon, data.Label, data.TooltipTitle, data.TooltipBody,
-                    data.NameColor, data.Source.IsAnyTierActive(relicManager));
+                    data.NameColor, data.Source.IsAnyTierActive(relicManager), data.TierIndex, data.TooltipCount);
             }
         }
 
@@ -392,84 +500,10 @@ namespace Nytherion.UI.RelicBoard
         {
             if (entry == null) return;
             entry.gameObject.SetActive(false);
+#if UNITY_EDITOR
+            if (!Application.isPlaying) { DestroyImmediate(entry.gameObject); return; }
+#endif
             Destroy(entry.gameObject);
-        }
-    }
-
-    public sealed class RelicSetEffectStatusEntryUI : MonoBehaviour,
-        IPointerEnterHandler,
-        IPointerExitHandler
-    {
-        private Image iconImage;
-        private Image highlightIcon;
-        private Image decreaseIcon;
-        private TextMeshProUGUI labelText;
-        private RelicTooltip tooltip;
-        private string tooltipTitle;
-        private string tooltipBody;
-        private Color defaultLabelColor;
-        private Color tooltipTitleColor;
-        private Sprite tooltipIcon;
-        private bool hovering;
-        private bool initialized;
-
-        public bool Initialize(RelicTooltip assignedTooltip)
-        {
-            if (initialized) return iconImage != null && labelText != null;
-
-            Transform iconTransform = transform.Find("Image");
-            highlightIcon = transform.Find("HighlightIcon")?.GetComponent<Image>();
-            decreaseIcon = transform.Find("HighlightIcon/DecreaseIcon")?.GetComponent<Image>();
-            Transform textTransform = transform.Find("Text (TMP)");
-            iconImage = iconTransform != null ? iconTransform.GetComponent<Image>() : null;
-            labelText = textTransform != null
-                ? textTransform.GetComponent<TextMeshProUGUI>()
-                : null;
-            tooltip = assignedTooltip;
-            initialized = iconImage != null && labelText != null && tooltip != null;
-            if (initialized) defaultLabelColor = labelText.color;
-            return initialized;
-        }
-
-        public void SetHighlighted(bool highlighted, bool decrease)
-        {
-            if (highlightIcon != null) highlightIcon.enabled = highlighted && !decrease;
-            if (decreaseIcon != null) decreaseIcon.enabled = highlighted && decrease;
-        }
-
-        public void Bind(Sprite icon, string label, string title, string body,
-            Color? nameColor = null, bool isActive = true)
-        {
-            if (!initialized) return;
-
-            RelicStatusIconUtility.Apply(iconImage, icon);
-            iconImage.color = isActive ? Color.white : new Color32(128, 128, 128, 255);
-            labelText.text = label;
-            labelText.color = nameColor ?? defaultLabelColor;
-            tooltipTitleColor = labelText.color;
-            tooltipIcon = icon;
-            tooltipTitle = title;
-            tooltipBody = body;
-            if (hovering) tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon);
-        }
-
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            if (!initialized) return;
-            hovering = true;
-            tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon);
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            hovering = false;
-            tooltip?.Hide();
-        }
-
-        private void OnDisable()
-        {
-            hovering = false;
-            tooltip?.Hide();
         }
     }
 

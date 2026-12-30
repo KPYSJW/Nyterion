@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 1d4b3953b1e6d5f68975d3eafb405ce6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 33
+        width: 23
+        height: 11
+      alignment: 9
+      pivot: {x: 0.782609, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b5c1029da83ce650800000000000000
+      internalID: 96992354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 37
+        height: 7
+      alignment: 9
+      pivot: {x: 0.594595, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e70ccfba35f6cad70800000000000000
+      internalID: 136192803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 8
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcbf5ccd1b9ccf890800000000000000
+      internalID: 72009820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 8
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d3ef7ca7d6c53b0800000000000000
+      internalID: 75973146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 23
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cea554efc3b5e70800000000000000
+      internalID: 218489355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 73
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c4651dd89fd3300800000000000000
+      internalID: 261199473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 77
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0481223720ba3bb0800000000000000
+      internalID: 172502635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 78
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fcdf49edce9fbb40800000000000000
+      internalID: 22988917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 21
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c535c8a56eb8eb90800000000000000
+      internalID: 158030098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 24
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 854232790e6c7ea80800000000000000
+      internalID: 14085697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 30
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2172bcfa569d0e90800000000000000
+      internalID: 141674745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 33
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12631e8cbd3d78ac0800000000000000
+      internalID: 244935821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 27
+        width: 15
+        height: 17
+      alignment: 9
+      pivot: {x: 2.533333, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ca3c07e3a047d880800000000000000
+      internalID: 75721053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 29
+        width: 36
+        height: 15
+      alignment: 9
+      pivot: {x: 1.083333, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9aae7e761eb9b720800000000000000
+      internalID: 142137591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 17
+        width: 60
+        height: 27
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bbf0e3c460f1a590800000000000000
+      internalID: 189904033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 24
+        width: 53
+        height: 20
+      alignment: 9
+      pivot: {x: 0.528302, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a7c2ca5a8c45860800000000000000
+      internalID: 162174474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 17
+        width: 38
+        height: 27
+      alignment: 9
+      pivot: {x: 0.342105, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79f0f246b62690060800000000000000
+      internalID: 98474518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 31
+        width: 19
+        height: 13
+      alignment: 9
+      pivot: {x: -0.315789, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c810ba3c19e2de920800000000000000
+      internalID: 104338698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 17
+        height: 10
+      alignment: 9
+      pivot: {x: -0.470588, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1721f9ca703eccee0800000000000000
+      internalID: 161394495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 32
+        width: 9
+        height: 12
+      alignment: 9
+      pivot: {x: 0.777778, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8444c44f1320f2bf0800000000000000
+      internalID: 103054849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 24
+        width: 21
+        height: 20
+      alignment: 9
+      pivot: {x: 0.809524, y: 0.450000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae4509b08459297c0800000000000000
+      internalID: 254622937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 18
+        width: 17
+        height: 26
+      alignment: 9
+      pivot: {x: 0.647059, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d965a3e3bf705cc0800000000000000
+      internalID: 71467026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 76
+        width: 23
+        height: 34
+      alignment: 9
+      pivot: {x: 0.739130, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 427a90167a901ba30800000000000000
+      internalID: 21681068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 73
+        width: 22
+        height: 37
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 298b99ae60e1806c0800000000000000
+      internalID: 82132433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 72
+        width: 17
+        height: 38
+      alignment: 9
+      pivot: {x: 0.647059, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2759a3ab17fb6cf0800000000000000
+      internalID: 186410626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 68
+        width: 20
+        height: 42
+      alignment: 9
+      pivot: {x: 0.700000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b35b2be387dde50800000000000000
+      internalID: 687539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 69
+        width: 21
+        height: 41
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5477cddd2629e9970800000000000000
+      internalID: 232860524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 68
+        width: 21
+        height: 42
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5337a087c263150800000000000000
+      internalID: 41619602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 68
+        width: 21
+        height: 42
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca08d58d94524b8e0800000000000000
+      internalID: 6345657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 33
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de2cf75c9c13b1f40800000000000000
+      internalID: 170934086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 27
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1984989981779d4b0800000000000000
+      internalID: 226716443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 23
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e55a05ce6c76d7210800000000000000
+      internalID: 51107432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 21
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd7718170b49fa00800000000000000
+      internalID: 196129068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 24
+        width: 13
+        height: 20
+      alignment: 9
+      pivot: {x: 0.769231, y: 0.450000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a762ea246bbddd0800000000000000
+      internalID: 194058010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 81
+        width: 14
+        height: 29
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3502dadbe224effc0800000000000000
+      internalID: 73980488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 74
+        width: 26
+        height: 36
+      alignment: 9
+      pivot: {x: 0.730769, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1933b6ea3dc5f7710800000000000000
+      internalID: 24387029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 65
+        width: 29
+        height: 45
+      alignment: 9
+      pivot: {x: 0.724138, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd486239243a1c990800000000000000
+      internalID: 144328463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 62
+        width: 31
+        height: 48
+      alignment: 9
+      pivot: {x: 0.741935, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0366a2a70c8c75ee0800000000000000
+      internalID: 13647732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 59
+        width: 33
+        height: 51
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13a9935b470a21f0800000000000000
+      internalID: 142250819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 46
+        width: 28
+        height: 64
+      alignment: 9
+      pivot: {x: 0.678571, y: 0.484375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783f3e3752f77ca80800000000000000
+      internalID: 263831677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Curse_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.857143, y: 0.490909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5046f34c5172a3f0800000000000000
+      internalID: 69168941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Epic_Curse_Jab_0: 96992354
+      GauntletAttack_Epic_Curse_Jab_1: 136192803
+      GauntletAttack_Epic_Curse_Jab_2: 72009820
+      GauntletAttack_Epic_Curse_Jab_3: 75973146
+      GauntletAttack_Epic_Curse_Charge_0: 218489355
+      GauntletAttack_Epic_Curse_Charge_1: 261199473
+      GauntletAttack_Epic_Curse_Charge_2: 172502635
+      GauntletAttack_Epic_Curse_Charge_3: 22988917
+      GauntletAttack_Epic_Curse_Charge_4: 158030098
+      GauntletAttack_Epic_Curse_Charge_5: 14085697
+      GauntletAttack_Epic_Curse_Charge_6: 141674745
+      GauntletAttack_Epic_Curse_Charge_7: 244935821
+      GauntletAttack_Epic_Curse_Drill_0: 75721053
+      GauntletAttack_Epic_Curse_Drill_1: 142137591
+      GauntletAttack_Epic_Curse_Drill_2: 189904033
+      GauntletAttack_Epic_Curse_Drill_3: 162174474
+      GauntletAttack_Epic_Curse_Drill_4: 98474518
+      GauntletAttack_Epic_Curse_Drill_5: 104338698
+      GauntletAttack_Epic_Curse_Drill_6: 161394495
+      GauntletAttack_Epic_Curse_HitJab_0: 103054849
+      GauntletAttack_Epic_Curse_HitJab_1: 254622937
+      GauntletAttack_Epic_Curse_HitJab_2: 71467026
+      GauntletAttack_Epic_Curse_HitJab_3: 21681068
+      GauntletAttack_Epic_Curse_HitJab_4: 82132433
+      GauntletAttack_Epic_Curse_HitJab_5: 186410626
+      GauntletAttack_Epic_Curse_HitJab_6: 687539
+      GauntletAttack_Epic_Curse_HitJab_7: 232860524
+      GauntletAttack_Epic_Curse_HitJab_8: 41619602
+      GauntletAttack_Epic_Curse_HitJab_9: 6345657
+      GauntletAttack_Epic_Curse_HitSmall_0: 170934086
+      GauntletAttack_Epic_Curse_HitSmall_1: 226716443
+      GauntletAttack_Epic_Curse_HitSmall_2: 51107432
+      GauntletAttack_Epic_Curse_HitSmall_3: 196129068
+      GauntletAttack_Epic_Curse_HitBig_0: 194058010
+      GauntletAttack_Epic_Curse_HitBig_1: 73980488
+      GauntletAttack_Epic_Curse_HitBig_2: 24387029
+      GauntletAttack_Epic_Curse_HitBig_3: 144328463
+      GauntletAttack_Epic_Curse_HitBig_4: 13647732
+      GauntletAttack_Epic_Curse_HitBig_5: 142250819
+      GauntletAttack_Epic_Curse_HitBig_6: 263831677
+      GauntletAttack_Epic_Curse_HitBig_7: 69168941
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

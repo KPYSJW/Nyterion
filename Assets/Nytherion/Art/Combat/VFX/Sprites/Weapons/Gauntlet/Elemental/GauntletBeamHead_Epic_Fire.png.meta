@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 9f332b4545805f90d4d93018f6820942
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 88
+        width: 66
+        height: 50
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6256a6e6cdebba00800000000000000
+      internalID: 56232750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 88
+        width: 125
+        height: 50
+      alignment: 9
+      pivot: {x: 0.760000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17a19b4e5c6c5fd90800000000000000
+      internalID: 14744998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 88
+        width: 122
+        height: 50
+      alignment: 9
+      pivot: {x: 0.754098, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ec1ccc5af21bf8c0800000000000000
+      internalID: 3304640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_3
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 88
+        width: 112
+        height: 50
+      alignment: 9
+      pivot: {x: 0.732143, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f99543778e031e50800000000000000
+      internalID: 235400663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 36
+        width: 123
+        height: 50
+      alignment: 9
+      pivot: {x: 0.756098, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d8b79e23e5b228d0800000000000000
+      internalID: 38239635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_One_0
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 55
+        width: 54
+        height: 31
+      alignment: 9
+      pivot: {x: 0.648148, y: 0.354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccdd4a9a1128c7fd0800000000000000
+      internalID: 52218413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_One_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 58
+        height: 31
+      alignment: 9
+      pivot: {x: 0.603448, y: 0.354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36772dbcda6a97a20800000000000000
+      internalID: 162117817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_One_2
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 5
+        width: 58
+        height: 29
+      alignment: 9
+      pivot: {x: 0.586207, y: 0.344828}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e36518b8cd05b700800000000000000
+      internalID: 12106091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_One_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 7
+        width: 59
+        height: 27
+      alignment: 9
+      pivot: {x: 0.576271, y: 0.296296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab0e0e020af529a30800000000000000
+      internalID: 195061208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_One_4
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 22
+        width: 38
+        height: 12
+      alignment: 9
+      pivot: {x: 0.868421, y: 0.166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2f6f058412b59510800000000000000
+      internalID: 190980946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_0
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 53
+        width: 70
+        height: 33
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28bb97ca1ccacd250800000000000000
+      internalID: 3686900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 52
+        width: 75
+        height: 34
+      alignment: 9
+      pivot: {x: 0.640000, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 387e19588b76600b0800000000000000
+      internalID: 10966760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_2
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 52
+        width: 79
+        height: 34
+      alignment: 9
+      pivot: {x: 0.607595, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecc5b0b2ba44b0710800000000000000
+      internalID: 215051739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_3
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 54
+        width: 77
+        height: 32
+      alignment: 9
+      pivot: {x: 0.597403, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b9b1bc5ba51fecd0800000000000000
+      internalID: 65792470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_4
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 8
+        width: 70
+        height: 26
+      alignment: 9
+      pivot: {x: 0.542857, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6258243f01f2ee790800000000000000
+      internalID: 69908089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Fire_Two_5
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 16
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 1.250000, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86ad72f089d570310800000000000000
+      internalID: 2106803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Epic_Fire_0: 56232750
+      GauntletBeamHead_Epic_Fire_1: 14744998
+      GauntletBeamHead_Epic_Fire_2: 3304640
+      GauntletBeamHead_Epic_Fire_3: 235400663
+      GauntletBeamHead_Epic_Fire_4: 38239635
+      GauntletBeamHead_Epic_Fire_One_0: 52218413
+      GauntletBeamHead_Epic_Fire_One_1: 162117817
+      GauntletBeamHead_Epic_Fire_One_2: 12106091
+      GauntletBeamHead_Epic_Fire_One_3: 195061208
+      GauntletBeamHead_Epic_Fire_One_4: 190980946
+      GauntletBeamHead_Epic_Fire_Two_0: 3686900
+      GauntletBeamHead_Epic_Fire_Two_1: 10966760
+      GauntletBeamHead_Epic_Fire_Two_2: 215051739
+      GauntletBeamHead_Epic_Fire_Two_3: 65792470
+      GauntletBeamHead_Epic_Fire_Two_4: 69908089
+      GauntletBeamHead_Epic_Fire_Two_5: 2106803
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

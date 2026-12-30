@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 182110aea482ae56336d7a9baef99dcc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 29
+        width: 25
+        height: 14
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b8a1ea13f76bee90800000000000000
+      internalID: 84394909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 6
+        width: 39
+        height: 9
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092d7f5c56bc4f770800000000000000
+      internalID: 251756235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 8
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a097dd056e0865e20800000000000000
+      internalID: 213377167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 9
+        width: 13
+        height: 6
+      alignment: 9
+      pivot: {x: -0.230769, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d50bab0fb2ef800800000000000000
+      internalID: 266588092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 22
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d18603d5f1b5dca0800000000000000
+      internalID: 138929696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 69
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a71e79a2f0d3bafe0800000000000000
+      internalID: 102473327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 73
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c2de0f8e017f4c0800000000000000
+      internalID: 191052763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 74
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fbaa676a3158ecb0800000000000000
+      internalID: 178578984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 20
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e47e84787bc2990800000000000000
+      internalID: 74735601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 23
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c4e1b3c6734518c0800000000000000
+      internalID: 24349007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 29
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e16da0238e59ac0800000000000000
+      internalID: 124131505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 32
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc5dbd6652c9ad850800000000000000
+      internalID: 24066739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 27
+        width: 18
+        height: 16
+      alignment: 9
+      pivot: {x: 2.277778, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88b20f8d6d1408520800000000000000
+      internalID: 229804909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 22
+        width: 38
+        height: 21
+      alignment: 9
+      pivot: {x: 1.078947, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b80307c8e2a754360800000000000000
+      internalID: 182252487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 21
+        width: 62
+        height: 22
+      alignment: 9
+      pivot: {x: 0.629032, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53eb9d96c61947490800000000000000
+      internalID: 205374929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 24
+        width: 56
+        height: 19
+      alignment: 9
+      pivot: {x: 0.553571, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6beb9f60027f3800800000000000000
+      internalID: 135231864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 19
+        width: 41
+        height: 24
+      alignment: 9
+      pivot: {x: 0.390244, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221cfa24c58858270800000000000000
+      internalID: 4135391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 29
+        width: 19
+        height: 14
+      alignment: 9
+      pivot: {x: -0.315789, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c4fa11d41bb2950800000000000000
+      internalID: 206722833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 18
+        height: 10
+      alignment: 9
+      pivot: {x: -0.388889, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccdeb8659cb5da020800000000000000
+      internalID: 74407992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 30
+        width: 12
+        height: 13
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3dcecb1664f93ee0800000000000000
+      internalID: 238904365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 17
+        width: 21
+        height: 26
+      alignment: 9
+      pivot: {x: 0.809524, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dff72632d705d62a0800000000000000
+      internalID: 64763595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 78
+        width: 23
+        height: 28
+      alignment: 9
+      pivot: {x: 0.782609, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26d5ce3f7cc8962b0800000000000000
+      internalID: 117854785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 70
+        width: 23
+        height: 36
+      alignment: 9
+      pivot: {x: 0.739130, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aaccf6aa24510e60800000000000000
+      internalID: 48553657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 69
+        width: 23
+        height: 37
+      alignment: 9
+      pivot: {x: 0.739130, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fba5f4b604e757e0800000000000000
+      internalID: 89283545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 68
+        width: 19
+        height: 38
+      alignment: 9
+      pivot: {x: 0.684211, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83e90bc25fa13e310800000000000000
+      internalID: 154975350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 64
+        width: 23
+        height: 42
+      alignment: 9
+      pivot: {x: 0.739130, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12d2425e1edfca330800000000000000
+      internalID: 204910056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 65
+        width: 22
+        height: 41
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.512195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feac2c7b5f31571c0800000000000000
+      internalID: 39103559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 64
+        width: 22
+        height: 42
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae17cbfddaddf4d30800000000000000
+      internalID: 73880287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 64
+        width: 22
+        height: 42
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c29bdc8e619ceecf0800000000000000
+      internalID: 181867554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 32
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb9196007803e45a0800000000000000
+      internalID: 6243427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 26
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10dcc356397152d80800000000000000
+      internalID: 101428570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 22
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c8495685298fba00800000000000000
+      internalID: 60667630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 20
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f43bb0ae71408a570800000000000000
+      internalID: 59633772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 21
+        width: 19
+        height: 22
+      alignment: 9
+      pivot: {x: 0.842105, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0beb9077929ab590800000000000000
+      internalID: 87738625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 76
+        width: 17
+        height: 30
+      alignment: 9
+      pivot: {x: 0.647059, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82130f1d0f83e3cb0800000000000000
+      internalID: 237587570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 70
+        width: 29
+        height: 36
+      alignment: 9
+      pivot: {x: 0.758621, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cef601b8f2631610800000000000000
+      internalID: 256190528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 62
+        width: 29
+        height: 44
+      alignment: 9
+      pivot: {x: 0.724138, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e8cc282374b387e0800000000000000
+      internalID: 73224168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 59
+        width: 31
+        height: 47
+      alignment: 9
+      pivot: {x: 0.741935, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8204a715162b89870800000000000000
+      internalID: 24234218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 55
+        width: 33
+        height: 51
+      alignment: 9
+      pivot: {x: 0.727273, y: 0.509804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a1e9cb73787f20c0800000000000000
+      internalID: 221587835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 45
+        width: 29
+        height: 61
+      alignment: 9
+      pivot: {x: 0.689655, y: 0.524590}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c6f4002799ff570800000000000000
+      internalID: 94181700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Demonic_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 52
+        width: 28
+        height: 54
+      alignment: 9
+      pivot: {x: 0.857143, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2b26167764afb2c0800000000000000
+      internalID: 4410546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Epic_Demonic_Jab_0: 84394909
+      GauntletAttack_Epic_Demonic_Jab_1: 251756235
+      GauntletAttack_Epic_Demonic_Jab_2: 213377167
+      GauntletAttack_Epic_Demonic_Jab_3: 266588092
+      GauntletAttack_Epic_Demonic_Charge_0: 138929696
+      GauntletAttack_Epic_Demonic_Charge_1: 102473327
+      GauntletAttack_Epic_Demonic_Charge_2: 191052763
+      GauntletAttack_Epic_Demonic_Charge_3: 178578984
+      GauntletAttack_Epic_Demonic_Charge_4: 74735601
+      GauntletAttack_Epic_Demonic_Charge_5: 24349007
+      GauntletAttack_Epic_Demonic_Charge_6: 124131505
+      GauntletAttack_Epic_Demonic_Charge_7: 24066739
+      GauntletAttack_Epic_Demonic_Drill_0: 229804909
+      GauntletAttack_Epic_Demonic_Drill_1: 182252487
+      GauntletAttack_Epic_Demonic_Drill_2: 205374929
+      GauntletAttack_Epic_Demonic_Drill_3: 135231864
+      GauntletAttack_Epic_Demonic_Drill_4: 4135391
+      GauntletAttack_Epic_Demonic_Drill_5: 206722833
+      GauntletAttack_Epic_Demonic_Drill_6: 74407992
+      GauntletAttack_Epic_Demonic_HitJab_0: 238904365
+      GauntletAttack_Epic_Demonic_HitJab_1: 64763595
+      GauntletAttack_Epic_Demonic_HitJab_2: 117854785
+      GauntletAttack_Epic_Demonic_HitJab_3: 48553657
+      GauntletAttack_Epic_Demonic_HitJab_4: 89283545
+      GauntletAttack_Epic_Demonic_HitJab_5: 154975350
+      GauntletAttack_Epic_Demonic_HitJab_6: 204910056
+      GauntletAttack_Epic_Demonic_HitJab_7: 39103559
+      GauntletAttack_Epic_Demonic_HitJab_8: 73880287
+      GauntletAttack_Epic_Demonic_HitJab_9: 181867554
+      GauntletAttack_Epic_Demonic_HitSmall_0: 6243427
+      GauntletAttack_Epic_Demonic_HitSmall_1: 101428570
+      GauntletAttack_Epic_Demonic_HitSmall_2: 60667630
+      GauntletAttack_Epic_Demonic_HitSmall_3: 59633772
+      GauntletAttack_Epic_Demonic_HitBig_0: 87738625
+      GauntletAttack_Epic_Demonic_HitBig_1: 237587570
+      GauntletAttack_Epic_Demonic_HitBig_2: 256190528
+      GauntletAttack_Epic_Demonic_HitBig_3: 73224168
+      GauntletAttack_Epic_Demonic_HitBig_4: 24234218
+      GauntletAttack_Epic_Demonic_HitBig_5: 221587835
+      GauntletAttack_Epic_Demonic_HitBig_6: 94181700
+      GauntletAttack_Epic_Demonic_HitBig_7: 4410546
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

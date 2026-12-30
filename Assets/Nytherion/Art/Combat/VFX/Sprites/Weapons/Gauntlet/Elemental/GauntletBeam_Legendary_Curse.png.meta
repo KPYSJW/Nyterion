@@ -1,0 +1,510 @@
+fileFormatVersion: 2
+guid: a25c50fa02df5eeccc03ce25e6b24af5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 562
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f33b11f293c1df0800000000000000
+      internalID: 189909036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 562
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9d3f91377a385a70800000000000000
+      internalID: 54031811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 492
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e50b1d7dcc94310800000000000000
+      internalID: 111599159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 492
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148790421a57420c0800000000000000
+      internalID: 135555223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 422
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28870d30507ed0230800000000000000
+      internalID: 192910940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 422
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285f2d1deb4fe46a0800000000000000
+      internalID: 171207860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 352
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a285d92c9ae7dc6e0800000000000000
+      internalID: 49997258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 352
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21f45c7771401ae0800000000000000
+      internalID: 140808326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 368757cc6e5176de0800000000000000
+      internalID: 8508103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 282
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc339d049e4165d0800000000000000
+      internalID: 162640401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 212
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a81edf276effe70800000000000000
+      internalID: 62012822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 212
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f300dfc4a42fbf140800000000000000
+      internalID: 185175407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 142
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb8c617086322fd0800000000000000
+      internalID: 84029828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 142
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20b57549ffeee7640800000000000000
+      internalID: 243438212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 72
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b2e4df54dfb03c0800000000000000
+      internalID: 61450183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 72
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84986aa935dca9990800000000000000
+      internalID: 241035976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8934af7cdc64635d0800000000000000
+      internalID: 121755299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Curse_Start_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db907735313063820800000000000000
+      internalID: 43848140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeam_Legendary_Curse_0: 189909036
+      GauntletBeam_Legendary_Curse_Start_0: 54031811
+      GauntletBeam_Legendary_Curse_1: 111599159
+      GauntletBeam_Legendary_Curse_Start_1: 135555223
+      GauntletBeam_Legendary_Curse_2: 192910940
+      GauntletBeam_Legendary_Curse_Start_2: 171207860
+      GauntletBeam_Legendary_Curse_3: 49997258
+      GauntletBeam_Legendary_Curse_Start_3: 140808326
+      GauntletBeam_Legendary_Curse_4: 8508103
+      GauntletBeam_Legendary_Curse_Start_4: 162640401
+      GauntletBeam_Legendary_Curse_5: 62012822
+      GauntletBeam_Legendary_Curse_Start_5: 185175407
+      GauntletBeam_Legendary_Curse_6: 84029828
+      GauntletBeam_Legendary_Curse_Start_6: 243438212
+      GauntletBeam_Legendary_Curse_7: 61450183
+      GauntletBeam_Legendary_Curse_Start_7: 241035976
+      GauntletBeam_Legendary_Curse_8: 121755299
+      GauntletBeam_Legendary_Curse_Start_8: 43848140
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

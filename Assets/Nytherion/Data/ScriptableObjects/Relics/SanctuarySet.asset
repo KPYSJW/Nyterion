@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
   m_Name: SanctuarySet
   m_EditorClassIdentifier: 
-  setName_KR: "성역"
+  setName_KR: "\uC131\uC5ED"
   setName_EN: Sanctuary
   statusIcon: {fileID: 21300000, guid: b21893969e5044d88d7a3fdcdd5f071d, type: 3}
+  windowEmblem: {fileID: 21300000, guid: 14b4a306d4abf954384fafed6f6dcfc8, type: 3}
+  filterBase: {fileID: 21300000, guid: 5000fe54e77fa9c4696bde18edb30db5, type: 3}
   badgeBackgroundColor: {r: 0.12, g: 0.24, b: 0.45, a: 0.96}
   badgeTextColor: {r: 0.94, g: 0.97, b: 1, a: 1}
-  description_KR: "최대 체력을 높입니다."
-  description_EN: "Increases maximum health."
+  description_KR: "\uCD5C\uB300 \uCCB4\uB825\uC744 \uB192\uC785\uB2C8\uB2E4."
+  description_EN: Increases maximum health.
   synergySeriesId: SanctuarySeries
   bonusModules:
-  - description_KR: "최대 체력 +8%"
-    description_EN: "Max Health +8%"
+  - description_KR: "\uCD5C\uB300 \uCCB4\uB825 +8%"
+    description_EN: Max Health +8%
     condition:
       rid: 2001
     effects:

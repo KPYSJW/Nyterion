@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: TigerPaw
+  m_EditorClassIdentifier: 
+  uniqueID: c2f0a4d6-7b1e-4a83-9d35-5e8f6b7a1c29
+  itemName_KR: "\uD638\uB791\uC774 \uC55E\uBC1C"
+  itemName_EN: Tiger Paw
+  icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}
+  description_KR: "\uC55E\uBC1C\uB85C \uB09C\uD0C0\uD55C \uB4A4 \uD638\uB791\uC774\uAC00
+    \uB2EC\uB824\uB4E4\uC5B4 \uC801\uC744 \uBB3C\uC5B4\uB72F\uC2B5\uB2C8\uB2E4."
+  description_EN: After a flurry of claws, a tiger lunges forward and bites enemies.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  _rarity: 3
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1.15
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 7
+  range: 6
+  cooldown: 0.3
+  weaponType: 0
+  minimumRarity: 3
+  isDisabled: 0
+  weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  tierVisuals:
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
+    icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
+    icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2904582656479538362, guid: 3c9b2ce402ebdf749a2b46fa84abbbbc, type: 3}
+  weaponPrefab: {fileID: 7352666194994198015, guid: 87062e6916aa9174bbeb886acb4d72fe, type: 3}
+  isArchivable: 0
+  rarityCooldownMultipliers:
+  - 1.0008
+  - 0.9437
+  - 0.8928
+  - 0.8471
+  - 0.8058
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

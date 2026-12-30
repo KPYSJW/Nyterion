@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using VContainer;
@@ -16,9 +15,8 @@ namespace Nytherion.UI.Progression
 {
     public class MilestoneUIController : UIPanelBase, IInitializable
     {
-        public const int ItemsPerPage = 8;
+        public const int ItemsPerPage = 14;
         public const float WheelTurnCooldown = 0.15f;
-        private const float DisabledButtonAlpha = 0.35f;
 
         [Header("Data & Prefabs")]
         [Tooltip("복사할 MilestoneSlotUI 프리팹")]
@@ -27,33 +25,33 @@ namespace Nytherion.UI.Progression
         [SerializeField] private MilestoneDatabaseSO milestoneDatabase;
 
         [Header("Settings")]
-        [SerializeField] private string unifiedTitle = "Achievements";
+        [SerializeField] private string unifiedTitle = "Awards";
 
         private GameObject mainPanel;
         private TMP_Text titleText;
         private TMP_Text countText;
         private Transform slotParent;
-        private Button previousPageButton;
-        private Button nextPageButton;
-        private GameObject pageLabelRoot;
-        private TMP_Text pageLabelText;
-        private MilestoneTooltip milestoneTooltip;
+        private MilestoneDetailView detailView;
+        private Material silhouetteMaterial;
 
         private IObjectResolver container;
         private IProgressionManager progressionManager;
 
         private readonly List<MilestoneSlotUI> pageSlots = new List<MilestoneSlotUI>();
         private readonly List<MilestoneData> allMilestones = new List<MilestoneData>();
+        private MilestoneSlotUI selectedSlot;
         private int currentPage;
         private float lastWheelTurnTime = -10f;
         private bool isLocalizationSubscribed;
         private bool isInitialized;
+
         public bool IsInitialized => isInitialized;
         public int CurrentPage => currentPage;
         public int TotalPages => Mathf.Max(1, Mathf.CeilToInt(allMilestones.Count / (float)ItemsPerPage));
+        public MilestoneSlotUI SelectedSlot => selectedSlot;
+        public MilestoneData SelectedMilestone => selectedSlot != null ? selectedSlot.MilestoneData : null;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        private MilestoneSlotUI hoveredSlot;
-        public MilestoneData HoveredMilestone => hoveredSlot != null ? hoveredSlot.MilestoneData : null;
+        public MilestoneData HoveredMilestone => selectedSlot != null ? selectedSlot.MilestoneData : null;
 #endif
 
         [Inject]
@@ -71,11 +69,8 @@ namespace Nytherion.UI.Progression
                 titleText = uiRefs.ProgressionTitleText;
                 countText = uiRefs.ProgressionCountText;
                 slotParent = uiRefs.ProgressionSlotParent;
-                previousPageButton = uiRefs.ProgressionPreviousPageButton;
-                nextPageButton = uiRefs.ProgressionNextPageButton;
-                pageLabelRoot = uiRefs.ProgressionPageLabelRoot;
-                pageLabelText = uiRefs.ProgressionPageLabelText;
-                milestoneTooltip = uiRefs.MilestoneTooltip;
+                detailView = uiRefs.MilestoneDetailView;
+                silhouetteMaterial = uiRefs.ProgressionSilhouetteMaterial;
             }
 
             if (mainPanel != null)
@@ -152,18 +147,6 @@ namespace Nytherion.UI.Progression
             CollectMilestones();
             CollectOrSpawnPageSlots();
 
-            if (previousPageButton != null)
-            {
-                ConfigurePageButtonNavigation(previousPageButton);
-                previousPageButton.onClick.AddListener(GoToPreviousPage);
-            }
-
-            if (nextPageButton != null)
-            {
-                ConfigurePageButtonNavigation(nextPageButton);
-                nextPageButton.onClick.AddListener(GoToNextPage);
-            }
-
             if (InputManager.Instance != null)
             {
                 InputManager.Instance.onToggleProgressionUI += TogglePanel;
@@ -171,22 +154,16 @@ namespace Nytherion.UI.Progression
 
             if (progressionManager != null)
             {
+                progressionManager.OnMilestoneProgressUpdated += HandleMilestoneProgressUpdated;
                 progressionManager.OnMilestoneCompleted += HandleMilestoneCompleted;
                 if (progressionManager is ProgressionManager pManager)
                 {
-                    pManager.OnProgressionDataLoaded += RefreshUI;
+                    pManager.OnProgressionDataLoaded += HandleProgressionDataLoaded;
                 }
             }
 
             currentPage = 0;
-            RefreshUI();
-        }
-
-        private static void ConfigurePageButtonNavigation(Button button)
-        {
-            Navigation nav = button.navigation;
-            nav.mode = Navigation.Mode.None;
-            button.navigation = nav;
+            RefreshUI(selectFirst: true);
         }
 
         private void CollectMilestones()
@@ -226,6 +203,7 @@ namespace Nytherion.UI.Progression
 
         private void CollectOrSpawnPageSlots()
         {
+            UnsubscribeSlots();
             pageSlots.Clear();
             if (slotParent == null)
             {
@@ -239,10 +217,7 @@ namespace Nytherion.UI.Progression
                 for (int i = 0; i < existing.Length; i++)
                 {
                     existing[i].Construct(progressionManager);
-                    existing[i].BindTooltip(milestoneTooltip);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                    existing[i].HoverChanged += HandleSlotHoverChanged;
-#endif
+                    SubscribeSlot(existing[i]);
                     pageSlots.Add(existing[i]);
                 }
                 return;
@@ -257,21 +232,40 @@ namespace Nytherion.UI.Progression
             for (int i = 0; i < ItemsPerPage; i++)
             {
                 MilestoneSlotUI newSlot = container.Instantiate(slotPrefab, slotParent);
-                newSlot.BindTooltip(milestoneTooltip);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                newSlot.HoverChanged += HandleSlotHoverChanged;
-#endif
+                SubscribeSlot(newSlot);
                 pageSlots.Add(newSlot);
             }
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        private void HandleSlotHoverChanged(MilestoneSlotUI slot, bool entered)
+        private void SubscribeSlot(MilestoneSlotUI slot)
         {
-            if (entered) hoveredSlot = slot;
-            else if (hoveredSlot == slot) hoveredSlot = null;
+            if (slot == null) return;
+            slot.PointerEntered += HandleSlotPointerEntered;
+            slot.StateChanged += HandleSlotStateChanged;
         }
-#endif
+
+        private void UnsubscribeSlots()
+        {
+            for (int i = 0; i < pageSlots.Count; i++)
+            {
+                if (pageSlots[i] == null) continue;
+                pageSlots[i].PointerEntered -= HandleSlotPointerEntered;
+                pageSlots[i].StateChanged -= HandleSlotStateChanged;
+            }
+        }
+
+        private void HandleSlotPointerEntered(MilestoneSlotUI slot)
+        {
+            SelectSlot(slot);
+        }
+
+        private void HandleSlotStateChanged(MilestoneSlotUI slot)
+        {
+            if (slot != null && slot == selectedSlot)
+            {
+                RefreshDetailView();
+            }
+        }
 
         private void OnDestroy()
         {
@@ -283,16 +277,8 @@ namespace Nytherion.UI.Progression
                 isLocalizationSubscribed = false;
             }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            for (int i = 0; i < pageSlots.Count; i++)
-            {
-                if (pageSlots[i] != null) pageSlots[i].HoverChanged -= HandleSlotHoverChanged;
-            }
-            hoveredSlot = null;
-#endif
-
-            if (previousPageButton != null) previousPageButton.onClick.RemoveListener(GoToPreviousPage);
-            if (nextPageButton != null) nextPageButton.onClick.RemoveListener(GoToNextPage);
+            UnsubscribeSlots();
+            selectedSlot = null;
 
             if (InputManager.Instance != null)
             {
@@ -301,59 +287,135 @@ namespace Nytherion.UI.Progression
 
             if (progressionManager != null)
             {
+                progressionManager.OnMilestoneProgressUpdated -= HandleMilestoneProgressUpdated;
                 progressionManager.OnMilestoneCompleted -= HandleMilestoneCompleted;
                 if (progressionManager is ProgressionManager pManager)
                 {
-                    pManager.OnProgressionDataLoaded -= RefreshUI;
+                    pManager.OnProgressionDataLoaded -= HandleProgressionDataLoaded;
                 }
             }
         }
 
         private void OnLocaleChanged(Locale _)
         {
+            if (this == null) return;
             RefreshHeaderTexts();
+            RefreshSlotTexts();
+            RefreshDetailView();
         }
 
         private void OnTemporaryLanguageChanged()
         {
+            if (this == null) return;
             RefreshHeaderTexts();
+            RefreshSlotTexts();
+            RefreshDetailView();
+        }
+
+        private void RefreshSlotTexts()
+        {
+            for (int i = 0; i < pageSlots.Count; i++)
+            {
+                if (pageSlots[i] != null)
+                {
+                    pageSlots[i].RefreshTexts();
+                }
+            }
+        }
+
+        private void HandleMilestoneProgressUpdated(string milestoneId, int _, int __)
+        {
+            if (this == null) return;
+            if (selectedSlot != null &&
+                selectedSlot.MilestoneData != null &&
+                selectedSlot.MilestoneData.milestoneID == milestoneId)
+            {
+                RefreshDetailView();
+            }
         }
 
         private void HandleMilestoneCompleted(string _)
         {
+            if (this == null) return;
             RefreshHeaderTexts();
+            RefreshDetailView();
+        }
+
+        private void HandleProgressionDataLoaded()
+        {
+            if (this == null) return;
+            RefreshUI(selectFirst: selectedSlot == null || selectedSlot.MilestoneData == null);
         }
 
         public void GoToPreviousPage()
         {
-            ClearButtonSelection();
             if (currentPage <= 0) return;
             currentPage--;
-            HideTooltipIfAny();
-            RefreshPage();
+            RefreshPage(selectFirst: true);
         }
 
         public void GoToNextPage()
         {
-            ClearButtonSelection();
             if (currentPage + 1 >= TotalPages) return;
             currentPage++;
-            HideTooltipIfAny();
-            RefreshPage();
+            RefreshPage(selectFirst: true);
         }
 
         public void SetPage(int pageIndex)
         {
             int clamped = Mathf.Clamp(pageIndex, 0, TotalPages - 1);
-            if (clamped == currentPage && pageSlots.Count > 0)
+            currentPage = clamped;
+            RefreshPage(selectFirst: true);
+        }
+
+        public void SelectSlot(MilestoneSlotUI slot)
+        {
+            if (slot == null || slot.MilestoneData == null || !slot.gameObject.activeSelf)
             {
-                RefreshPage();
                 return;
             }
 
-            currentPage = clamped;
-            HideTooltipIfAny();
-            RefreshPage();
+            selectedSlot = slot;
+            for (int i = 0; i < pageSlots.Count; i++)
+            {
+                if (pageSlots[i] != null)
+                {
+                    pageSlots[i].SetSelected(pageSlots[i] == selectedSlot);
+                }
+            }
+
+            RefreshDetailView();
+        }
+
+        public void SelectSlotIndex(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= pageSlots.Count) return;
+            SelectSlot(pageSlots[slotIndex]);
+        }
+
+        private void SelectFirstActiveSlot()
+        {
+            MilestoneSlotUI first = null;
+            for (int i = 0; i < pageSlots.Count; i++)
+            {
+                MilestoneSlotUI slot = pageSlots[i];
+                if (slot != null && slot.gameObject.activeSelf && slot.MilestoneData != null)
+                {
+                    first = slot;
+                    break;
+                }
+            }
+
+            selectedSlot = first;
+            for (int i = 0; i < pageSlots.Count; i++)
+            {
+                if (pageSlots[i] != null)
+                {
+                    pageSlots[i].SetSelected(pageSlots[i] == selectedSlot);
+                }
+            }
+
+            RefreshDetailView();
         }
 
         private void RefreshHeaderTexts()
@@ -382,14 +444,32 @@ namespace Nytherion.UI.Progression
                     }
                 }
 
-                countText.text = LocalizationText.Get(
-                    LocalizationTables.UI,
-                    "ui.progression.completed_count",
-                    "달성 {0} / {1}",
-                    "Completed {0} / {1}",
-                    completed,
-                    total);
+                countText.text = $"{completed} / {total}";
             }
+        }
+
+        private void RefreshDetailView()
+        {
+            if (detailView == null) return;
+
+            if (selectedSlot == null || selectedSlot.MilestoneData == null)
+            {
+                detailView.Clear();
+                return;
+            }
+
+            MilestoneData data = selectedSlot.MilestoneData;
+            int target = Mathf.Max(1, data.targetValue);
+            bool completed = false;
+            int current = 0;
+            if (progressionManager != null)
+            {
+                completed = progressionManager.IsMilestoneCompleted(data.milestoneID);
+                int raw = progressionManager.GetCurrentProgress(data.milestoneID);
+                current = (completed || raw < 0) ? target : Mathf.Clamp(raw, 0, target);
+            }
+
+            detailView.Show(data, completed, current, target, silhouetteMaterial);
         }
 
         private void TogglePanel()
@@ -407,13 +487,12 @@ namespace Nytherion.UI.Progression
         public override void Open(bool closeOthers = true)
         {
             base.Open(closeOthers);
-            RefreshUI();
+            RefreshUI(selectFirst: true);
         }
 
         public override void Close()
         {
             base.Close();
-            ClearHoverAndTooltip();
         }
 
         protected override void OnPanelStateChanged(bool isOpen)
@@ -424,14 +503,14 @@ namespace Nytherion.UI.Progression
             }
         }
 
-        private void RefreshUI()
+        private void RefreshUI(bool selectFirst)
         {
             currentPage = Mathf.Clamp(currentPage, 0, TotalPages - 1);
             RefreshHeaderTexts();
-            RefreshPage();
+            RefreshPage(selectFirst);
         }
 
-        private void RefreshPage()
+        private void RefreshPage(bool selectFirst)
         {
             int startIndex = currentPage * ItemsPerPage;
             for (int i = 0; i < pageSlots.Count; i++)
@@ -441,61 +520,14 @@ namespace Nytherion.UI.Progression
                 pageSlots[i].Bind(data, progressionManager);
             }
 
-            bool multiPage = TotalPages > 1;
-            bool canPrev = currentPage > 0;
-            bool canNext = currentPage + 1 < TotalPages;
-
-            ApplyPageButtonState(previousPageButton, multiPage, canPrev);
-            ApplyPageButtonState(nextPageButton, multiPage, canNext);
-
-            if (pageLabelRoot != null)
+            if (selectFirst || selectedSlot == null || !selectedSlot.gameObject.activeSelf || selectedSlot.MilestoneData == null)
             {
-                pageLabelRoot.SetActive(multiPage);
+                SelectFirstActiveSlot();
             }
-
-            if (pageLabelText != null && multiPage)
+            else
             {
-                pageLabelText.text = $"{currentPage + 1} / {TotalPages}";
+                SelectSlot(selectedSlot);
             }
-        }
-
-        private static void ApplyPageButtonState(Button button, bool visible, bool interactable)
-        {
-            if (button == null) return;
-            button.gameObject.SetActive(visible);
-            if (!visible) return;
-
-            button.interactable = interactable;
-            if (button.targetGraphic != null)
-            {
-                Color c = button.targetGraphic.color;
-                c.a = interactable ? 1f : DisabledButtonAlpha;
-                button.targetGraphic.color = c;
-            }
-        }
-
-        private static void ClearButtonSelection()
-        {
-            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-            }
-        }
-
-        private void HideTooltipIfAny()
-        {
-            if (milestoneTooltip != null)
-            {
-                milestoneTooltip.Hide();
-            }
-        }
-
-        private void ClearHoverAndTooltip()
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            hoveredSlot = null;
-#endif
-            HideTooltipIfAny();
         }
     }
 }

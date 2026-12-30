@@ -1,0 +1,510 @@
+fileFormatVersion: 2
+guid: d25e515ce46dd9faaacebe50cf28b8ae
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 562
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9be8669cb2869a0d0800000000000000
+      internalID: 239566426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 562
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36a6531cff067ae80800000000000000
+      internalID: 206705458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 492
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65e8c494595373980800000000000000
+      internalID: 58731315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 492
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d9d6a1627fbfc460800000000000000
+      internalID: 144721180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 422
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c217bb03bb5acaf30800000000000000
+      internalID: 143647696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 422
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cdfe75a0f830ccb0800000000000000
+      internalID: 22190703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 352
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8096bbb9348c4270800000000000000
+      internalID: 257563847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 352
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9debcdcd29c06c620800000000000000
+      internalID: 177142878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb27725894404b450800000000000000
+      internalID: 30222888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 282
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c49ac7cf274f5ae40800000000000000
+      internalID: 148285359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 212
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25174604a9e74920800000000000000
+      internalID: 245390389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 212
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4195b14ecf5d554d0800000000000000
+      internalID: 244666807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 142
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 255be3f9ebf952e40800000000000000
+      internalID: 135535101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 142
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37656578f3e8a5990800000000000000
+      internalID: 10422319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 72
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 844337b953531bec0800000000000000
+      internalID: 132892894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 72
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a1ac3efbadc37700800000000000000
+      internalID: 245999355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8318d9a017d3e75e0800000000000000
+      internalID: 5101421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Demonic_Start_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbf5cba28fd541820800000000000000
+      internalID: 111625849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeam_Legendary_Demonic_0: 239566426
+      GauntletBeam_Legendary_Demonic_Start_0: 206705458
+      GauntletBeam_Legendary_Demonic_1: 58731315
+      GauntletBeam_Legendary_Demonic_Start_1: 144721180
+      GauntletBeam_Legendary_Demonic_2: 143647696
+      GauntletBeam_Legendary_Demonic_Start_2: 22190703
+      GauntletBeam_Legendary_Demonic_3: 257563847
+      GauntletBeam_Legendary_Demonic_Start_3: 177142878
+      GauntletBeam_Legendary_Demonic_4: 30222888
+      GauntletBeam_Legendary_Demonic_Start_4: 148285359
+      GauntletBeam_Legendary_Demonic_5: 245390389
+      GauntletBeam_Legendary_Demonic_Start_5: 244666807
+      GauntletBeam_Legendary_Demonic_6: 135535101
+      GauntletBeam_Legendary_Demonic_Start_6: 10422319
+      GauntletBeam_Legendary_Demonic_7: 132892894
+      GauntletBeam_Legendary_Demonic_Start_7: 245999355
+      GauntletBeam_Legendary_Demonic_8: 5101421
+      GauntletBeam_Legendary_Demonic_Start_8: 111625849
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

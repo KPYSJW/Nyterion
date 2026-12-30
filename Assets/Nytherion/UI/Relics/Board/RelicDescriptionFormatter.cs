@@ -31,6 +31,17 @@ namespace Nytherion.UI.RelicBoard
 
         public static string Format(string rawDescription)
         {
+            return FormatInternal(rawDescription, false);
+        }
+
+        /// <summary>유물창 설명 패널용 포맷: 도트가 깨지는 bold/size 태그 없이 24px 통일·불릿 들여쓰기 22px 적용.</summary>
+        public static string FormatForWindow(string rawDescription)
+        {
+            return FormatInternal(rawDescription, true);
+        }
+
+        private static string FormatInternal(string rawDescription, bool windowMode)
+        {
             if (string.IsNullOrWhiteSpace(rawDescription))
             {
                 return string.Empty;
@@ -56,7 +67,7 @@ namespace Nytherion.UI.RelicBoard
                 {
                     builder.Append('\n');
                     // 새 조건 섹션 앞에는 얇은 여백 줄을 넣어 문단을 구분합니다.
-                    if (isHeader)
+                    if (isHeader && !windowMode)
                     {
                         builder.Append("<size=35%> </size>\n");
                     }
@@ -64,37 +75,53 @@ namespace Nytherion.UI.RelicBoard
 
                 if (isHeader)
                 {
-                    builder.Append("<color=").Append(HeaderColor).Append("><b>")
-                           .Append(line)
-                           .Append("</b></color>");
+                    if (windowMode)
+                    {
+                        builder.Append("<color=").Append(HeaderColor).Append('>')
+                               .Append(line)
+                               .Append("</color>");
+                    }
+                    else
+                    {
+                        builder.Append("<color=").Append(HeaderColor).Append("><b>")
+                               .Append(line)
+                               .Append("</b></color>");
+                    }
                 }
                 else
                 {
-                    builder.Append(FormatEffectLine(line));
+                    builder.Append(FormatEffectLine(line, windowMode));
                 }
             }
 
             return builder.ToString();
         }
 
-        private static string FormatEffectLine(string line)
+        private static string FormatEffectLine(string line, bool windowMode)
         {
             string prefix = string.Empty;
             string body = line;
+            bool isBullet = false;
 
             if (body.StartsWith("• ") || body.StartsWith("- "))
             {
                 prefix = $"<color={BulletColor}>•</color> ";
                 body = body.Substring(2);
+                isBullet = true;
             }
             else if (body.StartsWith("•"))
             {
                 prefix = $"<color={BulletColor}>•</color> ";
                 body = body.Substring(1).TrimStart();
+                isBullet = true;
             }
 
             // 괄호 안 보조 표기(레벨당 성장, 상한 등)와 본문을 분리해 각각 스타일을 입힙니다.
-            StringBuilder result = new StringBuilder(line.Length + 48);
+            StringBuilder result = new StringBuilder(line.Length + 64);
+            if (windowMode && isBullet)
+            {
+                result.Append("<margin-left=22><line-indent=-22>");
+            }
             result.Append(prefix);
 
             int cursor = 0;
@@ -102,24 +129,38 @@ namespace Nytherion.UI.RelicBoard
             {
                 if (paren.Index > cursor)
                 {
-                    result.Append(HighlightNumbers(body.Substring(cursor, paren.Index - cursor)));
+                    result.Append(HighlightNumbers(body.Substring(cursor, paren.Index - cursor), windowMode));
                 }
 
-                result.Append("<size=86%><color=").Append(SecondaryColor).Append('>')
-                      .Append(paren.Value)
-                      .Append("</color></size>");
+                if (windowMode)
+                {
+                    result.Append("<color=").Append(SecondaryColor).Append('>')
+                          .Append(paren.Value)
+                          .Append("</color>");
+                }
+                else
+                {
+                    result.Append("<size=86%><color=").Append(SecondaryColor).Append('>')
+                          .Append(paren.Value)
+                          .Append("</color></size>");
+                }
                 cursor = paren.Index + paren.Length;
             }
 
             if (cursor < body.Length)
             {
-                result.Append(HighlightNumbers(body.Substring(cursor)));
+                result.Append(HighlightNumbers(body.Substring(cursor), windowMode));
+            }
+
+            if (windowMode && isBullet)
+            {
+                result.Append("</line-indent></margin>");
             }
 
             return result.ToString();
         }
 
-        private static string HighlightNumbers(string segment)
+        private static string HighlightNumbers(string segment, bool windowMode)
         {
             return SignedNumberRegex.Replace(segment, match =>
             {
@@ -144,7 +185,9 @@ namespace Nytherion.UI.RelicBoard
                 }
 
                 string color = isPenalty ? NegativeColor : PositiveColor;
-                return $"<color={color}><b>{match.Value}</b></color>";
+                return windowMode
+                    ? $"<color={color}>{match.Value}</color>"
+                    : $"<color={color}><b>{match.Value}</b></color>";
             });
         }
     }

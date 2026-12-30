@@ -204,6 +204,11 @@ namespace Nytherion.Editor
 
                 foreach (RelicGridUI relicUI in relicUIs)
                 {
+                    if (relicUI.IsWindowMode)
+                    {
+                        report.Add("SKIP " + scenePath + " RelicDismantlePanel: 확정 유물창 디자인 사용 중");
+                        continue;
+                    }
                     ApplyRelicPanel(relicUI.DismantlePanel, sprites);
                     ApplyRelicPanel(relicUI.DismantlePanel, sprites);
                     VerifyRelicPanelConfig(relicUI.DismantlePanel, sprites);

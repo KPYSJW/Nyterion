@@ -139,6 +139,7 @@ namespace Nytherion.Editor
                     {
                         foreach (RelicGridUI ui in sceneRoot.GetComponentsInChildren<RelicGridUI>(true))
                         {
+                            if (ui.IsWindowMode) continue;
                             GridLayoutGroup board = ui.gridRoot.GetComponent<GridLayoutGroup>();
                             board.cellSize = Vector2.one * RelicGridUI.EquippedSlotSize;
                             RelicGridUI.ConfigureStorageLayout(ui.blockStorageParent);
@@ -159,6 +160,7 @@ namespace Nytherion.Editor
                         }
                         foreach (RelicTooltip tooltip in sceneRoot.GetComponentsInChildren<RelicTooltip>(true))
                         {
+                            if (tooltip.IsFixedWindowPanel) continue;
                             SerializedObject serialized = new SerializedObject(tooltip);
                             TextMeshProUGUI title = serialized.FindProperty("nameText").objectReferenceValue as TextMeshProUGUI;
                             if (title != null) title.color = Color.white;

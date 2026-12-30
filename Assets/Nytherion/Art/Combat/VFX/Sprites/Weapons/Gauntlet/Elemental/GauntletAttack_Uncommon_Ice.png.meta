@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 122da7155d5c646b89694583dec783d7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 15
+        width: 22
+        height: 10
+      alignment: 9
+      pivot: {x: 0.772727, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cad14ce16befd9a0800000000000000
+      internalID: 193680608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 14
+        width: 35
+        height: 11
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b47214779d59510800000000000000
+      internalID: 242407423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 15
+        width: 9
+        height: 10
+      alignment: 9
+      pivot: {x: -0.777778, y: 0.900000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efcebd6b036a61d00800000000000000
+      internalID: 154500206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 19
+        width: 9
+        height: 6
+      alignment: 9
+      pivot: {x: -0.777778, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a67d386f99c37f0800000000000000
+      internalID: 7529404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 57
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf0155a91ec4e2f0800000000000000
+      internalID: 10401653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 41
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8889bbcabf53e3c10800000000000000
+      internalID: 236000906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 45
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969b8575f6bbf4250800000000000000
+      internalID: 57143481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 46
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 026a34a35d603d600800000000000000
+      internalID: 266002959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 55
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd56bc08dcaa99df0800000000000000
+      internalID: 259566916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0167867282054c040800000000000000
+      internalID: 234459910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 11
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae32c5d0e21da9960800000000000000
+      internalID: 21744041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 14
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8732caba6b3768c70800000000000000
+      internalID: 9844835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 9
+        width: 14
+        height: 16
+      alignment: 9
+      pivot: {x: 2.571429, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffdb6fd64c88d0960800000000000000
+      internalID: 162453757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 13
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 1.125000, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad0fa476ee0a8ef0800000000000000
+      internalID: 237628284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 8
+        width: 58
+        height: 17
+      alignment: 9
+      pivot: {x: 0.603448, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc75d873b06a17140800000000000000
+      internalID: 116566720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 9
+        width: 53
+        height: 16
+      alignment: 9
+      pivot: {x: 0.528302, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c55499bf0f94c6ca0800000000000000
+      internalID: 67329453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 11
+        width: 37
+        height: 14
+      alignment: 9
+      pivot: {x: 0.324324, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da94b649888219aa0800000000000000
+      internalID: 89811050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 15
+        width: 10
+        height: 10
+      alignment: 9
+      pivot: {x: -1.500000, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f235c550df08e9a30800000000000000
+      internalID: 259011605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 19
+        width: 13
+        height: 6
+      alignment: 9
+      pivot: {x: -0.923077, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddd4e74d96b86de70800000000000000
+      internalID: 53810999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 12
+        width: 7
+        height: 13
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb7e87ece39b41b0800000000000000
+      internalID: 267962828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 5
+        width: 15
+        height: 20
+      alignment: 9
+      pivot: {x: 0.733333, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03302bbefe840ac00800000000000000
+      internalID: 68412216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 54
+        width: 22
+        height: 24
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 428b0e87853b7a590800000000000000
+      internalID: 104284603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 50
+        width: 14
+        height: 28
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11efb35759f93630800000000000000
+      internalID: 114736558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 49
+        width: 18
+        height: 29
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8d43e74666603d0800000000000000
+      internalID: 252771049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 40
+        width: 16
+        height: 38
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.447368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e0f604ee199c0800800000000000000
+      internalID: 241945214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 45
+        width: 17
+        height: 33
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b759d036914f7010800000000000000
+      internalID: 250105880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 43
+        width: 16
+        height: 35
+      alignment: 9
+      pivot: {x: 0.687500, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be96e5f3eccc79570800000000000000
+      internalID: 49210819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 43
+        width: 16
+        height: 35
+      alignment: 9
+      pivot: {x: 0.687500, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 388ce4f1c14743900800000000000000
+      internalID: 220253514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 41
+        width: 16
+        height: 37
+      alignment: 9
+      pivot: {x: 0.687500, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3759c5db58a5daf10800000000000000
+      internalID: 14739840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 14
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3dbd975937322730800000000000000
+      internalID: 188891351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 8
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e022e6fb0e2213030800000000000000
+      internalID: 61524791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 57
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d11f8ba885c86d1b0800000000000000
+      internalID: 161712884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 55
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa245831ab84cdad0800000000000000
+      internalID: 218804169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 15
+        width: 6
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da5b901adb6c443b0800000000000000
+      internalID: 55996324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 57
+        width: 13
+        height: 21
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62b3c1c44bbb1cf60800000000000000
+      internalID: 114032973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 46
+        width: 19
+        height: 32
+      alignment: 9
+      pivot: {x: 0.315789, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8dd9973fc52d2ae0800000000000000
+      internalID: 83200833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 43
+        width: 23
+        height: 35
+      alignment: 9
+      pivot: {x: 0.434783, y: 0.542857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 644f2ee1309f08050800000000000000
+      internalID: 190515277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 34
+        width: 23
+        height: 44
+      alignment: 9
+      pivot: {x: 0.608696, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b7077c779b3e01c0800000000000000
+      internalID: 116078877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 27
+        width: 20
+        height: 51
+      alignment: 9
+      pivot: {x: 0.550000, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e0ff10ed447d3040800000000000000
+      internalID: 196842508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 32
+        width: 29
+        height: 46
+      alignment: 9
+      pivot: {x: 0.586207, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d966d22e1ed684c0800000000000000
+      internalID: 222636351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Ice_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 33
+        width: 20
+        height: 45
+      alignment: 9
+      pivot: {x: 0.850000, y: 0.488889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a4fc923531155e0800000000000000
+      internalID: 266991401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Uncommon_Ice_Jab_0: 193680608
+      GauntletAttack_Uncommon_Ice_Jab_1: 242407423
+      GauntletAttack_Uncommon_Ice_Jab_2: 154500206
+      GauntletAttack_Uncommon_Ice_Jab_3: 7529404
+      GauntletAttack_Uncommon_Ice_Charge_0: 10401653
+      GauntletAttack_Uncommon_Ice_Charge_1: 236000906
+      GauntletAttack_Uncommon_Ice_Charge_2: 57143481
+      GauntletAttack_Uncommon_Ice_Charge_3: 266002959
+      GauntletAttack_Uncommon_Ice_Charge_4: 259566916
+      GauntletAttack_Uncommon_Ice_Charge_5: 234459910
+      GauntletAttack_Uncommon_Ice_Charge_6: 21744041
+      GauntletAttack_Uncommon_Ice_Charge_7: 9844835
+      GauntletAttack_Uncommon_Ice_Drill_0: 162453757
+      GauntletAttack_Uncommon_Ice_Drill_1: 237628284
+      GauntletAttack_Uncommon_Ice_Drill_2: 116566720
+      GauntletAttack_Uncommon_Ice_Drill_3: 67329453
+      GauntletAttack_Uncommon_Ice_Drill_4: 89811050
+      GauntletAttack_Uncommon_Ice_Drill_5: 259011605
+      GauntletAttack_Uncommon_Ice_Drill_6: 53810999
+      GauntletAttack_Uncommon_Ice_HitJab_0: 267962828
+      GauntletAttack_Uncommon_Ice_HitJab_1: 68412216
+      GauntletAttack_Uncommon_Ice_HitJab_2: 104284603
+      GauntletAttack_Uncommon_Ice_HitJab_3: 114736558
+      GauntletAttack_Uncommon_Ice_HitJab_4: 252771049
+      GauntletAttack_Uncommon_Ice_HitJab_5: 241945214
+      GauntletAttack_Uncommon_Ice_HitJab_6: 250105880
+      GauntletAttack_Uncommon_Ice_HitJab_7: 49210819
+      GauntletAttack_Uncommon_Ice_HitJab_8: 220253514
+      GauntletAttack_Uncommon_Ice_HitJab_9: 14739840
+      GauntletAttack_Uncommon_Ice_HitSmall_0: 188891351
+      GauntletAttack_Uncommon_Ice_HitSmall_1: 61524791
+      GauntletAttack_Uncommon_Ice_HitSmall_2: 161712884
+      GauntletAttack_Uncommon_Ice_HitSmall_3: 218804169
+      GauntletAttack_Uncommon_Ice_HitBig_0: 55996324
+      GauntletAttack_Uncommon_Ice_HitBig_1: 114032973
+      GauntletAttack_Uncommon_Ice_HitBig_2: 83200833
+      GauntletAttack_Uncommon_Ice_HitBig_3: 190515277
+      GauntletAttack_Uncommon_Ice_HitBig_4: 116078877
+      GauntletAttack_Uncommon_Ice_HitBig_5: 196842508
+      GauntletAttack_Uncommon_Ice_HitBig_6: 222636351
+      GauntletAttack_Uncommon_Ice_HitBig_7: 266991401
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 46f41a2bcdf950e59cfd61d3be193123
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 4
+        width: 20
+        height: 10
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf22fc58fa1f3710800000000000000
+      internalID: 89159938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 7
+        width: 32
+        height: 7
+      alignment: 9
+      pivot: {x: 0.531250, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe0061a98e42a0f30800000000000000
+      internalID: 11727005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 11
+        width: 9
+        height: 3
+      alignment: 9
+      pivot: {x: -0.777778, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 278c3c8f6523a9860800000000000000
+      internalID: 243480426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 10
+        width: 7
+        height: 4
+      alignment: 9
+      pivot: {x: -1.285714, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e73657ab40680640800000000000000
+      internalID: 50331037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 45
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1dd0a669f723bb00800000000000000
+      internalID: 173775241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 29
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab702bcf7e026b40800000000000000
+      internalID: 67827965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 33
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0028129dc516b50800000000000000
+      internalID: 25957179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 34
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3967341d1b64949f0800000000000000
+      internalID: 268136917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 43
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9e600506b5aba00800000000000000
+      internalID: 251111557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 46
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf4c15e65937cd130800000000000000
+      internalID: 42141808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 52
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f89d613b67498aba0800000000000000
+      internalID: 77719649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f27ac7c413c100090800000000000000
+      internalID: 13495842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 9
+        width: 9
+        height: 5
+      alignment: 9
+      pivot: {x: 3.555556, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 986e2b0a18ebbb2a0800000000000000
+      internalID: 64257326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 6
+        width: 26
+        height: 8
+      alignment: 9
+      pivot: {x: 1.115385, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e7d2e9cd8bffbe70800000000000000
+      internalID: 170486162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 3
+        width: 54
+        height: 11
+      alignment: 9
+      pivot: {x: 0.574074, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9d8b09b0341555c0800000000000000
+      internalID: 233874332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 7
+        width: 54
+        height: 7
+      alignment: 9
+      pivot: {x: 0.537037, y: 0.142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fcc1f6d77b329110800000000000000
+      internalID: 205088786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 3
+        width: 25
+        height: 11
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0012088410c3673f0800000000000000
+      internalID: 133267207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 10
+        width: 10
+        height: 4
+      alignment: 9
+      pivot: {x: -1.500000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb5f45c7fcd98ac0800000000000000
+      internalID: 4257720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 7
+        width: 12
+        height: 7
+      alignment: 9
+      pivot: {x: -1.083333, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a77229456ea8e380800000000000000
+      internalID: 174301408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 8
+        width: 4
+        height: 6
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0585d7376b8297010800000000000000
+      internalID: 169115346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 53
+        width: 16
+        height: 13
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78fc3f39eb2445b40800000000000000
+      internalID: 231510216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 49
+        width: 17
+        height: 17
+      alignment: 9
+      pivot: {x: 0.764706, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1812c741288d690800000000000000
+      internalID: 262102198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 45
+        width: 12
+        height: 21
+      alignment: 9
+      pivot: {x: 0.583333, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c63cf09d1ee705300800000000000000
+      internalID: 126178958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 43
+        width: 12
+        height: 23
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b272b7e81fde22770800000000000000
+      internalID: 3529983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 41
+        width: 12
+        height: 25
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 515e6ea92cea24360800000000000000
+      internalID: 1416530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 39
+        width: 13
+        height: 27
+      alignment: 9
+      pivot: {x: 0.692308, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ea079ac4393c8100800000000000000
+      internalID: 53658271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 34
+        width: 14
+        height: 32
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be65e0e988ccf1a30800000000000000
+      internalID: 1729317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 33
+        width: 14
+        height: 33
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e67df0392ce232d0800000000000000
+      internalID: 107113688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 33
+        width: 14
+        height: 33
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b691fce04956aa20800000000000000
+      internalID: 110001314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 3
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd39500877067f0d0800000000000000
+      internalID: 68019723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 49
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645bd65ad7657afd0800000000000000
+      internalID: 82150593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 45
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83c4ad05d393d1ea0800000000000000
+      internalID: 213000734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 43
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad7c71ed44a5d94a0800000000000000
+      internalID: 15595899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 4
+        width: 4
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40530446773592270800000000000000
+      internalID: 242142425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 46
+        width: 9
+        height: 20
+      alignment: 9
+      pivot: {x: 0.555556, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae852d1d390ecd900800000000000000
+      internalID: 199699754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 40
+        width: 11
+        height: 26
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de94c3e3f12d07ac0800000000000000
+      internalID: 161869648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 35
+        width: 14
+        height: 31
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd25f70183278f2c0800000000000000
+      internalID: 79076107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 31
+        width: 15
+        height: 35
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 200d6037949f285d0800000000000000
+      internalID: 264791584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 21
+        width: 24
+        height: 45
+      alignment: 9
+      pivot: {x: 0.708333, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7038ff34a33a54630800000000000000
+      internalID: 101548609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 16
+        width: 20
+        height: 50
+      alignment: 9
+      pivot: {x: 0.650000, y: 0.420000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 329b6f1cb96995f20800000000000000
+      internalID: 146345931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Fire_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 26
+        width: 12
+        height: 40
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7363ace1e379fb140800000000000000
+      internalID: 168358642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Common_Fire_Jab_0: 89159938
+      GauntletAttack_Common_Fire_Jab_1: 11727005
+      GauntletAttack_Common_Fire_Jab_2: 243480426
+      GauntletAttack_Common_Fire_Jab_3: 50331037
+      GauntletAttack_Common_Fire_Charge_0: 173775241
+      GauntletAttack_Common_Fire_Charge_1: 67827965
+      GauntletAttack_Common_Fire_Charge_2: 25957179
+      GauntletAttack_Common_Fire_Charge_3: 268136917
+      GauntletAttack_Common_Fire_Charge_4: 251111557
+      GauntletAttack_Common_Fire_Charge_5: 42141808
+      GauntletAttack_Common_Fire_Charge_6: 77719649
+      GauntletAttack_Common_Fire_Charge_7: 13495842
+      GauntletAttack_Common_Fire_Drill_0: 64257326
+      GauntletAttack_Common_Fire_Drill_1: 170486162
+      GauntletAttack_Common_Fire_Drill_2: 233874332
+      GauntletAttack_Common_Fire_Drill_3: 205088786
+      GauntletAttack_Common_Fire_Drill_4: 133267207
+      GauntletAttack_Common_Fire_Drill_5: 4257720
+      GauntletAttack_Common_Fire_Drill_6: 174301408
+      GauntletAttack_Common_Fire_HitJab_0: 169115346
+      GauntletAttack_Common_Fire_HitJab_1: 231510216
+      GauntletAttack_Common_Fire_HitJab_2: 262102198
+      GauntletAttack_Common_Fire_HitJab_3: 126178958
+      GauntletAttack_Common_Fire_HitJab_4: 3529983
+      GauntletAttack_Common_Fire_HitJab_5: 1416530
+      GauntletAttack_Common_Fire_HitJab_6: 53658271
+      GauntletAttack_Common_Fire_HitJab_7: 1729317
+      GauntletAttack_Common_Fire_HitJab_8: 107113688
+      GauntletAttack_Common_Fire_HitJab_9: 110001314
+      GauntletAttack_Common_Fire_HitSmall_0: 68019723
+      GauntletAttack_Common_Fire_HitSmall_1: 82150593
+      GauntletAttack_Common_Fire_HitSmall_2: 213000734
+      GauntletAttack_Common_Fire_HitSmall_3: 15595899
+      GauntletAttack_Common_Fire_HitBig_0: 242142425
+      GauntletAttack_Common_Fire_HitBig_1: 199699754
+      GauntletAttack_Common_Fire_HitBig_2: 161869648
+      GauntletAttack_Common_Fire_HitBig_3: 79076107
+      GauntletAttack_Common_Fire_HitBig_4: 264791584
+      GauntletAttack_Common_Fire_HitBig_5: 101548609
+      GauntletAttack_Common_Fire_HitBig_6: 146345931
+      GauntletAttack_Common_Fire_HitBig_7: 168358642
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

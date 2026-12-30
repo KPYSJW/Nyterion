@@ -1,0 +1,510 @@
+fileFormatVersion: 2
+guid: 21ef47ab7a744316992691d58ad026d3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 338
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a2719a847f4efb10800000000000000
+      internalID: 190303935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 338
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6221f80d28103390800000000000000
+      internalID: 242196958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 296
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adeeb5b0ec0147f60800000000000000
+      internalID: 90291965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 296
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ed0c11034fd58d30800000000000000
+      internalID: 166282407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 254
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aad3444f701f1b60800000000000000
+      internalID: 246124946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 254
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 957ced832d940f860800000000000000
+      internalID: 155303846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 212
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eb8fe7dd490d00b0800000000000000
+      internalID: 201367294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 212
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa5a9aabbdb6fcd0800000000000000
+      internalID: 121148120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 170
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2470f8bdfae82cec0800000000000000
+      internalID: 234386593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 170
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b720230db2222270800000000000000
+      internalID: 141408319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 128
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038659ef13403b820800000000000000
+      internalID: 251182101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 128
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f02770f4f9c280a50800000000000000
+      internalID: 26038044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 86
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed5c5a2fa1aca1f50800000000000000
+      internalID: 215185416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 86
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6bd281639a1125a0800000000000000
+      internalID: 98107383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 44
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881a92499a4ed0190800000000000000
+      internalID: 112524374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 44
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319e59901b1c27820800000000000000
+      internalID: 223917284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8790afa1f6ff4f130800000000000000
+      internalID: 249384667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Rare_Start_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd90ff773df623b0800000000000000
+      internalID: 28795340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeam_Rare_0: 190303935
+      GauntletBeam_Rare_Start_0: 242196958
+      GauntletBeam_Rare_1: 90291965
+      GauntletBeam_Rare_Start_1: 166282407
+      GauntletBeam_Rare_2: 246124946
+      GauntletBeam_Rare_Start_2: 155303846
+      GauntletBeam_Rare_3: 201367294
+      GauntletBeam_Rare_Start_3: 121148120
+      GauntletBeam_Rare_4: 234386593
+      GauntletBeam_Rare_Start_4: 141408319
+      GauntletBeam_Rare_5: 251182101
+      GauntletBeam_Rare_Start_5: 26038044
+      GauntletBeam_Rare_6: 215185416
+      GauntletBeam_Rare_Start_6: 98107383
+      GauntletBeam_Rare_7: 112524374
+      GauntletBeam_Rare_Start_7: 223917284
+      GauntletBeam_Rare_8: 249384667
+      GauntletBeam_Rare_Start_8: 28795340
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 3087515a78616897c370a75cebd237dc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_0
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 62
+        width: 40
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf0a12e25d75de50800000000000000
+      internalID: 7329837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 61
+        width: 96
+        height: 29
+      alignment: 9
+      pivot: {x: 0.791667, y: 0.482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdbf8f70f7cf12820800000000000000
+      internalID: 76040481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 24
+        width: 104
+        height: 28
+      alignment: 9
+      pivot: {x: 0.807692, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b7c048cae82cb610800000000000000
+      internalID: 166063187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 59
+        width: 94
+        height: 31
+      alignment: 9
+      pivot: {x: 0.787234, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdf8566332f87710800000000000000
+      internalID: 80699090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 54
+        width: 118
+        height: 36
+      alignment: 9
+      pivot: {x: 0.830508, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 316b9fb440eed4990800000000000000
+      internalID: 140261572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_One_0
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 29
+        width: 49
+        height: 23
+      alignment: 9
+      pivot: {x: 0.693878, y: 0.652174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ee3660deb9c31e30800000000000000
+      internalID: 3992283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_One_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 33
+        width: 54
+        height: 19
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 593a7c17a59b8d440800000000000000
+      internalID: 233840779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_One_2
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 30
+        width: 57
+        height: 22
+      alignment: 9
+      pivot: {x: 0.649123, y: 0.636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9794cc049e09690800000000000000
+      internalID: 19586790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_One_3
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 32
+        width: 40
+        height: 20
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.700000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bceafad359ec3e240800000000000000
+      internalID: 166639385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_One_4
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 16
+        width: 25
+        height: 6
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bad2ee1111be58f0800000000000000
+      internalID: 5200250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_0
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 24
+        width: 58
+        height: 28
+      alignment: 9
+      pivot: {x: 0.741379, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b30c164f13f2e7a10800000000000000
+      internalID: 103076159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_1
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 60
+        width: 67
+        height: 30
+      alignment: 9
+      pivot: {x: 0.671642, y: 0.566667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aa842f089f99b4b0800000000000000
+      internalID: 38023338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_2
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 60
+        width: 71
+        height: 30
+      alignment: 9
+      pivot: {x: 0.633803, y: 0.566667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faba02a5ff1e75cf0800000000000000
+      internalID: 103686133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_3
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 29
+        width: 66
+        height: 23
+      alignment: 9
+      pivot: {x: 0.606061, y: 0.608696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba0e2dfe51b783f90800000000000000
+      internalID: 141282666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_4
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 35
+        width: 62
+        height: 17
+      alignment: 9
+      pivot: {x: 0.564516, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8233acbd59f4287f0800000000000000
+      internalID: 7834142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Curse_Two_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 17
+        height: 17
+      alignment: 9
+      pivot: {x: 1.294118, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f964b26f37b0a91c0800000000000000
+      internalID: 163967421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Common_Curse_0: 7329837
+      GauntletBeamHead_Common_Curse_1: 76040481
+      GauntletBeamHead_Common_Curse_2: 166063187
+      GauntletBeamHead_Common_Curse_3: 80699090
+      GauntletBeamHead_Common_Curse_4: 140261572
+      GauntletBeamHead_Common_Curse_One_0: 3992283
+      GauntletBeamHead_Common_Curse_One_1: 233840779
+      GauntletBeamHead_Common_Curse_One_2: 19586790
+      GauntletBeamHead_Common_Curse_One_3: 166639385
+      GauntletBeamHead_Common_Curse_One_4: 5200250
+      GauntletBeamHead_Common_Curse_Two_0: 103076159
+      GauntletBeamHead_Common_Curse_Two_1: 38023338
+      GauntletBeamHead_Common_Curse_Two_2: 103686133
+      GauntletBeamHead_Common_Curse_Two_3: 141282666
+      GauntletBeamHead_Common_Curse_Two_4: 7834142
+      GauntletBeamHead_Common_Curse_Two_5: 163967421
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

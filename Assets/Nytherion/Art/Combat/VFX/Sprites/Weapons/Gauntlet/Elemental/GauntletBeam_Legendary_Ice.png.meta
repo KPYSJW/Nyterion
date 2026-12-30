@@ -1,0 +1,510 @@
+fileFormatVersion: 2
+guid: 4530555847739b3db525e236afd83ed1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 562
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed3b3bd3a9d4fa50800000000000000
+      internalID: 247448892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 562
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca25f38429e54a460800000000000000
+      internalID: 22970491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 492
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06b02c8727ea3e580800000000000000
+      internalID: 48066145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 492
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3022e768d80056aa0800000000000000
+      internalID: 169991349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 422
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d1e43d6bf709c40800000000000000
+      internalID: 218644349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 422
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 760c4e3bd07c93070800000000000000
+      internalID: 37730243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 352
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 780c8cdd7ea0c6e30800000000000000
+      internalID: 247756350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 352
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b59bd33cb99c6dc0800000000000000
+      internalID: 81385835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f98810ba330d70c30800000000000000
+      internalID: 14833046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 282
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6389f82490be765c0800000000000000
+      internalID: 63832312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 212
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff95c123d9df217a0800000000000000
+      internalID: 109076540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 212
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ed8627285e1ecb30800000000000000
+      internalID: 121770136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 142
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62ae0682421088c30800000000000000
+      internalID: 246045428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 142
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dbbd756f01df59a0800000000000000
+      internalID: 169999795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 72
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f46c8595ca468b360800000000000000
+      internalID: 20901610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 72
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8142ab70dd9b533b0800000000000000
+      internalID: 235374242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 64
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3ec4eb296c547b90800000000000000
+      internalID: 197026820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeam_Legendary_Ice_Start_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2
+        width: 48
+        height: 68
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ee5b626bb12df8b0800000000000000
+      internalID: 201036852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeam_Legendary_Ice_0: 247448892
+      GauntletBeam_Legendary_Ice_Start_0: 22970491
+      GauntletBeam_Legendary_Ice_1: 48066145
+      GauntletBeam_Legendary_Ice_Start_1: 169991349
+      GauntletBeam_Legendary_Ice_2: 218644349
+      GauntletBeam_Legendary_Ice_Start_2: 37730243
+      GauntletBeam_Legendary_Ice_3: 247756350
+      GauntletBeam_Legendary_Ice_Start_3: 81385835
+      GauntletBeam_Legendary_Ice_4: 14833046
+      GauntletBeam_Legendary_Ice_Start_4: 63832312
+      GauntletBeam_Legendary_Ice_5: 109076540
+      GauntletBeam_Legendary_Ice_Start_5: 121770136
+      GauntletBeam_Legendary_Ice_6: 246045428
+      GauntletBeam_Legendary_Ice_Start_6: 169999795
+      GauntletBeam_Legendary_Ice_7: 20901610
+      GauntletBeam_Legendary_Ice_Start_7: 235374242
+      GauntletBeam_Legendary_Ice_8: 197026820
+      GauntletBeam_Legendary_Ice_Start_8: 201036852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

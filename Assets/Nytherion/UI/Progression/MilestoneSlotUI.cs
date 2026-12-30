@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -11,57 +12,64 @@ using UnityEngine.Localization.Settings;
 
 namespace Nytherion.UI.Progression
 {
+    /// <summary>진열장 업적창의 개별 업적 칸(210x270)을 표시한다.</summary>
     public class MilestoneSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        private const int BarPixelSteps = 60;
-        private static readonly Color32 SilhouetteColor = new Color32(63, 120, 144, 255); // #3f7890
-        private static readonly Color32 TitleColor = new Color32(255, 255, 255, 255);     // #ffffff
-        private static readonly Color32 ConditionColor = new Color32(220, 238, 240, 255); // #dceef0
+        public const int StandBarPixelSteps = 17;
+        public const float IconBaseX = 57f;
+        public const float IconBaseTopY = -60f;
+        public const float IconPadScale = 3f;
+
+        private static readonly Color32 SilhouetteColor = new Color32(74, 56, 44, 255);      // #4a382c
+        private static readonly Color32 TitleDoneColor = new Color32(42, 20, 8, 255);        // #2a1408
+        private static readonly Color32 TitleInProgressColor = new Color32(224, 208, 184, 255); // #e0d0b8
 
         [Header("UI Components")]
-        [SerializeField] private Image rowBackgroundImage;
-        [SerializeField] private Image slotFrameImage;
+        [SerializeField] private Image lightImage;
+        [SerializeField] private Image standImage;
+        [SerializeField] private GameObject standBarRoot;
+        [SerializeField] private Image standBarFillImage;
+        [SerializeField] private RectTransform outlineRoot;
+        [SerializeField] private Image[] outlineImages;
         [SerializeField] private Image iconImage;
+        [SerializeField] private Image plateImage;
         [SerializeField] private TextMeshProUGUI titleText;
-        [SerializeField] private TextMeshProUGUI conditionText;
-        [SerializeField] private GameObject progressBarRoot;
-        [SerializeField] private Image progressBarFillImage;
-        [SerializeField] private Slider progressSlider;
 
         [Header("Visual Assets")]
-        [SerializeField] private Sprite rowInProgressSprite;
-        [SerializeField] private Sprite rowDoneSprite;
-        [SerializeField] private Sprite slotInProgressSprite;
-        [SerializeField] private Sprite slotDoneSprite;
+        [SerializeField] private Sprite standInProgressSprite;
+        [SerializeField] private Sprite standDoneSprite;
+        [SerializeField] private Sprite plateInProgressSprite;
+        [SerializeField] private Sprite plateDoneSprite;
         [SerializeField] private Material silhouetteMaterial;
-
-        [Header("Text Layout")]
-        [SerializeField] private float titleProgressY = -15f;
-        [SerializeField] private float titleDoneY = -27f;
-        [SerializeField] private float conditionProgressY = -57f;
-        [SerializeField] private float conditionDoneY = -75f;
 
         [Header("Data")]
         [SerializeField] private MilestoneData milestoneData;
 
         private bool isCompleted;
         private int currentValue;
-        private bool isPointerOver;
+        private int targetValue = 1;
+        private bool isSelected;
         private IProgressionManager progressionManager;
-        private MilestoneTooltip tooltip;
         private bool isLocalizationSubscribed;
 
-        public void BindTooltip(MilestoneTooltip milestoneTooltip)
-        {
-            tooltip = milestoneTooltip;
-        }
-
         public MilestoneData MilestoneData => milestoneData;
+        public Image LightImage => lightImage;
+        public Image StandImage => standImage;
+        public GameObject StandBarRoot => standBarRoot;
+        public Image StandBarFillImage => standBarFillImage;
+        public RectTransform OutlineRoot => outlineRoot;
+        public Image[] OutlineImages => outlineImages;
+        public Image IconImage => iconImage;
+        public Image PlateImage => plateImage;
         public TextMeshProUGUI TitleText => titleText;
-        public TextMeshProUGUI ConditionText => conditionText;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        public event System.Action<MilestoneSlotUI, bool> HoverChanged;
-#endif
+        public Material SilhouetteMaterial => silhouetteMaterial;
+        public bool IsSelected => isSelected;
+        public bool IsCompleted => isCompleted;
+        public int CurrentValue => currentValue;
+        public int TargetValue => targetValue;
+
+        public event Action<MilestoneSlotUI> PointerEntered;
+        public event Action<MilestoneSlotUI> StateChanged;
 
         private void OnEnable()
         {
@@ -76,21 +84,12 @@ namespace Nytherion.UI.Progression
 
         private void OnDisable()
         {
-            bool wasPointerOver = isPointerOver;
-            isPointerOver = false;
             LocalizationText.LanguageChanged -= OnTemporaryLanguageChanged;
 
             if (isLocalizationSubscribed)
             {
                 LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
                 isLocalizationSubscribed = false;
-            }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            HoverChanged?.Invoke(this, false);
-#endif
-            if (wasPointerOver && tooltip != null)
-            {
-                tooltip.Hide(this);
             }
         }
 
@@ -140,6 +139,7 @@ namespace Nytherion.UI.Progression
             milestoneData = data;
             if (milestoneData == null)
             {
+                SetSelected(false);
                 gameObject.SetActive(false);
                 return;
             }
@@ -149,40 +149,67 @@ namespace Nytherion.UI.Progression
             UpdateProgressUI(progressionManager ?? manager);
         }
 
+        public void SetSelected(bool selected)
+        {
+            isSelected = selected;
+            UpdateOutlineVisibility();
+        }
+
         private void SetupUI()
         {
-            if (milestoneData == null)
-            {
-                return;
-            }
+            if (milestoneData == null) return;
 
             RefreshTexts();
 
+            Sprite displayIcon = milestoneData.DisplayIcon;
+            float iconY = IconBaseTopY - milestoneData.iconBottomPadding * IconPadScale;
+
             if (iconImage != null)
             {
-                Sprite displayIcon = milestoneData.DisplayIcon;
                 iconImage.sprite = displayIcon;
                 iconImage.preserveAspect = true;
+                iconImage.rectTransform.anchoredPosition = new Vector2(IconBaseX, iconY);
                 iconImage.gameObject.SetActive(displayIcon != null);
             }
 
+            if (outlineRoot != null)
+            {
+                outlineRoot.anchoredPosition = new Vector2(IconBaseX, iconY);
+            }
+
+            if (outlineImages != null)
+            {
+                for (int i = 0; i < outlineImages.Length; i++)
+                {
+                    Image img = outlineImages[i];
+                    if (img == null) continue;
+                    img.sprite = displayIcon;
+                    img.preserveAspect = true;
+                    img.material = silhouetteMaterial;
+                    img.color = Color.white;
+                    img.raycastTarget = false;
+                }
+            }
+
+            UpdateOutlineVisibility();
             RefreshProgress();
         }
 
-        private void RefreshTexts()
+        private void UpdateOutlineVisibility()
+        {
+            if (outlineRoot == null) return;
+            bool visible = isSelected && milestoneData != null && milestoneData.DisplayIcon != null;
+            outlineRoot.gameObject.SetActive(visible);
+        }
+
+        public void RefreshTexts()
         {
             if (milestoneData == null) return;
 
             if (titleText != null)
             {
                 titleText.text = milestoneData.DisplayTitle;
-                titleText.color = TitleColor;
-            }
-
-            if (conditionText != null)
-            {
-                conditionText.text = milestoneData.DisplayCondition;
-                conditionText.color = ConditionColor;
+                titleText.color = isCompleted ? TitleDoneColor : TitleInProgressColor;
             }
         }
 
@@ -205,13 +232,14 @@ namespace Nytherion.UI.Progression
             OnLocaleChanged(null);
         }
 
-        private void HandleProgressUpdated(string milestoneId, int currentProgress, int targetValue)
+        private void HandleProgressUpdated(string milestoneId, int currentProgress, int target)
         {
             if (milestoneData == null || milestoneData.milestoneID != milestoneId) return;
 
-            currentValue = Mathf.Clamp(currentProgress, 0, Mathf.Max(1, targetValue));
-            ApplyVisualState(isCompleted, currentValue, Mathf.Max(1, targetValue));
-            RefreshTooltipIfHovered();
+            targetValue = Mathf.Max(1, target);
+            currentValue = isCompleted ? targetValue : Mathf.Clamp(currentProgress, 0, targetValue);
+            ApplyVisualState(isCompleted, currentValue, targetValue);
+            StateChanged?.Invoke(this);
         }
 
         private void HandleMilestoneCompleted(string completedId)
@@ -219,9 +247,10 @@ namespace Nytherion.UI.Progression
             if (milestoneData == null || milestoneData.milestoneID != completedId) return;
 
             isCompleted = true;
-            currentValue = Mathf.Max(1, milestoneData.targetValue);
-            ApplyVisualState(true, currentValue, currentValue);
-            RefreshTooltipIfHovered();
+            targetValue = Mathf.Max(1, milestoneData.targetValue);
+            currentValue = targetValue;
+            ApplyVisualState(true, currentValue, targetValue);
+            StateChanged?.Invoke(this);
         }
 
         public void RefreshProgress()
@@ -229,7 +258,10 @@ namespace Nytherion.UI.Progression
             if (milestoneData == null) return;
             if (progressionManager == null)
             {
-                ApplyVisualState(false, 0, Mathf.Max(1, milestoneData.targetValue));
+                targetValue = Mathf.Max(1, milestoneData.targetValue);
+                isCompleted = false;
+                currentValue = 0;
+                ApplyVisualState(false, 0, targetValue);
                 return;
             }
 
@@ -240,29 +272,39 @@ namespace Nytherion.UI.Progression
         {
             if (manager == null || milestoneData == null) return;
 
-            int target = Mathf.Max(1, milestoneData.targetValue);
+            targetValue = Mathf.Max(1, milestoneData.targetValue);
             isCompleted = manager.IsMilestoneCompleted(milestoneData.milestoneID);
             int rawProgress = manager.GetCurrentProgress(milestoneData.milestoneID);
-            currentValue = (isCompleted || rawProgress < 0) ? target : Mathf.Clamp(rawProgress, 0, target);
+            currentValue = (isCompleted || rawProgress < 0) ? targetValue : Mathf.Clamp(rawProgress, 0, targetValue);
 
-            ApplyVisualState(isCompleted, currentValue, target);
-            RefreshTooltipIfHovered();
+            ApplyVisualState(isCompleted, currentValue, targetValue);
         }
 
         private void ApplyVisualState(bool completed, int current, int target)
         {
-            if (rowBackgroundImage != null)
+            if (lightImage != null)
             {
-                Sprite rowSprite = completed ? rowDoneSprite : rowInProgressSprite;
-                if (rowSprite != null) rowBackgroundImage.sprite = rowSprite;
-                rowBackgroundImage.color = Color.white;
+                lightImage.gameObject.SetActive(completed);
             }
 
-            if (slotFrameImage != null)
+            if (standImage != null)
             {
-                Sprite slotSprite = completed ? slotDoneSprite : slotInProgressSprite;
-                if (slotSprite != null) slotFrameImage.sprite = slotSprite;
-                slotFrameImage.color = Color.white;
+                Sprite standSprite = completed ? standDoneSprite : standInProgressSprite;
+                if (standSprite != null) standImage.sprite = standSprite;
+                standImage.color = Color.white;
+            }
+
+            bool showStandBar = !completed && current > 0;
+            if (standBarRoot != null)
+            {
+                standBarRoot.SetActive(showStandBar);
+            }
+
+            if (standBarFillImage != null && showStandBar)
+            {
+                float ratio = target > 0 ? Mathf.Clamp01((float)current / target) : 0f;
+                int pixelUnits = Mathf.FloorToInt(StandBarPixelSteps * ratio);
+                standBarFillImage.fillAmount = pixelUnits / (float)StandBarPixelSteps;
             }
 
             if (iconImage != null)
@@ -279,72 +321,28 @@ namespace Nytherion.UI.Progression
                 }
             }
 
+            if (plateImage != null)
+            {
+                Sprite plateSprite = completed ? plateDoneSprite : plateInProgressSprite;
+                if (plateSprite != null) plateImage.sprite = plateSprite;
+                plateImage.color = Color.white;
+            }
+
             if (titleText != null)
             {
-                RectTransform rect = titleText.rectTransform;
-                Vector2 pos = rect.anchoredPosition;
-                pos.y = completed ? titleDoneY : titleProgressY;
-                rect.anchoredPosition = pos;
-            }
-
-            if (conditionText != null)
-            {
-                RectTransform rect = conditionText.rectTransform;
-                Vector2 pos = rect.anchoredPosition;
-                pos.y = completed ? conditionDoneY : conditionProgressY;
-                rect.anchoredPosition = pos;
-            }
-
-            if (progressBarRoot != null)
-            {
-                progressBarRoot.SetActive(!completed);
-            }
-
-            if (progressBarFillImage != null && !completed)
-            {
-                float ratio = target > 0 ? Mathf.Clamp01((float)current / target) : 0f;
-                int pixelUnits = Mathf.FloorToInt(BarPixelSteps * ratio);
-                progressBarFillImage.fillAmount = pixelUnits / (float)BarPixelSteps;
-            }
-
-            if (progressSlider != null)
-            {
-                progressSlider.maxValue = target;
-                progressSlider.value = completed ? target : current;
+                titleText.color = completed ? TitleDoneColor : TitleInProgressColor;
             }
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            isPointerOver = true;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            HoverChanged?.Invoke(this, true);
-#endif
-            RefreshTooltipIfHovered();
+            if (milestoneData == null) return;
+            PointerEntered?.Invoke(this);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            isPointerOver = false;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            HoverChanged?.Invoke(this, false);
-#endif
-            if (tooltip != null)
-            {
-                tooltip.Hide(this);
-            }
-        }
-
-        private void RefreshTooltipIfHovered()
-        {
-            if (!isPointerOver || milestoneData == null || tooltip == null || progressionManager == null)
-                return;
-
-            int targetVal = Mathf.Max(1, milestoneData.targetValue);
-            bool completed = progressionManager.IsMilestoneCompleted(milestoneData.milestoneID);
-            int rawVal = progressionManager.GetCurrentProgress(milestoneData.milestoneID);
-            int currentVal = (completed || rawVal < 0) ? targetVal : Mathf.Clamp(rawVal, 0, targetVal);
-            tooltip.Show(this, milestoneData, completed, currentVal, targetVal, silhouetteMaterial);
+            // 칸에서 마우스가 벗어나도 마지막 선택을 유지한다.
         }
     }
 }

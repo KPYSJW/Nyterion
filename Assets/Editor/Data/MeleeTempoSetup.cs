@@ -40,7 +40,9 @@ namespace Nytherion.Editor
             new MeleeTargetSpec { assetName = "Hammer",      targetHitsPerSec = new[] { 1.00f, 1.075f, 1.15f, 1.225f, 1.30f } },
             new MeleeTargetSpec { assetName = "Hatchet",     targetHitsPerSec = new[] { 1.70f, 1.875f, 2.05f, 2.225f, 2.40f } },
             new MeleeTargetSpec { assetName = "Spear",       targetHitsPerSec = new[] { 1.60f, 1.70f,  1.80f, 1.90f,  2.00f } },
-            new MeleeTargetSpec { assetName = "Whip",        targetHitsPerSec = new[] { 3.49f, 3.70f,  3.91f, 4.12f,  4.33f } }
+            new MeleeTargetSpec { assetName = "Whip",        targetHitsPerSec = new[] { 3.49f, 3.70f,  3.91f, 4.12f,  4.33f } },
+            new MeleeTargetSpec { assetName = "Katana",      targetHitsPerSec = new[] { 1.83f, 1.94f,  2.05f, 2.17f,  2.29f } },
+            new MeleeTargetSpec { assetName = "Gauntlet",    targetHitsPerSec = new[] { 5.29f, 5.61f,  5.93f, 6.25f,  6.57f } }
         };
 
         static MeleeTempoSetup()

@@ -160,15 +160,11 @@ public class GameSceneUIRefs : MonoBehaviour
     public CurrencyDisplay[] CurrencyDisplays => currencyDisplays;
 
     [Header("Progression UI")]
-    public GameObject ProgressionMainPanel; 
-    public TMP_Text ProgressionTitleText;   
+    public GameObject ProgressionMainPanel;
+    public TMP_Text ProgressionTitleText;
     public TMP_Text ProgressionCountText;
     public Transform ProgressionSlotParent;
-    public Button ProgressionPreviousPageButton;
-    public Button ProgressionNextPageButton;
-    public GameObject ProgressionPageLabelRoot;
-    public TMP_Text ProgressionPageLabelText;
-    public MilestoneTooltip MilestoneTooltip;
+    public MilestoneDetailView MilestoneDetailView;
 
     [Header("Progression Toast Assets")]
     public Sprite ProgressionToastSprite;

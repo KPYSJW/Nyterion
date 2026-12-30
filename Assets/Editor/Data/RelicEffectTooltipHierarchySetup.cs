@@ -111,6 +111,11 @@ namespace Nytherion.Editor
                 scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
             RelicTooltip owner = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<RelicTooltip>(true)).Single();
+            if (owner.IsFixedWindowPanel)
+            {
+                File.WriteAllText(Output + "/set-title-icon.txt", "SKIP: 확정 유물창 디자인 사용 중");
+                return;
+            }
             var ownerSerialized = new SerializedObject(owner);
             var tooltip = (RelicEffectTooltip)ownerSerialized.FindProperty("setEffectTooltip").objectReferenceValue;
             if (tooltip == null) throw new InvalidOperationException("세트 효과 툴팁 참조가 없습니다.");
@@ -180,6 +185,11 @@ namespace Nytherion.Editor
                 scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
             RelicTooltip owner = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<RelicTooltip>(true)).Single();
+            if (owner.IsFixedWindowPanel)
+            {
+                File.WriteAllText(Output + "/hierarchy-setup.txt", "SKIP: 확정 유물창 디자인 사용 중");
+                return;
+            }
             Canvas rootCanvas = owner.GetComponentInParent<Canvas>().rootCanvas;
             var serialized = new SerializedObject(owner);
             var originalTitle = (TextMeshProUGUI)serialized.FindProperty("nameText").objectReferenceValue;

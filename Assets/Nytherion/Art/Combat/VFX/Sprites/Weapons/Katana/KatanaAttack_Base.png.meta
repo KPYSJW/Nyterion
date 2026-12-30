@@ -1,0 +1,1148 @@
+fileFormatVersion: 2
+guid: 0f02ef4b1dbaefffaa5321c9d24b973f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 81
+        width: 124
+        height: 51
+      alignment: 9
+      pivot: {x: 0.419355, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4689cada3c79228d0800000000000000
+      internalID: 21622038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 81
+        width: 116
+        height: 51
+      alignment: 9
+      pivot: {x: 0.379310, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46fe7ca90b2f1dc70800000000000000
+      internalID: 42528349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 78
+        width: 70
+        height: 54
+      alignment: 9
+      pivot: {x: -0.028571, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ff5f33c4243af8a0800000000000000
+      internalID: 755247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 31
+        width: 97
+        height: 43
+      alignment: 9
+      pivot: {x: 0.257732, y: 0.627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52637f37d9ef31d50800000000000000
+      internalID: 256199929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 6
+        width: 112
+        height: 20
+      alignment: 9
+      pivot: {x: 0.392857, y: 1.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b894f223ac866190800000000000000
+      internalID: 78483234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 19
+        width: 94
+        height: 7
+      alignment: 9
+      pivot: {x: 0.563830, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6aacf24933dd0e80800000000000000
+      internalID: 62448836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 19
+        width: 48
+        height: 7
+      alignment: 9
+      pivot: {x: 1.104167, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3355e9d9d3063e40800000000000000
+      internalID: 175302479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_0
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 197
+        width: 107
+        height: 69
+      alignment: 9
+      pivot: {x: 0.383178, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72fec1d52f6d5e600800000000000000
+      internalID: 5814106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 199
+        width: 94
+        height: 67
+      alignment: 9
+      pivot: {x: 0.297872, y: 0.492537}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831eac32b843ed840800000000000000
+      internalID: 183904728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_2
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 136
+        width: 73
+        height: 58
+      alignment: 9
+      pivot: {x: 0.095890, y: 0.413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd30c27876d180b0800000000000000
+      internalID: 239067068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_3
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 44
+        width: 103
+        height: 30
+      alignment: 9
+      pivot: {x: 0.359223, y: -0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab1530dfbb10e09c0800000000000000
+      internalID: 21139810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_4
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 49
+        width: 107
+        height: 25
+      alignment: 9
+      pivot: {x: 0.448598, y: -0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64038b102f9088990800000000000000
+      internalID: 57495673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_5
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 46
+        width: 81
+        height: 28
+      alignment: 9
+      pivot: {x: 0.641975, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3090b3b052696fd0800000000000000
+      internalID: 227938133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Return_6
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 50
+        width: 49
+        height: 24
+      alignment: 9
+      pivot: {x: 1.142857, y: -0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4399bd79534e58480800000000000000
+      internalID: 186859688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_0
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 197
+        width: 97
+        height: 69
+      alignment: 9
+      pivot: {x: 0.391753, y: 0.492754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 124bfa96d63edc960800000000000000
+      internalID: 6120149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_1
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 203
+        width: 73
+        height: 63
+      alignment: 9
+      pivot: {x: 0.191781, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1f7cb0d2210f1970800000000000000
+      internalID: 132670751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 79
+        width: 65
+        height: 53
+      alignment: 9
+      pivot: {x: 0.092308, y: 0.641509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346dfb220bda370b0800000000000000
+      internalID: 207638803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 196
+        width: 98
+        height: 70
+      alignment: 9
+      pivot: {x: 0.367347, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d1d54047e4133310800000000000000
+      internalID: 223307266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_4
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 197
+        width: 112
+        height: 69
+      alignment: 9
+      pivot: {x: 0.446429, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a146fa1a2a55126a0800000000000000
+      internalID: 44143782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_5
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 46
+        width: 93
+        height: 28
+      alignment: 9
+      pivot: {x: 0.333333, y: -0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4383c6d77bdb38850800000000000000
+      internalID: 123486300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_6
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 43
+        width: 102
+        height: 31
+      alignment: 9
+      pivot: {x: 0.450980, y: -0.161290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 380ac0ab17c0ee260800000000000000
+      internalID: 245317799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Cross_7
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 41
+        width: 76
+        height: 33
+      alignment: 9
+      pivot: {x: 0.684211, y: -0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 359621616c0497e20800000000000000
+      internalID: 216036390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 138
+        width: 142
+        height: 56
+      alignment: 9
+      pivot: {x: 0.443662, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93fe0113f5724c930800000000000000
+      internalID: 164422987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 76
+        width: 130
+        height: 56
+      alignment: 9
+      pivot: {x: 0.392308, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf39baeda2db8eea0800000000000000
+      internalID: 244076812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 135
+        width: 85
+        height: 59
+      alignment: 9
+      pivot: {x: 0.070588, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca5028759745c420800000000000000
+      internalID: 243454038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 135
+        width: 85
+        height: 59
+      alignment: 9
+      pivot: {x: 0.070588, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b928b79f38f15dd0800000000000000
+      internalID: 73691942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_4
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 85
+        width: 106
+        height: 47
+      alignment: 9
+      pivot: {x: 0.254717, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3493d60bada72670800000000000000
+      internalID: 135132715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_5
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 52
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21e2b86b19baefba0800000000000000
+      internalID: 13912045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 18
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 964c128abc7b529e0800000000000000
+      internalID: 48376683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Great_7
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 18
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5010ec21652aa8350800000000000000
+      internalID: 81815633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 28
+        width: 89
+        height: 46
+      alignment: 9
+      pivot: {x: 0.370787, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa0bd1f3cd4a6d180800000000000000
+      internalID: 48036332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 30
+        width: 58
+        height: 44
+      alignment: 9
+      pivot: {x: 0.034483, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: effa41dd3cca62960800000000000000
+      internalID: 256046433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 201
+        width: 90
+        height: 65
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.523077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddd034017718f28b0800000000000000
+      internalID: 250049757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 78
+        width: 91
+        height: 54
+      alignment: 9
+      pivot: {x: 0.406593, y: 0.425926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d310a3eb8d0e17150800000000000000
+      internalID: 165316848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 203
+        width: 95
+        height: 63
+      alignment: 9
+      pivot: {x: 0.442105, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b48a96e238fb37c0800000000000000
+      internalID: 24600637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 203
+        width: 93
+        height: 63
+      alignment: 9
+      pivot: {x: 0.430108, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f39909ada84a3fa10800000000000000
+      internalID: 93408756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 204
+        width: 106
+        height: 62
+      alignment: 9
+      pivot: {x: 0.424528, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bae36c61135422fd0800000000000000
+      internalID: 63278060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 134
+        width: 101
+        height: 60
+      alignment: 9
+      pivot: {x: 0.396040, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b0402dfacbfffc0800000000000000
+      internalID: 161687453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 136
+        width: 105
+        height: 58
+      alignment: 9
+      pivot: {x: 0.419048, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87c1306ee34e18c0800000000000000
+      internalID: 129746720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 77
+        width: 102
+        height: 55
+      alignment: 9
+      pivot: {x: 0.411765, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20f853d1016ac6de0800000000000000
+      internalID: 256147859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 135
+        width: 135
+        height: 59
+      alignment: 9
+      pivot: {x: 0.414815, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519744af2cef26810800000000000000
+      internalID: 9410496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_11
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 135
+        width: 128
+        height: 59
+      alignment: 9
+      pivot: {x: 0.382812, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e97741c03d780dc0800000000000000
+      internalID: 64211775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_12
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 135
+        width: 74
+        height: 59
+      alignment: 9
+      pivot: {x: -0.067568, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ae74a710ce55bc0800000000000000
+      internalID: 114494107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_13
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 85
+        width: 112
+        height: 47
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ee097066c4e84f60800000000000000
+      internalID: 59257051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 804a3d4dadb8cd160800000000000000
+      internalID: 77008405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_15
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 18
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be78f497ace07e3e0800000000000000
+      internalID: 207197293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Flurry_16
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 18
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6acc8e2c48c891040800000000000000
+      internalID: 215326539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaAttack_Base_Draw_0: 21622038
+      KatanaAttack_Base_Draw_1: 42528349
+      KatanaAttack_Base_Draw_2: 755247
+      KatanaAttack_Base_Draw_3: 256199929
+      KatanaAttack_Base_Draw_4: 78483234
+      KatanaAttack_Base_Draw_5: 62448836
+      KatanaAttack_Base_Draw_6: 175302479
+      KatanaAttack_Base_Return_0: 5814106
+      KatanaAttack_Base_Return_1: 183904728
+      KatanaAttack_Base_Return_2: 239067068
+      KatanaAttack_Base_Return_3: 21139810
+      KatanaAttack_Base_Return_4: 57495673
+      KatanaAttack_Base_Return_5: 227938133
+      KatanaAttack_Base_Return_6: 186859688
+      KatanaAttack_Base_Cross_0: 6120149
+      KatanaAttack_Base_Cross_1: 132670751
+      KatanaAttack_Base_Cross_2: 207638803
+      KatanaAttack_Base_Cross_3: 223307266
+      KatanaAttack_Base_Cross_4: 44143782
+      KatanaAttack_Base_Cross_5: 123486300
+      KatanaAttack_Base_Cross_6: 245317799
+      KatanaAttack_Base_Cross_7: 216036390
+      KatanaAttack_Base_Great_0: 164422987
+      KatanaAttack_Base_Great_1: 244076812
+      KatanaAttack_Base_Great_2: 243454038
+      KatanaAttack_Base_Great_3: 73691942
+      KatanaAttack_Base_Great_4: 135132715
+      KatanaAttack_Base_Great_5: 13912045
+      KatanaAttack_Base_Great_6: 48376683
+      KatanaAttack_Base_Great_7: 81815633
+      KatanaAttack_Base_Flurry_0: 48036332
+      KatanaAttack_Base_Flurry_1: 256046433
+      KatanaAttack_Base_Flurry_2: 250049757
+      KatanaAttack_Base_Flurry_3: 165316848
+      KatanaAttack_Base_Flurry_4: 24600637
+      KatanaAttack_Base_Flurry_5: 93408756
+      KatanaAttack_Base_Flurry_6: 63278060
+      KatanaAttack_Base_Flurry_7: 161687453
+      KatanaAttack_Base_Flurry_8: 129746720
+      KatanaAttack_Base_Flurry_9: 256147859
+      KatanaAttack_Base_Flurry_10: 9410496
+      KatanaAttack_Base_Flurry_11: 64211775
+      KatanaAttack_Base_Flurry_12: 114494107
+      KatanaAttack_Base_Flurry_13: 59257051
+      KatanaAttack_Base_Flurry_14: 77008405
+      KatanaAttack_Base_Flurry_15: 207197293
+      KatanaAttack_Base_Flurry_16: 215326539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

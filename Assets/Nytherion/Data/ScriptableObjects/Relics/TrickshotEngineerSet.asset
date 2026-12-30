@@ -12,30 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
   m_Name: TrickshotEngineerSet
   m_EditorClassIdentifier: 
-  setName_KR: "난반사"
-  setName_EN: "Ricochet"
+  setName_KR: "\uB09C\uBC18\uC0AC"
+  setName_EN: Ricochet
   statusIcon: {fileID: 21300000, guid: 13de074211234cd9bd28cffabdc548a6, type: 3}
+  windowEmblem: {fileID: 21300000, guid: 511de2ddd7ed86d42b9c368d1f0bea6e, type: 3}
+  filterBase: {fileID: 21300000, guid: 82bcede72bacd1343b068c7407693ebf, type: 3}
   badgeBackgroundColor: {r: 0.12, g: 0.38, b: 0.42, a: 0.96}
   badgeTextColor: {r: 0.86, g: 1, b: 0.96, a: 1}
-  description_KR: "도탄 피해 감소를 완화하고 도탄 투사체를 강화합니다."
-  description_EN: "Reduce ricochet damage loss and enhance bouncing projectiles."
+  description_KR: "\uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C\uB97C \uC644\uD654\uD558\uACE0
+    \uB3C4\uD0C4 \uD22C\uC0AC\uCCB4\uB97C \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Reduce ricochet damage loss and enhance bouncing projectiles.
   synergySeriesId: TrickshotEngineerSeries
   bonusModules:
-  - condition: {rid: 3001}
+  - description_KR: "\uCCAB \uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C 25%, \uC774\uD6C4
+      \uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C 10%"
+    description_EN: First ricochet loses 25% damage; later ricochets lose 10%
+    condition:
+      rid: 3001
     effects:
     - rid: 3002
-    description_KR: "첫 도탄 피해 감소 25%, 이후 도탄 피해 감소 10%"
-    description_EN: First ricochet loses 25% damage; later ricochets lose 10%
-  - condition: {rid: 5001}
+  - description_KR: "\uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C \uC5C6\uC74C. \uB3C4\uD0C4\uD560
+      \uB54C\uB9C8\uB2E4 \uC18D\uB3C4 10% \uC99D\uAC00"
+    description_EN: Ricochets no longer lose damage and gain 10% speed per bounce.
+    condition:
+      rid: 5001
     effects:
     - rid: 5002
-    description_KR: "도탄 피해 감소 없음. 도탄할 때마다 속도 10% 증가"
-    description_EN: Ricochets no longer lose damage and gain 10% speed per bounce.
-  - condition: {rid: 7001}
+  - description_KR: "\uB3C4\uD0C4\uD560 \uB54C\uB9C8\uB2E4 \uC18D\uB3C4\uC640 \uD53C\uD574
+      10% \uC99D\uAC00. \uCDA9\uB3CC \uC2DC \uD53C\uD574 35%\uC758 \uCD94\uAC00 \uD0C4\uD658
+      2\uBC1C \uBC1C\uC0AC(\uB3C4\uD0C4 \uBD88\uAC00)"
+    description_EN: Ricochets gain 10% speed and damage per bounce. Collisions fire
+      2 extra shots at 35% damage; extra shots cannot ricochet.
+    condition:
+      rid: 7001
     effects:
     - rid: 7002
-    description_KR: "도탄할 때마다 속도와 피해 10% 증가. 충돌 시 피해 35%의 추가 탄환 2발 발사(도탄 불가)"
-    description_EN: Ricochets gain 10% speed and damage per bounce. Collisions fire 2 extra shots at 35% damage; extra shots cannot ricochet.
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: f2d8c3a9167f4c1aade53b210e8597c4, type: 2}
   references:

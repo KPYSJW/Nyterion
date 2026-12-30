@@ -30,53 +30,84 @@ using UnityEngine.UI;
 
 namespace Nytherion.Editor
 {
-    /// <summary>업적 14종 에셋 생성·데이터베이스 교체·책 UI/토스트/키 안내 HUD 구성 및 검증을 수행한다.</summary>
+    /// <summary>업적 14종 에셋 생성·진열장 UI/알림/키 안내 HUD 구성·검증·캡처를 수행한다.</summary>
     [InitializeOnLoad]
     public static class AchievementSetup
     {
         public const string Output = "output/achievements";
-        public const string SetupMenuPath = "Tools/Nytherion/Progression/업적 14종 및 책 UI 적용";
-        public const string VerifyMenuPath = "Tools/Nytherion/Progression/업적 14종 및 책 UI 검증";
+        public const string CapturesDir = Output + "/captures";
+        public const string SetupMenuPath = "Tools/Nytherion/Progression/업적 14종 및 진열장 UI 적용";
+        public const string VerifyMenuPath = "Tools/Nytherion/Progression/업적 14종 및 진열장 UI 검증";
+        public const string CaptureMenuPath = "Tools/Nytherion/Progression/업적 진열장 1920x1080 캡처";
 
         private const string ScenePath = "Assets/Scenes/GameScene.unity";
+        private const string SourceCabinetSpritesDir = "C:/Users/kyung/Desktop/ArtDrafts/WindowSize/Final/Achievement";
+        private const string SceneBackupPath = "C:/Users/kyung/Desktop/ArtDrafts/AchievementUI/Backup_Original/Scene/GameScene.unity";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string AchievementsFolder = DataRoot + "Progression/Achievements";
         private const string MilestoneDatabasePath = DataRoot + "Progression/MilestoneDatabase.asset";
         private const string RelicsRoot = DataRoot + "Relics/";
-        private const string BookArtRoot = "Assets/Nytherion/Art/UI/Progression/Book/";
-        private const string InventoryArtRoot = "Assets/Nytherion/Art/UI/Inventory/";
+        private const string CabinetArtRoot = "Assets/Nytherion/Art/UI/Progression/Cabinet/";
         private const string KeyGuideArtRoot = "Assets/Nytherion/Art/UI/HUD/KeyGuide/";
         private const string BoldFontPath = "Assets/Nytherion/Art/UI/Fonts/Galmuri/Galmuri11-Bold SDF.asset";
         private const string RegularFontPath = "Assets/Nytherion/Art/UI/Fonts/Galmuri/Galmuri11 SDF.asset";
         private const string SilhouetteShaderPath = "Assets/Shaders/UI_Silhouette.shader";
         private const string SilhouetteMaterialPath = "Assets/Shaders/UI_Silhouette.mat";
         private const string MilestoneSlotPrefabPath = "Assets/Prefabs/UI/Progression/MilestoneSlot.prefab";
-        private const string MilestoneTooltipPrefabPath = "Assets/Prefabs/UI/Progression/MilestoneTooltip.prefab";
         private const string MilestoneControllerPrefabPath = "Assets/Prefabs/Infrastructure/Managers/MilestoneUIController.prefab";
         private const string KeyGuidePrefabPath = "Assets/Prefabs/UI/HUD/KeyGuideHUD.prefab";
         private const string PlayPendingKey = "Nytherion.Achievements.VerifyPlay";
+        public const int ProgressionSortingOrder = 400;
+        private const AdditionalCanvasShaderChannels DefaultAdditionalShaderChannels =
+            AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.Normal | AdditionalCanvasShaderChannels.Tangent;
 
-        // 책 크기 6배 (225x150 -> 1350x900, list_preview.py 4배 좌표의 1.5배)
-        private const float BookScale = 6f;
-        private const float PreviewToUnityScale = BookScale / 4f; // 1.5f
-        private const float BookFontSize = 36f;
-        private static readonly Vector2 BookSize = new Vector2(225f * BookScale, 150f * BookScale); // 1350x900
-        private static readonly Vector2 RowSize = new Vector2(88f * BookScale, 23f * BookScale);    // 528x138
-        private static readonly Vector2 SlotSize = new Vector2(20f * BookScale, 20f * BookScale);   // 120x120
-        private static readonly Vector2 IconSize = new Vector2(16f * BookScale, 16f * BookScale);   // 96x96
-        private static readonly Vector2 BarSize = new Vector2(62f * BookScale, 5f * BookScale);     // 372x30
-        private static readonly Vector2 BarFillSize = new Vector2(60f * BookScale, 3f * BookScale); // 360x18
-        private static readonly Vector2 PageArrowSize = new Vector2(18f * BookScale, 24f * BookScale); // 108x144
-        private static readonly Vector2 PageLabelSize = new Vector2(38f * BookScale, 14f * BookScale); // 228x84
-        private static readonly Vector2 PrevArrowPosition = new Vector2(-135f, -378f);
-        private static readonly Vector2 NextArrowPosition = new Vector2(1377f, -378f);
-        private static readonly Vector2 PageLabelPosition = new Vector2(561f, -834f);
+        // 진열장 6배 배치 상수 (창 크기 1590x876, 1도트=6px, 화면 1920x1080 가운데)
+        private static readonly Vector2 ReferenceScreenSize = new Vector2(1920f, 1080f);
+        private static readonly Vector2 CabinetSize = new Vector2(1590f, 876f);
+        private static readonly Vector2 SlotSize = new Vector2(210f, 270f);
+        private static readonly Vector2 LightPos = new Vector2(6f, -6f);
+        private static readonly Vector2 LightSize = new Vector2(198f, 198f);
+        private static readonly Vector2 StandPos = new Vector2(30f, -150f);
+        private static readonly Vector2 StandSize = new Vector2(150f, 54f);
+        private static readonly Vector2 StandBarPos = new Vector2(48f, -174f);
+        private static readonly Vector2 StandBarSize = new Vector2(114f, 24f);
+        private static readonly Vector2 StandBarFillPos = new Vector2(6f, -6f);
+        private static readonly Vector2 StandBarFillSize = new Vector2(102f, 12f);
+        private static readonly Vector2 IconSize = new Vector2(96f, 96f);
+        private static readonly Vector2 PlatePos = new Vector2(0f, -210f);
+        private static readonly Vector2 PlateSize = new Vector2(210f, 60f);
 
-        private static readonly Color32 TitleColor = new Color32(255, 255, 255, 255);      // #ffffff
-        private static readonly Color32 ConditionColor = new Color32(220, 238, 240, 255);  // #dceef0
-        private static readonly Color32 SilhouetteColor = new Color32(63, 120, 144, 255);  // #3f7890
+        private static readonly Color32 HeaderTitleColor = new Color32(255, 240, 208, 255);    // #fff0d0
+        private static readonly Color32 HeaderCountColor = new Color32(255, 216, 132, 255);    // #ffd884
+        private static readonly Color32 SlotSilhouetteColor = new Color32(74, 56, 44, 255);    // #4a382c
+        private static readonly Color32 SlotTitleInProgColor = new Color32(224, 208, 184, 255);// #e0d0b8
+        private static readonly Color32 DetailSilhouetteColor = new Color32(106, 84, 68, 255); // #6a5444
+        private static readonly Color32 DetailNameColor = new Color32(240, 228, 208, 255);     // #f0e4d0
+        private static readonly Color32 DetailDescColor = new Color32(192, 168, 140, 255);     // #c0a88c
+        private static readonly Color32 DetailProgressColor = new Color32(240, 228, 208, 255); // #f0e4d0
+        private static readonly Color32 DetailRewardHdrColor = new Color32(192, 168, 140, 255);// #c0a88c
+        private static readonly Color32 DetailRewardValColor = new Color32(232, 180, 104, 255);// #e8b468
 
+        private static readonly Vector2[] OutlineOffsets = BuildOutlineOffsets();
         private static double playReadyAt;
+
+        private static Vector2[] BuildOutlineOffsets()
+        {
+            var list = new List<Vector2>(12);
+            int[] steps = { -6, -3, 0, 3, 6 };
+            foreach (int u in steps)
+            {
+                foreach (int w in steps)
+                {
+                    if (Mathf.Max(Mathf.Abs(u), Mathf.Abs(w)) == 6 && Mathf.Abs(u) + Mathf.Abs(w) <= 9)
+                    {
+                        // 화면 좌표 w(아래로 +) -> Unity UI anchoredPosition y(위로 +)이므로 -w
+                        list.Add(new Vector2(u, -w));
+                    }
+                }
+            }
+            return list.ToArray();
+        }
 
         private readonly struct AchievementSpec
         {
@@ -199,26 +230,27 @@ namespace Nytherion.Editor
                 DataRoot + "Enemy/Boss_GameMaster.asset"),
         };
 
-        private static readonly string[] BookSpriteFiles =
+        private static readonly string[] CabinetSpriteFiles =
         {
-            BookArtRoot + "Progression_Book.png",
-            BookArtRoot + "Progression_Row.png",
-            BookArtRoot + "Progression_Row_Done.png",
-            BookArtRoot + "Progression_Slot.png",
-            BookArtRoot + "Progression_Slot_Done.png",
-            BookArtRoot + "Progression_Bar.png",
-            BookArtRoot + "Progression_BarFill.png",
-            BookArtRoot + "Progression_Toast.png",
-            BookArtRoot + "Progression_Toast_Done.png",
-            BookArtRoot + "Progression_PagePrev.png",
-            BookArtRoot + "Progression_PagePrev_Hover.png",
-            BookArtRoot + "Progression_PageNext.png",
-            BookArtRoot + "Progression_PageNext_Hover.png",
-            BookArtRoot + "Progression_PageLabel.png",
-            BookArtRoot + "Progression_Tooltip.png",
-            BookArtRoot + "Progression_Tooltip_Chip.png",
-            BookArtRoot + "Progression_Tooltip_Chip_Done.png",
+            CabinetArtRoot + "Cabinet_Base.png",
+            CabinetArtRoot + "Cabinet_Light.png",
+            CabinetArtRoot + "Cabinet_Stand.png",
+            CabinetArtRoot + "Cabinet_Stand_Done.png",
+            CabinetArtRoot + "Cabinet_StandBar.png",
+            CabinetArtRoot + "Cabinet_StandBarFill.png",
+            CabinetArtRoot + "Cabinet_Plate.png",
+            CabinetArtRoot + "Cabinet_Plate_Done.png",
+            CabinetArtRoot + "Cabinet_DetailIcon.png",
+            CabinetArtRoot + "Cabinet_DetailBar.png",
+            CabinetArtRoot + "Cabinet_DetailBarFill.png",
+            CabinetArtRoot + "Toast.png",
+            CabinetArtRoot + "Toast_Done.png",
+            CabinetArtRoot + "Toast_Slot.png",
+            CabinetArtRoot + "Toast_Slot_Done.png",
+            CabinetArtRoot + "Toast_Bar.png",
+            CabinetArtRoot + "Toast_BarFill.png",
             KeyGuideArtRoot + "KeyGuide_Progression.png",
+            KeyGuideArtRoot + "KeyGuide_Relic.png",
         };
 
         static AchievementSetup()
@@ -253,6 +285,19 @@ namespace Nytherion.Editor
 
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
 
+            if (File.Exists(Output + "/apply-sorting.request"))
+            {
+                File.Delete(Output + "/apply-sorting.request");
+                try { ApplyProgressionSortingOnly(); }
+                catch (Exception ex)
+                {
+                    Directory.CreateDirectory(Output);
+                    File.WriteAllText(Output + "/apply-sorting.txt", "FAIL " + ex, Encoding.UTF8);
+                    Debug.LogException(ex);
+                }
+                return;
+            }
+
             if (File.Exists(Output + "/setup.request"))
             {
                 File.Delete(Output + "/setup.request");
@@ -263,33 +308,6 @@ namespace Nytherion.Editor
                     File.WriteAllText(Output + "/setup.txt", "FAIL " + ex, Encoding.UTF8);
                     Debug.LogException(ex);
                 }
-                return;
-            }
-
-            if (File.Exists(Output + "/cleanup-scene.request"))
-            {
-                File.Delete(Output + "/cleanup-scene.request");
-                try { CleanupLeftoverToastAndInspectScene(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/cleanup-scene.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/import-toast.request"))
-            {
-                File.Delete(Output + "/import-toast.request");
-                try
-                {
-                    ConfigureAndLoadSprite(BookArtRoot + "Progression_Toast.png", out _, out _);
-                    ConfigureAndLoadSprite(BookArtRoot + "Progression_Toast_Done.png", out _, out _);
-                    UpdateLocalizationTables();
-                    AssetDatabase.SaveAssets();
-                }
-                catch (Exception ex) { Debug.LogException(ex); }
                 return;
             }
 
@@ -306,31 +324,17 @@ namespace Nytherion.Editor
                 return;
             }
 
-            if (File.Exists(Output + "/update-loc.request"))
+            if (File.Exists(Output + "/capture.request"))
             {
-                File.Delete(Output + "/update-loc.request");
-                try
-                {
-                    UpdateLocalizationTables();
-                    AssetDatabase.SaveAssets();
-                }
-                catch (Exception ex) { Debug.LogException(ex); }
-                return;
-            }
-
-            if (File.Exists(Output + "/verify-play.request"))
-            {
-                File.Delete(Output + "/verify-play.request");
-                Scene scene = SceneManager.GetSceneByPath(ScenePath);
-                if (!scene.IsValid() || !scene.isLoaded || scene.isDirty)
+                File.Delete(Output + "/capture.request");
+                try { CaptureAll(); }
+                catch (Exception ex)
                 {
                     Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/play-verification.txt",
-                        "SKIP GameScene이 열려 있지 않거나 저장되지 않은 변경이 있어 플레이 모드 진입 검증을 생략함", Encoding.UTF8);
-                    return;
+                    File.WriteAllText(Output + "/capture.txt", "FAIL " + ex, Encoding.UTF8);
+                    Debug.LogException(ex);
                 }
-                SessionState.SetBool(PlayPendingKey, true);
-                EditorApplication.isPlaying = true;
+                return;
             }
         }
 
@@ -377,124 +381,100 @@ namespace Nytherion.Editor
                 return;
             }
 
-            // 1. 스프라이트 임포트 설정
+            // 1. 스프라이트 임포트 설정 (진열장 11종은 확인·갱신, 토스트·키 안내는 기존 그대로 로드)
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var sprites = new Dictionary<string, Sprite>();
             report.AppendLine("[임포트 설정]");
-            foreach (string path in BookSpriteFiles)
+            foreach (string path in CabinetSpriteFiles)
             {
                 if (!File.Exists(path))
-                    throw new FileNotFoundException("업적 UI PNG 파일이 없습니다.", path);
+                    throw new FileNotFoundException("업적 진열장/키 안내 PNG 파일이 없습니다.", path);
 
-                Sprite sprite = ConfigureAndLoadSprite(path, out string summary, out bool ok);
+                string fn = Path.GetFileName(path);
+                bool isCabinetPart = fn.StartsWith("Cabinet_", StringComparison.OrdinalIgnoreCase);
+                Sprite sprite;
+                if (isCabinetPart)
+                {
+                    sprite = ConfigureAndLoadSprite(path, out string summary, out bool ok);
+                    if (!ok || sprite == null) passed = false;
+                    report.AppendLine($"  - {fn}: {summary}");
+                }
+                else
+                {
+                    sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                    if (sprite == null) passed = false;
+                    report.AppendLine($"  - {fn}: 기존 유지 로드");
+                }
                 sprites[path] = sprite;
-                if (!ok || sprite == null) passed = false;
-                report.AppendLine($"  - {Path.GetFileName(path)}: {summary}");
             }
 
-            // 2. 실루엣 재질 생성/갱신
-            Material silhouetteMaterial = EnsureSilhouetteMaterial();
+            // 2. 실루엣 재질·폰트 로드 (기존 에셋 유지)
+            Material silhouetteMaterial = AssetDatabase.LoadAssetAtPath<Material>(SilhouetteMaterialPath) ?? EnsureSilhouetteMaterial();
             if (silhouetteMaterial == null) passed = false;
 
-            // 3. 업적 14종 에셋 생성/갱신 및 MilestoneDatabase 교체
-            EnsureFolder(DataRoot + "Progression", "Achievements");
-            var createdMilestones = new List<MilestoneData>(Specs.Length);
-            report.AppendLine("[업적 14종 에셋]");
-            foreach (AchievementSpec spec in Specs)
-            {
-                RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(RelicsRoot + spec.RelicRelativePath + ".asset");
-                if (relic == null) throw new InvalidOperationException("유물 에셋을 찾지 못함: " + spec.RelicRelativePath);
-
-                EnemyData targetEnemy = !string.IsNullOrEmpty(spec.TargetEnemyPath)
-                    ? AssetDatabase.LoadAssetAtPath<EnemyData>(spec.TargetEnemyPath)
-                    : null;
-                if (!string.IsNullOrEmpty(spec.TargetEnemyPath) && targetEnemy == null)
-                    throw new InvalidOperationException("대상 보스 EnemyData를 찾지 못함: " + spec.TargetEnemyPath);
-
-                string assetPath = $"{AchievementsFolder}/{spec.Id}.asset";
-                MilestoneData milestone = AssetDatabase.LoadAssetAtPath<MilestoneData>(assetPath);
-                if (milestone == null)
-                {
-                    milestone = ScriptableObject.CreateInstance<MilestoneData>();
-                    AssetDatabase.CreateAsset(milestone, assetPath);
-                }
-
-                milestone.milestoneID = spec.Id;
-                milestone.title = spec.TitleKr;
-                milestone.conditionText = spec.ConditionKr;
-                milestone.description = spec.DescriptionKr;
-                milestone.icon = relic.Image;
-                milestone.progressionType = spec.Type;
-                milestone.targetValue = spec.Target;
-                milestone.targetEnemy = targetEnemy;
-                milestone.requiredMilestones = Array.Empty<MilestoneData>();
-                milestone.rewards = new List<RewardData>
-                {
-                    new RewardData
-                    {
-                        rewardType = RewardType.RelicUnlock,
-                        relicData = relic,
-                        amount = 1
-                    }
-                };
-                EditorUtility.SetDirty(milestone);
-                createdMilestones.Add(milestone);
-                report.AppendLine($"  - {spec.Id} ({spec.TitleKr}) -> {relic.relicName}, target={spec.Target}, enemy={(targetEnemy != null ? targetEnemy.name : "-")}");
-            }
-
-            MilestoneDatabaseSO database = AssetDatabase.LoadAssetAtPath<MilestoneDatabaseSO>(MilestoneDatabasePath);
-            if (database == null) throw new InvalidOperationException("MilestoneDatabase.asset을 찾지 못함");
-            database.allMilestones = createdMilestones;
-            EditorUtility.SetDirty(database);
-
-            // 4. SlimeSpecimen의 unlockMilestoneID("Drone") 비우기
-            RelicData slimeSpecimen = AssetDatabase.LoadAssetAtPath<RelicData>(RelicsRoot + "SkillRelics/SlimeSpecimen.asset");
-            if (slimeSpecimen != null && !string.IsNullOrEmpty(slimeSpecimen.unlockMilestoneID))
-            {
-                slimeSpecimen.unlockMilestoneID = string.Empty;
-                EditorUtility.SetDirty(slimeSpecimen);
-            }
-
-            // 5. 로컬라이제이션 StringTable 갱신
-            UpdateLocalizationTables();
-
-            // 6. MilestoneSlot.prefab 및 MilestoneUIController.prefab 갱신
             TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
             TMP_FontAsset regularFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(RegularFontPath);
             if (boldFont == null || regularFont == null)
                 throw new InvalidOperationException("Galmuri11 TMP 폰트 에셋을 찾지 못했습니다.");
 
-            MilestoneSlotUI slotPrefab = BuildMilestoneSlotPrefab(sprites, silhouetteMaterial, boldFont, regularFont);
-            MilestoneTooltip tooltipPrefab = BuildMilestoneTooltipPrefab(
-                sprites[BookArtRoot + "Progression_Tooltip.png"],
-                sprites[BookArtRoot + "Progression_Tooltip_Chip.png"],
-                sprites[BookArtRoot + "Progression_Tooltip_Chip_Done.png"],
-                silhouetteMaterial,
-                boldFont,
-                regularFont);
-            UpdateMilestoneControllerPrefab(slotPrefab, database);
-
-            // 7. KeyGuideHUD.prefab 갱신 (4개 아이콘)
-            GameObject keyGuidePrefab = BuildKeyGuidePrefab(sprites[KeyGuideArtRoot + "KeyGuide_Progression.png"]);
-
+            // 3. MilestoneSlot.prefab만 새 크기(210x270)로 갱신 (업적 데이터·토스트·키 안내·컨트롤러 프리팹은 건드리지 않음)
+            MilestoneSlotUI slotPrefab = BuildMilestoneSlotPrefab(sprites, silhouetteMaterial, boldFont);
             AssetDatabase.SaveAssets();
 
-            // 8. 열려 있는 GameScene의 ProgressionPanel, GameSceneUIRefs, KeyGuideHUD 갱신
+            // 4. GameScene ProgressionPanel만 갱신 (플레이 모드 아님 + isDirty=false일 때만)
             string sceneStatus = UpdateGameScene(
                 sprites,
                 silhouetteMaterial,
                 boldFont,
                 regularFont,
                 slotPrefab,
-                tooltipPrefab,
-                keyGuidePrefab,
+                null,
                 out bool sceneOk);
             if (!sceneOk) passed = false;
 
             report.Insert(0, (passed ? "PASS" : "FAIL") + Environment.NewLine);
-            report.AppendLine($"[책 배율] 원본 225x150 x {BookScale} = {BookSize.x}x{BookSize.y}");
+            report.AppendLine($"[진열장 크기] 265x146 x 6 = {CabinetSize.x}x{CabinetSize.y}");
             report.AppendLine($"[씬 저장 상태] {sceneStatus}");
 
             File.WriteAllText(Output + "/setup.txt", report.ToString(), Encoding.UTF8);
+        }
+
+        private static int ComputeBottomTransparentRows(Sprite sprite)
+        {
+            if (sprite == null || sprite.texture == null) return 0;
+            string texPath = AssetDatabase.GetAssetPath(sprite.texture);
+            if (string.IsNullOrEmpty(texPath) || !File.Exists(texPath)) return 0;
+
+            byte[] bytes = File.ReadAllBytes(texPath);
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!ImageConversion.LoadImage(tex, bytes, false)) return 0;
+                Color32[] pixels = tex.GetPixels32();
+                int width = tex.width;
+                int height = tex.height;
+                int bottomRows = 0;
+                for (int y = 0; y < height; y++)
+                {
+                    bool empty = true;
+                    int rowOffset = y * width;
+                    for (int x = 0; x < width; x++)
+                    {
+                        if (pixels[rowOffset + x].a > 0)
+                        {
+                            empty = false;
+                            break;
+                        }
+                    }
+                    if (empty) bottomRows++;
+                    else break;
+                }
+                return bottomRows;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(tex);
+            }
         }
 
         private static string UpdateGameScene(
@@ -503,7 +483,6 @@ namespace Nytherion.Editor
             TMP_FontAsset boldFont,
             TMP_FontAsset regularFont,
             MilestoneSlotUI slotPrefab,
-            MilestoneTooltip tooltipPrefab,
             GameObject keyGuidePrefab,
             out bool ok)
         {
@@ -511,11 +490,29 @@ namespace Nytherion.Editor
             Scene scene = SceneManager.GetSceneByPath(ScenePath);
             if (!scene.IsValid() || !scene.isLoaded)
             {
-                ok = false;
-                return "GameScene이 열려 있지 않아 씬을 수정하지 않음";
+                // 현재 열린 씬에 저장되지 않은 변경이 있으면 열지 않는다.
+                for (int i = 0; i < SceneManager.sceneCount; i++)
+                {
+                    if (SceneManager.GetSceneAt(i).isDirty)
+                    {
+                        ok = false;
+                        return "열린 씬에 저장되지 않은 변경(isDirty=true)이 있어 GameScene을 열지 않음";
+                    }
+                }
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             }
 
-            bool wasDirty = scene.isDirty;
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                ok = false;
+                return "GameScene 로드 실패";
+            }
+
+            if (scene.isDirty)
+            {
+                ok = false;
+                return "GameScene에 저장되지 않은 변경(isDirty=true)이 있어 수정하지 않음";
+            }
 
             GameSceneUIRefs uiRefs = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<GameSceneUIRefs>(true))
@@ -527,17 +524,17 @@ namespace Nytherion.Editor
                 return "GameSceneUIRefs 또는 ProgressionMainPanel을 찾을 수 없음";
             }
 
-            // ProgressionPanel 재구성
+            // ProgressionPanel 재구성 (1920x1080 중앙 고정, LayoutGroup 없음)
             GameObject panel = uiRefs.ProgressionMainPanel;
             RectTransform panelRect = panel.GetComponent<RectTransform>();
             panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = new Vector2(0.5f, 0.5f);
             panelRect.anchoredPosition = Vector2.zero;
-            panelRect.sizeDelta = BookSize;
+            panelRect.sizeDelta = CabinetSize;
             panelRect.localScale = Vector3.one;
             panelRect.localRotation = Quaternion.identity;
 
             Image panelImage = panel.GetComponent<Image>() ?? panel.AddComponent<Image>();
-            panelImage.sprite = sprites[BookArtRoot + "Progression_Book.png"];
+            panelImage.sprite = sprites[CabinetArtRoot + "Cabinet_Base.png"];
             panelImage.color = Color.white;
             panelImage.type = Image.Type.Simple;
             panelImage.preserveAspect = false;
@@ -546,23 +543,23 @@ namespace Nytherion.Editor
             if (panel.GetComponent<CanvasGroup>() == null)
                 panel.AddComponent<CanvasGroup>();
 
-            // 기존 자식 정리 (중복 방지)
+            EnsureProgressionPanelCanvas(panel, scene);
+
+            // 기존 자식 전부 정리 (책 요소, 화살표, 쪽 번호표, 기존 MilestoneTooltip 제거)
             for (int i = panel.transform.childCount - 1; i >= 0; i--)
             {
                 UnityEngine.Object.DestroyImmediate(panel.transform.GetChild(i).gameObject);
             }
 
-            // 왼쪽 헤더 "업적": list_preview.py (242, 76) * 1.5 = (363, -114)
-            TextMeshProUGUI leftHeader = CreateCenteredTopLeftText(
-                "LeftTitleText", panel.transform, boldFont, BookFontSize, TitleColor,
-                new Vector2(242f * PreviewToUnityScale, -76f * PreviewToUnityScale),
-                new Vector2(525f, 60f), "업적");
+            // 제목 글자 가운데 (708, 57.6) Bold36 #fff0d0
+            TextMeshProUGUI titleText = CreateCenteredTopLeftText(
+                "TitleText", panel.transform, boldFont, 36f, HeaderTitleColor,
+                new Vector2(708f, -57.6f), new Vector2(220f, 60f), "업적");
 
-            // 오른쪽 헤더 "달성 0 / 14": list_preview.py (658, 76) * 1.5 = (987, -114)
-            TextMeshProUGUI rightHeader = CreateCenteredTopLeftText(
-                "RightCountText", panel.transform, boldFont, BookFontSize, TitleColor,
-                new Vector2(658f * PreviewToUnityScale, -76f * PreviewToUnityScale),
-                new Vector2(525f, 60f), "달성 0 / 14");
+            // 달성 수 "0 / 14" 가운데 (912, 57.6) Bold36 #ffd884
+            TextMeshProUGUI countText = CreateCenteredTopLeftText(
+                "CountText", panel.transform, boldFont, 36f, HeaderCountColor,
+                new Vector2(912f, -57.6f), new Vector2(220f, 60f), "0 / 14");
 
             // 슬롯 컨테이너
             GameObject slotsRoot = new GameObject("AchievementSlots", typeof(RectTransform));
@@ -575,80 +572,36 @@ namespace Nytherion.Editor
             slotsRect.offsetMax = Vector2.zero;
             slotsRect.localScale = Vector3.one;
 
-            // 8개 슬롯 배치 (왼쪽 4칸, 오른쪽 4칸)
+            // 14개 슬롯 배치: X=(10+(i%7)*35)*6, Y=(19+(i/7)*47)*6, 크기 210x270
             for (int i = 0; i < MilestoneUIController.ItemsPerPage; i++)
             {
                 GameObject slotInstance = (GameObject)PrefabUtility.InstantiatePrefab(slotPrefab.gameObject, slotsRoot.transform);
                 slotInstance.name = $"AchievementSlot_{i + 1}";
                 RectTransform slotRect = slotInstance.GetComponent<RectTransform>();
                 slotRect.anchorMin = slotRect.anchorMax = slotRect.pivot = new Vector2(0f, 1f);
-                float previewX = (i < 4 ? 16f : 120f) * 4f + 2f;
-                float previewY = (30f + (i % 4) * 24f) * 4f;
-                slotRect.anchoredPosition = new Vector2(previewX * PreviewToUnityScale, -previewY * PreviewToUnityScale);
-                slotRect.sizeDelta = RowSize;
+                float slotX = (10 + (i % 7) * 35) * 6f;
+                float slotY = (19 + (i / 7) * 47) * 6f;
+                slotRect.anchoredPosition = new Vector2(slotX, -slotY);
+                slotRect.sizeDelta = SlotSize;
                 slotRect.localScale = Vector3.one;
                 slotRect.localRotation = Quaternion.identity;
             }
 
-            // 페이지 넘김 버튼 (SpriteSwap, Navigation None) 및 번호표
-            Button prevButton = CreatePageArrowButton(
-                "PreviousPageButton",
-                panel.transform,
-                sprites[BookArtRoot + "Progression_PagePrev.png"],
-                sprites[BookArtRoot + "Progression_PagePrev_Hover.png"],
-                PrevArrowPosition);
-            Button nextButton = CreatePageArrowButton(
-                "NextPageButton",
-                panel.transform,
-                sprites[BookArtRoot + "Progression_PageNext.png"],
-                sprites[BookArtRoot + "Progression_PageNext_Hover.png"],
-                NextArrowPosition);
-
-            Image pageLabelBg = CreateTopLeftImage(
-                "PageLabel",
-                panel.transform,
-                PageLabelPosition,
-                PageLabelSize,
-                sprites[BookArtRoot + "Progression_PageLabel.png"],
-                false);
-            var pageLabelTextGo = new GameObject("PageLabelText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-            pageLabelTextGo.layer = 5;
-            RectTransform pageLabelTextRect = pageLabelTextGo.GetComponent<RectTransform>();
-            pageLabelTextRect.SetParent(pageLabelBg.transform, false);
-            pageLabelTextRect.anchorMin = Vector2.zero;
-            pageLabelTextRect.anchorMax = Vector2.one;
-            pageLabelTextRect.offsetMin = Vector2.zero;
-            pageLabelTextRect.offsetMax = Vector2.zero;
-            TextMeshProUGUI pageLabelText = pageLabelTextGo.GetComponent<TextMeshProUGUI>();
-            pageLabelText.font = boldFont;
-            pageLabelText.fontSize = BookFontSize;
-            pageLabelText.color = TitleColor;
-            pageLabelText.alignment = TextAlignmentOptions.Center;
-            pageLabelText.enableWordWrapping = false;
-            pageLabelText.raycastTarget = false;
-            pageLabelText.text = "1 / 2";
-
-            // 업적 전용 툴팁 (책·화살표·번호표보다 앞에 그려지도록 마지막 자식으로 배치)
-            GameObject tooltipInstanceGo = (GameObject)PrefabUtility.InstantiatePrefab(tooltipPrefab.gameObject, panel.transform);
-            tooltipInstanceGo.name = "MilestoneTooltip";
-            tooltipInstanceGo.transform.SetAsLastSibling();
-            MilestoneTooltip tooltipInstance = tooltipInstanceGo.GetComponent<MilestoneTooltip>();
+            // 하단 설명칸 (MilestoneDetailView)
+            MilestoneDetailView detailView = BuildDetailViewInPanel(
+                panel.transform, sprites, silhouetteMaterial, boldFont, regularFont);
 
             // GameSceneUIRefs 직렬화 참조 연결
-            uiRefs.ProgressionTitleText = leftHeader;
-            uiRefs.ProgressionCountText = rightHeader;
+            uiRefs.ProgressionTitleText = titleText;
+            uiRefs.ProgressionCountText = countText;
             uiRefs.ProgressionSlotParent = slotsRoot.transform;
-            uiRefs.ProgressionPreviousPageButton = prevButton;
-            uiRefs.ProgressionNextPageButton = nextButton;
-            uiRefs.ProgressionPageLabelRoot = pageLabelBg.gameObject;
-            uiRefs.ProgressionPageLabelText = pageLabelText;
-            uiRefs.MilestoneTooltip = tooltipInstance;
-            uiRefs.ProgressionToastSprite = sprites[BookArtRoot + "Progression_Toast.png"];
-            uiRefs.ProgressionToastDoneSprite = sprites[BookArtRoot + "Progression_Toast_Done.png"];
-            uiRefs.ProgressionSlotSprite = sprites[BookArtRoot + "Progression_Slot.png"];
-            uiRefs.ProgressionSlotDoneSprite = sprites[BookArtRoot + "Progression_Slot_Done.png"];
-            uiRefs.ProgressionBarSprite = sprites[BookArtRoot + "Progression_Bar.png"];
-            uiRefs.ProgressionBarFillSprite = sprites[BookArtRoot + "Progression_BarFill.png"];
+            uiRefs.MilestoneDetailView = detailView;
+            uiRefs.ProgressionToastSprite = sprites[CabinetArtRoot + "Toast.png"];
+            uiRefs.ProgressionToastDoneSprite = sprites[CabinetArtRoot + "Toast_Done.png"];
+            uiRefs.ProgressionSlotSprite = sprites[CabinetArtRoot + "Toast_Slot.png"];
+            uiRefs.ProgressionSlotDoneSprite = sprites[CabinetArtRoot + "Toast_Slot_Done.png"];
+            uiRefs.ProgressionBarSprite = sprites[CabinetArtRoot + "Toast_Bar.png"];
+            uiRefs.ProgressionBarFillSprite = sprites[CabinetArtRoot + "Toast_BarFill.png"];
             uiRefs.ProgressionSilhouetteMaterial = silhouetteMaterial;
             uiRefs.ProgressionBoldFont = boldFont;
             uiRefs.ProgressionRegularFont = regularFont;
@@ -689,22 +642,200 @@ namespace Nytherion.Editor
                 PrefabUtility.RecordPrefabInstancePropertyModifications(rect);
             }
 
-            EditorSceneManager.MarkSceneDirty(scene);
-            if (!wasDirty)
+            // 저장 직전 GameScene.unity 원본 백업 (최초 1회 보존)
+            string backupDir = Path.GetDirectoryName(SceneBackupPath);
+            if (!string.IsNullOrEmpty(backupDir)) Directory.CreateDirectory(backupDir);
+            if (!File.Exists(SceneBackupPath) && File.Exists(ScenePath))
             {
-                bool saved = EditorSceneManager.SaveScene(scene);
-                ok = saved;
-                return saved ? "변경 직전 isDirty=false -> GameScene 저장 완료" : "GameScene 저장 실패";
+                File.Copy(ScenePath, SceneBackupPath, false);
             }
 
-            return "사용자 저장 필요 (변경 직전 isDirty=true이므로 저장하지 않음)";
+            EditorSceneManager.MarkSceneDirty(scene);
+            bool saved = EditorSceneManager.SaveScene(scene);
+            ok = saved;
+            return saved
+                ? $"isDirty=false 확인·백업({SceneBackupPath}) 후 GameScene 저장 완료"
+                : "GameScene 저장 실패";
+        }
+
+        private static void ApplyProgressionSortingOnly()
+        {
+            Directory.CreateDirectory(Output);
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                File.WriteAllText(Output + "/apply-sorting.txt", "FAIL 플레이 모드 중이어서 씬을 수정하지 않음", Encoding.UTF8);
+                return;
+            }
+
+            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                File.WriteAllText(Output + "/apply-sorting.txt", "FAIL GameScene이 열려 있지 않음", Encoding.UTF8);
+                return;
+            }
+
+            if (scene.isDirty)
+            {
+                File.WriteAllText(Output + "/apply-sorting.txt", "FAIL GameScene에 저장되지 않은 변경(isDirty=true)이 있어 중단함", Encoding.UTF8);
+                return;
+            }
+
+            GameSceneUIRefs uiRefs = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<GameSceneUIRefs>(true))
+                .FirstOrDefault();
+            if (uiRefs == null || uiRefs.ProgressionMainPanel == null)
+            {
+                File.WriteAllText(Output + "/apply-sorting.txt", "FAIL GameSceneUIRefs 또는 ProgressionMainPanel을 찾지 못함", Encoding.UTF8);
+                return;
+            }
+
+            EnsureProgressionPanelCanvas(uiRefs.ProgressionMainPanel, scene);
+            EditorSceneManager.MarkSceneDirty(scene);
+            bool saved = EditorSceneManager.SaveScene(scene);
+            File.WriteAllText(
+                Output + "/apply-sorting.txt",
+                saved ? "PASS ProgressionPanel Canvas(overrideSorting=true, sortingOrder=400) 및 GraphicRaycaster 적용·저장 완료"
+                      : "FAIL GameScene 저장 실패",
+                Encoding.UTF8);
+        }
+
+        private static Canvas FindRelicCanvas(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return null;
+            return scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Canvas>(true))
+                .FirstOrDefault(c => c.name == "RelicCanvas");
+        }
+
+        private static void EnsureProgressionPanelCanvas(GameObject panel, Scene scene)
+        {
+            if (panel == null) return;
+
+            Canvas relicCanvas = FindRelicCanvas(scene);
+            GraphicRaycaster relicRaycaster = relicCanvas != null ? relicCanvas.GetComponent<GraphicRaycaster>() : null;
+
+            int sortingLayerId = relicCanvas != null ? relicCanvas.sortingLayerID : 0;
+            AdditionalCanvasShaderChannels shaderChannels = relicCanvas != null
+                ? relicCanvas.additionalShaderChannels
+                : DefaultAdditionalShaderChannels;
+
+            Canvas panelCanvas = panel.GetComponent<Canvas>();
+            if (panelCanvas == null) panelCanvas = panel.AddComponent<Canvas>();
+            var canvasSo = new SerializedObject(panelCanvas);
+            canvasSo.FindProperty("m_RenderMode").intValue = relicCanvas != null ? (int)relicCanvas.renderMode : (int)RenderMode.ScreenSpaceOverlay;
+            canvasSo.FindProperty("m_OverrideSorting").boolValue = true;
+            canvasSo.FindProperty("m_SortingOrder").intValue = ProgressionSortingOrder;
+            canvasSo.FindProperty("m_SortingLayerID").intValue = sortingLayerId;
+            canvasSo.FindProperty("m_AdditionalShaderChannelsFlag").intValue = (int)shaderChannels;
+            SerializedProperty gammaProp = canvasSo.FindProperty("m_VertexColorAlwaysGammaSpace");
+            if (gammaProp != null) gammaProp.boolValue = false;
+            canvasSo.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(panelCanvas);
+
+            GraphicRaycaster raycaster = panel.GetComponent<GraphicRaycaster>();
+            if (raycaster == null) raycaster = panel.AddComponent<GraphicRaycaster>();
+            raycaster.ignoreReversedGraphics = relicRaycaster == null || relicRaycaster.ignoreReversedGraphics;
+            raycaster.blockingObjects = relicRaycaster != null ? relicRaycaster.blockingObjects : GraphicRaycaster.BlockingObjects.None;
+            raycaster.blockingMask = relicRaycaster != null ? relicRaycaster.blockingMask : (LayerMask)(-1);
+            EditorUtility.SetDirty(raycaster);
+        }
+
+        private static MilestoneDetailView BuildDetailViewInPanel(
+            Transform panelTransform,
+            Dictionary<string, Sprite> sprites,
+            Material silhouetteMaterial,
+            TMP_FontAsset boldFont,
+            TMP_FontAsset regularFont)
+        {
+            var root = new GameObject("DetailPanel", typeof(RectTransform), typeof(MilestoneDetailView));
+            root.layer = 5;
+            RectTransform rootRect = root.GetComponent<RectTransform>();
+            rootRect.SetParent(panelTransform, false);
+            rootRect.anchorMin = Vector2.zero;
+            rootRect.anchorMax = Vector2.one;
+            rootRect.offsetMin = Vector2.zero;
+            rootRect.offsetMax = Vector2.zero;
+            rootRect.localScale = Vector3.one;
+
+            // Cabinet_DetailIcon (84, 702) 132x132
+            Image iconFrame = CreateTopLeftImage(
+                "DetailIconFrame", root.transform, new Vector2(84f, -702f), new Vector2(132f, 132f),
+                sprites[CabinetArtRoot + "Cabinet_DetailIcon.png"], false);
+
+            // 유물 그림 (102, 720) 96x96 -> 프레임 내 (18, -18)
+            Image iconImage = CreateTopLeftImage(
+                "DetailRelicIcon", iconFrame.transform, new Vector2(18f, -18f), IconSize, null, false);
+            iconImage.preserveAspect = true;
+            iconImage.material = silhouetteMaterial;
+            iconImage.color = DetailSilhouetteColor;
+
+            // 이름: 왼쪽 x=252, 세로 가운데 720, Bold36 #f0e4d0
+            TextMeshProUGUI nameText = CreateMidlineText(
+                "DetailNameText", root.transform, boldFont, 36f, DetailNameColor,
+                new Vector2(252f, -720f), new Vector2(744f, 48f), new Vector2(0f, 0.5f), TextAlignmentOptions.MidlineLeft);
+
+            // 설명: 왼쪽 x=252, 첫 줄 세로 가운데 774, 줄 간격 36, 폭 744, 최대 2줄, Regular24 #c0a88c
+            // TopLeft 박스에서 Galmuri11 24px의 '가' 세로 가운데는 박스 위쪽에서 약 15px 아래 -> y = -(774 - 15) = -759
+            TextMeshProUGUI descText = CreateTopLeftText(
+                "DetailDescriptionText", root.transform, regularFont, 24f, DetailDescColor,
+                new Vector2(252f, -759f), new Vector2(744f, 80f), TextAlignmentOptions.TopLeft);
+            descText.enableWordWrapping = true;
+            descText.overflowMode = TextOverflowModes.Overflow;
+            float defaultLineHeight = regularFont != null && regularFont.faceInfo.pointSize > 0
+                ? regularFont.faceInfo.lineHeight * (24f / regularFont.faceInfo.pointSize)
+                : 32f;
+            descText.lineSpacing = (36f - defaultLineHeight) * (100f / 24f);
+
+            // Cabinet_DetailBar (1044, 708) 312x30
+            Image barBg = CreateTopLeftImage(
+                "DetailProgressBar", root.transform, new Vector2(1044f, -708f), new Vector2(312f, 30f),
+                sprites[CabinetArtRoot + "Cabinet_DetailBar.png"], false);
+
+            // Cabinet_DetailBarFill (1050, 714) 300x18 -> 바 내 (6, -6)
+            Image barFill = CreateTopLeftImage(
+                "DetailProgressBarFill", barBg.transform, new Vector2(6f, -6f), new Vector2(300f, 18f),
+                sprites[CabinetArtRoot + "Cabinet_DetailBarFill.png"], false);
+            barFill.type = Image.Type.Filled;
+            barFill.fillMethod = Image.FillMethod.Horizontal;
+            barFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            barFill.fillAmount = 0f;
+
+            // 진행 글자: 오른쪽 끝 1506, 세로 가운데 723, Bold24 #f0e4d0
+            TextMeshProUGUI progressText = CreateMidlineText(
+                "DetailProgressText", root.transform, boldFont, 24f, DetailProgressColor,
+                new Vector2(1506f, -723f), new Vector2(150f, 36f), new Vector2(1f, 0.5f), TextAlignmentOptions.MidlineRight);
+
+            // "보상"/"Reward": 왼쪽 1044, 세로 가운데 792, Regular24 #c0a88c
+            TextMeshProUGUI rewardHeader = CreateMidlineText(
+                "DetailRewardHeaderText", root.transform, regularFont, 24f, DetailRewardHdrColor,
+                new Vector2(1044f, -792f), new Vector2(140f, 36f), new Vector2(0f, 0.5f), TextAlignmentOptions.MidlineLeft);
+            rewardHeader.text = "보상";
+
+            // 보상 이름: 헤더 오른쪽 24px 뒤, 세로 가운데 792, 오른쪽 끝 1506 이내, Bold24 #e8b468
+            TextMeshProUGUI rewardValue = CreateMidlineText(
+                "DetailRewardValueText", root.transform, boldFont, 24f, DetailRewardValColor,
+                new Vector2(1116f, -792f), new Vector2(390f, 36f), new Vector2(0f, 0.5f), TextAlignmentOptions.MidlineLeft);
+            rewardValue.overflowMode = TextOverflowModes.Ellipsis;
+
+            MilestoneDetailView view = root.GetComponent<MilestoneDetailView>();
+            var so = new SerializedObject(view);
+            so.FindProperty("iconImage").objectReferenceValue = iconImage;
+            so.FindProperty("nameText").objectReferenceValue = nameText;
+            so.FindProperty("descriptionText").objectReferenceValue = descText;
+            so.FindProperty("progressBarFillImage").objectReferenceValue = barFill;
+            so.FindProperty("progressText").objectReferenceValue = progressText;
+            so.FindProperty("rewardHeaderText").objectReferenceValue = rewardHeader;
+            so.FindProperty("rewardValueText").objectReferenceValue = rewardValue;
+            so.FindProperty("silhouetteMaterial").objectReferenceValue = silhouetteMaterial;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            return view;
         }
 
         private static MilestoneSlotUI BuildMilestoneSlotPrefab(
             Dictionary<string, Sprite> sprites,
             Material silhouetteMaterial,
-            TMP_FontAsset boldFont,
-            TMP_FontAsset regularFont)
+            TMP_FontAsset boldFont)
         {
             string dir = Path.GetDirectoryName(MilestoneSlotPrefabPath);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -715,189 +846,100 @@ namespace Nytherion.Editor
             {
                 RectTransform rootRect = root.GetComponent<RectTransform>();
                 rootRect.anchorMin = rootRect.anchorMax = rootRect.pivot = new Vector2(0f, 1f);
-                rootRect.sizeDelta = RowSize;
+                rootRect.sizeDelta = SlotSize;
 
-                Image rowImage = root.GetComponent<Image>();
-                rowImage.sprite = sprites[BookArtRoot + "Progression_Row.png"];
-                rowImage.color = Color.white;
-                rowImage.type = Image.Type.Simple;
-                rowImage.raycastTarget = true;
+                // 칸 전체(240x336) 포인터 호버 감지용 투명 레이캐스트 영역
+                Image hitArea = root.GetComponent<Image>();
+                hitArea.sprite = null;
+                hitArea.color = new Color(1f, 1f, 1f, 0f);
+                hitArea.raycastTarget = true;
 
-                // Slot Frame: list_preview.py (x+8, y+6) * 2 = (16, -12), size 160x160
-                Image slotFrame = CreateTopLeftImage("SlotFrame", root.transform,
-                    new Vector2(8f * PreviewToUnityScale, -6f * PreviewToUnityScale), SlotSize,
-                    sprites[BookArtRoot + "Progression_Slot.png"], false);
+                // 1. Cabinet_Light (6, 6) 234x258
+                Image lightImg = CreateTopLeftImage(
+                    "CabinetLight", root.transform, LightPos, LightSize,
+                    sprites[CabinetArtRoot + "Cabinet_Light.png"], false);
+                lightImg.gameObject.SetActive(false);
 
-                // Relic Icon: list_preview.py (x+16, y+14) * 2 = (32, -28), size 128x128
-                Image iconImage = CreateTopLeftImage("RelicIcon", root.transform,
-                    new Vector2(16f * PreviewToUnityScale, -14f * PreviewToUnityScale), IconSize,
-                    null, false);
-                iconImage.preserveAspect = true;
-                iconImage.material = silhouetteMaterial;
-                iconImage.color = SilhouetteColor;
+                // 2. Cabinet_Stand (48, 210) 144x54
+                Image standImg = CreateTopLeftImage(
+                    "CabinetStand", root.transform, StandPos, StandSize,
+                    sprites[CabinetArtRoot + "Cabinet_Stand.png"], false);
 
-                // Title: list_preview.py (x+96, y+10 or y+18) * 1.5 = (144, -15 or -27)
-                TextMeshProUGUI titleText = CreateTopLeftText("TitleText", root.transform, boldFont, BookFontSize, TitleColor,
-                    new Vector2(96f * PreviewToUnityScale, -10f * PreviewToUnityScale),
-                    new Vector2(250f * PreviewToUnityScale, 30f * PreviewToUnityScale), TextAlignmentOptions.TopLeft);
+                // 3. Cabinet_StandBar (66, 234) 108x24 + Fill (72, 240) 96x12
+                Image standBarBg = CreateTopLeftImage(
+                    "StandProgressBar", root.transform, StandBarPos, StandBarSize,
+                    sprites[CabinetArtRoot + "Cabinet_StandBar.png"], false);
+                Image standBarFill = CreateTopLeftImage(
+                    "StandProgressBarFill", standBarBg.transform, StandBarFillPos, StandBarFillSize,
+                    sprites[CabinetArtRoot + "Cabinet_StandBarFill.png"], false);
+                standBarFill.type = Image.Type.Filled;
+                standBarFill.fillMethod = Image.FillMethod.Horizontal;
+                standBarFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+                standBarFill.fillAmount = 0f;
+                standBarBg.gameObject.SetActive(false);
 
-                // Condition: list_preview.py (x+96, y+38 or y+50) * 1.5 = (144, -57 or -75), mw=250*1.5=375
-                TextMeshProUGUI conditionText = CreateTopLeftText("ConditionText", root.transform, regularFont, BookFontSize, ConditionColor,
-                    new Vector2(96f * PreviewToUnityScale, -38f * PreviewToUnityScale),
-                    new Vector2(250f * PreviewToUnityScale, 28f * PreviewToUnityScale), TextAlignmentOptions.TopLeft);
+                // 4a. 선택 외곽선 12장 (받침대보다 앞, 유물보다 뒤, UI_Silhouette 흰색, raycastTarget=false)
+                var outlineRootGo = new GameObject("OutlineGroup", typeof(RectTransform));
+                outlineRootGo.layer = 5;
+                RectTransform outlineRoot = outlineRootGo.GetComponent<RectTransform>();
+                outlineRoot.SetParent(root.transform, false);
+                outlineRoot.anchorMin = outlineRoot.anchorMax = outlineRoot.pivot = new Vector2(0f, 1f);
+                outlineRoot.anchoredPosition = new Vector2(MilestoneSlotUI.IconBaseX, MilestoneSlotUI.IconBaseTopY);
+                outlineRoot.sizeDelta = IconSize;
 
-                // Progress Bar: list_preview.py (x+94, y+68) * 2 = (188, -136), size 496x40
-                Image barBg = CreateTopLeftImage("ProgressBar", root.transform,
-                    new Vector2(94f * PreviewToUnityScale, -68f * PreviewToUnityScale), BarSize,
-                    sprites[BookArtRoot + "Progression_Bar.png"], false);
+                var outlineImages = new Image[OutlineOffsets.Length];
+                for (int k = 0; k < OutlineOffsets.Length; k++)
+                {
+                    Image outlineImg = CreateTopLeftImage(
+                        $"Outline_{k}", outlineRoot, OutlineOffsets[k], IconSize, null, false);
+                    outlineImg.preserveAspect = true;
+                    outlineImg.material = silhouetteMaterial;
+                    outlineImg.color = Color.white;
+                    outlineImages[k] = outlineImg;
+                }
+                outlineRootGo.SetActive(false);
 
-                // Progress Bar Fill: offset (4, 4) * 2 = (8, -8), size 480x24
-                Image barFill = CreateTopLeftImage("ProgressBarFill", barBg.transform,
-                    new Vector2(4f * PreviewToUnityScale, -4f * PreviewToUnityScale), BarFillSize,
-                    sprites[BookArtRoot + "Progression_BarFill.png"], false);
-                barFill.type = Image.Type.Filled;
-                barFill.fillMethod = Image.FillMethod.Horizontal;
-                barFill.fillOrigin = (int)Image.OriginHorizontal.Left;
-                barFill.fillAmount = 0f;
+                // 4b. 유물 그림 96x96 (x=72, y=-(120+pad))
+                Image iconImg = CreateTopLeftImage(
+                    "RelicIcon", root.transform,
+                    new Vector2(MilestoneSlotUI.IconBaseX, MilestoneSlotUI.IconBaseTopY), IconSize, null, false);
+                iconImg.preserveAspect = true;
+                iconImg.material = silhouetteMaterial;
+                iconImg.color = SlotSilhouetteColor;
+
+                // 5. Cabinet_Plate (0, 210) 210x60 + 이름 가운데 (105, 241.8) Bold24
+                Image plateImg = CreateTopLeftImage(
+                    "NamePlate", root.transform, PlatePos, PlateSize,
+                    sprites[CabinetArtRoot + "Cabinet_Plate.png"], false);
+                TextMeshProUGUI titleText = CreateCenteredTopLeftText(
+                    "TitleText", plateImg.transform, boldFont, 24f, SlotTitleInProgColor,
+                    new Vector2(105f, -31.8f), new Vector2(210f, 44f), "");
 
                 MilestoneSlotUI slot = root.GetComponent<MilestoneSlotUI>();
                 var so = new SerializedObject(slot);
-                so.FindProperty("rowBackgroundImage").objectReferenceValue = rowImage;
-                so.FindProperty("slotFrameImage").objectReferenceValue = slotFrame;
-                so.FindProperty("iconImage").objectReferenceValue = iconImage;
+                so.FindProperty("lightImage").objectReferenceValue = lightImg;
+                so.FindProperty("standImage").objectReferenceValue = standImg;
+                so.FindProperty("standBarRoot").objectReferenceValue = standBarBg.gameObject;
+                so.FindProperty("standBarFillImage").objectReferenceValue = standBarFill;
+                so.FindProperty("outlineRoot").objectReferenceValue = outlineRoot;
+                SerializedProperty outlineArrayProp = so.FindProperty("outlineImages");
+                outlineArrayProp.arraySize = outlineImages.Length;
+                for (int k = 0; k < outlineImages.Length; k++)
+                {
+                    outlineArrayProp.GetArrayElementAtIndex(k).objectReferenceValue = outlineImages[k];
+                }
+                so.FindProperty("iconImage").objectReferenceValue = iconImg;
+                so.FindProperty("plateImage").objectReferenceValue = plateImg;
                 so.FindProperty("titleText").objectReferenceValue = titleText;
-                so.FindProperty("conditionText").objectReferenceValue = conditionText;
-                so.FindProperty("progressBarRoot").objectReferenceValue = barBg.gameObject;
-                so.FindProperty("progressBarFillImage").objectReferenceValue = barFill;
-                so.FindProperty("rowInProgressSprite").objectReferenceValue = sprites[BookArtRoot + "Progression_Row.png"];
-                so.FindProperty("rowDoneSprite").objectReferenceValue = sprites[BookArtRoot + "Progression_Row_Done.png"];
-                so.FindProperty("slotInProgressSprite").objectReferenceValue = sprites[BookArtRoot + "Progression_Slot.png"];
-                so.FindProperty("slotDoneSprite").objectReferenceValue = sprites[BookArtRoot + "Progression_Slot_Done.png"];
+                so.FindProperty("standInProgressSprite").objectReferenceValue = sprites[CabinetArtRoot + "Cabinet_Stand.png"];
+                so.FindProperty("standDoneSprite").objectReferenceValue = sprites[CabinetArtRoot + "Cabinet_Stand_Done.png"];
+                so.FindProperty("plateInProgressSprite").objectReferenceValue = sprites[CabinetArtRoot + "Cabinet_Plate.png"];
+                so.FindProperty("plateDoneSprite").objectReferenceValue = sprites[CabinetArtRoot + "Cabinet_Plate_Done.png"];
                 so.FindProperty("silhouetteMaterial").objectReferenceValue = silhouetteMaterial;
-                so.FindProperty("titleProgressY").floatValue = -10f * PreviewToUnityScale;
-                so.FindProperty("titleDoneY").floatValue = -18f * PreviewToUnityScale;
-                so.FindProperty("conditionProgressY").floatValue = -38f * PreviewToUnityScale;
-                so.FindProperty("conditionDoneY").floatValue = -50f * PreviewToUnityScale;
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, MilestoneSlotPrefabPath);
                 return saved.GetComponent<MilestoneSlotUI>();
-            }
-            finally
-            {
-                UnityEngine.Object.DestroyImmediate(root);
-            }
-        }
-
-        private static MilestoneTooltip BuildMilestoneTooltipPrefab(
-            Sprite tooltipSprite,
-            Sprite chipSprite,
-            Sprite chipDoneSprite,
-            Material silhouetteMaterial,
-            TMP_FontAsset boldFont,
-            TMP_FontAsset regularFont)
-        {
-            string dir = Path.GetDirectoryName(MilestoneTooltipPrefabPath);
-            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-
-            var root = new GameObject("MilestoneTooltip", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup), typeof(MilestoneTooltip));
-            root.layer = 5;
-            try
-            {
-                RectTransform rootRect = root.GetComponent<RectTransform>();
-                rootRect.anchorMin = rootRect.anchorMax = rootRect.pivot = new Vector2(0f, 1f);
-                rootRect.anchoredPosition = Vector2.zero;
-                rootRect.sizeDelta = new Vector2(MilestoneTooltip.TooltipWidth, MilestoneTooltip.BaseTooltipHeight);
-
-                Image bg = root.GetComponent<Image>();
-                bg.sprite = tooltipSprite;
-                bg.color = Color.white;
-                bg.type = Image.Type.Sliced;
-                bg.pixelsPerUnitMultiplier = 0.25f;
-                bg.preserveAspect = false;
-                bg.raycastTarget = false;
-
-                CanvasGroup cg = root.GetComponent<CanvasGroup>();
-                cg.alpha = 0f;
-                cg.interactable = false;
-                cg.blocksRaycasts = false;
-
-                Color32 darkColor = new Color32(23, 48, 63, 255); // #17303f
-
-                // 이름: Galmuri11-Bold 36, #17303f, 왼쪽 정렬, (44, -46), 350x48, 한 줄
-                TextMeshProUGUI nameText = CreateTopLeftText(
-                    "NameText", root.transform, boldFont, 36f, darkColor,
-                    new Vector2(44f, -46f), new Vector2(350f, 48f), TextAlignmentOptions.MidlineLeft);
-
-                // 상태 칩: (408, -44) 152x48, 글자 Galmuri11 24 흰색, 칩 가운데
-                Image chipImg = CreateTopLeftImage(
-                    "StatusChip", root.transform, new Vector2(408f, -44f), new Vector2(152f, 48f), chipSprite, false);
-                var statusGo = new GameObject("StatusText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-                statusGo.layer = 5;
-                RectTransform statusRect = statusGo.GetComponent<RectTransform>();
-                statusRect.SetParent(chipImg.transform, false);
-                statusRect.anchorMin = Vector2.zero;
-                statusRect.anchorMax = Vector2.one;
-                statusRect.offsetMin = Vector2.zero;
-                statusRect.offsetMax = Vector2.zero;
-                TextMeshProUGUI statusText = statusGo.GetComponent<TextMeshProUGUI>();
-                statusText.font = regularFont;
-                statusText.fontSize = 24f;
-                statusText.color = Color.white;
-                statusText.alignment = TextAlignmentOptions.Center;
-                statusText.enableWordWrapping = false;
-                statusText.overflowMode = TextOverflowModes.Ellipsis;
-                statusText.raycastTarget = false;
-
-                // 설명: Galmuri11 24, #17303f, (44, -130), 520x(36n), 줄 간격 36
-                TextMeshProUGUI descText = CreateTopLeftText(
-                    "DescriptionText", root.transform, regularFont, 24f, darkColor,
-                    new Vector2(MilestoneTooltip.DescriptionX, MilestoneTooltip.DescriptionY),
-                    new Vector2(MilestoneTooltip.DescriptionWidth, MilestoneTooltip.LineStep),
-                    TextAlignmentOptions.TopLeft);
-                descText.enableWordWrapping = true;
-                float defaultLineHeight = regularFont != null && regularFont.faceInfo.pointSize > 0
-                    ? regularFont.faceInfo.lineHeight * (24f / regularFont.faceInfo.pointSize)
-                    : 24f;
-                descText.lineSpacing = (MilestoneTooltip.LineStep - defaultLineHeight) * (100f / 24f);
-
-                // 유물 그림: (48, -(192+k)), 96x96
-                Image iconImg = CreateTopLeftImage(
-                    "IconImage", root.transform,
-                    new Vector2(MilestoneTooltip.IconX, MilestoneTooltip.IconBaseY),
-                    new Vector2(96f, 96f), null, false);
-                iconImg.preserveAspect = true;
-
-                // 보상 머리말: Galmuri11 24, #9be8f2, (168, -(204+k))
-                TextMeshProUGUI rewardHeaderText = CreateTopLeftText(
-                    "RewardHeaderText", root.transform, regularFont, 24f, new Color32(155, 232, 242, 255),
-                    new Vector2(MilestoneTooltip.RewardTextX, MilestoneTooltip.RewardHeaderBaseY),
-                    new Vector2(380f, 32f), TextAlignmentOptions.TopLeft);
-                rewardHeaderText.text = "보상";
-
-                // 유물 이름: Galmuri11-Bold 24, (168, -(240+k)), 380x32
-                TextMeshProUGUI rewardText = CreateTopLeftText(
-                    "RewardText", root.transform, boldFont, 24f, new Color32(130, 184, 204, 255),
-                    new Vector2(MilestoneTooltip.RewardTextX, MilestoneTooltip.RewardValueBaseY),
-                    new Vector2(380f, 32f), TextAlignmentOptions.TopLeft);
-
-                MilestoneTooltip tooltip = root.GetComponent<MilestoneTooltip>();
-                var so = new SerializedObject(tooltip);
-                so.FindProperty("canvasGroup").objectReferenceValue = cg;
-                so.FindProperty("iconImage").objectReferenceValue = iconImg;
-                so.FindProperty("nameText").objectReferenceValue = nameText;
-                so.FindProperty("statusChipImage").objectReferenceValue = chipImg;
-                so.FindProperty("statusChipSprite").objectReferenceValue = chipSprite;
-                so.FindProperty("statusChipDoneSprite").objectReferenceValue = chipDoneSprite;
-                so.FindProperty("statusText").objectReferenceValue = statusText;
-                so.FindProperty("descriptionText").objectReferenceValue = descText;
-                so.FindProperty("rewardHeaderText").objectReferenceValue = rewardHeaderText;
-                so.FindProperty("rewardText").objectReferenceValue = rewardText;
-                so.FindProperty("defaultSilhouetteMaterial").objectReferenceValue = silhouetteMaterial;
-                so.ApplyModifiedPropertiesWithoutUndo();
-
-                GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, MilestoneTooltipPrefabPath);
-                return saved.GetComponent<MilestoneTooltip>();
             }
             finally
             {
@@ -916,18 +958,18 @@ namespace Nytherion.Editor
             var so = new SerializedObject(controller);
             so.FindProperty("slotPrefab").objectReferenceValue = slotPrefab;
             so.FindProperty("milestoneDatabase").objectReferenceValue = database;
-            so.FindProperty("unifiedTitle").stringValue = "Achievements";
+            so.FindProperty("unifiedTitle").stringValue = "Awards";
             so.FindProperty("milestonesToDisplay").ClearArray();
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(controllerPrefab);
         }
 
-        private static GameObject BuildKeyGuidePrefab(Sprite progressionSprite)
+        private static GameObject BuildKeyGuidePrefab(Sprite relicSprite, Sprite progressionSprite)
         {
             var entries = new (string name, Sprite sprite, float x)[]
             {
                 ("Inventory", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Inventory.png"), -90f),
-                ("Relic", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Relic.png"), -30f),
+                ("Relic", relicSprite, -30f),
                 ("Skill", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Skill.png"), 30f),
                 ("Progression", progressionSprite, 90f),
             };
@@ -990,8 +1032,8 @@ namespace Nytherion.Editor
 
         private static void UpdateLocalizationTables()
         {
-            SetLocalizationEntry(LocalizationTables.UI, "ui.progression.milestone", "업적", "Achievements");
-            SetLocalizationEntry(LocalizationTables.UI, "ui.progression.completed_count", "달성 {0} / {1}", "Completed {0} / {1}");
+            SetLocalizationEntry(LocalizationTables.UI, "ui.progression.milestone", "업적", "Awards");
+            SetLocalizationEntry(LocalizationTables.UI, "ui.progression.completed_count", "{0} / {1}", "{0} / {1}");
             SetLocalizationEntry(LocalizationTables.UI, "ui.progression.relic_unlocked", "{0} 해금", "{0}");
             SetLocalizationEntry(LocalizationTables.UI, "ui.milestone_tooltip.chip.done", "달성", "Done");
             SetLocalizationEntry(LocalizationTables.UI, "ui.milestone_tooltip.reward.header", "보상", "Reward");
@@ -1045,17 +1087,11 @@ namespace Nytherion.Editor
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.npotScale = TextureImporterNPOTScale.None;
 
-            bool isToast = path.EndsWith("Progression_Toast.png", StringComparison.OrdinalIgnoreCase) ||
-                           path.EndsWith("Progression_Toast_Done.png", StringComparison.OrdinalIgnoreCase);
-            bool isTooltip = path.EndsWith("Progression_Tooltip.png", StringComparison.OrdinalIgnoreCase);
-            if (isToast)
-            {
-                importer.spriteBorder = new Vector4(17f, 0f, 17f, 0f);
-            }
-            else if (isTooltip)
-            {
-                importer.spriteBorder = new Vector4(0f, 48f, 0f, 36f);
-            }
+            string fileName = Path.GetFileName(path);
+            bool isToast = string.Equals(fileName, "Toast.png", StringComparison.OrdinalIgnoreCase) ||
+                           string.Equals(fileName, "Toast_Done.png", StringComparison.OrdinalIgnoreCase);
+            Vector4 expectedBorder = isToast ? new Vector4(17f, 0f, 17f, 0f) : Vector4.zero;
+            importer.spriteBorder = expectedBorder;
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
@@ -1067,8 +1103,7 @@ namespace Nytherion.Editor
             var verifiedSettings = new TextureImporterSettings();
             verified.ReadTextureSettings(verifiedSettings);
 
-            bool borderOk = (!isToast || verified.spriteBorder == new Vector4(17f, 0f, 17f, 0f)) &&
-                            (!isTooltip || verified.spriteBorder == new Vector4(0f, 48f, 0f, 36f));
+            bool borderOk = verified.spriteBorder == expectedBorder;
             ok = verified.textureType == TextureImporterType.Sprite
                 && verified.spriteImportMode == SpriteImportMode.Single
                 && Mathf.Approximately(verified.spritePixelsPerUnit, 100f)
@@ -1079,7 +1114,7 @@ namespace Nytherion.Editor
                 && borderOk;
 
             summary = $"type={verified.textureType}, mode={verified.spriteImportMode}, ppu={verified.spritePixelsPerUnit}, filter={verified.filterMode}, comp={verified.textureCompression}, mip={verified.mipmapEnabled}, mesh={verifiedSettings.spriteMeshType}" +
-                      ((isToast || isTooltip) ? $", border={verified.spriteBorder}" : "");
+                      (isToast ? $", border={verified.spriteBorder}" : "");
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
@@ -1112,6 +1147,7 @@ namespace Nytherion.Editor
             TextMeshProUGUI text = go.GetComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = size;
+            text.enableAutoSizing = false;
             text.color = color;
             text.alignment = align;
             text.enableWordWrapping = false;
@@ -1120,59 +1156,43 @@ namespace Nytherion.Editor
             return text;
         }
 
-        private static TextMeshProUGUI CreateCenteredTopLeftText(string name, Transform parent, TMP_FontAsset font, float size, Color color, Vector2 centerPos, Vector2 rectSize, string initialText)
+        private static TextMeshProUGUI CreateMidlineText(
+            string name,
+            Transform parent,
+            TMP_FontAsset font,
+            float size,
+            Color color,
+            Vector2 anchoredPos,
+            Vector2 rectSize,
+            Vector2 pivot,
+            TextAlignmentOptions align)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             go.layer = 5;
             RectTransform rect = go.GetComponent<RectTransform>();
             rect.SetParent(parent, false);
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = centerPos;
+            rect.pivot = pivot;
+            rect.anchoredPosition = anchoredPos;
             rect.sizeDelta = rectSize;
             TextMeshProUGUI text = go.GetComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = size;
+            text.enableAutoSizing = false;
             text.color = color;
-            text.alignment = TextAlignmentOptions.Center;
+            text.alignment = align;
             text.enableWordWrapping = false;
             text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
-            text.text = initialText;
             return text;
         }
 
-        private static Button CreatePageArrowButton(string name, Transform parent, Sprite normalSprite, Sprite hoverSprite, Vector2 pos)
+        private static TextMeshProUGUI CreateCenteredTopLeftText(string name, Transform parent, TMP_FontAsset font, float size, Color color, Vector2 centerPos, Vector2 rectSize, string initialText)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            go.layer = 5;
-            RectTransform rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = pos;
-            rect.sizeDelta = PageArrowSize;
-
-            Image image = go.GetComponent<Image>();
-            image.sprite = normalSprite;
-            image.color = Color.white;
-            image.type = Image.Type.Simple;
-            image.preserveAspect = true;
-            image.raycastTarget = true;
-
-            Button button = go.GetComponent<Button>();
-            button.targetGraphic = image;
-            button.transition = Selectable.Transition.SpriteSwap;
-            var spriteState = button.spriteState;
-            spriteState.highlightedSprite = hoverSprite;
-            spriteState.pressedSprite = hoverSprite;
-            spriteState.selectedSprite = normalSprite;
-            spriteState.disabledSprite = normalSprite;
-            button.spriteState = spriteState;
-
-            Navigation nav = button.navigation;
-            nav.mode = Navigation.Mode.None;
-            button.navigation = nav;
-            return button;
+            TextMeshProUGUI text = CreateMidlineText(
+                name, parent, font, size, color, centerPos, rectSize, new Vector2(0.5f, 0.5f), TextAlignmentOptions.Center);
+            text.text = initialText;
+            return text;
         }
 
         private static void EnsureFolder(string parent, string child)
@@ -1202,7 +1222,7 @@ namespace Nytherion.Editor
             {
                 using (new EditorSceneCleanupScope())
                 {
-                    // 1. 데이터베이스 및 에셋 14종 검증
+                    // 1. 데이터베이스·에셋 14종·iconBottomPadding 검증
                     MilestoneDatabaseSO database = AssetDatabase.LoadAssetAtPath<MilestoneDatabaseSO>(MilestoneDatabasePath);
                     Require(database != null && database.allMilestones != null, "MilestoneDatabase 로드", results);
                     var milestones = database.allMilestones.Where(m => m != null).ToList();
@@ -1213,20 +1233,22 @@ namespace Nytherion.Editor
                     {
                         MilestoneData m = milestones[i];
                         RelicData expectedRelic = AssetDatabase.LoadAssetAtPath<RelicData>(RelicsRoot + Specs[i].RelicRelativePath + ".asset");
+                        int expectedPad = ComputeBottomTransparentRows(expectedRelic?.Image);
                         Require(m.milestoneID == Specs[i].Id &&
                             m.rewards != null && m.rewards.Count == 1 &&
                             m.rewards[0].rewardType == RewardType.RelicUnlock &&
                             m.rewards[0].relicData == expectedRelic &&
                             expectedRelic.Image != null &&
-                            m.DisplayIcon == expectedRelic.Image,
-                            $"업적 순서·보상 유물·아이콘 확인: {Specs[i].Id} -> {expectedRelic?.relicName}", results);
+                            m.DisplayIcon == expectedRelic.Image &&
+                            m.iconBottomPadding == expectedPad,
+                            $"업적 순서·보상 유물·아이콘·하단여백({expectedPad}px) 확인: {Specs[i].Id} -> {expectedRelic?.relicName}", results);
                     }
 
                     RelicData slimeSpecimen = AssetDatabase.LoadAssetAtPath<RelicData>(RelicsRoot + "SkillRelics/SlimeSpecimen.asset");
                     Require(slimeSpecimen != null && string.IsNullOrEmpty(slimeSpecimen.unlockMilestoneID),
                         "SlimeSpecimen unlockMilestoneID 비움", results);
 
-                    // 2. 임시 PreviewScene에서 가챠 해금 + 14종 판정(성공/실패) + 저장/재로드 + 재구독 검증
+                    // 2. 임시 PreviewScene에서 가챠 해금 + 14종 판정(성공/실패) + 저장/재로드 + 재구독 + 선택/설명칸/휠/토스트 검증
                     Scene preview = EditorSceneManager.NewPreviewScene();
                     try
                     {
@@ -1237,14 +1259,14 @@ namespace Nytherion.Editor
                         EditorSceneManager.ClosePreviewScene(preview);
                     }
 
-                    // 3. UI 참조·페이지·텍스트 넘침·KeyGuideHUD 검증
-                    VerifyUIAndKeyGuide(milestones, results);
+                    // 3. 진열장 UI 배치·좌표·글자 정렬·유물 바닥 정렬·KeyGuideHUD 검증
+                    VerifyCabinetUIAndKeyGuide(milestones, results);
 
-                    // 4. 토스트 4배(동적 너비 480~720, 폰트 24) 한국어·영어 테두리 여백 및 진행 알림 겹침 계측
+                    // 4. 토스트 4배(동적 너비 480~720, 폰트 24, 66단계) 한/영 여백 및 진행 알림 겹침 계측
                     WriteToastVerificationReport(milestones, results);
                 }
 
-                // 5. 검증 실행 전후 열린 GameScene 오브젝트 수 일치 및 MilestoneNotificationHUD 0개 확인
+                // 5. 검증 전후 열린 GameScene 오브젝트 수 일치 및 MilestoneNotificationHUD 0개 확인
                 if (openScene.IsValid() && openScene.isLoaded)
                 {
                     CountSceneObjects(openScene, out int afterRootCount, out int afterTotalCount);
@@ -1361,7 +1383,7 @@ namespace Nytherion.Editor
             progression.LoadFromSaveData(new SaveData());
             var boss1 = MakeEnemy(demonSlimeData);
             playerHealth.InitializeHealth(100f);
-            playerHealth.TakeDamage(89f); // 11%
+            playerHealth.TakeDamage(89f);
             eventManager.TriggerEnemySpawned(boss1);
             eventManager.TriggerEnemyDeathEvent(boss1);
             Require(!progression.IsMilestoneCompleted("achv_low_health_boss"), "벼랑 끝 실패 사례: 체력 11%", results);
@@ -1370,37 +1392,36 @@ namespace Nytherion.Editor
             progression.LoadFromSaveData(new SaveData());
             var boss2 = MakeEnemy(witchData);
             playerHealth.InitializeHealth(100f);
-            playerHealth.TakeDamage(90f); // 10%
+            playerHealth.TakeDamage(90f);
             eventManager.TriggerEnemySpawned(boss2);
             eventManager.TriggerEnemyDeathEvent(boss2);
             Require(progression.IsMilestoneCompleted("achv_low_health_boss"), "벼랑 끝 성공 사례: 체력 10%", results);
             Require(progression.IsMilestoneCompleted("achv_boss_witch"), "보스 처치: 마녀", results);
 
-            // 무상처: 보호막 피해 실패, 완전 무효(블로커/무적) 성공, 보스 재시작 초기화 성공
+            // 무상처: 보호막 피해 실패, 완전 무효 성공
             progression.LoadFromSaveData(new SaveData());
             var boss3 = MakeEnemy(demonSlimeData);
             playerHealth.InitializeHealth(100f);
             playerHealth.ApplyShield(50f, playerGo);
             eventManager.TriggerEnemySpawned(boss3);
-            playerHealth.TakeDamage(10f); // 보호막 피해
+            playerHealth.TakeDamage(10f);
             eventManager.TriggerEnemyDeathEvent(boss3);
             Require(!progression.IsMilestoneCompleted("achv_no_hit_boss"), "무상처 실패 사례: 보호막 피해", results);
 
-            // 보스전 재시작 -> 완전 무효 피해(회피·프라이팬 블로커 + 무적)는 맞은 것이 아님
             var boss4 = MakeEnemy(demonSlimeData);
             playerHealth.InitializeHealth(100f);
             Func<float, Vector2, bool> blocker = (_, __) => true;
             playerHealth.RegisterDamageBlocker(blocker);
-            eventManager.TriggerEnemySpawned(boss4); // 보스전 재시작으로 피격 기록 초기화
-            playerHealth.TakeDamage(20f); // 블로커로 완전 무효
+            eventManager.TriggerEnemySpawned(boss4);
+            playerHealth.TakeDamage(20f);
             playerHealth.UnregisterDamageBlocker(blocker);
             playerHealth.SetInvulnerable(true);
-            playerHealth.TakeDamage(20f); // 무적으로 완전 무효
+            playerHealth.TakeDamage(20f);
             playerHealth.SetInvulnerable(false);
             eventManager.TriggerEnemyDeathEvent(boss4);
             Require(progression.IsMilestoneCompleted("achv_no_hit_boss"), "무상처 성공 사례: 완전 무효 피해 및 재시작 초기화", results);
 
-            // 빈손: 기사 전투 중 유물 잠시 장착 후 해제 -> 실패, 보관함만 보유(장착 0) -> 성공
+            // 빈손: 전투 중 잠깐 장착 실패, 보관함만 보유 성공
             progression.LoadFromSaveData(new SaveData());
             relicManager.LoadFromSaveData(new SaveData());
             var sampleRelic = relicDb.allRelics.First(r => r != null && r.IsRuntimeAvailable);
@@ -1409,15 +1430,15 @@ namespace Nytherion.Editor
             var knightFail = MakeEnemy(knightData);
             eventManager.TriggerEnemySpawned(knightFail);
             relicManager.StartDraggingFromStorage(storageBlock);
-            relicManager.EndDrag(new Vector2Int(0, 0)); // 전투 중 잠깐 장착
-            relicManager.UnequipFromGrid(storageBlock, new Vector2Int(0, 0)); // 사망 전 해제
+            relicManager.EndDrag(new Vector2Int(0, 0));
+            relicManager.UnequipFromGrid(storageBlock, new Vector2Int(0, 0));
             eventManager.TriggerEnemyDeathEvent(knightFail);
             Require(!progression.IsMilestoneCompleted("achv_no_relic_knight"), "빈손 실패 사례: 전투 중 유물 잠시 장착", results);
             Require(progression.IsMilestoneCompleted("achv_boss_knight"), "보스 처치: 기사", results);
 
             progression.LoadFromSaveData(new SaveData());
             var knightPass = MakeEnemy(knightData);
-            eventManager.TriggerEnemySpawned(knightPass); // 보관함 1개, 장착 0개
+            eventManager.TriggerEnemySpawned(knightPass);
             eventManager.TriggerEnemyDeathEvent(knightPass);
             Require(progression.IsMilestoneCompleted("achv_no_relic_knight"), "빈손 성공 사례: 보관함 보유·장착 0개", results);
 
@@ -1434,7 +1455,6 @@ namespace Nytherion.Editor
             WeaponData weaponB = UnityEngine.Object.Instantiate(weapons[1]);
             weaponB.ApplyRarityStats(Rarity.Common);
 
-            // 실패 사례: 무기 변경
             progression.LoadFromSaveData(new SaveData());
             equipmentManager.SetEquipment(EquipmentSlotType.Weapon, weaponA1, false);
             eventManager.TriggerEnemyDeathEvent(MakeEnemy(mobData));
@@ -1445,7 +1465,6 @@ namespace Nytherion.Editor
             Require(!progression.IsMilestoneCompleted("achv_one_weapon_clear"), "한 우물 실패 사례: 다른 무기로 변경", results);
             Require(progression.IsMilestoneCompleted("achv_boss_game_master"), "보스 처치: 게임 마스터", results);
 
-            // 성공 사례: 같은 무기 다른 등급
             progression.LoadFromSaveData(new SaveData());
             equipmentManager.SetEquipment(EquipmentSlotType.Weapon, weaponA1, false);
             eventManager.TriggerEnemyDeathEvent(MakeEnemy(mobData));
@@ -1457,34 +1476,28 @@ namespace Nytherion.Editor
             Require(string.IsNullOrEmpty(progression.RunFirstKillWeaponId) && !progression.RunWeaponChanged && progression.RunSkillUseCount == 0,
                 "최종 클리어 판정 후 판 단위 상태 초기화", results);
 
-            // 석상 시련: 중간 포기(이벤트 없음) 실패, 끝까지 완수 성공
+            // 석상 시련 & 수정 방어
             progression.LoadFromSaveData(new SaveData());
             Require(!progression.IsMilestoneCompleted("achv_statue_trial"), "시련 완수 실패 사례: 중간 포기(미완료)", results);
             eventManager.TriggerStatueTrialCompleted();
             Require(progression.IsMilestoneCompleted("achv_statue_trial"), "시련 완수 성공 사례: 마지막 단계 완수", results);
 
-            // 수정 방어: 파괴(이벤트 없음) 실패, 방어 성공
             progression.LoadFromSaveData(new SaveData());
             Require(!progression.IsMilestoneCompleted("achv_crystal_defense"), "파수꾼 실패 사례: 수정 파괴(미완료)", results);
             eventManager.TriggerCrystalDefenseSucceeded();
             Require(progression.IsMilestoneCompleted("achv_crystal_defense"), "파수꾼 성공 사례: 방어 성공", results);
 
-            // 주문 난사: 99회 미달성, 100회 달성, 판 초기화 후 0회
+            // 주문 난사
             progression.LoadFromSaveData(new SaveData());
-            Action<Nytherion.GamePlay.Skills.SkillBase> raiseSkill = s =>
-                typeof(PlayerSkillManager).GetField("SkillUseSucceeded", BindingFlags.Instance | BindingFlags.NonPublic)
-                    ?.GetValue(playerSkillManager);
             var skillDelegate = (Action<Nytherion.GamePlay.Skills.SkillBase>)typeof(PlayerSkillManager)
                 .GetField("SkillUseSucceeded", BindingFlags.Instance | BindingFlags.NonPublic)
                 .GetValue(playerSkillManager);
             for (int i = 0; i < 99; i++) skillDelegate?.Invoke(null);
             Require(!progression.IsMilestoneCompleted("achv_skill_run_100") && progression.GetCurrentProgress("achv_skill_run_100") == 99,
                 "주문 난사: 스킬 99회 미달성", results);
-            // 판 초기화 -> 0회
             stageManager.ResetToStartingStage();
             Require(progression.GetCurrentProgress("achv_skill_run_100") == 0 && progression.RunSkillUseCount == 0,
                 "주문 난사: 판 초기화 후 0회", results);
-            // 다시 100회 달성
             for (int i = 0; i < 100; i++) skillDelegate?.Invoke(null);
             Require(progression.IsMilestoneCompleted("achv_skill_run_100"), "주문 난사: 스킬 100회 달성", results);
 
@@ -1523,7 +1536,7 @@ namespace Nytherion.Editor
             EquipNext(all15[14], 14);
             Require(progression.IsMilestoneCompleted("achv_relic_15"), "빈틈없이: 유물 15개 달성", results);
 
-            // 판 단위 기록 저장·재로드 유지 + 새 필드 없는 예전 저장 JSON 읽기
+            // 판 단위 기록 저장·재로드 유지 + 예전 저장 JSON 읽기
             progression.LoadFromSaveData(new SaveData());
             for (int i = 0; i < 37; i++) skillDelegate?.Invoke(null);
             equipmentManager.SetEquipment(EquipmentSlotType.Weapon, weaponA1, false);
@@ -1540,7 +1553,6 @@ namespace Nytherion.Editor
                 !progression.RunWeaponChanged,
                 "판 단위 기록 저장·재로드 유지 (스킬 37회, 첫 무기 ID, 변경 false)", results);
 
-            // 새 필드가 없는 예전 저장 JSON 파싱 검증
             string legacyJson = "{\"currencyTypes\":[],\"currencyAmounts\":[],\"progressionState\":{\"unlockedSkills\":[],\"completedMilestones\":[\"achv_boss_knight\"],\"activeProgresses\":[],\"unlockedProjectiles\":[]}}";
             File.WriteAllText(tempSavePath, legacyJson, Encoding.UTF8);
             var legacyLoaded = saveService.LoadWithResult();
@@ -1551,7 +1563,7 @@ namespace Nytherion.Editor
                 legacyLoaded.Data.progressionState.completedMilestones.Contains("achv_boss_knight"),
                 "새 필드 없는 예전 저장 JSON 정상 읽기", results);
 
-            // 씬 재진입 시뮬레이션: Dispose 후 새 Tracker 생성·구독 -> 처치 1회만 집계
+            // 씬 재진입 재구독
             progression.LoadFromSaveData(new SaveData());
             tracker.Dispose();
             var tracker2 = new AchievementTracker(
@@ -1561,7 +1573,7 @@ namespace Nytherion.Editor
             Require(progression.GetCurrentProgress("achv_kill_300") == 1, "씬 재진입 재구독 후 1회만 집계", results);
             tracker2.Dispose();
 
-            // 임시 F11 테스트 키: 진행 -> 달성 -> 유물 해금 -> 저장 보관본 일치 -> 되돌리기 -> 로드 시 테스트 해제
+            // 임시 F11 테스트 세션 검증
             progression.LoadFromSaveData(new SaveData());
             MilestoneData kill300 = milestones.First(m => m.milestoneID == "achv_kill_300");
             RelicData skull = kill300.rewards[0].relicData;
@@ -1580,158 +1592,250 @@ namespace Nytherion.Editor
             Require(duringTestSave.progressionState != null &&
                 !duringTestSave.progressionState.completedMilestones.Contains("achv_kill_300") &&
                 duringTestSave.progressionState.activeProgresses.Count == 0,
-                "임시 테스트 중 PopulateSaveData가 보관본과 일치(테스트 기록 미저장)", results);
+                "임시 테스트 중 PopulateSaveData가 원본 보관본을 저장", results);
 
             testCtrl.RevertTestState();
             Require(!progression.IsDebugTestSessionActive &&
                 !progression.IsMilestoneCompleted("achv_kill_300") &&
                 progression.GetCurrentProgress("achv_kill_300") == 0 &&
                 !progression.IsRelicUnlocked(skull),
-                "임시 테스트 Ctrl+F11 되돌리기 후 원복 확인", results);
+                "임시 테스트 Ctrl+F11 되돌리기 확인", results);
 
-            testCtrl.AdvanceTargetMilestoneQuarter(kill300);
-            Require(progression.IsDebugTestSessionActive, "임시 테스트 재진입 확인", results);
-            progression.LoadFromSaveData(new SaveData());
-            Require(!progression.IsDebugTestSessionActive, "실제 저장 불러오기(LoadFromSaveData) 후 테스트 상태 해제", results);
+            // 진열장 선택·설명칸 비공개·실시간 갱신·15개 이상 휠 넘김 검증
+            VerifySelectionDetailAndWheel(preview, progression, milestones, results);
 
-            // 페이지 이동, 끝에서 정지, 버튼 35% 불투명도, 번호표, 휠 0.15초 간격 제한 검증
-            VerifyPageNavigationAndWheel(preview, progression, results);
-
-            // 미달성 툴팁 유물 비공개·실루엣·원복·실시간 갱신 검증
-            VerifyTooltipPrivacyAndLiveUpdate(preview, progression, milestones, weaponA1, results);
-
-            // 달성 알림 동적 너비 확장 및 짧은 알림 복귀 검증
-            VerifyToastDynamicWidth(preview, progression, milestones, results);
+            // 달성 알림 동적 너비 확장 및 66단계 검증
+            VerifyToastRuntime(preview, progression, milestones, results);
 
             UnityEngine.Object.DestroyImmediate(weaponA1);
             UnityEngine.Object.DestroyImmediate(weaponA2);
             UnityEngine.Object.DestroyImmediate(weaponB);
         }
 
-        private static void VerifyPageNavigationAndWheel(Scene preview, ProgressionManager progression, List<string> results)
+        private static void VerifySelectionDetailAndWheel(
+            Scene preview,
+            ProgressionManager progression,
+            List<MilestoneData> milestones,
+            List<string> results)
         {
-            var navRoot = new GameObject("VerifyPageNavRoot", typeof(RectTransform));
-            SceneManager.MoveGameObjectToScene(navRoot, preview);
+            SupportedLanguage previousLang = LocalizationText.CurrentLanguage;
+            UnityEngine.Localization.Locale previousLocale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
+            Scene gameScene = SceneManager.GetSceneByPath(ScenePath);
+            GameSceneUIRefs sceneRefs = gameScene.IsValid() && gameScene.isLoaded
+                ? gameScene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<GameSceneUIRefs>(true)).FirstOrDefault()
+                : null;
+            Require(sceneRefs != null && sceneRefs.ProgressionMainPanel != null, "진열장 런타임 검증용 GameSceneUIRefs 확보", results);
 
-            var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(CanvasGroup));
-            panelGo.transform.SetParent(navRoot.transform, false);
-            var slotsGo = new GameObject("Slots", typeof(RectTransform));
-            slotsGo.transform.SetParent(panelGo.transform, false);
-            GameObject slotPrefabGo = AssetDatabase.LoadAssetAtPath<GameObject>(MilestoneSlotPrefabPath);
-            for (int i = 0; i < 8; i++)
-            {
-                UnityEngine.Object.Instantiate(slotPrefabGo, slotsGo.transform);
-            }
+            var root = new GameObject("VerifyCabinetRuntimeRoot", typeof(RectTransform), typeof(Canvas));
+            SceneManager.MoveGameObjectToScene(root, preview);
+            MilestoneData extraMilestone = null;
+            MilestoneUIController controller = null;
+            MilestoneUIController wheelCtrl = null;
 
-            var prevGo = new GameObject("Prev", typeof(RectTransform), typeof(Image), typeof(Button));
-            prevGo.transform.SetParent(panelGo.transform, false);
-            Button prevBtn = prevGo.GetComponent<Button>();
-            prevBtn.targetGraphic = prevGo.GetComponent<Image>();
-
-            var nextGo = new GameObject("Next", typeof(RectTransform), typeof(Image), typeof(Button));
-            nextGo.transform.SetParent(panelGo.transform, false);
-            Button nextBtn = nextGo.GetComponent<Button>();
-            nextBtn.targetGraphic = nextGo.GetComponent<Image>();
-
-            var labelRoot = new GameObject("PageLabel", typeof(RectTransform), typeof(Image));
-            labelRoot.transform.SetParent(panelGo.transform, false);
-            var labelTextGo = new GameObject("PageLabelText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            labelTextGo.transform.SetParent(labelRoot.transform, false);
-            TMP_Text labelText = labelTextGo.GetComponent<TextMeshProUGUI>();
-
-            var uiRefs = navRoot.AddComponent<GameSceneUIRefs>();
-            uiRefs.ProgressionMainPanel = panelGo;
-            uiRefs.ProgressionSlotParent = slotsGo.transform;
-            uiRefs.ProgressionPreviousPageButton = prevBtn;
-            uiRefs.ProgressionNextPageButton = nextBtn;
-            uiRefs.ProgressionPageLabelRoot = labelRoot;
-            uiRefs.ProgressionPageLabelText = labelText;
-
-            var controller = navRoot.AddComponent<MilestoneUIController>();
-            controller.Construct(null, uiRefs, progression);
-            controller.Initialize();
-            controller.Open(false);
-
-            Require(controller.CurrentPage == 0 && controller.TotalPages == 2 &&
-                prevBtn.gameObject.activeSelf && !prevBtn.interactable && Mathf.Approximately(prevBtn.targetGraphic.color.a, 0.35f) &&
-                nextBtn.gameObject.activeSelf && nextBtn.interactable && Mathf.Approximately(nextBtn.targetGraphic.color.a, 1f) &&
-                labelRoot.activeSelf && labelText.text == "1 / 2",
-                "1쪽 상태 확인 (이전 비활성 35%, 다음 활성, 번호표 1 / 2)", results);
-
-            // 1쪽에서 위로 휠 -> 끝에서 정지(순환 안 함)
-            Require(!controller.TryHandleWheelScroll(1f, 1.0f) && controller.CurrentPage == 0,
-                "1쪽에서 위로 휠 정지 (순환 없음)", results);
-
-            // 아래로 휠 -> 2쪽 이동
-            Require(controller.TryHandleWheelScroll(-1f, 1.0f) && controller.CurrentPage == 1 &&
-                prevBtn.interactable && Mathf.Approximately(prevBtn.targetGraphic.color.a, 1f) &&
-                !nextBtn.interactable && Mathf.Approximately(nextBtn.targetGraphic.color.a, 0.35f) &&
-                labelText.text == "2 / 2",
-                "아래로 휠 -> 2쪽 이동 및 버튼/번호표(2 / 2) 갱신", results);
-
-            // 2쪽에서 0.05초 뒤 위로 휠 -> 0.15초 간격 제한으로 차단
-            Require(!controller.TryHandleWheelScroll(1f, 1.05f) && controller.CurrentPage == 1,
-                "휠 0.15초 간격 제한 동작 확인", results);
-
-            // 2쪽에서 0.2초 뒤 아래로 휠 -> 끝에서 정지(순환 안 함)
-            Require(!controller.TryHandleWheelScroll(-1f, 1.20f) && controller.CurrentPage == 1,
-                "2쪽에서 아래로 휠 정지 (순환 없음)", results);
-
-            // 2쪽에서 0.2초 뒤 위로 휠 -> 1쪽 복귀
-            Require(controller.TryHandleWheelScroll(1f, 1.20f) && controller.CurrentPage == 0 && labelText.text == "1 / 2",
-                "간격 경과 후 위로 휠 -> 1쪽 복귀", results);
-
-            // 호버 유지 + 휠 쪽 넘김 시 F11 대상·툴팁 연동 및 2쪽 빈 자리 이동 시 해제 검증
-            var tooltipCanvasGo = new GameObject("VerifyNavTooltipCanvas", typeof(RectTransform), typeof(Canvas));
-            SceneManager.MoveGameObjectToScene(tooltipCanvasGo, preview);
             try
             {
-                GameObject tooltipPrefabGo = AssetDatabase.LoadAssetAtPath<GameObject>(MilestoneTooltipPrefabPath);
-                GameObject tooltipGo = UnityEngine.Object.Instantiate(tooltipPrefabGo, tooltipCanvasGo.transform);
-                MilestoneTooltip navTooltip = tooltipGo.GetComponent<MilestoneTooltip>();
+                Canvas canvas = root.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                ((RectTransform)root.transform).sizeDelta = ReferenceScreenSize;
+
+                GameObject panelClone = UnityEngine.Object.Instantiate(sceneRefs.ProgressionMainPanel, root.transform);
+                panelClone.SetActive(true);
+                Transform slotsTransform = panelClone.transform.Find("AchievementSlots");
+                MilestoneDetailView detailView = panelClone.GetComponentInChildren<MilestoneDetailView>(true);
+                TMP_Text titleText = panelClone.transform.Find("TitleText")?.GetComponent<TMP_Text>();
+                TMP_Text countText = panelClone.transform.Find("CountText")?.GetComponent<TMP_Text>();
+
+                var uiRefs = root.AddComponent<GameSceneUIRefs>();
+                uiRefs.ProgressionMainPanel = panelClone;
+                uiRefs.ProgressionTitleText = titleText;
+                uiRefs.ProgressionCountText = countText;
+                uiRefs.ProgressionSlotParent = slotsTransform;
+                uiRefs.MilestoneDetailView = detailView;
+                uiRefs.ProgressionSilhouetteMaterial = AssetDatabase.LoadAssetAtPath<Material>(SilhouetteMaterialPath);
 
                 progression.LoadFromSaveData(new SaveData());
-                var all = progression.GetAllMilestones();
-                var navSlots = slotsGo.GetComponentsInChildren<MilestoneSlotUI>(true);
-                for (int i = 0; i < navSlots.Length; i++) navSlots[i].BindTooltip(navTooltip);
-                SetField(controller, "milestoneTooltip", navTooltip);
+                controller = root.AddComponent<MilestoneUIController>();
+                controller.Construct(null, uiRefs, progression);
+                controller.Initialize();
+                controller.Open(false);
+
+                MilestoneSlotUI[] slots = slotsTransform.GetComponentsInChildren<MilestoneSlotUI>(true);
+                Require(slots.Length == 14, "진열장 런타임 슬롯 14개 확인", results);
+
+                // 열 때 첫 번째 업적 선택, 항상 정확히 1개 선택
+                Require(controller.SelectedSlot == slots[0] &&
+                    slots.Count(s => s.IsSelected) == 1 &&
+                    slots[0].OutlineRoot.gameObject.activeSelf &&
+                    slots.Skip(1).All(s => !s.OutlineRoot.gameObject.activeSelf),
+                    "창 열기 시 0번 업적 선택 및 정확히 1개만 외곽선 표시", results);
+
+                // 호버 시 선택 변경, Exit 후에도 마지막 선택 유지
+                slots[4].OnPointerEnter(null);
+                Require(controller.SelectedSlot == slots[4] &&
+                    slots.Count(s => s.IsSelected) == 1 &&
+                    controller.HoveredMilestone == milestones[4],
+                    "4번 칸(사냥꾼) 호버 시 선택 전환 및 HoveredMilestone 일치", results);
+
+                slots[4].OnPointerExit(null);
+                Require(controller.SelectedSlot == slots[4] &&
+                    slots.Count(s => s.IsSelected) == 1 &&
+                    slots[4].OutlineRoot.gameObject.activeSelf,
+                    "마우스 이탈 후에도 마지막 선택 유지", results);
+
+                // F11 진행 -> 달성 -> Ctrl+F11 되돌리기 즉시 갱신
                 var testCtrl = new AchievementDebugTestController(progression, controller, uiRefs);
+                Require(testCtrl.ResolveTargetMilestone() == milestones[4], "F11 대상이 선택된 업적(사냥꾼)과 일치", results);
 
-                // 1쪽 0번 칸 호버 -> 휠로 2쪽 이동 -> F11 대상과 툴팁이 2쪽 0번 칸(all[8])으로 유지·갱신
-                navSlots[0].OnPointerEnter(null);
-                Require(controller.HoveredMilestone == all[0] && testCtrl.ResolveTargetMilestone() == all[0] && navTooltip.IsVisible,
-                    "1쪽 0번 칸 호버 시 F11 대상 및 전용 툴팁 확인", results);
+                testCtrl.AdvanceTargetMilestoneQuarter();
+                Require(slots[4].StandBarRoot.activeSelf &&
+                    detailView.ProgressText.text == "75 / 300" &&
+                    detailView.RewardValueText.text == "???",
+                    "F11 진행 시 받침대 막대·설명칸 진행도 즉시 갱신 및 보상 비공개 유지", results);
 
-                Require(controller.TryHandleWheelScroll(-1f, 2.00f) && controller.CurrentPage == 1,
-                    "호버 중 휠로 2쪽 이동", results);
-                Require(controller.HoveredMilestone == all[8] && testCtrl.ResolveTargetMilestone() == all[8] &&
-                    navTooltip.IsVisible && navTooltip.NameText.text == all[8].DisplayTitle,
-                    "호버 중 2쪽 이동 후 F11 대상·전용 툴팁이 새 쪽 같은 자리(achv_set_6)로 유지", results);
+                testCtrl.CompleteTargetMilestone();
+                RelicData skull = milestones[4].rewards[0].relicData;
+                LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
+                Require(slots[4].LightImage.gameObject.activeSelf &&
+                    !slots[4].StandBarRoot.activeSelf &&
+                    countText.text == "1 / 14" &&
+                    detailView.ProgressText.text == "달성" &&
+                    detailView.RewardValueText.text == skull.koreanName &&
+                    detailView.IconImage.color == Color.white,
+                    "Shift+F11 달성 시 조명·달성수(1 / 14)·설명칸 보상/색상 즉시 갱신", results);
 
-                // 1쪽 복귀 후 6번 칸(2쪽에서는 빈 자리) 호버 -> 휠로 2쪽 이동 -> 대상과 툴팁 모두 해제
-                navSlots[0].OnPointerExit(null);
-                Require(controller.TryHandleWheelScroll(1f, 2.30f) && controller.CurrentPage == 0,
-                    "1쪽 복귀 확인", results);
-                navSlots[6].OnPointerEnter(null);
-                Require(controller.HoveredMilestone == all[6] && navTooltip.IsVisible,
-                    "1쪽 6번 칸 호버 확인", results);
+                testCtrl.RevertTestState();
+                Require(!slots[4].LightImage.gameObject.activeSelf &&
+                    !slots[4].StandBarRoot.activeSelf &&
+                    countText.text == "0 / 14" &&
+                    detailView.ProgressText.text == "0 / 300" &&
+                    detailView.RewardValueText.text == "???",
+                    "Ctrl+F11 되돌리기 시 칸·달성수·설명칸 즉시 복귀", results);
 
-                Require(controller.TryHandleWheelScroll(-1f, 2.60f) && controller.CurrentPage == 1,
-                    "6번 칸 호버 중 2쪽 이동", results);
-                Require(!navSlots[6].gameObject.activeSelf && controller.HoveredMilestone == null && !navTooltip.IsVisible,
-                    "2쪽 빈 자리 이동 시 호버 대상과 전용 툴팁 해제 확인", results);
+                // 14종 x 한/영 x 미달성/달성 설명칸 비공개·2줄 이내·보상 말줄임 0 검증
+                var allRelicKr = milestones.Select(m => m.rewards[0].relicData?.koreanName).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().ToList();
+                var allRelicEn = milestones.Select(m => m.rewards[0].relicData?.EnglishName).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().ToList();
+                Material silhouetteMat = AssetDatabase.LoadAssetAtPath<Material>(SilhouetteMaterialPath);
+
+                foreach (SupportedLanguage lang in new[] { SupportedLanguage.Korean, SupportedLanguage.English })
+                {
+                    SetVerificationLanguage(lang);
+                    var forbidden = lang == SupportedLanguage.Korean ? allRelicKr : allRelicEn;
+                    for (int i = 0; i < milestones.Count; i++)
+                    {
+                        MilestoneData m = milestones[i];
+                        RelicData relic = m.rewards[0].relicData;
+                        string expectedReward = lang == SupportedLanguage.Korean ? relic.koreanName : relic.EnglishName;
+
+                        foreach (bool done in new[] { false, true })
+                        {
+                            detailView.Show(m, done, done ? m.targetValue : 0, m.targetValue, silhouetteMat);
+                            if (lang == SupportedLanguage.English)
+                            {
+                                // Edit Mode에서는 LocalizationSettings가 미초기화될 수 있으므로 StringTable 영어 문구를 직접 반영해 실측한다.
+                                detailView.NameText.text = GetLocalizedTableValue(LocalizationTables.Progression, LocalizationKeys.MilestoneTitle(m.milestoneID), true, Specs[i].TitleEn);
+                                detailView.DescriptionText.text = GetLocalizedTableValue(LocalizationTables.Progression, LocalizationKeys.MilestoneDescription(m.milestoneID), true, Specs[i].DescriptionEn);
+                            }
+                            detailView.DescriptionText.ForceMeshUpdate(true, true);
+                            int lines = detailView.DescriptionText.textInfo.lineCount;
+                            Require(lines <= 2, $"설명 2줄 이내 ({lang}, {m.milestoneID}): {lines}줄", null);
+
+                            if (!done)
+                            {
+                                bool leaked = forbidden.Any(n =>
+                                    detailView.RewardValueText.text.Contains(n) ||
+                                    detailView.DescriptionText.text.Contains(n));
+                                Require(!leaked && detailView.RewardValueText.text == "???",
+                                    $"미달성 설명칸 유물 이름 비노출 ({lang}, {m.milestoneID})", null);
+                                Require(detailView.IconImage.material == silhouetteMat &&
+                                    detailView.IconImage.color == (Color)DetailSilhouetteColor,
+                                    $"미달성 설명칸 실루엣 #6a5444 적용 ({lang}, {m.milestoneID})", null);
+                            }
+                            else
+                            {
+                                Require(detailView.RewardValueText.text == expectedReward,
+                                    $"달성 설명칸 유물 이름 표시 ({lang}, {m.milestoneID})", null);
+                                float rewardW = detailView.RewardValueText.GetPreferredValues(detailView.RewardValueText.text).x;
+                                float rewardMaxW = detailView.RewardValueText.rectTransform.sizeDelta.x;
+                                float rewardRightEdge = detailView.RewardValueText.rectTransform.anchoredPosition.x + rewardW;
+                                Require(rewardW <= rewardMaxW && rewardRightEdge <= MilestoneDetailView.RewardRightEdgeX + 0.5f,
+                                    $"보상 이름 말줄임 없음 ({lang}, {m.milestoneID}): \"{expectedReward}\" {rewardW:0.#}/{rewardMaxW:0.#} (right={rewardRightEdge:0.#}<=1506)", null);
+                            }
+                        }
+                    }
+                }
+                results.Add("PASS 14종 x 한/영 x 미달성/달성 설명칸 비공개(???)·2줄 이내·보상 말줄임 0 검증");
+
+                // 15개 이상일 때 휠 넘김 및 새 쪽 첫 업적 자동 선택 검증
+                extraMilestone = UnityEngine.Object.Instantiate(milestones[0]);
+                extraMilestone.milestoneID = "achv_verify_extra_15";
+                extraMilestone.title = "추가 업적";
+                var all15 = new MilestoneData[15];
+                for (int i = 0; i < 14; i++) all15[i] = milestones[i];
+                all15[14] = extraMilestone;
+
+                wheelCtrl = root.AddComponent<MilestoneUIController>();
+                SetField(wheelCtrl, "milestonesToDisplay", all15);
+                wheelCtrl.Construct(null, uiRefs, progression);
+                wheelCtrl.Initialize();
+                wheelCtrl.Open(false);
+                Require(wheelCtrl.TotalPages == 2 && wheelCtrl.CurrentPage == 0 && wheelCtrl.SelectedMilestone == all15[0],
+                    "15개 업적 시 2쪽 구성 및 1쪽 첫 업적 선택 확인", results);
+                Require(wheelCtrl.TryHandleWheelScroll(-1f, 1.0f) && wheelCtrl.CurrentPage == 1 && wheelCtrl.SelectedMilestone == all15[14],
+                    "휠 아래로 스크롤 -> 2쪽 이동 및 2쪽 첫 업적 자동 선택 확인", results);
+                Require(!wheelCtrl.TryHandleWheelScroll(1f, 1.05f) && wheelCtrl.CurrentPage == 1,
+                    "휠 0.15초 간격 제한 동작 확인", results);
+                Require(wheelCtrl.TryHandleWheelScroll(1f, 1.25f) && wheelCtrl.CurrentPage == 0 && wheelCtrl.SelectedMilestone == all15[0],
+                    "휠 위로 스크롤 -> 1쪽 복귀 및 1쪽 첫 업적 자동 선택 확인", results);
+                wheelCtrl.Close();
+                controller.Close();
             }
             finally
             {
-                UnityEngine.Object.DestroyImmediate(tooltipCanvasGo);
+                if (wheelCtrl != null) InvokeMethod(wheelCtrl, "OnDestroy");
+                if (controller != null) InvokeMethod(controller, "OnDestroy");
+                if (root != null)
+                {
+                    foreach (MilestoneSlotUI s in root.GetComponentsInChildren<MilestoneSlotUI>(true))
+                        InvokeMethod(s, "OnDestroy");
+                }
+                RestoreVerificationLanguage(previousLang, previousLocale);
+                if (extraMilestone != null) UnityEngine.Object.DestroyImmediate(extraMilestone);
+                UnityEngine.Object.DestroyImmediate(root);
             }
-
-            controller.Close();
         }
 
-        private static void VerifyUIAndKeyGuide(List<MilestoneData> milestones, List<string> results)
+        private static void VerifyCabinetUIAndKeyGuide(List<MilestoneData> milestones, List<string> results)
         {
-            // GameScene UI 참조 확인
+            // 1. 17개 진열장/토스트 + 2개 키 안내 임포트 설정 검증 (+ 원본 폴더 F/Achievement 일치 확인)
+            foreach (string path in CabinetSpriteFiles)
+            {
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                Require(imp != null, "TextureImporter 로드: " + Path.GetFileName(path), null);
+                var settings = new TextureImporterSettings();
+                imp.ReadTextureSettings(settings);
+                string fn = Path.GetFileName(path);
+                bool isToast = string.Equals(fn, "Toast.png", StringComparison.OrdinalIgnoreCase) ||
+                               string.Equals(fn, "Toast_Done.png", StringComparison.OrdinalIgnoreCase);
+                Vector4 expectedBorder = isToast ? new Vector4(17f, 0f, 17f, 0f) : Vector4.zero;
+                if (fn.StartsWith("Cabinet_", StringComparison.OrdinalIgnoreCase))
+                {
+                    string srcPath = Path.Combine(SourceCabinetSpritesDir, fn);
+                    Require(File.Exists(srcPath) && File.ReadAllBytes(srcPath).SequenceEqual(File.ReadAllBytes(path)),
+                        "원본 그림 일치 확인: " + fn, null);
+                }
+                Require(imp.textureType == TextureImporterType.Sprite &&
+                    imp.spriteImportMode == SpriteImportMode.Single &&
+                    Mathf.Approximately(imp.spritePixelsPerUnit, 100f) &&
+                    imp.filterMode == FilterMode.Point &&
+                    imp.textureCompression == TextureImporterCompression.Uncompressed &&
+                    !imp.mipmapEnabled &&
+                    settings.spriteMeshType == SpriteMeshType.FullRect &&
+                    imp.spriteBorder == expectedBorder,
+                    "임포트 설정 확인: " + fn, null);
+            }
+            results.Add($"PASS 스프라이트 {CabinetSpriteFiles.Length}종 임포트 설정 및 진열장 11종 원본 일치 확인 (Toast/Toast_Done border 17,0,17,0 포함)");
+
+            // 2. GameScene 진열장 배치 검증
             Scene scene = SceneManager.GetSceneByPath(ScenePath);
             Require(scene.IsValid() && scene.isLoaded, "GameScene 로드 상태 확인", results);
 
@@ -1743,11 +1847,7 @@ namespace Nytherion.Editor
                 uiRefs.ProgressionTitleText != null &&
                 uiRefs.ProgressionCountText != null &&
                 uiRefs.ProgressionSlotParent != null &&
-                uiRefs.ProgressionPreviousPageButton != null &&
-                uiRefs.ProgressionNextPageButton != null &&
-                uiRefs.ProgressionPageLabelRoot != null &&
-                uiRefs.ProgressionPageLabelText != null &&
-                uiRefs.MilestoneTooltip != null &&
+                uiRefs.MilestoneDetailView != null &&
                 uiRefs.ProgressionToastSprite != null &&
                 uiRefs.ProgressionToastDoneSprite != null &&
                 uiRefs.ProgressionSlotSprite != null &&
@@ -1757,89 +1857,94 @@ namespace Nytherion.Editor
                 uiRefs.ProgressionSilhouetteMaterial != null &&
                 uiRefs.ProgressionBoldFont != null &&
                 uiRefs.ProgressionRegularFont != null,
-                "UI·번호표·전용 툴팁 및 토스트 직렬화 참조 누락 없음", results);
+                "GameSceneUIRefs 진열장·설명칸·토스트 참조 누락 없음", results);
 
-            // 전용 툴팁 씬 배치 확인 (612x356 기본, Sliced 0.25, 상태 칩·보상 머리말, 마지막 자식, raycastTarget/blocksRaycasts=false)
-            RectTransform tooltipRect = uiRefs.MilestoneTooltip.GetComponent<RectTransform>();
-            Image tooltipBg = uiRefs.MilestoneTooltip.GetComponent<Image>();
-            CanvasGroup tooltipCg = uiRefs.MilestoneTooltip.GetComponent<CanvasGroup>();
-            bool allTooltipRaycastOff = uiRefs.MilestoneTooltip.GetComponentsInChildren<Graphic>(true).All(g => !g.raycastTarget);
-            Require(tooltipRect != null && tooltipRect.sizeDelta == new Vector2(MilestoneTooltip.TooltipWidth, MilestoneTooltip.BaseTooltipHeight) &&
-                tooltipBg != null && tooltipBg.type == Image.Type.Sliced && Mathf.Approximately(tooltipBg.pixelsPerUnitMultiplier, 0.25f) &&
-                tooltipCg != null && !tooltipCg.blocksRaycasts && allTooltipRaycastOff &&
-                uiRefs.MilestoneTooltip.StatusChipImage != null && uiRefs.MilestoneTooltip.RewardHeaderText != null &&
-                uiRefs.MilestoneTooltip.transform.parent == uiRefs.ProgressionMainPanel.transform &&
-                uiRefs.MilestoneTooltip.transform.GetSiblingIndex() == uiRefs.ProgressionMainPanel.transform.childCount - 1,
-                "전용 툴팁 V11 씬 배치 확인 (612x356 Sliced 0.25, 상태 칩, 최상단 자식, raycastTarget/blocksRaycasts=false)", results);
+            GameObject panel = uiRefs.ProgressionMainPanel;
+            RectTransform panelRect = panel.GetComponent<RectTransform>();
+            Require(panelRect != null && panelRect.sizeDelta == CabinetSize && panelRect.localScale == Vector3.one,
+                $"진열장 루트 크기 {CabinetSize.x}x{CabinetSize.y}, localScale=1 확인", results);
 
-            // 책 6배 크기 및 1920x1080 화면 안 배치 확인 (버튼·번호표 포함)
-            RectTransform bookRect = uiRefs.ProgressionMainPanel.GetComponent<RectTransform>();
-            Require(bookRect != null && bookRect.sizeDelta == BookSize && bookRect.localScale == Vector3.one &&
-                BookSize.x <= 1920f && BookSize.y <= 1080f,
-                $"책 6배 크기({BookSize.x}x{BookSize.y}, localScale=1) 1920x1080 내부 확인", results);
+            // ProgressionPanel 자체 Canvas(overrideSorting=true, sortingOrder=400) 및 GraphicRaycaster 검증
+            Canvas panelCanvas = panel.GetComponent<Canvas>();
+            GraphicRaycaster panelRaycaster = panel.GetComponent<GraphicRaycaster>();
+            Canvas relicCanvas = FindRelicCanvas(scene);
+            AdditionalCanvasShaderChannels expectedChannels = relicCanvas != null
+                ? relicCanvas.additionalShaderChannels
+                : DefaultAdditionalShaderChannels;
+            int expectedLayerId = relicCanvas != null ? relicCanvas.sortingLayerID : 0;
+            Require(panelCanvas != null &&
+                panelCanvas.overrideSorting &&
+                panelCanvas.sortingOrder == ProgressionSortingOrder &&
+                panelCanvas.sortingLayerID == expectedLayerId &&
+                panelCanvas.additionalShaderChannels == expectedChannels &&
+                !panelCanvas.vertexColorAlwaysGammaSpace &&
+                panelRaycaster != null,
+                $"ProgressionPanel Canvas(overrideSorting=true, sortingOrder={ProgressionSortingOrder}, channels={(int)expectedChannels}, layer={expectedLayerId}, vertexColorAlwaysGammaSpace=false) 및 GraphicRaycaster 확인",
+                results);
+            Require(panel.GetComponentsInChildren<LayoutGroup>(true).Length == 0,
+                "진열장 내부 LayoutGroup 0개 확인", results);
+            Require(panel.GetComponentsInChildren<MilestoneTooltip>(true).Length == 0 &&
+                panel.transform.Find("PreviousPageButton") == null &&
+                panel.transform.Find("NextPageButton") == null &&
+                panel.transform.Find("PageLabel") == null,
+                "기존 MilestoneTooltip·쪽 화살표·쪽 번호표 씬 제거 확인", results);
 
-            float bookLeft = (1920f - BookSize.x) * 0.5f;
-            float bookTop = (1080f - BookSize.y) * 0.5f;
-            RectTransform prevRect = uiRefs.ProgressionPreviousPageButton.GetComponent<RectTransform>();
-            RectTransform nextRect = uiRefs.ProgressionNextPageButton.GetComponent<RectTransform>();
-            RectTransform labelRect = uiRefs.ProgressionPageLabelRoot.GetComponent<RectTransform>();
-            Image labelBgImg = uiRefs.ProgressionPageLabelRoot.GetComponent<Image>();
+            // 3. 14칸 위치·크기·외곽선 12장·그리기 순서 검증
+            MilestoneSlotUI[] slots = uiRefs.ProgressionSlotParent.GetComponentsInChildren<MilestoneSlotUI>(true);
+            Require(slots.Length == 14, $"진열장 슬롯 14칸 확인 ({slots.Length}칸)", results);
 
-            Require(prevRect.anchoredPosition == PrevArrowPosition && prevRect.sizeDelta == PageArrowSize &&
-                uiRefs.ProgressionPreviousPageButton.transition == Selectable.Transition.SpriteSwap &&
-                uiRefs.ProgressionPreviousPageButton.spriteState.highlightedSprite != null &&
-                uiRefs.ProgressionPreviousPageButton.navigation.mode == Navigation.Mode.None &&
-                bookLeft + prevRect.anchoredPosition.x >= 0f,
-                "이전 쪽 버튼 위치·크기·SpriteSwap·Navigation None·화면 내부 확인", results);
+            for (int i = 0; i < 14; i++)
+            {
+                RectTransform sr = slots[i].GetComponent<RectTransform>();
+                float expX = (10 + (i % 7) * 35) * 6f;
+                float expY = -(19 + (i / 7) * 47) * 6f;
+                Require(sr.anchoredPosition == new Vector2(expX, expY) && sr.sizeDelta == SlotSize,
+                    $"슬롯 {i} 좌표/크기 ({expX}, {expY}) 210x270", null);
+                Require(slots[i].OutlineImages != null && slots[i].OutlineImages.Length == 12 &&
+                    slots[i].OutlineImages.All(img => img != null && !img.raycastTarget && img.color == Color.white),
+                    $"슬롯 {i} 외곽선 12장·흰색·raycastTarget=false", null);
+                Require(slots[i].StandImage.transform.GetSiblingIndex() < slots[i].OutlineRoot.GetSiblingIndex() &&
+                    slots[i].OutlineRoot.GetSiblingIndex() < slots[i].IconImage.transform.GetSiblingIndex(),
+                    $"슬롯 {i} 외곽선 그리기 순서(받침대 앞, 유물 뒤)", null);
+            }
+            results.Add("PASS 14칸 정수 좌표·210x270 크기·외곽선 12장·그리기 순서 확인");
 
-            Require(nextRect.anchoredPosition == NextArrowPosition && nextRect.sizeDelta == PageArrowSize &&
-                uiRefs.ProgressionNextPageButton.transition == Selectable.Transition.SpriteSwap &&
-                uiRefs.ProgressionNextPageButton.spriteState.highlightedSprite != null &&
-                uiRefs.ProgressionNextPageButton.navigation.mode == Navigation.Mode.None &&
-                bookLeft + nextRect.anchoredPosition.x + nextRect.sizeDelta.x <= 1920f,
-                "다음 쪽 버튼 위치·크기·SpriteSwap·Navigation None·화면 내부 확인", results);
-
-            Require(labelRect.anchoredPosition == PageLabelPosition && labelRect.sizeDelta == PageLabelSize &&
-                labelBgImg != null && !labelBgImg.raycastTarget &&
-                !uiRefs.ProgressionPageLabelText.raycastTarget &&
-                bookTop - labelRect.anchoredPosition.y + labelRect.sizeDelta.y <= 1080f,
-                "쪽 번호표 위치·크기·raycastTarget=false·화면 내부 확인", results);
-
-            var slots = uiRefs.ProgressionSlotParent.GetComponentsInChildren<MilestoneSlotUI>(true);
-            Require(slots.Length == 8, "책 슬롯 8칸 배치 확인 (" + slots.Length + "칸)", results);
-
-            // 1쪽 8칸 / 2쪽 6칸 페이지 분배 및 한/영 글자 넘침 검증
-            int page1Count = Mathf.Min(8, milestones.Count);
-            int page2Count = Mathf.Max(0, milestones.Count - 8);
-            Require(page1Count == 8 && page2Count == 6, $"페이지 분배 확인 (1쪽 {page1Count}칸, 2쪽 {page2Count}칸)", results);
-
+            // 4. 유물 14개 하단 정렬(슬롯 y=156, 토스트 y=100) 및 이름표 210px 이내 검증
             MilestoneSlotUI sampleSlot = AssetDatabase.LoadAssetAtPath<GameObject>(MilestoneSlotPrefabPath)?.GetComponent<MilestoneSlotUI>();
-            Require(sampleSlot != null && sampleSlot.TitleText != null && sampleSlot.ConditionText != null, "MilestoneSlot 프리팹 텍스트 컴포넌트 확인", results);
-            float titleMaxWidth = sampleSlot.TitleText.rectTransform.sizeDelta.x;
-            float condMaxWidth = sampleSlot.ConditionText.rectTransform.sizeDelta.x;
+            Require(sampleSlot != null && sampleSlot.TitleText != null, "MilestoneSlot 프리팹 TitleText 확인", results);
+
             for (int i = 0; i < Specs.Length; i++)
             {
-                AchievementSpec spec = Specs[i];
-                Vector2 titleKr = sampleSlot.TitleText.GetPreferredValues(spec.TitleKr);
-                Vector2 condKr = sampleSlot.ConditionText.GetPreferredValues(spec.ConditionKr);
-                Vector2 titleEn = sampleSlot.TitleText.GetPreferredValues(spec.TitleEn);
-                Vector2 condEn = sampleSlot.ConditionText.GetPreferredValues(spec.ConditionEn);
-                Require(titleKr.x <= titleMaxWidth && condKr.x <= condMaxWidth &&
-                    titleEn.x <= titleMaxWidth && condEn.x <= condMaxWidth,
-                    $"한/영 글자 넘침 없음: {spec.Id} (KR {titleKr.x:0.#}/{condKr.x:0.#}, EN {titleEn.x:0.#}/{condEn.x:0.#} <= {titleMaxWidth})", results);
-            }
+                MilestoneData m = milestones[i];
+                int padPx = m.iconBottomPadding;
+                // 32x32 -> 슬롯 96x96 (3x): 위쪽 y = 60 + pad*3, 실제 아래 끝 = (60 + pad*3) + (32 - pad)*3 = 156
+                float slotOpaqueBottom = (60f + padPx * 3f) + (32f - padPx) * 3f;
+                // 32x32 -> 토스트 64x64 (2x): 위쪽 y = 36 + pad*2, 실제 아래 끝 = (36 + pad*2) + (32 - pad)*2 = 100
+                float toastOpaqueBottom = (36f + padPx * 2f) + (32f - padPx) * 2f;
+                Require(Mathf.Approximately(slotOpaqueBottom, 156f) && Mathf.Approximately(toastOpaqueBottom, 100f),
+                    $"유물 바닥 정렬 {m.milestoneID}: slot={slotOpaqueBottom}, toast={toastOpaqueBottom}", null);
 
-            // KeyGuideHUD 프리팹 검증 (4개 아이콘, -90/-30/30/90, 48x54, raycastTarget=false)
+                float krW = sampleSlot.TitleText.GetPreferredValues(Specs[i].TitleKr).x;
+                float enW = sampleSlot.TitleText.GetPreferredValues(Specs[i].TitleEn).x;
+                Require(krW <= 210f && enW <= 210f,
+                    $"이름표 210px 이내 ({Specs[i].Id}): KR={krW:0.#}, EN={enW:0.#}", null);
+            }
+            results.Add("PASS 유물 14개 실제 아래 끝 받침대 윗면 일치(슬롯 156px, 토스트 100px) 및 이름표 210px 이내 확인");
+
+            // 5. '가' 글자 상자 세로 가운데 오차 <= 2px 계측 (PreviewScene 복제본에서 TMP 메시 실측)
+            VerifyKoreanGlyphCenterAlignment(uiRefs, results);
+
+            // 6. KeyGuideHUD 프리팹 검증
             GameObject keyGuidePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(KeyGuidePrefabPath);
             Require(keyGuidePrefab != null, "KeyGuideHUD 프리팹 로드", results);
-            var expected = new (string name, float x)[]
+            var expectedKeys = new (string name, float x)[]
             {
                 ("Inventory", -90f),
                 ("Relic", -30f),
                 ("Skill", 30f),
                 ("Progression", 90f),
             };
-            foreach (var e in expected)
+            foreach (var e in expectedKeys)
             {
                 Transform child = keyGuidePrefab.transform.Find(e.name);
                 RectTransform rect = child as RectTransform;
@@ -1852,289 +1957,87 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void VerifyTooltipPrivacyAndLiveUpdate(
-            Scene preview,
-            ProgressionManager progression,
-            List<MilestoneData> milestones,
-            WeaponData sampleItem,
-            List<string> results)
+        private static void VerifyKoreanGlyphCenterAlignment(GameSceneUIRefs uiRefs, List<string> results)
         {
-            var previousTooltipPanel = Nytherion.UI.Components.TooltipPanel.Instance;
-            SupportedLanguage previousLang = LocalizationText.CurrentLanguage;
-            var root = new GameObject("VerifyTooltipRoot", typeof(RectTransform), typeof(Canvas));
-            SceneManager.MoveGameObjectToScene(root, preview);
-
+            Scene measureScene = EditorSceneManager.NewPreviewScene();
             try
             {
-                Canvas canvas = root.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                RectTransform canvasRect = root.GetComponent<RectTransform>();
-                canvasRect.sizeDelta = new Vector2(1920f, 1080f);
+                var canvasGo = new GameObject("GlyphMeasureCanvas", typeof(RectTransform), typeof(Canvas));
+                SceneManager.MoveGameObjectToScene(canvasGo, measureScene);
+                canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+                ((RectTransform)canvasGo.transform).sizeDelta = ReferenceScreenSize;
 
-                // TooltipPanel이 업적 칸에서 호출되지 않는지 감시용 더미 인스턴스
-                var dummyTpGo = new GameObject("DummyTooltipPanel", typeof(RectTransform));
-                dummyTpGo.transform.SetParent(root.transform, false);
-                var dummyPanel = new GameObject("Panel", typeof(RectTransform));
-                dummyPanel.transform.SetParent(dummyTpGo.transform, false);
-                var dummyCg = dummyTpGo.AddComponent<CanvasGroup>();
-                var dummyName = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
-                dummyName.transform.SetParent(dummyPanel.transform, false);
-                var dummyDesc = new GameObject("Desc", typeof(RectTransform), typeof(TextMeshProUGUI));
-                dummyDesc.transform.SetParent(dummyPanel.transform, false);
-                var dummyImg = new GameObject("Img", typeof(RectTransform), typeof(Image));
-                dummyImg.transform.SetParent(dummyPanel.transform, false);
-                typeof(Nytherion.UI.Components.TooltipPanel)
-                    .GetProperty("Instance", BindingFlags.Static | BindingFlags.Public)
-                    .SetValue(null, null);
-                var dummyTp = dummyTpGo.AddComponent<Nytherion.UI.Components.TooltipPanel>();
-                SetField(dummyTp, "panel", dummyPanel);
-                SetField(dummyTp, "canvasGroup", dummyCg);
-                SetField(dummyTp, "nameText", dummyName.GetComponent<TextMeshProUGUI>());
-                SetField(dummyTp, "descriptionText", dummyDesc.GetComponent<TextMeshProUGUI>());
-                SetField(dummyTp, "itemImage", dummyImg.GetComponent<Image>());
-                dummyTp.Initialize();
-                Require(!dummyPanel.activeSelf, "감시용 TooltipPanel 초기 비활성 확인", results);
+                GameObject panelClone = UnityEngine.Object.Instantiate(uiRefs.ProgressionMainPanel, canvasGo.transform);
+                panelClone.SetActive(true);
+                RectTransform panelRect = panelClone.GetComponent<RectTransform>();
+                Canvas.ForceUpdateCanvases();
 
-                // 전용 MilestoneTooltip 프리팹 인스턴스 생성
-                GameObject tooltipPrefabGo = AssetDatabase.LoadAssetAtPath<GameObject>(MilestoneTooltipPrefabPath);
-                Require(tooltipPrefabGo != null, "MilestoneTooltip 프리팹 로드", results);
-                GameObject tooltipGo = UnityEngine.Object.Instantiate(tooltipPrefabGo, root.transform);
-                MilestoneTooltip tooltip = tooltipGo.GetComponent<MilestoneTooltip>();
-                Material silhouetteMat = AssetDatabase.LoadAssetAtPath<Material>(SilhouetteMaterialPath);
-
-                var allRelicNamesKr = milestones
-                    .Select(m => m.rewards[0].relicData?.koreanName)
-                    .Where(s => !string.IsNullOrWhiteSpace(s))
-                    .Distinct().ToList();
-                var allRelicNamesEn = milestones
-                    .Select(m => m.rewards[0].relicData?.EnglishName)
-                    .Where(s => !string.IsNullOrWhiteSpace(s))
-                    .Distinct().ToList();
-
-                // V11 실제 글자 잉크 영역 계측 (14종 x 한/영 x 미달성/달성)
-                // Progression_Tooltip.png (153x89, 4x=612x356): 구분선 하단 y=112, 보상 칸 상단 y=180+k (높이-176)
-                const float dividerBottomY = 112f;
-                const float rewardBoxFromBottom = 176f;
-                var metricLines = new List<string>();
-                var layoutIssues = new List<string>();
-                float minAboveGap = float.MaxValue, maxAboveGap = float.MinValue;
-                float minBelowGap = float.MaxValue, maxBelowGap = float.MinValue;
-
-                bool TryMeasureInkY(TextMeshProUGUI tmp, out float topFromRoot, out float bottomFromRoot, out int lineCount)
+                float MeasureGaCenterFromPanelTop(TMP_Text tmp)
                 {
+                    string prev = tmp.text;
+                    tmp.text = "가";
                     tmp.ForceMeshUpdate(true, true);
-                    TMP_TextInfo info = tmp.textInfo;
-                    lineCount = info.lineCount;
-                    float rectTopFromRoot = -tmp.rectTransform.anchoredPosition.y;
-                    float minY = float.MaxValue;
-                    float maxY = float.MinValue;
-                    for (int c = 0; c < info.characterCount; c++)
-                    {
-                        TMP_CharacterInfo ch = info.characterInfo[c];
-                        if (!ch.isVisible) continue;
-                        float charTop = rectTopFromRoot - ch.topLeft.y;
-                        float charBot = rectTopFromRoot - ch.bottomLeft.y;
-                        if (charTop < minY) minY = charTop;
-                        if (charBot > maxY) maxY = charBot;
-                    }
-                    if (minY == float.MaxValue)
-                    {
-                        topFromRoot = bottomFromRoot = rectTopFromRoot;
-                        return false;
-                    }
-                    topFromRoot = minY;
-                    bottomFromRoot = maxY;
-                    return true;
+                    TMP_CharacterInfo ch = tmp.textInfo.characterInfo[0];
+                    Vector3 midLocal = new Vector3(0f, (ch.topLeft.y + ch.bottomLeft.y) * 0.5f, 0f);
+                    Vector3 midWorld = tmp.rectTransform.TransformPoint(midLocal);
+                    Vector3 midInPanel = panelRect.InverseTransformPoint(midWorld);
+                    tmp.text = prev;
+                    // panelRect pivot=(0.5,0.5), height=876 -> top is +438, so distance from top = 438 - midInPanel.y
+                    return CabinetSize.y * 0.5f - midInPanel.y;
                 }
 
-                foreach (SupportedLanguage lang in new[] { SupportedLanguage.Korean, SupportedLanguage.English })
+                TMP_Text title = panelClone.transform.Find("TitleText").GetComponent<TMP_Text>();
+                TMP_Text count = panelClone.transform.Find("CountText").GetComponent<TMP_Text>();
+                MilestoneDetailView dv = panelClone.GetComponentInChildren<MilestoneDetailView>(true);
+                MilestoneSlotUI slot0 = panelClone.transform.Find("AchievementSlots").GetComponentInChildren<MilestoneSlotUI>(true);
+
+                var checks = new (string label, TMP_Text tmp, float targetY)[]
                 {
-                    LocalizationText.SetTemporaryLanguage(lang);
-                    var forbiddenNames = lang == SupportedLanguage.Korean ? allRelicNamesKr : allRelicNamesEn;
+                    ("헤더 제목", title, 57.6f),
+                    ("헤더 달성수", count, 57.6f),
+                    ("슬롯0 이름표", slot0.TitleText, 114f + 241.8f),
+                    ("설명칸 이름", dv.NameText, 720f),
+                    ("설명칸 설명 1줄", dv.DescriptionText, 774f),
+                    ("설명칸 진행수", dv.ProgressText, 723f),
+                    ("설명칸 보상 헤더", dv.RewardHeaderText, 792f),
+                    ("설명칸 보상 값", dv.RewardValueText, 792f),
+                };
 
-                    for (int i = 0; i < milestones.Count; i++)
-                    {
-                        MilestoneData m = milestones[i];
-                        RelicData relic = m.rewards[0].relicData;
-                        string expectedName = lang == SupportedLanguage.Korean ? relic.koreanName : relic.EnglishName;
-
-                        foreach (bool done in new[] { false, true })
-                        {
-                            tooltip.Show(null, m, done, done ? m.targetValue : 0, m.targetValue, silhouetteMat);
-
-                            if (!done)
-                            {
-                                bool leaked = forbiddenNames.Any(n =>
-                                    tooltip.RewardText.text.Contains(n) || tooltip.DescriptionText.text.Contains(n));
-                                Require(!leaked && tooltip.RewardText.text == "???",
-                                    $"미달성 전용 툴팁 유물 비공개 ({lang}, {m.milestoneID})", null);
-                                Require(tooltip.IconImage.material == silhouetteMat &&
-                                    tooltip.IconImage.color == (Color)SilhouetteColor,
-                                    $"미달성 전용 툴팁 실루엣 적용 ({lang}, {m.milestoneID})", null);
-                            }
-                            else
-                            {
-                                Require(tooltip.RewardText.text == expectedName,
-                                    $"달성 전용 툴팁 유물 이름 표시 ({lang}, {m.milestoneID})", null);
-                                Require(tooltip.IconImage.material == tooltip.IconImage.defaultMaterial &&
-                                    tooltip.IconImage.color == Color.white,
-                                    $"달성 전용 툴팁 원래 색 아이콘 ({lang}, {m.milestoneID})", null);
-                            }
-
-                            Vector2 namePref = tooltip.NameText.GetPreferredValues(tooltip.NameText.text);
-                            Vector2 chipPref = tooltip.StatusText.GetPreferredValues(tooltip.StatusText.text);
-                            Vector2 rewardPref = tooltip.RewardText.GetPreferredValues(tooltip.RewardText.text);
-                            if (namePref.x > 350f)
-                                layoutIssues.Add($"이름 넘침 ({lang},{m.milestoneID}): {namePref.x:0.#}/350");
-                            if (chipPref.x > 140f)
-                                layoutIssues.Add($"칩 넘침 ({lang},{m.milestoneID},done={done}): {chipPref.x:0.#}/140");
-                            if (rewardPref.x > 380f)
-                                layoutIssues.Add($"유물 이름 넘침 ({lang},{m.milestoneID},done={done}): \"{tooltip.RewardText.text}\" {rewardPref.x:0.#}/380");
-
-                            TryMeasureInkY(tooltip.DescriptionText, out float descTop, out float descBot, out int descLines);
-                            float height = tooltip.CurrentHeight;
-                            float rewardBoxTopY = height - rewardBoxFromBottom;
-                            float gapAbove = descTop - dividerBottomY;
-                            float gapBelow = rewardBoxTopY - descBot;
-                            float gapDiff = Mathf.Abs(gapAbove - gapBelow);
-
-                            if (gapAbove < minAboveGap) minAboveGap = gapAbove;
-                            if (gapAbove > maxAboveGap) maxAboveGap = gapAbove;
-                            if (gapBelow < minBelowGap) minBelowGap = gapBelow;
-                            if (gapBelow > maxBelowGap) maxBelowGap = gapBelow;
-
-                            metricLines.Add($"{lang} {m.milestoneID} done={done}: lines={descLines}, h={height:0}, aboveDiv={gapAbove:0.#}, belowBox={gapBelow:0.#}, diff={gapDiff:0.#}, nameW={namePref.x:0.#}/350, chipW={chipPref.x:0.#}/140, rewardW={rewardPref.x:0.#}/380");
-
-                            if (descLines > 3)
-                                layoutIssues.Add($"설명 3줄 초과 ({lang},{m.milestoneID}): {descLines}줄");
-                            if (gapAbove < 16f || gapBelow < 16f || gapDiff > 8f)
-                                layoutIssues.Add($"설명 여백 ({lang},{m.milestoneID},done={done}): above={gapAbove:0.#}, below={gapBelow:0.#}, diff={gapDiff:0.#}");
-                        }
-                    }
-                }
-
-                metricLines.Insert(0, $"[V11 요약] aboveDiv=[{minAboveGap:0.#}..{maxAboveGap:0.#}] (>=16), belowBox=[{minBelowGap:0.#}..{maxBelowGap:0.#}] (>=16), issues={layoutIssues.Count}");
-                File.WriteAllLines(Output + "/tooltip-metrics.txt", metricLines, Encoding.UTF8);
-
-                Require(layoutIssues.Count == 0,
-                    "14종 x 한/영 x 미달성/달성 V11 실제 글자 여백(>=16px, 차<=8px)·한 줄·3줄 이내 검증" +
-                    (layoutIssues.Count > 0 ? " -> " + string.Join(" | ", layoutIssues.Take(5)) : ""), results);
-                results.Add("PASS 14종 한/영 미달성 전용 툴팁 유물 비공개(???) 및 실루엣 적용");
-                results.Add("PASS 14종 한/영 달성 전용 툴팁 유물 이름 및 원래 색 아이콘 표시");
-
-                // 2줄 툴팁 -> 1줄 툴팁 전환 시 높이 축소 확인 (392 -> 356)
-                LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
-                MilestoneData twoLineM = milestones.First(m => m.milestoneID == "achv_one_weapon_clear");
-                MilestoneData oneLineM = milestones.First(m => m.milestoneID == "achv_boss_knight");
-                tooltip.Show(null, twoLineM, false, 0, 1, silhouetteMat);
-                float h2 = tooltip.CurrentHeight;
-                tooltip.Show(null, oneLineM, false, 0, 1, silhouetteMat);
-                float h1 = tooltip.CurrentHeight;
-                Require(Mathf.Approximately(h2, 392f) && Mathf.Approximately(h1, 356f),
-                    $"2줄 -> 1줄 툴팁 높이 축소 확인 ({h2:0}px -> {h1:0}px)", results);
-
-                // 화면 네 모서리에서 툴팁이 캔버스 밖으로 나가지 않는지 검증
-                RectTransform tRect = (RectTransform)tooltip.transform;
-                Vector2[] corners = { new Vector2(0f, 0f), new Vector2(1920f, 0f), new Vector2(0f, 1080f), new Vector2(1920f, 1080f) };
-                foreach (Vector2 c in corners)
+                var summary = new List<string>();
+                foreach (var c in checks)
                 {
-                    tooltip.UpdatePositionForPointer(c);
-                    Vector3 localPos = canvasRect.InverseTransformPoint(tRect.position);
-                    float left = localPos.x;
-                    float right = localPos.x + tRect.rect.width * tRect.localScale.x;
-                    float top = localPos.y;
-                    float bottom = localPos.y - tRect.rect.height * tRect.localScale.y;
-                    Require(left >= canvasRect.rect.xMin - 0.1f && right <= canvasRect.rect.xMax + 0.1f &&
-                        bottom >= canvasRect.rect.yMin - 0.1f && top <= canvasRect.rect.yMax + 0.1f,
-                        $"전용 툴팁 화면 경계 유지 (커서 {c.x:0},{c.y:0})", results);
+                    float actualY = MeasureGaCenterFromPanelTop(c.tmp);
+                    float err = Mathf.Abs(actualY - c.targetY);
+                    summary.Add($"{c.label}:{actualY:0.0}(목표{c.targetY:0.0},오차{err:0.0}px)");
+                    Require(err <= 2f, $"'가' 세로 가운데 오차<=2px [{c.label}]: 실제={actualY:0.2}, 목표={c.targetY:0.2}, 오차={err:0.2}px", null);
                 }
-
-                // 소유 칸 처리 + 호버 실시간 갱신 + TooltipPanel 미호출 검증
-                GameObject slotPrefabGo = AssetDatabase.LoadAssetAtPath<GameObject>(MilestoneSlotPrefabPath);
-                MilestoneSlotUI slotA = UnityEngine.Object.Instantiate(slotPrefabGo, root.transform).GetComponent<MilestoneSlotUI>();
-                MilestoneSlotUI slotB = UnityEngine.Object.Instantiate(slotPrefabGo, root.transform).GetComponent<MilestoneSlotUI>();
-                slotA.BindTooltip(tooltip);
-                slotB.BindTooltip(tooltip);
-
-                progression.LoadFromSaveData(new SaveData());
-                MilestoneData mA = milestones.First(m => m.milestoneID == "achv_kill_300");
-                MilestoneData mB = milestones.First(m => m.milestoneID == "achv_boss_knight");
-                RelicData relicA = mA.rewards[0].relicData;
-                slotA.Bind(mA, progression);
-                slotB.Bind(mB, progression);
-                tooltip.Hide();
-
-                progression.AddProgress(mA, 10);
-                Require(!tooltip.IsVisible, "호버하지 않은 칸 진행 시 전용 툴팁 미표시", results);
-
-                LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
-                slotA.OnPointerEnter(null);
-                Require(tooltip.IsVisible && tooltip.Owner == slotA && tooltip.RewardText.text.Contains("???"),
-                    "칸 A 호버 시 전용 툴팁 표시 확인", results);
-
-                // 칸 A -> 칸 B 이동 후 칸 A의 늦은 OnPointerExit가 칸 B 툴팁을 숨기지 않음
-                slotB.OnPointerEnter(null);
-                Require(tooltip.IsVisible && tooltip.Owner == slotB && tooltip.CurrentMilestone == mB,
-                    "칸 B 이동 시 소유 칸 전환 확인", results);
-                slotA.OnPointerExit(null);
-                Require(tooltip.IsVisible && tooltip.Owner == slotB,
-                    "이전 칸 A의 늦은 Exit가 칸 B 툴팁을 숨기지 않음", results);
-                slotB.OnPointerExit(null);
-                Require(!tooltip.IsVisible, "소유 칸 B Exit 시 전용 툴팁 숨김", results);
-
-                // 호버 중 F11 달성 및 Ctrl+F11 되돌리기 즉시 갱신
-                slotA.OnPointerEnter(null);
-                var testCtrl = new AchievementDebugTestController(progression, null, null);
-                testCtrl.CompleteTargetMilestone(mA);
-                Require(tooltip.IsVisible && tooltip.RewardText.text.Contains(relicA.koreanName) &&
-                    tooltip.IconImage.color == Color.white,
-                    "호버 중 달성(F11 테스트 포함) 시 전용 툴팁 즉시 갱신", results);
-
-                testCtrl.RevertTestState();
-                slotA.UpdateProgressUI(progression);
-                Require(tooltip.IsVisible && tooltip.RewardText.text.Contains("???") &&
-                    tooltip.IconImage.material == silhouetteMat && tooltip.IconImage.color == (Color)SilhouetteColor,
-                    "호버 중 Ctrl+F11 되돌리기 시 전용 툴팁 실루엣·??? 복귀", results);
-
-                slotA.OnPointerExit(null);
-                Require(!dummyPanel.activeSelf, "업적 칸 동작 전체에서 TooltipPanel 미호출 확인", results);
+                results.Add("PASS '가' 글자 상자 세로 가운데 오차 <= 2px (" + string.Join(", ", summary) + ")");
             }
             finally
             {
-                LocalizationText.SetTemporaryLanguage(previousLang);
-                UnityEngine.Object.DestroyImmediate(root);
-                typeof(Nytherion.UI.Components.TooltipPanel)
-                    .GetProperty("Instance", BindingFlags.Static | BindingFlags.Public)
-                    .SetValue(null, previousTooltipPanel);
+                EditorSceneManager.ClosePreviewScene(measureScene);
             }
         }
 
-        private static void VerifyToastDynamicWidth(
+        private static void VerifyToastRuntime(
             Scene preview,
             ProgressionManager progression,
             List<MilestoneData> milestones,
             List<string> results)
         {
             SupportedLanguage previousLang = LocalizationText.CurrentLanguage;
-            var toastImp = AssetImporter.GetAtPath(BookArtRoot + "Progression_Toast.png") as TextureImporter;
-            var toastDoneImp = AssetImporter.GetAtPath(BookArtRoot + "Progression_Toast_Done.png") as TextureImporter;
-            var expectedBorder = new Vector4(17f, 0f, 17f, 0f);
-            Require(toastImp != null && toastImp.spriteBorder == expectedBorder &&
-                toastDoneImp != null && toastDoneImp.spriteBorder == expectedBorder,
-                "Progression_Toast / Progression_Toast_Done 스프라이트 border(17,0,17,0) 확인", results);
-
             var root = new GameObject("VerifyToastWidthRoot");
             SceneManager.MoveGameObjectToScene(root, preview);
             MilestoneNotificationController notif = null;
             try
             {
                 var uiRefs = root.AddComponent<GameSceneUIRefs>();
-                uiRefs.ProgressionToastSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_Toast.png");
-                uiRefs.ProgressionToastDoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_Toast_Done.png");
-                uiRefs.ProgressionSlotSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_Slot.png");
-                uiRefs.ProgressionSlotDoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_Slot_Done.png");
-                uiRefs.ProgressionBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_Bar.png");
-                uiRefs.ProgressionBarFillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(BookArtRoot + "Progression_BarFill.png");
+                uiRefs.ProgressionToastSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast.png");
+                uiRefs.ProgressionToastDoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast_Done.png");
+                uiRefs.ProgressionSlotSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast_Slot.png");
+                uiRefs.ProgressionSlotDoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast_Slot_Done.png");
+                uiRefs.ProgressionBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast_Bar.png");
+                uiRefs.ProgressionBarFillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CabinetArtRoot + "Toast_BarFill.png");
                 uiRefs.ProgressionSilhouetteMaterial = AssetDatabase.LoadAssetAtPath<Material>(SilhouetteMaterialPath);
                 uiRefs.ProgressionBoldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
                 uiRefs.ProgressionRegularFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(RegularFontPath);
@@ -2147,21 +2050,22 @@ namespace Nytherion.Editor
                     .GetField("canvasObject", BindingFlags.Instance | BindingFlags.NonPublic)
                     .GetValue(notif) as GameObject;
                 if (toastCanvasObj != null)
-                {
                     SceneManager.MoveGameObjectToScene(toastCanvasObj, preview);
-                }
+
+                Canvas toastCanvasComp = toastCanvasObj != null ? toastCanvasObj.GetComponent<Canvas>() : null;
+                Require(toastCanvasComp != null && toastCanvasComp.sortingOrder == MilestoneNotificationController.NotificationSortingOrder,
+                    $"토스트 캔버스 sortingOrder={MilestoneNotificationController.NotificationSortingOrder} 확인 (업적창 400보다 위)", results);
 
                 var panelBg = typeof(MilestoneNotificationController)
                     .GetField("panelBackground", BindingFlags.Instance | BindingFlags.NonPublic)
                     .GetValue(notif) as Image;
                 Require(panelBg != null && panelBg.type == Image.Type.Sliced &&
                     Mathf.Approximately(panelBg.pixelsPerUnitMultiplier, 0.25f),
-                    "토스트 배경 Image.Type.Sliced 및 pixelsPerUnitMultiplier=0.25 확인", results);
+                    "토스트 배경 Sliced 및 pixelsPerUnitMultiplier=0.25 확인", results);
 
                 MethodInfo showCompleted = typeof(MilestoneNotificationController)
                     .GetMethod("ShowCompleted", BindingFlags.Instance | BindingFlags.NonPublic);
 
-                // 긴 영어 달성 알림 (Shadow Clone Magic Book) -> 480 초과, 8의 배수, <= 720
                 LocalizationText.SetTemporaryLanguage(SupportedLanguage.English);
                 MilestoneData longM = milestones.First(m => m.milestoneID == "achv_boss_game_master");
                 showCompleted.Invoke(notif, new object[] { longM });
@@ -2169,9 +2073,8 @@ namespace Nytherion.Editor
                 Require(longWidth > MilestoneNotificationController.BaseToastWidth &&
                     longWidth <= MilestoneNotificationController.MaxToastWidth &&
                     Mathf.Approximately(longWidth % 8f, 0f),
-                    $"긴 달성 알림 너비 확장 확인 (Shadow Clone Magic Book -> {longWidth:0}px)", results);
+                    $"긴 달성 알림 너비 확장 확인 ({longWidth:0}px)", results);
 
-                // 이어서 짧은 알림 -> 기본 480으로 복귀
                 MilestoneData shortM = milestones.First(m => m.milestoneID == "achv_boss_knight");
                 showCompleted.Invoke(notif, new object[] { shortM });
                 float shortWidth = notif.CurrentToastWidth;
@@ -2188,12 +2091,12 @@ namespace Nytherion.Editor
 
         private static void WriteToastVerificationReport(List<MilestoneData> milestones, List<string> results)
         {
-            const float baseWidth = MilestoneNotificationController.BaseToastWidth;          // 480
-            const float maxWidth = MilestoneNotificationController.MaxToastWidth;            // 720
-            const float textStartX = MilestoneNotificationController.ToastTextStartX;        // 152
-            const float innerRightInset = MilestoneNotificationController.ToastInnerRightInset; // 52
-            const float minRightGap = MilestoneNotificationController.ToastMinRightGap;      // 16
-            const float progressAreaW = 244f; // 152 ~ 396 (안쪽 끝 428까지 32px 여백)
+            const float baseWidth = MilestoneNotificationController.BaseToastWidth;
+            const float maxWidth = MilestoneNotificationController.MaxToastWidth;
+            const float textStartX = MilestoneNotificationController.ToastTextStartX;
+            const float innerRightInset = MilestoneNotificationController.ToastInnerRightInset;
+            const float minRightGap = MilestoneNotificationController.ToastMinRightGap;
+            const float progressAreaW = 272f; // 152 ~ 424
             const float toastFontSize = 24f;
 
             TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
@@ -2221,10 +2124,6 @@ namespace Nytherion.Editor
                 regTmp.fontSize = toastFontSize;
                 regTmp.enableWordWrapping = false;
 
-                lines.Add($"[토스트 동적 너비(480~720, 8px 단위, 폰트 {toastFontSize}) 테두리 여백 계측]");
-                lines.Add($"기준: 시작 x={textStartX}, 안쪽 끝=너비-{innerRightInset}, 최소 여백>={minRightGap}px");
-                lines.Add("=== 14종 달성 알림 (KR / EN) ===");
-
                 for (int i = 0; i < Specs.Length; i++)
                 {
                     AchievementSpec spec = Specs[i];
@@ -2239,67 +2138,335 @@ namespace Nytherion.Editor
                     float titleKrW = boldTmp.GetPreferredValues(spec.TitleKr).x;
                     float unlockKrW = regTmp.GetPreferredValues(unlockKr).x;
                     float widthKr = MilestoneNotificationController.ComputeCompletedToastWidth(Mathf.Max(titleKrW, unlockKrW));
-                    float innerRightKr = widthKr - innerRightInset;
-                    float gapKr = innerRightKr - (textStartX + Mathf.Max(titleKrW, unlockKrW));
-                    bool okKr = gapKr >= minRightGap && widthKr <= maxWidth;
+                    float gapKr = (widthKr - innerRightInset) - (textStartX + Mathf.Max(titleKrW, unlockKrW));
                     if (widthKr > maxActualWidth) maxActualWidth = widthKr;
-                    if (!okKr) overflows.Add($"[달성 KR] {spec.Id}: width={widthKr}, gap={gapKr:0.#}");
+                    if (gapKr < minRightGap || widthKr > maxWidth) overflows.Add($"[달성 KR] {spec.Id}");
 
                     float titleEnW = boldTmp.GetPreferredValues(spec.TitleEn).x;
                     float unlockEnW = regTmp.GetPreferredValues(unlockEn).x;
                     float widthEn = MilestoneNotificationController.ComputeCompletedToastWidth(Mathf.Max(titleEnW, unlockEnW));
-                    float innerRightEn = widthEn - innerRightInset;
-                    float gapEn = innerRightEn - (textStartX + Mathf.Max(titleEnW, unlockEnW));
-                    bool okEn = gapEn >= minRightGap && widthEn <= maxWidth;
+                    float gapEn = (widthEn - innerRightInset) - (textStartX + Mathf.Max(titleEnW, unlockEnW));
                     if (widthEn > maxActualWidth) maxActualWidth = widthEn;
-                    if (!okEn) overflows.Add($"[달성 EN] {spec.Id}: width={widthEn}, gap={gapEn:0.#}");
+                    if (gapEn < minRightGap || widthEn > maxWidth) overflows.Add($"[달성 EN] {spec.Id}");
 
-                    lines.Add($"  {spec.Id}:");
-                    lines.Add($"    KR w={widthKr:0} (안쪽={innerRightKr:0}) | 제목 \"{spec.TitleKr}\"({titleKrW:0.#}) | 해금 \"{unlockKr}\"({unlockKrW:0.#}) | 여백={gapKr:0.#} ({(okKr ? "OK" : "OVERFLOW")})");
-                    lines.Add($"    EN w={widthEn:0} (안쪽={innerRightEn:0}) | 제목 \"{spec.TitleEn}\"({titleEnW:0.#}) | 해금 \"{unlockEn}\"({unlockEnW:0.#}) | 여백={gapEn:0.#} ({(okEn ? "OK" : "OVERFLOW")})");
+                    lines.Add($"{spec.Id}: KR w={widthKr:0} gap={gapKr:0.#} | EN w={widthEn:0} gap={gapEn:0.#}");
                 }
 
-                lines.Add("=== 진행 알림 (고정 너비 480, 안쪽 끝 428, 막대 끝 398, 제목+숫자 끝 396) ===");
                 foreach (AchievementSpec spec in Specs.Where(s => s.Target > 1))
                 {
                     int sample = Mathf.Max(1, (spec.Target * 3) / 4);
                     string prog = $"{sample} / {spec.Target}";
-                    float progW = regTmp.GetPreferredValues(prog).x;
+                    float progW = boldTmp.GetPreferredValues(prog).x;
                     float titleKrW = boldTmp.GetPreferredValues(spec.TitleKr).x;
                     float titleEnW = boldTmp.GetPreferredValues(spec.TitleEn).x;
-
-                    float gapKr = progressAreaW - (titleKrW + progW);
-                    float gapEn = progressAreaW - (titleEnW + progW);
-                    bool okKr = gapKr >= 0f && (textStartX + progressAreaW) <= (baseWidth - innerRightInset - minRightGap);
-                    bool okEn = gapEn >= 0f && (textStartX + progressAreaW) <= (baseWidth - innerRightInset - minRightGap);
-
-                    if (!okKr) overflows.Add($"[진행 KR] {spec.Id}: \"{spec.TitleKr}\"({titleKrW:0.#}) + \"{prog}\"({progW:0.#})");
-                    if (!okEn) overflows.Add($"[진행 EN] {spec.Id}: \"{spec.TitleEn}\"({titleEnW:0.#}) + \"{prog}\"({progW:0.#})");
-
-                    lines.Add($"  {spec.Id} ({prog}, numW={progW:0.#}):");
-                    lines.Add($"    KR \"{spec.TitleKr}\"({titleKrW:0.#}) + num({progW:0.#}) = {titleKrW + progW:0.#}/{progressAreaW}, 사이여백={gapKr:0.#} ({(okKr ? "OK" : "OVERLAP")})");
-                    lines.Add($"    EN \"{spec.TitleEn}\"({titleEnW:0.#}) + num({progW:0.#}) = {titleEnW + progW:0.#}/{progressAreaW}, 사이여백={gapEn:0.#} ({(okEn ? "OK" : "OVERLAP")})");
-                }
-
-                lines.Add($"=== 요약 (최대 실제 너비={maxActualWidth:0}px, 1920x1080 x=[{(1920f - maxActualWidth) * 0.5f:0}, {(1920f + maxActualWidth) * 0.5f:0}], y=[148, 300]) ===");
-                if (overflows.Count == 0)
-                {
-                    lines.Add("PASS 넘침/겹침 0건 (Shadow Clone Magic Book 포함 전부 말줄임 없이 테두리 여백 >= 16px 확보)");
-                }
-                else
-                {
-                    lines.Add($"FAIL 넘침/겹침 {overflows.Count}건:");
-                    lines.AddRange(overflows.Select(o => "  - " + o));
+                    if (titleKrW + progW > progressAreaW) overflows.Add($"[진행 KR] {spec.Id}");
+                    if (titleEnW + progW > progressAreaW) overflows.Add($"[진행 EN] {spec.Id}");
                 }
             }
             finally
             {
-                UnityEngine.Object.DestroyImmediate(temp);
                 EditorSceneManager.ClosePreviewScene(measurePreview);
             }
 
             File.WriteAllLines(Output + "/toast-verification.txt", lines, Encoding.UTF8);
-            Require(overflows.Count == 0, $"토스트 한/영 14종 테두리 여백(>=16px) 및 넘침 0건 (최대 너비 {maxActualWidth:0}px)", results);
+            Require(overflows.Count == 0, $"토스트 한/영 14종 여백·진행 겹침 0건 (최대 너비 {maxActualWidth:0}px)", results);
+        }
+
+        [MenuItem(CaptureMenuPath)]
+        public static void CaptureAll()
+        {
+            Directory.CreateDirectory(CapturesDir);
+            SupportedLanguage previousLang = LocalizationText.CurrentLanguage;
+            UnityEngine.Localization.Locale previousLocale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
+            var log = new List<string>();
+
+            Scene gameScene = SceneManager.GetSceneByPath(ScenePath);
+            if (!gameScene.IsValid() || !gameScene.isLoaded)
+                throw new InvalidOperationException("GameScene이 열려 있지 않아 캡처할 수 없습니다.");
+
+            GameSceneUIRefs sceneRefs = gameScene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<GameSceneUIRefs>(true))
+                .FirstOrDefault();
+            if (sceneRefs == null || sceneRefs.ProgressionMainPanel == null)
+                throw new InvalidOperationException("GameSceneUIRefs 또는 ProgressionMainPanel을 찾을 수 없습니다.");
+
+            MilestoneDatabaseSO database = AssetDatabase.LoadAssetAtPath<MilestoneDatabaseSO>(MilestoneDatabasePath);
+            List<MilestoneData> milestones = database.allMilestones.Where(m => m != null).ToList();
+
+            Scene preview = EditorSceneManager.NewPreviewScene();
+            RenderTexture rt = null;
+            Texture2D tex = null;
+            MilestoneNotificationController notif = null;
+            try
+            {
+                var logicRoot = new GameObject("CaptureLogicRoot");
+                SceneManager.MoveGameObjectToScene(logicRoot, preview);
+
+                ProgressionManager progression = logicRoot.AddComponent<ProgressionManager>();
+                SetField(progression, "milestoneDatabase", database);
+                RelicDatabaseSO relicDb = AssetDatabase.LoadAssetAtPath<RelicDatabaseSO>(RelicsRoot + "RelicDatabase.asset");
+                RelicManager relicManager = logicRoot.AddComponent<RelicManager>();
+                SetField(relicManager, "relicDatabaseSO", relicDb);
+                InvokeMethod(relicManager, "Awake");
+                relicManager.Initialize();
+                progression.Construct(null, relicManager);
+
+                // F/preview.py의 V=[1,1,0,0,.6,1,0,.35,.5,11/15,0,0,0,0] 동일 상태 구성 (실제 세이브 파일 미접촉)
+                var mockSave = new SaveData();
+                mockSave.progressionState = new ProgressionState();
+                mockSave.progressionState.completedMilestones.Add(milestones[0].milestoneID); // 첫 관문
+                mockSave.progressionState.completedMilestones.Add(milestones[1].milestoneID); // 불길을 넘어
+                mockSave.progressionState.completedMilestones.Add(milestones[5].milestoneID); // 시련 완수
+                mockSave.progressionState.activeProgresses.Add(new MilestoneProgressEntry { milestoneID = milestones[4].milestoneID, currentValue = 180 }); // 사냥꾼 180/300
+                mockSave.progressionState.activeProgresses.Add(new MilestoneProgressEntry { milestoneID = milestones[7].milestoneID, currentValue = 35 });  // 주문 난사 35/100
+                mockSave.progressionState.activeProgresses.Add(new MilestoneProgressEntry { milestoneID = milestones[8].milestoneID, currentValue = 3 });   // 짝 맞추기 3/6
+                mockSave.progressionState.activeProgresses.Add(new MilestoneProgressEntry { milestoneID = milestones[9].milestoneID, currentValue = 11 });  // 빈틈없이 11/15
+                progression.LoadFromSaveData(mockSave);
+
+                // 격리된 1920x1080 카메라 + Canvas
+                var camGo = new GameObject("CaptureCamera", typeof(Camera));
+                SceneManager.MoveGameObjectToScene(camGo, preview);
+                Camera cam = camGo.GetComponent<Camera>();
+                cam.scene = preview;
+                cam.enabled = false;
+                cam.orthographic = true;
+                cam.orthographicSize = 540f;
+                cam.nearClipPlane = 0.1f;
+                cam.farClipPlane = 100f;
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = new Color32(36, 42, 47, 255);
+                cam.transform.position = new Vector3(0f, 0f, -10f);
+
+                rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32) { antiAliasing = 1 };
+                cam.targetTexture = rt;
+                tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+
+                void RenderToPng(string fileName)
+                {
+                    Canvas.ForceUpdateCanvases();
+                    cam.Render();
+                    RenderTexture prev = RenderTexture.active;
+                    try
+                    {
+                        RenderTexture.active = rt;
+                        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+                        tex.Apply();
+                        string fullPath = Path.Combine(CapturesDir, fileName);
+                        File.WriteAllBytes(fullPath, tex.EncodeToPNG());
+                        log.Add("CAPTURED " + fullPath);
+                    }
+                    finally
+                    {
+                        RenderTexture.active = prev;
+                    }
+                }
+
+                // 1) 업적창 4장 캡처 (실제 GameScene ProgressionPanel 복제본)
+                var canvasGo = new GameObject("CaptureCabinetCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+                SceneManager.MoveGameObjectToScene(canvasGo, preview);
+                Canvas cabinetCanvas = canvasGo.GetComponent<Canvas>();
+                cabinetCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+                cabinetCanvas.worldCamera = cam;
+                cabinetCanvas.planeDistance = 1f;
+                CanvasScaler scaler = canvasGo.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = ReferenceScreenSize;
+                scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+
+                GameObject panelClone = UnityEngine.Object.Instantiate(sceneRefs.ProgressionMainPanel, canvasGo.transform);
+                panelClone.SetActive(true);
+                CanvasGroup cg = panelClone.GetComponent<CanvasGroup>();
+                if (cg != null) cg.alpha = 1f;
+
+                var cloneRefs = logicRoot.AddComponent<GameSceneUIRefs>();
+                cloneRefs.ProgressionMainPanel = panelClone;
+                cloneRefs.ProgressionTitleText = panelClone.transform.Find("TitleText").GetComponent<TMP_Text>();
+                cloneRefs.ProgressionCountText = panelClone.transform.Find("CountText").GetComponent<TMP_Text>();
+                cloneRefs.ProgressionSlotParent = panelClone.transform.Find("AchievementSlots");
+                cloneRefs.MilestoneDetailView = panelClone.GetComponentInChildren<MilestoneDetailView>(true);
+                cloneRefs.ProgressionSilhouetteMaterial = sceneRefs.ProgressionSilhouetteMaterial;
+                cloneRefs.ProgressionToastSprite = sceneRefs.ProgressionToastSprite;
+                cloneRefs.ProgressionToastDoneSprite = sceneRefs.ProgressionToastDoneSprite;
+                cloneRefs.ProgressionSlotSprite = sceneRefs.ProgressionSlotSprite;
+                cloneRefs.ProgressionSlotDoneSprite = sceneRefs.ProgressionSlotDoneSprite;
+                cloneRefs.ProgressionBarSprite = sceneRefs.ProgressionBarSprite;
+                cloneRefs.ProgressionBarFillSprite = sceneRefs.ProgressionBarFillSprite;
+                cloneRefs.ProgressionBoldFont = sceneRefs.ProgressionBoldFont;
+                cloneRefs.ProgressionRegularFont = sceneRefs.ProgressionRegularFont;
+
+                var controller = logicRoot.AddComponent<MilestoneUIController>();
+                controller.Construct(null, cloneRefs, progression);
+                controller.Initialize();
+                controller.Open(false);
+
+                SetVerificationLanguage(SupportedLanguage.Korean);
+                controller.SelectSlotIndex(0); // 첫 관문(달성)
+                RenderToPng("cabinet_done.png");
+
+                controller.SelectSlotIndex(4); // 사냥꾼(180/300)
+                RenderToPng("cabinet_progress.png");
+
+                controller.SelectSlotIndex(13); // 한 우물(KR)
+                RenderToPng("cabinet_long_kr.png");
+
+                SetVerificationLanguage(SupportedLanguage.English);
+                controller.SelectSlotIndex(13); // One Weapon(EN)
+                // Edit Mode에서는 StringTable 영어 문구를 직접 슬롯·설명칸에 반영해 실제 영어 화면을 캡처한다.
+                MilestoneSlotUI[] capSlots = cloneRefs.ProgressionSlotParent.GetComponentsInChildren<MilestoneSlotUI>(true);
+                for (int i = 0; i < capSlots.Length && i < Specs.Length; i++)
+                {
+                    if (capSlots[i].TitleText != null)
+                    {
+                        capSlots[i].TitleText.text = GetLocalizedTableValue(
+                            LocalizationTables.Progression, LocalizationKeys.MilestoneTitle(Specs[i].Id), true, Specs[i].TitleEn);
+                    }
+                }
+                cloneRefs.MilestoneDetailView.NameText.text = GetLocalizedTableValue(
+                    LocalizationTables.Progression, LocalizationKeys.MilestoneTitle(Specs[13].Id), true, Specs[13].TitleEn);
+                cloneRefs.MilestoneDetailView.DescriptionText.text = GetLocalizedTableValue(
+                    LocalizationTables.Progression, LocalizationKeys.MilestoneDescription(Specs[13].Id), true, Specs[13].DescriptionEn);
+                RenderToPng("cabinet_long_en.png");
+
+                canvasGo.SetActive(false);
+
+                // 2) 진행 알림 & 달성 알림 캡처
+                SetVerificationLanguage(SupportedLanguage.Korean);
+                notif = new MilestoneNotificationController(progression, cloneRefs);
+                notif.Initialize();
+                var toastCanvasObj = typeof(MilestoneNotificationController)
+                    .GetField("canvasObject", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(notif) as GameObject;
+                SceneManager.MoveGameObjectToScene(toastCanvasObj, preview);
+                Canvas toastCanvas = toastCanvasObj.GetComponent<Canvas>();
+                toastCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+                toastCanvas.worldCamera = cam;
+                toastCanvas.planeDistance = 1f;
+
+                MethodInfo showMethod = typeof(MilestoneNotificationController)
+                    .GetMethod("Show", BindingFlags.Instance | BindingFlags.NonPublic);
+
+                showMethod.Invoke(notif, new object[] { milestones[4], 180, 300, false, true });
+                RenderToPng("toast_progress.png");
+
+                showMethod.Invoke(notif, new object[] { milestones[0], 1, 1, true, true });
+                RenderToPng("toast_done.png");
+
+                // 3) HUD(HPCanvas 100, QuickSlotCanvas 300, CurrencyCanvas 310) + 업적창(400) 동시 표시 캡처
+                toastCanvasObj.SetActive(false);
+                Canvas rootSceneCanvas = sceneRefs.ProgressionMainPanel.GetComponentInParent<Canvas>()?.rootCanvas;
+                if (rootSceneCanvas != null)
+                {
+                    GameObject fullCanvasClone = UnityEngine.Object.Instantiate(rootSceneCanvas.gameObject);
+                    SceneManager.MoveGameObjectToScene(fullCanvasClone, preview);
+                    Canvas clonedRoot = fullCanvasClone.GetComponent<Canvas>();
+                    clonedRoot.renderMode = RenderMode.ScreenSpaceCamera;
+                    clonedRoot.worldCamera = cam;
+                    clonedRoot.planeDistance = 1f;
+
+                    string[] hudNames = { "HPCanvas", "QuickSlotCanvas", "CurrencyCanvas" };
+                    string[] hideNames = { "InventoryCanvas", "RelicCanvas", "SkillCanvas", "ShopCanvas", "MenuCanvas" };
+                    for (int c = 0; c < fullCanvasClone.transform.childCount; c++)
+                    {
+                        Transform ch = fullCanvasClone.transform.GetChild(c);
+                        if (hudNames.Contains(ch.name))
+                        {
+                            ch.gameObject.SetActive(true);
+                            CanvasGroup hcg = ch.GetComponent<CanvasGroup>();
+                            if (hcg != null) hcg.alpha = 1f;
+                        }
+                        else if (hideNames.Contains(ch.name))
+                        {
+                            ch.gameObject.SetActive(false);
+                        }
+                    }
+
+                    Transform clonedProg = fullCanvasClone.transform.Find("ProgressionPanel");
+                    if (clonedProg != null)
+                    {
+                        clonedProg.gameObject.SetActive(true);
+                        CanvasGroup pcg = clonedProg.GetComponent<CanvasGroup>();
+                        if (pcg != null) pcg.alpha = 1f;
+
+                        var sortRefs = logicRoot.AddComponent<GameSceneUIRefs>();
+                        sortRefs.ProgressionMainPanel = clonedProg.gameObject;
+                        sortRefs.ProgressionTitleText = clonedProg.Find("TitleText").GetComponent<TMP_Text>();
+                        sortRefs.ProgressionCountText = clonedProg.Find("CountText").GetComponent<TMP_Text>();
+                        sortRefs.ProgressionSlotParent = clonedProg.Find("AchievementSlots");
+                        sortRefs.MilestoneDetailView = clonedProg.GetComponentInChildren<MilestoneDetailView>(true);
+                        sortRefs.ProgressionSilhouetteMaterial = sceneRefs.ProgressionSilhouetteMaterial;
+
+                        var sortCtrl = logicRoot.AddComponent<MilestoneUIController>();
+                        sortCtrl.Construct(null, sortRefs, progression);
+                        sortCtrl.Initialize();
+                        sortCtrl.Open(false);
+                        sortCtrl.SelectSlotIndex(0);
+                        RenderToPng("sorting.png");
+                        InvokeMethod(sortCtrl, "OnDestroy");
+                    }
+                    UnityEngine.Object.DestroyImmediate(fullCanvasClone);
+                }
+
+                log.Insert(0, "PASS 7장 캡처 완료");
+                File.WriteAllLines(Output + "/capture.txt", log, Encoding.UTF8);
+            }
+            finally
+            {
+                notif?.Dispose();
+                RestoreVerificationLanguage(previousLang, previousLocale);
+                EditorSceneManager.ClosePreviewScene(preview);
+                if (rt != null) { rt.Release(); UnityEngine.Object.DestroyImmediate(rt); }
+                if (tex != null) UnityEngine.Object.DestroyImmediate(tex);
+            }
+        }
+
+        private static string GetLocalizedTableValue(string tableName, string key, bool english, string fallback)
+        {
+            StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(tableName);
+            if (collection != null)
+            {
+                foreach (StringTable table in collection.StringTables)
+                {
+                    if (table == null) continue;
+                    string code = table.LocaleIdentifier.Code ?? string.Empty;
+                    bool isEn = code.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+                    if (isEn != english) continue;
+                    StringTableEntry entry = table.GetEntry(key);
+                    if (entry != null && !string.IsNullOrWhiteSpace(entry.Value))
+                    {
+                        return entry.Value;
+                    }
+                }
+            }
+            return fallback;
+        }
+
+        private static void SetVerificationLanguage(SupportedLanguage lang)
+        {
+            if (LocalizationText.IsConfigured)
+            {
+                UnityEngine.Localization.Settings.LocalizationSettings.InitializationOperation.WaitForCompletion();
+                if (UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales != null)
+                {
+                    string prefix = lang == SupportedLanguage.English ? "en" : "ko";
+                    var locale = UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.Locales
+                        .FirstOrDefault(l => l != null && l.Identifier.Code != null &&
+                            l.Identifier.Code.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+                    if (locale != null)
+                    {
+                        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale = locale;
+                    }
+                }
+            }
+            LocalizationText.SetTemporaryLanguage(lang);
+        }
+
+        private static void RestoreVerificationLanguage(SupportedLanguage lang, UnityEngine.Localization.Locale previousLocale)
+        {
+            if (LocalizationText.IsConfigured && previousLocale != null)
+            {
+                UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale = previousLocale;
+            }
+            LocalizationText.SetTemporaryLanguage(lang);
         }
 
         private static void CountSceneObjects(Scene scene, out int rootCount, out int totalCount)
@@ -2314,89 +2481,6 @@ namespace Nytherion.Editor
                     totalCount += roots[i].GetComponentsInChildren<Transform>(true).Length;
                 }
             }
-        }
-
-        private static void CleanupLeftoverToastAndInspectScene()
-        {
-            Directory.CreateDirectory(Output);
-            var report = new StringBuilder();
-            Scene scene = SceneManager.GetSceneByPath(ScenePath);
-            if (!scene.IsValid() || !scene.isLoaded)
-            {
-                report.AppendLine("FAIL GameScene이 열려 있지 않음");
-                File.WriteAllText(Output + "/cleanup-scene.txt", report.ToString(), Encoding.UTF8);
-                return;
-            }
-
-            report.AppendLine($"[정리 전 상태] isDirty={scene.isDirty}");
-            GameObject[] roots = scene.GetRootGameObjects();
-            report.AppendLine($"[정리 전 루트 수] {roots.Length}");
-
-            var removedToasts = new List<GameObject>();
-            var suspicious = new List<string>();
-            string[] knownVerifyPrefixes =
-            {
-                "AchievementVerificationRoot", "VerifyPlayer", "VerifyPageNavRoot",
-                "VerifyTooltipRoot", "VerifyNavTooltip", "VerifyToastWidthRoot",
-                "ToastMeasureTemp", "AchievementDebugTestBanner", "Skill Relic Milestone Verification"
-            };
-
-            foreach (GameObject root in roots)
-            {
-                if (root == null) continue;
-                if (root.name == "MilestoneNotificationHUD")
-                {
-                    removedToasts.Add(root);
-                    string comps = string.Join(", ", root.GetComponents<Component>().Select(c => c != null ? c.GetType().Name : "null"));
-                    var childList = new List<string>();
-                    foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-                    {
-                        if (t == root.transform) continue;
-                        string cNames = string.Join(",", t.GetComponents<Component>().Select(c => c != null ? c.GetType().Name : "null"));
-                        childList.Add($"{t.name}[{cNames}]");
-                    }
-                    report.AppendLine($"  - 제거 대상: {root.name} | Components=({comps}) | Children=({string.Join("; ", childList)})");
-                }
-                else if (knownVerifyPrefixes.Any(p => root.name.StartsWith(p, StringComparison.Ordinal)))
-                {
-                    suspicious.Add($"루트: {root.name}");
-                }
-            }
-
-            // ProgressionPanel 자식 점검 (AchievementDebugTestBanner 등 확인)
-            GameSceneUIRefs uiRefs = roots
-                .SelectMany(r => r.GetComponentsInChildren<GameSceneUIRefs>(true))
-                .FirstOrDefault();
-            var panelChildNames = new List<string>();
-            if (uiRefs != null && uiRefs.ProgressionMainPanel != null)
-            {
-                Transform pt = uiRefs.ProgressionMainPanel.transform;
-                for (int i = 0; i < pt.childCount; i++)
-                {
-                    string childName = pt.GetChild(i).name;
-                    panelChildNames.Add(childName);
-                    if (childName == "AchievementDebugTestBanner")
-                    {
-                        suspicious.Add("ProgressionPanel 자식: AchievementDebugTestBanner");
-                    }
-                }
-            }
-
-            // 정확히 MilestoneNotificationHUD 루트만 제거 (씬은 저장하지 않음)
-            foreach (GameObject toast in removedToasts)
-            {
-                UnityEngine.Object.DestroyImmediate(toast);
-            }
-
-            GameObject[] afterRoots = scene.GetRootGameObjects();
-            int remainingToastCount = afterRoots.Count(r => r != null && r.name == "MilestoneNotificationHUD");
-            report.AppendLine($"[제거 완료] MilestoneNotificationHUD 제거={removedToasts.Count}개, 잔여={remainingToastCount}개");
-            report.AppendLine($"[정리 후 상태] isDirty={scene.isDirty}, 루트 수={afterRoots.Length} (씬 저장 안 함)");
-            report.AppendLine($"[열린 씬 루트 목록] {string.Join(", ", afterRoots.Select(r => r.name))}");
-            report.AppendLine($"[ProgressionPanel 자식 목록] {string.Join(", ", panelChildNames)}");
-            report.AppendLine($"[기타 의심 잔여물(미삭제)] {(suspicious.Count == 0 ? "없음" : string.Join(", ", suspicious))}");
-
-            File.WriteAllText(Output + "/cleanup-scene.txt", report.ToString(), Encoding.UTF8);
         }
 
         private static void SetField(object target, string name, object value)

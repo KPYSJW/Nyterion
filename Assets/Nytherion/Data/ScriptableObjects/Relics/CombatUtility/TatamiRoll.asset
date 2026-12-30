@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: TatamiRoll
+  m_EditorClassIdentifier: 
+  relicName: TatamiRoll
+  koreanName: "\uB2E4\uB2E4\uBBF8 \uBB36\uC74C"
+  englishName: Tatami Roll
+  description_KR: "[\uCE74\uD0C0\uB098 \uC804\uC6A9]\n\u2022 \uB124 \uBC88\uC9F8
+    \uACF5\uACA9\uC774 \uC5EC\uC12F \uBC88 \uC5F0\uB2EC\uC544 \uBCA0\uB294 \uACF5\uACA9\uC73C\uB85C
+    \uBCC0\uACBD\n\u2022 \uB2E4\uC12F \uBC88\uC740 \uACF5\uACA9\uB825\uC758 35%,
+    \uB9C8\uC9C0\uB9C9\uC740 120% \uD53C\uD574 (\uB808\uBCA8\uB2F9 \uD0C0\uACA9\uB9C8\uB2E4
+    +5%)"
+  description_EN: "[Katana Only]\n\u2022 The fourth attack becomes six rapid slashes\n\u2022
+    Five slashes deal 35% attack damage and the last deals 120% (+5% per hit / Lv)"
+  Image: {fileID: 21300000, guid: bd40fd9558f8f70aa80db95c5cf1c9cb, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
+  unlockMilestoneID: 
+  references:
+    version: 2
+    RefIds: []

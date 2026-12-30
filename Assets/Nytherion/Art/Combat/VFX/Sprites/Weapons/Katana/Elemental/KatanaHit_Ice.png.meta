@@ -1,0 +1,1654 @@
+fileFormatVersion: 2
+guid: 1e1efc24ebe2a1d516d35ec52482fc81
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07784d895b43e0ca0800000000000000
+      internalID: 148787695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4452f35214c3c4a40800000000000000
+      internalID: 43472592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 8
+        width: 70
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e7a072724bce120800000000000000
+      internalID: 233967312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93cbb8476c781bbd0800000000000000
+      internalID: 259734433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 34
+        width: 76
+        height: 7
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33668f54307de1c40800000000000000
+      internalID: 15090292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 86
+        height: 7
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1be8ed59ce32e87f0800000000000000
+      internalID: 81448719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 11
+        width: 37
+        height: 1
+      alignment: 9
+      pivot: {x: 0.486486, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11b654188d9bc5c20800000000000000
+      internalID: 136905010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_0
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b71b9434e82d330800000000000000
+      internalID: 142407367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e057e7d93beaf8e20800000000000000
+      internalID: 28212244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 87
+        width: 62
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4140161afc435a6d0800000000000000
+      internalID: 111005740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 87
+        width: 67
+        height: 21
+      alignment: 9
+      pivot: {x: 0.477612, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17289f9027339ad80800000000000000
+      internalID: 1268908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 76
+        height: 21
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dec1f458e4a84a40800000000000000
+      internalID: 134384038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_5
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 65
+        width: 86
+        height: 18
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c0cb8a67259e7f0800000000000000
+      internalID: 147182695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Return_6
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 49
+        width: 33
+        height: 11
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccfef4ad3841d6620800000000000000
+      internalID: 127657979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_0
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 112
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53e8cc89e7e9c87e0800000000000000
+      internalID: 180128585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d933df6edc0bbf80800000000000000
+      internalID: 201143774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_2
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 85
+        width: 54
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3020ccd5e072925e0800000000000000
+      internalID: 436871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 121eaefc34a2ce060800000000000000
+      internalID: 222872597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eacecb8f4a814d170800000000000000
+      internalID: 188788138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_5
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 64
+        width: 45
+        height: 19
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c70968c01cdf270800000000000000
+      internalID: 184075497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross1_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d00a8484f5f77500800000000000000
+      internalID: 29553071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488766204316c6460800000000000000
+      internalID: 138211631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8009830fa6290b2a0800000000000000
+      internalID: 212952407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 111
+        width: 60
+        height: 24
+      alignment: 9
+      pivot: {x: 0.483333, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25d5b5678ed00100800000000000000
+      internalID: 46320217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 137
+        width: 66
+        height: 25
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 648c209f64980a080800000000000000
+      internalID: 178948940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_4
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 137
+        width: 76
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf975a8a4d37a3d0800000000000000
+      internalID: 223573922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_5
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 63
+        width: 86
+        height: 20
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5013c2cc7ccd3bd20800000000000000
+      internalID: 91029439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Cross2_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 47
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b5e7a7a647332e60800000000000000
+      internalID: 207627931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 055453f466f782490800000000000000
+      internalID: 133737364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a9697a4d628b380800000000000000
+      internalID: 238617652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 8
+        width: 88
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97090a98c79a6c030800000000000000
+      internalID: 138790346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c04453201892e60800000000000000
+      internalID: 60205030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_4
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec85ba483232c4ee0800000000000000
+      internalID: 114675879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 21
+        width: 98
+        height: 7
+      alignment: 9
+      pivot: {x: 0.479592, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a0c67ca1a205bb0800000000000000
+      internalID: 171517060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Great_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 47
+        height: 1
+      alignment: 9
+      pivot: {x: 0.489362, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99bae82b2a7bea470800000000000000
+      internalID: 217955112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_0
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 22
+        width: 61
+        height: 6
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdb9f1cf6a58b4640800000000000000
+      internalID: 165157218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_1
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 14
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4c45d28c15afc10800000000000000
+      internalID: 113788264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 58
+        height: 5
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73b6faeb50083af10800000000000000
+      internalID: 123780345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39664b51d9d11f4c0800000000000000
+      internalID: 226310883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_4
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc98abef3af47cc60800000000000000
+      internalID: 171714343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_5
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 7
+        width: 49
+        height: 5
+      alignment: 9
+      pivot: {x: 0.489796, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acbfa6c63b821020800000000000000
+      internalID: 265494202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry1_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 9
+        width: 31
+        height: 3
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d868132ceccf74b30800000000000000
+      internalID: 79000480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_0
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1d46b1adc27584d0800000000000000
+      internalID: 9419491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 687d07b1ab73a0700800000000000000
+      internalID: 70864200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.480769, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9837a533939a27cd0800000000000000
+      internalID: 46642761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a3364c82f9d6820800000000000000
+      internalID: 111962844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_4
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8159edde59b964ea0800000000000000
+      internalID: 231294045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9c0ca1bb37d62040800000000000000
+      internalID: 15054189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry2_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c8a8daf7e582ff70800000000000000
+      internalID: 17396641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 233b2a10d6c6b15e0800000000000000
+      internalID: 137545492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_1
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 644d7c0ecac5b7320800000000000000
+      internalID: 104407267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_2
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.519231, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 099f4c7c081023c10800000000000000
+      internalID: 23027580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92a8dacc17e2d530800000000000000
+      internalID: 232909179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_4
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9e511060179d5f00800000000000000
+      internalID: 5059469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dea9a4a9a8411f0f0800000000000000
+      internalID: 20762110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry3_6
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164c3288aaed773a0800000000000000
+      internalID: 155237322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ab94cc71b83550d0800000000000000
+      internalID: 229289610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd21ae83c05f9d730800000000000000
+      internalID: 210494791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 30
+        width: 62
+        height: 11
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c1d9de37f385ad0800000000000000
+      internalID: 9622735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_3
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183a89aad2ca17260800000000000000
+      internalID: 126884892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_4
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a60167cac3d3c20800000000000000
+      internalID: 35990884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_5
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 31
+        width: 52
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.800000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d7e7a2d47f00bf30800000000000000
+      internalID: 140809262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry4_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 21
+        width: 33
+        height: 7
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84ebf828995329930800000000000000
+      internalID: 11577464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_0
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 66
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60e72a3ff7c43f880800000000000000
+      internalID: 133803581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83b0de73805044f00800000000000000
+      internalID: 5813849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 45
+        width: 60
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 157ee49667df40f40800000000000000
+      internalID: 158404777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b2ef25ecd273a8c0800000000000000
+      internalID: 42963317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76730d72d97285200800000000000000
+      internalID: 193419619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_5
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 47
+        width: 50
+        height: 13
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c39423e91e1f81c0800000000000000
+      internalID: 255008862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Ice_Flurry5_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 32
+        width: 33
+        height: 9
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42fc4acf64ca29f70800000000000000
+      internalID: 56308950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaHit_Ice_Draw_0: 148787695
+      KatanaHit_Ice_Draw_1: 43472592
+      KatanaHit_Ice_Draw_2: 233967312
+      KatanaHit_Ice_Draw_3: 259734433
+      KatanaHit_Ice_Draw_4: 15090292
+      KatanaHit_Ice_Draw_5: 81448719
+      KatanaHit_Ice_Draw_6: 136905010
+      KatanaHit_Ice_Return_0: 142407367
+      KatanaHit_Ice_Return_1: 28212244
+      KatanaHit_Ice_Return_2: 111005740
+      KatanaHit_Ice_Return_3: 1268908
+      KatanaHit_Ice_Return_4: 134384038
+      KatanaHit_Ice_Return_5: 147182695
+      KatanaHit_Ice_Return_6: 127657979
+      KatanaHit_Ice_Cross1_0: 180128585
+      KatanaHit_Ice_Cross1_1: 201143774
+      KatanaHit_Ice_Cross1_2: 436871
+      KatanaHit_Ice_Cross1_3: 222872597
+      KatanaHit_Ice_Cross1_4: 188788138
+      KatanaHit_Ice_Cross1_5: 184075497
+      KatanaHit_Ice_Cross1_6: 29553071
+      KatanaHit_Ice_Cross2_0: 138211631
+      KatanaHit_Ice_Cross2_1: 212952407
+      KatanaHit_Ice_Cross2_2: 46320217
+      KatanaHit_Ice_Cross2_3: 178948940
+      KatanaHit_Ice_Cross2_4: 223573922
+      KatanaHit_Ice_Cross2_5: 91029439
+      KatanaHit_Ice_Cross2_6: 207627931
+      KatanaHit_Ice_Great_0: 133737364
+      KatanaHit_Ice_Great_1: 238617652
+      KatanaHit_Ice_Great_2: 138790346
+      KatanaHit_Ice_Great_3: 60205030
+      KatanaHit_Ice_Great_4: 114675879
+      KatanaHit_Ice_Great_5: 171517060
+      KatanaHit_Ice_Great_6: 217955112
+      KatanaHit_Ice_Flurry1_0: 165157218
+      KatanaHit_Ice_Flurry1_1: 113788264
+      KatanaHit_Ice_Flurry1_2: 123780345
+      KatanaHit_Ice_Flurry1_3: 226310883
+      KatanaHit_Ice_Flurry1_4: 171714343
+      KatanaHit_Ice_Flurry1_5: 265494202
+      KatanaHit_Ice_Flurry1_6: 79000480
+      KatanaHit_Ice_Flurry2_0: 9419491
+      KatanaHit_Ice_Flurry2_1: 70864200
+      KatanaHit_Ice_Flurry2_2: 46642761
+      KatanaHit_Ice_Flurry2_3: 111962844
+      KatanaHit_Ice_Flurry2_4: 231294045
+      KatanaHit_Ice_Flurry2_5: 15054189
+      KatanaHit_Ice_Flurry2_6: 17396641
+      KatanaHit_Ice_Flurry3_0: 137545492
+      KatanaHit_Ice_Flurry3_1: 104407267
+      KatanaHit_Ice_Flurry3_2: 23027580
+      KatanaHit_Ice_Flurry3_3: 232909179
+      KatanaHit_Ice_Flurry3_4: 5059469
+      KatanaHit_Ice_Flurry3_5: 20762110
+      KatanaHit_Ice_Flurry3_6: 155237322
+      KatanaHit_Ice_Flurry4_0: 229289610
+      KatanaHit_Ice_Flurry4_1: 210494791
+      KatanaHit_Ice_Flurry4_2: 9622735
+      KatanaHit_Ice_Flurry4_3: 126884892
+      KatanaHit_Ice_Flurry4_4: 35990884
+      KatanaHit_Ice_Flurry4_5: 140809262
+      KatanaHit_Ice_Flurry4_6: 11577464
+      KatanaHit_Ice_Flurry5_0: 133803581
+      KatanaHit_Ice_Flurry5_1: 5813849
+      KatanaHit_Ice_Flurry5_2: 158404777
+      KatanaHit_Ice_Flurry5_3: 42963317
+      KatanaHit_Ice_Flurry5_4: 193419619
+      KatanaHit_Ice_Flurry5_5: 255008862
+      KatanaHit_Ice_Flurry5_6: 56308950
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1148 @@
+fileFormatVersion: 2
+guid: 59d793e817a0943a1fd6c2648829378e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 78
+        width: 127
+        height: 51
+      alignment: 9
+      pivot: {x: 0.433071, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d2f69380dc604f30800000000000000
+      internalID: 108036322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 78
+        width: 105
+        height: 51
+      alignment: 9
+      pivot: {x: 0.314286, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a23cd3740c2e51e0800000000000000
+      internalID: 177576908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 74
+        width: 70
+        height: 55
+      alignment: 9
+      pivot: {x: -0.028571, y: 0.490909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaffc48eb34c05080800000000000000
+      internalID: 146404055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 28
+        width: 97
+        height: 43
+      alignment: 9
+      pivot: {x: 0.257732, y: 0.627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969c87e05578ba850800000000000000
+      internalID: 230771629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 5
+        width: 112
+        height: 20
+      alignment: 9
+      pivot: {x: 0.392857, y: 1.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff84e0d13466c9e0800000000000000
+      internalID: 208075109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 18
+        width: 94
+        height: 7
+      alignment: 9
+      pivot: {x: 0.563830, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a03a5b03d57f5220800000000000000
+      internalID: 109697411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 18
+        width: 48
+        height: 7
+      alignment: 9
+      pivot: {x: 1.104167, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dabcfbf1df5c0d180800000000000000
+      internalID: 223056932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 195
+        width: 125
+        height: 75
+      alignment: 9
+      pivot: {x: 0.472000, y: 0.546667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bcaef500848e5db0800000000000000
+      internalID: 178069536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_1
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 202
+        width: 92
+        height: 68
+      alignment: 9
+      pivot: {x: 0.282609, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd11c1512b87c6b40800000000000000
+      internalID: 170521136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_2
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 135
+        width: 66
+        height: 58
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15746ed525eea320800000000000000
+      internalID: 246094043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 41
+        width: 103
+        height: 30
+      alignment: 9
+      pivot: {x: 0.359223, y: -0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9cbe1cd66b45c00800000000000000
+      internalID: 258804628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_4
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 46
+        width: 107
+        height: 25
+      alignment: 9
+      pivot: {x: 0.448598, y: -0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca1aa7bed343a81c0800000000000000
+      internalID: 209145397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_5
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 43
+        width: 81
+        height: 28
+      alignment: 9
+      pivot: {x: 0.641975, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6117f2ae7dd21ea50800000000000000
+      internalID: 90486696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Return_6
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 47
+        width: 49
+        height: 24
+      alignment: 9
+      pivot: {x: 1.142857, y: -0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03948490a6971ca90800000000000000
+      internalID: 46164647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_0
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 199
+        width: 106
+        height: 71
+      alignment: 9
+      pivot: {x: 0.443396, y: 0.478873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ce9cb4b1b518f10800000000000000
+      internalID: 70544139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_1
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 206
+        width: 78
+        height: 64
+      alignment: 9
+      pivot: {x: 0.243590, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a982fd5244d3ad0800000000000000
+      internalID: 96279344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_2
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 76
+        width: 68
+        height: 53
+      alignment: 9
+      pivot: {x: 0.132353, y: 0.641509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc4413f4b100fadb0800000000000000
+      internalID: 13147710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 196
+        width: 98
+        height: 74
+      alignment: 9
+      pivot: {x: 0.367347, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 215b24f74a7fe8bf0800000000000000
+      internalID: 90013549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 201
+        width: 112
+        height: 69
+      alignment: 9
+      pivot: {x: 0.446429, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f72f17160cd6c0170800000000000000
+      internalID: 99206979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_5
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 43
+        width: 93
+        height: 28
+      alignment: 9
+      pivot: {x: 0.333333, y: -0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cf53d96b3cb2200800000000000000
+      internalID: 96029353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_6
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 40
+        width: 102
+        height: 31
+      alignment: 9
+      pivot: {x: 0.450980, y: -0.161290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee4039e79f2ba16c0800000000000000
+      internalID: 183247939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Cross_7
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 38
+        width: 76
+        height: 33
+      alignment: 9
+      pivot: {x: 0.684211, y: -0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d31a1ffafd790460800000000000000
+      internalID: 41612656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_0
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 137
+        width: 141
+        height: 56
+      alignment: 9
+      pivot: {x: 0.439716, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0afa2dabb9f7240800000000000000
+      internalID: 93402030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 73
+        width: 118
+        height: 56
+      alignment: 9
+      pivot: {x: 0.330508, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c7a856f5e72e540800000000000000
+      internalID: 181105493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 133
+        width: 89
+        height: 60
+      alignment: 9
+      pivot: {x: 0.112360, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 174b23b2c2b2bb240800000000000000
+      internalID: 28039954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_3
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 133
+        width: 89
+        height: 60
+      alignment: 9
+      pivot: {x: 0.112360, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a4a4364b5d28620800000000000000
+      internalID: 220053561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_4
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 82
+        width: 106
+        height: 47
+      alignment: 9
+      pivot: {x: 0.254717, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d4a94ae59b96d3d0800000000000000
+      internalID: 114767660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_5
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 49
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4daf16951a31a32d0800000000000000
+      internalID: 63121445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 17
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b87f459a37c991810800000000000000
+      internalID: 86277338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Great_7
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 17
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4326e57419d0eb20800000000000000
+      internalID: 3015250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 83
+        width: 90
+        height: 46
+      alignment: 9
+      pivot: {x: 0.377778, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7fb887b74ad5b620800000000000000
+      internalID: 4546575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 27
+        width: 63
+        height: 44
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c7df9e5d535ef9a0800000000000000
+      internalID: 21956607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 207
+        width: 79
+        height: 63
+      alignment: 9
+      pivot: {x: 0.291139, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04bb2d7c785351700800000000000000
+      internalID: 235506541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 74
+        width: 91
+        height: 55
+      alignment: 9
+      pivot: {x: 0.406593, y: 0.436364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f593a61469ffc290800000000000000
+      internalID: 125126160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 207
+        width: 95
+        height: 63
+      alignment: 9
+      pivot: {x: 0.442105, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afb42cbc5d07c6140800000000000000
+      internalID: 168784520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 207
+        width: 93
+        height: 63
+      alignment: 9
+      pivot: {x: 0.430108, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41edb6d06f81a5f30800000000000000
+      internalID: 247608034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 208
+        width: 106
+        height: 62
+      alignment: 9
+      pivot: {x: 0.424528, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 110fb433ef53e46e0800000000000000
+      internalID: 225182912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 131
+        width: 101
+        height: 62
+      alignment: 9
+      pivot: {x: 0.396040, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c99455af46b2ffa40800000000000000
+      internalID: 225746994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 135
+        width: 105
+        height: 58
+      alignment: 9
+      pivot: {x: 0.419048, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e76bea3e8de2a6f0800000000000000
+      internalID: 10160686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 74
+        width: 102
+        height: 55
+      alignment: 9
+      pivot: {x: 0.411765, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79877e76e839db760800000000000000
+      internalID: 95973980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 134
+        width: 135
+        height: 59
+      alignment: 9
+      pivot: {x: 0.414815, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cdaa0adfd14772e0800000000000000
+      internalID: 160757702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_11
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 134
+        width: 128
+        height: 59
+      alignment: 9
+      pivot: {x: 0.382812, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd93d4c3be76773a0800000000000000
+      internalID: 55302022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_12
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 133
+        width: 78
+        height: 60
+      alignment: 9
+      pivot: {x: -0.012821, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 833f37d7a3bf6f620800000000000000
+      internalID: 245840840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_13
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 82
+        width: 112
+        height: 47
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3976847956b73cd0800000000000000
+      internalID: 98757126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66882ae7dab9acb80800000000000000
+      internalID: 59692970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_15
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 17
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26c0caa2772377690800000000000000
+      internalID: 1109108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Base_Curse_Flurry_16
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 17
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4814346311160de60800000000000000
+      internalID: 243173234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaAttack_Base_Curse_Draw_0: 108036322
+      KatanaAttack_Base_Curse_Draw_1: 177576908
+      KatanaAttack_Base_Curse_Draw_2: 146404055
+      KatanaAttack_Base_Curse_Draw_3: 230771629
+      KatanaAttack_Base_Curse_Draw_4: 208075109
+      KatanaAttack_Base_Curse_Draw_5: 109697411
+      KatanaAttack_Base_Curse_Draw_6: 223056932
+      KatanaAttack_Base_Curse_Return_0: 178069536
+      KatanaAttack_Base_Curse_Return_1: 170521136
+      KatanaAttack_Base_Curse_Return_2: 246094043
+      KatanaAttack_Base_Curse_Return_3: 258804628
+      KatanaAttack_Base_Curse_Return_4: 209145397
+      KatanaAttack_Base_Curse_Return_5: 90486696
+      KatanaAttack_Base_Curse_Return_6: 46164647
+      KatanaAttack_Base_Curse_Cross_0: 70544139
+      KatanaAttack_Base_Curse_Cross_1: 96279344
+      KatanaAttack_Base_Curse_Cross_2: 13147710
+      KatanaAttack_Base_Curse_Cross_3: 90013549
+      KatanaAttack_Base_Curse_Cross_4: 99206979
+      KatanaAttack_Base_Curse_Cross_5: 96029353
+      KatanaAttack_Base_Curse_Cross_6: 183247939
+      KatanaAttack_Base_Curse_Cross_7: 41612656
+      KatanaAttack_Base_Curse_Great_0: 93402030
+      KatanaAttack_Base_Curse_Great_1: 181105493
+      KatanaAttack_Base_Curse_Great_2: 28039954
+      KatanaAttack_Base_Curse_Great_3: 220053561
+      KatanaAttack_Base_Curse_Great_4: 114767660
+      KatanaAttack_Base_Curse_Great_5: 63121445
+      KatanaAttack_Base_Curse_Great_6: 86277338
+      KatanaAttack_Base_Curse_Great_7: 3015250
+      KatanaAttack_Base_Curse_Flurry_0: 4546575
+      KatanaAttack_Base_Curse_Flurry_1: 21956607
+      KatanaAttack_Base_Curse_Flurry_2: 235506541
+      KatanaAttack_Base_Curse_Flurry_3: 125126160
+      KatanaAttack_Base_Curse_Flurry_4: 168784520
+      KatanaAttack_Base_Curse_Flurry_5: 247608034
+      KatanaAttack_Base_Curse_Flurry_6: 225182912
+      KatanaAttack_Base_Curse_Flurry_7: 225746994
+      KatanaAttack_Base_Curse_Flurry_8: 10160686
+      KatanaAttack_Base_Curse_Flurry_9: 95973980
+      KatanaAttack_Base_Curse_Flurry_10: 160757702
+      KatanaAttack_Base_Curse_Flurry_11: 55302022
+      KatanaAttack_Base_Curse_Flurry_12: 245840840
+      KatanaAttack_Base_Curse_Flurry_13: 98757126
+      KatanaAttack_Base_Curse_Flurry_14: 59692970
+      KatanaAttack_Base_Curse_Flurry_15: 1109108
+      KatanaAttack_Base_Curse_Flurry_16: 243173234
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

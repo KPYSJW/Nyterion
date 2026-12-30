@@ -59,6 +59,11 @@ namespace Nytherion.Editor
                     foreach (RelicGridUI ui in scene.GetRootGameObjects()
                         .SelectMany(root => root.GetComponentsInChildren<RelicGridUI>(true)))
                     {
+                        if (ui.IsWindowMode)
+                        {
+                            report.Add("SKIP " + path + ": 확정 유물창 디자인 사용 중");
+                            continue;
+                        }
                         CreateAndConnect(ui, scene);
                         Verify(ui);
                         report.Add("PASS " + path + ": " + HierarchyPath(ui.blockStorageParent.parent) +

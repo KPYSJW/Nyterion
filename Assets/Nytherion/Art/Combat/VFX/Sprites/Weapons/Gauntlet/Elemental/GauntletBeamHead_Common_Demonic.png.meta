@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: dda3bed36aaa615d31f1755e099e3468
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 58
+        width: 40
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c45b39ad95f33030800000000000000
+      internalID: 141987418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 58
+        width: 96
+        height: 28
+      alignment: 9
+      pivot: {x: 0.791667, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 426eab693488874c0800000000000000
+      internalID: 230486934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_2
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 58
+        width: 104
+        height: 28
+      alignment: 9
+      pivot: {x: 0.807692, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aebbeb67475ba8360800000000000000
+      internalID: 2141841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 56
+        width: 94
+        height: 30
+      alignment: 9
+      pivot: {x: 0.787234, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf54d36357ea4710800000000000000
+      internalID: 53011148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 52
+        width: 118
+        height: 34
+      alignment: 9
+      pivot: {x: 0.830508, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dfe2200b51174c70800000000000000
+      internalID: 195167389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_One_0
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 25
+        width: 51
+        height: 25
+      alignment: 9
+      pivot: {x: 0.725490, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e66cee1b6300ed0800000000000000
+      internalID: 66959062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_One_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 28
+        width: 57
+        height: 22
+      alignment: 9
+      pivot: {x: 0.684211, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8643318f451d3560800000000000000
+      internalID: 233076350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_One_2
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 27
+        width: 59
+        height: 23
+      alignment: 9
+      pivot: {x: 0.661017, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0507140c4573c510800000000000000
+      internalID: 246819235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_One_3
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 30
+        width: 40
+        height: 20
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899b7d504c8561150800000000000000
+      internalID: 118104909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_One_4
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 15
+        width: 25
+        height: 6
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de1f4b767f99bf8b0800000000000000
+      internalID: 111612122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 23
+        width: 61
+        height: 27
+      alignment: 9
+      pivot: {x: 0.754098, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f89fa1974dc5b970800000000000000
+      internalID: 215595837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 23
+        width: 69
+        height: 27
+      alignment: 9
+      pivot: {x: 0.681159, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d95ac6a985b7d60800000000000000
+      internalID: 224028610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 23
+        width: 73
+        height: 27
+      alignment: 9
+      pivot: {x: 0.643836, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23efc1691b5880240800000000000000
+      internalID: 196195368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 25
+        width: 66
+        height: 25
+      alignment: 9
+      pivot: {x: 0.606061, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f2933e4add87f610800000000000000
+      internalID: 64608658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_4
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 4
+        width: 64
+        height: 17
+      alignment: 9
+      pivot: {x: 0.578125, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 854399ed006bf7420800000000000000
+      internalID: 242644372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Demonic_Two_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 21
+        height: 18
+      alignment: 9
+      pivot: {x: 1.238095, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8e7992bbab55a720800000000000000
+      internalID: 144496577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Common_Demonic_0: 141987418
+      GauntletBeamHead_Common_Demonic_1: 230486934
+      GauntletBeamHead_Common_Demonic_2: 2141841
+      GauntletBeamHead_Common_Demonic_3: 53011148
+      GauntletBeamHead_Common_Demonic_4: 195167389
+      GauntletBeamHead_Common_Demonic_One_0: 66959062
+      GauntletBeamHead_Common_Demonic_One_1: 233076350
+      GauntletBeamHead_Common_Demonic_One_2: 246819235
+      GauntletBeamHead_Common_Demonic_One_3: 118104909
+      GauntletBeamHead_Common_Demonic_One_4: 111612122
+      GauntletBeamHead_Common_Demonic_Two_0: 215595837
+      GauntletBeamHead_Common_Demonic_Two_1: 224028610
+      GauntletBeamHead_Common_Demonic_Two_2: 196195368
+      GauntletBeamHead_Common_Demonic_Two_3: 64608658
+      GauntletBeamHead_Common_Demonic_Two_4: 242644372
+      GauntletBeamHead_Common_Demonic_Two_5: 144496577
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

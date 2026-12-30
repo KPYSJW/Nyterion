@@ -73,5 +73,9 @@ namespace Nytherion.Data.ScriptableObjects.Progression
 
         [Header("Rewards")]
         public List<RewardData> rewards = new List<RewardData>();
+
+        [Header("UI Layout")]
+        [Min(0)]
+        public int iconBottomPadding;
     }
 }

@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 338a6585dc5ed67e25d58fbeababa820
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 10
+        width: 27
+        height: 9
+      alignment: 9
+      pivot: {x: 0.814815, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 656e6f65721678500800000000000000
+      internalID: 135073114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 11
+        width: 39
+        height: 8
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18e9a3662d4441ab0800000000000000
+      internalID: 80273359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 13
+        width: 11
+        height: 6
+      alignment: 9
+      pivot: {x: -0.454545, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65aeb506d9c6f36b0800000000000000
+      internalID: 182996875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 14
+        width: 14
+        height: 5
+      alignment: 9
+      pivot: {x: -0.142857, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8028f58ea6e9980800000000000000
+      internalID: 47681211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 45
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c3fe814fa5aed70800000000000000
+      internalID: 18330735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 29
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fbde32abe11622a0800000000000000
+      internalID: 185561684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 33
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a041e8c7bb9463d0800000000000000
+      internalID: 106966029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 34
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 980239a55b4ff8e70800000000000000
+      internalID: 199227304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 43
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4cf358207fd983d0800000000000000
+      internalID: 90318948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 46
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9dc6207d896c370800000000000000
+      internalID: 78314748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 5
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9082534f217861cb0800000000000000
+      internalID: 28559627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 8
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a41decf0d7aed250800000000000000
+      internalID: 142996289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 12
+        width: 14
+        height: 7
+      alignment: 9
+      pivot: {x: 2.642857, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85079d90431bb3840800000000000000
+      internalID: 158003738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 15
+        width: 29
+        height: 4
+      alignment: 9
+      pivot: {x: 1.103448, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dfad2ad10729bf80800000000000000
+      internalID: 32193114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 11
+        width: 54
+        height: 8
+      alignment: 9
+      pivot: {x: 0.574074, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38c8b509602fa38c0800000000000000
+      internalID: 154951402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 13
+        width: 57
+        height: 6
+      alignment: 9
+      pivot: {x: 0.561404, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5542a87a254bf6fa0800000000000000
+      internalID: 2244198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 11
+        width: 30
+        height: 8
+      alignment: 9
+      pivot: {x: 0.166667, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53a17b2290d17c440800000000000000
+      internalID: 148342416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 14
+        width: 16
+        height: 5
+      alignment: 9
+      pivot: {x: -0.562500, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 043983e115fbdd1e0800000000000000
+      internalID: 33130970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 12
+        width: 18
+        height: 7
+      alignment: 9
+      pivot: {x: -0.388889, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa40a1fbf152096a0800000000000000
+      internalID: 237390540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 13
+        width: 4
+        height: 6
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 952ff1521032b4500800000000000000
+      internalID: 79707613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 6
+        width: 20
+        height: 13
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccda6ccdab25e7080800000000000000
+      internalID: 71518628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 21
+        height: 17
+      alignment: 9
+      pivot: {x: 0.809524, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63c5eed2fd097a530800000000000000
+      internalID: 141015282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 41
+        width: 18
+        height: 25
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a713c157039e6b0800000000000000
+      internalID: 232993171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 40
+        width: 18
+        height: 26
+      alignment: 9
+      pivot: {x: 0.777778, y: 0.576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c72528d9d4ed4330800000000000000
+      internalID: 160886121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 38
+        width: 16
+        height: 28
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f36a773d862aac0800000000000000
+      internalID: 166641196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 37
+        width: 18
+        height: 29
+      alignment: 9
+      pivot: {x: 0.777778, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b402c3dd6ecca3c90800000000000000
+      internalID: 258289259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 35
+        width: 19
+        height: 31
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.483871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d7f74f12059eb00800000000000000
+      internalID: 216274133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 34
+        width: 19
+        height: 32
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 928cf18343e344fe0800000000000000
+      internalID: 207027443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 34
+        width: 19
+        height: 32
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7259afec48565de00800000000000000
+      internalID: 101556183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 8
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35105da9f5973d8b0800000000000000
+      internalID: 105662125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 2
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7476000c48926eaf0800000000000000
+      internalID: 207862794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 45
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0a15fcd6df07350800000000000000
+      internalID: 62398557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 43
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd9e51dc914230330800000000000000
+      internalID: 104972599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 9
+        width: 4
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d23e5999a5421660800000000000000
+      internalID: 230349645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 45
+        width: 15
+        height: 21
+      alignment: 9
+      pivot: {x: 0.733333, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 198bf32ce31048900800000000000000
+      internalID: 177909334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 38
+        width: 11
+        height: 28
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae13cd5f3cad58d20800000000000000
+      internalID: 178173524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 35
+        width: 13
+        height: 31
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 736b5f1be588615d0800000000000000
+      internalID: 123043270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 31
+        width: 19
+        height: 35
+      alignment: 9
+      pivot: {x: 0.684211, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70cbccd70ab84b3a0800000000000000
+      internalID: 249489273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 27
+        width: 28
+        height: 39
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390e17d6d698d2760800000000000000
+      internalID: 245352780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 25
+        height: 45
+      alignment: 9
+      pivot: {x: 0.720000, y: 0.488889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cf14465001de1c70800000000000000
+      internalID: 238638812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Demonic_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 26
+        width: 15
+        height: 40
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf5df75e0f192230800000000000000
+      internalID: 38404632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Common_Demonic_Jab_0: 135073114
+      GauntletAttack_Common_Demonic_Jab_1: 80273359
+      GauntletAttack_Common_Demonic_Jab_2: 182996875
+      GauntletAttack_Common_Demonic_Jab_3: 47681211
+      GauntletAttack_Common_Demonic_Charge_0: 18330735
+      GauntletAttack_Common_Demonic_Charge_1: 185561684
+      GauntletAttack_Common_Demonic_Charge_2: 106966029
+      GauntletAttack_Common_Demonic_Charge_3: 199227304
+      GauntletAttack_Common_Demonic_Charge_4: 90318948
+      GauntletAttack_Common_Demonic_Charge_5: 78314748
+      GauntletAttack_Common_Demonic_Charge_6: 28559627
+      GauntletAttack_Common_Demonic_Charge_7: 142996289
+      GauntletAttack_Common_Demonic_Drill_0: 158003738
+      GauntletAttack_Common_Demonic_Drill_1: 32193114
+      GauntletAttack_Common_Demonic_Drill_2: 154951402
+      GauntletAttack_Common_Demonic_Drill_3: 2244198
+      GauntletAttack_Common_Demonic_Drill_4: 148342416
+      GauntletAttack_Common_Demonic_Drill_5: 33130970
+      GauntletAttack_Common_Demonic_Drill_6: 237390540
+      GauntletAttack_Common_Demonic_HitJab_0: 79707613
+      GauntletAttack_Common_Demonic_HitJab_1: 71518628
+      GauntletAttack_Common_Demonic_HitJab_2: 141015282
+      GauntletAttack_Common_Demonic_HitJab_3: 232993171
+      GauntletAttack_Common_Demonic_HitJab_4: 160886121
+      GauntletAttack_Common_Demonic_HitJab_5: 166641196
+      GauntletAttack_Common_Demonic_HitJab_6: 258289259
+      GauntletAttack_Common_Demonic_HitJab_7: 216274133
+      GauntletAttack_Common_Demonic_HitJab_8: 207027443
+      GauntletAttack_Common_Demonic_HitJab_9: 101556183
+      GauntletAttack_Common_Demonic_HitSmall_0: 105662125
+      GauntletAttack_Common_Demonic_HitSmall_1: 207862794
+      GauntletAttack_Common_Demonic_HitSmall_2: 62398557
+      GauntletAttack_Common_Demonic_HitSmall_3: 104972599
+      GauntletAttack_Common_Demonic_HitBig_0: 230349645
+      GauntletAttack_Common_Demonic_HitBig_1: 177909334
+      GauntletAttack_Common_Demonic_HitBig_2: 178173524
+      GauntletAttack_Common_Demonic_HitBig_3: 123043270
+      GauntletAttack_Common_Demonic_HitBig_4: 249489273
+      GauntletAttack_Common_Demonic_HitBig_5: 245352780
+      GauntletAttack_Common_Demonic_HitBig_6: 238638812
+      GauntletAttack_Common_Demonic_HitBig_7: 38404632
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -15,28 +15,38 @@ MonoBehaviour:
   setName_KR: "\uB3CC\uD48D"
   setName_EN: WindBlast
   statusIcon: {fileID: 21300000, guid: 06d9fc9a421e428491e941c67379f89f, type: 3}
+  windowEmblem: {fileID: 21300000, guid: 66c63d45aacf53d498683ed6d70b1a40, type: 3}
+  filterBase: {fileID: 21300000, guid: d64e164c17237494a87e2fbcf5020bcc, type: 3}
   badgeBackgroundColor: {r: 0.08, g: 0.42, b: 0.38, a: 0.96}
   badgeTextColor: {r: 0.86, g: 1, b: 0.94, a: 1}
-  description_KR: "기동력을 높이고 대시 시 돌풍 투사체를 발사합니다."
-  description_EN: "Improve mobility and fire a wind projectile when dashing."
+  description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
+    \uB3CC\uD48D \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
+  description_EN: Improve mobility and fire a wind projectile when dashing.
   synergySeriesId: MobileWarriorSeries
   bonusModules:
-  - description_KR: "이동 속도를 높이고 대시 재사용 대기시간을 줄입니다."
-    description_EN: "Increase movement speed and reduce dash cooldown."
+  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4\uB97C \uB192\uC774\uACE0 \uB300\uC2DC
+      \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04\uC744 \uC904\uC785\uB2C8\uB2E4."
+    description_EN: Increase movement speed and reduce dash cooldown.
     condition:
       rid: 2001
     effects:
     - rid: 2002
-  - description_KR: "기동력을 높이고 대시 시 공격을 강화하며 돌풍 투사체를 발사합니다."
-    description_EN: "Improve mobility, empower attacks after dashing, and fire a wind projectile when dashing."
+  - description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
+      \uACF5\uACA9\uC744 \uAC15\uD654\uD558\uBA70 \uB3CC\uD48D \uD22C\uC0AC\uCCB4\uB97C
+      \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
+    description_EN: Improve mobility, empower attacks after dashing, and fire a wind
+      projectile when dashing.
     condition:
       rid: 4001
     effects:
     - rid: 4002
     - rid: 4003
     - rid: 1314306106538328064
-  - description_KR: "기동력을 높이고 대시 시 공격과 치명타를 강화하며 돌풍 투사체를 발사합니다."
-    description_EN: "Improve mobility, empower attacks and critical chance after dashing, and fire a wind projectile when dashing."
+  - description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
+      \uACF5\uACA9\uACFC \uCE58\uBA85\uD0C0\uB97C \uAC15\uD654\uD558\uBA70 \uB3CC\uD48D
+      \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
+    description_EN: Improve mobility, empower attacks and critical chance after dashing,
+      and fire a wind projectile when dashing.
     condition:
       rid: 6001
     effects:

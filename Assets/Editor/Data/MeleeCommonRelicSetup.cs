@@ -39,10 +39,13 @@ namespace Nytherion.Editor
         private static readonly string[] MeleeWeaponAssetNames =
         {
             "BattleStaff",
+            "Gauntlet",
             "GreatSword",
             "Hammer",
             "Hatchet",
+            "Katana",
             "Spear",
+            "TigerPaw",
             "TwinDagger",
             "Whip"
         };

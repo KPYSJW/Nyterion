@@ -34,6 +34,36 @@ namespace Nytherion.UI.RelicBoard
     public bool IsDecreasePreview { get; private set; }
     public bool IsDraggingEffectPreview { get; private set; }
     private Component effectPreviewOwner;
+    private Component dragLockOwner;
+    private RelicBlock dragLockedBlock;
+    private Component currentHoverOwner;
+
+    public bool IsFixedWindowPanel => useFixedWindowPanel;
+    public RelicBlock CurrentBlock => currentBlock;
+    public float CurrentDescriptionScrollOffset => windowDescScrollOffset;
+    public float MaxDescriptionScrollOffset => windowDescMaxScroll;
+
+    public void SetDragLock(RelicBlock block, Component owner)
+    {
+        dragLockOwner = owner;
+        dragLockedBlock = block;
+        if (block != null) Show(block, owner);
+    }
+
+    public void ClearDragLock(Component owner)
+    {
+        if (dragLockOwner != owner) return;
+        dragLockOwner = null;
+        dragLockedBlock = null;
+        Hide();
+    }
+
+    public void HideForOwner(Component owner)
+    {
+        if (dragLockOwner != null && dragLockedBlock != null) return;
+        if (owner != null && currentHoverOwner != null && currentHoverOwner != owner) return;
+        Hide();
+    }
 
     public void SetEffectPreview(RelicBlock block, Component owner, bool dragging, bool decrease = false)
     {
@@ -70,6 +100,60 @@ namespace Nytherion.UI.RelicBoard
     [Header("하이라키 효과 현황 툴팁")]
     [SerializeField] private RelicEffectTooltip setEffectTooltip;
     [SerializeField] private RelicEffectTooltip transcendenceEffectTooltip;
+
+    [Header("유물창 확정 디자인 설명 패널")]
+    [SerializeField] private bool useFixedWindowPanel;
+    [SerializeField] private GameObject windowContentRoot;
+    [SerializeField] private GameObject windowEmptyRoot;
+    [SerializeField] private TextMeshProUGUI windowEmptyLine1;
+    [SerializeField] private TextMeshProUGUI windowEmptyLine2;
+    [SerializeField] private Image windowIconFrame;
+    [SerializeField] private Sprite[] windowIconFrames;
+    [SerializeField] private Image windowItemImage;
+    [SerializeField] private TextMeshProUGUI windowNameText;
+    [SerializeField] private TextMeshProUGUI windowSubtitleText;
+    [SerializeField] private Image[] windowLevelPips;
+    [SerializeField] private Sprite windowPipOnSprite;
+    [SerializeField] private Sprite windowPipOffSprite;
+    [SerializeField] private RectTransform windowDescriptionViewport;
+    [SerializeField] private TextMeshProUGUI windowDescriptionText;
+    [SerializeField] private GameObject windowInfluenceSectionRoot;
+    [SerializeField] private RectTransform windowInfluenceGrid3Root;
+    [SerializeField] private RectTransform windowInfluenceGrid5Root;
+    [SerializeField] private Sprite windowInfluenceCenter3Sprite;
+    [SerializeField] private Sprite windowInfluenceCenter5Sprite;
+    [SerializeField] private RectTransform windowLegendRoot;
+    [SerializeField] private TextMeshProUGUI windowLegendUpText;
+    [SerializeField] private TextMeshProUGUI windowLegendDownText;
+    [SerializeField] private TMP_FontAsset windowBoldFont;
+
+    private static readonly Color32 WindowCellEmptyColor = new Color32(0x26, 0x22, 0x23, 0xFF);   // #262223
+    private static readonly Color32 WindowCellUpColor = new Color32(0x1F, 0x5A, 0x38, 0xFF);      // #1F5A38
+    private static readonly Color32 WindowCellUpTextColor = new Color32(0x9F, 0xF0, 0xB8, 0xFF);  // #9FF0B8
+    private static readonly Color32 WindowCellDownColor = new Color32(0x6A, 0x24, 0x28, 0xFF);    // #6A2428
+    private static readonly Color32 WindowCellDownTextColor = new Color32(0xFF, 0xA8, 0xA0, 0xFF);// #FFA8A0
+    private static readonly Color32 WindowCellSilenceColor = new Color32(0x4A, 0x2F, 0x6A, 0xFF); // #4A2F6A
+    private static readonly Color32 WindowNameColor = new Color32(0xF0, 0xE4, 0xD0, 0xFF);        // #F0E4D0
+    private static readonly Color32 WindowDescColor = new Color32(0xE6, 0xDC, 0xCB, 0xFF);        // #E6DCCB
+    private const float WindowNameMaxWidth = RelicWindowLayout.DescNameMaxWidthPx;
+    private const float WindowDescWidth = RelicWindowLayout.DescWidthPx; // 380px
+    private const float WindowDescScrollStep = RelicWindowLayout.DescLineStepPx;
+    private const float AutoScrollStartDelay = 1.5f;
+    private const float AutoScrollStepInterval = 1.0f;
+    private const float AutoScrollEndDelay = 2.0f;
+
+    private enum AutoScrollPhase { Idle, StartPause, Stepping, EndPause }
+
+    private Image[] windowCells3;
+    private TextMeshProUGUI[] windowTexts3;
+    private Image[] windowCenterIcons3;
+    private Image[] windowCells5;
+    private TextMeshProUGUI[] windowTexts5;
+    private Image[] windowCenterIcons5;
+    private float windowDescScrollOffset;
+    private float windowDescMaxScroll;
+    private AutoScrollPhase autoScrollPhase;
+    private float autoScrollTimer;
 
     [Header("Influence Grid")]
     [SerializeField] private Image[] influenceCells = new Image[9];
@@ -137,6 +221,13 @@ namespace Nytherion.UI.RelicBoard
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
+        if (useFixedWindowPanel)
+        {
+            InitializeWindowPanel();
+            Hide();
+            return;
+        }
+
         rectTransform = tooltipPanel.GetComponent<RectTransform>();
         InitializeItemImage();
         InitializeLevelIcons();
@@ -151,8 +242,59 @@ namespace Nytherion.UI.RelicBoard
         canvas = GetComponentInParent<Canvas>().rootCanvas;
     }
 
+    private void Update()
+    {
+        if (!useFixedWindowPanel || currentBlock == null || windowDescMaxScroll <= 0.5f) return;
+        AdvanceDescriptionAutoScroll(Time.unscaledDeltaTime);
+    }
+
+    /// <summary>넘치는 설명만 1.5초 대기 -> 1초마다 1줄(36px) 하강 -> 끝에서 2초 대기 후 처음으로 반복한다.</summary>
+    public void AdvanceDescriptionAutoScroll(float unscaledDelta)
+    {
+        if (windowDescriptionText == null || windowDescMaxScroll <= 0.5f || unscaledDelta <= 0f) return;
+
+        autoScrollTimer += unscaledDelta;
+        if (autoScrollPhase == AutoScrollPhase.StartPause)
+        {
+            if (autoScrollTimer >= AutoScrollStartDelay)
+            {
+                autoScrollTimer -= AutoScrollStartDelay;
+                StepAutoScrollLine();
+            }
+        }
+        else if (autoScrollPhase == AutoScrollPhase.Stepping)
+        {
+            while (autoScrollPhase == AutoScrollPhase.Stepping && autoScrollTimer >= AutoScrollStepInterval)
+            {
+                autoScrollTimer -= AutoScrollStepInterval;
+                StepAutoScrollLine();
+            }
+        }
+        else if (autoScrollPhase == AutoScrollPhase.EndPause)
+        {
+            if (autoScrollTimer >= AutoScrollEndDelay)
+            {
+                autoScrollTimer -= AutoScrollEndDelay;
+                windowDescScrollOffset = 0f;
+                windowDescriptionText.rectTransform.anchoredPosition = Vector2.zero;
+                autoScrollPhase = AutoScrollPhase.StartPause;
+            }
+        }
+    }
+
+    private void StepAutoScrollLine()
+    {
+        float next = Mathf.Min(windowDescScrollOffset + WindowDescScrollStep, windowDescMaxScroll);
+        windowDescScrollOffset = next;
+        windowDescriptionText.rectTransform.anchoredPosition = new Vector2(0f, windowDescScrollOffset);
+        autoScrollPhase = (windowDescScrollOffset >= windowDescMaxScroll - 0.5f)
+            ? AutoScrollPhase.EndPause
+            : AutoScrollPhase.Stepping;
+    }
+
     private void LateUpdate()
     {
+        if (useFixedWindowPanel) return;
         if (!tooltipPanel.activeSelf || canvas == null) return;
 
         Vector2 mousePosition = Input.mousePosition;
@@ -236,13 +378,23 @@ namespace Nytherion.UI.RelicBoard
         }
     }
 
-    public void Show(RelicBlock block)
+    public void Show(RelicBlock block) => Show(block, null);
+
+    public void Show(RelicBlock block, Component owner)
     {
         if (block == null) return;
 
         setEffectTooltip?.Hide();
         transcendenceEffectTooltip?.Hide();
         currentBlock = block;
+        currentHoverOwner = owner;
+
+        if (useFixedWindowPanel)
+        {
+            ShowWindowPanel(block);
+            return;
+        }
+
         if (itemImage != null)
         {
             itemImage.sprite = block.SourceData.Image;
@@ -276,9 +428,19 @@ namespace Nytherion.UI.RelicBoard
     }
 
     public void ShowStatus(string title, string description, bool isTranscendence = false,
-        Color? titleColor = null, Sprite icon = null, IReadOnlyList<Sprite> requirementIcons = null)
+        Color? titleColor = null, Sprite icon = null, IReadOnlyList<Sprite> requirementIcons = null,
+        string countText = null)
     {
-        Hide();
+        if (!useFixedWindowPanel)
+        {
+            Hide();
+        }
+        else
+        {
+            setEffectTooltip?.Hide();
+            transcendenceEffectTooltip?.Hide();
+        }
+
         RelicEffectTooltip effectTooltip = isTranscendence
             ? transcendenceEffectTooltip
             : setEffectTooltip;
@@ -287,12 +449,42 @@ namespace Nytherion.UI.RelicBoard
             Debug.LogWarning("[RelicTooltip] 하이라키의 세트/초월 효과 툴팁 참조가 비어 있습니다.");
             return;
         }
-        effectTooltip.Show(title, description, titleColor, icon, requirementIcons);
+        effectTooltip.Show(title, description, titleColor, icon, requirementIcons, countText);
+    }
+
+    public void HideStatus()
+    {
+        setEffectTooltip?.Hide();
+        transcendenceEffectTooltip?.Hide();
     }
 
     public void Hide()
     {
+        if (useFixedWindowPanel)
+        {
+            setEffectTooltip?.Hide();
+            transcendenceEffectTooltip?.Hide();
+            if (dragLockOwner != null && dragLockedBlock != null)
+            {
+                return;
+            }
+            currentBlock = null;
+            currentHoverOwner = null;
+            windowDescScrollOffset = 0f;
+            windowDescMaxScroll = 0f;
+            autoScrollPhase = AutoScrollPhase.Idle;
+            autoScrollTimer = 0f;
+            if (windowContentRoot != null) windowContentRoot.SetActive(false);
+            if (windowEmptyRoot != null)
+            {
+                UpdateWindowEmptyLocalization();
+                windowEmptyRoot.SetActive(true);
+            }
+            return;
+        }
+
         currentBlock = null;
+        currentHoverOwner = null;
         tooltipPanel.SetActive(false);
         setEffectTooltip?.Hide();
         transcendenceEffectTooltip?.Hide();
@@ -300,10 +492,276 @@ namespace Nytherion.UI.RelicBoard
 
     private void OnLocaleChanged(Locale _)
     {
+        if (useFixedWindowPanel)
+        {
+            UpdateWindowEmptyLocalization();
+            if (currentBlock != null) ShowWindowPanel(currentBlock);
+            return;
+        }
+
         if (tooltipPanel.activeSelf && currentBlock != null)
         {
             Show(currentBlock);
         }
+    }
+
+    private void InitializeWindowPanel()
+    {
+        CacheWindowGrid(windowInfluenceGrid3Root, 3, out windowCells3, out windowTexts3, out windowCenterIcons3);
+        CacheWindowGrid(windowInfluenceGrid5Root, 5, out windowCells5, out windowTexts5, out windowCenterIcons5);
+        UpdateWindowEmptyLocalization();
+    }
+
+    private void CacheWindowGrid(RectTransform gridRoot, int size, out Image[] cells, out TextMeshProUGUI[] texts, out Image[] centerIcons)
+    {
+        int total = size * size;
+        cells = new Image[total];
+        texts = new TextMeshProUGUI[total];
+        centerIcons = new Image[total];
+        if (gridRoot == null) return;
+
+        for (int i = 0; i < total; i++)
+        {
+            Transform cellTransform = gridRoot.Find($"Cell_{i}");
+            if (cellTransform == null) continue;
+            cells[i] = cellTransform.GetComponent<Image>();
+            texts[i] = cellTransform.Find("Label")?.GetComponent<TextMeshProUGUI>();
+            centerIcons[i] = cellTransform.Find("CenterIcon")?.GetComponent<Image>();
+        }
+    }
+
+    private void UpdateWindowEmptyLocalization()
+    {
+        if (windowEmptyLine1 != null)
+        {
+            windowEmptyLine1.text = LocalizationText.Get(
+                LocalizationTables.UI, "ui.relic.desc_empty_line1", "유물에 마우스를 올리면", "Hover over a relic");
+        }
+        if (windowEmptyLine2 != null)
+        {
+            windowEmptyLine2.text = LocalizationText.Get(
+                LocalizationTables.UI, "ui.relic.desc_empty_line2", "설명이 나옵니다", "to see its details");
+        }
+        if (windowLegendUpText != null)
+        {
+            windowLegendUpText.text = LocalizationText.Get(
+                LocalizationTables.UI, "ui.relic.legend_up", "레벨 상승", "Level Up");
+        }
+        if (windowLegendDownText != null)
+        {
+            windowLegendDownText.text = LocalizationText.Get(
+                LocalizationTables.UI, "ui.relic.legend_down", "레벨 하락", "Level Down");
+        }
+    }
+
+    private void ShowWindowPanel(RelicBlock block)
+    {
+        if (windowEmptyRoot != null) windowEmptyRoot.SetActive(false);
+        if (windowContentRoot != null) windowContentRoot.SetActive(true);
+        UpdateWindowEmptyLocalization();
+
+        RelicData data = block.SourceData;
+        if (windowIconFrame != null && windowIconFrames != null && windowIconFrames.Length >= 5)
+        {
+            int rarityIdx = Mathf.Clamp((int)data.rarity, 0, 4);
+            windowIconFrame.sprite = windowIconFrames[rarityIdx];
+            windowIconFrame.type = Image.Type.Simple;
+            windowIconFrame.preserveAspect = true;
+            windowIconFrame.color = Color.white;
+        }
+
+        if (windowItemImage != null)
+        {
+            windowItemImage.sprite = data.Image;
+            windowItemImage.enabled = data.Image != null;
+            windowItemImage.type = Image.Type.Simple;
+            windowItemImage.preserveAspect = true;
+            windowItemImage.color = Color.white;
+        }
+
+        if (windowNameText != null)
+        {
+            windowNameText.color = WindowNameColor;
+            RelicWindowTextUtility.FitStepText(windowNameText, data.DisplayName, WindowNameMaxWidth, true);
+        }
+
+        if (windowSubtitleText != null)
+        {
+            string rarityLabel = RelicWindowTextUtility.GetRarityDisplayName(data.rarity);
+            string setLabel = data.synergySetBonusData != null ? data.synergySetBonusData.DisplayName : null;
+            string subtitle = string.IsNullOrEmpty(setLabel) ? rarityLabel : $"{rarityLabel} · {setLabel}";
+            windowSubtitleText.color = RelicWindowTextUtility.GetRarityColor(data.rarity);
+            RelicWindowTextUtility.FitStepText(windowSubtitleText, subtitle, WindowNameMaxWidth, false);
+        }
+
+        if (windowLevelPips != null)
+        {
+            int filled = Mathf.Clamp(data.level, 0, windowLevelPips.Length);
+            for (int i = 0; i < windowLevelPips.Length; i++)
+            {
+                Image pip = windowLevelPips[i];
+                if (pip == null) continue;
+                pip.sprite = i < filled ? windowPipOnSprite : windowPipOffSprite;
+                pip.type = Image.Type.Simple;
+                pip.preserveAspect = true;
+                pip.color = Color.white;
+            }
+        }
+
+        bool hasInfluence = UpdateWindowInfluenceGrid(block, out bool is3x3Grid);
+        UpdateWindowDescription(data.Description, hasInfluence, is3x3Grid);
+    }
+
+    private void UpdateWindowDescription(string rawDescription, bool hasInfluence, bool is3x3Grid)
+    {
+        if (windowDescriptionText == null) return;
+
+        windowDescriptionText.color = WindowDescColor;
+        windowDescriptionText.fontSize = RelicWindowTextUtility.SmallFontSize;
+        windowDescriptionText.fontStyle = FontStyles.Normal;
+        windowDescriptionText.enableAutoSizing = false;
+        windowDescriptionText.enableWordWrapping = true;
+        windowDescriptionText.richText = true;
+        windowDescriptionText.lineSpacing = RelicWindowTextUtility.LineSpacing24To36;
+        windowDescriptionText.paragraphSpacing = 0f;
+        windowDescriptionText.text = RelicDescriptionFormatter.FormatForWindow(rawDescription);
+
+        // 설명 보이는 높이는 글줄이 반쯤 잘리지 않게 온전한 줄 수로 제한한다(영향 격자 있음 5줄=180px, 없음 10줄=360px).
+        float viewportHeight = !hasInfluence
+            ? RelicWindowLayout.DescVisibleLinesNoGrid * RelicWindowLayout.DescLineStepPx
+            : RelicWindowLayout.DescVisibleLinesWithGrid * RelicWindowLayout.DescLineStepPx;
+        if (windowDescriptionViewport != null)
+        {
+            windowDescriptionViewport.sizeDelta = new Vector2(WindowDescWidth, viewportHeight);
+        }
+
+        Vector2 preferred = windowDescriptionText.GetPreferredValues(windowDescriptionText.text, WindowDescWidth, Mathf.Infinity);
+        float textHeight = Mathf.Max(viewportHeight, preferred.y + 4f);
+        windowDescriptionText.rectTransform.sizeDelta = new Vector2(WindowDescWidth, textHeight);
+        windowDescScrollOffset = 0f;
+        windowDescMaxScroll = Mathf.Max(0f, preferred.y - viewportHeight);
+        windowDescriptionText.rectTransform.anchoredPosition = Vector2.zero;
+        autoScrollTimer = 0f;
+        autoScrollPhase = windowDescMaxScroll > 0.5f ? AutoScrollPhase.StartPause : AutoScrollPhase.Idle;
+    }
+
+    private bool UpdateWindowInfluenceGrid(RelicBlock block, out bool use3x3)
+    {
+        use3x3 = true;
+        List<InfluenceZone> zones = block.GetRotatedInfluenceZones();
+        bool hasZones = zones != null && zones.Count > 0;
+        if (windowInfluenceSectionRoot != null) windowInfluenceSectionRoot.SetActive(hasZones);
+        if (!hasZones) return false;
+
+        int minX = 0, maxX = 0, minY = 0, maxY = 0;
+        for (int i = 0; i < zones.Count; i++)
+        {
+            InfluenceZone z = zones[i];
+            minX = Mathf.Min(minX, z.offset.x);
+            maxX = Mathf.Max(maxX, z.offset.x);
+            minY = Mathf.Min(minY, z.offset.y);
+            maxY = Mathf.Max(maxY, z.offset.y);
+        }
+
+        use3x3 = (maxX - minX <= 2) && (maxY - minY <= 2);
+        int size = use3x3 ? 3 : 5;
+        if (windowInfluenceGrid3Root != null) windowInfluenceGrid3Root.gameObject.SetActive(use3x3);
+        if (windowInfluenceGrid5Root != null) windowInfluenceGrid5Root.gameObject.SetActive(!use3x3);
+
+        Image[] cells = use3x3 ? windowCells3 : windowCells5;
+        TextMeshProUGUI[] texts = use3x3 ? windowTexts3 : windowTexts5;
+        Image[] centerIcons = use3x3 ? windowCenterIcons3 : windowCenterIcons5;
+        Sprite centerSprite = use3x3 ? windowInfluenceCenter3Sprite : windowInfluenceCenter5Sprite;
+
+        if (cells == null || cells.Length < size * size) return true;
+
+        int left = Mathf.Clamp(-(size / 2), maxX - size + 1, minX);
+        int top = Mathf.Clamp(size / 2, maxY, minY + size - 1);
+
+        for (int i = 0; i < size * size; i++)
+        {
+            if (cells[i] != null)
+            {
+                cells[i].sprite = null;
+                cells[i].color = WindowCellEmptyColor;
+                cells[i].type = Image.Type.Simple;
+            }
+            if (texts[i] != null)
+            {
+                texts[i].gameObject.SetActive(false);
+            }
+            if (centerIcons[i] != null)
+            {
+                centerIcons[i].enabled = false;
+                centerIcons[i].sprite = null;
+            }
+        }
+
+        int centerIndex = top * size - left;
+        if (centerIndex >= 0 && centerIndex < size * size)
+        {
+            if (cells[centerIndex] != null)
+            {
+                cells[centerIndex].sprite = centerSprite;
+                cells[centerIndex].color = Color.white;
+                cells[centerIndex].type = Image.Type.Simple;
+                cells[centerIndex].preserveAspect = true;
+            }
+            if (centerIcons[centerIndex] != null)
+            {
+                centerIcons[centerIndex].sprite = block.SourceData.Image;
+                centerIcons[centerIndex].enabled = block.SourceData.Image != null;
+                centerIcons[centerIndex].type = Image.Type.Simple;
+                centerIcons[centerIndex].preserveAspect = true;
+                centerIcons[centerIndex].color = Color.white;
+            }
+        }
+
+        for (int i = 0; i < zones.Count; i++)
+        {
+            InfluenceZone zone = zones[i];
+            int row = top - zone.offset.y;
+            int col = zone.offset.x - left;
+            if (row < 0 || row >= size || col < 0 || col >= size) continue;
+            int idx = row * size + col;
+            if (cells[idx] == null) continue;
+
+            if (zone.type == InfluenceType.LevelUp)
+            {
+                cells[idx].color = WindowCellUpColor;
+                if (texts[idx] != null)
+                {
+                    texts[idx].text = $"+{zone.GetLevelAmount()}";
+                    texts[idx].color = WindowCellUpTextColor;
+                    texts[idx].gameObject.SetActive(true);
+                }
+            }
+            else if (zone.type == InfluenceType.LevelDown)
+            {
+                cells[idx].color = WindowCellDownColor;
+                if (texts[idx] != null)
+                {
+                    texts[idx].text = $"-{zone.GetLevelAmount()}";
+                    texts[idx].color = WindowCellDownTextColor;
+                    texts[idx].gameObject.SetActive(true);
+                }
+            }
+            else if (zone.type == InfluenceType.Silence)
+            {
+                cells[idx].color = WindowCellSilenceColor;
+                if (texts[idx] != null) texts[idx].gameObject.SetActive(false);
+            }
+        }
+
+        // 범례 위치: 3x3=(260,97), 5x5=(264,96) 창 도트 기준 -> 화면 도트 (+37, +16)
+        if (windowLegendRoot != null)
+        {
+            float legendX = RelicWindowLayout.Dots(use3x3 ? RelicWindowLayout.DescLegend3XDots : RelicWindowLayout.DescLegend5XDots);
+            float legendTopY = RelicWindowLayout.Dots(use3x3 ? RelicWindowLayout.DescLegend3YDots : RelicWindowLayout.DescLegend5YDots);
+            windowLegendRoot.anchoredPosition = new Vector2(legendX, -legendTopY);
+        }
+
+        return true;
     }
 
     private void OnTemporaryLanguageChanged()

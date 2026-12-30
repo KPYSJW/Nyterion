@@ -11,10 +11,24 @@ namespace Nytherion.UI.RelicBoard
 {
     public class RelicBlockDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
-        public const float StorageIconSize = 64f;
-        public const float EquippedIconSize = 64f;
-        public const float DragIconSize = 96f;
-        public const float DismantleIconSize = 96f;
+        public const float StorageIconSize = RelicWindowLayout.StorageIconSizePx;
+        public const float EquippedIconSize = RelicWindowLayout.EquippedIconSizePx;
+        public const float LegacyEquippedIconSize = 64f;
+        public const float DragIconSize = RelicWindowLayout.DragIconSizePx;
+        public const float DismantleIconSize = RelicWindowLayout.DismantleIconSizePx;
+
+        private static readonly Color32 LevelDefaultColor = new Color32(0xFF, 0xFF, 0xFF, 0xFF);
+        private static readonly Color32 LevelUpColor = new Color32(0x74, 0xFF, 0x9A, 0xFF);
+        private static readonly Color32 LevelDownColor = new Color32(0xFF, 0x7A, 0x70, 0xFF);
+        private static readonly Color32 LevelSealedColor = new Color32(0xD9, 0xA6, 0xFF, 0xFF);
+        private static readonly Color32 LevelOutlineColor = new Color32(0x0C, 0x0A, 0x0A, 0xFF);
+        private static readonly Vector2[] OutlineOffsets =
+        {
+            new Vector2(-4f, 0f), new Vector2(4f, 0f),
+            new Vector2(0f, -4f), new Vector2(0f, 4f),
+            new Vector2(-3f, -3f), new Vector2(-3f, 3f),
+            new Vector2(3f, -3f), new Vector2(3f, 3f)
+        };
 
         public RelicBlock blockData;
 
@@ -23,6 +37,8 @@ namespace Nytherion.UI.RelicBoard
         public Vector2Int gridPosition;
 
         [SerializeField] private Image iconImage;
+        [SerializeField] private bool useWindowStyle;
+        [SerializeField] private TMP_FontAsset windowBoldFont;
         private Image storageIcon;
         private TextMeshProUGUI missingIconLabel;
 
@@ -30,7 +46,12 @@ namespace Nytherion.UI.RelicBoard
         private RectTransform rectTransform;
         [SerializeField] private TextMeshProUGUI levelText;
         private RectTransform levelBadge;
+        private RectTransform windowLevelRoot;
+        private TextMeshProUGUI windowLevelMain;
+        private TextMeshProUGUI[] windowLevelOutlines;
         private bool isDragging = false;
+        private bool isPointerOver = false;
+        public bool IsPointerOver => isPointerOver;
         
         private InputManager inputManager;
         private RelicManager relicManager;
@@ -82,12 +103,28 @@ namespace Nytherion.UI.RelicBoard
 
         private void OnDisable()
         {
-            CancelDrag();
-            relicTooltip?.ClearEffectPreview(this);
+            NotifyRetired();
             if (inputManager != null)
             {
                 inputManager.onRelicRotate -= HandleRotation;
             }
+        }
+
+        /// <summary>쪽 넘김·정렬 등으로 오브젝트가 비활성화/제거될 때 호버 중이던 설명과 영향 표시를 정리한다.</summary>
+        public void NotifyRetired()
+        {
+            bool wasHovered = isPointerOver;
+            isPointerOver = false;
+            CancelDrag();
+            if (wasHovered)
+            {
+                if (isPlaced && relicGridUI != null && relicGridUI.IsWindowMode)
+                {
+                    relicGridUI.ClearPreview();
+                }
+                relicTooltip?.HideForOwner(this);
+            }
+            relicTooltip?.ClearEffectPreview(this);
         }
         private void Update()
         {
@@ -118,6 +155,10 @@ namespace Nytherion.UI.RelicBoard
                 {
                     relicGridUI.ShowPlacementPreview(blockData, relicGridUI.CurrentGridPos);
                 }
+                if (relicTooltip != null && relicTooltip.IsFixedWindowPanel)
+                {
+                    relicTooltip.Show(blockData);
+                }
             }
         }
         public void OnBeginDrag(PointerEventData eventData)
@@ -125,11 +166,19 @@ namespace Nytherion.UI.RelicBoard
             if (isDismantleStaged) return;
             if (eventData.button != PointerEventData.InputButton.Left) return;
 
-            relicTooltip?.Hide();
             if (blockData == null || relicManager == null || relicGridUI == null || relicGridUI.rootCanvas == null) return;
 
             isDragging = true;
             if (levelBadge != null) levelBadge.gameObject.SetActive(false);
+            if (windowLevelRoot != null) windowLevelRoot.gameObject.SetActive(false);
+            if (relicTooltip != null && relicTooltip.IsFixedWindowPanel)
+            {
+                relicTooltip.SetDragLock(blockData, this);
+            }
+            else
+            {
+                relicTooltip?.Hide();
+            }
             relicTooltip?.SetEffectPreview(blockData, this, true, isPlaced);
             uiAudioManager?.RequestUISound(UISoundType.Pickup);
 
@@ -147,6 +196,7 @@ namespace Nytherion.UI.RelicBoard
             transform.SetParent(relicGridUI.rootCanvas.transform, false);
             transform.SetAsLastSibling();
             rectTransform.anchorMin = rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            rectTransform.pivot = new Vector2(0.5f, 0.5f);
             rectTransform.localScale = Vector3.one;
             rectTransform.sizeDelta = Vector2.one * DragIconSize;
             iconImage.sprite = blockData.SourceData.Image;
@@ -181,6 +231,7 @@ namespace Nytherion.UI.RelicBoard
         {
             if (!isDragging) return;
             isDragging = false;
+            relicTooltip?.ClearDragLock(this);
             relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
             relicGridUI?.ClearPreview();
@@ -193,6 +244,7 @@ namespace Nytherion.UI.RelicBoard
             if (eventData.button != PointerEventData.InputButton.Left || !isDragging) return;
 
             isDragging = false;
+            relicTooltip?.ClearDragLock(this);
             relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
 
@@ -259,7 +311,8 @@ namespace Nytherion.UI.RelicBoard
 
         public void BuildVisualFromShape()
         {
-            float iconSize = isPlaced ? EquippedIconSize : isDismantleStaged ? DismantleIconSize : StorageIconSize;
+            float equippedSize = useWindowStyle ? EquippedIconSize : LegacyEquippedIconSize;
+            float iconSize = isPlaced ? equippedSize : isDismantleStaged ? DismantleIconSize : StorageIconSize;
             Image displayIcon = storageIcon != null && !isPlaced ? storageIcon : iconImage;
             if (displayIcon != null)
             {
@@ -290,6 +343,13 @@ namespace Nytherion.UI.RelicBoard
             {
                 if (levelBadge != null) levelBadge.gameObject.SetActive(false);
                 if (levelText != null) levelText.gameObject.SetActive(false);
+                if (windowLevelRoot != null) windowLevelRoot.gameObject.SetActive(false);
+                return;
+            }
+
+            if (useWindowStyle)
+            {
+                UpdateWindowLevelLabel();
                 return;
             }
 
@@ -337,6 +397,86 @@ namespace Nytherion.UI.RelicBoard
             levelBadge.gameObject.SetActive(true);
         }
 
+        private void UpdateWindowLevelLabel()
+        {
+            if (levelText != null) levelText.gameObject.SetActive(false);
+            if (windowLevelRoot == null)
+            {
+                GameObject rootObj = new GameObject("WindowLevelLabel", typeof(RectTransform));
+                rootObj.layer = gameObject.layer;
+                windowLevelRoot = rootObj.GetComponent<RectTransform>();
+                windowLevelRoot.SetParent(transform, false);
+
+                TMP_FontAsset font = windowBoldFont != null ? windowBoldFont : TMP_Settings.defaultFontAsset;
+                windowLevelOutlines = new TextMeshProUGUI[OutlineOffsets.Length];
+                for (int i = 0; i < OutlineOffsets.Length; i++)
+                {
+                    windowLevelOutlines[i] = CreateWindowLevelText(windowLevelRoot, $"Outline_{i}", font, OutlineOffsets[i], LevelOutlineColor);
+                }
+                windowLevelMain = CreateWindowLevelText(windowLevelRoot, "Value", font, Vector2.zero, LevelDefaultColor);
+            }
+
+            bool disabled = blockData.SourceData.isDisabled;
+            string label = disabled
+                ? Nytherion.Core.Utils.LocalizationText.Get(Nytherion.Core.Utils.LocalizationTables.UI, "ui.relic.sealed", "봉인", "Sealed")
+                : blockData.Level.ToString();
+            Color32 color = disabled ? LevelSealedColor :
+                blockData.Level > blockData.BaseLevel ? LevelUpColor :
+                blockData.Level < blockData.BaseLevel ? LevelDownColor : LevelDefaultColor;
+
+            if (disabled)
+            {
+                windowLevelRoot.anchorMin = windowLevelRoot.anchorMax = new Vector2(1f, 0f);
+                windowLevelRoot.pivot = new Vector2(1f, 0f);
+                windowLevelRoot.anchoredPosition = new Vector2(-4f, 4f);
+                windowLevelRoot.sizeDelta = new Vector2(96f, 32f);
+            }
+            else
+            {
+                // 칸 기준 중심 (19, 18.4) 도트 = (95, -92) px from top-left
+                windowLevelRoot.anchorMin = windowLevelRoot.anchorMax = new Vector2(0f, 1f);
+                windowLevelRoot.pivot = new Vector2(0.5f, 0.5f);
+                windowLevelRoot.anchoredPosition = new Vector2(
+                    RelicWindowLayout.Dots(RelicWindowLayout.BoardLevelCenterXDots),
+                    -RelicWindowLayout.Dots(RelicWindowLayout.BoardLevelCenterYDots));
+                windowLevelRoot.sizeDelta = new Vector2(48f, 32f);
+            }
+
+            TextAlignmentOptions alignment = disabled ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.Center;
+            for (int i = 0; i < windowLevelOutlines.Length; i++)
+            {
+                windowLevelOutlines[i].alignment = alignment;
+                windowLevelOutlines[i].text = label;
+            }
+            windowLevelMain.alignment = alignment;
+            windowLevelMain.color = color;
+            windowLevelMain.text = label;
+
+            windowLevelRoot.SetAsLastSibling();
+            windowLevelRoot.gameObject.SetActive(true);
+        }
+
+        private static TextMeshProUGUI CreateWindowLevelText(RectTransform parent, string name, TMP_FontAsset font, Vector2 offset, Color32 color)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            go.layer = parent.gameObject.layer;
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = offset;
+            rt.offsetMax = offset;
+            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+            tmp.font = font;
+            tmp.fontSize = RelicWindowTextUtility.SmallFontSize;
+            tmp.fontStyle = FontStyles.Normal;
+            tmp.enableAutoSizing = false;
+            tmp.enableWordWrapping = false;
+            tmp.color = color;
+            tmp.raycastTarget = false;
+            return tmp;
+        }
+
         private void UpdateMissingIcon(float size)
         {
             bool missing = blockData != null && blockData.SourceData != null && blockData.SourceData.Image == null;
@@ -377,6 +517,14 @@ namespace Nytherion.UI.RelicBoard
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            isPointerOver = true;
+            NotifyHovered();
+        }
+
+        /// <summary>포인터가 슬롯 위에 머문 상태에서 새 유물이 바인딩됐을 때 설명·미리보기를 즉시 갱신한다.</summary>
+        public void NotifyHovered()
+        {
+            isPointerOver = true;
             if (isDragging || relicTooltip == null || relicTooltip.IsDraggingEffectPreview ||
                 blockData == null || relicManager == null) return;
 
@@ -393,18 +541,27 @@ namespace Nytherion.UI.RelicBoard
 
             if (liveBlockData != null)
             {
-                relicTooltip.Show(liveBlockData);
+                relicTooltip.Show(liveBlockData, this);
+                if (isPlaced && relicGridUI != null && relicGridUI.IsWindowMode)
+                {
+                    relicGridUI.ShowPlacementPreview(liveBlockData, gridPosition);
+                }
                 if (!isPlaced && !isDismantleStaged)
                     relicTooltip.SetEffectPreview(liveBlockData, this, false);
             }
         }
         public void OnPointerExit(PointerEventData eventData)
         {
+            isPointerOver = false;
             if (isDragging) return;
+            if (isPlaced && relicGridUI != null && relicGridUI.IsWindowMode)
+            {
+                relicGridUI.ClearPreview();
+            }
             relicTooltip?.ClearEffectPreview(this);
             if (relicTooltip != null)
             {
-                relicTooltip.Hide();
+                relicTooltip.HideForOwner(this);
             }
         }
     }

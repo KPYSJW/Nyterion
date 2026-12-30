@@ -1,0 +1,1654 @@
+fileFormatVersion: 2
+guid: 070c6f20b8583a54cdee6358225d3f36
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ed4d6eec13cce940800000000000000
+      internalID: 90344985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4d4402a7b4b0a090800000000000000
+      internalID: 98296524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 8
+        width: 70
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 056c3aa6e060a0230800000000000000
+      internalID: 80064784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b3ce67fe37ea2f30800000000000000
+      internalID: 23208360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 34
+        width: 76
+        height: 7
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c1d708c2156ffca0800000000000000
+      internalID: 196699635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 86
+        height: 7
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e3015ffb0c0e28d0800000000000000
+      internalID: 137954543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 11
+        width: 37
+        height: 1
+      alignment: 9
+      pivot: {x: 0.486486, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 878cd0a8dad42c2b0800000000000000
+      internalID: 69126199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0b9154d1b841b60800000000000000
+      internalID: 7049116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1ac85d946343e3a0800000000000000
+      internalID: 90953313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 87
+        width: 62
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2cd0638eec583bd0800000000000000
+      internalID: 221226490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 87
+        width: 67
+        height: 21
+      alignment: 9
+      pivot: {x: 0.477612, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65d73355246d1ca80800000000000000
+      internalID: 25840772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 76
+        height: 21
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a45f7afda7cc7bc80800000000000000
+      internalID: 105330368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 65
+        width: 86
+        height: 18
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3041ec73fb41ef10800000000000000
+      internalID: 207181530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 49
+        width: 33
+        height: 11
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a3050c51c83aea40800000000000000
+      internalID: 32712044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_0
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 112
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db93e033a0147390800000000000000
+      internalID: 165136298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 409da6af5b088a480800000000000000
+      internalID: 243093938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_2
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 85
+        width: 54
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90806d7ca37bc95f0800000000000000
+      internalID: 189348045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed1aa6d0b7cdecce0800000000000000
+      internalID: 97515585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 291c4d44815c0ebb0800000000000000
+      internalID: 191395068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_5
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 64
+        width: 45
+        height: 19
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc9ab8da7e853810800000000000000
+      internalID: 266649503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross1_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dff415fa6f5cfa30800000000000000
+      internalID: 170552428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ae5a250c5fc33a0800000000000000
+      internalID: 266119512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84045dd5909985aa0800000000000000
+      internalID: 42174605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 111
+        width: 60
+        height: 24
+      alignment: 9
+      pivot: {x: 0.483333, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1a50f07e271b560800000000000000
+      internalID: 78861701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 137
+        width: 66
+        height: 25
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb9b9815fdab0d470800000000000000
+      internalID: 193129470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_4
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 137
+        width: 76
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5daf5edbfba05e9a0800000000000000
+      internalID: 133567572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_5
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 63
+        width: 86
+        height: 20
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d977daf299ac78ae0800000000000000
+      internalID: 119449326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Cross2_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 47
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63a9c49c6878553a0800000000000000
+      internalID: 223292424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38dfe8bdcc9a27700800000000000000
+      internalID: 204864064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fe981d2c7f4c4300800000000000000
+      internalID: 5178886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 8
+        width: 88
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa18531bcda730a0800000000000000
+      internalID: 18829933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29f084a07e7d70290800000000000000
+      internalID: 28113028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_4
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd08e126a5017fa0800000000000000
+      internalID: 247085428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 21
+        width: 98
+        height: 7
+      alignment: 9
+      pivot: {x: 0.479592, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60369abf88ea8cc00800000000000000
+      internalID: 41908847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Great_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 47
+        height: 1
+      alignment: 9
+      pivot: {x: 0.489362, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ec8f94c73a13470800000000000000
+      internalID: 228300488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_0
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 22
+        width: 61
+        height: 6
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a320e8e4bd08143b0800000000000000
+      internalID: 252787391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_1
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 14
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4718348b540fc8ea0800000000000000
+      internalID: 267704206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 58
+        height: 5
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 106409e37f6aa9640800000000000000
+      internalID: 138301978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b65011aaa426a7090800000000000000
+      internalID: 136822334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_4
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1912c1acf8ef3480800000000000000
+      internalID: 96800808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_5
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 7
+        width: 49
+        height: 5
+      alignment: 9
+      pivot: {x: 0.489796, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e7f469afaddcf950800000000000000
+      internalID: 42654635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry1_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 9
+        width: 31
+        height: 3
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 890ac415c13db55a0800000000000000
+      internalID: 255301607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_0
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc36b536c21940360800000000000000
+      internalID: 53198710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d55c7289659795970800000000000000
+      internalID: 131728842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.480769, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d2e0992fb6e114d0800000000000000
+      internalID: 21683636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50d2c240618448120800000000000000
+      internalID: 246255287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_4
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f2aae6e5fdda1b10800000000000000
+      internalID: 128485572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 997126a72a3963980800000000000000
+      internalID: 233874593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry2_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92f083eb6254d1a20800000000000000
+      internalID: 201863867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b087b880a1bf4500800000000000000
+      internalID: 49985216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_1
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: babec81e8a5a86030800000000000000
+      internalID: 94374197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_2
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.519231, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 026ef2f2c0398c700800000000000000
+      internalID: 138374276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8db5047e4443b02d0800000000000000
+      internalID: 229802207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_4
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f218e54c8ec3d4f0800000000000000
+      internalID: 70032976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5373e5795f292ea90800000000000000
+      internalID: 263413777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry3_6
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0905458a29ac9f6e0800000000000000
+      internalID: 110399582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8143d5ff632a4450800000000000000
+      internalID: 160285097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846ca0e5f0161da10800000000000000
+      internalID: 35098943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 30
+        width: 62
+        height: 11
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dd72e36dfd94f0f0800000000000000
+      internalID: 207387920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_3
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3baabdefdb2d56be0800000000000000
+      internalID: 156401130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_4
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbd37eec16e6079b0800000000000000
+      internalID: 226309723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_5
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 31
+        width: 52
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.800000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e312e248faa83e700800000000000000
+      internalID: 91098676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry4_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 21
+        width: 33
+        height: 7
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c028a816d80820cd0800000000000000
+      internalID: 169457929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_0
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 66
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3efaf53e0b6fee7c0800000000000000
+      internalID: 58739788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a2e28f76d438b7f0800000000000000
+      internalID: 23885274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 45
+        width: 60
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448f7e640a4a15fd0800000000000000
+      internalID: 198013044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 456eb72a6c25b59d0800000000000000
+      internalID: 29238461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d61091dd94fa27e0800000000000000
+      internalID: 140927729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_5
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 47
+        width: 50
+        height: 13
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 586ebbd9a1be0b8d0800000000000000
+      internalID: 183663783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Poison_Flurry5_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 32
+        width: 33
+        height: 9
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 254efb182ccf462f0800000000000000
+      internalID: 97151717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaHit_Poison_Draw_0: 90344985
+      KatanaHit_Poison_Draw_1: 98296524
+      KatanaHit_Poison_Draw_2: 80064784
+      KatanaHit_Poison_Draw_3: 23208360
+      KatanaHit_Poison_Draw_4: 196699635
+      KatanaHit_Poison_Draw_5: 137954543
+      KatanaHit_Poison_Draw_6: 69126199
+      KatanaHit_Poison_Return_0: 7049116
+      KatanaHit_Poison_Return_1: 90953313
+      KatanaHit_Poison_Return_2: 221226490
+      KatanaHit_Poison_Return_3: 25840772
+      KatanaHit_Poison_Return_4: 105330368
+      KatanaHit_Poison_Return_5: 207181530
+      KatanaHit_Poison_Return_6: 32712044
+      KatanaHit_Poison_Cross1_0: 165136298
+      KatanaHit_Poison_Cross1_1: 243093938
+      KatanaHit_Poison_Cross1_2: 189348045
+      KatanaHit_Poison_Cross1_3: 97515585
+      KatanaHit_Poison_Cross1_4: 191395068
+      KatanaHit_Poison_Cross1_5: 266649503
+      KatanaHit_Poison_Cross1_6: 170552428
+      KatanaHit_Poison_Cross2_0: 266119512
+      KatanaHit_Poison_Cross2_1: 42174605
+      KatanaHit_Poison_Cross2_2: 78861701
+      KatanaHit_Poison_Cross2_3: 193129470
+      KatanaHit_Poison_Cross2_4: 133567572
+      KatanaHit_Poison_Cross2_5: 119449326
+      KatanaHit_Poison_Cross2_6: 223292424
+      KatanaHit_Poison_Great_0: 204864064
+      KatanaHit_Poison_Great_1: 5178886
+      KatanaHit_Poison_Great_2: 18829933
+      KatanaHit_Poison_Great_3: 28113028
+      KatanaHit_Poison_Great_4: 247085428
+      KatanaHit_Poison_Great_5: 41908847
+      KatanaHit_Poison_Great_6: 228300488
+      KatanaHit_Poison_Flurry1_0: 252787391
+      KatanaHit_Poison_Flurry1_1: 267704206
+      KatanaHit_Poison_Flurry1_2: 138301978
+      KatanaHit_Poison_Flurry1_3: 136822334
+      KatanaHit_Poison_Flurry1_4: 96800808
+      KatanaHit_Poison_Flurry1_5: 42654635
+      KatanaHit_Poison_Flurry1_6: 255301607
+      KatanaHit_Poison_Flurry2_0: 53198710
+      KatanaHit_Poison_Flurry2_1: 131728842
+      KatanaHit_Poison_Flurry2_2: 21683636
+      KatanaHit_Poison_Flurry2_3: 246255287
+      KatanaHit_Poison_Flurry2_4: 128485572
+      KatanaHit_Poison_Flurry2_5: 233874593
+      KatanaHit_Poison_Flurry2_6: 201863867
+      KatanaHit_Poison_Flurry3_0: 49985216
+      KatanaHit_Poison_Flurry3_1: 94374197
+      KatanaHit_Poison_Flurry3_2: 138374276
+      KatanaHit_Poison_Flurry3_3: 229802207
+      KatanaHit_Poison_Flurry3_4: 70032976
+      KatanaHit_Poison_Flurry3_5: 263413777
+      KatanaHit_Poison_Flurry3_6: 110399582
+      KatanaHit_Poison_Flurry4_0: 160285097
+      KatanaHit_Poison_Flurry4_1: 35098943
+      KatanaHit_Poison_Flurry4_2: 207387920
+      KatanaHit_Poison_Flurry4_3: 156401130
+      KatanaHit_Poison_Flurry4_4: 226309723
+      KatanaHit_Poison_Flurry4_5: 91098676
+      KatanaHit_Poison_Flurry4_6: 169457929
+      KatanaHit_Poison_Flurry5_0: 58739788
+      KatanaHit_Poison_Flurry5_1: 23885274
+      KatanaHit_Poison_Flurry5_2: 198013044
+      KatanaHit_Poison_Flurry5_3: 29238461
+      KatanaHit_Poison_Flurry5_4: 140927729
+      KatanaHit_Poison_Flurry5_5: 183663783
+      KatanaHit_Poison_Flurry5_6: 97151717
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

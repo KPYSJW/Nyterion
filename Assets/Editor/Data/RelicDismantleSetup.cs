@@ -85,6 +85,11 @@ namespace Nytherion.Editor
                         if (!File.Exists(backup)) EditorSceneManager.SaveScene(scene, backup, true);
                         foreach (RelicGridUI ui in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<RelicGridUI>(true)))
                         {
+                            if (ui.IsWindowMode)
+                            {
+                                results.Add("SKIP " + path + " 유물 분해: 확정 유물창 디자인 사용 중");
+                                continue;
+                            }
                             Build(ui, templateRefs);
                             VerifyUI(ui, rewards);
                         }

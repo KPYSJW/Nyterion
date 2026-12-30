@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: f740c6cba88141b1636914587858db5a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_0
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 15
+        width: 12
+        height: 30
+      alignment: 9
+      pivot: {x: 0.416667, y: 0.566667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a3f768198efe3c0800000000000000
+      internalID: 38739955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_1
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 18
+        width: 27
+        height: 27
+      alignment: 9
+      pivot: {x: 0.148148, y: 0.629630}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8833e9e26e83960800000000000000
+      internalID: 197245175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 13
+        width: 23
+        height: 32
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0bf13483a92de640800000000000000
+      internalID: 264090653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_3
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 5
+        width: 28
+        height: 40
+      alignment: 9
+      pivot: {x: 0.071429, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f380c97bf50bc950800000000000000
+      internalID: 36414579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 7
+        width: 28
+        height: 38
+      alignment: 9
+      pivot: {x: -0.035714, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0643f5f1fee063b0800000000000000
+      internalID: 247486099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_5
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 16
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: -0.153846, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3df87916739c31c0800000000000000
+      internalID: 51675189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_CrossHit_6
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 17
+        width: 23
+        height: 28
+      alignment: 9
+      pivot: {x: -0.347826, y: 0.607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f51c3d697b7d9fe0800000000000000
+      internalID: 187473595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 11
+        width: 49
+        height: 34
+      alignment: 9
+      pivot: {x: 0.530612, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5011f506e2b0b11a0800000000000000
+      internalID: 166222926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 51
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8f429c35e4205e0800000000000000
+      internalID: 187667406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 50
+        width: 57
+        height: 48
+      alignment: 9
+      pivot: {x: 0.368421, y: 0.604167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ec367344a4d3350800000000000000
+      internalID: 106808776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 47
+        width: 55
+        height: 51
+      alignment: 9
+      pivot: {x: 0.418182, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead2a0d010ada09a0800000000000000
+      internalID: 2976599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 52
+        width: 64
+        height: 46
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da8ea8852b602670800000000000000
+      internalID: 17311781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 57
+        width: 64
+        height: 41
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd84a3e5ddc04ff50800000000000000
+      internalID: 234612980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 58
+        height: 48
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20e34cb6209160b20800000000000000
+      internalID: 244590152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 55
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.418605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03004c5dd394149a0800000000000000
+      internalID: 83265889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 6
+        width: 66
+        height: 39
+      alignment: 9
+      pivot: {x: 0.515152, y: 0.410256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f718c99eafdb8910800000000000000
+      internalID: 88691752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 53
+        width: 60
+        height: 45
+      alignment: 9
+      pivot: {x: 0.516667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8da99227697f37130800000000000000
+      internalID: 197532929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 59
+        height: 41
+      alignment: 9
+      pivot: {x: 0.542373, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d8b2b7315eb0b80800000000000000
+      internalID: 110983776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Poison_Gather_11
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 8
+        width: 53
+        height: 37
+      alignment: 9
+      pivot: {x: 0.547170, y: 0.351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1bb9e16f628d6810800000000000000
+      internalID: 116996232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletSpecial_Common_Poison_CrossHit_0: 38739955
+      GauntletSpecial_Common_Poison_CrossHit_1: 197245175
+      GauntletSpecial_Common_Poison_CrossHit_2: 264090653
+      GauntletSpecial_Common_Poison_CrossHit_3: 36414579
+      GauntletSpecial_Common_Poison_CrossHit_4: 247486099
+      GauntletSpecial_Common_Poison_CrossHit_5: 51675189
+      GauntletSpecial_Common_Poison_CrossHit_6: 187473595
+      GauntletSpecial_Common_Poison_Gather_0: 166222926
+      GauntletSpecial_Common_Poison_Gather_1: 187667406
+      GauntletSpecial_Common_Poison_Gather_2: 106808776
+      GauntletSpecial_Common_Poison_Gather_3: 2976599
+      GauntletSpecial_Common_Poison_Gather_4: 17311781
+      GauntletSpecial_Common_Poison_Gather_5: 234612980
+      GauntletSpecial_Common_Poison_Gather_6: 244590152
+      GauntletSpecial_Common_Poison_Gather_7: 83265889
+      GauntletSpecial_Common_Poison_Gather_8: 88691752
+      GauntletSpecial_Common_Poison_Gather_9: 197532929
+      GauntletSpecial_Common_Poison_Gather_10: 110983776
+      GauntletSpecial_Common_Poison_Gather_11: 116996232
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

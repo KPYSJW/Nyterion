@@ -12,25 +12,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
   m_Name: GoldHunterSet
   m_EditorClassIdentifier: 
-  setName_KR: "탐욕"
-  setName_EN: "Greed"
+  setName_KR: "\uD0D0\uC695"
+  setName_EN: Greed
   statusIcon: {fileID: 21300000, guid: c50ae50928b345eb9edccdefe2f11f0d, type: 3}
+  windowEmblem: {fileID: 21300000, guid: 040f92d13bcaa6c49805f12b09ed2819, type: 3}
+  filterBase: {fileID: 21300000, guid: e990235ffb826ec4b8ac66e41eba236c, type: 3}
   badgeBackgroundColor: {r: 0.55, g: 0.38, b: 0.06, a: 0.96}
   badgeTextColor: {r: 1, g: 0.96, b: 0.72, a: 1}
-  description_KR: "골드 획득량을 높이고, 연속 획득과 적 처치로 추가 골드를 얻습니다."
-  description_EN: "Increase gold gains and earn bonus gold through consecutive gains and enemy kills."
+  description_KR: "\uACE8\uB4DC \uD68D\uB4DD\uB7C9\uC744 \uB192\uC774\uACE0, \uC5F0\uC18D
+    \uD68D\uB4DD\uACFC \uC801 \uCC98\uCE58\uB85C \uCD94\uAC00 \uACE8\uB4DC\uB97C
+    \uC5BB\uC2B5\uB2C8\uB2E4."
+  description_EN: Increase gold gains and earn bonus gold through consecutive gains
+    and enemy kills.
   synergySeriesId: GoldHunterSeries
   bonusModules:
-  - condition: {rid: 3001}
+  - description_KR: "\uACE8\uB4DC \uD68D\uB4DD\uB7C9 +10%. \uC801 \uCC98\uCE58 \uC2DC
+      8% \uD655\uB960\uB85C \uACE8\uB4DC 10 \uCD94\uAC00 \uD68D\uB4DD"
+    description_EN: Gold gained +10%. Enemy kills have an 8% chance to grant 10 bonus
+      gold.
+    condition:
+      rid: 3001
     effects:
     - rid: 3002
-    description_KR: "골드 획득량 +10%. 적 처치 시 8% 확률로 골드 10 추가 획득"
-    description_EN: Gold gained +10%. Enemy kills have an 8% chance to grant 10 bonus gold.
-  - condition: {rid: 5001}
+  - description_KR: "3\uC138\uD2B8 \uD6A8\uACFC. 3\uCD08 \uB0B4 \uC5F0\uC18D \uD68D\uB4DD\uB9C8\uB2E4
+      \uACE8\uB4DC +3%(\uCD5C\uB300 5\uC911\uCCA9). \uCD5C\uB300 \uC911\uCCA9 \uCC98\uCE58
+      \uC2DC 15% \uD655\uB960\uB85C \uACE8\uB4DC 25 \uCD94\uAC00"
+    description_EN: Tier 3 effect. Consecutive gains within 3 seconds add +3% gold,
+      up to 5 stacks. At max stacks, kills have a 15% chance to grant 25 gold.
+    condition:
+      rid: 5001
     effects:
     - rid: 5002
-    description_KR: "3세트 효과. 3초 내 연속 획득마다 골드 +3%(최대 5중첩). 최대 중첩 처치 시 15% 확률로 골드 25 추가"
-    description_EN: Tier 3 effect. Consecutive gains within 3 seconds add +3% gold, up to 5 stacks. At max stacks, kills have a 15% chance to grant 25 gold.
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: a71d5f6c85b449f1b76e2c432a95d038, type: 2}
   references:

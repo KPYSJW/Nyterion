@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: Gauntlet
+  m_EditorClassIdentifier: 
+  uniqueID: 11b80828-4b8e-481f-a1f0-a9233d92bc58
+  itemName_KR: "\uAC74\uD2C0\uB9BF"
+  itemName_EN: Gauntlet
+  icon: {fileID: 21300000, guid: dce46da9064bf37fdfee3c904f6e890e, type: 3}
+  description_KR: "\uC5F0\uB2EC\uC544 \uB09C\uD0C0\uD55C \uB4A4 \uC8FC\uBA39\uC744
+    \uB0A0\uB824 \uC801\uC744 \uAFF0\uB6AB\uC2B5\uB2C8\uB2E4."
+  description_EN: After a flurry of punches, the fist launches forward and pierces
+    enemies.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  _rarity: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1.15
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 7
+  range: 6
+  cooldown: 0.3
+  weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
+  weaponSprite: {fileID: 21300000, guid: 45c7fa4b40736ea0f5760a5bf6418fad, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: 45c7fa4b40736ea0f5760a5bf6418fad, type: 3}
+    icon: {fileID: 21300000, guid: dce46da9064bf37fdfee3c904f6e890e, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: afa35ce4f5a383ad6ab29a04b68b0a8e, type: 3}
+    icon: {fileID: 21300000, guid: a0c69361889db4a1aa9b7646c6dc1e48, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: eacfb27928861bbdc7dfdb486e35d780, type: 3}
+    icon: {fileID: 21300000, guid: d487cf5adbe37dbafb64014cc904ca5a, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: c41dd37b3f240bb8df8ea5de7408273d, type: 3}
+    icon: {fileID: 21300000, guid: ebb41a023be3672cd63d18b21dc24f17, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: d9b753e029acb95afb0dfa06d76c6e05, type: 3}
+    icon: {fileID: 21300000, guid: 5045a1866b0edc2ab1449e28fb361d9b, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2904582656479538362, guid: 3c9b2ce402ebdf749a2b46fa84abbbbc, type: 3}
+  weaponPrefab: {fileID: 7352666194994198015, guid: 8308c166f3c420b49b71ad4a86b40977, type: 3}
+  isArchivable: 0
+  rarityCooldownMultipliers:
+  - 1.0008
+  - 0.9437
+  - 0.8928
+  - 0.8471
+  - 0.8058
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

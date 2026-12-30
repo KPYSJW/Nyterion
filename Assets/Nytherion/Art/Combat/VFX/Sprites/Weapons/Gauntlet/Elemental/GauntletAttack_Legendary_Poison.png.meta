@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: d682169a397f332fe75def88ca580e87
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 15
+        width: 23
+        height: 20
+      alignment: 9
+      pivot: {x: 0.782609, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89184353eaddcad70800000000000000
+      internalID: 224151556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 18
+        width: 29
+        height: 17
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e33564817ead0fe0800000000000000
+      internalID: 196191783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 28
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec82cbcc9c0fdd6d0800000000000000
+      internalID: 221967701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 23
+        width: 4
+        height: 12
+      alignment: 9
+      pivot: {x: -3.000000, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47989f9cd2a3b5a50800000000000000
+      internalID: 39500983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 14
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 897c5a1d4a8fdc8a0800000000000000
+      internalID: 89076990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 69
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aec75ce8aef64a080800000000000000
+      internalID: 127410305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 73
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6254a1e404a8f5ea0800000000000000
+      internalID: 152386455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 74
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9197af0584557f0800000000000000
+      internalID: 44935266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 12
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f423b49456123910800000000000000
+      internalID: 2195928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 15
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ec93ad98486fb320800000000000000
+      internalID: 33544016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 21
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c4b2256e2cef6e50800000000000000
+      internalID: 4036740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 24
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4b74d5a7636216c0800000000000000
+      internalID: 197323792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 7
+        width: 13
+        height: 28
+      alignment: 9
+      pivot: {x: 2.692308, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b2e686422149a480800000000000000
+      internalID: 160671727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 5
+        width: 30
+        height: 30
+      alignment: 9
+      pivot: {x: 1.100000, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82015cc3bc6099b00800000000000000
+      internalID: 78166652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 71
+        width: 58
+        height: 35
+      alignment: 9
+      pivot: {x: 0.603448, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 666bb157685b71760800000000000000
+      internalID: 52809922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 53
+        height: 32
+      alignment: 9
+      pivot: {x: 0.528302, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd84d030fc5e7f8a0800000000000000
+      internalID: 261426665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 4
+        width: 39
+        height: 31
+      alignment: 9
+      pivot: {x: 0.358974, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a053f39440a239080800000000000000
+      internalID: 208314585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 10
+        width: 19
+        height: 25
+      alignment: 9
+      pivot: {x: -0.315789, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37c9efa0db7a8f7c0800000000000000
+      internalID: 209855324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 4
+        width: 9
+        height: 31
+      alignment: 9
+      pivot: {x: -1.777778, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcf9c16126bfc5f60800000000000000
+      internalID: 84411238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 17
+        width: 8
+        height: 18
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.388889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460fc08393c74bfc0800000000000000
+      internalID: 146237011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 8
+        width: 10
+        height: 27
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.629630}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25aad046f11a94240800000000000000
+      internalID: 251668895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 66
+        width: 15
+        height: 40
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.525000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999b55cc5c6688f90800000000000000
+      internalID: 67298141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 64
+        width: 17
+        height: 42
+      alignment: 9
+      pivot: {x: 0.411765, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1074cb55a81bdb0800000000000000
+      internalID: 55963949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 68
+        width: 14
+        height: 38
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d4a9bb93328dfb60800000000000000
+      internalID: 59347167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 56
+        width: 19
+        height: 50
+      alignment: 9
+      pivot: {x: 0.631579, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50aadbb24149a4890800000000000000
+      internalID: 78621764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 56
+        width: 21
+        height: 50
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0adec1c12836fbe20800000000000000
+      internalID: 47457570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 58
+        width: 17
+        height: 48
+      alignment: 9
+      pivot: {x: 0.529412, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a051d7347491250800000000000000
+      internalID: 69048534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 58
+        width: 19
+        height: 48
+      alignment: 9
+      pivot: {x: 0.526316, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b16710ee9fdf44460800000000000000
+      internalID: 10633004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 60
+        width: 15
+        height: 46
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c7c78c67a0a3b630800000000000000
+      internalID: 230263081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 24
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5933b0d40b0a1cd0800000000000000
+      internalID: 63930692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 18
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2911c65d6a35420800000000000000
+      internalID: 256248165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 14
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c5d7804de289170800000000000000
+      internalID: 66749144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 12
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f600fe908e1d9a20800000000000000
+      internalID: 24155572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 13
+        width: 15
+        height: 22
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.409091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896b47680d450aff0800000000000000
+      internalID: 114491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 66
+        width: 23
+        height: 40
+      alignment: 9
+      pivot: {x: 0.521739, y: 0.475000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e9c3757a21a9f00800000000000000
+      internalID: 122007762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 57
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aabc6b7a67781630800000000000000
+      internalID: 151054395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 56
+        width: 22
+        height: 50
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55dad1c2ec0ff1600800000000000000
+      internalID: 75397245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 43
+        width: 26
+        height: 63
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbbbc5e0a0fcba8a0800000000000000
+      internalID: 91534738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 40
+        width: 24
+        height: 66
+      alignment: 9
+      pivot: {x: 0.541667, y: 0.469697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3196efbc072a7ff60800000000000000
+      internalID: 50731035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 37
+        width: 32
+        height: 69
+      alignment: 9
+      pivot: {x: 0.593750, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20db78bb38eec5d10800000000000000
+      internalID: 65838122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 41
+        width: 17
+        height: 65
+      alignment: 9
+      pivot: {x: 0.764706, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ef0ab133301c480800000000000000
+      internalID: 191724191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Poison_HitBig_8
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 54
+        width: 12
+        height: 52
+      alignment: 9
+      pivot: {x: 0.916667, y: 0.423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f7bfe9da3fe60570800000000000000
+      internalID: 13801089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Legendary_Poison_Jab_0: 224151556
+      GauntletAttack_Legendary_Poison_Jab_1: 196191783
+      GauntletAttack_Legendary_Poison_Jab_2: 221967701
+      GauntletAttack_Legendary_Poison_Jab_3: 39500983
+      GauntletAttack_Legendary_Poison_Charge_0: 89076990
+      GauntletAttack_Legendary_Poison_Charge_1: 127410305
+      GauntletAttack_Legendary_Poison_Charge_2: 152386455
+      GauntletAttack_Legendary_Poison_Charge_3: 44935266
+      GauntletAttack_Legendary_Poison_Charge_4: 2195928
+      GauntletAttack_Legendary_Poison_Charge_5: 33544016
+      GauntletAttack_Legendary_Poison_Charge_6: 4036740
+      GauntletAttack_Legendary_Poison_Charge_7: 197323792
+      GauntletAttack_Legendary_Poison_Drill_0: 160671727
+      GauntletAttack_Legendary_Poison_Drill_1: 78166652
+      GauntletAttack_Legendary_Poison_Drill_2: 52809922
+      GauntletAttack_Legendary_Poison_Drill_3: 261426665
+      GauntletAttack_Legendary_Poison_Drill_4: 208314585
+      GauntletAttack_Legendary_Poison_Drill_5: 209855324
+      GauntletAttack_Legendary_Poison_Drill_6: 84411238
+      GauntletAttack_Legendary_Poison_HitJab_0: 146237011
+      GauntletAttack_Legendary_Poison_HitJab_1: 251668895
+      GauntletAttack_Legendary_Poison_HitJab_2: 67298141
+      GauntletAttack_Legendary_Poison_HitJab_3: 55963949
+      GauntletAttack_Legendary_Poison_HitJab_4: 59347167
+      GauntletAttack_Legendary_Poison_HitJab_5: 78621764
+      GauntletAttack_Legendary_Poison_HitJab_6: 47457570
+      GauntletAttack_Legendary_Poison_HitJab_7: 69048534
+      GauntletAttack_Legendary_Poison_HitJab_8: 10633004
+      GauntletAttack_Legendary_Poison_HitJab_9: 230263081
+      GauntletAttack_Legendary_Poison_HitSmall_0: 63930692
+      GauntletAttack_Legendary_Poison_HitSmall_1: 256248165
+      GauntletAttack_Legendary_Poison_HitSmall_2: 66749144
+      GauntletAttack_Legendary_Poison_HitSmall_3: 24155572
+      GauntletAttack_Legendary_Poison_HitBig_0: 114491
+      GauntletAttack_Legendary_Poison_HitBig_1: 122007762
+      GauntletAttack_Legendary_Poison_HitBig_2: 151054395
+      GauntletAttack_Legendary_Poison_HitBig_3: 75397245
+      GauntletAttack_Legendary_Poison_HitBig_4: 91534738
+      GauntletAttack_Legendary_Poison_HitBig_5: 50731035
+      GauntletAttack_Legendary_Poison_HitBig_6: 65838122
+      GauntletAttack_Legendary_Poison_HitBig_7: 191724191
+      GauntletAttack_Legendary_Poison_HitBig_8: 13801089
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

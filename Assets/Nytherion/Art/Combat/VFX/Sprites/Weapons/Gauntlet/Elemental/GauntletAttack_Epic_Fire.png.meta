@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 013dddac6ad2d07679c96fdb0fa2baf6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 13
+        width: 23
+        height: 16
+      alignment: 9
+      pivot: {x: 0.782609, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e6042f90b2e239e0800000000000000
+      internalID: 255242432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 14
+        width: 32
+        height: 15
+      alignment: 9
+      pivot: {x: 0.531250, y: 0.266667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2bc5603a1173560800000000000000
+      internalID: 253331573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 22
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7778b2fae97d9e30800000000000000
+      internalID: 74257026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 26
+        width: 6
+        height: 3
+      alignment: 9
+      pivot: {x: -1.666667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec275e51d0aec190800000000000000
+      internalID: 178367121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 8
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15adccf22983a9260800000000000000
+      internalID: 88756220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 57
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67425c3654260dad0800000000000000
+      internalID: 48232381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 61
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0e263df29ec48e10800000000000000
+      internalID: 121213382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 62
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fae55ed63bffac80800000000000000
+      internalID: 98947873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 6
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeab7df3289d56d40800000000000000
+      internalID: 238578945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 9
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5180fa3bfe75b4d0800000000000000
+      internalID: 175180504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 15
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc8d90ea9f33be4b0800000000000000
+      internalID: 186497484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 18
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0eaadb62a391b30800000000000000
+      internalID: 217280253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 10
+        width: 12
+        height: 19
+      alignment: 9
+      pivot: {x: 2.833333, y: 0.315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f79f18b1c4c4dd460800000000000000
+      internalID: 242017531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 11
+        width: 33
+        height: 18
+      alignment: 9
+      pivot: {x: 1.030303, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 509b6fccaedfcf240800000000000000
+      internalID: 109584537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.589286, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6989461951ba591e0800000000000000
+      internalID: 84654714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 6
+        width: 52
+        height: 23
+      alignment: 9
+      pivot: {x: 0.519231, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aef1afc4bee6e090800000000000000
+      internalID: 151778718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 69
+        width: 36
+        height: 25
+      alignment: 9
+      pivot: {x: 0.305556, y: 0.320000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59f68a5fe3019e990800000000000000
+      internalID: 151149694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 16
+        width: 19
+        height: 13
+      alignment: 9
+      pivot: {x: -0.315789, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346d23a0cf1a9d040800000000000000
+      internalID: 63846659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 19
+        width: 12
+        height: 10
+      alignment: 9
+      pivot: {x: -1.083333, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51ec901f5a59cdfb0800000000000000
+      internalID: 13359181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 17
+        width: 7
+        height: 12
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 047bb6a69d86e48d0800000000000000
+      internalID: 106812964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 69
+        width: 17
+        height: 25
+      alignment: 9
+      pivot: {x: 0.764706, y: 0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43acc2af87b44a330800000000000000
+      internalID: 32737017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 66
+        width: 19
+        height: 28
+      alignment: 9
+      pivot: {x: 0.684211, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9735ffb0d470c5840800000000000000
+      internalID: 194935785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 62
+        width: 19
+        height: 32
+      alignment: 9
+      pivot: {x: 0.684211, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c86bdbfe5794790800000000000000
+      internalID: 224316837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 58
+        width: 18
+        height: 36
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5976e9bd4d8765640800000000000000
+      internalID: 63176036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 55
+        width: 14
+        height: 39
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b90a38687257c1a0800000000000000
+      internalID: 214237097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 53
+        width: 18
+        height: 41
+      alignment: 9
+      pivot: {x: 0.611111, y: 0.463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6df872c5a05d8ad0800000000000000
+      internalID: 65637981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 52
+        width: 17
+        height: 42
+      alignment: 9
+      pivot: {x: 0.588235, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcd35954ebdc17290800000000000000
+      internalID: 267727774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 51
+        width: 17
+        height: 43
+      alignment: 9
+      pivot: {x: 0.588235, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebe11a13a288a76d0800000000000000
+      internalID: 39162412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 51
+        width: 17
+        height: 43
+      alignment: 9
+      pivot: {x: 0.588235, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34fbbaed4dc441fe0800000000000000
+      internalID: 72943550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 18
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 409121304d1ce4d50800000000000000
+      internalID: 191324075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 12
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06ea8488cc35dc5b0800000000000000
+      internalID: 103147350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 8
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b06abe85ee4c895a0800000000000000
+      internalID: 39497457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 6
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57fa7dbe49361f1d0800000000000000
+      internalID: 164472633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 11
+        width: 15
+        height: 18
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.388889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d129e361ade0e9960800000000000000
+      internalID: 164371087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 65
+        width: 13
+        height: 29
+      alignment: 9
+      pivot: {x: 0.461538, y: 0.448276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eeae666a9556a020800000000000000
+      internalID: 119632889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 53
+        width: 25
+        height: 41
+      alignment: 9
+      pivot: {x: 0.680000, y: 0.439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c0ff935450b5ccb0800000000000000
+      internalID: 20515726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 49
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: 0.653846, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee99c582f46a0f580800000000000000
+      internalID: 163859882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 41
+        width: 28
+        height: 53
+      alignment: 9
+      pivot: {x: 0.678571, y: 0.452830}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2307b7e985ed9bd00800000000000000
+      internalID: 83294529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 38
+        width: 29
+        height: 56
+      alignment: 9
+      pivot: {x: 0.655172, y: 0.464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e789a5c6e5cd26c0800000000000000
+      internalID: 10867143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 31
+        width: 25
+        height: 63
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52418bb54390fcc0800000000000000
+      internalID: 102384277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Epic_Fire_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 34
+        width: 24
+        height: 60
+      alignment: 9
+      pivot: {x: 0.833333, y: 0.450000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d588f56b364fe30800000000000000
+      internalID: 27278321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Epic_Fire_Jab_0: 255242432
+      GauntletAttack_Epic_Fire_Jab_1: 253331573
+      GauntletAttack_Epic_Fire_Jab_2: 74257026
+      GauntletAttack_Epic_Fire_Jab_3: 178367121
+      GauntletAttack_Epic_Fire_Charge_0: 88756220
+      GauntletAttack_Epic_Fire_Charge_1: 48232381
+      GauntletAttack_Epic_Fire_Charge_2: 121213382
+      GauntletAttack_Epic_Fire_Charge_3: 98947873
+      GauntletAttack_Epic_Fire_Charge_4: 238578945
+      GauntletAttack_Epic_Fire_Charge_5: 175180504
+      GauntletAttack_Epic_Fire_Charge_6: 186497484
+      GauntletAttack_Epic_Fire_Charge_7: 217280253
+      GauntletAttack_Epic_Fire_Drill_0: 242017531
+      GauntletAttack_Epic_Fire_Drill_1: 109584537
+      GauntletAttack_Epic_Fire_Drill_2: 84654714
+      GauntletAttack_Epic_Fire_Drill_3: 151778718
+      GauntletAttack_Epic_Fire_Drill_4: 151149694
+      GauntletAttack_Epic_Fire_Drill_5: 63846659
+      GauntletAttack_Epic_Fire_Drill_6: 13359181
+      GauntletAttack_Epic_Fire_HitJab_0: 106812964
+      GauntletAttack_Epic_Fire_HitJab_1: 32737017
+      GauntletAttack_Epic_Fire_HitJab_2: 194935785
+      GauntletAttack_Epic_Fire_HitJab_3: 224316837
+      GauntletAttack_Epic_Fire_HitJab_4: 63176036
+      GauntletAttack_Epic_Fire_HitJab_5: 214237097
+      GauntletAttack_Epic_Fire_HitJab_6: 65637981
+      GauntletAttack_Epic_Fire_HitJab_7: 267727774
+      GauntletAttack_Epic_Fire_HitJab_8: 39162412
+      GauntletAttack_Epic_Fire_HitJab_9: 72943550
+      GauntletAttack_Epic_Fire_HitSmall_0: 191324075
+      GauntletAttack_Epic_Fire_HitSmall_1: 103147350
+      GauntletAttack_Epic_Fire_HitSmall_2: 39497457
+      GauntletAttack_Epic_Fire_HitSmall_3: 164472633
+      GauntletAttack_Epic_Fire_HitBig_0: 164371087
+      GauntletAttack_Epic_Fire_HitBig_1: 119632889
+      GauntletAttack_Epic_Fire_HitBig_2: 20515726
+      GauntletAttack_Epic_Fire_HitBig_3: 163859882
+      GauntletAttack_Epic_Fire_HitBig_4: 83294529
+      GauntletAttack_Epic_Fire_HitBig_5: 10867143
+      GauntletAttack_Epic_Fire_HitBig_6: 102384277
+      GauntletAttack_Epic_Fire_HitBig_7: 27278321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

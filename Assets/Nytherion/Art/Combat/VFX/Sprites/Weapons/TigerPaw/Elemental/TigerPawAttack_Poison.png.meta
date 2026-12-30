@@ -1,0 +1,2688 @@
+fileFormatVersion: 2
+guid: 8ff3045911b6c556be6d32cd1cadfcfe
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_0
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 32
+        width: 50
+        height: 31
+      alignment: 9
+      pivot: {x: 0.970000, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f399f97b548468970800000000000000
+      internalID: 100673191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_1
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 105
+        width: 79
+        height: 36
+      alignment: 9
+      pivot: {x: 0.696203, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da70d71f3fb17fbb0800000000000000
+      internalID: 85477147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_2
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 66
+        width: 81
+        height: 35
+      alignment: 9
+      pivot: {x: 0.657407, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3420296a7b0fd9d0800000000000000
+      internalID: 60708239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_3
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 68
+        width: 71
+        height: 33
+      alignment: 9
+      pivot: {x: 0.591549, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 191467d97e5fe2930800000000000000
+      internalID: 124265393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_4
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 34
+        width: 50
+        height: 29
+      alignment: 9
+      pivot: {x: 0.447500, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35c8caacdb2eb6c0800000000000000
+      internalID: 109131599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_5
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 34
+        width: 50
+        height: 29
+      alignment: 9
+      pivot: {x: 0.435000, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9ca870cec379bd0800000000000000
+      internalID: 53939776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_6
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 8
+        width: 47
+        height: 21
+      alignment: 9
+      pivot: {x: 0.428191, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa58adc77cfe0420800000000000000
+      internalID: 102929306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch1_7
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 8
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.455556, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e30ad979031395d0800000000000000
+      internalID: 1903939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_0
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 105
+        width: 56
+        height: 36
+      alignment: 9
+      pivot: {x: 0.883929, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba1bdbdcbc76ac400800000000000000
+      internalID: 74285169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_1
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 104
+        width: 84
+        height: 37
+      alignment: 9
+      pivot: {x: 0.654762, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0e42d50952d5aa0800000000000000
+      internalID: 115834885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_2
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 105
+        width: 86
+        height: 36
+      alignment: 9
+      pivot: {x: 0.619186, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ae3dcb827a9e900800000000000000
+      internalID: 86118241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 65
+        width: 76
+        height: 36
+      alignment: 9
+      pivot: {x: 0.552632, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a785ec0cbe7b0a800800000000000000
+      internalID: 90843967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_4
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 65
+        width: 58
+        height: 36
+      alignment: 9
+      pivot: {x: 0.437500, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a44efb83551fdb0800000000000000
+      internalID: 263527077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_5
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 104
+        width: 58
+        height: 37
+      alignment: 9
+      pivot: {x: 0.426724, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e008cd05ac059090800000000000000
+      internalID: 51711206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_6
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 68
+        width: 52
+        height: 33
+      alignment: 9
+      pivot: {x: 0.444712, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8565d0a528435d560800000000000000
+      internalID: 23433070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Punch2_7
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 38
+        width: 48
+        height: 25
+      alignment: 9
+      pivot: {x: 0.447917, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78896b7e36797ac60800000000000000
+      internalID: 41204841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost0_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 31
+        width: 55
+        height: 32
+      alignment: 9
+      pivot: {x: 1.056818, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58875220fbe93d730800000000000000
+      internalID: 104104588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost0_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 103
+        width: 89
+        height: 38
+      alignment: 9
+      pivot: {x: 0.719101, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a357492247d95ae0800000000000000
+      internalID: 69806067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost0_2
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 66
+        width: 81
+        height: 35
+      alignment: 9
+      pivot: {x: 0.637346, y: 0.542857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aaef520c17079610800000000000000
+      internalID: 1529210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost0_3
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 31
+        width: 49
+        height: 32
+      alignment: 9
+      pivot: {x: 0.436224, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b536a4fd7fa29a0800000000000000
+      internalID: 129116037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost0_4
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 7
+        width: 47
+        height: 22
+      alignment: 9
+      pivot: {x: 0.406915, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdab3061b863dba80800000000000000
+      internalID: 133679834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost1_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 31
+        width: 62
+        height: 32
+      alignment: 9
+      pivot: {x: 1.050403, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e38a90e7736827bd0800000000000000
+      internalID: 30867989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost1_1
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 65
+        width: 88
+        height: 36
+      alignment: 9
+      pivot: {x: 0.715909, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2636c5795a4072e30800000000000000
+      internalID: 113489452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost1_2
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 68
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.592014, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abde4ae5885c2080800000000000000
+      internalID: 54716281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost1_3
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 68
+        width: 52
+        height: 33
+      alignment: 9
+      pivot: {x: 0.468750, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ebdc9b11af672580800000000000000
+      internalID: 244463723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost1_4
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 8
+        width: 49
+        height: 21
+      alignment: 9
+      pivot: {x: 0.471939, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d969eb45f2bc40850800000000000000
+      internalID: 163875330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost2_0
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 31
+        width: 62
+        height: 32
+      alignment: 9
+      pivot: {x: 1.050403, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9539df21fad05cd0800000000000000
+      internalID: 30498728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost2_1
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 104
+        width: 72
+        height: 37
+      alignment: 9
+      pivot: {x: 0.652778, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3d6c407c51bf9200800000000000000
+      internalID: 116082412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost2_2
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 66
+        width: 78
+        height: 35
+      alignment: 9
+      pivot: {x: 0.623397, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2812a8ad08ee0200800000000000000
+      internalID: 77093786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost2_3
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 34
+        width: 51
+        height: 29
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb4ab9cf7c9a10c0800000000000000
+      internalID: 232684185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost2_4
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 7
+        width: 48
+        height: 22
+      alignment: 9
+      pivot: {x: 0.419271, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb7f30f953ea28e0800000000000000
+      internalID: 242652229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost3_0
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 65
+        width: 60
+        height: 36
+      alignment: 9
+      pivot: {x: 1.052083, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93d0f430dfc6a3600800000000000000
+      internalID: 109657011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost3_1
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 104
+        width: 69
+        height: 37
+      alignment: 9
+      pivot: {x: 0.637681, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecfe1559b42ebd740800000000000000
+      internalID: 203972188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost3_2
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 103
+        width: 84
+        height: 38
+      alignment: 9
+      pivot: {x: 0.650298, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798998755f8205b50800000000000000
+      internalID: 124452430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost3_3
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 34
+        width: 46
+        height: 29
+      alignment: 9
+      pivot: {x: 0.399457, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4eb298c6c1266c00800000000000000
+      internalID: 212539867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost3_4
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 8
+        width: 44
+        height: 21
+      alignment: 9
+      pivot: {x: 0.366477, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f104df245c57aa30800000000000000
+      internalID: 193923854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost4_0
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 67
+        width: 53
+        height: 34
+      alignment: 9
+      pivot: {x: 1.058962, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ed6f250d7affd960800000000000000
+      internalID: 200614646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost4_1
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 104
+        width: 79
+        height: 37
+      alignment: 9
+      pivot: {x: 0.683544, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b03845ca4a48e5940800000000000000
+      internalID: 67439828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost4_2
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 104
+        width: 88
+        height: 37
+      alignment: 9
+      pivot: {x: 0.666193, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61a4883806339abf0800000000000000
+      internalID: 197963042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost4_3
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 34
+        width: 52
+        height: 29
+      alignment: 9
+      pivot: {x: 0.468750, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a006c05d23a8a60800000000000000
+      internalID: 225415688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost4_4
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 8
+        width: 48
+        height: 21
+      alignment: 9
+      pivot: {x: 0.419271, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29f246e9491ff7270800000000000000
+      internalID: 222354168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost5_0
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 31
+        width: 65
+        height: 32
+      alignment: 9
+      pivot: {x: 1.048077, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b7477a04e9acd960800000000000000
+      internalID: 251579167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost5_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 65
+        width: 89
+        height: 36
+      alignment: 9
+      pivot: {x: 0.719101, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ce9059f6ab05310800000000000000
+      internalID: 105495881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost5_2
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 104
+        width: 78
+        height: 37
+      alignment: 9
+      pivot: {x: 0.623397, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e534018f6dabbc0800000000000000
+      internalID: 167547480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost5_3
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 34
+        width: 48
+        height: 29
+      alignment: 9
+      pivot: {x: 0.424479, y: 0.620690}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95da92cb0ef3e1c60800000000000000
+      internalID: 162804140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Ghost5_4
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 7
+        width: 44
+        height: 22
+      alignment: 9
+      pivot: {x: 0.366477, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b89683503f529c110800000000000000
+      internalID: 34585744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_0
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 153
+        width: 63
+        height: 45
+      alignment: 9
+      pivot: {x: 0.158730, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740279c902bcf9a50800000000000000
+      internalID: 120588061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_1
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 207
+        width: 102
+        height: 60
+      alignment: 9
+      pivot: {x: 0.264706, y: 0.483333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f9933ca9e7e7cc10800000000000000
+      internalID: 128162686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_2
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 202
+        width: 113
+        height: 65
+      alignment: 9
+      pivot: {x: 0.221239, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df2725a89d2133ca0800000000000000
+      internalID: 262785615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_3
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 290
+        width: 97
+        height: 68
+      alignment: 9
+      pivot: {x: 0.061856, y: 0.455882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9c32699be072e380800000000000000
+      internalID: 222183742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_4
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 287
+        width: 105
+        height: 71
+      alignment: 9
+      pivot: {x: 0.104762, y: 0.436620}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18f910ff9b71b7ee0800000000000000
+      internalID: 163108095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_5
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 291
+        width: 138
+        height: 67
+      alignment: 9
+      pivot: {x: 0.224638, y: 0.522388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 055da311dfa179880800000000000000
+      internalID: 254398395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_6
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 291
+        width: 121
+        height: 67
+      alignment: 9
+      pivot: {x: 0.107438, y: 0.522388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 646abaed7f4a26850800000000000000
+      internalID: 135217641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_7
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 202
+        width: 105
+        height: 65
+      alignment: 9
+      pivot: {x: -0.038095, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8baec94382bdee0800000000000000
+      internalID: 63748026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_8
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 291
+        width: 92
+        height: 67
+      alignment: 9
+      pivot: {x: -0.195652, y: 0.522388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7be51ea0947ba660800000000000000
+      internalID: 76679862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_9
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 211
+        width: 71
+        height: 56
+      alignment: 9
+      pivot: {x: -0.521127, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999834ab5b1635200800000000000000
+      internalID: 68197615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_10
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 149
+        width: 71
+        height: 49
+      alignment: 9
+      pivot: {x: -0.549296, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cee266a6743ece0800000000000000
+      internalID: 91435889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_11
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 149
+        width: 69
+        height: 49
+      alignment: 9
+      pivot: {x: -0.608696, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf5eb3def3354eaa0800000000000000
+      internalID: 219233346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Bite_12
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 149
+        width: 69
+        height: 49
+      alignment: 9
+      pivot: {x: -0.637681, y: 0.489796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d2f3038b4d962b0800000000000000
+      internalID: 248066460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 145
+        width: 55
+        height: 53
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.584906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fff2374dbe2abc0800000000000000
+      internalID: 85585546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 206
+        width: 48
+        height: 61
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 593855430f4cb7e30800000000000000
+      internalID: 236163889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 205
+        width: 63
+        height: 62
+      alignment: 9
+      pivot: {x: 0.301587, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b792af231ae47d150800000000000000
+      internalID: 145721857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 143
+        width: 79
+        height: 55
+      alignment: 9
+      pivot: {x: 0.493671, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16e98d15324dd89b0800000000000000
+      internalID: 223479695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 210
+        width: 81
+        height: 57
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a29a0a868f4eda20800000000000000
+      internalID: 52773135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 206
+        width: 74
+        height: 61
+      alignment: 9
+      pivot: {x: 0.445946, y: 0.508197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8039d9c7aa27fe430800000000000000
+      internalID: 243661187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 144
+        width: 68
+        height: 54
+      alignment: 9
+      pivot: {x: 0.441176, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad032ef099b5d8ca0800000000000000
+      internalID: 115218573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 148
+        width: 61
+        height: 50
+      alignment: 9
+      pivot: {x: 0.442623, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40446e6168db115b0800000000000000
+      internalID: 58868238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 145
+        width: 55
+        height: 53
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.584906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2fe9ff81a9695550800000000000000
+      internalID: 189002907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 206
+        width: 48
+        height: 61
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3d9cc2a3a7ed9870800000000000000
+      internalID: 173988245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_0
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 7
+        width: 45
+        height: 22
+      alignment: 9
+      pivot: {x: 0.311111, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e156668f0fa00b2d0800000000000000
+      internalID: 217411053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_1
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 158
+        width: 53
+        height: 40
+      alignment: 9
+      pivot: {x: 0.264151, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02151c043d3c63890800000000000000
+      internalID: 75167397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_2
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 148
+        width: 55
+        height: 50
+      alignment: 9
+      pivot: {x: 0.181818, y: 0.580000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7233724446fe6d4a0800000000000000
+      internalID: 146609438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_3
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 144
+        width: 50
+        height: 54
+      alignment: 9
+      pivot: {x: 0.040000, y: 0.592593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35a8b9602bcaee320800000000000000
+      internalID: 226839369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_4
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 210
+        width: 53
+        height: 57
+      alignment: 9
+      pivot: {x: 0.037736, y: 0.614035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 502f619c03fdb28f0800000000000000
+      internalID: 19840480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_5
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 157
+        width: 39
+        height: 41
+      alignment: 9
+      pivot: {x: 0.076923, y: 0.512195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79cc4bfb3b406bc40800000000000000
+      internalID: 120754331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_6
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 155
+        width: 15
+        height: 43
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 578adb1f2b621b520800000000000000
+      internalID: 67197750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_7
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 153
+        width: 15
+        height: 45
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 479439a2e56697590800000000000000
+      internalID: 238420431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_8
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 152
+        width: 17
+        height: 46
+      alignment: 9
+      pivot: {x: 0.235294, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99dfa7000f9b3e210800000000000000
+      internalID: 26765445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit1_9
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 152
+        width: 14
+        height: 46
+      alignment: 9
+      pivot: {x: 0.142857, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94b95ea09d28d8c0800000000000000
+      internalID: 9835940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_0
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 36
+        width: 54
+        height: 27
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ce99083acfa113d0800000000000000
+      internalID: 89683074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_1
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 150
+        width: 58
+        height: 48
+      alignment: 9
+      pivot: {x: 0.258621, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 082b42e7ff5fc3030800000000000000
+      internalID: 202864289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_2
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 290
+        width: 59
+        height: 68
+      alignment: 9
+      pivot: {x: 0.118644, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b054b45afae64720800000000000000
+      internalID: 191770997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 200
+        width: 62
+        height: 67
+      alignment: 9
+      pivot: {x: 0.080645, y: 0.462687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9210a62bf61b1860800000000000000
+      internalID: 232353766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_4
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 287
+        width: 68
+        height: 71
+      alignment: 9
+      pivot: {x: 0.102941, y: 0.436620}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50edb5a349c6795d0800000000000000
+      internalID: 212705236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_5
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 205
+        width: 57
+        height: 62
+      alignment: 9
+      pivot: {x: 0.122807, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c21f535e91a9420c0800000000000000
+      internalID: 54450632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 201
+        width: 23
+        height: 66
+      alignment: 9
+      pivot: {x: 0.347826, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ecc8df829008630800000000000000
+      internalID: 8413567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_7
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 202
+        width: 17
+        height: 65
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b373c7bd9107f03f0800000000000000
+      internalID: 259921259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_8
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 146
+        width: 12
+        height: 52
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c1378a948578c70800000000000000
+      internalID: 12020325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_Hit2_9
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 26
+        width: 9
+        height: 3
+      alignment: 9
+      pivot: {x: 0.666667, y: -9.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ef0c84f76a485250800000000000000
+      internalID: 31720967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 159
+        width: 65
+        height: 39
+      alignment: 9
+      pivot: {x: 0.076923, y: 0.589744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a880b2c81b6bbb000800000000000000
+      internalID: 50275769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 202
+        width: 71
+        height: 65
+      alignment: 9
+      pivot: {x: -0.056338, y: 0.553846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe7c8ec594f719e20800000000000000
+      internalID: 207305436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 279
+        width: 74
+        height: 79
+      alignment: 9
+      pivot: {x: -0.162162, y: 0.518987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 070f4be809d531a70800000000000000
+      internalID: 202231341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 275
+        width: 82
+        height: 83
+      alignment: 9
+      pivot: {x: -0.134146, y: 0.481928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c16d6cff76c2011e0800000000000000
+      internalID: 199153787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 269
+        width: 89
+        height: 89
+      alignment: 9
+      pivot: {x: -0.101124, y: 0.471910}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee2b4c70c4f9b0130800000000000000
+      internalID: 148902108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 284
+        width: 71
+        height: 74
+      alignment: 9
+      pivot: {x: -0.126761, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5249674545bda2850800000000000000
+      internalID: 116911511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 201
+        width: 23
+        height: 66
+      alignment: 9
+      pivot: {x: -0.347826, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9b49274f5008e7f0800000000000000
+      internalID: 256181794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 202
+        width: 17
+        height: 65
+      alignment: 9
+      pivot: {x: -0.470588, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03584f8ca43e0ff60800000000000000
+      internalID: 77742016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_8
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 146
+        width: 12
+        height: 52
+      alignment: 9
+      pivot: {x: -0.833333, y: 0.423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccfc38d7eca7a1790800000000000000
+      internalID: 169176338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitBig_9
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 26
+        width: 9
+        height: 3
+      alignment: 9
+      pivot: {x: -1.111111, y: -9.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 062f63f4ba411aeb0800000000000000
+      internalID: 53220781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_0
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 9
+        width: 22
+        height: 20
+      alignment: 9
+      pivot: {x: -0.136364, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53494620dd95ff530800000000000000
+      internalID: 174041092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 6
+        width: 23
+        height: 23
+      alignment: 9
+      pivot: {x: -0.173913, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1d1b334209bc3b30800000000000000
+      internalID: 125515057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 31
+        width: 26
+        height: 32
+      alignment: 9
+      pivot: {x: -0.115385, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c1acca2e6ceb290800000000000000
+      internalID: 47495043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_3
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 31
+        width: 27
+        height: 32
+      alignment: 9
+      pivot: {x: -0.111111, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ab065fb611164090800000000000000
+      internalID: 55452646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_4
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 68
+        width: 15
+        height: 33
+      alignment: 9
+      pivot: {x: -1.066667, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a055594933bf0e40800000000000000
+      internalID: 10464724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall0_5
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 38
+        width: 11
+        height: 25
+      alignment: 9
+      pivot: {x: -1.545455, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c11bb8d59eba7c0800000000000000
+      internalID: 147806592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_0
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 13
+        width: 26
+        height: 16
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bab78eebb2afa5b0800000000000000
+      internalID: 78538280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 28
+        height: 24
+      alignment: 9
+      pivot: {x: -0.142857, y: 0.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475ddc42336f16930800000000000000
+      internalID: 105669677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_2
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 36
+        width: 33
+        height: 27
+      alignment: 9
+      pivot: {x: -0.090909, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 101b12ec6c261c8a0800000000000000
+      internalID: 119224930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_3
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 35
+        width: 35
+        height: 28
+      alignment: 9
+      pivot: {x: -0.085714, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e386879b8ed31590800000000000000
+      internalID: 873087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_4
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 34
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: -0.560000, y: 0.482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f033e3381342990800000000000000
+      internalID: 247375487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall1_5
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 38
+        width: 9
+        height: 25
+      alignment: 9
+      pivot: {x: -1.888889, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7888a841b37779350800000000000000
+      internalID: 148495580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_0
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 7
+        width: 25
+        height: 22
+      alignment: 9
+      pivot: {x: -0.120000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a617fe2b8183230800000000000000
+      internalID: 157711161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_1
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 37
+        width: 27
+        height: 26
+      alignment: 9
+      pivot: {x: -0.148148, y: 0.423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56591832c252e8e20800000000000000
+      internalID: 142779452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_2
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 31
+        width: 30
+        height: 32
+      alignment: 9
+      pivot: {x: -0.100000, y: 0.437500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707ce5fe56bc6c500800000000000000
+      internalID: 28545869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_3
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 68
+        width: 31
+        height: 33
+      alignment: 9
+      pivot: {x: -0.096774, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c10af3ce86d1dffa0800000000000000
+      internalID: 168677119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_4
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 67
+        width: 17
+        height: 34
+      alignment: 9
+      pivot: {x: -1.000000, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1581b658540f53800800000000000000
+      internalID: 71494498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TigerPawAttack_Poison_HitSmall2_5
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 11
+        width: 8
+        height: 18
+      alignment: 9
+      pivot: {x: -2.375000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06dac93c726131ed0800000000000000
+      internalID: 90781668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TigerPawAttack_Poison_Punch1_0: 100673191
+      TigerPawAttack_Poison_Punch1_1: 85477147
+      TigerPawAttack_Poison_Punch1_2: 60708239
+      TigerPawAttack_Poison_Punch1_3: 124265393
+      TigerPawAttack_Poison_Punch1_4: 109131599
+      TigerPawAttack_Poison_Punch1_5: 53939776
+      TigerPawAttack_Poison_Punch1_6: 102929306
+      TigerPawAttack_Poison_Punch1_7: 1903939
+      TigerPawAttack_Poison_Punch2_0: 74285169
+      TigerPawAttack_Poison_Punch2_1: 115834885
+      TigerPawAttack_Poison_Punch2_2: 86118241
+      TigerPawAttack_Poison_Punch2_3: 90843967
+      TigerPawAttack_Poison_Punch2_4: 263527077
+      TigerPawAttack_Poison_Punch2_5: 51711206
+      TigerPawAttack_Poison_Punch2_6: 23433070
+      TigerPawAttack_Poison_Punch2_7: 41204841
+      TigerPawAttack_Poison_Ghost0_0: 104104588
+      TigerPawAttack_Poison_Ghost0_1: 69806067
+      TigerPawAttack_Poison_Ghost0_2: 1529210
+      TigerPawAttack_Poison_Ghost0_3: 129116037
+      TigerPawAttack_Poison_Ghost0_4: 133679834
+      TigerPawAttack_Poison_Ghost1_0: 30867989
+      TigerPawAttack_Poison_Ghost1_1: 113489452
+      TigerPawAttack_Poison_Ghost1_2: 54716281
+      TigerPawAttack_Poison_Ghost1_3: 244463723
+      TigerPawAttack_Poison_Ghost1_4: 163875330
+      TigerPawAttack_Poison_Ghost2_0: 30498728
+      TigerPawAttack_Poison_Ghost2_1: 116082412
+      TigerPawAttack_Poison_Ghost2_2: 77093786
+      TigerPawAttack_Poison_Ghost2_3: 232684185
+      TigerPawAttack_Poison_Ghost2_4: 242652229
+      TigerPawAttack_Poison_Ghost3_0: 109657011
+      TigerPawAttack_Poison_Ghost3_1: 203972188
+      TigerPawAttack_Poison_Ghost3_2: 124452430
+      TigerPawAttack_Poison_Ghost3_3: 212539867
+      TigerPawAttack_Poison_Ghost3_4: 193923854
+      TigerPawAttack_Poison_Ghost4_0: 200614646
+      TigerPawAttack_Poison_Ghost4_1: 67439828
+      TigerPawAttack_Poison_Ghost4_2: 197963042
+      TigerPawAttack_Poison_Ghost4_3: 225415688
+      TigerPawAttack_Poison_Ghost4_4: 222354168
+      TigerPawAttack_Poison_Ghost5_0: 251579167
+      TigerPawAttack_Poison_Ghost5_1: 105495881
+      TigerPawAttack_Poison_Ghost5_2: 167547480
+      TigerPawAttack_Poison_Ghost5_3: 162804140
+      TigerPawAttack_Poison_Ghost5_4: 34585744
+      TigerPawAttack_Poison_Bite_0: 120588061
+      TigerPawAttack_Poison_Bite_1: 128162686
+      TigerPawAttack_Poison_Bite_2: 262785615
+      TigerPawAttack_Poison_Bite_3: 222183742
+      TigerPawAttack_Poison_Bite_4: 163108095
+      TigerPawAttack_Poison_Bite_5: 254398395
+      TigerPawAttack_Poison_Bite_6: 135217641
+      TigerPawAttack_Poison_Bite_7: 63748026
+      TigerPawAttack_Poison_Bite_8: 76679862
+      TigerPawAttack_Poison_Bite_9: 68197615
+      TigerPawAttack_Poison_Bite_10: 91435889
+      TigerPawAttack_Poison_Bite_11: 219233346
+      TigerPawAttack_Poison_Bite_12: 248066460
+      TigerPawAttack_Poison_Gather_0: 85585546
+      TigerPawAttack_Poison_Gather_1: 236163889
+      TigerPawAttack_Poison_Gather_2: 145721857
+      TigerPawAttack_Poison_Gather_3: 223479695
+      TigerPawAttack_Poison_Gather_4: 52773135
+      TigerPawAttack_Poison_Gather_5: 243661187
+      TigerPawAttack_Poison_Gather_6: 115218573
+      TigerPawAttack_Poison_Gather_7: 58868238
+      TigerPawAttack_Poison_Gather_8: 189002907
+      TigerPawAttack_Poison_Gather_9: 173988245
+      TigerPawAttack_Poison_Hit1_0: 217411053
+      TigerPawAttack_Poison_Hit1_1: 75167397
+      TigerPawAttack_Poison_Hit1_2: 146609438
+      TigerPawAttack_Poison_Hit1_3: 226839369
+      TigerPawAttack_Poison_Hit1_4: 19840480
+      TigerPawAttack_Poison_Hit1_5: 120754331
+      TigerPawAttack_Poison_Hit1_6: 67197750
+      TigerPawAttack_Poison_Hit1_7: 238420431
+      TigerPawAttack_Poison_Hit1_8: 26765445
+      TigerPawAttack_Poison_Hit1_9: 9835940
+      TigerPawAttack_Poison_Hit2_0: 89683074
+      TigerPawAttack_Poison_Hit2_1: 202864289
+      TigerPawAttack_Poison_Hit2_2: 191770997
+      TigerPawAttack_Poison_Hit2_3: 232353766
+      TigerPawAttack_Poison_Hit2_4: 212705236
+      TigerPawAttack_Poison_Hit2_5: 54450632
+      TigerPawAttack_Poison_Hit2_6: 8413567
+      TigerPawAttack_Poison_Hit2_7: 259921259
+      TigerPawAttack_Poison_Hit2_8: 12020325
+      TigerPawAttack_Poison_Hit2_9: 31720967
+      TigerPawAttack_Poison_HitBig_0: 50275769
+      TigerPawAttack_Poison_HitBig_1: 207305436
+      TigerPawAttack_Poison_HitBig_2: 202231341
+      TigerPawAttack_Poison_HitBig_3: 199153787
+      TigerPawAttack_Poison_HitBig_4: 148902108
+      TigerPawAttack_Poison_HitBig_5: 116911511
+      TigerPawAttack_Poison_HitBig_6: 256181794
+      TigerPawAttack_Poison_HitBig_7: 77742016
+      TigerPawAttack_Poison_HitBig_8: 169176338
+      TigerPawAttack_Poison_HitBig_9: 53220781
+      TigerPawAttack_Poison_HitSmall0_0: 174041092
+      TigerPawAttack_Poison_HitSmall0_1: 125515057
+      TigerPawAttack_Poison_HitSmall0_2: 47495043
+      TigerPawAttack_Poison_HitSmall0_3: 55452646
+      TigerPawAttack_Poison_HitSmall0_4: 10464724
+      TigerPawAttack_Poison_HitSmall0_5: 147806592
+      TigerPawAttack_Poison_HitSmall1_0: 78538280
+      TigerPawAttack_Poison_HitSmall1_1: 105669677
+      TigerPawAttack_Poison_HitSmall1_2: 119224930
+      TigerPawAttack_Poison_HitSmall1_3: 873087
+      TigerPawAttack_Poison_HitSmall1_4: 247375487
+      TigerPawAttack_Poison_HitSmall1_5: 148495580
+      TigerPawAttack_Poison_HitSmall2_0: 157711161
+      TigerPawAttack_Poison_HitSmall2_1: 142779452
+      TigerPawAttack_Poison_HitSmall2_2: 28545869
+      TigerPawAttack_Poison_HitSmall2_3: 168677119
+      TigerPawAttack_Poison_HitSmall2_4: 71494498
+      TigerPawAttack_Poison_HitSmall2_5: 90781668
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

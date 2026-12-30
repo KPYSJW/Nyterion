@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: cc56fd68c93eef7f2338a84d13cfc7d5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_0
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 18
+        width: 15
+        height: 27
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b4986f26f1a5ab70800000000000000
+      internalID: 175274841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_1
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 19
+        width: 30
+        height: 26
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbbde90232fab4fa0800000000000000
+      internalID: 158048807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_2
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 15
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.040000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f25fa039301e25a0800000000000000
+      internalID: 191565530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_3
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 6
+        width: 29
+        height: 39
+      alignment: 9
+      pivot: {x: 0.103448, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775827120088d46b0800000000000000
+      internalID: 78866023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_4
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 8
+        width: 28
+        height: 37
+      alignment: 9
+      pivot: {x: -0.035714, y: 0.486486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b04df1e3879fbce80800000000000000
+      internalID: 203575873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 17
+        width: 24
+        height: 28
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3816694484e5c8b60800000000000000
+      internalID: 74550377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_CrossHit_6
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 18
+        width: 21
+        height: 27
+      alignment: 9
+      pivot: {x: -0.476190, y: 0.592593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65530bdeb295f1bb0800000000000000
+      internalID: 142910560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 11
+        width: 49
+        height: 34
+      alignment: 9
+      pivot: {x: 0.530612, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74dcfd14b42a8ecb0800000000000000
+      internalID: 39117063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 51
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c86febcaf49533c60800000000000000
+      internalID: 25421070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 50
+        width: 57
+        height: 48
+      alignment: 9
+      pivot: {x: 0.368421, y: 0.604167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ffcf5efcd16ab6d0800000000000000
+      internalID: 114953855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 47
+        width: 55
+        height: 51
+      alignment: 9
+      pivot: {x: 0.418182, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d57c2be15ecb33c0800000000000000
+      internalID: 116438311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 52
+        width: 64
+        height: 46
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f9413456239002c0800000000000000
+      internalID: 85320790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 57
+        width: 64
+        height: 41
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c90d0d887e21b3d00800000000000000
+      internalID: 225306429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 58
+        height: 48
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91cf1d137773c4b00800000000000000
+      internalID: 71055571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 55
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.418605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1cd98c8249dcbd0800000000000000
+      internalID: 215629928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 6
+        width: 66
+        height: 39
+      alignment: 9
+      pivot: {x: 0.515152, y: 0.410256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f776e03a4a6a1bb0800000000000000
+      internalID: 222308712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 53
+        width: 60
+        height: 45
+      alignment: 9
+      pivot: {x: 0.516667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e037921626a97660800000000000000
+      internalID: 78794797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 59
+        height: 41
+      alignment: 9
+      pivot: {x: 0.542373, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bf1ad10157523760800000000000000
+      internalID: 57783706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Holy_Gather_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 8
+        width: 53
+        height: 37
+      alignment: 9
+      pivot: {x: 0.547170, y: 0.351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a1f82d8005b28d40800000000000000
+      internalID: 70528173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletSpecial_Common_Holy_CrossHit_0: 175274841
+      GauntletSpecial_Common_Holy_CrossHit_1: 158048807
+      GauntletSpecial_Common_Holy_CrossHit_2: 191565530
+      GauntletSpecial_Common_Holy_CrossHit_3: 78866023
+      GauntletSpecial_Common_Holy_CrossHit_4: 203575873
+      GauntletSpecial_Common_Holy_CrossHit_5: 74550377
+      GauntletSpecial_Common_Holy_CrossHit_6: 142910560
+      GauntletSpecial_Common_Holy_Gather_0: 39117063
+      GauntletSpecial_Common_Holy_Gather_1: 25421070
+      GauntletSpecial_Common_Holy_Gather_2: 114953855
+      GauntletSpecial_Common_Holy_Gather_3: 116438311
+      GauntletSpecial_Common_Holy_Gather_4: 85320790
+      GauntletSpecial_Common_Holy_Gather_5: 225306429
+      GauntletSpecial_Common_Holy_Gather_6: 71055571
+      GauntletSpecial_Common_Holy_Gather_7: 215629928
+      GauntletSpecial_Common_Holy_Gather_8: 222308712
+      GauntletSpecial_Common_Holy_Gather_9: 78794797
+      GauntletSpecial_Common_Holy_Gather_10: 57783706
+      GauntletSpecial_Common_Holy_Gather_11: 70528173
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

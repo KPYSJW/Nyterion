@@ -56,6 +56,7 @@ namespace Nytherion.Editor
             RelicRoot + "/CombatUtility/BrokenFan.asset",
             RelicRoot + "/CombatUtility/FlurryBracelet.asset",
             RelicRoot + "/CombatUtility/SpearSash.asset",
+            RelicRoot + "/CombatUtility/TatamiRoll.asset",
             RelicRoot + "/BuildRelics/Stump.asset"
         };
 
@@ -399,7 +400,7 @@ namespace Nytherion.Editor
                 createdOrUpdated.Add(spec.Id);
             }
 
-            // 4. 기존 세트 유물 10종 연결 (synergySeriesId, synergySetBonusData만 갱신)
+            // 4. 기존 세트 유물 11종 연결 (synergySeriesId, synergySetBonusData만 갱신)
             var linkedExisting = new List<string>();
             foreach (string path in ExistingSetRelicPaths)
             {
@@ -448,7 +449,7 @@ namespace Nytherion.Editor
             RunSection("RuntimeLogicAndAfterimage", () => ValidateRuntimeInPreviewScene(failures, report), failures, report);
 
             string summary = failures.Count == 0
-                ? "PASS: 잔상 세트 1종 + 신규 유물 2종 + 세트 연결 12종 + 런타임 동작 전체 검증 통과"
+                ? "PASS: 잔상 세트 1종 + 신규 유물 2종 + 세트 연결 13종 + 런타임 동작 전체 검증 통과"
                 : $"FAIL: {failures.Count}건 실패";
 
             var fullOutput = new StringBuilder();
@@ -602,7 +603,7 @@ namespace Nytherion.Editor
                 }
             }
 
-            // 기존 세트 유물 10종 연결 검증
+            // 기존 세트 유물 11종 연결 검증
             foreach (string path in ExistingSetRelicPaths)
             {
                 RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(path);
@@ -613,7 +614,7 @@ namespace Nytherion.Editor
                 Check(linked, $"[ExistingSet] 세트 미연결: {path} (series='{relic.synergySeriesId}')", failures);
                 if (linked) connectedCount++;
             }
-            Check(connectedCount == 12, $"[Set] 총 연결 유물 수={connectedCount} (기대 12)", failures);
+            Check(connectedCount == 13, $"[Set] 총 연결 유물 수={connectedCount} (기대 13)", failures);
 
             // SkillRelics/Meteorite.asset은 잔상 세트가 아니어야 함
             RelicData skillMeteorite = AssetDatabase.LoadAssetAtPath<RelicData>(SkillMeteoritePath);
@@ -623,7 +624,7 @@ namespace Nytherion.Editor
                     "[Set] SkillRelics/Meteorite.asset가 잘못 연결됨", failures);
             }
 
-            report.AppendLine($"- 세트 연결 유물: {connectedCount}/12, 신규 유물 2종 DB·가챠·현지화·참조 검사 완료");
+            report.AppendLine($"- 세트 연결 유물: {connectedCount}/13, 신규 유물 2종 DB·가챠·현지화·참조 검사 완료");
         }
 
         private static void ValidateRuntimeInPreviewScene(List<string> failures, StringBuilder report)

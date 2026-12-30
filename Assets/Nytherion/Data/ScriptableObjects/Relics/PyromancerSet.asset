@@ -12,33 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
   m_Name: PyromancerSet
   m_EditorClassIdentifier: 
-  setName_KR: "화염술사"
+  setName_KR: "\uD654\uC5FC\uC220\uC0AC"
   setName_EN: Pyromancer
   statusIcon: {fileID: 21300000, guid: 92934a283ab848c79c5dfd322ade2b48, type: 3}
+  windowEmblem: {fileID: 21300000, guid: aa91756f27f9ded48b1aa87a5ae133b6, type: 3}
+  filterBase: {fileID: 21300000, guid: bd0d9bd3fe8b89540abc52a70210aba5, type: 3}
   badgeBackgroundColor: {r: 0.55, g: 0.14, b: 0.04, a: 0.96}
   badgeTextColor: {r: 1, g: 0.92, b: 0.72, a: 1}
-  description_KR: "화상 피해와 지속 시간·최대 중첩 수를 늘리고 피해 간격을 줄입니다."
-  description_EN: "Increase Fire damage, duration, and maximum stacks, and reduce its damage interval."
+  description_KR: "\uD654\uC0C1 \uD53C\uD574\uC640 \uC9C0\uC18D \uC2DC\uAC04\xB7\uCD5C\uB300
+    \uC911\uCCA9 \uC218\uB97C \uB298\uB9AC\uACE0 \uD53C\uD574 \uAC04\uACA9\uC744
+    \uC904\uC785\uB2C8\uB2E4."
+  description_EN: Increase Fire damage, duration, and maximum stacks, and reduce
+    its damage interval.
   synergySeriesId: PyromancerSeries
   bonusModules:
-  - condition:
+  - description_KR: "\uD654\uC0C1 \uC9C0\uC18D \uC2DC\uAC04 +15%, \uD654\uC0C1 \uC9C0\uC18D
+      \uD53C\uD574 +10%"
+    description_EN: Burn duration +15% and burn damage +10%
+    condition:
       rid: 2001
     effects:
     - rid: 2002
-    description_KR: "화상 지속 시간 +15%, 화상 지속 피해 +10%"
-    description_EN: Burn duration +15% and burn damage +10%
-  - condition:
+  - description_KR: "\uD654\uC0C1 \uC9C0\uC18D \uC2DC\uAC04 +25%, \uD654\uC0C1 \uC9C0\uC18D
+      \uD53C\uD574 +15%, \uD53C\uD574 \uAC04\uACA9 -15%. \uD654\uC0C1 \uCD5C\uB300
+      2\uC911\uCCA9"
+    description_EN: Burn duration +25%, burn damage +15%, and damage interval -15%.
+      Burns stack up to 2 times.
+    condition:
       rid: 4001
     effects:
     - rid: 4002
-    description_KR: "화상 지속 시간 +25%, 화상 지속 피해 +15%, 피해 간격 -15%. 화상 최대 2중첩"
-    description_EN: Burn duration +25%, burn damage +15%, and damage interval -15%. Burns stack up to 2 times.
-  - condition:
+  - description_KR: "\uD654\uC0C1 \uC9C0\uC18D \uC2DC\uAC04 +30%, \uD654\uC0C1 \uC9C0\uC18D
+      \uD53C\uD574 +25%, \uD53C\uD574 \uAC04\uACA9 -20%. \uD654\uC0C1 \uCD5C\uB300
+      3\uC911\uCCA9"
+    description_EN: Burn duration +30%, burn damage +25%, and damage interval -20%.
+      Burns stack up to 3 times.
+    condition:
       rid: 6001
     effects:
     - rid: 6002
-    description_KR: "화상 지속 시간 +30%, 화상 지속 피해 +25%, 피해 간격 -20%. 화상 최대 3중첩"
-    description_EN: Burn duration +30%, burn damage +25%, and damage interval -20%. Burns stack up to 3 times.
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: 4c65b1aa02994e2b86b713fd192e4c08, type: 2}
   - {fileID: 11400000, guid: 12aab72e0d404cc7b837fbb68ce72c58, type: 2}

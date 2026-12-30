@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 5834b60440fa5054772ee5e6397e47af
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 36
+        width: 67
+        height: 49
+      alignment: 9
+      pivot: {x: 0.552239, y: 0.448980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb89d44c77cd21d60800000000000000
+      internalID: 153795139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 87
+        width: 130
+        height: 51
+      alignment: 9
+      pivot: {x: 0.769231, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc702648db9e7130800000000000000
+      internalID: 83737326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 87
+        width: 123
+        height: 51
+      alignment: 9
+      pivot: {x: 0.756098, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 189f314f241aca690800000000000000
+      internalID: 230735024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_3
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 87
+        width: 114
+        height: 51
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d8bfb3bc520fff0800000000000000
+      internalID: 190025225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 87
+        width: 127
+        height: 51
+      alignment: 9
+      pivot: {x: 0.763780, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3319365e90454fe40800000000000000
+      internalID: 5371967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_One_0
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 52
+        width: 56
+        height: 33
+      alignment: 9
+      pivot: {x: 0.660714, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49efbea4fd4d1c500800000000000000
+      internalID: 61164405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_One_1
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 49
+        width: 60
+        height: 36
+      alignment: 9
+      pivot: {x: 0.616667, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66910ff4e29fc8b0800000000000000
+      internalID: 235562531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_One_2
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 6
+        width: 59
+        height: 28
+      alignment: 9
+      pivot: {x: 0.593220, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb53789f1513b910800000000000000
+      internalID: 210643744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_One_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 53
+        width: 61
+        height: 32
+      alignment: 9
+      pivot: {x: 0.590164, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f1664641b9ecda50800000000000000
+      internalID: 188815272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_One_4
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 26
+        width: 39
+        height: 8
+      alignment: 9
+      pivot: {x: 0.871795, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 137f9edbd1b5dd800800000000000000
+      internalID: 108075667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 50
+        width: 72
+        height: 35
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 795389b0f0822bef0800000000000000
+      internalID: 152280579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 50
+        width: 81
+        height: 35
+      alignment: 9
+      pivot: {x: 0.641975, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f007ce00968ba7860800000000000000
+      internalID: 206902178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_2
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 46
+        width: 83
+        height: 39
+      alignment: 9
+      pivot: {x: 0.626506, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f723658054d8d8c50800000000000000
+      internalID: 126995494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 79
+        height: 32
+      alignment: 9
+      pivot: {x: 0.582278, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bfc30bdc3317ae40800000000000000
+      internalID: 85474744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_4
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 4
+        width: 70
+        height: 30
+      alignment: 9
+      pivot: {x: 0.542857, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 905e5e213e5742730800000000000000
+      internalID: 261887993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Curse_Two_5
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 13
+        width: 29
+        height: 21
+      alignment: 9
+      pivot: {x: 1.241379, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: effb7162efb52ae30800000000000000
+      internalID: 71407566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Epic_Curse_0: 153795139
+      GauntletBeamHead_Epic_Curse_1: 83737326
+      GauntletBeamHead_Epic_Curse_2: 230735024
+      GauntletBeamHead_Epic_Curse_3: 190025225
+      GauntletBeamHead_Epic_Curse_4: 5371967
+      GauntletBeamHead_Epic_Curse_One_0: 61164405
+      GauntletBeamHead_Epic_Curse_One_1: 235562531
+      GauntletBeamHead_Epic_Curse_One_2: 210643744
+      GauntletBeamHead_Epic_Curse_One_3: 188815272
+      GauntletBeamHead_Epic_Curse_One_4: 108075667
+      GauntletBeamHead_Epic_Curse_Two_0: 152280579
+      GauntletBeamHead_Epic_Curse_Two_1: 206902178
+      GauntletBeamHead_Epic_Curse_Two_2: 126995494
+      GauntletBeamHead_Epic_Curse_Two_3: 85474744
+      GauntletBeamHead_Epic_Curse_Two_4: 261887993
+      GauntletBeamHead_Epic_Curse_Two_5: 71407566
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

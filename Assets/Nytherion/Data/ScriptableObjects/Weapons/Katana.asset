@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: Katana
+  m_EditorClassIdentifier: 
+  uniqueID: a4d7c2f9-61be-4835-8f0c-27e9b5d3146a
+  itemName_KR: "\uCE74\uD0C0\uB098"
+  itemName_EN: Katana
+  icon: {fileID: 21300000, guid: e3819c615b52b9b6a1ff93ab9501981a, type: 3}
+  description_KR: "\uCE7C\uC9D1\uC5D0\uC11C \uBF51\uB294 \uC21C\uAC04 \uBCA0\uB294
+    \uCE7C\uC785\uB2C8\uB2E4. \uB124 \uBC88\uC9F8 \uACF5\uACA9\uC740 \uB354 \uD06C\uAC8C
+    \uBCB1\uB2C8\uB2E4."
+  description_EN: A blade that cuts the instant it is drawn. The fourth attack is
+    a larger slash.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 150
+  equipmentType: 0
+  _rarity: 0
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 1
+  iconRotationOffset: 0
+  iconSlotScale: 1.7
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  damage: 15
+  range: 3.5
+  cooldown: 0.55
+  weaponType: 0
+  minimumRarity: 0
+  isDisabled: 0
+  weaponSprite: {fileID: 21300000, guid: f1ccace988408c240e03bf84ccce25a3, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  tierVisuals:
+  - rarity: 0
+    weaponSprite: {fileID: 21300000, guid: f1ccace988408c240e03bf84ccce25a3, type: 3}
+    icon: {fileID: 21300000, guid: e3819c615b52b9b6a1ff93ab9501981a, type: 3}
+  - rarity: 1
+    weaponSprite: {fileID: 21300000, guid: 2594662caf5ca561bc4fe5b374205e92, type: 3}
+    icon: {fileID: 21300000, guid: 7490d8ac32c1ae2dff094a191cde5ab6, type: 3}
+  - rarity: 2
+    weaponSprite: {fileID: 21300000, guid: 0885b85e2586864476e297ff4ecc5c7b, type: 3}
+    icon: {fileID: 21300000, guid: b1a9bfa40c5597906c76501de236c358, type: 3}
+  - rarity: 3
+    weaponSprite: {fileID: 21300000, guid: 428ddadaa79ff59d4740642c3ecb3140, type: 3}
+    icon: {fileID: 21300000, guid: 8911f7ab5992b0b0bb853a5075377495, type: 3}
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 9b3805b4da07fcbeed728ed0bccc2679, type: 3}
+    icon: {fileID: 21300000, guid: aa02aff70decdee44b418d9a67592980, type: 3}
+  firePointOffset: {x: 0, y: 0, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 1
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 0}
+  chargedFireEffectPrefab: {fileID: 0}
+  chargeEffectPrefab: {fileID: 0}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: ffccc57149931480374d83dd17ed9f5a, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.4
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 20
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 8359804701449851646, guid: f5b0e18282201974caf29c4791b3db04, type: 3}
+  weaponPrefab: {fileID: 2748829384346556374, guid: 123d6a52a75f97c4bae6377b3f08d549, type: 3}
+  isArchivable: 0
+  rarityCooldownMultipliers:
+  - 0.9996
+  - 0.9429
+  - 0.8923
+  - 0.843
+  - 0.7988
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

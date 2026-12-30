@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: 037ddedf676f04a1d7ff3929ecb90fa4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_0
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 18
+        width: 20
+        height: 27
+      alignment: 9
+      pivot: {x: 0.650000, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6d49c94f945c2890800000000000000
+      internalID: 128209945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_1
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 24
+        width: 31
+        height: 21
+      alignment: 9
+      pivot: {x: 0.387097, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1edc7d0999f1800800000000000000
+      internalID: 222927013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_2
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 20
+        width: 25
+        height: 25
+      alignment: 9
+      pivot: {x: 0.080000, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea688444a8fb0ba0800000000000000
+      internalID: 251350762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_3
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 30
+        height: 38
+      alignment: 9
+      pivot: {x: 0.133333, y: 0.394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdb4b1ea165502eb0800000000000000
+      internalID: 221958794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_4
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 11
+        width: 27
+        height: 34
+      alignment: 9
+      pivot: {x: -0.074074, y: 0.441176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b327b9ac4b596210800000000000000
+      internalID: 139419878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 18
+        width: 22
+        height: 27
+      alignment: 9
+      pivot: {x: -0.363636, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10ba6c3de3fc11a90800000000000000
+      internalID: 212683884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_CrossHit_6
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 22
+        width: 21
+        height: 23
+      alignment: 9
+      pivot: {x: -0.476190, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a31d01e3a47e866a0800000000000000
+      internalID: 136301517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 11
+        width: 49
+        height: 34
+      alignment: 9
+      pivot: {x: 0.530612, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6122a528735da520800000000000000
+      internalID: 202015776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 51
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d7b4399d4090200800000000000000
+      internalID: 74561155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 50
+        width: 57
+        height: 48
+      alignment: 9
+      pivot: {x: 0.368421, y: 0.604167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2628bb8e03ce9c240800000000000000
+      internalID: 105120881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 47
+        width: 55
+        height: 51
+      alignment: 9
+      pivot: {x: 0.418182, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a7377e571f285250800000000000000
+      internalID: 123399819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 52
+        width: 64
+        height: 46
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7457dca321bbbff0800000000000000
+      internalID: 266678998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 57
+        width: 64
+        height: 41
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6487e977c301d7f0800000000000000
+      internalID: 230549023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 58
+        height: 48
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3899af21408d22390800000000000000
+      internalID: 177054024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 55
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.418605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a74e4f073ca9ac50800000000000000
+      internalID: 146633678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 6
+        width: 66
+        height: 39
+      alignment: 9
+      pivot: {x: 0.515152, y: 0.410256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 326c6b0c3571b9d90800000000000000
+      internalID: 17598649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 53
+        width: 60
+        height: 45
+      alignment: 9
+      pivot: {x: 0.516667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b99cad00e01da910800000000000000
+      internalID: 155153125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 59
+        height: 41
+      alignment: 9
+      pivot: {x: 0.542373, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a1e2d72a895c2150800000000000000
+      internalID: 24996376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Common_Fire_Gather_11
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 8
+        width: 53
+        height: 37
+      alignment: 9
+      pivot: {x: 0.547170, y: 0.351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ab9f44f82f0832c0800000000000000
+      internalID: 168439413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletSpecial_Common_Fire_CrossHit_0: 128209945
+      GauntletSpecial_Common_Fire_CrossHit_1: 222927013
+      GauntletSpecial_Common_Fire_CrossHit_2: 251350762
+      GauntletSpecial_Common_Fire_CrossHit_3: 221958794
+      GauntletSpecial_Common_Fire_CrossHit_4: 139419878
+      GauntletSpecial_Common_Fire_CrossHit_5: 212683884
+      GauntletSpecial_Common_Fire_CrossHit_6: 136301517
+      GauntletSpecial_Common_Fire_Gather_0: 202015776
+      GauntletSpecial_Common_Fire_Gather_1: 74561155
+      GauntletSpecial_Common_Fire_Gather_2: 105120881
+      GauntletSpecial_Common_Fire_Gather_3: 123399819
+      GauntletSpecial_Common_Fire_Gather_4: 266678998
+      GauntletSpecial_Common_Fire_Gather_5: 230549023
+      GauntletSpecial_Common_Fire_Gather_6: 177054024
+      GauntletSpecial_Common_Fire_Gather_7: 146633678
+      GauntletSpecial_Common_Fire_Gather_8: 17598649
+      GauntletSpecial_Common_Fire_Gather_9: 155153125
+      GauntletSpecial_Common_Fire_Gather_10: 24996376
+      GauntletSpecial_Common_Fire_Gather_11: 168439413
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

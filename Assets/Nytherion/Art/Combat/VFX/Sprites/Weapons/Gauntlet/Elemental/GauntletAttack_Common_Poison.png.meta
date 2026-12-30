@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 1204b7c793f51721d8bd6e90a06c618f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 4
+        width: 21
+        height: 11
+      alignment: 9
+      pivot: {x: 0.761905, y: 0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7218a8372b1ff4ec0800000000000000
+      internalID: 126036962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 58
+        width: 29
+        height: 12
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa75ad7470059450800000000000000
+      internalID: 167804598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 4
+        width: 9
+        height: 11
+      alignment: 9
+      pivot: {x: -0.777778, y: 0.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 143a217c594482390800000000000000
+      internalID: 133208182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 4
+        height: 12
+      alignment: 9
+      pivot: {x: -3.000000, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39e865b5c7e3ad8b0800000000000000
+      internalID: 50145338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 49
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83fff69aa8ac57e70800000000000000
+      internalID: 110791101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 33
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daa70c06427d62340800000000000000
+      internalID: 2318099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 37
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc94896822a71cbf0800000000000000
+      internalID: 238508568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 38
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b1b6392d589c96e0800000000000000
+      internalID: 219012427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 47
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f63e53e83e5df10800000000000000
+      internalID: 17964846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 50
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c762272cf555e9d0800000000000000
+      internalID: 219728515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 56
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0630311ac1d37dd0800000000000000
+      internalID: 257609574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 4
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99b3a4bcb1ddc8140800000000000000
+      internalID: 124351144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 5
+        width: 9
+        height: 10
+      alignment: 9
+      pivot: {x: 3.555556, y: 0.900000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6126926e224b604c0800000000000000
+      internalID: 3228215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 6
+        width: 24
+        height: 9
+      alignment: 9
+      pivot: {x: 1.125000, y: 0.888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9cbdd20000664bf0800000000000000
+      internalID: 114394172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 6
+        width: 54
+        height: 9
+      alignment: 9
+      pivot: {x: 0.574074, y: 0.222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e9c3cc28ce72950800000000000000
+      internalID: 147503046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 6
+        width: 50
+        height: 9
+      alignment: 9
+      pivot: {x: 0.500000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7d85ec982a712b0800000000000000
+      internalID: 206656071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 6
+        width: 25
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d7fceccdec2025b0800000000000000
+      internalID: 263644144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 6
+        width: 10
+        height: 9
+      alignment: 9
+      pivot: {x: -1.500000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 318f3888011309640800000000000000
+      internalID: 129366742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 7
+        width: 13
+        height: 8
+      alignment: 9
+      pivot: {x: -0.923077, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deeb78467c4ed0dd0800000000000000
+      internalID: 215878437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 9
+        width: 4
+        height: 6
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09a0915b50a075b90800000000000000
+      internalID: 165970527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 54
+        width: 8
+        height: 16
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce06729888adeb3e0800000000000000
+      internalID: 224589014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 53
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.555556, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fce651273e16425e0800000000000000
+      internalID: 117282598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 42
+        width: 10
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24096766f183554e0800000000000000
+      internalID: 67212609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 40
+        width: 10
+        height: 30
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.633333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a6c4ac54ab74410800000000000000
+      internalID: 147772824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 38
+        width: 9
+        height: 32
+      alignment: 9
+      pivot: {x: 0.555556, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4123349a4e1635670800000000000000
+      internalID: 260647501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 36
+        width: 11
+        height: 34
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.617647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ebf657cbf75da230800000000000000
+      internalID: 173722378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 35
+        width: 11
+        height: 35
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bacbd6164d0bff70800000000000000
+      internalID: 50874361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 34
+        width: 12
+        height: 36
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 922add61c0c379c00800000000000000
+      internalID: 258959278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 34
+        width: 12
+        height: 36
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a23c42dc578138800800000000000000
+      internalID: 125363064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 4
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd1c6083e2091d4f0800000000000000
+      internalID: 16253140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 53
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58316f0c1ef57eca0800000000000000
+      internalID: 85667106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 49
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91655cbdc79db3360800000000000000
+      internalID: 24944823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 47
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52bc57b79272cfe10800000000000000
+      internalID: 183519473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 4
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e68228350dd3a45a0800000000000000
+      internalID: 220131536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 49
+        width: 13
+        height: 21
+      alignment: 9
+      pivot: {x: 0.692308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fd2f0f224393b2b0800000000000000
+      internalID: 214473383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 41
+        width: 15
+        height: 29
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afa4d6e4aa4e19010800000000000000
+      internalID: 215242552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 39
+        width: 18
+        height: 31
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343337c8c64681860800000000000000
+      internalID: 32545378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 35
+        width: 20
+        height: 35
+      alignment: 9
+      pivot: {x: 0.550000, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39be4518a26fb4680800000000000000
+      internalID: 173736424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 25
+        width: 18
+        height: 45
+      alignment: 9
+      pivot: {x: 0.611111, y: 0.577778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02cb7eac29b04d1e0800000000000000
+      internalID: 183361254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 17
+        width: 18
+        height: 53
+      alignment: 9
+      pivot: {x: 0.611111, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1aa27fcbc9731b0800000000000000
+      internalID: 143642885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Common_Poison_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 30
+        width: 13
+        height: 40
+      alignment: 9
+      pivot: {x: 0.769231, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4626aedf21be28210800000000000000
+      internalID: 177130340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Common_Poison_Jab_0: 126036962
+      GauntletAttack_Common_Poison_Jab_1: 167804598
+      GauntletAttack_Common_Poison_Jab_2: 133208182
+      GauntletAttack_Common_Poison_Jab_3: 50145338
+      GauntletAttack_Common_Poison_Charge_0: 110791101
+      GauntletAttack_Common_Poison_Charge_1: 2318099
+      GauntletAttack_Common_Poison_Charge_2: 238508568
+      GauntletAttack_Common_Poison_Charge_3: 219012427
+      GauntletAttack_Common_Poison_Charge_4: 17964846
+      GauntletAttack_Common_Poison_Charge_5: 219728515
+      GauntletAttack_Common_Poison_Charge_6: 257609574
+      GauntletAttack_Common_Poison_Charge_7: 124351144
+      GauntletAttack_Common_Poison_Drill_0: 3228215
+      GauntletAttack_Common_Poison_Drill_1: 114394172
+      GauntletAttack_Common_Poison_Drill_2: 147503046
+      GauntletAttack_Common_Poison_Drill_3: 206656071
+      GauntletAttack_Common_Poison_Drill_4: 263644144
+      GauntletAttack_Common_Poison_Drill_5: 129366742
+      GauntletAttack_Common_Poison_Drill_6: 215878437
+      GauntletAttack_Common_Poison_HitJab_0: 165970527
+      GauntletAttack_Common_Poison_HitJab_1: 224589014
+      GauntletAttack_Common_Poison_HitJab_2: 117282598
+      GauntletAttack_Common_Poison_HitJab_3: 67212609
+      GauntletAttack_Common_Poison_HitJab_4: 147772824
+      GauntletAttack_Common_Poison_HitJab_5: 260647501
+      GauntletAttack_Common_Poison_HitJab_6: 173722378
+      GauntletAttack_Common_Poison_HitJab_7: 50874361
+      GauntletAttack_Common_Poison_HitJab_8: 258959278
+      GauntletAttack_Common_Poison_HitJab_9: 125363064
+      GauntletAttack_Common_Poison_HitSmall_0: 16253140
+      GauntletAttack_Common_Poison_HitSmall_1: 85667106
+      GauntletAttack_Common_Poison_HitSmall_2: 24944823
+      GauntletAttack_Common_Poison_HitSmall_3: 183519473
+      GauntletAttack_Common_Poison_HitBig_0: 220131536
+      GauntletAttack_Common_Poison_HitBig_1: 214473383
+      GauntletAttack_Common_Poison_HitBig_2: 215242552
+      GauntletAttack_Common_Poison_HitBig_3: 32545378
+      GauntletAttack_Common_Poison_HitBig_4: 173736424
+      GauntletAttack_Common_Poison_HitBig_5: 183361254
+      GauntletAttack_Common_Poison_HitBig_6: 143642885
+      GauntletAttack_Common_Poison_HitBig_7: 177130340
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

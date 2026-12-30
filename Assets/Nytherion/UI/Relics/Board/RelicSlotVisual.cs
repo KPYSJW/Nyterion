@@ -15,6 +15,8 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private Sprite rareSlotSprite;
         [SerializeField] private Sprite epicSlotSprite;
         [SerializeField] private Sprite legendarySlotSprite;
+        [SerializeField] private bool useSimpleFrame;
+        [SerializeField] private bool transparentWhenEmpty;
         private Image frame;
 
         private void EnsureFrame()
@@ -40,6 +42,23 @@ namespace Nytherion.UI.RelicBoard
         public void SetRarity(Rarity? rarity)
         {
             EnsureFrame();
+            if (useSimpleFrame)
+            {
+                if (!rarity.HasValue && transparentWhenEmpty)
+                {
+                    frame.sprite = null;
+                    frame.color = Color.clear;
+                    frame.type = Image.Type.Simple;
+                    return;
+                }
+
+                frame.sprite = GetRaritySprite(rarity);
+                frame.color = frame.sprite != null ? Color.white : Color.clear;
+                frame.type = Image.Type.Simple;
+                frame.preserveAspect = true;
+                return;
+            }
+
             frame.sprite = GetRaritySprite(rarity);
             PixelPerfectSlotFrame.Apply(frame);
         }

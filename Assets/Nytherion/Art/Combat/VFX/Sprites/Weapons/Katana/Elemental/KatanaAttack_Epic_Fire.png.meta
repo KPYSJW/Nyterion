@@ -1,0 +1,1148 @@
+fileFormatVersion: 2
+guid: c434756b311dc283ba731dc980183ad5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 81
+        width: 127
+        height: 51
+      alignment: 9
+      pivot: {x: 0.433071, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fbacbfbb79b908e0800000000000000
+      internalID: 161953386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 80
+        width: 120
+        height: 52
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.442308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 228ed8e2ab72cb0e0800000000000000
+      internalID: 206031316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 78
+        width: 82
+        height: 54
+      alignment: 9
+      pivot: {x: 0.121951, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33473a89f30800f70800000000000000
+      internalID: 6240895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 30
+        width: 97
+        height: 43
+      alignment: 9
+      pivot: {x: 0.257732, y: 0.627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8963513ecb78ecb0800000000000000
+      internalID: 161047696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 6
+        width: 112
+        height: 20
+      alignment: 9
+      pivot: {x: 0.392857, y: 1.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60676c94afe3d6e40800000000000000
+      internalID: 235619766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 19
+        width: 94
+        height: 7
+      alignment: 9
+      pivot: {x: 0.563830, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0662e280908ef9a40800000000000000
+      internalID: 227679394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 19
+        width: 48
+        height: 7
+      alignment: 9
+      pivot: {x: 1.104167, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9beb20e4998e2b50800000000000000
+      internalID: 208950724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_0
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 201
+        width: 112
+        height: 69
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9832d7ad96bb4b760800000000000000
+      internalID: 199835487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_1
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 202
+        width: 102
+        height: 68
+      alignment: 9
+      pivot: {x: 0.352941, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 506be6873e502c540800000000000000
+      internalID: 143295945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_2
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 137
+        width: 75
+        height: 59
+      alignment: 9
+      pivot: {x: 0.120000, y: 0.423729}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6adddf93de9a30d60800000000000000
+      internalID: 187912485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_3
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 43
+        width: 103
+        height: 30
+      alignment: 9
+      pivot: {x: 0.359223, y: -0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 001166fe718aee410800000000000000
+      internalID: 169110390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_4
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 48
+        width: 107
+        height: 25
+      alignment: 9
+      pivot: {x: 0.448598, y: -0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02ebd20f3a5b3e7c0800000000000000
+      internalID: 177602508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_5
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 45
+        width: 81
+        height: 28
+      alignment: 9
+      pivot: {x: 0.641975, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35b8dfb486446ac00800000000000000
+      internalID: 100130059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Return_6
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 49
+        width: 49
+        height: 24
+      alignment: 9
+      pivot: {x: 1.142857, y: -0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d578e5f2525a93580800000000000000
+      internalID: 164774569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 198
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.432692, y: 0.472222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22b5a0342ad85430800000000000000
+      internalID: 83001864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_1
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 201
+        width: 82
+        height: 69
+      alignment: 9
+      pivot: {x: 0.280488, y: 0.492754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc8d0158a5c0e580800000000000000
+      internalID: 84744867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_2
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 138
+        width: 74
+        height: 58
+      alignment: 9
+      pivot: {x: 0.202703, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 647343c196ffe45f0800000000000000
+      internalID: 211273632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_3
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 200
+        width: 98
+        height: 70
+      alignment: 9
+      pivot: {x: 0.367347, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 748a56e08b8a69e70800000000000000
+      internalID: 256060538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_4
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 201
+        width: 112
+        height: 69
+      alignment: 9
+      pivot: {x: 0.446429, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 929bb2dfaffc46d20800000000000000
+      internalID: 200601045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_5
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 45
+        width: 93
+        height: 28
+      alignment: 9
+      pivot: {x: 0.333333, y: -0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d77d7e2172b1b6740800000000000000
+      internalID: 133875556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_6
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 42
+        width: 102
+        height: 31
+      alignment: 9
+      pivot: {x: 0.450980, y: -0.161290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a99e47a65b33aae0800000000000000
+      internalID: 184501805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Cross_7
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 40
+        width: 76
+        height: 33
+      alignment: 9
+      pivot: {x: 0.684211, y: -0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab7c53ba829c1f470800000000000000
+      internalID: 225633725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 75
+        width: 141
+        height: 57
+      alignment: 9
+      pivot: {x: 0.439716, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603eae300a6432300800000000000000
+      internalID: 202506788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 76
+        width: 120
+        height: 56
+      alignment: 9
+      pivot: {x: 0.341667, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a7f68e848bb7afd0800000000000000
+      internalID: 2263244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 135
+        width: 82
+        height: 61
+      alignment: 9
+      pivot: {x: 0.036585, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b7cd683acfe25dc0800000000000000
+      internalID: 189113108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_3
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 135
+        width: 82
+        height: 61
+      alignment: 9
+      pivot: {x: 0.036585, y: 0.475410}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e0de1d4a985bc370800000000000000
+      internalID: 68458035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_4
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 85
+        width: 106
+        height: 47
+      alignment: 9
+      pivot: {x: 0.254717, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c41942a3c74ed960800000000000000
+      internalID: 127227451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_5
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 51
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3616e00d710418d80800000000000000
+      internalID: 253096304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 18
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c59a4b9af4c3fd980800000000000000
+      internalID: 87007000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Great_7
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 18
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab0b27eb3fca196e0800000000000000
+      internalID: 218706213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 28
+        width: 85
+        height: 45
+      alignment: 9
+      pivot: {x: 0.341176, y: 0.488889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc58410f30c8ccbb0800000000000000
+      internalID: 196086428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 29
+        width: 64
+        height: 44
+      alignment: 9
+      pivot: {x: 0.125000, y: 0.522727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2466bda226ee609a0800000000000000
+      internalID: 25254349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 137
+        width: 79
+        height: 59
+      alignment: 9
+      pivot: {x: 0.291139, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a53bd171f95cae3b0800000000000000
+      internalID: 162871166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 78
+        width: 91
+        height: 54
+      alignment: 9
+      pivot: {x: 0.406593, y: 0.425926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 789e05cb5db819670800000000000000
+      internalID: 21777290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 207
+        width: 95
+        height: 63
+      alignment: 9
+      pivot: {x: 0.442105, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23fd5f22ae4804b40800000000000000
+      internalID: 235862690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 207
+        width: 93
+        height: 63
+      alignment: 9
+      pivot: {x: 0.430108, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5378951652a2ca9a0800000000000000
+      internalID: 190142543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 208
+        width: 106
+        height: 62
+      alignment: 9
+      pivot: {x: 0.424528, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 018e85fa809c76e10800000000000000
+      internalID: 85698933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 134
+        width: 101
+        height: 62
+      alignment: 9
+      pivot: {x: 0.396040, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a27eae0b13cb4350800000000000000
+      internalID: 232856734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 138
+        width: 105
+        height: 58
+      alignment: 9
+      pivot: {x: 0.419048, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e740598225e237c0800000000000000
+      internalID: 126586652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 77
+        width: 102
+        height: 55
+      alignment: 9
+      pivot: {x: 0.411765, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d56d139d085c8090800000000000000
+      internalID: 140260115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 136
+        width: 143
+        height: 60
+      alignment: 9
+      pivot: {x: 0.447552, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95b7b7d7e51c1c520800000000000000
+      internalID: 21457235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 137
+        width: 128
+        height: 59
+      alignment: 9
+      pivot: {x: 0.382812, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70e7536b2627e2b00800000000000000
+      internalID: 10853470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_12
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 137
+        width: 77
+        height: 59
+      alignment: 9
+      pivot: {x: -0.025974, y: 0.491525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94c399c8e53363f0800000000000000
+      internalID: 158947203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_13
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 85
+        width: 112
+        height: 47
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eff58e748ba18110800000000000000
+      internalID: 132952983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 910441c5e77538d20800000000000000
+      internalID: 209061098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_15
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 18
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b22c9a73655b590a0800000000000000
+      internalID: 254881981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Fire_Flurry_16
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 18
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42171a393abd011e0800000000000000
+      internalID: 70954722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaAttack_Epic_Fire_Draw_0: 161953386
+      KatanaAttack_Epic_Fire_Draw_1: 206031316
+      KatanaAttack_Epic_Fire_Draw_2: 6240895
+      KatanaAttack_Epic_Fire_Draw_3: 161047696
+      KatanaAttack_Epic_Fire_Draw_4: 235619766
+      KatanaAttack_Epic_Fire_Draw_5: 227679394
+      KatanaAttack_Epic_Fire_Draw_6: 208950724
+      KatanaAttack_Epic_Fire_Return_0: 199835487
+      KatanaAttack_Epic_Fire_Return_1: 143295945
+      KatanaAttack_Epic_Fire_Return_2: 187912485
+      KatanaAttack_Epic_Fire_Return_3: 169110390
+      KatanaAttack_Epic_Fire_Return_4: 177602508
+      KatanaAttack_Epic_Fire_Return_5: 100130059
+      KatanaAttack_Epic_Fire_Return_6: 164774569
+      KatanaAttack_Epic_Fire_Cross_0: 83001864
+      KatanaAttack_Epic_Fire_Cross_1: 84744867
+      KatanaAttack_Epic_Fire_Cross_2: 211273632
+      KatanaAttack_Epic_Fire_Cross_3: 256060538
+      KatanaAttack_Epic_Fire_Cross_4: 200601045
+      KatanaAttack_Epic_Fire_Cross_5: 133875556
+      KatanaAttack_Epic_Fire_Cross_6: 184501805
+      KatanaAttack_Epic_Fire_Cross_7: 225633725
+      KatanaAttack_Epic_Fire_Great_0: 202506788
+      KatanaAttack_Epic_Fire_Great_1: 2263244
+      KatanaAttack_Epic_Fire_Great_2: 189113108
+      KatanaAttack_Epic_Fire_Great_3: 68458035
+      KatanaAttack_Epic_Fire_Great_4: 127227451
+      KatanaAttack_Epic_Fire_Great_5: 253096304
+      KatanaAttack_Epic_Fire_Great_6: 87007000
+      KatanaAttack_Epic_Fire_Great_7: 218706213
+      KatanaAttack_Epic_Fire_Flurry_0: 196086428
+      KatanaAttack_Epic_Fire_Flurry_1: 25254349
+      KatanaAttack_Epic_Fire_Flurry_2: 162871166
+      KatanaAttack_Epic_Fire_Flurry_3: 21777290
+      KatanaAttack_Epic_Fire_Flurry_4: 235862690
+      KatanaAttack_Epic_Fire_Flurry_5: 190142543
+      KatanaAttack_Epic_Fire_Flurry_6: 85698933
+      KatanaAttack_Epic_Fire_Flurry_7: 232856734
+      KatanaAttack_Epic_Fire_Flurry_8: 126586652
+      KatanaAttack_Epic_Fire_Flurry_9: 140260115
+      KatanaAttack_Epic_Fire_Flurry_10: 21457235
+      KatanaAttack_Epic_Fire_Flurry_11: 10853470
+      KatanaAttack_Epic_Fire_Flurry_12: 158947203
+      KatanaAttack_Epic_Fire_Flurry_13: 132952983
+      KatanaAttack_Epic_Fire_Flurry_14: 209061098
+      KatanaAttack_Epic_Fire_Flurry_15: 254881981
+      KatanaAttack_Epic_Fire_Flurry_16: 70954722
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

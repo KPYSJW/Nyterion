@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 0b72d12d7b972303c5653a127b15909e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 39
+        width: 59
+        height: 51
+      alignment: 9
+      pivot: {x: 0.491525, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be299e859436fed0800000000000000
+      internalID: 26704046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 92
+        width: 127
+        height: 54
+      alignment: 9
+      pivot: {x: 0.763780, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3684acbc32af8f9d0800000000000000
+      internalID: 67337701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 93
+        width: 122
+        height: 53
+      alignment: 9
+      pivot: {x: 0.754098, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e052c1f42d737e30800000000000000
+      internalID: 169756752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_3
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 93
+        width: 112
+        height: 53
+      alignment: 9
+      pivot: {x: 0.732143, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d583595df9c064d0800000000000000
+      internalID: 141529846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_4
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 93
+        width: 125
+        height: 53
+      alignment: 9
+      pivot: {x: 0.760000, y: 0.509434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f242b040373e7ebc0800000000000000
+      internalID: 64614133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_One_0
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 56
+        width: 53
+        height: 34
+      alignment: 9
+      pivot: {x: 0.641509, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809670bf70881ef30800000000000000
+      internalID: 67284836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_One_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 53
+        width: 56
+        height: 37
+      alignment: 9
+      pivot: {x: 0.589286, y: 0.540541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd42f45542a87a8f0800000000000000
+      internalID: 86100727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_One_2
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 5
+        width: 55
+        height: 32
+      alignment: 9
+      pivot: {x: 0.563636, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41104aeabdec4f030800000000000000
+      internalID: 212927472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_One_3
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 56
+        width: 53
+        height: 34
+      alignment: 9
+      pivot: {x: 0.528302, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1ff203ab9862e200800000000000000
+      internalID: 159099451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_One_4
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 27
+        width: 37
+        height: 10
+      alignment: 9
+      pivot: {x: 0.864865, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c42a8c0f1d5db3f40800000000000000
+      internalID: 68378762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_0
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 54
+        width: 69
+        height: 36
+      alignment: 9
+      pivot: {x: 0.710145, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62eb2cbbad2e0de00800000000000000
+      internalID: 15310122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 53
+        width: 76
+        height: 37
+      alignment: 9
+      pivot: {x: 0.644737, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c078db8e93991ed0800000000000000
+      internalID: 190504765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 51
+        width: 80
+        height: 39
+      alignment: 9
+      pivot: {x: 0.612500, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c0a3e35ad58f0090800000000000000
+      internalID: 132722493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 75
+        height: 34
+      alignment: 9
+      pivot: {x: 0.586667, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c05cd36dbbda47e90800000000000000
+      internalID: 32224753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_4
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 3
+        width: 70
+        height: 34
+      alignment: 9
+      pivot: {x: 0.542857, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd9cfc11fda3bc9d0800000000000000
+      internalID: 248534218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Poison_Two_5
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 12
+        width: 27
+        height: 25
+      alignment: 9
+      pivot: {x: 1.259259, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e465c011f21fac0800000000000000
+      internalID: 225559097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Epic_Poison_0: 26704046
+      GauntletBeamHead_Epic_Poison_1: 67337701
+      GauntletBeamHead_Epic_Poison_2: 169756752
+      GauntletBeamHead_Epic_Poison_3: 141529846
+      GauntletBeamHead_Epic_Poison_4: 64614133
+      GauntletBeamHead_Epic_Poison_One_0: 67284836
+      GauntletBeamHead_Epic_Poison_One_1: 86100727
+      GauntletBeamHead_Epic_Poison_One_2: 212927472
+      GauntletBeamHead_Epic_Poison_One_3: 159099451
+      GauntletBeamHead_Epic_Poison_One_4: 68378762
+      GauntletBeamHead_Epic_Poison_Two_0: 15310122
+      GauntletBeamHead_Epic_Poison_Two_1: 190504765
+      GauntletBeamHead_Epic_Poison_Two_2: 132722493
+      GauntletBeamHead_Epic_Poison_Two_3: 32224753
+      GauntletBeamHead_Epic_Poison_Two_4: 248534218
+      GauntletBeamHead_Epic_Poison_Two_5: 225559097
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

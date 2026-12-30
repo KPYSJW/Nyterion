@@ -1,0 +1,1654 @@
+fileFormatVersion: 2
+guid: 1cd08e3344696701e3796c418427ee9e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaHit_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 902bac6873b392410800000000000000
+      internalID: 149045439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c2fbf74be2444650800000000000000
+      internalID: 232343647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 8
+        width: 70
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec23454170b11a70800000000000000
+      internalID: 18183083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 14
+        width: 73
+        height: 5
+      alignment: 9
+      pivot: {x: 0.493151, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26dcf11ccc412d120800000000000000
+      internalID: 197215908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 34
+        width: 76
+        height: 7
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8d28cff6856b7330800000000000000
+      internalID: 57612092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 86
+        height: 7
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf59d707e9cc267c0800000000000000
+      internalID: 148691393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 11
+        width: 37
+        height: 1
+      alignment: 9
+      pivot: {x: 0.486486, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 914b59d22d9795e10800000000000000
+      internalID: 34568680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_0
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b939293964ca44610800000000000000
+      internalID: 164819449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 87
+        width: 65
+        height: 21
+      alignment: 9
+      pivot: {x: 0.492308, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92ad504ad100acf0800000000000000
+      internalID: 40316065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 87
+        width: 62
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6774f3bb281905720800000000000000
+      internalID: 141793534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 87
+        width: 67
+        height: 21
+      alignment: 9
+      pivot: {x: 0.477612, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10921b2f4fbf02da0800000000000000
+      internalID: 212204447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 76
+        height: 21
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf0f5facdc3eb5f00800000000000000
+      internalID: 171904906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_5
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 65
+        width: 86
+        height: 18
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3cd33e723f1aa70800000000000000
+      internalID: 152812306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Return_6
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 49
+        width: 33
+        height: 11
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879ba0855a05e4c60800000000000000
+      internalID: 5121675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_0
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 112
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b12b0782b77b1e70800000000000000
+      internalID: 3670212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df0b995bd4c06f60800000000000000
+      internalID: 138860897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_2
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 85
+        width: 54
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3faea04272e2e000800000000000000
+      internalID: 10204703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62b5c27f1b93ef10800000000000000
+      internalID: 228288626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 85
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.491228, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 330d14f50681ad7a0800000000000000
+      internalID: 18907561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_5
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 64
+        width: 45
+        height: 19
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c8f37248f4b3010800000000000000
+      internalID: 187163597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross1_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.482759, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e79cab0cfe5e9aa0800000000000000
+      internalID: 248463955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d872fcfffaf14dc0800000000000000
+      internalID: 112323453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 137
+        width: 61
+        height: 25
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0b550eb8c5ef92e0800000000000000
+      internalID: 77044420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 111
+        width: 60
+        height: 24
+      alignment: 9
+      pivot: {x: 0.483333, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc0a41b145f3e58a0800000000000000
+      internalID: 174168584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 137
+        width: 66
+        height: 25
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5c57f3856b3f730800000000000000
+      internalID: 162289930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_4
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 137
+        width: 76
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ee80a94ecf4e2840800000000000000
+      internalID: 52435175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_5
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 63
+        width: 86
+        height: 20
+      alignment: 9
+      pivot: {x: 0.476744, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a5410b50cd360c60800000000000000
+      internalID: 147614195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Cross2_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 47
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0ad08b68f76ec470800000000000000
+      internalID: 224882358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf5e9b5709b7b5b0800000000000000
+      internalID: 191049350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78bab877310a28940800000000000000
+      internalID: 192618860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 8
+        width: 88
+        height: 4
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1c67cf87e9aee80800000000000000
+      internalID: 46612843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 14
+        width: 93
+        height: 5
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d3561e13236e53e0800000000000000
+      internalID: 250382556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_4
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 21
+        width: 93
+        height: 7
+      alignment: 9
+      pivot: {x: 0.494624, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed555c08a4294e20800000000000000
+      internalID: 180428149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 21
+        width: 98
+        height: 7
+      alignment: 9
+      pivot: {x: 0.479592, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923b74eca0ac64230800000000000000
+      internalID: 218626812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Great_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 47
+        height: 1
+      alignment: 9
+      pivot: {x: 0.489362, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edb955e395f7b8ca0800000000000000
+      internalID: 146718996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_0
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 22
+        width: 61
+        height: 6
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee15afa96226685b0800000000000000
+      internalID: 133724512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_1
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 14
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89a9fd6f2d5b90e40800000000000000
+      internalID: 69474729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 58
+        height: 5
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1577e76ea481293c0800000000000000
+      internalID: 75011508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eacbced1853ee3db0800000000000000
+      internalID: 89100057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_4
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 7
+        width: 61
+        height: 5
+      alignment: 9
+      pivot: {x: 0.491803, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00c465c1622173510800000000000000
+      internalID: 32931818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_5
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 7
+        width: 49
+        height: 5
+      alignment: 9
+      pivot: {x: 0.489796, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33337937e86032ba0800000000000000
+      internalID: 7809838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry1_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 9
+        width: 31
+        height: 3
+      alignment: 9
+      pivot: {x: 0.483871, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a0bf04140ca9f10800000000000000
+      internalID: 13305443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_0
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 951728814efc09130800000000000000
+      internalID: 255136644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2746abbd8fba877f0800000000000000
+      internalID: 31376756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.480769, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 021573cde6ad7e270800000000000000
+      internalID: 195819124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 376c41c33557bcf40800000000000000
+      internalID: 87345685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_4
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 137
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bb8cbbeefcb5d480800000000000000
+      internalID: 231394367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.476190}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52288701136d2e2b0800000000000000
+      internalID: 216822396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry2_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 942e663f0eefdc400800000000000000
+      internalID: 127458977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db430d4e3bd831dd0800000000000000
+      internalID: 75445844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_1
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c881f9b810b6a5180800000000000000
+      internalID: 222484237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_2
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 111
+        width: 52
+        height: 24
+      alignment: 9
+      pivot: {x: 0.519231, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e9b6a92b91b97460800000000000000
+      internalID: 76960588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc55f90e91bc29f40800000000000000
+      internalID: 222001340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_4
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 110
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.508772, y: 0.560000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4cb87f49d395430800000000000000
+      internalID: 163228761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 62
+        width: 45
+        height: 21
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9fca7cbe76f68130800000000000000
+      internalID: 159491669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry3_6
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 47
+        width: 29
+        height: 13
+      alignment: 9
+      pivot: {x: 0.517241, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37f2e1e600d8c7f70800000000000000
+      internalID: 250314992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e1038906279dfa80800000000000000
+      internalID: 266177711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a50a6054e5cf1760800000000000000
+      internalID: 134859391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 30
+        width: 62
+        height: 11
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 097594c7e193b3ca0800000000000000
+      internalID: 97701228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_3
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc0160882af11c00800000000000000
+      internalID: 32279199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_4
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 30
+        width: 63
+        height: 11
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d5cd47d3902e0f0800000000000000
+      internalID: 256406091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_5
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 31
+        width: 52
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.800000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee4a811c0fac51a20800000000000000
+      internalID: 7668276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry4_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 21
+        width: 33
+        height: 7
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1f7a12a73b14550800000000000000
+      internalID: 62705430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_0
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 66
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76e1b4d08340620e0800000000000000
+      internalID: 42982206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b97ca189c4955fa10800000000000000
+      internalID: 12096821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 45
+        width: 60
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa23a48a040ab7e0800000000000000
+      internalID: 14980647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96fed4960940cc560800000000000000
+      internalID: 40987633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 43
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: 0.492063, y: 0.411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11d54042d21945c0800000000000000
+      internalID: 156738844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_5
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 47
+        width: 50
+        height: 13
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56705830ef16789f0800000000000000
+      internalID: 231373109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaHit_Flurry5_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 32
+        width: 33
+        height: 9
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6cf69510dd73e6b0800000000000000
+      internalID: 80791874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaHit_Draw_0: 149045439
+      KatanaHit_Draw_1: 232343647
+      KatanaHit_Draw_2: 18183083
+      KatanaHit_Draw_3: 197215908
+      KatanaHit_Draw_4: 57612092
+      KatanaHit_Draw_5: 148691393
+      KatanaHit_Draw_6: 34568680
+      KatanaHit_Return_0: 164819449
+      KatanaHit_Return_1: 40316065
+      KatanaHit_Return_2: 141793534
+      KatanaHit_Return_3: 212204447
+      KatanaHit_Return_4: 171904906
+      KatanaHit_Return_5: 152812306
+      KatanaHit_Return_6: 5121675
+      KatanaHit_Cross1_0: 3670212
+      KatanaHit_Cross1_1: 138860897
+      KatanaHit_Cross1_2: 10204703
+      KatanaHit_Cross1_3: 228288626
+      KatanaHit_Cross1_4: 18907561
+      KatanaHit_Cross1_5: 187163597
+      KatanaHit_Cross1_6: 248463955
+      KatanaHit_Cross2_0: 112323453
+      KatanaHit_Cross2_1: 77044420
+      KatanaHit_Cross2_2: 174168584
+      KatanaHit_Cross2_3: 162289930
+      KatanaHit_Cross2_4: 52435175
+      KatanaHit_Cross2_5: 147614195
+      KatanaHit_Cross2_6: 224882358
+      KatanaHit_Great_0: 191049350
+      KatanaHit_Great_1: 192618860
+      KatanaHit_Great_2: 46612843
+      KatanaHit_Great_3: 250382556
+      KatanaHit_Great_4: 180428149
+      KatanaHit_Great_5: 218626812
+      KatanaHit_Great_6: 146718996
+      KatanaHit_Flurry1_0: 133724512
+      KatanaHit_Flurry1_1: 69474729
+      KatanaHit_Flurry1_2: 75011508
+      KatanaHit_Flurry1_3: 89100057
+      KatanaHit_Flurry1_4: 32931818
+      KatanaHit_Flurry1_5: 7809838
+      KatanaHit_Flurry1_6: 13305443
+      KatanaHit_Flurry2_0: 255136644
+      KatanaHit_Flurry2_1: 31376756
+      KatanaHit_Flurry2_2: 195819124
+      KatanaHit_Flurry2_3: 87345685
+      KatanaHit_Flurry2_4: 231394367
+      KatanaHit_Flurry2_5: 216822396
+      KatanaHit_Flurry2_6: 127458977
+      KatanaHit_Flurry3_0: 75445844
+      KatanaHit_Flurry3_1: 222484237
+      KatanaHit_Flurry3_2: 76960588
+      KatanaHit_Flurry3_3: 222001340
+      KatanaHit_Flurry3_4: 163228761
+      KatanaHit_Flurry3_5: 159491669
+      KatanaHit_Flurry3_6: 250314992
+      KatanaHit_Flurry4_0: 266177711
+      KatanaHit_Flurry4_1: 134859391
+      KatanaHit_Flurry4_2: 97701228
+      KatanaHit_Flurry4_3: 32279199
+      KatanaHit_Flurry4_4: 256406091
+      KatanaHit_Flurry4_5: 7668276
+      KatanaHit_Flurry4_6: 62705430
+      KatanaHit_Flurry5_0: 42982206
+      KatanaHit_Flurry5_1: 12096821
+      KatanaHit_Flurry5_2: 14980647
+      KatanaHit_Flurry5_3: 40987633
+      KatanaHit_Flurry5_4: 156738844
+      KatanaHit_Flurry5_5: 231373109
+      KatanaHit_Flurry5_6: 80791874
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

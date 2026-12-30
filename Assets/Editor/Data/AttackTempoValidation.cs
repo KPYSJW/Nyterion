@@ -30,7 +30,7 @@ namespace Nytherion.Editor
         private const float TargetHitsTolerance = 0.01f;
         private const float ExpectedDpsTolerance = 0.2f;
         private const float MeleePaceFloor = 0.5f;
-        private const int ExpectedMeleeComboCount = 7;
+        private const int ExpectedMeleeComboCount = 10;
 
         private static readonly Rarity[] AllRarities =
         {
@@ -56,7 +56,10 @@ namespace Nytherion.Editor
             new CustomMeleeExpectation { assetName = "Hammer",      targetHitsPerSec = new[] { 1.00f, 1.075f, 1.15f, 1.225f, 1.30f }, commonDps = 27.6f, legendaryDps = 89.7f },
             new CustomMeleeExpectation { assetName = "Hatchet",     targetHitsPerSec = new[] { 1.70f, 1.875f, 2.05f, 2.225f, 2.40f }, commonDps = 27.2f, legendaryDps = 96.0f },
             new CustomMeleeExpectation { assetName = "Spear",       targetHitsPerSec = new[] { 1.60f, 1.70f,  1.80f, 1.90f,  2.00f }, commonDps = 25.7f, legendaryDps = 80.4f },
-            new CustomMeleeExpectation { assetName = "Whip",        targetHitsPerSec = new[] { 3.49f, 3.70f,  3.91f, 4.12f,  4.33f }, commonDps = 25.1f, legendaryDps = 77.9f }
+            new CustomMeleeExpectation { assetName = "Whip",        targetHitsPerSec = new[] { 3.49f, 3.70f,  3.91f, 4.12f,  4.33f }, commonDps = 25.1f, legendaryDps = 77.9f },
+            new CustomMeleeExpectation { assetName = "Katana",      targetHitsPerSec = new[] { 1.83f, 1.94f,  2.05f, 2.17f,  2.29f }, commonDps = 26.4f, legendaryDps = 82.4f },
+            new CustomMeleeExpectation { assetName = "Gauntlet",    targetHitsPerSec = new[] { 5.29f, 5.61f,  5.93f, 6.25f,  6.57f }, commonDps = 25.1f, legendaryDps = 78.1f },
+            new CustomMeleeExpectation { assetName = "TigerPaw",    targetHitsPerSec = new[] { 5.29f, 5.61f,  5.93f, 6.25f,  6.57f }, commonDps = 25.1f, legendaryDps = 78.1f }
         };
 
         private struct WeaponSnapshot
@@ -398,7 +401,8 @@ namespace Nytherion.Editor
                         TempoMetrics metrics = EvaluateWeaponMetrics(asset, asset.weaponPrefab, clone.damage, clone.cooldown, out _);
                         checkedCount++;
 
-                        float targetHits = spec.targetHitsPerSec[i];
+                        // 최소 등급보다 낮은 등급은 최소 등급으로 올라가므로 그 등급의 목표와 비교합니다.
+                        float targetHits = spec.targetHitsPerSec[Mathf.Max(i, (int)asset.minimumRarity)];
                         if (Mathf.Abs(metrics.hitsPerSec - targetHits) > TargetHitsTolerance)
                         {
                             failures.Add($"[근접 5종 목표] {spec.assetName}({r}): hits/s={metrics.hitsPerSec:F3}, expected={targetHits:F3} (±{TargetHitsTolerance:F2})");
@@ -654,7 +658,7 @@ namespace Nytherion.Editor
 
             if (failures.Count == failBefore)
             {
-                passes.Add("근접 기대값 확인: 쌍검(23.5/73.3), 봉(21.4/78.5), 망치(27.6/89.7), 손도끼(27.2/96.0), 창(25.7/80.4), 채찍(25.1/77.9) 및 대검(0.62/s·31.2, 0.74/s·91.5~91.6) 일치");
+                passes.Add("근접 기대값 확인: 쌍검(23.5/73.3), 봉(21.4/78.5), 망치(27.6/89.7), 손도끼(27.2/96.0), 창(25.7/80.4), 채찍(25.1/77.9), 카타나(26.4/82.4), 건틀릿(25.1/78.1) 및 대검(0.62/s·31.2, 0.74/s·91.5~91.6) 일치");
             }
         }
 

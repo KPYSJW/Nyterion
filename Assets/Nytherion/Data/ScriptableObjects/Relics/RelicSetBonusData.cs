@@ -18,12 +18,21 @@ namespace Nytherion.Data.ScriptableObjects.Relics
     {
         private const string ActiveTierColorHex = "#FFFFFF";
         private const string InactiveTierColorHex = "#808080";
+        private const string WindowDescriptionColorHex = "#CFC4B0";
+        private const string WindowActiveTierColorHex = "#FFFFFF";
+        private const string WindowInactiveTierColorHex = "#77716A";
 
         [Header("UI 표시")]
         public string setName_KR;
         public string setName_EN;
         [Tooltip("세트 효과 현황에 표시할 아이콘")]
         public Sprite statusIcon;
+        [Tooltip("유물창 세트 목록과 툴팁에 표시할 문양")]
+        public Sprite windowEmblem;
+        [Tooltip("유물창 필터 목록에 표시할 받침")]
+        public Sprite filterBase;
+
+        public Sprite WindowEmblem => windowEmblem != null ? windowEmblem : statusIcon;
 
         [Header("툴팁 배지")]
         [Tooltip("유물 툴팁의 세트 배지 배경색")]
@@ -79,6 +88,23 @@ namespace Nytherion.Data.ScriptableObjects.Relics
             }
 
             return minimum;
+        }
+
+        public int GetMaximumActivationCount()
+        {
+            if (bonusModules == null) return 0;
+
+            int maximum = 0;
+            foreach (RelicEffectModule module in bonusModules)
+            {
+                if (module?.condition is ChainSynergyCondition condition &&
+                    string.Equals(condition.targetSeriesId, synergySeriesId, StringComparison.Ordinal))
+                {
+                    maximum = Mathf.Max(maximum, condition.requiredChainLength);
+                }
+            }
+
+            return maximum;
         }
 
         public bool IsAnyTierActive(RelicManager relicManager)
@@ -148,6 +174,66 @@ namespace Nytherion.Data.ScriptableObjects.Relics
                         .Append(") ")
                         .Append(effectDescription)
                         .AppendLine("</color>");
+                }
+            }
+
+            return builder.ToString().TrimEnd();
+        }
+
+        /// <summary>유물창 전용 세트 툴팁 본문(설명 + 단계 목록, 줄바꿈 들여쓰기 포함)을 생성한다.</summary>
+        public string BuildWindowTooltipText(RelicManager relicManager)
+        {
+            StringBuilder builder = new StringBuilder();
+            if (!string.IsNullOrEmpty(Description))
+            {
+                builder.Append("<color=").Append(WindowDescriptionColorHex).Append('>')
+                    .Append(Description.Trim())
+                    .Append("</color>");
+            }
+
+            if (bonusModules != null)
+            {
+                List<RelicEffectModule> orderedModules = bonusModules
+                    .Where(module => module?.condition is ChainSynergyCondition)
+                    .OrderBy(module => ((ChainSynergyCondition)module.condition).requiredChainLength)
+                    .ToList();
+
+                var activeTiers = orderedModules
+                    .Select(module => (ChainSynergyCondition)module.condition)
+                    .Where(condition => relicManager != null &&
+                        relicManager.GetEquippedSeriesRelicCount(condition.targetSeriesId) >= condition.requiredChainLength)
+                    .GroupBy(condition => condition.targetSeriesId ?? string.Empty)
+                    .ToDictionary(group => group.Key, group => group.Max(condition => condition.requiredChainLength));
+
+                foreach (RelicEffectModule module in orderedModules)
+                {
+                    if (builder.Length > 0)
+                    {
+                        builder.Append('\n');
+                    }
+
+                    ChainSynergyCondition condition = (ChainSynergyCondition)module.condition;
+                    string effectDescription = !string.IsNullOrEmpty(module.Description)
+                        ? module.Description.Trim()
+                        : LocalizationText.Get(
+                            LocalizationTables.UI,
+                            "ui.relic.effect_description_missing",
+                            "효과 설명이 설정되지 않았습니다.",
+                            "No effect description has been configured.");
+                    string tierColor = activeTiers.TryGetValue(
+                        condition.targetSeriesId ?? string.Empty, out int activeRequirement) &&
+                        condition.requiredChainLength == activeRequirement
+                        ? WindowActiveTierColorHex
+                        : WindowInactiveTierColorHex;
+
+                    // 첫 줄은 x=0에서 시작하고, 줄바꿈된 다음 줄은 9도트(54px) 들여쓴다.
+                    builder.Append("<margin-left=54><line-indent=-54><color=")
+                        .Append(tierColor)
+                        .Append(">(")
+                        .Append(condition.requiredChainLength)
+                        .Append(") ")
+                        .Append(effectDescription)
+                        .Append("</color></line-indent></margin>");
                 }
             }
 

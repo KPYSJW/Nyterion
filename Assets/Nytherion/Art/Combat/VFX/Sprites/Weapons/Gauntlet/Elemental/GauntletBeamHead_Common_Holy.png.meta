@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 9462ec36cbf594e404472164642d281f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_0
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 13
+        width: 40
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc3dd8c32d59712c0800000000000000
+      internalID: 119984538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_1
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 51
+        width: 96
+        height: 31
+      alignment: 9
+      pivot: {x: 0.791667, y: 0.451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fcf11ebdfce91a40800000000000000
+      internalID: 253890004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 12
+        width: 104
+        height: 29
+      alignment: 9
+      pivot: {x: 0.807692, y: 0.482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9880bac7112455900800000000000000
+      internalID: 189652966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 49
+        width: 94
+        height: 33
+      alignment: 9
+      pivot: {x: 0.787234, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20898203b67364740800000000000000
+      internalID: 256185235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 43
+        width: 113
+        height: 39
+      alignment: 9
+      pivot: {x: 0.823009, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7814860ffa7bd6e20800000000000000
+      internalID: 55334568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_One_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 16
+        width: 47
+        height: 25
+      alignment: 9
+      pivot: {x: 0.680851, y: 0.680000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab941c98f27909c0800000000000000
+      internalID: 49091506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_One_1
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 19
+        width: 51
+        height: 22
+      alignment: 9
+      pivot: {x: 0.647059, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1591be0c3228a0f10800000000000000
+      internalID: 191078840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_One_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 16
+        width: 55
+        height: 25
+      alignment: 9
+      pivot: {x: 0.636364, y: 0.680000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e011b73adb601b410800000000000000
+      internalID: 240074803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_One_3
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 18
+        width: 40
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f73ec0e2c44248dc0800000000000000
+      internalID: 85897446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_One_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 25
+        height: 6
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b8a72b2f17d37a50800000000000000
+      internalID: 151425464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_0
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 50
+        width: 56
+        height: 32
+      alignment: 9
+      pivot: {x: 0.732143, y: 0.593750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d275c7dcbad64e0b0800000000000000
+      internalID: 70389710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_1
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 49
+        width: 64
+        height: 33
+      alignment: 9
+      pivot: {x: 0.656250, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b1d11c76c9b474d0800000000000000
+      internalID: 25290188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_2
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 49
+        width: 68
+        height: 33
+      alignment: 9
+      pivot: {x: 0.617647, y: 0.575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b550ddfe37cd2e690800000000000000
+      internalID: 264606903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 15
+        width: 66
+        height: 26
+      alignment: 9
+      pivot: {x: 0.606061, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2131b9b70db5a380800000000000000
+      internalID: 266223550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_4
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 24
+        width: 60
+        height: 17
+      alignment: 9
+      pivot: {x: 0.550000, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d3189d99c023fc0800000000000000
+      internalID: 263448187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Holy_Two_5
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 24
+        width: 17
+        height: 17
+      alignment: 9
+      pivot: {x: 1.294118, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 367c3cd15e686c330800000000000000
+      internalID: 13859900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Common_Holy_0: 119984538
+      GauntletBeamHead_Common_Holy_1: 253890004
+      GauntletBeamHead_Common_Holy_2: 189652966
+      GauntletBeamHead_Common_Holy_3: 256185235
+      GauntletBeamHead_Common_Holy_4: 55334568
+      GauntletBeamHead_Common_Holy_One_0: 49091506
+      GauntletBeamHead_Common_Holy_One_1: 191078840
+      GauntletBeamHead_Common_Holy_One_2: 240074803
+      GauntletBeamHead_Common_Holy_One_3: 85897446
+      GauntletBeamHead_Common_Holy_One_4: 151425464
+      GauntletBeamHead_Common_Holy_Two_0: 70389710
+      GauntletBeamHead_Common_Holy_Two_1: 25290188
+      GauntletBeamHead_Common_Holy_Two_2: 264606903
+      GauntletBeamHead_Common_Holy_Two_3: 266223550
+      GauntletBeamHead_Common_Holy_Two_4: 263448187
+      GauntletBeamHead_Common_Holy_Two_5: 13859900
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

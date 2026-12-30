@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: f1421ebb07a28bdbd7fe487ff71ed52d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 36
+        width: 69
+        height: 46
+      alignment: 9
+      pivot: {x: 0.565217, y: 0.456522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e20cff0c00781a120800000000000000
+      internalID: 105621249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 84
+        width: 132
+        height: 50
+      alignment: 9
+      pivot: {x: 0.772727, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d154ccbd51f7770800000000000000
+      internalID: 158976383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 86
+        width: 126
+        height: 48
+      alignment: 9
+      pivot: {x: 0.761905, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dfbbb5f2236af150800000000000000
+      internalID: 161724626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 86
+        width: 114
+        height: 48
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45825c662327d0960800000000000000
+      internalID: 123459507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_4
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 86
+        width: 130
+        height: 48
+      alignment: 9
+      pivot: {x: 0.769231, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eb862ebaf18e1850800000000000000
+      internalID: 140717921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_One_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 58
+        height: 30
+      alignment: 9
+      pivot: {x: 0.672414, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d24b41ee18f37a560800000000000000
+      internalID: 183580341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_One_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 50
+        width: 62
+        height: 32
+      alignment: 9
+      pivot: {x: 0.629032, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfd745ca26b4d9d60800000000000000
+      internalID: 31348111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_One_2
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 6
+        width: 62
+        height: 28
+      alignment: 9
+      pivot: {x: 0.612903, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611037dc011de1f90800000000000000
+      internalID: 177033575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_One_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 7
+        width: 63
+        height: 27
+      alignment: 9
+      pivot: {x: 0.603175, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0525acd95ad914400800000000000000
+      internalID: 218808591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_One_4
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 26
+        width: 42
+        height: 8
+      alignment: 9
+      pivot: {x: 0.880952, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808f87b311dd46f00800000000000000
+      internalID: 42755281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_0
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 49
+        width: 74
+        height: 33
+      alignment: 9
+      pivot: {x: 0.729730, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90127368b199cb330800000000000000
+      internalID: 133518661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_1
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 49
+        width: 81
+        height: 33
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6028a4d69ce441d60800000000000000
+      internalID: 181892529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_2
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 48
+        width: 85
+        height: 34
+      alignment: 9
+      pivot: {x: 0.635294, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce91ece4854d2e40800000000000000
+      internalID: 209340607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_3
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 51
+        width: 81
+        height: 31
+      alignment: 9
+      pivot: {x: 0.617284, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54402ebd484292560800000000000000
+      internalID: 70297155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_4
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 8
+        width: 70
+        height: 26
+      alignment: 9
+      pivot: {x: 0.542857, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5430c33628ad10ff0800000000000000
+      internalID: 211983919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Demonic_Two_5
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 14
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 1.218750, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa8305e2d0f4bbcc0800000000000000
+      internalID: 251810065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Epic_Demonic_0: 105621249
+      GauntletBeamHead_Epic_Demonic_1: 158976383
+      GauntletBeamHead_Epic_Demonic_2: 161724626
+      GauntletBeamHead_Epic_Demonic_3: 123459507
+      GauntletBeamHead_Epic_Demonic_4: 140717921
+      GauntletBeamHead_Epic_Demonic_One_0: 183580341
+      GauntletBeamHead_Epic_Demonic_One_1: 31348111
+      GauntletBeamHead_Epic_Demonic_One_2: 177033575
+      GauntletBeamHead_Epic_Demonic_One_3: 218808591
+      GauntletBeamHead_Epic_Demonic_One_4: 42755281
+      GauntletBeamHead_Epic_Demonic_Two_0: 133518661
+      GauntletBeamHead_Epic_Demonic_Two_1: 181892529
+      GauntletBeamHead_Epic_Demonic_Two_2: 209340607
+      GauntletBeamHead_Epic_Demonic_Two_3: 70297155
+      GauntletBeamHead_Epic_Demonic_Two_4: 211983919
+      GauntletBeamHead_Epic_Demonic_Two_5: 251810065
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

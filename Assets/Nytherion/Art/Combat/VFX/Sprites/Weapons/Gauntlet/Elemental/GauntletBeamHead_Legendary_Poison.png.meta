@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: dc66206b6160a1880f827221c143ccae
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 41
+        width: 64
+        height: 54
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daf224e46e8f897f0800000000000000
+      internalID: 90446068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 99
+        width: 128
+        height: 55
+      alignment: 9
+      pivot: {x: 0.750000, y: 0.527273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23aaabcc1903b3e90800000000000000
+      internalID: 27668676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_2
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 99
+        width: 126
+        height: 55
+      alignment: 9
+      pivot: {x: 0.746032, y: 0.527273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f5d97e371511d490800000000000000
+      internalID: 89504726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 97
+        width: 116
+        height: 57
+      alignment: 9
+      pivot: {x: 0.724138, y: 0.508772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b12d390bda02a00800000000000000
+      internalID: 192883118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 98
+        width: 127
+        height: 56
+      alignment: 9
+      pivot: {x: 0.748031, y: 0.517857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e40ecdc6557660510800000000000000
+      internalID: 41827984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_One_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 52
+        height: 36
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44793dfbd247e4ce0800000000000000
+      internalID: 196809663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_One_1
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 56
+        width: 57
+        height: 39
+      alignment: 9
+      pivot: {x: 0.578947, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105694fbf12bf4e00800000000000000
+      internalID: 35594684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_One_2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 58
+        width: 59
+        height: 37
+      alignment: 9
+      pivot: {x: 0.576271, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b188aec0fd5ffb120800000000000000
+      internalID: 141344282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_One_3
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 5
+        width: 59
+        height: 34
+      alignment: 9
+      pivot: {x: 0.559322, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ade0973af390fbbe0800000000000000
+      internalID: 74139564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_One_4
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 29
+        width: 39
+        height: 10
+      alignment: 9
+      pivot: {x: 0.871795, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5a6c54d87b72820800000000000000
+      internalID: 237861247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_0
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 57
+        width: 70
+        height: 38
+      alignment: 9
+      pivot: {x: 0.700000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9e849cf57aa67f60800000000000000
+      internalID: 6035130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 54
+        width: 77
+        height: 41
+      alignment: 9
+      pivot: {x: 0.636364, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20cc66f80512f0d60800000000000000
+      internalID: 35013850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_2
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 54
+        width: 81
+        height: 41
+      alignment: 9
+      pivot: {x: 0.604938, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 184362c6530c36300800000000000000
+      internalID: 128339635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_3
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 57
+        width: 76
+        height: 38
+      alignment: 9
+      pivot: {x: 0.578947, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8233d34e4ce05b3b0800000000000000
+      internalID: 171855150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_4
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 5
+        width: 73
+        height: 34
+      alignment: 9
+      pivot: {x: 0.547945, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be5b954bf59707260800000000000000
+      internalID: 252272059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Legendary_Poison_Two_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 14
+        width: 27
+        height: 25
+      alignment: 9
+      pivot: {x: 1.296296, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7ddecaf1918a5c0800000000000000
+      internalID: 161557561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Legendary_Poison_0: 90446068
+      GauntletBeamHead_Legendary_Poison_1: 27668676
+      GauntletBeamHead_Legendary_Poison_2: 89504726
+      GauntletBeamHead_Legendary_Poison_3: 192883118
+      GauntletBeamHead_Legendary_Poison_4: 41827984
+      GauntletBeamHead_Legendary_Poison_One_0: 196809663
+      GauntletBeamHead_Legendary_Poison_One_1: 35594684
+      GauntletBeamHead_Legendary_Poison_One_2: 141344282
+      GauntletBeamHead_Legendary_Poison_One_3: 74139564
+      GauntletBeamHead_Legendary_Poison_One_4: 237861247
+      GauntletBeamHead_Legendary_Poison_Two_0: 6035130
+      GauntletBeamHead_Legendary_Poison_Two_1: 35013850
+      GauntletBeamHead_Legendary_Poison_Two_2: 128339635
+      GauntletBeamHead_Legendary_Poison_Two_3: 171855150
+      GauntletBeamHead_Legendary_Poison_Two_4: 252272059
+      GauntletBeamHead_Legendary_Poison_Two_5: 161557561
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

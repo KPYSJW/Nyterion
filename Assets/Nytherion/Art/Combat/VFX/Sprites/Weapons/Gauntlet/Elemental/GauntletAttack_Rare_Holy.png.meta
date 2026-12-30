@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: b66a3a0b7ca8ea5dc00b6b25dff52e54
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 10
+        width: 23
+        height: 14
+      alignment: 9
+      pivot: {x: 0.782609, y: 0.785714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e82f81ba18d68fb0800000000000000
+      internalID: 114588892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 17
+        width: 35
+        height: 7
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7358f9a82cda9eb00800000000000000
+      internalID: 243051352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 17
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82b92d2121ea187f0800000000000000
+      internalID: 124898172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 15
+        width: 6
+        height: 9
+      alignment: 9
+      pivot: {x: -1.666667, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044cce9885fc3c4e0800000000000000
+      internalID: 47924291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 57
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e212e770dfdb146b0800000000000000
+      internalID: 148509958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 41
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e489b183abc892a0800000000000000
+      internalID: 262357263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 45
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a149237e9a3222f80800000000000000
+      internalID: 54481328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 46
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3932a0c92c79fa990800000000000000
+      internalID: 192007668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 55
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c6ce7dcde71c6430800000000000000
+      internalID: 226423012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e4f737a1f3e2ac60800000000000000
+      internalID: 196346111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 10
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 282db63df71322710800000000000000
+      internalID: 10772778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 13
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03b61bfc92d4d7c40800000000000000
+      internalID: 248754664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 8
+        width: 15
+        height: 16
+      alignment: 9
+      pivot: {x: 2.333333, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b782074b1580fc30800000000000000
+      internalID: 101648603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 17
+        width: 24
+        height: 7
+      alignment: 9
+      pivot: {x: 1.125000, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9420dd42342936a70800000000000000
+      internalID: 2406799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 6
+        width: 58
+        height: 18
+      alignment: 9
+      pivot: {x: 0.586207, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1621c0e1f564310800000000000000
+      internalID: 70487941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 6
+        width: 53
+        height: 18
+      alignment: 9
+      pivot: {x: 0.528302, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75cccb5c29cb88840800000000000000
+      internalID: 242640608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 14
+        width: 34
+        height: 10
+      alignment: 9
+      pivot: {x: 0.264706, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69e5957714027a6c0800000000000000
+      internalID: 36911724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 13
+        width: 10
+        height: 11
+      alignment: 9
+      pivot: {x: -1.500000, y: 0.272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af2457a3be4a80140800000000000000
+      internalID: 188287978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 17
+        width: 12
+        height: 7
+      alignment: 9
+      pivot: {x: -1.083333, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0cceabd048f3dad0800000000000000
+      internalID: 208352251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 10
+        width: 5
+        height: 14
+      alignment: 9
+      pivot: {x: 0.600000, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bbc850735cff8ea0800000000000000
+      internalID: 226869446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 7
+        width: 22
+        height: 17
+      alignment: 9
+      pivot: {x: 0.590909, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf2ca013485bfffd0800000000000000
+      internalID: 222275603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 52
+        width: 11
+        height: 26
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9013a46d9ac89990800000000000000
+      internalID: 71324224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 49
+        width: 19
+        height: 29
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1092005281b1180800000000000000
+      internalID: 85697178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 43
+        width: 16
+        height: 35
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.457143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc84e1be1d605de0800000000000000
+      internalID: 267369108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 37
+        width: 18
+        height: 41
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.512195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e357012a2131f32c0800000000000000
+      internalID: 128599445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 37
+        width: 19
+        height: 41
+      alignment: 9
+      pivot: {x: 0.526316, y: 0.487805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cb63493762812e30800000000000000
+      internalID: 67065313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 41
+        width: 16
+        height: 37
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b887a5384b2d0a700800000000000000
+      internalID: 115649417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 41
+        width: 16
+        height: 37
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e0646488c68e4f0800000000000000
+      internalID: 41415520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 41
+        width: 16
+        height: 37
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0cdfbb1ac9727e0800000000000000
+      internalID: 202730966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 13
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66855381fe426b10800000000000000
+      internalID: 64887262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 7
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 573070f788df80f10800000000000000
+      internalID: 184174284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 57
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20704a5fd257bbdb0800000000000000
+      internalID: 237107885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 55
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fa8c078a9a41be50800000000000000
+      internalID: 63640894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 8
+        width: 6
+        height: 16
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.625000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f8bc329612a68fe0800000000000000
+      internalID: 211181142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 52
+        width: 13
+        height: 26
+      alignment: 9
+      pivot: {x: 0.615385, y: 0.423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13468a50c46e81680800000000000000
+      internalID: 109647752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 42
+        width: 21
+        height: 36
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 374f5d7f35fc07a00800000000000000
+      internalID: 65896956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 42
+        width: 23
+        height: 36
+      alignment: 9
+      pivot: {x: 0.521739, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4d920c7938b650b0800000000000000
+      internalID: 139282468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 26
+        width: 22
+        height: 52
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.442308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d39a5f48f9ef64220800000000000000
+      internalID: 136048511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 33
+        width: 27
+        height: 45
+      alignment: 9
+      pivot: {x: 0.592593, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d09f73afdadb07f0800000000000000
+      internalID: 232762248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 31
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.642857, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47ee49e6ae5ac3560800000000000000
+      internalID: 229691288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Rare_Holy_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 30
+        width: 22
+        height: 48
+      alignment: 9
+      pivot: {x: 0.863636, y: 0.479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f994fbeaec7163480800000000000000
+      internalID: 239050981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Rare_Holy_Jab_0: 114588892
+      GauntletAttack_Rare_Holy_Jab_1: 243051352
+      GauntletAttack_Rare_Holy_Jab_2: 124898172
+      GauntletAttack_Rare_Holy_Jab_3: 47924291
+      GauntletAttack_Rare_Holy_Charge_0: 148509958
+      GauntletAttack_Rare_Holy_Charge_1: 262357263
+      GauntletAttack_Rare_Holy_Charge_2: 54481328
+      GauntletAttack_Rare_Holy_Charge_3: 192007668
+      GauntletAttack_Rare_Holy_Charge_4: 226423012
+      GauntletAttack_Rare_Holy_Charge_5: 196346111
+      GauntletAttack_Rare_Holy_Charge_6: 10772778
+      GauntletAttack_Rare_Holy_Charge_7: 248754664
+      GauntletAttack_Rare_Holy_Drill_0: 101648603
+      GauntletAttack_Rare_Holy_Drill_1: 2406799
+      GauntletAttack_Rare_Holy_Drill_2: 70487941
+      GauntletAttack_Rare_Holy_Drill_3: 242640608
+      GauntletAttack_Rare_Holy_Drill_4: 36911724
+      GauntletAttack_Rare_Holy_Drill_5: 188287978
+      GauntletAttack_Rare_Holy_Drill_6: 208352251
+      GauntletAttack_Rare_Holy_HitJab_0: 226869446
+      GauntletAttack_Rare_Holy_HitJab_1: 222275603
+      GauntletAttack_Rare_Holy_HitJab_2: 71324224
+      GauntletAttack_Rare_Holy_HitJab_3: 85697178
+      GauntletAttack_Rare_Holy_HitJab_4: 267369108
+      GauntletAttack_Rare_Holy_HitJab_5: 128599445
+      GauntletAttack_Rare_Holy_HitJab_6: 67065313
+      GauntletAttack_Rare_Holy_HitJab_7: 115649417
+      GauntletAttack_Rare_Holy_HitJab_8: 41415520
+      GauntletAttack_Rare_Holy_HitJab_9: 202730966
+      GauntletAttack_Rare_Holy_HitSmall_0: 64887262
+      GauntletAttack_Rare_Holy_HitSmall_1: 184174284
+      GauntletAttack_Rare_Holy_HitSmall_2: 237107885
+      GauntletAttack_Rare_Holy_HitSmall_3: 63640894
+      GauntletAttack_Rare_Holy_HitBig_0: 211181142
+      GauntletAttack_Rare_Holy_HitBig_1: 109647752
+      GauntletAttack_Rare_Holy_HitBig_2: 65896956
+      GauntletAttack_Rare_Holy_HitBig_3: 139282468
+      GauntletAttack_Rare_Holy_HitBig_4: 136048511
+      GauntletAttack_Rare_Holy_HitBig_5: 232762248
+      GauntletAttack_Rare_Holy_HitBig_6: 229691288
+      GauntletAttack_Rare_Holy_HitBig_7: 239050981
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

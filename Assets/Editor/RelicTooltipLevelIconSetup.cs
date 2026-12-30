@@ -46,6 +46,7 @@ internal static class RelicTooltipLevelIconSetup
             {
                 foreach (RelicTooltip tooltip in root.GetComponentsInChildren<RelicTooltip>(true))
                 {
+                    if (tooltip.IsFixedWindowPanel) continue;
                     SerializedObject serializedTooltip = new SerializedObject(tooltip);
                     SerializedProperty iconProperty = serializedTooltip.FindProperty("levelEmptyIcon");
                     if (iconProperty == null || iconProperty.objectReferenceValue != null) continue;

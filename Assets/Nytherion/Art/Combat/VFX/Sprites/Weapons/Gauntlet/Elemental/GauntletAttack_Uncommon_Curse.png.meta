@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 289a17542bea8788f547ee40914cea7d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 13
+        width: 24
+        height: 9
+      alignment: 9
+      pivot: {x: 0.791667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e800f9487f9339d30800000000000000
+      internalID: 114340611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 13
+        width: 37
+        height: 9
+      alignment: 9
+      pivot: {x: 0.594595, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23bf7122c3a9c0680800000000000000
+      internalID: 234391798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 15
+        width: 9
+        height: 7
+      alignment: 9
+      pivot: {x: -0.777778, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4748e0983677e23f0800000000000000
+      internalID: 95524472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 16
+        width: 11
+        height: 6
+      alignment: 9
+      pivot: {x: -0.454545, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e75a876878ecf80800000000000000
+      internalID: 185835113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 53
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca7c1f3f6012b2310800000000000000
+      internalID: 8180614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 37
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ab8610980364fc0800000000000000
+      internalID: 204317195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 41
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f82e48da3a453bb0800000000000000
+      internalID: 53133982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 42
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cd899af9543987b0800000000000000
+      internalID: 98221312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 51
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3853801e0890421d0800000000000000
+      internalID: 194337956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9965916e2fc5c2e70800000000000000
+      internalID: 187233666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 8
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e57cb81bdfe0de20800000000000000
+      internalID: 61495878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 11
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8d2a65203133740800000000000000
+      internalID: 254825672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 13
+        width: 9
+        height: 9
+      alignment: 9
+      pivot: {x: 3.555556, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e055c9fcd5b0c2320800000000000000
+      internalID: 116707011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 16
+        width: 26
+        height: 6
+      alignment: 9
+      pivot: {x: 1.115385, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 788c413beab60a850800000000000000
+      internalID: 245868167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 10
+        width: 54
+        height: 12
+      alignment: 9
+      pivot: {x: 0.574074, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d0646176e4ea7e0800000000000000
+      internalID: 101647647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 9
+        width: 55
+        height: 13
+      alignment: 9
+      pivot: {x: 0.545455, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3591fab33bf0d1f0800000000000000
+      internalID: 139147134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 15
+        width: 34
+        height: 7
+      alignment: 9
+      pivot: {x: 0.264706, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0203930f09a5ccc00800000000000000
+      internalID: 212258606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 17
+        width: 10
+        height: 5
+      alignment: 9
+      pivot: {x: -1.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1017597006d7b0dc0800000000000000
+      internalID: 72078209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 19
+        width: 9
+        height: 3
+      alignment: 9
+      pivot: {x: -1.777778, y: 0.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80969aeaa061047e0800000000000000
+      internalID: 28589253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 14
+        width: 4
+        height: 8
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9ee309d040bd170800000000000000
+      internalID: 67594117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 7
+        width: 7
+        height: 15
+      alignment: 9
+      pivot: {x: 0.428571, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7626ebd49b9256680800000000000000
+      internalID: 251090748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 52
+        width: 15
+        height: 22
+      alignment: 9
+      pivot: {x: 0.733333, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd7242ce76a4a7280800000000000000
+      internalID: 130481290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 46
+        width: 16
+        height: 28
+      alignment: 9
+      pivot: {x: 0.687500, y: 0.607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 502d7db904d84d0f0800000000000000
+      internalID: 234909017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 45
+        width: 17
+        height: 29
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 852c28c73f9a4a9e0800000000000000
+      internalID: 212504351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 38
+        width: 17
+        height: 36
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ddb777049e6a0d0800000000000000
+      internalID: 12931845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 41
+        width: 19
+        height: 33
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ddb07ae9549d2f0800000000000000
+      internalID: 90651774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 40
+        width: 19
+        height: 34
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 418ef7fd6df8bf8f0800000000000000
+      internalID: 92769270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 40
+        width: 19
+        height: 34
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32fd223f2bcd38560800000000000000
+      internalID: 162225122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 38
+        width: 19
+        height: 36
+      alignment: 9
+      pivot: {x: 0.736842, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6577bac80ab896440800000000000000
+      internalID: 113133942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 11
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff224ce708d95410800000000000000
+      internalID: 70602671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 5
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a5495edb0e02acd0800000000000000
+      internalID: 59234026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 53
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebdf1900f63a78680800000000000000
+      internalID: 210109344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 51
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f338e2cb04bf0c280800000000000000
+      internalID: 76392283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 12
+        width: 6
+        height: 10
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f870cb1543e2aa1c0800000000000000
+      internalID: 169777917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 53
+        width: 17
+        height: 21
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04baeb932c9b95220800000000000000
+      internalID: 190678241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 46
+        width: 12
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59305c1d74fd3b010800000000000000
+      internalID: 24255299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 38
+        width: 20
+        height: 36
+      alignment: 9
+      pivot: {x: 0.700000, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b65021fe6036e5b0800000000000000
+      internalID: 166110200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 29
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: 0.730769, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83b491e7b29d9ea90800000000000000
+      internalID: 27019173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 24
+        width: 22
+        height: 50
+      alignment: 9
+      pivot: {x: 0.681818, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae6cc9b25b890be0800000000000000
+      internalID: 223187046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 28
+        width: 29
+        height: 46
+      alignment: 9
+      pivot: {x: 0.758621, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f60c62844002a500800000000000000
+      internalID: 113306667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Uncommon_Curse_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 31
+        width: 14
+        height: 43
+      alignment: 9
+      pivot: {x: 0.785714, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba40c64daca5ec200800000000000000
+      internalID: 133428625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Uncommon_Curse_Jab_0: 114340611
+      GauntletAttack_Uncommon_Curse_Jab_1: 234391798
+      GauntletAttack_Uncommon_Curse_Jab_2: 95524472
+      GauntletAttack_Uncommon_Curse_Jab_3: 185835113
+      GauntletAttack_Uncommon_Curse_Charge_0: 8180614
+      GauntletAttack_Uncommon_Curse_Charge_1: 204317195
+      GauntletAttack_Uncommon_Curse_Charge_2: 53133982
+      GauntletAttack_Uncommon_Curse_Charge_3: 98221312
+      GauntletAttack_Uncommon_Curse_Charge_4: 194337956
+      GauntletAttack_Uncommon_Curse_Charge_5: 187233666
+      GauntletAttack_Uncommon_Curse_Charge_6: 61495878
+      GauntletAttack_Uncommon_Curse_Charge_7: 254825672
+      GauntletAttack_Uncommon_Curse_Drill_0: 116707011
+      GauntletAttack_Uncommon_Curse_Drill_1: 245868167
+      GauntletAttack_Uncommon_Curse_Drill_2: 101647647
+      GauntletAttack_Uncommon_Curse_Drill_3: 139147134
+      GauntletAttack_Uncommon_Curse_Drill_4: 212258606
+      GauntletAttack_Uncommon_Curse_Drill_5: 72078209
+      GauntletAttack_Uncommon_Curse_Drill_6: 28589253
+      GauntletAttack_Uncommon_Curse_HitJab_0: 67594117
+      GauntletAttack_Uncommon_Curse_HitJab_1: 251090748
+      GauntletAttack_Uncommon_Curse_HitJab_2: 130481290
+      GauntletAttack_Uncommon_Curse_HitJab_3: 234909017
+      GauntletAttack_Uncommon_Curse_HitJab_4: 212504351
+      GauntletAttack_Uncommon_Curse_HitJab_5: 12931845
+      GauntletAttack_Uncommon_Curse_HitJab_6: 90651774
+      GauntletAttack_Uncommon_Curse_HitJab_7: 92769270
+      GauntletAttack_Uncommon_Curse_HitJab_8: 162225122
+      GauntletAttack_Uncommon_Curse_HitJab_9: 113133942
+      GauntletAttack_Uncommon_Curse_HitSmall_0: 70602671
+      GauntletAttack_Uncommon_Curse_HitSmall_1: 59234026
+      GauntletAttack_Uncommon_Curse_HitSmall_2: 210109344
+      GauntletAttack_Uncommon_Curse_HitSmall_3: 76392283
+      GauntletAttack_Uncommon_Curse_HitBig_0: 169777917
+      GauntletAttack_Uncommon_Curse_HitBig_1: 190678241
+      GauntletAttack_Uncommon_Curse_HitBig_2: 24255299
+      GauntletAttack_Uncommon_Curse_HitBig_3: 166110200
+      GauntletAttack_Uncommon_Curse_HitBig_4: 27019173
+      GauntletAttack_Uncommon_Curse_HitBig_5: 223187046
+      GauntletAttack_Uncommon_Curse_HitBig_6: 113306667
+      GauntletAttack_Uncommon_Curse_HitBig_7: 133428625
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

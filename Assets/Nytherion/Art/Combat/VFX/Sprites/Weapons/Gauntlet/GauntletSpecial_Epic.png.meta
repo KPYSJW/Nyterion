@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: 55df8c13478cbbbd49cb52b28072e61c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_0
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 18
+        width: 11
+        height: 27
+      alignment: 9
+      pivot: {x: 0.363636, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a77d2d42d03345a40800000000000000
+      internalID: 263867374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_1
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 16
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.172414, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3efdc1849a4cf9680800000000000000
+      internalID: 127040925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_2
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 12
+        width: 30
+        height: 33
+      alignment: 9
+      pivot: {x: 0.033333, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 706e25d526a76a210800000000000000
+      internalID: 93726272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_3
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 6
+        width: 32
+        height: 39
+      alignment: 9
+      pivot: {x: -0.062500, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c144bfd3e17b69f0800000000000000
+      internalID: 227727988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_4
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 57
+        width: 32
+        height: 41
+      alignment: 9
+      pivot: {x: -0.156250, y: 0.512195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8abb6ed643ea357e0800000000000000
+      internalID: 27651139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 8
+        width: 29
+        height: 37
+      alignment: 9
+      pivot: {x: -0.344828, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2d327ee702a8a80800000000000000
+      internalID: 77476580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_CrossHit_6
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 10
+        width: 28
+        height: 35
+      alignment: 9
+      pivot: {x: -0.428571, y: 0.514286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d2b052e3a008c20800000000000000
+      internalID: 67332942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 11
+        width: 49
+        height: 34
+      alignment: 9
+      pivot: {x: 0.530612, y: 0.352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9268fb075b1109b0800000000000000
+      internalID: 140360095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 51
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.533333, y: 0.574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1fed37ccce8b4070800000000000000
+      internalID: 51750430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 50
+        width: 57
+        height: 48
+      alignment: 9
+      pivot: {x: 0.368421, y: 0.604167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f33b3c2e73199170800000000000000
+      internalID: 221511339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 47
+        width: 55
+        height: 51
+      alignment: 9
+      pivot: {x: 0.418182, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f7aff66173850bc0800000000000000
+      internalID: 265598876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 52
+        width: 64
+        height: 46
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.543478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad88fc38c4e8f700800000000000000
+      internalID: 133496139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 57
+        width: 64
+        height: 41
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7bf2ce25bab8110800000000000000
+      internalID: 44111090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 58
+        height: 48
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e6f17fa0557a8a0800000000000000
+      internalID: 74627347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 55
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.418605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b609c74b18f4850800000000000000
+      internalID: 87286382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 6
+        width: 66
+        height: 39
+      alignment: 9
+      pivot: {x: 0.515152, y: 0.410256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa8cb2a3bb1ebbd0800000000000000
+      internalID: 262136190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 53
+        width: 60
+        height: 45
+      alignment: 9
+      pivot: {x: 0.516667, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5de8b36d804cf6e0800000000000000
+      internalID: 150870619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 59
+        height: 41
+      alignment: 9
+      pivot: {x: 0.542373, y: 0.341463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c159f4efcb43ed810800000000000000
+      internalID: 219282789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletSpecial_Epic_Gather_11
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 8
+        width: 53
+        height: 37
+      alignment: 9
+      pivot: {x: 0.547170, y: 0.351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa9ca13c0e3093800800000000000000
+      internalID: 154525701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletSpecial_Epic_CrossHit_0: 263867374
+      GauntletSpecial_Epic_CrossHit_1: 127040925
+      GauntletSpecial_Epic_CrossHit_2: 93726272
+      GauntletSpecial_Epic_CrossHit_3: 227727988
+      GauntletSpecial_Epic_CrossHit_4: 27651139
+      GauntletSpecial_Epic_CrossHit_5: 77476580
+      GauntletSpecial_Epic_CrossHit_6: 67332942
+      GauntletSpecial_Epic_Gather_0: 140360095
+      GauntletSpecial_Epic_Gather_1: 51750430
+      GauntletSpecial_Epic_Gather_2: 221511339
+      GauntletSpecial_Epic_Gather_3: 265598876
+      GauntletSpecial_Epic_Gather_4: 133496139
+      GauntletSpecial_Epic_Gather_5: 44111090
+      GauntletSpecial_Epic_Gather_6: 74627347
+      GauntletSpecial_Epic_Gather_7: 87286382
+      GauntletSpecial_Epic_Gather_8: 262136190
+      GauntletSpecial_Epic_Gather_9: 150870619
+      GauntletSpecial_Epic_Gather_10: 219282789
+      GauntletSpecial_Epic_Gather_11: 154525701
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

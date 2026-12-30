@@ -18,9 +18,10 @@ namespace Nytherion.UI.Progression
         private const float DisplayDuration = 3f;
         private const float ProgressInterval = 8f;
         private const int MaxPendingCompletions = 8;
-        private const int BarPixelSteps = 60;
+        private const int BarPixelSteps = 66;
+        public const int NotificationSortingOrder = 450;
 
-        // V5/preview.py 알림 배치를 원본 120x38의 정수 4배(기본 480x152, 달성 알림은 최대 720까지 자동 확장)로 적용
+        // V3/_parts.png 알림 배치를 원본 120x38의 정수 4배(기본 480x152, 달성 알림은 최대 720까지 자동 확장)로 적용
         public const float BaseToastWidth = 480f;
         public const float MaxToastWidth = 720f;
         public const float ToastHeight = 152f;
@@ -28,26 +29,30 @@ namespace Nytherion.UI.Progression
         public const float ToastInnerRightInset = 52f;
         public const float ToastMinRightGap = 16f;
         public const float ToastWidthOverhead = ToastTextStartX + ToastInnerRightInset + ToastMinRightGap; // 220f
+        public const float IconBaseX = 64f;
+        public const float IconBaseTopY = -36f;
+        public const float IconPadScale = 2f;
+
         private static readonly Vector2 ToastSize = new Vector2(BaseToastWidth, ToastHeight);
-        private static readonly Vector2 SlotPosition = new Vector2(56f, -36f);
-        private static readonly Vector2 SlotSize = new Vector2(80f, 80f);
-        private static readonly Vector2 IconPosition = new Vector2(64f, -44f);
+        private static readonly Vector2 SlotPosition = new Vector2(52f, -36f);
+        private static readonly Vector2 SlotSize = new Vector2(88f, 84f);
         private static readonly Vector2 IconSize = new Vector2(64f, 64f);
         private static readonly Vector2 TitlePosition = new Vector2(152f, -43f);
-        private static readonly Vector2 TitleSize = new Vector2(248f, 32f);
+        private static readonly Vector2 TitleSize = new Vector2(272f, 32f);
         private static readonly Vector2 ProgressTextPosition = new Vector2(152f, -43f);
-        private static readonly Vector2 ProgressTextSize = new Vector2(244f, 32f);
+        private static readonly Vector2 ProgressTextSize = new Vector2(272f, 32f); // 오른쪽 끝 152+272=424
         private static readonly Vector2 UnlockTextPosition = new Vector2(152f, -77f);
         private static readonly Vector2 UnlockTextSize = new Vector2(260f, 34f);
-        private static readonly Vector2 BarPosition = new Vector2(150f, -83f);
-        private static readonly Vector2 BarSize = new Vector2(248f, 20f);
+        private static readonly Vector2 BarPosition = new Vector2(152f, -84f);
+        private static readonly Vector2 BarSize = new Vector2(272f, 20f);
         private static readonly Vector2 BarFillPosition = new Vector2(4f, -4f);
-        private static readonly Vector2 BarFillSize = new Vector2(240f, 12f);
+        private static readonly Vector2 BarFillSize = new Vector2(264f, 12f);
 
-        private static readonly Color32 TitleColor = new Color32(255, 255, 255, 255);      // #ffffff
-        private static readonly Color32 ProgressColor = new Color32(220, 238, 240, 255);   // #dceef0
-        private static readonly Color32 UnlockColor = new Color32(155, 232, 242, 255);     // #9be8f2
-        private static readonly Color32 SilhouetteColor = new Color32(63, 120, 144, 255);  // #3f7890
+        private static readonly Color32 TitleInProgressColor = new Color32(240, 228, 208, 255); // #f0e4d0
+        private static readonly Color32 TitleDoneColor = new Color32(255, 226, 160, 255);       // #ffe2a0
+        private static readonly Color32 ProgressColor = new Color32(224, 172, 80, 255);         // #e0ac50
+        private static readonly Color32 UnlockColor = new Color32(224, 205, 176, 255);          // #e0cdb0
+        private static readonly Color32 SilhouetteColor = new Color32(74, 56, 44, 255);         // #4a382c
 
         private readonly IProgressionManager progressionManager;
         private readonly GameSceneUIRefs uiRefs;
@@ -213,7 +218,7 @@ namespace Nytherion.UI.Progression
             {
                 Sprite bg = completed ? uiRefs?.ProgressionToastDoneSprite : uiRefs?.ProgressionToastSprite;
                 panelBackground.sprite = bg;
-                panelBackground.color = bg != null ? Color.white : new Color(0.07f, 0.14f, 0.19f, 0.95f);
+                panelBackground.color = bg != null ? Color.white : new Color(0.18f, 0.11f, 0.07f, 0.95f);
             }
 
             if (slotFrameImage != null)
@@ -228,6 +233,8 @@ namespace Nytherion.UI.Progression
                 Sprite icon = milestone != null ? milestone.DisplayIcon : null;
                 iconImage.sprite = icon;
                 iconImage.gameObject.SetActive(icon != null);
+                float pad = milestone != null ? milestone.iconBottomPadding * IconPadScale : 0f;
+                iconImage.rectTransform.anchoredPosition = new Vector2(IconBaseX, IconBaseTopY - pad);
                 if (completed)
                 {
                     iconImage.material = null;
@@ -238,6 +245,11 @@ namespace Nytherion.UI.Progression
                     iconImage.material = uiRefs != null ? uiRefs.ProgressionSilhouetteMaterial : null;
                     iconImage.color = SilhouetteColor;
                 }
+            }
+
+            if (titleText != null)
+            {
+                titleText.color = completed ? TitleDoneColor : TitleInProgressColor;
             }
 
             if (barRoot != null) barRoot.SetActive(!completed);
@@ -345,7 +357,7 @@ namespace Nytherion.UI.Progression
             canvasObject = new GameObject("MilestoneNotificationHUD", typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
             Canvas canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 50;
+            canvas.sortingOrder = NotificationSortingOrder;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -367,7 +379,7 @@ namespace Nytherion.UI.Progression
             panelRect.sizeDelta = ToastSize;
 
             slotFrameImage = CreateTopLeftImage("SlotFrame", panel.transform, SlotPosition, SlotSize, Color.white);
-            iconImage = CreateTopLeftImage("RelicIcon", panel.transform, IconPosition, IconSize, Color.white);
+            iconImage = CreateTopLeftImage("RelicIcon", panel.transform, new Vector2(IconBaseX, IconBaseTopY), IconSize, Color.white);
             iconImage.preserveAspect = true;
 
             TMP_FontAsset boldFont = uiRefs != null && uiRefs.ProgressionBoldFont != null
@@ -377,8 +389,8 @@ namespace Nytherion.UI.Progression
                 ? uiRefs.ProgressionRegularFont
                 : boldFont;
 
-            titleText = CreateTopLeftText("Title", panel.transform, boldFont, 24f, TitleColor, TitlePosition, TitleSize, TextAlignmentOptions.TopLeft);
-            progressText = CreateTopLeftText("Progress", panel.transform, regularFont, 24f, ProgressColor, ProgressTextPosition, ProgressTextSize, TextAlignmentOptions.TopRight);
+            titleText = CreateTopLeftText("Title", panel.transform, boldFont, 24f, TitleInProgressColor, TitlePosition, TitleSize, TextAlignmentOptions.TopLeft);
+            progressText = CreateTopLeftText("Progress", panel.transform, boldFont, 24f, ProgressColor, ProgressTextPosition, ProgressTextSize, TextAlignmentOptions.TopRight);
             unlockText = CreateTopLeftText("Unlock", panel.transform, regularFont, 24f, UnlockColor, UnlockTextPosition, UnlockTextSize, TextAlignmentOptions.TopLeft);
 
             Image barBackground = CreateTopLeftImage("ProgressBar", panel.transform, BarPosition, BarSize, Color.white);
@@ -389,7 +401,7 @@ namespace Nytherion.UI.Progression
             }
             else
             {
-                barBackground.color = new Color(0.10f, 0.20f, 0.27f, 1f);
+                barBackground.color = new Color(0.18f, 0.11f, 0.07f, 1f);
             }
 
             barFillImage = CreateTopLeftImage("ProgressBarFill", barRoot.transform, BarFillPosition, BarFillSize, Color.white);
@@ -399,7 +411,7 @@ namespace Nytherion.UI.Progression
             }
             else
             {
-                barFillImage.color = new Color(0.33f, 0.70f, 0.82f, 1f);
+                barFillImage.color = new Color(0.91f, 0.71f, 0.41f, 1f);
             }
             barFillImage.type = Image.Type.Filled;
             barFillImage.fillMethod = Image.FillMethod.Horizontal;

@@ -1,0 +1,1038 @@
+fileFormatVersion: 2
+guid: 83a47ea7fad1dc3ab6bcd6904070534d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Jab_0
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 7
+        width: 25
+        height: 19
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3458f45a74449e640800000000000000
+      internalID: 224759908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Jab_1
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 15
+        width: 44
+        height: 11
+      alignment: 9
+      pivot: {x: 0.659091, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9e28657488fd2030800000000000000
+      internalID: 37358229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Jab_2
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 19
+        width: 10
+        height: 7
+      alignment: 9
+      pivot: {x: -0.600000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ed84063c5e35110800000000000000
+      internalID: 168236526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Jab_3
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 15
+        width: 15
+        height: 11
+      alignment: 9
+      pivot: {x: -0.066667, y: 0.818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1b1a18a380aca950800000000000000
+      internalID: 84649123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a7972ac251a95820800000000000000
+      internalID: 240354148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 34
+        width: 25
+        height: 37
+      alignment: 9
+      pivot: {x: 0.480000, y: 0.513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 486e8c17a86ff0480800000000000000
+      internalID: 141827068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_2
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 38
+        width: 29
+        height: 33
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f0eb8769cfc40650800000000000000
+      internalID: 218291639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_3
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 39
+        width: 35
+        height: 32
+      alignment: 9
+      pivot: {x: 0.514286, y: 0.406250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8275f16b3559ba0c0800000000000000
+      internalID: 193658079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_4
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 48
+        width: 27
+        height: 23
+      alignment: 9
+      pivot: {x: 0.518519, y: 0.391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f00db3bd677235930800000000000000
+      internalID: 107272182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 6
+        width: 25
+        height: 20
+      alignment: 9
+      pivot: {x: 0.520000, y: 0.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 082c03ecc8a99d770800000000000000
+      internalID: 27037541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_6
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 12
+        width: 18
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b578cc0111f0b9a80800000000000000
+      internalID: 20543656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Charge_7
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 15
+        width: 13
+        height: 11
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8f5891aa12c82b0800000000000000
+      internalID: 266588887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_0
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 34
+        width: 27
+        height: 37
+      alignment: 9
+      pivot: {x: 1.777778, y: 0.459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424c6ba578d8b5ab0800000000000000
+      internalID: 177335242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 28
+        width: 38
+        height: 43
+      alignment: 9
+      pivot: {x: 1.078947, y: 0.511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2af311b622a45000800000000000000
+      internalID: 86252708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_2
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 33
+        width: 69
+        height: 38
+      alignment: 9
+      pivot: {x: 0.666667, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e5f9766d8c59a4a0800000000000000
+      internalID: 151065117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_3
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 33
+        width: 62
+        height: 38
+      alignment: 9
+      pivot: {x: 0.596774, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 345f7712abae72470800000000000000
+      internalID: 177824399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_4
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 32
+        width: 36
+        height: 39
+      alignment: 9
+      pivot: {x: 0.305556, y: 0.589744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7119a45d77df78c80800000000000000
+      internalID: 241752755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_5
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 37
+        width: 19
+        height: 34
+      alignment: 9
+      pivot: {x: -0.315789, y: 0.617647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf2769a1a242f3b80800000000000000
+      internalID: 175469577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_Drill_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 37
+        width: 22
+        height: 34
+      alignment: 9
+      pivot: {x: -0.136364, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999befecdf5963dc0800000000000000
+      internalID: 67383816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 5
+        width: 23
+        height: 21
+      alignment: 9
+      pivot: {x: 0.869565, y: 0.238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5db335c8e4804b1e0800000000000000
+      internalID: 139524791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_1
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 39
+        width: 26
+        height: 32
+      alignment: 9
+      pivot: {x: 0.807692, y: 0.687500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85d2ccb1846802a80800000000000000
+      internalID: 166727832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 97
+        width: 21
+        height: 49
+      alignment: 9
+      pivot: {x: 0.714286, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c951da4690919a50800000000000000
+      internalID: 249507327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_3
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 95
+        width: 21
+        height: 51
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22e0704b262f03340800000000000000
+      internalID: 150085218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_4
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 31
+        width: 29
+        height: 40
+      alignment: 9
+      pivot: {x: 0.689655, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740da003ac45b1ab0800000000000000
+      internalID: 224037405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_5
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 89
+        width: 27
+        height: 57
+      alignment: 9
+      pivot: {x: 0.740741, y: 0.438596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aff860c5f5ec164d0800000000000000
+      internalID: 123246659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_6
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 88
+        width: 37
+        height: 58
+      alignment: 9
+      pivot: {x: 0.594595, y: 0.568966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8b3ef81a0d04c30800000000000000
+      internalID: 48188232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_7
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 101
+        width: 29
+        height: 45
+      alignment: 9
+      pivot: {x: 0.758621, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15050f3a6a362b810800000000000000
+      internalID: 111316519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_8
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 100
+        width: 34
+        height: 46
+      alignment: 9
+      pivot: {x: 0.676471, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04175d8b0f3f66c90800000000000000
+      internalID: 108255524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitJab_9
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 96
+        width: 20
+        height: 50
+      alignment: 9
+      pivot: {x: 0.650000, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f63f4662dc7c7a90800000000000000
+      internalID: 60881049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitSmall_0
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 15
+        width: 5
+        height: 11
+      alignment: 9
+      pivot: {x: 0.400000, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e526d640c3fff0940800000000000000
+      internalID: 251836341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitSmall_1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 9
+        width: 9
+        height: 17
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acd1e20e891b79e30800000000000000
+      internalID: 103918306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitSmall_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 5
+        width: 11
+        height: 21
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1979f7e2d396187d0800000000000000
+      internalID: 148003078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitSmall_3
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 48
+        width: 11
+        height: 23
+      alignment: 9
+      pivot: {x: 0.454545, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8226943a26a7552c0800000000000000
+      internalID: 185421389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_0
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 5
+        width: 26
+        height: 21
+      alignment: 9
+      pivot: {x: 0.576923, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f318bcfbd2e405df0800000000000000
+      internalID: 131140648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_1
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 99
+        width: 38
+        height: 47
+      alignment: 9
+      pivot: {x: 0.631579, y: 0.468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d828de6b1b94b8a40800000000000000
+      internalID: 267093068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 86
+        width: 40
+        height: 60
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a958bada49ecb830800000000000000
+      internalID: 81163313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 86
+        width: 41
+        height: 60
+      alignment: 9
+      pivot: {x: 0.634146, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e740ad7e52f83f0800000000000000
+      internalID: 124339266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 73
+        width: 40
+        height: 73
+      alignment: 9
+      pivot: {x: 0.625000, y: 0.534247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e94b3bb84a5c64c40800000000000000
+      internalID: 13024600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_5
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 82
+        width: 40
+        height: 64
+      alignment: 9
+      pivot: {x: 0.650000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66c4f5e8c633986b0800000000000000
+      internalID: 96523807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_6
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 76
+        width: 42
+        height: 70
+      alignment: 9
+      pivot: {x: 0.642857, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4604a4b84227bcd50800000000000000
+      internalID: 54579240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_7
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 81
+        width: 21
+        height: 65
+      alignment: 9
+      pivot: {x: 0.809524, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28cbd91feff3242c0800000000000000
+      internalID: 162890201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletAttack_Legendary_Lightning_HitBig_8
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 92
+        width: 21
+        height: 54
+      alignment: 9
+      pivot: {x: 0.952381, y: 0.407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecaf2aa78519dfe0800000000000000
+      internalID: 25521106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletAttack_Legendary_Lightning_Jab_0: 224759908
+      GauntletAttack_Legendary_Lightning_Jab_1: 37358229
+      GauntletAttack_Legendary_Lightning_Jab_2: 168236526
+      GauntletAttack_Legendary_Lightning_Jab_3: 84649123
+      GauntletAttack_Legendary_Lightning_Charge_0: 240354148
+      GauntletAttack_Legendary_Lightning_Charge_1: 141827068
+      GauntletAttack_Legendary_Lightning_Charge_2: 218291639
+      GauntletAttack_Legendary_Lightning_Charge_3: 193658079
+      GauntletAttack_Legendary_Lightning_Charge_4: 107272182
+      GauntletAttack_Legendary_Lightning_Charge_5: 27037541
+      GauntletAttack_Legendary_Lightning_Charge_6: 20543656
+      GauntletAttack_Legendary_Lightning_Charge_7: 266588887
+      GauntletAttack_Legendary_Lightning_Drill_0: 177335242
+      GauntletAttack_Legendary_Lightning_Drill_1: 86252708
+      GauntletAttack_Legendary_Lightning_Drill_2: 151065117
+      GauntletAttack_Legendary_Lightning_Drill_3: 177824399
+      GauntletAttack_Legendary_Lightning_Drill_4: 241752755
+      GauntletAttack_Legendary_Lightning_Drill_5: 175469577
+      GauntletAttack_Legendary_Lightning_Drill_6: 67383816
+      GauntletAttack_Legendary_Lightning_HitJab_0: 139524791
+      GauntletAttack_Legendary_Lightning_HitJab_1: 166727832
+      GauntletAttack_Legendary_Lightning_HitJab_2: 249507327
+      GauntletAttack_Legendary_Lightning_HitJab_3: 150085218
+      GauntletAttack_Legendary_Lightning_HitJab_4: 224037405
+      GauntletAttack_Legendary_Lightning_HitJab_5: 123246659
+      GauntletAttack_Legendary_Lightning_HitJab_6: 48188232
+      GauntletAttack_Legendary_Lightning_HitJab_7: 111316519
+      GauntletAttack_Legendary_Lightning_HitJab_8: 108255524
+      GauntletAttack_Legendary_Lightning_HitJab_9: 60881049
+      GauntletAttack_Legendary_Lightning_HitSmall_0: 251836341
+      GauntletAttack_Legendary_Lightning_HitSmall_1: 103918306
+      GauntletAttack_Legendary_Lightning_HitSmall_2: 148003078
+      GauntletAttack_Legendary_Lightning_HitSmall_3: 185421389
+      GauntletAttack_Legendary_Lightning_HitBig_0: 131140648
+      GauntletAttack_Legendary_Lightning_HitBig_1: 267093068
+      GauntletAttack_Legendary_Lightning_HitBig_2: 81163313
+      GauntletAttack_Legendary_Lightning_HitBig_3: 124339266
+      GauntletAttack_Legendary_Lightning_HitBig_4: 13024600
+      GauntletAttack_Legendary_Lightning_HitBig_5: 96523807
+      GauntletAttack_Legendary_Lightning_HitBig_6: 54579240
+      GauntletAttack_Legendary_Lightning_HitBig_7: 162890201
+      GauntletAttack_Legendary_Lightning_HitBig_8: 25521106
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

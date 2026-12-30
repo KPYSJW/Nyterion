@@ -7,8 +7,11 @@ using UnityEngine.EventSystems;
 using TMPro;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Enums;
+using Nytherion.Core.Utils;
 using Nytherion.Data.ScriptableObjects.Relics;
 using Nytherion.GamePlay.Relics;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VContainer;
 using VContainer.Unity;
 using Nytherion.UI.Components;
@@ -18,10 +21,14 @@ namespace Nytherion.UI.RelicBoard
     public class RelicGridUI : MonoBehaviour
     {
         private const float PreviewInfluenceAmountFontSize = 30f;
-        public const int StorageColumns = 5;
-        public const int StorageSlotsPerPage = StorageColumns * StorageColumns;
-        public const float StorageSlotSize = 96f;
-        public const float EquippedSlotSize = 96f;
+        public const int StorageColumns = RelicWindowLayout.StorageColumns;
+        public const int StorageRows = RelicWindowLayout.StorageRows;
+        public const int StorageSlotsPerPage = StorageColumns * StorageRows;
+        public const float StorageSlotSize = RelicWindowLayout.StorageSlotPx;
+        public const float EquippedSlotSize = RelicWindowLayout.BoardCellPx;
+        private static readonly Color32 WindowInfluenceUpTextColor = new Color32(0x4F, 0xD0, 0x8A, 0xFF);   // #4FD08A
+        private static readonly Color32 WindowInfluenceDownTextColor = new Color32(0xE0, 0x60, 0x5C, 0xFF); // #E0605C
+        private const float WindowInfluenceFrameSize = RelicWindowLayout.BoardInfluenceFramePx;
 
         private RelicManager relicManager;
         private IObjectResolver container;
@@ -63,6 +70,36 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private RelicStorageFilterArt storageFilterArt;
         [SerializeField] private TextMeshProUGUI pageText;
 
+        [Header("유물창 확정 디자인 UI")]
+        [SerializeField] private bool useWindowLayout;
+        [SerializeField] private RectTransform storagePanelRoot;
+        [SerializeField] private RelicWindowPageTab[] storagePageTabs;
+        [SerializeField] private RectTransform equippedCountPipsRoot;
+        [SerializeField] private Image[] equippedCountPips;
+        [SerializeField] private Sprite pipOnSprite;
+        [SerializeField] private Sprite pipOffSprite;
+        [SerializeField] private Button windowFilterButton;
+        [SerializeField] private TextMeshProUGUI windowFilterButtonLabel;
+        [SerializeField] private RelicWindowButtonVisual windowFilterButtonVisual;
+        [SerializeField] private RectTransform windowFilterBackdrop;
+        [SerializeField] private RectTransform windowFilterPanel;
+        [SerializeField] private RelicWindowFilterArt windowFilterArt;
+        [SerializeField] private RelicWindowButtonVisual dismantleButtonVisual;
+        [SerializeField] private RelicWindowButtonVisual sortButtonVisual;
+        [SerializeField] private Sprite influenceUpSprite;
+        [SerializeField] private Sprite influenceDownSprite;
+        [SerializeField] private Sprite influenceSilenceSprite;
+        [SerializeField] private Sprite influenceCenterSprite;
+        [SerializeField] private TMP_FontAsset windowBoldFont;
+
+        public bool IsWindowMode => useWindowLayout;
+        public int CurrentStoragePage => storagePage;
+        public int StoragePageCount => storagePageCount;
+        public IReadOnlyList<RelicWindowPageTab> StoragePageTabs => storagePageTabs;
+        public RectTransform StoragePanelRoot => storagePanelRoot;
+        public RectTransform EquippedCountPipsRoot => equippedCountPipsRoot;
+        internal RelicStorageFilter StorageFilter => storageFilter;
+
         [Header("장착 유물 수")]
         [Tooltip("현재 장착 유물 수를 표시할 텍스트입니다. 비어 있으면 같은 캔버스의 RelicCountText를 자동으로 찾습니다.")]
         [SerializeField] private TextMeshProUGUI relicCountText;
@@ -98,10 +135,20 @@ namespace Nytherion.UI.RelicBoard
         private readonly Dictionary<GameObject, Stack<PreviewGizmo>> previewPools =
             new Dictionary<GameObject, Stack<PreviewGizmo>>();
         private readonly List<PreviewGizmo> activePreviewGizmos = new List<PreviewGizmo>();
+        private sealed class WindowPreviewTile
+        {
+            public GameObject instance;
+            public RectTransform rectTransform;
+            public Image image;
+            public TextMeshProUGUI amountLabel;
+        }
+        private readonly Stack<WindowPreviewTile> windowPreviewPool = new Stack<WindowPreviewTile>();
+        private readonly List<WindowPreviewTile> activeWindowPreviews = new List<WindowPreviewTile>();
         public Vector2Int? CurrentGridPos => currentPointerOverCell?.GridPosition;
 
         private int rows;
         private int columns;
+        private bool isLocalizationSubscribed;
 
         [Inject]
         public void Construct(RelicManager relicManager, IObjectResolver container)
@@ -142,16 +189,30 @@ namespace Nytherion.UI.RelicBoard
 
         private void OnEnable()
         {
+            LocalizationText.LanguageChanged -= HandleLanguageChanged;
+            LocalizationText.LanguageChanged += HandleLanguageChanged;
+            if (LocalizationText.IsConfigured && !isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+                isLocalizationSubscribed = true;
+            }
             if (relicManager != null)
             {
                 relicManager.OnRelicStateChanged -= HandleRelicStateChanged;
                 relicManager.OnRelicStateChanged += HandleRelicStateChanged;
                 HandleRelicStateChanged();
             }
+            storageFilter?.OnLanguageChanged();
         }
 
         private void OnDisable()
         {
+            LocalizationText.LanguageChanged -= HandleLanguageChanged;
+            if (isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+                isLocalizationSubscribed = false;
+            }
             storageFilter?.Close();
             CancelActiveDrag();
             CloseDismantle();
@@ -162,6 +223,13 @@ namespace Nytherion.UI.RelicBoard
             {
                 relicManager.OnRelicStateChanged -= HandleRelicStateChanged;
             }
+        }
+
+        private void HandleLocaleChanged(Locale _) => HandleLanguageChanged();
+
+        public void HandleLanguageChanged()
+        {
+            storageFilter?.OnLanguageChanged();
         }
 
         private void HandleRelicStateChanged()
@@ -176,6 +244,16 @@ namespace Nytherion.UI.RelicBoard
         {
             // 같은 프레임의 장착·회전·레벨 이벤트를 하나의 갱신으로 합친다.
             yield return null;
+            RefreshAllUISync();
+            refreshRoutine = null;
+        }
+
+        public void RefreshAllUISync()
+        {
+            if (relicManager == null || slotCells == null) return;
+
+            // 첫 프레임 레이아웃 계산 전에도 칸 중심 좌표를 정확히 읽도록 먼저 갱신한다.
+            if (gridRoot != null) LayoutRebuilder.ForceRebuildLayoutImmediate(gridRoot);
 
             ClearAllVisuals();
 
@@ -185,7 +263,7 @@ namespace Nytherion.UI.RelicBoard
             storagePage = Mathf.Clamp(storagePage, 0, storagePageCount - 1);
 
             int firstIndex = storagePage * StorageSlotsPerPage;
-            for (int i = 0; i < StorageSlotsPerPage && firstIndex + i < storageBlocks.Count; i++)
+            for (int i = 0; i < StorageSlotsPerPage && i < storageSlots.Count && firstIndex + i < storageBlocks.Count; i++)
             {
                 RelicBlock block = storageBlocks[firstIndex + i];
                 if (!relicManager.IsBeingDragged(block)) CreateBlockInStorage(block, storageSlots[i]);
@@ -208,15 +286,33 @@ namespace Nytherion.UI.RelicBoard
 
             UpdateRelicCountText();
             UpdatePagination();
-            if (storageSortButton != null) storageSortButton.interactable = storageBlocks.Count > 1;
-            refreshRoutine = null;
-
+            if (storageSortButton != null)
+            {
+                storageSortButton.interactable = storageBlocks.Count > 1;
+                sortButtonVisual?.Refresh();
+            }
         }
 
         private void UpdateRelicCountText()
         {
+            if (relicManager == null) return;
+
+            if (equippedCountPips != null && equippedCountPips.Length > 0)
+            {
+                int equipped = relicManager.EquippedRelicCount;
+                for (int i = 0; i < equippedCountPips.Length; i++)
+                {
+                    Image pip = equippedCountPips[i];
+                    if (pip == null) continue;
+                    pip.sprite = i < equipped ? pipOnSprite : pipOffSprite;
+                    pip.type = Image.Type.Simple;
+                    pip.preserveAspect = true;
+                    pip.color = Color.white;
+                }
+            }
+
             ResolveRelicCountText();
-            if (relicCountText == null || relicManager == null) return;
+            if (relicCountText == null) return;
 
             relicCountText.text = $"{relicManager.EquippedRelicCount}/{RelicManager.MaxEquippedRelics}";
         }
@@ -240,7 +336,17 @@ namespace Nytherion.UI.RelicBoard
 
         public void SetRelicCountHiddenForDismantle(bool hidden)
         {
+            dismantleButtonVisual?.SetForceHover(hidden);
             if (relicCountHiddenForDismantle == hidden) return;
+
+            if (equippedCountPipsRoot != null)
+            {
+                if (hidden) relicCountWasActive = equippedCountPipsRoot.gameObject.activeSelf;
+                relicCountHiddenForDismantle = hidden;
+                equippedCountPipsRoot.gameObject.SetActive(hidden ? false : relicCountWasActive);
+                return;
+            }
+
             ResolveRelicCountText();
             if (relicCountText == null) return;
 
@@ -253,7 +359,7 @@ namespace Nytherion.UI.RelicBoard
         {
             foreach (Transform child in gridRoot) RetireVisual(child.gameObject);
             GridLayoutGroup layout = gridRoot.GetComponent<GridLayoutGroup>();
-            if (layout != null) layout.cellSize = Vector2.one * EquippedSlotSize;
+            if (layout != null && !useWindowLayout) layout.cellSize = Vector2.one * EquippedSlotSize;
 
             slotCells = new RelicSlotCell[rows, columns];
 
@@ -269,8 +375,15 @@ namespace Nytherion.UI.RelicBoard
                         continue;
                     }
                     cell.Initialize(new Vector2Int(x, y));
-                    Image equippedSlotFrame = cell.BackgroundImage;
-                    PixelPerfectSlotFrame.Apply(equippedSlotFrame);
+                    if (useWindowLayout)
+                    {
+                        cell.GetComponent<RelicSlotVisual>()?.SetRarity(null);
+                    }
+                    else
+                    {
+                        Image equippedSlotFrame = cell.BackgroundImage;
+                        PixelPerfectSlotFrame.Apply(equippedSlotFrame);
+                    }
                     cell.OnCellPointerEnter += OnCellPointerEnter;
                     cell.OnCellPointerExit += OnCellPointerExit;
                     slotCells[y, x] = cell;
@@ -281,7 +394,12 @@ namespace Nytherion.UI.RelicBoard
         private void ClearAllVisuals()
         {
             foreach (Transform child in placedBlocksContainer) RetireVisual(child.gameObject);
-            foreach (RelicSlotCell cell in slotCells) cell?.ClearCell();
+            foreach (RelicSlotCell cell in slotCells)
+            {
+                if (cell == null) continue;
+                cell.ClearCell();
+                if (useWindowLayout) cell.GetComponent<RelicSlotVisual>()?.SetRarity(null);
+            }
             foreach (GameObject slot in storageSlots)
             {
                 slot.GetComponent<RelicSlotVisual>()?.SetRarity(null);
@@ -299,7 +417,11 @@ namespace Nytherion.UI.RelicBoard
 
         private static void RetireVisual(GameObject visual)
         {
+            visual.GetComponent<RelicBlockDraggable>()?.NotifyRetired();
             visual.SetActive(false);
+#if UNITY_EDITOR
+            if (!Application.isPlaying) { DestroyImmediate(visual); return; }
+#endif
             Destroy(visual);
         }
 
@@ -308,14 +430,21 @@ namespace Nytherion.UI.RelicBoard
             if (storageSlots.Count == StorageSlotsPerPage) return;
             foreach (Transform child in blockStorageParent) RetireVisual(child.gameObject);
             storageSlots.Clear();
-            ConfigureStorageLayout(blockStorageParent);
+            if (!useWindowLayout) ConfigureStorageLayout(blockStorageParent);
             for (int i = 0; i < StorageSlotsPerPage; i++)
             {
                 GameObject slot = Instantiate(storageSlotPrefab, blockStorageParent);
                 slot.name = $"StorageSlot_{i + 1}";
                 storageSlots.Add(slot);
-                Image frame = slot.GetComponent<Image>();
-                PixelPerfectSlotFrame.Apply(frame);
+                if (useWindowLayout)
+                {
+                    slot.GetComponent<RelicSlotVisual>()?.SetRarity(null);
+                }
+                else
+                {
+                    Image frame = slot.GetComponent<Image>();
+                    PixelPerfectSlotFrame.Apply(frame);
+                }
             }
             InitializePagination();
         }
@@ -340,7 +469,7 @@ namespace Nytherion.UI.RelicBoard
             Vector2 spacing = layout != null ? layout.spacing : Vector2.one * 5f;
             float width = StorageSlotSize * StorageColumns + spacing.x * (StorageColumns - 1) +
                 (layout != null ? layout.padding.horizontal : 0);
-            float height = StorageSlotSize * StorageColumns + spacing.y * (StorageColumns - 1) +
+            float height = StorageSlotSize * StorageRows + spacing.y * (StorageRows - 1) +
                 (layout != null ? layout.padding.vertical : 0);
             storageRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
             storageRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
@@ -366,6 +495,11 @@ namespace Nytherion.UI.RelicBoard
                     blockRect.localScale = Vector3.one;
                     blockRect.sizeDelta = Vector2.one * (isDismantleStaged ? 128f : StorageSlotSize);
                     draggable.BuildVisualFromShape();
+                    RelicSlotHoverRelay hoverRelay = slotObj.GetComponent<RelicSlotHoverRelay>();
+                    if (hoverRelay != null && hoverRelay.IsHovered)
+                    {
+                        draggable.NotifyHovered();
+                    }
                 }
             }
             catch (System.Exception e)
@@ -377,7 +511,7 @@ namespace Nytherion.UI.RelicBoard
         public GameObject CreateDismantleSlot(RelicBlock block, Transform parent)
         {
             GameObject slot = Instantiate(storageSlotPrefab, parent);
-            PixelPerfectSlotFrame.Apply(slot.GetComponent<Image>());
+            if (!useWindowLayout) PixelPerfectSlotFrame.Apply(slot.GetComponent<Image>());
             CreateBlockInStorage(block, slot, true);
             RelicBlockDraggable draggable = slot.GetComponentInChildren<RelicBlockDraggable>();
             if (draggable != null)
@@ -388,11 +522,74 @@ namespace Nytherion.UI.RelicBoard
             return slot;
         }
 
+        /// <summary>재사용 분해 슬롯에 유물을 바인딩하거나 빈 칸으로 초기화한다.</summary>
+        public void BindReusableDismantleSlot(GameObject slotObj, RelicBlock block, float slotSize)
+        {
+            if (slotObj == null) return;
+            RelicSlotVisual visual = slotObj.GetComponent<RelicSlotVisual>();
+            Image icon = slotObj.transform.Find("Icon")?.GetComponent<Image>();
+            RelicBlockDraggable draggable = slotObj.GetComponentInChildren<RelicBlockDraggable>(true);
+
+            if (block == null || block.SourceData == null)
+            {
+                visual?.SetRarity(null);
+                if (icon != null)
+                {
+                    icon.enabled = false;
+                    icon.sprite = null;
+                }
+                if (draggable != null)
+                {
+                    draggable.blockData = null;
+                    draggable.gameObject.SetActive(false);
+                }
+                return;
+            }
+
+            visual?.SetRarity(block.SourceData.rarity);
+            if (draggable == null)
+            {
+                GameObject blockObj = container != null
+                    ? container.Instantiate(draggableBlockPrefab, slotObj.transform)
+                    : Instantiate(draggableBlockPrefab, slotObj.transform);
+                draggable = blockObj.GetComponent<RelicBlockDraggable>();
+            }
+
+            if (draggable != null)
+            {
+                draggable.gameObject.SetActive(true);
+                draggable.isPlaced = false;
+                draggable.isDismantleStaged = true;
+                draggable.blockData = block;
+                draggable.BindStorageIcon(icon);
+                RectTransform blockRect = draggable.GetComponent<RectTransform>();
+                blockRect.anchorMin = blockRect.anchorMax = new Vector2(0.5f, 0.5f);
+                blockRect.anchoredPosition = Vector2.zero;
+                blockRect.localScale = Vector3.one;
+                blockRect.sizeDelta = Vector2.one * slotSize;
+                draggable.BuildVisualFromShape();
+                RelicSlotHoverRelay hoverRelay = slotObj.GetComponent<RelicSlotHoverRelay>();
+                if (hoverRelay != null && hoverRelay.IsHovered)
+                {
+                    draggable.NotifyHovered();
+                }
+            }
+        }
+
         public void CloseDismantle() => dismantlePanel?.Close();
         public void CloseStorageFilter() => storageFilter?.Close();
+        public void ToggleStorageFilter() => storageFilter?.Toggle();
+        public bool IsStorageFilterOpen => storageFilter != null && storageFilter.IsOpen;
+        public void SelectStorageFilterSetForTest(RelicSetBonusData set) => storageFilter?.SelectSetForTest(set);
 
         private void CreateBlockOnGrid(RelicBlock blockData, Vector2Int position)
         {
+            if (useWindowLayout && slotCells != null &&
+                position.y >= 0 && position.y < rows && position.x >= 0 && position.x < columns)
+            {
+                slotCells[position.y, position.x]?.GetComponent<RelicSlotVisual>()?.SetRarity(blockData.SourceData.rarity);
+            }
+
             GameObject blockObj = container.Instantiate(draggableBlockPrefab, placedBlocksContainer);
             RelicBlockDraggable draggable = blockObj.GetComponent<RelicBlockDraggable>();
 
@@ -414,7 +611,14 @@ namespace Nytherion.UI.RelicBoard
 
         public void ChangeStoragePage(int direction)
         {
-            storagePage = Mathf.Clamp(storagePage + direction, 0, storagePageCount - 1);
+            SetStoragePage(storagePage + direction);
+        }
+
+        public void SetStoragePage(int pageIndex)
+        {
+            int nextPage = Mathf.Clamp(pageIndex, 0, Mathf.Max(0, storagePageCount - 1));
+            if (nextPage == storagePage) return;
+            storagePage = nextPage;
             HandleRelicStateChanged();
         }
 
@@ -428,6 +632,45 @@ namespace Nytherion.UI.RelicBoard
 
         private void InitializePagination()
         {
+            if (useWindowLayout)
+            {
+                if (storageSortButton != null)
+                {
+                    storageSortButton.onClick.RemoveListener(SortStorage);
+                    storageSortButton.onClick.AddListener(SortStorage);
+                }
+
+                if (storagePageTabs != null)
+                {
+                    for (int i = 0; i < storagePageTabs.Length; i++)
+                    {
+                        storagePageTabs[i]?.SetClickHandler(SetStoragePage);
+                    }
+                }
+
+                if (storagePanelRoot != null)
+                {
+                    RelicWindowScrollRelay relay = storagePanelRoot.GetComponent<RelicWindowScrollRelay>();
+                    if (relay == null) relay = storagePanelRoot.gameObject.AddComponent<RelicWindowScrollRelay>();
+                    relay.Bind(ChangeStoragePage);
+                }
+
+                if (storageFilter == null && windowFilterButton != null && windowFilterPanel != null && windowFilterBackdrop != null)
+                {
+                    storageFilter = new RelicStorageFilter(
+                        windowFilterButton,
+                        windowFilterButtonLabel,
+                        windowFilterButtonVisual,
+                        windowFilterBackdrop,
+                        windowFilterPanel,
+                        windowFilterArt,
+                        windowBoldFont,
+                        relicManager,
+                        OnFilterChanged);
+                }
+                return;
+            }
+
             if (paginationRoot == null || previousPageButton == null || nextPageButton == null ||
                 storageSortButton == null || pageText == null)
             {
@@ -464,6 +707,27 @@ namespace Nytherion.UI.RelicBoard
 
         private void UpdatePagination()
         {
+            if (useWindowLayout)
+            {
+                if (storagePageTabs == null || storagePageTabs.Length == 0) return;
+                int maxTabs = storagePageTabs.Length;
+                int startPage = RelicWindowPageTab.ComputeWindowStart(storagePage, storagePageCount, maxTabs);
+                int visibleTabs = Mathf.Min(storagePageCount, maxTabs);
+                for (int i = 0; i < maxTabs; i++)
+                {
+                    RelicWindowPageTab tab = storagePageTabs[i];
+                    if (tab == null) continue;
+                    bool show = i < visibleTabs;
+                    tab.gameObject.SetActive(show);
+                    if (show)
+                    {
+                        int pageIndex = startPage + i;
+                        tab.Bind(pageIndex, pageIndex == storagePage);
+                    }
+                }
+                return;
+            }
+
             if (paginationRoot == null || previousPageButton == null || nextPageButton == null ||
                 pageText == null) return;
             // 정렬 버튼은 보관함이 한 페이지일 때도 표시한다.
@@ -517,6 +781,48 @@ namespace Nytherion.UI.RelicBoard
             if (block == null || !gridPos.HasValue || slotCells == null || previewContainer == null) return;
 
             Vector2Int pos = gridPos.Value;
+            if (useWindowLayout && influenceCenterSprite != null)
+            {
+                foreach (var zone in block.GetRotatedInfluenceZones())
+                {
+                    int targetRow = pos.y - zone.offset.y;
+                    int targetCol = pos.x + zone.offset.x;
+                    if (targetRow < 0 || targetRow >= rows || targetCol < 0 || targetCol >= columns) continue;
+
+                    Sprite sprite = null;
+                    string label = null;
+                    Color32 labelColor = Color.white;
+                    if (zone.type == InfluenceType.LevelUp)
+                    {
+                        sprite = influenceUpSprite;
+                        label = $"+{zone.GetLevelAmount()}";
+                        labelColor = WindowInfluenceUpTextColor;
+                    }
+                    else if (zone.type == InfluenceType.LevelDown)
+                    {
+                        sprite = influenceDownSprite;
+                        label = $"-{zone.GetLevelAmount()}";
+                        labelColor = WindowInfluenceDownTextColor;
+                    }
+                    else if (zone.type == InfluenceType.Silence)
+                    {
+                        sprite = influenceSilenceSprite;
+                    }
+
+                    if (sprite != null)
+                    {
+                        ShowWindowPreviewTile(targetRow, targetCol, sprite, label, labelColor);
+                    }
+                }
+
+                // 가운데 칸(Influence_Center)은 이웃 1도트 겹침보다 항상 맨 위에 그린다.
+                if (pos.y >= 0 && pos.y < rows && pos.x >= 0 && pos.x < columns)
+                {
+                    ShowWindowPreviewTile(pos.y, pos.x, influenceCenterSprite, null, Color.white);
+                }
+                return;
+            }
+
             foreach (var zone in block.GetRotatedInfluenceZones())
             {
                 int targetRow = pos.y - zone.offset.y;
@@ -541,7 +847,7 @@ namespace Nytherion.UI.RelicBoard
                         PreviewGizmo preview = GetPreviewGizmo(prefabToUse);
                         GameObject gizmo = preview.instance;
                         RectTransform gizmoRect = preview.rectTransform;
-                        gizmoRect.anchoredPosition = previewContainer.InverseTransformPoint(targetCellRect.position);
+                        gizmoRect.anchoredPosition = GetAnchoredPositionInContainer(previewContainer, targetCellRect);
 
                         Graphic graphic = preview.graphic;
                         if (graphic != null)
@@ -654,6 +960,84 @@ namespace Nytherion.UI.RelicBoard
                 previewPools[preview.prefab].Push(preview);
             }
             activePreviewGizmos.Clear();
+
+            for (int i = 0; i < activeWindowPreviews.Count; i++)
+            {
+                WindowPreviewTile tile = activeWindowPreviews[i];
+                if (tile.instance == null) continue;
+                tile.instance.SetActive(false);
+                windowPreviewPool.Push(tile);
+            }
+            activeWindowPreviews.Clear();
+        }
+
+        private void ShowWindowPreviewTile(int row, int col, Sprite sprite, string amountText, Color32 textColor)
+        {
+            WindowPreviewTile tile = windowPreviewPool.Count > 0 ? windowPreviewPool.Pop() : CreateWindowPreviewTile();
+            RectTransform targetCellRect = slotCells[row, col].GetComponent<RectTransform>();
+            tile.rectTransform.anchoredPosition = GetAnchoredPositionInContainer(previewContainer, targetCellRect);
+            tile.image.sprite = sprite;
+            tile.image.type = Image.Type.Simple;
+            tile.image.preserveAspect = true;
+            tile.image.color = Color.white;
+
+            bool hasText = !string.IsNullOrEmpty(amountText);
+            tile.amountLabel.gameObject.SetActive(hasText);
+            if (hasText)
+            {
+                tile.amountLabel.text = amountText;
+                tile.amountLabel.color = textColor;
+            }
+
+            tile.rectTransform.SetAsLastSibling();
+            tile.instance.SetActive(true);
+            activeWindowPreviews.Add(tile);
+        }
+
+        private WindowPreviewTile CreateWindowPreviewTile()
+        {
+            GameObject go = new GameObject("InfluenceFrame", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.layer = previewContainer.gameObject.layer;
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.SetParent(previewContainer, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(WindowInfluenceFrameSize, WindowInfluenceFrameSize);
+
+            Image img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            img.type = Image.Type.Simple;
+            img.preserveAspect = true;
+
+            GameObject textObj = new GameObject("Amount", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            textObj.layer = go.layer;
+            RectTransform textRt = textObj.GetComponent<RectTransform>();
+            textRt.SetParent(rt, false);
+            // 24x24 프레임은 22x22 칸보다 사방 1도트 바깥이므로 칸 기준 (17, 4) = 프레임 기준 (18, 5)
+            textRt.anchorMin = textRt.anchorMax = new Vector2(0f, 1f);
+            textRt.pivot = new Vector2(0.5f, 0.5f);
+            textRt.anchoredPosition = new Vector2(
+                RelicWindowLayout.Dots(RelicWindowLayout.BoardInfluenceAmountOffsetXDots),
+                -RelicWindowLayout.Dots(RelicWindowLayout.BoardInfluenceAmountOffsetYDots));
+            textRt.sizeDelta = new Vector2(60f, 32f);
+
+            TextMeshProUGUI tmp = textObj.GetComponent<TextMeshProUGUI>();
+            tmp.font = windowBoldFont != null ? windowBoldFont : TMP_Settings.defaultFontAsset;
+            tmp.fontSize = RelicWindowTextUtility.SmallFontSize;
+            tmp.fontStyle = FontStyles.Normal;
+            tmp.enableAutoSizing = false;
+            tmp.enableWordWrapping = false;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+
+            go.SetActive(false);
+            return new WindowPreviewTile
+            {
+                instance = go,
+                rectTransform = rt,
+                image = img,
+                amountLabel = tmp
+            };
         }
 
         public Vector2 GetLocalPositionFromGridCell(Vector2Int gridPos)
@@ -661,7 +1045,24 @@ namespace Nytherion.UI.RelicBoard
             if (slotCells == null || gridPos.y < 0 || gridPos.y >= rows || gridPos.x < 0 || gridPos.x >= columns) return Vector2.zero;
 
             RectTransform targetCellRect = slotCells[gridPos.y, gridPos.x].GetComponent<RectTransform>();
-            return placedBlocksContainer.InverseTransformPoint(targetCellRect.position);
+            return GetAnchoredPositionInContainer(placedBlocksContainer, targetCellRect);
         }
+
+        /// <summary>컨테이너 피벗과 무관하게 (0.5, 0.5) 앵커 자식이 대상 칸 정중앙에 오도록 anchoredPosition을 계산한다.</summary>
+        private static Vector2 GetAnchoredPositionInContainer(RectTransform container, RectTransform targetCellRect)
+        {
+            if (container == null || targetCellRect == null) return Vector2.zero;
+            Vector3 cellWorldCenter = targetCellRect.TransformPoint(targetCellRect.rect.center);
+            Vector2 localInContainer = container.InverseTransformPoint(cellWorldCenter);
+            return localInContainer - container.rect.center;
+        }
+
+        public RelicSlotCell GetSlotCell(int row, int col)
+        {
+            if (slotCells == null || row < 0 || row >= rows || col < 0 || col >= columns) return null;
+            return slotCells[row, col];
+        }
+
+        public IReadOnlyList<GameObject> GetStorageSlotObjects() => storageSlots;
     }
 }

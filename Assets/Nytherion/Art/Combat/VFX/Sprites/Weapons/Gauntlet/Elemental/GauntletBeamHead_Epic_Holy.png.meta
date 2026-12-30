@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: cb61177c5e8199a05efb22a81495389e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 40
+        width: 65
+        height: 53
+      alignment: 9
+      pivot: {x: 0.538462, y: 0.452830}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aebda090ff459d70800000000000000
+      internalID: 42982597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 95
+        width: 127
+        height: 55
+      alignment: 9
+      pivot: {x: 0.763780, y: 0.472727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2efbcd74eb4ba200800000000000000
+      internalID: 34298237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 95
+        width: 122
+        height: 55
+      alignment: 9
+      pivot: {x: 0.754098, y: 0.472727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4a87f7960e192100800000000000000
+      internalID: 3052361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_3
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 95
+        width: 112
+        height: 55
+      alignment: 9
+      pivot: {x: 0.732143, y: 0.472727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00f68f4c2222bc0d0800000000000000
+      internalID: 212051651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_4
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 95
+        width: 125
+        height: 55
+      alignment: 9
+      pivot: {x: 0.760000, y: 0.472727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda65d40fbc794360800000000000000
+      internalID: 49338766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_One_0
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 57
+        width: 53
+        height: 36
+      alignment: 9
+      pivot: {x: 0.641509, y: 0.472222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d76b9e5a2219bc0800000000000000
+      internalID: 33308361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_One_1
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 54
+        width: 57
+        height: 39
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.512821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 728f4dd4adee5ccd0800000000000000
+      internalID: 82562440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_One_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 4
+        width: 56
+        height: 34
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea215a665961d04a0800000000000000
+      internalID: 734380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_One_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 59
+        height: 35
+      alignment: 9
+      pivot: {x: 0.576271, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a0b0e9127dab2830800000000000000
+      internalID: 137853181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_One_4
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 29
+        width: 37
+        height: 9
+      alignment: 9
+      pivot: {x: 0.864865, y: 0.222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425b136d29b839b20800000000000000
+      internalID: 74141184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_0
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 55
+        width: 69
+        height: 38
+      alignment: 9
+      pivot: {x: 0.710145, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f7cc93009f20a00800000000000000
+      internalID: 77733233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 53
+        width: 78
+        height: 40
+      alignment: 9
+      pivot: {x: 0.628205, y: 0.450000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a26aa60cbb38f90800000000000000
+      internalID: 252484149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_2
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 49
+        width: 80
+        height: 44
+      alignment: 9
+      pivot: {x: 0.612500, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a80ffdae78a477bb0800000000000000
+      internalID: 139509966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_3
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 56
+        width: 77
+        height: 37
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e7123c7e49d4e150800000000000000
+      internalID: 54150162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_4
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 4
+        width: 70
+        height: 34
+      alignment: 9
+      pivot: {x: 0.542857, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c8fb7af201ec5830800000000000000
+      internalID: 212728443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Epic_Holy_Two_5
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 15
+        width: 26
+        height: 23
+      alignment: 9
+      pivot: {x: 1.269231, y: 0.565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df0afae31a1f37240800000000000000
+      internalID: 143428145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Epic_Holy_0: 42982597
+      GauntletBeamHead_Epic_Holy_1: 34298237
+      GauntletBeamHead_Epic_Holy_2: 3052361
+      GauntletBeamHead_Epic_Holy_3: 212051651
+      GauntletBeamHead_Epic_Holy_4: 49338766
+      GauntletBeamHead_Epic_Holy_One_0: 33308361
+      GauntletBeamHead_Epic_Holy_One_1: 82562440
+      GauntletBeamHead_Epic_Holy_One_2: 734380
+      GauntletBeamHead_Epic_Holy_One_3: 137853181
+      GauntletBeamHead_Epic_Holy_One_4: 74141184
+      GauntletBeamHead_Epic_Holy_Two_0: 77733233
+      GauntletBeamHead_Epic_Holy_Two_1: 252484149
+      GauntletBeamHead_Epic_Holy_Two_2: 139509966
+      GauntletBeamHead_Epic_Holy_Two_3: 54150162
+      GauntletBeamHead_Epic_Holy_Two_4: 212728443
+      GauntletBeamHead_Epic_Holy_Two_5: 143428145
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

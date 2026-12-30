@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: 0f467c026f655f058757753cb9df6360
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 40
+        height: 28
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 414b55b89c4e21910800000000000000
+      internalID: 46174127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 34
+        width: 96
+        height: 35
+      alignment: 9
+      pivot: {x: 0.791667, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c5f849ecaf1fae0800000000000000
+      internalID: 50511740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_2
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 36
+        width: 104
+        height: 33
+      alignment: 9
+      pivot: {x: 0.807692, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1efc8c084bfc2a4d0800000000000000
+      internalID: 183303503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_3
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 81
+        width: 94
+        height: 37
+      alignment: 9
+      pivot: {x: 0.787234, y: 0.405405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d2fc6027ca8f610800000000000000
+      internalID: 83284262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 71
+        width: 122
+        height: 47
+      alignment: 9
+      pivot: {x: 0.836066, y: 0.489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aba5fb872f5ce3080800000000000000
+      internalID: 204105993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_One_0
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 36
+        width: 54
+        height: 33
+      alignment: 9
+      pivot: {x: 0.740741, y: 0.636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59dc633c31be49de0800000000000000
+      internalID: 172864016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_One_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 37
+        width: 58
+        height: 32
+      alignment: 9
+      pivot: {x: 0.689655, y: 0.562500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfd2554b00e9050a0800000000000000
+      internalID: 266906603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_One_2
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 39
+        width: 64
+        height: 30
+      alignment: 9
+      pivot: {x: 0.687500, y: 0.633333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b14ab8a1226d22d90800000000000000
+      internalID: 148399296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_One_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 39
+        width: 40
+        height: 30
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.633333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ce5000615be8cc0800000000000000
+      internalID: 157591516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_One_4
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 26
+        width: 25
+        height: 6
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bbc5ff252304a6e0800000000000000
+      internalID: 151580502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_0
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 78
+        width: 66
+        height: 40
+      alignment: 9
+      pivot: {x: 0.772727, y: 0.550000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3fee4db92abc22d0800000000000000
+      internalID: 33033106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 77
+        width: 65
+        height: 41
+      alignment: 9
+      pivot: {x: 0.661538, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dc0591c9c11ace40800000000000000
+      internalID: 159312717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_2
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 77
+        width: 70
+        height: 41
+      alignment: 9
+      pivot: {x: 0.614286, y: 0.536585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff84bc7f547ca3c80800000000000000
+      internalID: 135639837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_3
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 35
+        width: 66
+        height: 34
+      alignment: 9
+      pivot: {x: 0.606061, y: 0.558824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8450874cbf385e00800000000000000
+      internalID: 116252856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_4
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 14
+        width: 69
+        height: 18
+      alignment: 9
+      pivot: {x: 0.608696, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acae2dcc41ada11d0800000000000000
+      internalID: 94259644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GauntletBeamHead_Common_Lightning_Two_5
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 15
+        width: 17
+        height: 17
+      alignment: 9
+      pivot: {x: 1.294118, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c20aa496b127900800000000000000
+      internalID: 103663404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GauntletBeamHead_Common_Lightning_0: 46174127
+      GauntletBeamHead_Common_Lightning_1: 50511740
+      GauntletBeamHead_Common_Lightning_2: 183303503
+      GauntletBeamHead_Common_Lightning_3: 83284262
+      GauntletBeamHead_Common_Lightning_4: 204105993
+      GauntletBeamHead_Common_Lightning_One_0: 172864016
+      GauntletBeamHead_Common_Lightning_One_1: 266906603
+      GauntletBeamHead_Common_Lightning_One_2: 148399296
+      GauntletBeamHead_Common_Lightning_One_3: 157591516
+      GauntletBeamHead_Common_Lightning_One_4: 151580502
+      GauntletBeamHead_Common_Lightning_Two_0: 33033106
+      GauntletBeamHead_Common_Lightning_Two_1: 159312717
+      GauntletBeamHead_Common_Lightning_Two_2: 135639837
+      GauntletBeamHead_Common_Lightning_Two_3: 116252856
+      GauntletBeamHead_Common_Lightning_Two_4: 94259644
+      GauntletBeamHead_Common_Lightning_Two_5: 103663404
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

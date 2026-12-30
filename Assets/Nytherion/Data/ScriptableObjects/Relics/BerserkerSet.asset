@@ -12,36 +12,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
   m_Name: BerserkerSet
   m_EditorClassIdentifier: 
-  setName_KR: "광전사"
+  setName_KR: "\uAD11\uC804\uC0AC"
   setName_EN: Berserker
   statusIcon: {fileID: 21300000, guid: aad697d883498a541bc9e5d494af5d28, type: 3}
+  windowEmblem: {fileID: 21300000, guid: 9f781b0e8f803ab44bed2e243ab5caf5, type: 3}
+  filterBase: {fileID: 21300000, guid: 1cd6726484c6a5740ba6585dd74ebb3b, type: 3}
   badgeBackgroundColor: {r: 0.45, g: 0.08, b: 0.08, a: 0.96}
   badgeTextColor: {r: 1, g: 0.9, b: 0.86, a: 1}
-  description_KR: "\uacf5\uaca9\ub825\uc744 \ub192\uc774\uace0, \ud53c\uaca9 \uc2dc \uacf5\uaca9 \uc18d\ub3c4\uc640 \ub0ae\uc740 \uccb4\ub825\uc5d0\uc11c \ud761\ud608\u00b7\uce58\uba85\ud0c0 \ud655\ub960\uc744 \ub192\uc785\ub2c8\ub2e4."
-  description_EN: "Increase attack damage, gain attack speed after taking damage, and gain lifesteal and critical chance at low health."
+  description_KR: "\uACF5\uACA9\uB825\uC744 \uB192\uC774\uACE0, \uD53C\uACA9 \uC2DC
+    \uACF5\uACA9 \uC18D\uB3C4\uC640 \uB0AE\uC740 \uCCB4\uB825\uC5D0\uC11C \uD761\uD608\xB7\uCE58\uBA85\uD0C0
+    \uD655\uB960\uC744 \uB192\uC785\uB2C8\uB2E4."
+  description_EN: Increase attack damage, gain attack speed after taking damage,
+    and gain lifesteal and critical chance at low health.
   synergySeriesId: BerserkerSeries
   bonusModules:
-  - condition:
+  - description_KR: "\uACF5\uACA9\uB825 +8%"
+    description_EN: Attack damage +8%
+    condition:
       rid: 2001
     effects:
     - rid: 2002
-    description_KR: "\uacf5\uaca9\ub825 +8%"
-    description_EN: "Attack damage +8%"
-  - condition:
+  - description_KR: "\uACF5\uACA9\uB825 +12%. \uD53C\uACA9 \uC2DC 4\uCD08 \uB3D9\uC548
+      \uACF5\uACA9 \uC18D\uB3C4 +15%"
+    description_EN: Attack damage +12%. Taking damage grants +15% attack speed for
+      4 seconds.
+    condition:
       rid: 4001
     effects:
     - rid: 4002
     - rid: 4003
-    description_KR: "\uacf5\uaca9\ub825 +12%. \ud53c\uaca9 \uc2dc 4\ucd08 \ub3d9\uc548 \uacf5\uaca9 \uc18d\ub3c4 +15%"
-    description_EN: "Attack damage +12%. Taking damage grants +15% attack speed for 4 seconds."
-  - condition:
+  - description_KR: "\uACF5\uACA9\uB825 +15%. \uD53C\uACA9 \uC2DC 4\uCD08 \uB3D9\uC548
+      \uACF5\uACA9 \uC18D\uB3C4 +20%. \uCCB4\uB825 40% \uC774\uD558\uC5D0\uC11C \uD761\uD608
+      +5%p, \uCE58\uBA85\uD0C0 \uD655\uB960 +6%p"
+    description_EN: Attack damage +15%. Taking damage grants +20% attack speed for
+      4 seconds. At 40% HP or below, lifesteal +5%p and critical chance +6%p.
+    condition:
       rid: 6001
     effects:
     - rid: 6002
     - rid: 6003
     - rid: 6004
-    description_KR: "\uacf5\uaca9\ub825 +15%. \ud53c\uaca9 \uc2dc 4\ucd08 \ub3d9\uc548 \uacf5\uaca9 \uc18d\ub3c4 +20%. \uccb4\ub825 40% \uc774\ud558\uc5d0\uc11c \ud761\ud608 +5%p, \uce58\uba85\ud0c0 \ud655\ub960 +6%p"
-    description_EN: "Attack damage +15%. Taking damage grants +20% attack speed for 4 seconds. At 40% HP or below, lifesteal +5%p and critical chance +6%p."
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: 9e3f23b2189249a6b5ca73fd01fa4d11, type: 2}
   references:

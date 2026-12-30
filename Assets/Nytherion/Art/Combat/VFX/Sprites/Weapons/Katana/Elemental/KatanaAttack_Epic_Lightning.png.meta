@@ -1,0 +1,1148 @@
+fileFormatVersion: 2
+guid: 7bb5348f33fa73470d478d1b8690b6d2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_0
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 82
+        width: 140
+        height: 51
+      alignment: 9
+      pivot: {x: 0.485714, y: 0.450980}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b775526758ca2aa0800000000000000
+      internalID: 71926056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 79
+        width: 106
+        height: 54
+      alignment: 9
+      pivot: {x: 0.320755, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce567886865c88c0800000000000000
+      internalID: 154653339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_2
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 139
+        width: 95
+        height: 58
+      alignment: 9
+      pivot: {x: 0.242105, y: 0.517241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a36323ce7cb7dee0800000000000000
+      internalID: 195286734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 31
+        width: 97
+        height: 43
+      alignment: 9
+      pivot: {x: 0.257732, y: 0.627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68d5690eb351adcd0800000000000000
+      internalID: 167382178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_4
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 5
+        width: 112
+        height: 20
+      alignment: 9
+      pivot: {x: 0.392857, y: 1.350000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 927a9b289211598d0800000000000000
+      internalID: 213789150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_5
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 18
+        width: 94
+        height: 7
+      alignment: 9
+      pivot: {x: 0.563830, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 652fdd0b740a65c30800000000000000
+      internalID: 197440241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Draw_6
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 18
+        width: 48
+        height: 7
+      alignment: 9
+      pivot: {x: 1.104167, y: 3.857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2838a6ed70304da00800000000000000
+      internalID: 63401883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 206
+        width: 105
+        height: 72
+      alignment: 9
+      pivot: {x: 0.371429, y: 0.527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8ab4ed2b3badbfa0800000000000000
+      internalID: 243870608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 209
+        width: 88
+        height: 69
+      alignment: 9
+      pivot: {x: 0.250000, y: 0.507246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c0055bc16d09430800000000000000
+      internalID: 2681056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 137
+        width: 75
+        height: 60
+      alignment: 9
+      pivot: {x: 0.120000, y: 0.433333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9a5bfc595edf4a60800000000000000
+      internalID: 43964786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 44
+        width: 103
+        height: 30
+      alignment: 9
+      pivot: {x: 0.359223, y: -0.133333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b06d1812770986430800000000000000
+      internalID: 56814319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 49
+        width: 107
+        height: 25
+      alignment: 9
+      pivot: {x: 0.448598, y: -0.360000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2bfaae658dd24380800000000000000
+      internalID: 90237102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 46
+        width: 81
+        height: 28
+      alignment: 9
+      pivot: {x: 0.641975, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c1a70eca4820240800000000000000
+      internalID: 145822845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 50
+        width: 49
+        height: 24
+      alignment: 9
+      pivot: {x: 1.142857, y: -0.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a84431743e080d50800000000000000
+      internalID: 243654181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_0
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 210
+        width: 99
+        height: 68
+      alignment: 9
+      pivot: {x: 0.404040, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71c963f84220cbb60800000000000000
+      internalID: 105366927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_1
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 208
+        width: 104
+        height: 70
+      alignment: 9
+      pivot: {x: 0.432692, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9648993fc6a646320800000000000000
+      internalID: 197364166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 80
+        width: 75
+        height: 53
+      alignment: 9
+      pivot: {x: 0.213333, y: 0.641509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47e971190a772d50800000000000000
+      internalID: 231095875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 199
+        width: 99
+        height: 79
+      alignment: 9
+      pivot: {x: 0.373737, y: 0.544304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29b86384e3c71f140800000000000000
+      internalID: 152500683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_4
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 209
+        width: 112
+        height: 69
+      alignment: 9
+      pivot: {x: 0.446429, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4f0d9b5d652eec0800000000000000
+      internalID: 235407742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_5
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 46
+        width: 93
+        height: 28
+      alignment: 9
+      pivot: {x: 0.333333, y: -0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24912055f76c52640800000000000000
+      internalID: 119872817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_6
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 43
+        width: 102
+        height: 31
+      alignment: 9
+      pivot: {x: 0.450980, y: -0.161290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e75477c4ab6739e00800000000000000
+      internalID: 146103179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Cross_7
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 41
+        width: 76
+        height: 33
+      alignment: 9
+      pivot: {x: 0.684211, y: -0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94888f9c5db028cb0800000000000000
+      internalID: 82394427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 77
+        width: 135
+        height: 56
+      alignment: 9
+      pivot: {x: 0.414815, y: 0.446429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47cc2f3177d5a670800000000000000
+      internalID: 17155501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 76
+        width: 115
+        height: 57
+      alignment: 9
+      pivot: {x: 0.313043, y: 0.456140}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 763634d27152fefb0800000000000000
+      internalID: 225116350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_2
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 137
+        width: 88
+        height: 60
+      alignment: 9
+      pivot: {x: 0.102273, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f761b71f764381e0800000000000000
+      internalID: 15139766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_3
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 137
+        width: 88
+        height: 60
+      alignment: 9
+      pivot: {x: 0.102273, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da6bf954b752cac40800000000000000
+      internalID: 155528683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_4
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 86
+        width: 106
+        height: 47
+      alignment: 9
+      pivot: {x: 0.254717, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f20a05f013904c9e0800000000000000
+      internalID: 257902730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 007bee03ab91a66e0800000000000000
+      internalID: 203512341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_6
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 17
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea94995f8fd2d1a0800000000000000
+      internalID: 222342960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Great_7
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 17
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c655d7afeddb53830800000000000000
+      internalID: 18780849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_0
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 84
+        width: 108
+        height: 49
+      alignment: 9
+      pivot: {x: 0.481481, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cf8d2e9e8f44fe70800000000000000
+      internalID: 266228047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 27
+        width: 70
+        height: 47
+      alignment: 9
+      pivot: {x: 0.200000, y: 0.553191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff82a9b9ba27c5640800000000000000
+      internalID: 88371241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_2
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 216
+        width: 79
+        height: 62
+      alignment: 9
+      pivot: {x: 0.291139, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21bf10da2f8da7140800000000000000
+      internalID: 81970454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_3
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 79
+        width: 91
+        height: 54
+      alignment: 9
+      pivot: {x: 0.406593, y: 0.425926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 931089d9689a463e0800000000000000
+      internalID: 150207299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_4
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 215
+        width: 95
+        height: 63
+      alignment: 9
+      pivot: {x: 0.442105, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471de4e6fa2058710800000000000000
+      internalID: 215773497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_5
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 215
+        width: 93
+        height: 63
+      alignment: 9
+      pivot: {x: 0.430108, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbfdb2eafdbf65070800000000000000
+      internalID: 79769163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_6
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 216
+        width: 106
+        height: 62
+      alignment: 9
+      pivot: {x: 0.424528, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e97c084db017fa480800000000000000
+      internalID: 61055866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_7
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 138
+        width: 101
+        height: 59
+      alignment: 9
+      pivot: {x: 0.396040, y: 0.542373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac26a48b66c9fce0800000000000000
+      internalID: 127454037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_8
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 139
+        width: 105
+        height: 58
+      alignment: 9
+      pivot: {x: 0.419048, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a3ab6cb5b5066a0800000000000000
+      internalID: 121561774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 78
+        width: 102
+        height: 55
+      alignment: 9
+      pivot: {x: 0.411765, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4886b6afe994df5f0800000000000000
+      internalID: 110370933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_10
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 138
+        width: 135
+        height: 59
+      alignment: 9
+      pivot: {x: 0.414815, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c139ca1aecf8c2760800000000000000
+      internalID: 33715534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_11
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 138
+        width: 128
+        height: 59
+      alignment: 9
+      pivot: {x: 0.382812, y: 0.474576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87d5bff6d7af79a10800000000000000
+      internalID: 133588951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 135
+        width: 90
+        height: 62
+      alignment: 9
+      pivot: {x: 0.122222, y: 0.516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daba0ca03991da6e0800000000000000
+      internalID: 114147793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_13
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 27
+        width: 112
+        height: 47
+      alignment: 9
+      pivot: {x: 0.294643, y: 0.638298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7264a1c416da3a20800000000000000
+      internalID: 263860370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_14
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 3
+        width: 123
+        height: 22
+      alignment: 9
+      pivot: {x: 0.390244, y: 1.363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e75405b97132a2ee0800000000000000
+      internalID: 144217593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_15
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 17
+        width: 103
+        height: 8
+      alignment: 9
+      pivot: {x: 0.563107, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24edf2fe8eb758e80800000000000000
+      internalID: 162522020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KatanaAttack_Epic_Lightning_Flurry_16
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 17
+        width: 59
+        height: 8
+      alignment: 9
+      pivot: {x: 0.983051, y: 3.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a462c74ba4dd3dc0800000000000000
+      internalID: 208529921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      KatanaAttack_Epic_Lightning_Draw_0: 71926056
+      KatanaAttack_Epic_Lightning_Draw_1: 154653339
+      KatanaAttack_Epic_Lightning_Draw_2: 195286734
+      KatanaAttack_Epic_Lightning_Draw_3: 167382178
+      KatanaAttack_Epic_Lightning_Draw_4: 213789150
+      KatanaAttack_Epic_Lightning_Draw_5: 197440241
+      KatanaAttack_Epic_Lightning_Draw_6: 63401883
+      KatanaAttack_Epic_Lightning_Return_0: 243870608
+      KatanaAttack_Epic_Lightning_Return_1: 2681056
+      KatanaAttack_Epic_Lightning_Return_2: 43964786
+      KatanaAttack_Epic_Lightning_Return_3: 56814319
+      KatanaAttack_Epic_Lightning_Return_4: 90237102
+      KatanaAttack_Epic_Lightning_Return_5: 145822845
+      KatanaAttack_Epic_Lightning_Return_6: 243654181
+      KatanaAttack_Epic_Lightning_Cross_0: 105366927
+      KatanaAttack_Epic_Lightning_Cross_1: 197364166
+      KatanaAttack_Epic_Lightning_Cross_2: 231095875
+      KatanaAttack_Epic_Lightning_Cross_3: 152500683
+      KatanaAttack_Epic_Lightning_Cross_4: 235407742
+      KatanaAttack_Epic_Lightning_Cross_5: 119872817
+      KatanaAttack_Epic_Lightning_Cross_6: 146103179
+      KatanaAttack_Epic_Lightning_Cross_7: 82394427
+      KatanaAttack_Epic_Lightning_Great_0: 17155501
+      KatanaAttack_Epic_Lightning_Great_1: 225116350
+      KatanaAttack_Epic_Lightning_Great_2: 15139766
+      KatanaAttack_Epic_Lightning_Great_3: 155528683
+      KatanaAttack_Epic_Lightning_Great_4: 257902730
+      KatanaAttack_Epic_Lightning_Great_5: 203512341
+      KatanaAttack_Epic_Lightning_Great_6: 222342960
+      KatanaAttack_Epic_Lightning_Great_7: 18780849
+      KatanaAttack_Epic_Lightning_Flurry_0: 266228047
+      KatanaAttack_Epic_Lightning_Flurry_1: 88371241
+      KatanaAttack_Epic_Lightning_Flurry_2: 81970454
+      KatanaAttack_Epic_Lightning_Flurry_3: 150207299
+      KatanaAttack_Epic_Lightning_Flurry_4: 215773497
+      KatanaAttack_Epic_Lightning_Flurry_5: 79769163
+      KatanaAttack_Epic_Lightning_Flurry_6: 61055866
+      KatanaAttack_Epic_Lightning_Flurry_7: 127454037
+      KatanaAttack_Epic_Lightning_Flurry_8: 121561774
+      KatanaAttack_Epic_Lightning_Flurry_9: 110370933
+      KatanaAttack_Epic_Lightning_Flurry_10: 33715534
+      KatanaAttack_Epic_Lightning_Flurry_11: 133588951
+      KatanaAttack_Epic_Lightning_Flurry_12: 114147793
+      KatanaAttack_Epic_Lightning_Flurry_13: 263860370
+      KatanaAttack_Epic_Lightning_Flurry_14: 144217593
+      KatanaAttack_Epic_Lightning_Flurry_15: 162522020
+      KatanaAttack_Epic_Lightning_Flurry_16: 208529921
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

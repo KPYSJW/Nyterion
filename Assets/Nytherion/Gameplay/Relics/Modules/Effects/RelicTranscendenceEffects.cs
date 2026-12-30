@@ -210,16 +210,27 @@ namespace Nytherion.Gameplay.Relics.Modules
     public sealed class ThermalShockEffect : RelicEffectBase
     {
         [Min(0f)] public float damageRatio = 0.8f;
+        [Min(0f), InspectorName("레벨당 피해 배율 증가")]
+        [Tooltip("레벨 1을 기준으로 1레벨 오를 때마다 더해지는 피해 배율입니다. 0이면 레벨에 따라 변하지 않습니다.")]
+        public float damageRatioPerLevel;
         [Min(0.1f), InspectorName("기본 폭발 반경")]
         [Tooltip("효과 범위 1배일 때의 기본 크기입니다. 폭발 연출과 피해 반경에 함께 적용합니다.")]
         public float explosionRadius = 0.75f;
         [Min(1)] public int maxTargets = 4;
         [Tooltip("열충격 발동 위치에서 한 번 재생할 폭발 연출")]
         public ThermalShockExplosionVFX explosionEffectPrefab;
+        [InspectorName("발동 시 화상·냉기 소모")]
+        [Tooltip("활성화하면 열충격 발동 시 대상의 화상(전체 중첩)과 냉기 상태를 모두 제거합니다.")]
+        public bool consumeStatuses;
+        [Min(0f), InspectorName("대상별 재발동 대기시간")]
+        [Tooltip("같은 적에게 열충격이 다시 발동하기까지의 최소 대기시간(초)입니다. 0이면 제한이 없습니다.")]
+        public float perTargetCooldown;
 
         [NonSerialized] private EventManager eventManager;
         [NonSerialized] private ObjectPoolManager effectPool;
         [NonSerialized] private PlayerManager cachedPlayerManager;
+        [NonSerialized] private Dictionary<EnemyBase, float> targetCooldownEndTimes;
+        [NonSerialized] private float appliedDamageRatio;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
         {
@@ -227,9 +238,12 @@ namespace Nytherion.Gameplay.Relics.Modules
             cachedPlayerManager = playerManager;
             eventManager = playerManager != null ? playerManager.EventManager : null;
             effectPool = playerManager != null ? playerManager.ObjectPool : null;
+            appliedDamageRatio = Mathf.Max(0f, damageRatio + Mathf.Max(0f, damageRatioPerLevel) * Mathf.Max(0, level - 1));
             if (eventManager != null)
             {
                 eventManager.OnEnemyDamagedByPlayerDetailed += HandleEnemyDamaged;
+                eventManager.OnEnemySpawned += HandleEnemyReset;
+                eventManager.OnEnemyDied += HandleEnemyReset;
             }
         }
 
@@ -238,10 +252,43 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (eventManager != null)
             {
                 eventManager.OnEnemyDamagedByPlayerDetailed -= HandleEnemyDamaged;
+                eventManager.OnEnemySpawned -= HandleEnemyReset;
+                eventManager.OnEnemyDied -= HandleEnemyReset;
             }
+            targetCooldownEndTimes?.Clear();
+            appliedDamageRatio = 0f;
             eventManager = null;
             effectPool = null;
             cachedPlayerManager = null;
+        }
+
+        private void HandleEnemyReset(EnemyBase enemy)
+        {
+            if (enemy != null && targetCooldownEndTimes != null)
+            {
+                targetCooldownEndTimes.Remove(enemy);
+            }
+        }
+
+        private void PruneExpiredCooldowns(float now)
+        {
+            if (targetCooldownEndTimes == null || targetCooldownEndTimes.Count == 0) return;
+
+            List<EnemyBase> staleTargets = null;
+            foreach (KeyValuePair<EnemyBase, float> pair in targetCooldownEndTimes)
+            {
+                if (pair.Key == null || pair.Key.isDead || !pair.Key.gameObject.activeInHierarchy || now >= pair.Value)
+                {
+                    staleTargets ??= new List<EnemyBase>();
+                    staleTargets.Add(pair.Key);
+                }
+            }
+
+            if (staleTargets == null) return;
+            for (int i = 0; i < staleTargets.Count; i++)
+            {
+                targetCooldownEndTimes.Remove(staleTargets[i]);
+            }
         }
 
         private void HandleEnemyDamaged(PlayerDamageEventData eventData)
@@ -249,6 +296,15 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (eventData.IsChainDamage || eventData.IsDamageOverTime ||
                 eventData.Target == null ||
                 !eventData.Target.TryGetComponent(out StatusEffectManager statusManager))
+            {
+                return;
+            }
+
+            float cooldown = Mathf.Max(0f, perTargetCooldown);
+            float now = Time.time;
+            if (cooldown > 0f && targetCooldownEndTimes != null &&
+                targetCooldownEndTimes.TryGetValue(eventData.Target, out float cooldownEnd) &&
+                now < cooldownEnd)
             {
                 return;
             }
@@ -261,12 +317,25 @@ namespace Nytherion.Gameplay.Relics.Modules
                 return;
             }
 
+            if (cooldown > 0f)
+            {
+                PruneExpiredCooldowns(now);
+                targetCooldownEndTimes ??= new Dictionary<EnemyBase, float>();
+                targetCooldownEndTimes[eventData.Target] = now + cooldown;
+            }
+
+            if (consumeStatuses)
+            {
+                while (statusManager.RemoveEffect<FireEffect>()) { }
+                while (statusManager.RemoveEffect<IceEffect>()) { }
+            }
+
             // 발동 시점의 효과 범위를 연출과 피해 판정에 동일하게 적용합니다.
             float size = cachedPlayerManager != null && cachedPlayerManager.currentPlayerData != null
                 ? Mathf.Max(0.01f, cachedPlayerManager.currentPlayerData.projectileSizeMultiplier) : 1f;
             float radius = Mathf.Max(0.1f, explosionRadius) * size;
             PlayExplosion(eventData.Target, radius);
-            DamageNearby(eventData.Target, eventData.DamageAmount * damageRatio, radius);
+            DamageNearby(eventData.Target, eventData.DamageAmount * appliedDamageRatio, radius);
         }
 
         private void PlayExplosion(EnemyBase origin, float radius)
@@ -305,6 +374,9 @@ namespace Nytherion.Gameplay.Relics.Modules
     public sealed class CorrosiveFlameEffect : RelicEffectBase
     {
         [Min(1f)] public float tickDamageMultiplier = 1.25f;
+        [Min(0f), InspectorName("레벨당 지속 피해 배율 증가")]
+        [Tooltip("레벨 1을 기준으로 1레벨 오를 때마다 더해지는 지속 피해 배율입니다. 0이면 레벨에 따라 변하지 않습니다.")]
+        public float tickDamageMultiplierPerLevel;
         [Range(0.1f, 1f)] public float tickIntervalMultiplier = 0.75f;
 
         [NonSerialized] private CorrosiveFlameRuntime appliedRuntime;
@@ -319,7 +391,10 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 appliedRuntime = playerManager.gameObject.AddComponent<CorrosiveFlameRuntime>();
             }
-            appliedRuntime.SetBonus(this, tickDamageMultiplier, tickIntervalMultiplier);
+            float effectiveDamageMultiplier = Mathf.Max(
+                1f,
+                tickDamageMultiplier + Mathf.Max(0f, tickDamageMultiplierPerLevel) * Mathf.Max(0, level - 1));
+            appliedRuntime.SetBonus(this, effectiveDamageMultiplier, tickIntervalMultiplier);
         }
 
         public override void RemoveEffect(PlayerManager playerManager, int level)

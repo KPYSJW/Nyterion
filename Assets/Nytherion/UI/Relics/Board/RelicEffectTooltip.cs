@@ -22,6 +22,18 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField, Min(0f)] private float requirementIconSpacing = 8f;
         [SerializeField] private Vector2 cursorOffset = new Vector2(15f, 15f);
 
+        [Header("유물창 확정 디자인 세트 툴팁")]
+        [SerializeField] private bool useWindowStyle;
+        [SerializeField] private TextMeshProUGUI countText;
+        [SerializeField] private Image backgroundImage;
+        [SerializeField] private RectTransform outerBorderRect;
+
+        private const float WindowTooltipWidth = RelicWindowLayout.SetTooltipTotalWidthPx;
+        private const float WindowBodyWidth = RelicWindowLayout.SetTooltipBodyWidthPx;
+        private const float WindowBodyTop = RelicWindowLayout.SetTooltipBodyTopDots * RelicWindowLayout.DotToPx;
+        private const float WindowBottomPadding = RelicWindowLayout.SetTooltipBottomPaddingDots * RelicWindowLayout.DotToPx;
+        private const float WindowParagraphSpacing = 50f;        // 24px 폰트에서 +12px 문단 간격 = 12/24*100 = 50
+
         private readonly Vector3[] corners = new Vector3[4];
         private readonly List<Image> requirementIconViews = new List<Image>();
         private IReadOnlyList<Sprite> requirementIcons;
@@ -42,8 +54,11 @@ namespace Nytherion.UI.RelicBoard
         private void LateUpdate()
         {
             if (!visible) return;
-            UpdateTitleIconPosition();
-            UpdateRequirementIconPositions();
+            if (!useWindowStyle)
+            {
+                UpdateTitleIconPosition();
+                UpdateRequirementIconPositions();
+            }
             UpdatePosition();
         }
 
@@ -53,9 +68,18 @@ namespace Nytherion.UI.RelicBoard
         }
 
         public void Show(string title, string description, Color? titleColor = null, Sprite icon = null,
-            IReadOnlyList<Sprite> requirementIcons = null)
+            IReadOnlyList<Sprite> requirementIcons = null, string countLabel = null)
         {
             gameObject.SetActive(true);
+            if (panelRect == null) panelRect = (RectTransform)transform;
+            if (canvas == null) canvas = GetComponentInParent<Canvas>()?.rootCanvas;
+
+            if (useWindowStyle)
+            {
+                ShowWindowStyle(title, description, titleColor, icon, countLabel);
+                return;
+            }
+
             titleText.text = title;
             titleText.color = titleColor ?? defaultTitleColor;
             if (titleIcon != null)
@@ -72,6 +96,77 @@ namespace Nytherion.UI.RelicBoard
             visible = true;
             UpdateTitleIconPosition();
             UpdateRequirementIconPositions();
+            UpdatePosition();
+        }
+
+        private void ShowWindowStyle(string title, string description, Color? titleColor, Sprite icon, string countLabel)
+        {
+            Color resolvedColor = titleColor ?? defaultTitleColor;
+            if (titleText != null)
+            {
+                titleText.color = resolvedColor;
+                RelicWindowTextUtility.FitStepText(titleText, title, RelicWindowLayout.SetTooltipTitleMaxWidthPx, true);
+            }
+
+            if (countText != null)
+            {
+                countText.color = resolvedColor;
+                countText.text = countLabel ?? string.Empty;
+                countText.gameObject.SetActive(!string.IsNullOrEmpty(countLabel));
+            }
+
+            if (titleIcon != null)
+            {
+                titleIcon.sprite = icon;
+                titleIcon.type = Image.Type.Simple;
+                titleIcon.preserveAspect = true;
+                titleIcon.color = Color.white;
+                titleIcon.enabled = icon != null;
+            }
+
+            if (descriptionText != null)
+            {
+                descriptionText.fontSize = RelicWindowTextUtility.SmallFontSize;
+                descriptionText.fontStyle = FontStyles.Normal;
+                descriptionText.enableAutoSizing = false;
+                descriptionText.enableWordWrapping = true;
+                descriptionText.richText = true;
+                descriptionText.lineSpacing = RelicWindowTextUtility.LineSpacing24To36;
+                descriptionText.paragraphSpacing = WindowParagraphSpacing;
+                string formattedDescription = description ?? string.Empty;
+                int indentPx = Mathf.RoundToInt(RelicWindowLayout.SetTooltipIndentPx);
+                formattedDescription = formattedDescription
+                    .Replace("<margin-left=54><line-indent=-54>", $"<margin-left={indentPx}><line-indent=-{indentPx}>");
+                descriptionText.text = formattedDescription;
+
+                Vector2 preferred = descriptionText.GetPreferredValues(descriptionText.text, WindowBodyWidth, Mathf.Infinity);
+                float unit = RelicWindowLayout.DotToPx;
+                float bodyHeight = Mathf.Max(36f, Mathf.Ceil(preferred.y / unit) * unit);
+                descriptionText.rectTransform.sizeDelta = new Vector2(WindowBodyWidth, bodyHeight + 12f);
+
+                float totalHeight = Mathf.Ceil((WindowBodyTop + bodyHeight + WindowBottomPadding) / unit) * unit;
+                panelRect.sizeDelta = new Vector2(WindowTooltipWidth, totalHeight);
+                if (outerBorderRect != null)
+                {
+                    float margin = RelicWindowLayout.Dots(RelicWindowLayout.SetTooltipOuterMarginDots);
+                    outerBorderRect.sizeDelta = new Vector2(WindowTooltipWidth + margin, totalHeight + margin);
+                }
+            }
+
+            if (backgroundImage != null && backgroundImage.sprite != null && canvas != null)
+            {
+                backgroundImage.type = Image.Type.Sliced;
+                backgroundImage.pixelsPerUnitMultiplier = (canvas.referencePixelsPerUnit / backgroundImage.sprite.pixelsPerUnit) / RelicWindowLayout.DotToPx;
+            }
+
+            if (canvasGroup != null)
+            {
+                canvasGroup.interactable = false;
+                canvasGroup.blocksRaycasts = false;
+                canvasGroup.alpha = 1f;
+            }
+            visible = true;
+            transform.SetAsLastSibling();
             UpdatePosition();
         }
 
