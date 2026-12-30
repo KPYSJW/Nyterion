@@ -41,15 +41,6 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
 
             bool isMet = activeChainCount > 0 && activeChainCount % 2 == 0;
-            if (isMet)
-            {
-                ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                if (progressionManager != null)
-                {
-                    progressionManager.ProcessAction(ProgressionType.SqueakyGearTrigger, 1);
-                }
-            }
-
             return isMet;
         }
     }

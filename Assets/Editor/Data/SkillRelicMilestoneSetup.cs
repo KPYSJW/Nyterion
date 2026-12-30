@@ -252,19 +252,20 @@ namespace Nytherion.Editor
                 }
                 Require(skillsGranted == 0, "업적 달성으로 스킬 직접 부여 없음", results);
 
-                MilestoneData kill100 = AssetDatabase.LoadAssetAtPath<MilestoneData>(DataRoot + "Progression/Kill100_Milestone.asset");
+                MilestoneData kill300 = AssetDatabase.LoadAssetAtPath<MilestoneData>(DataRoot + "Progression/Achievements/achv_kill_300.asset");
+                RelicData skull = AssetDatabase.LoadAssetAtPath<RelicData>(DataRoot + "Relics/SkillRelics/AncientSkull.asset");
+                manager.LoadFromSaveData(new SaveData());
+                manager.AddProgress(kill300, 299);
+                Require(!manager.IsRelicUnlocked(skull) && !canDraw(skull), "적 299마리 처치: 고대해골 뽑기 차단", results);
+                manager.AddProgress(kill300, 1);
+                Require(manager.IsRelicUnlocked(skull) && canDraw(skull), "적 300마리 처치: 고대해골 뽑기 해금", results);
+
+                MilestoneData demonSlime = AssetDatabase.LoadAssetAtPath<MilestoneData>(DataRoot + "Progression/Achievements/achv_boss_demon_slime.asset");
                 RelicData slime = AssetDatabase.LoadAssetAtPath<RelicData>(DataRoot + "Relics/SkillRelics/SlimeSpecimen.asset");
                 manager.LoadFromSaveData(new SaveData());
-                manager.AddProgress(kill100, 99);
-                Require(!manager.IsRelicUnlocked(slime) && !canDraw(slime), "적 99마리 처치: 슬라임 표본 뽑기 차단", results);
-                manager.AddProgress(kill100, 1);
-                Require(manager.IsRelicUnlocked(slime) && canDraw(slime), "적 100마리 처치: 슬라임 표본 뽑기 해금", results);
-
-                var oldSlimeSave = new SaveData();
-                oldSlimeSave.progressionState.completedMilestones.Add("Drone");
-                manager.LoadFromSaveData(JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(oldSlimeSave)));
-                Require(manager.IsRelicUnlocked(slime) && canDraw(slime) && !manager.IsMilestoneCompleted(kill100.milestoneID),
-                    "기존 슬라임 업적 완료 기록의 뽑기 해금 유지", results);
+                Require(!manager.IsRelicUnlocked(slime) && !canDraw(slime), "데몬 슬라임 미처치: 슬라임 표본 뽑기 차단", results);
+                manager.AddProgress(demonSlime, 1);
+                Require(manager.IsRelicUnlocked(slime) && canDraw(slime), "데몬 슬라임 처치: 슬라임 표본 뽑기 해금", results);
 
                 manager.LoadFromSaveData(new SaveData());
                 foreach (string path in new[] { "Relics/SimpleStats/BeastScale.asset", "Relics/SimpleStats/WindGuide.asset" })

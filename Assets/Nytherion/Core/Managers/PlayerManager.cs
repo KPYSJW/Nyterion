@@ -177,14 +177,6 @@ namespace Nytherion.Core.Managers
                         Debug.Log("[PlayerManager] 치명타 적중! 네잎클로버(LuckyClover) 효과 발동! 대쉬 쿨타임 초기화!");
 
                         luckyCloverResetCountInBattle++;
-                        if (luckyCloverResetCountInBattle >= 3)
-                        {
-                            ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                            if (progressionManager != null)
-                            {
-                                progressionManager.ProcessAction(ProgressionType.LuckyCloverResetInOneBattle, 1);
-                            }
-                        }
                     }
                 }
             }

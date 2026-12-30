@@ -100,12 +100,6 @@ namespace Nytherion.Core.Managers
                         {
                             amount *= 2;
                             if (GameManager.IsVerboseLogging()) Debug.Log("[CurrencyDataManager] 보석 무더기(Gem Pile) 효과 발동! 획득 골드 2배!");
-
-                            ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                            if (progressionManager != null)
-                            {
-                                progressionManager.ProcessAction(ProgressionType.TornPouchTrigger, 1);
-                            }
                         }
                     }
 

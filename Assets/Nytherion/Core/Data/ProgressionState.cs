@@ -20,5 +20,11 @@ namespace Nytherion.Core.Data
         public List<MilestoneProgressEntry> activeProgresses = new List<MilestoneProgressEntry>();
 
         public List<string> unlockedProjectiles = new List<string>();
+
+        public int runSkillUseCount;
+
+        public string runFirstKillWeaponId = "";
+
+        public bool runWeaponChanged;
     }
 }

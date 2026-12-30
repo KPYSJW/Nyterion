@@ -23,13 +23,14 @@ namespace Nytherion.Editor
 
         private static readonly (string childName, string assetPath, float posX)[] Entries =
         {
-            ("Inventory", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Inventory.png", -60f),
-            ("Relic", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Relic.png", 0f),
-            ("Skill", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Skill.png", 60f),
+            ("Inventory", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Inventory.png", -90f),
+            ("Relic", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Relic.png", -30f),
+            ("Skill", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Skill.png", 30f),
+            ("Progression", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Progression.png", 90f),
         };
 
         private static readonly Vector2 IconSize = new Vector2(48f, 54f);
-        private static readonly Vector2 RootSize = new Vector2(168f, 54f);
+        private static readonly Vector2 RootSize = new Vector2(228f, 54f);
         private static readonly Vector2 RootAnchor = new Vector2(0.5f, 0f);
         private static readonly Vector2 RootPosition = new Vector2(0f, 16f);
 

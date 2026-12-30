@@ -283,6 +283,7 @@ namespace Nytherion.GamePlay.Characters.Enemy
             }
 
             UpdateActiveBossRegistration(true);
+            eventManager?.TriggerEnemySpawned(this);
         }
 
         protected virtual void OnEnable()

@@ -3,6 +3,7 @@ using Nytherion.Core.Enums;
 using Nytherion.Core.Data;
 using System.Collections.Generic;
 using Nytherion.Core.Utils;
+using Nytherion.Data.ScriptableObjects.Enemy;
 
 namespace Nytherion.Data.ScriptableObjects.Progression
 {
@@ -12,6 +13,7 @@ namespace Nytherion.Data.ScriptableObjects.Progression
         [Header("Milestone Info")]
         public string milestoneID;
         public string title;
+        public string conditionText;
         [TextArea(3, 5)]
         public string description;
         public string DisplayTitle => LocalizationText.Get(
@@ -19,6 +21,18 @@ namespace Nytherion.Data.ScriptableObjects.Progression
             LocalizationKeys.MilestoneTitle(milestoneID),
             title,
             title);
+        public string DisplayCondition
+        {
+            get
+            {
+                string fallback = string.IsNullOrEmpty(conditionText) ? description : conditionText;
+                return LocalizationText.Get(
+                    LocalizationTables.Progression,
+                    LocalizationKeys.MilestoneCondition(milestoneID),
+                    fallback,
+                    fallback);
+            }
+        }
         public string Description => LocalizationText.Get(
             LocalizationTables.Progression,
             LocalizationKeys.MilestoneDescription(milestoneID),
@@ -51,6 +65,8 @@ namespace Nytherion.Data.ScriptableObjects.Progression
         public ProgressionType progressionType;
         [Min(1)]
         public int targetValue = 1;
+        [Tooltip("보스 처치 등 특정 적을 대상으로 하는 업적의 대상 EnemyData 참조")]
+        public EnemyData targetEnemy;
 
         [Header("Prerequisites")]
         public MilestoneData[] requiredMilestones;

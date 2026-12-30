@@ -22,6 +22,7 @@ namespace Nytherion.Core.Managers
 
         public event System.Action OnChapterChanged;
         public event System.Action OnGameCleared;
+        public event System.Action OnRunReset;
         private bool gameClearReported;
 
         private SceneTransitionManager sceneTransitionManager;
@@ -182,6 +183,7 @@ namespace Nytherion.Core.Managers
             CurrentStage = startingStage;
             gameClearReported = false;
             if (chapterChanged) OnChapterChanged?.Invoke();
+            OnRunReset?.Invoke();
             return true;
         }
 

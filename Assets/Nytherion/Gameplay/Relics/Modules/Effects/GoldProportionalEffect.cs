@@ -86,12 +86,6 @@ namespace Nytherion.Gameplay.Relics.Modules
                 if (damageIncrease >= maxDamageIncrease)
                 {
                     damageIncrease = maxDamageIncrease;
-
-                    ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                    if (progressionManager != null)
-                    {
-                        progressionManager.ProcessAction(ProgressionType.MaxGoldSnoutBuff, 1);
-                    }
                 }
 
                 ClearModifiers();

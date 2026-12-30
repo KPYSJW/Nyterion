@@ -16,10 +16,13 @@ namespace Nytherion.UI.Skill
     /// </summary>
     public class SkillUIController : UIPanelBase, IInitializable
     {
-        public const float StorageSlotSize = 128f;
+        public const float StorageSlotSize = 120f;
+        public const float StorageSlotSpacing = 18f;
+        public const float EquipSlotSize = 174f;
         public const int StorageColumns = 4;
         public const int StorageRows = 4;
         public const int StorageSlotsPerPage = StorageColumns * StorageRows;
+        private const float DisabledButtonAlpha = 0.45f;
 
         protected override bool UsesBookOpenSound => true;
         [Header("Toggle Settings")]
@@ -265,6 +268,8 @@ namespace Nytherion.UI.Skill
             if (layout != null)
             {
                 layout.cellSize = Vector2.one * StorageSlotSize;
+                layout.spacing = Vector2.one * StorageSlotSpacing;
+                layout.padding = new RectOffset(0, 0, 0, 0);
                 layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
                 layout.constraintCount = StorageColumns;
             }
@@ -376,7 +381,7 @@ namespace Nytherion.UI.Skill
                 occupiedRange = i + 1;
                 occupiedCount++;
             }
-            if (storageSortButton != null) storageSortButton.interactable = occupiedCount > 1;
+            SetButtonInteractable(storageSortButton, occupiedCount > 1);
 
             storagePageCount = Mathf.Max(1, Mathf.CeilToInt(occupiedRange / (float)StorageSlotsPerPage));
             storagePage = Mathf.Clamp(storagePage, 0, storagePageCount - 1);
@@ -386,18 +391,28 @@ namespace Nytherion.UI.Skill
 
             if (previousPageButton != null)
             {
-                previousPageButton.gameObject.SetActive(storagePageCount > 1);
-                previousPageButton.interactable = storagePage > 0;
+                previousPageButton.gameObject.SetActive(true);
+                SetButtonInteractable(previousPageButton, storagePage > 0);
             }
             if (nextPageButton != null)
             {
-                nextPageButton.gameObject.SetActive(storagePageCount > 1);
-                nextPageButton.interactable = storagePage + 1 < storagePageCount;
+                nextPageButton.gameObject.SetActive(true);
+                SetButtonInteractable(nextPageButton, storagePage + 1 < storagePageCount);
             }
             if (pageText != null)
             {
-                pageText.gameObject.SetActive(storagePageCount > 1);
-                pageText.text = $"{storagePage + 1}/{storagePageCount}";
+                pageText.gameObject.SetActive(true);
+                pageText.text = $"{storagePage + 1} / {storagePageCount}";
+            }
+        }
+
+        private static void SetButtonInteractable(Button button, bool interactable)
+        {
+            if (button == null) return;
+            button.interactable = interactable;
+            if (button.targetGraphic != null)
+            {
+                button.targetGraphic.color = new Color(1f, 1f, 1f, interactable ? 1f : DisabledButtonAlpha);
             }
         }
 

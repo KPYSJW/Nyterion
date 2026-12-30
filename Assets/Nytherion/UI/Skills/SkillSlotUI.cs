@@ -19,7 +19,9 @@ namespace Nytherion.UI.Skill
         [Tooltip("슬롯의 고유 인덱스 번호")]
         public int slotIndex;
 
-        [SerializeField] private Image skillIcon; 
+        [SerializeField] private Image skillIcon;
+        [SerializeField] private Sprite filledSprite;
+        [SerializeField] private Sprite emptySprite;
 
         private SkillTooltip skillTooltip;
         private SkillData currentSkill;
@@ -61,7 +63,7 @@ namespace Nytherion.UI.Skill
             skillTooltip = tooltip;
             currentSkill = skill;
             skillDataManager = manager;
-            PixelPerfectSlotFrame.Apply(GetComponent<Image>());
+            ApplySlotBackground(skill != null);
 
             if (skillIcon == null) return;
 
@@ -72,7 +74,7 @@ namespace Nytherion.UI.Skill
             {
                 RectTransform iconRect = skillIcon.rectTransform;
                 iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-                iconRect.sizeDelta = Vector2.one * (slotType == SkillSlotType.Storage ? 96f : 128f);
+                iconRect.sizeDelta = Vector2.one * 96f;
                 iconRect.anchoredPosition = Vector2.zero;
                 iconRect.localScale = Vector3.one;
             }
@@ -234,6 +236,32 @@ namespace Nytherion.UI.Skill
             {
                 OnDropSkill?.Invoke(draggedSlot, this);
             }
+        }
+
+        private void ApplySlotBackground(bool hasSkill)
+        {
+            Image background = GetComponent<Image>();
+            if (background == null) return;
+
+            if (filledSprite != null || emptySprite != null)
+            {
+                Sprite targetSprite = hasSkill
+                    ? (filledSprite != null ? filledSprite : emptySprite)
+                    : (emptySprite != null ? emptySprite : filledSprite);
+                if (targetSprite != null) background.sprite = targetSprite;
+                background.color = Color.white;
+
+                if (background.sprite != null && background.sprite.border == Vector4.zero)
+                {
+                    PixelPerfectSlotFrame frame = GetComponent<PixelPerfectSlotFrame>();
+                    if (frame != null) frame.enabled = false;
+                    background.type = Image.Type.Simple;
+                    background.preserveAspect = true;
+                    return;
+                }
+            }
+
+            PixelPerfectSlotFrame.Apply(background);
         }
 
         public SkillData GetSkill() => currentSkill;

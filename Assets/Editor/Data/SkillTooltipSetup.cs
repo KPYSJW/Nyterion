@@ -139,6 +139,13 @@ namespace Nytherion.Editor
         [MenuItem("Tools/Nytherion/Skills/Create Skill Tooltip")]
         public static void Create()
         {
+            SkillBookSetup.BuildSkillTooltipPrefabAndLinkController();
+            Directory.CreateDirectory(Output);
+            File.WriteAllText(Output + "/setup.txt", "PASS: 보라색 책 스킬 툴팁 프리팹 생성 및 SkillUIController Inspector 참조 연결 완료");
+        }
+
+        private static void CreateLegacyUnused()
+        {
             var collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationTables.UI);
             if (collection != null)
             {

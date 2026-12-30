@@ -388,6 +388,19 @@ namespace Nytherion.Editor.Localization
                     LocalizationKeys.MilestoneTitle(milestone.milestoneID),
                     title.Korean,
                     title.English);
+                string koreanCondition = string.IsNullOrWhiteSpace(milestone.conditionText)
+                    ? koreanDescription
+                    : milestone.conditionText;
+                string englishCondition = LocalizationTranslationCatalog.MilestoneEnglishConditions.TryGetValue(
+                    milestone.milestoneID,
+                    out string translatedCondition)
+                    ? translatedCondition
+                    : koreanCondition;
+                SetEntry(
+                    LocalizationTables.Progression,
+                    LocalizationKeys.MilestoneCondition(milestone.milestoneID),
+                    koreanCondition,
+                    englishCondition);
                 SetEntry(
                     LocalizationTables.Progression,
                     LocalizationKeys.MilestoneDescription(milestone.milestoneID),

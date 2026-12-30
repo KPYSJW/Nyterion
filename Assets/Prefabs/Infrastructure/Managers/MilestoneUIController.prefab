@@ -49,6 +49,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controlledCanvasGroup: {fileID: 0}
+  playOpenSound: 0
+  closeSoundOverride: {fileID: 0}
   OnPanelOpened:
     m_PersistentCalls:
       m_Calls: []
@@ -57,4 +59,5 @@ MonoBehaviour:
       m_Calls: []
   slotPrefab: {fileID: 3772548083136990253, guid: f2932e269c5bc224c9f50bea431d85c2, type: 3}
   milestonesToDisplay: []
-  unifiedTitle: Milestones
+  milestoneDatabase: {fileID: 11400000, guid: 29ff1741daf88294697b2fe426eb1d9f, type: 2}
+  unifiedTitle: Achievements

@@ -87,7 +87,11 @@ public class GameSceneLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<RelicCollectAllController>();
         builder.RegisterEntryPoint<CombatDamageNumberPresenter>();
         builder.RegisterEntryPoint<DeathScreenController>();
+        builder.RegisterEntryPoint<AchievementTracker>().AsSelf();
         builder.RegisterEntryPoint<MilestoneNotificationController>().AsSelf();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        builder.RegisterEntryPoint<AchievementDebugTestController>().AsSelf();
+#endif
 
         if (progressionDebugUI != null)
         {

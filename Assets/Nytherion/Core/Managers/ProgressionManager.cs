@@ -28,7 +28,15 @@ namespace Nytherion.Core.Managers
 
         int GetCurrentProgress(string milestoneId);
         void AddProgress(MilestoneData milestone, int amount = 1);
+        void SetProgress(MilestoneData milestone, int value);
+        void SetBestProgress(ProgressionType type, int value);
         void ProcessAction(ProgressionType type, int amount = 1);
+        void ResetRunProgress();
+        int RunSkillUseCount { get; }
+        string RunFirstKillWeaponId { get; }
+        bool RunWeaponChanged { get; }
+        int IncrementRunSkillUseCount();
+        void RecordRunKillWeapon(string weaponId);
 
         event Action<string, int, int> OnMilestoneProgressUpdated;
 
@@ -49,6 +57,10 @@ namespace Nytherion.Core.Managers
         [SerializeField] private MilestoneDatabaseSO milestoneDatabase;
 
         private ProgressionState state = new ProgressionState();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private ProgressionState debugTestBackupState;
+        public bool IsDebugTestSessionActive => debugTestBackupState != null;
+#endif
         private System.Collections.Generic.List<GameObject> unlockedProjectilePrefabs = new System.Collections.Generic.List<GameObject>();
 
         private System.Collections.Generic.Dictionary<string, MilestoneData> milestoneLookup = new System.Collections.Generic.Dictionary<string, MilestoneData>();
@@ -107,63 +119,33 @@ namespace Nytherion.Core.Managers
 
         private void SubscribeToEvents()
         {
-            if (eventManager == null) return;
-
-            eventManager.OnEnemyDied += (enemy) => ProcessAction(ProgressionType.KillEnemy, 1);
-            eventManager.OnEnemyDamagedByPlayer += (damage) => ProcessAction(ProgressionType.DealDamage, (int)damage);
-            eventManager.OnBossClearedEvent += (stage) => {
-                ProcessAction(ProgressionType.ClearFloor, 1);
-
-                // 구석 조약돌 (CornerStone) 가장자리 배치 상태로 보스 클리어 업적 연동
-                if (relicManager != null)
-                {
-                    bool isCornerStoneMet = false;
-                    foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
-                    {
-                        RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "CornerStone" && !block.SourceData.isDisabled)
-                        {
-                            int r = pair.Value.y;
-                            int c = pair.Value.x;
-                            if (r == 0 || r == relicManager.GridRows - 1 || c == 0 || c == relicManager.GridColumns - 1)
-                            {
-                                isCornerStoneMet = true;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (isCornerStoneMet)
-                    {
-                        ProcessAction(ProgressionType.ComfyCornerClear, 1);
-                    }
-                }
-
-                // 유리 칼 (Glass Sword) 장착 상태로 보스 클리어 업적 연동
-                if (relicManager != null)
-                {
-                    bool isGlassCapEquipped = false;
-                    foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
-                    {
-                        RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "Glass Sword" && !block.SourceData.isDisabled)
-                        {
-                            isGlassCapEquipped = true;
-                            break;
-                        }
-                    }
-
-                    if (isGlassCapEquipped)
-                    {
-                        ProcessAction(ProgressionType.GlassCapBossClear, 1);
-                    }
-                }
-            };
+            if (eventManager != null)
+            {
+                eventManager.OnEnemyDamagedByPlayer += HandleEnemyDamagedByPlayer;
+            }
 
             if (currencyDataManager != null)
             {
                 currencyDataManager.OnDataChanged += HandleCurrencyChanged;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (eventManager != null)
+            {
+                eventManager.OnEnemyDamagedByPlayer -= HandleEnemyDamagedByPlayer;
+            }
+
+            if (currencyDataManager != null)
+            {
+                currencyDataManager.OnDataChanged -= HandleCurrencyChanged;
+            }
+        }
+
+        private void HandleEnemyDamagedByPlayer(float damage)
+        {
+            ProcessAction(ProgressionType.DealDamage, (int)damage);
         }
 
         private void HandleCurrencyChanged(CurrencyChangeData data)
@@ -466,6 +448,101 @@ namespace Nytherion.Core.Managers
             }
         }
 
+        public int RunSkillUseCount => state.runSkillUseCount;
+        public string RunFirstKillWeaponId => state.runFirstKillWeaponId ?? string.Empty;
+        public bool RunWeaponChanged => state.runWeaponChanged;
+
+        public void SetProgress(MilestoneData milestone, int value)
+        {
+            if (milestone == null || IsMilestoneCompleted(milestone.milestoneID)) return;
+
+            int clamped = Mathf.Clamp(value, 0, milestone.targetValue);
+            var progress = state.activeProgresses.Find(p => p.milestoneID == milestone.milestoneID);
+            if (progress == null)
+            {
+                if (clamped <= 0) return;
+                progress = new MilestoneProgressEntry { milestoneID = milestone.milestoneID, currentValue = 0 };
+                state.activeProgresses.Add(progress);
+            }
+
+            if (progress.currentValue == clamped) return;
+
+            progress.currentValue = clamped;
+            OnMilestoneProgressUpdated?.Invoke(milestone.milestoneID, progress.currentValue, milestone.targetValue);
+
+            if (progress.currentValue >= milestone.targetValue)
+            {
+                CompleteMilestone(milestone);
+                state.activeProgresses.Remove(progress);
+            }
+            else if (progress.currentValue <= 0)
+            {
+                state.activeProgresses.Remove(progress);
+            }
+        }
+
+        public void SetBestProgress(ProgressionType type, int value)
+        {
+            if (!milestonesByType.TryGetValue(type, out List<MilestoneData> milestones)) return;
+
+            foreach (MilestoneData milestone in milestones)
+            {
+                if (!IsMilestoneAvailable(milestone)) continue;
+                int current = GetCurrentProgress(milestone.milestoneID);
+                if (value > current)
+                {
+                    SetProgress(milestone, value);
+                }
+            }
+        }
+
+        public int IncrementRunSkillUseCount()
+        {
+            state.runSkillUseCount++;
+            if (milestonesByType.TryGetValue(ProgressionType.UseSkillInRun, out List<MilestoneData> milestones))
+            {
+                foreach (MilestoneData milestone in milestones)
+                {
+                    if (IsMilestoneAvailable(milestone))
+                    {
+                        SetProgress(milestone, state.runSkillUseCount);
+                    }
+                }
+            }
+            return state.runSkillUseCount;
+        }
+
+        public void RecordRunKillWeapon(string weaponId)
+        {
+            if (string.IsNullOrEmpty(weaponId)) return;
+            if (string.IsNullOrEmpty(state.runFirstKillWeaponId))
+            {
+                state.runFirstKillWeaponId = weaponId;
+            }
+            else if (!string.Equals(state.runFirstKillWeaponId, weaponId, StringComparison.Ordinal))
+            {
+                state.runWeaponChanged = true;
+            }
+        }
+
+        public void ResetRunProgress()
+        {
+            state.runSkillUseCount = 0;
+            state.runFirstKillWeaponId = string.Empty;
+            state.runWeaponChanged = false;
+
+            if (milestonesByType.TryGetValue(ProgressionType.UseSkillInRun, out List<MilestoneData> milestones))
+            {
+                foreach (MilestoneData milestone in milestones)
+                {
+                    if (milestone != null && !IsMilestoneCompleted(milestone.milestoneID))
+                    {
+                        SetProgress(milestone, 0);
+                    }
+                }
+            }
+        }
+
         public void ProcessAction(ProgressionType type, int amount = 1)
         {
             if (!milestonesByType.ContainsKey(type)) return;
@@ -489,16 +566,86 @@ namespace Nytherion.Core.Managers
         // --- ISaveable ---
         public override void PopulateSaveData(SaveData saveData)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            saveData.progressionState = debugTestBackupState != null
+                ? CloneProgressionState(debugTestBackupState)
+                : this.state;
+#else
             saveData.progressionState = this.state;
+#endif
         }
 
         public override void LoadFromSaveData(SaveData saveData)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            debugTestBackupState = null;
+#endif
             if (saveData.progressionState != null)
             {
                 this.state = saveData.progressionState;
+                this.state.unlockedSkills ??= new List<string>();
+                this.state.completedMilestones ??= new List<string>();
+                this.state.activeProgresses ??= new List<MilestoneProgressEntry>();
+                this.state.unlockedProjectiles ??= new List<string>();
+                this.state.runFirstKillWeaponId ??= string.Empty;
+                if (this.state.runSkillUseCount < 0) this.state.runSkillUseCount = 0;
                 OnProgressionDataLoaded?.Invoke();
             }
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 임시 업적 테스트(F11)용 상태 보관·복원 (정식 빌드 제외)
+        public void BeginDebugTestSessionIfNeeded()
+        {
+            if (debugTestBackupState == null)
+            {
+                debugTestBackupState = CloneProgressionState(state);
+            }
+        }
+
+        public bool RevertDebugTestSession()
+        {
+            if (debugTestBackupState == null) return false;
+            state = CloneProgressionState(debugTestBackupState);
+            debugTestBackupState = null;
+            OnProgressionDataLoaded?.Invoke();
+            return true;
+        }
+
+        private static ProgressionState CloneProgressionState(ProgressionState source)
+        {
+            var clone = new ProgressionState();
+            if (source == null) return clone;
+
+            if (source.unlockedSkills != null)
+                clone.unlockedSkills = new List<string>(source.unlockedSkills);
+            if (source.completedMilestones != null)
+                clone.completedMilestones = new List<string>(source.completedMilestones);
+            if (source.unlockedProjectiles != null)
+                clone.unlockedProjectiles = new List<string>(source.unlockedProjectiles);
+
+            clone.activeProgresses = new List<MilestoneProgressEntry>();
+            if (source.activeProgresses != null)
+            {
+                for (int i = 0; i < source.activeProgresses.Count; i++)
+                {
+                    MilestoneProgressEntry entry = source.activeProgresses[i];
+                    if (entry != null)
+                    {
+                        clone.activeProgresses.Add(new MilestoneProgressEntry
+                        {
+                            milestoneID = entry.milestoneID,
+                            currentValue = entry.currentValue
+                        });
+                    }
+                }
+            }
+
+            clone.runSkillUseCount = source.runSkillUseCount;
+            clone.runFirstKillWeaponId = source.runFirstKillWeaponId ?? string.Empty;
+            clone.runWeaponChanged = source.runWeaponChanged;
+            return clone;
+        }
+#endif
     }
 }

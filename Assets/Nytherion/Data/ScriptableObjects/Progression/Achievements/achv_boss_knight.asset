@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2eae4ef8975327449a1091606fd9690, type: 3}
+  m_Name: achv_boss_knight
+  m_EditorClassIdentifier: 
+  milestoneID: achv_boss_knight
+  title: "\uCCAB \uAD00\uBB38"
+  conditionText: "\uAE30\uC0AC \uCC98\uCE58"
+  description: "\uBCF4\uC2A4 \uAE30\uC0AC\uB97C \uCC98\uCE58\uD55C\uB2E4."
+  icon: {fileID: 21300000, guid: 1073be4f7aaa7424fbc413e401329463, type: 3}
+  progressionType: 19
+  targetValue: 1
+  targetEnemy: {fileID: 11400000, guid: 664259e8e8680a5468594b2dae3cbfa3, type: 2}
+  requiredMilestones: []
+  rewards:
+  - rewardType: 5
+    amount: 1
+    skillData: {fileID: 0}
+    itemData: {fileID: 0}
+    relicData: {fileID: 11400000, guid: c379d8a3d4bd9f2469a3f8cc71e38062, type: 2}

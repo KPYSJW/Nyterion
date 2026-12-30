@@ -98,15 +98,17 @@ namespace Nytherion.Editor
                 {
                     bool storage = path.Contains("StorageSlot");
                     bool skillStorage = path.Contains("SkillStorageSlot");
+                    bool skillEquip = path.Contains("SkillEquipSlot");
+                    bool isSkillSlot = skillStorage || skillEquip;
                     float slotSize = skillStorage ? SkillUIController.StorageSlotSize : storage ? RelicGridUI.StorageSlotSize :
-                        path.Contains("SkillEquipSlot") ? 160f : RelicGridUI.EquippedSlotSize;
-                    float iconSize = skillStorage ? 96f : storage ? RelicBlockDraggable.StorageIconSize :
+                        skillEquip ? SkillUIController.EquipSlotSize : RelicGridUI.EquippedSlotSize;
+                    float iconSize = isSkillSlot ? 96f : storage ? RelicBlockDraggable.StorageIconSize :
                         path.Contains("Draggable") ? RelicBlockDraggable.DragIconSize : 64f;
                     RectTransform rect = root.GetComponent<RectTransform>();
                     rect.sizeDelta = Vector2.one * slotSize;
                     Image background = root.GetComponent<Image>();
-                    // 드래그 블록의 투명 Raycast 이미지에는 테두리를 추가하지 않는다.
-                    if (background != null && !path.Contains("Draggable"))
+                    // 드래그 블록의 투명 Raycast 이미지나 책 디자인 스킬 슬롯에는 공통 테두리를 덮어쓰지 않는다.
+                    if (background != null && !path.Contains("Draggable") && !isSkillSlot)
                         ConfigureFrame(background, path.Contains("RelicSlotCell") ? equippedFrame : frame);
                     Transform iconTransform = root.transform.Find("Icon");
                     if (iconTransform != null)
@@ -143,12 +145,17 @@ namespace Nytherion.Editor
                         }
                         foreach (SkillSlotUI slot in sceneRoot.GetComponentsInChildren<SkillSlotUI>(true))
                         {
-                            ConfigureFrame(slot.GetComponent<Image>(), frame);
                             slot.GetComponent<RectTransform>().sizeDelta = Vector2.one *
-                                (slot.slotType == SkillSlotType.Storage ? SkillUIController.StorageSlotSize : 160f);
+                                (slot.slotType == SkillSlotType.Storage ? SkillUIController.StorageSlotSize : SkillUIController.EquipSlotSize);
                             SerializedObject serialized = new SerializedObject(slot);
+                            bool usesBookSprites = serialized.FindProperty("filledSprite").objectReferenceValue != null ||
+                                serialized.FindProperty("emptySprite").objectReferenceValue != null;
+                            if (!usesBookSprites)
+                            {
+                                ConfigureFrame(slot.GetComponent<Image>(), frame);
+                            }
                             Image icon = serialized.FindProperty("skillIcon").objectReferenceValue as Image;
-                            ConfigureIcon(icon, slot.slotType == SkillSlotType.Storage ? 96f : 64f);
+                            ConfigureIcon(icon, 96f);
                         }
                         foreach (RelicTooltip tooltip in sceneRoot.GetComponentsInChildren<RelicTooltip>(true))
                         {
@@ -227,11 +234,10 @@ namespace Nytherion.Editor
                         }
                         foreach (SkillSlotUI slot in root.GetComponentsInChildren<SkillSlotUI>(true))
                         {
-                            float size = slot.slotType == SkillSlotType.Storage ? SkillUIController.StorageSlotSize : 160f;
-                            if (slot.GetComponent<RectTransform>().rect.size != Vector2.one * size ||
-                                slot.GetComponent<PixelPerfectSlotFrame>() == null)
+                            float size = slot.slotType == SkillSlotType.Storage ? SkillUIController.StorageSlotSize : SkillUIController.EquipSlotSize;
+                            if (slot.GetComponent<RectTransform>().rect.size != Vector2.one * size)
                                 throw new InvalidOperationException(scene.name + " " + slot.name + " 스킬 슬롯 Inspector 규격 불일치");
-                            results.Add("PASS " + scene.name + "/" + slot.name + ": " + size + "×" + size + "·픽셀 테두리 보정");
+                            results.Add("PASS " + scene.name + "/" + slot.name + ": " + size + "×" + size);
                         }
                     }
                 }

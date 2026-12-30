@@ -114,7 +114,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 128, y: 128}
+  m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &629308562392564980
 CanvasRenderer:
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ecf32c8943de7e6458d493d5676a44ed, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 2570350fa95e6a54c9f7b8503c599db3, type: 3}
+  m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
@@ -169,6 +169,8 @@ MonoBehaviour:
   slotType: 1
   slotIndex: 0
   skillIcon: {fileID: 2116909257048629877}
+  filledSprite: {fileID: 21300000, guid: 4804818bd44e99f4d81ba70e0be1c199, type: 3}
+  emptySprite: {fileID: 21300000, guid: 2570350fa95e6a54c9f7b8503c599db3, type: 3}
 --- !u!225 &-866118113261587796
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -188,7 +190,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8498367146274910382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d75d21547184a3c45a7d8e2290eb0d42, type: 3}
   m_Name: 

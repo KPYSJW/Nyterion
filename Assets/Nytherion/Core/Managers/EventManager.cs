@@ -54,7 +54,10 @@ namespace Nytherion.Core.Managers
 
     public class EventManager : BaseManager
     {
+        public event Action<EnemyBase> OnEnemySpawned;
         public event Action<EnemyBase> OnEnemyDied;
+        public event Action OnStatueTrialCompleted;
+        public event Action OnCrystalDefenseSucceeded;
         public event Action<float> OnEnemyDamagedByPlayer;
         public event Action<float, bool> OnEnemyDamagedByPlayerWithCrit;
         public event Action<PlayerDamageEventData> OnEnemyDamagedByPlayerDetailed;
@@ -121,9 +124,21 @@ namespace Nytherion.Core.Managers
         {
             OnCloseInventoryForShop?.Invoke();
         }
+        public void TriggerEnemySpawned(EnemyBase enemy)
+        {
+            OnEnemySpawned?.Invoke(enemy);
+        }
         public void TriggerEnemyDeathEvent(EnemyBase enemy)
         {
             OnEnemyDied?.Invoke(enemy);
+        }
+        public void TriggerStatueTrialCompleted()
+        {
+            OnStatueTrialCompleted?.Invoke();
+        }
+        public void TriggerCrystalDefenseSucceeded()
+        {
+            OnCrystalDefenseSucceeded?.Invoke();
         }
         public void TriggerBossClearedEvent(StageData stage)
         {

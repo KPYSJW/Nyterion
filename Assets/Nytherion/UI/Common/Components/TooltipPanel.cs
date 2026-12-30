@@ -4,7 +4,6 @@ using TMPro;
 using Nytherion.Data.ScriptableObjects.Items;
 using Nytherion.Data.ScriptableObjects.Weapons;
 using Nytherion.Data.ScriptableObjects.Skill;
-using Nytherion.Data.ScriptableObjects.Progression;
 using Nytherion.Core.Enums;
 using Nytherion.Core.Utils;
 using UnityEngine.Localization;
@@ -42,10 +41,6 @@ namespace Nytherion.UI.Components
         private int currentSkillLevel;
         private int currentSkillExp;
         private int currentSkillRequiredExp;
-        private MilestoneData currentMilestone;
-        private bool currentMilestoneCompleted;
-        private int currentMilestoneValue;
-        private int currentMilestoneTarget;
         private bool isLocalizationSubscribed;
         private bool isInitialized;
 
@@ -228,7 +223,6 @@ namespace Nytherion.UI.Components
             currentItem = item;
             currentSlotBackgroundSprite = slotBackgroundSprite;
             currentSkill = null;
-            currentMilestone = null;
 
             SetItemImageBackground(slotBackgroundSprite);
             SetItemNameColor(item);
@@ -363,7 +357,6 @@ namespace Nytherion.UI.Components
             currentSkillLevel = level;
             currentSkillExp = currentExp;
             currentSkillRequiredExp = requiredExp;
-            currentMilestone = null;
 
             SetItemImageBackground(null);
             ResetNameTextColor();
@@ -388,108 +381,6 @@ namespace Nytherion.UI.Components
                 if (skill.icon != null)
                 {
                     itemImage.sprite = skill.icon;
-                    itemImage.preserveAspect = true;
-                    itemImage.gameObject.SetActive(true);
-                }
-                else
-                {
-                    itemImage.gameObject.SetActive(false);
-                }
-            }
-
-            panel.SetActive(true);
-            ApplyItemIconLayout();
-        }
-
-        public void ShowTooltip(MilestoneData milestone, bool isCompleted, int currentVal, int targetVal)
-        {
-            if (milestone == null) return;
-
-            currentItem = null;
-            currentSkill = null;
-            currentMilestone = milestone;
-            currentMilestoneCompleted = isCompleted;
-            currentMilestoneValue = currentVal;
-            currentMilestoneTarget = targetVal;
-
-            SetItemImageBackground(null);
-            ResetNameTextColor();
-
-            string status = isCompleted
-                ? LocalizationText.Get(
-                    LocalizationTables.UI,
-                    "ui.tooltip.milestone.completed",
-                    "달성 완료",
-                    "Completed")
-                : LocalizationText.Get(
-                    LocalizationTables.UI,
-                    "ui.tooltip.milestone.in_progress",
-                    "진행 중 ({0} / {1})",
-                    "In progress ({0} / {1})",
-                    currentVal,
-                    targetVal);
-            string statusText = $"<color={DescriptionDefaultColorHex}>{status}</color>";
-
-            string content = LocalizationText.Get(
-                LocalizationTables.UI,
-                "ui.tooltip.milestone.content",
-                "{0}\n\n상태: {1}",
-                "{0}\n\nStatus: {1}",
-                milestone.Description,
-                statusText);
-
-            if (milestone.rewards != null && milestone.rewards.Count > 0)
-            {
-                foreach (var reward in milestone.rewards)
-                {
-                    if (reward == null) continue;
-                    if (reward.rewardType == RewardType.Skill && reward.skillData != null)
-                    {
-                        content += LocalizationText.Get(
-                            LocalizationTables.UI,
-                            "ui.tooltip.reward.skill",
-                            "\n보상: {0} 스킬 획득",
-                            "\nReward: Unlock {0}",
-                            reward.skillData.DisplayName);
-                    }
-                    else if (reward.rewardType == RewardType.RelicUnlock && reward.relicData != null)
-                    {
-                        content += LocalizationText.Get(
-                            LocalizationTables.UI,
-                            "ui.tooltip.reward.relic_unlock",
-                            "\n보상: {0} 유물이 상자 뽑기에 추가",
-                            "\nReward: {0} relic added to chest pool",
-                            reward.relicData.DisplayName);
-                    }
-                    else if (reward.rewardType == RewardType.Gold)
-                    {
-                        content += LocalizationText.Get(
-                            LocalizationTables.UI,
-                            "ui.tooltip.reward.gold",
-                            "\n보상: 골드 {0}",
-                            "\nReward: {0} Gold",
-                            reward.amount);
-                    }
-                    else if (reward.rewardType == RewardType.Token)
-                    {
-                        content += LocalizationText.Get(
-                            LocalizationTables.UI,
-                            "ui.tooltip.reward.token",
-                            "\n보상: 토큰 {0}",
-                            "\nReward: {0} Tokens",
-                            reward.amount);
-                    }
-                }
-            }
-
-            SetContent(milestone.DisplayTitle, content);
-
-            if (itemImage != null)
-            {
-                Sprite displayIcon = milestone.DisplayIcon;
-                if (displayIcon != null)
-                {
-                    itemImage.sprite = displayIcon;
                     itemImage.preserveAspect = true;
                     itemImage.gameObject.SetActive(true);
                 }
@@ -535,7 +426,6 @@ namespace Nytherion.UI.Components
         {
             currentItem = null;
             currentSkill = null;
-            currentMilestone = null;
             panel.SetActive(false);
             SetItemImageBackground(null);
             ResetNameTextColor();
@@ -560,14 +450,6 @@ namespace Nytherion.UI.Components
             else if (currentSkill != null)
             {
                 ShowTooltip(currentSkill, currentSkillLevel, currentSkillExp, currentSkillRequiredExp);
-            }
-            else if (currentMilestone != null)
-            {
-                ShowTooltip(
-                    currentMilestone,
-                    currentMilestoneCompleted,
-                    currentMilestoneValue,
-                    currentMilestoneTarget);
             }
         }
 

@@ -54,15 +54,6 @@ namespace Nytherion.Gameplay.Relics.Modules
                                 }
                             }
 
-                            if (emptyCount == 4)
-                            {
-                                ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                                if (progressionManager != null)
-                                {
-                                    progressionManager.ProcessAction(ProgressionType.SocialDistancingTrigger, 1);
-                                }
-                            }
-
                             return emptyCount >= requiredEmptySlots;
                         }
                     }

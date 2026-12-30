@@ -56,7 +56,9 @@ namespace Nytherion.Editor.Localization
                 ["ui.gacha.relic_ten"] = new TranslationEntry("ui.gacha.relic_ten", "유물 x 10", "Relic x 10"),
                 ["ui.gacha.weapon_one"] = new TranslationEntry("ui.gacha.weapon_one", "무기 x 1", "Weapon x 1"),
                 ["ui.gacha.weapon_ten"] = new TranslationEntry("ui.gacha.weapon_ten", "무기 x 10", "Weapon x 10"),
-                ["ui.progression.milestone"] = new TranslationEntry("ui.progression.milestone", "마일스톤", "Milestone"),
+                ["ui.progression.milestone"] = new TranslationEntry("ui.progression.milestone", "업적", "Achievements"),
+                ["ui.progression.completed_count"] = new TranslationEntry("ui.progression.completed_count", "달성 {0} / {1}", "Completed {0} / {1}"),
+                ["ui.progression.relic_unlocked"] = new TranslationEntry("ui.progression.relic_unlocked", "{0} 해금", "{0}"),
                 ["ui.tooltip.attack"] = new TranslationEntry("ui.tooltip.attack", "공격력: {0:F1}", "Attack: {0:F1}"),
                 ["ui.tooltip.attack_speed"] = new TranslationEntry("ui.tooltip.attack_speed", "공격 속도: {0:0.##}", "Attack Speed: {0:0.##}"),
                 ["ui.tooltip.additional_stats"] = new TranslationEntry("ui.tooltip.additional_stats", "추가 능력치", "Additional Stats"),
@@ -69,6 +71,8 @@ namespace Nytherion.Editor.Localization
                 ["ui.tooltip.milestone.content"] = new TranslationEntry("ui.tooltip.milestone.content", "{0}\n\n상태: {1}", "{0}\n\nStatus: {1}"),
                 ["ui.tooltip.reward.skill"] = new TranslationEntry("ui.tooltip.reward.skill", "\n보상: {0} 스킬 획득", "\nReward: Unlock {0}"),
                 ["ui.tooltip.reward.relic_unlock"] = new TranslationEntry("ui.tooltip.reward.relic_unlock", "\n보상: {0} 유물이 상자 뽑기에 추가", "\nReward: {0} relic added to chest pool"),
+                ["ui.milestone_tooltip.chip.done"] = new TranslationEntry("ui.milestone_tooltip.chip.done", "달성", "Done"),
+                ["ui.milestone_tooltip.reward.header"] = new TranslationEntry("ui.milestone_tooltip.reward.header", "보상", "Reward"),
                 ["ui.tooltip.reward.gold"] = new TranslationEntry("ui.tooltip.reward.gold", "\n보상: 골드 {0}", "\nReward: {0} Gold"),
                 ["ui.tooltip.reward.token"] = new TranslationEntry("ui.tooltip.reward.token", "\n보상: 토큰 {0}", "\nReward: {0} Tokens"),
                 ["ui.relic.effect_description_missing"] = new TranslationEntry("ui.relic.effect_description_missing", "효과 설명이 설정되지 않았습니다.", "No effect description has been configured."),
@@ -79,6 +83,8 @@ namespace Nytherion.Editor.Localization
                 ["ui.stat.skillDamageMultiplier"] = new TranslationEntry("ui.stat.skillDamageMultiplier", "스킬 피해", "Skill Damage"),
                 ["ui.stat.skillCooldownMultiplier"] = new TranslationEntry("ui.stat.skillCooldownMultiplier", "스킬 쿨타임", "Skill Cooldown"),
                 ["ui.skill.mana_cost"] = new TranslationEntry("ui.skill.mana_cost", "마나 : [{0}]", "Mana : [{0}]"),
+                ["ui.skill.equipped"] = new TranslationEntry("ui.skill.equipped", "장착", "Equipped"),
+                ["ui.skill.storage"] = new TranslationEntry("ui.skill.storage", "보관함", "Storage"),
                 ["ui.stat.manaRegenPerSecond"] = new TranslationEntry("ui.stat.manaRegenPerSecond", "초당 마나 회복", "Mana Regen / sec"),
                 ["ui.stat.defense"] = new TranslationEntry("ui.stat.defense", "방어력", "Defense"),
                 ["ui.stat.moveSpeed"] = new TranslationEntry("ui.stat.moveSpeed", "이동 속도", "Move Speed"),
@@ -122,7 +128,9 @@ namespace Nytherion.Editor.Localization
                 ["Relic x 1"] = UIEntries["ui.gacha.relic_one"],
                 ["Relic x 10"] = UIEntries["ui.gacha.relic_ten"],
                 ["Weapon x 1"] = UIEntries["ui.gacha.weapon_one"],
-                ["Weapon x 10"] = UIEntries["ui.gacha.weapon_ten"]
+                ["Weapon x 10"] = UIEntries["ui.gacha.weapon_ten"],
+                ["장착"] = UIEntries["ui.skill.equipped"],
+                ["보관함"] = UIEntries["ui.skill.storage"]
             };
 
         public static readonly IReadOnlyDictionary<string, (string Korean, string English)> Skills =
@@ -248,7 +256,40 @@ namespace Nytherion.Editor.Localization
                 ["milestone_speedrunner"] = new TranslationEntry("milestone_speedrunner", "속도광", "Speedrunner"),
                 ["milestone_survivor"] = new TranslationEntry("milestone_survivor", "산전수전", "Battle-Hardened"),
                 ["milestone_untouchable"] = new TranslationEntry("milestone_untouchable", "무결점 보스 격파", "Flawless Boss Victory"),
-                ["YarnUntangler"] = new TranslationEntry("YarnUntangler", "실타래 풀기 장인", "Master Yarn Untangler")
+                ["YarnUntangler"] = new TranslationEntry("YarnUntangler", "실타래 풀기 장인", "Master Yarn Untangler"),
+                ["achv_boss_knight"] = new TranslationEntry("achv_boss_knight", "첫 관문", "First Gate"),
+                ["achv_boss_demon_slime"] = new TranslationEntry("achv_boss_demon_slime", "불길을 넘어", "Through Fire"),
+                ["achv_boss_witch"] = new TranslationEntry("achv_boss_witch", "마녀 사냥", "Witch Hunt"),
+                ["achv_boss_game_master"] = new TranslationEntry("achv_boss_game_master", "마지막 판", "Final Round"),
+                ["achv_kill_300"] = new TranslationEntry("achv_kill_300", "사냥꾼", "Hunter"),
+                ["achv_statue_trial"] = new TranslationEntry("achv_statue_trial", "시련 완수", "Trial Complete"),
+                ["achv_crystal_defense"] = new TranslationEntry("achv_crystal_defense", "파수꾼", "Guardian"),
+                ["achv_skill_run_100"] = new TranslationEntry("achv_skill_run_100", "주문 난사", "Barrage"),
+                ["achv_set_6"] = new TranslationEntry("achv_set_6", "짝 맞추기", "Set Master"),
+                ["achv_relic_15"] = new TranslationEntry("achv_relic_15", "빈틈없이", "Full Board"),
+                ["achv_low_health_boss"] = new TranslationEntry("achv_low_health_boss", "벼랑 끝", "On the Brink"),
+                ["achv_no_hit_boss"] = new TranslationEntry("achv_no_hit_boss", "무상처", "Untouched"),
+                ["achv_no_relic_knight"] = new TranslationEntry("achv_no_relic_knight", "빈손", "Bare-Handed"),
+                ["achv_one_weapon_clear"] = new TranslationEntry("achv_one_weapon_clear", "한 우물", "One Weapon")
+            };
+
+        public static readonly IReadOnlyDictionary<string, string> MilestoneEnglishConditions =
+            new Dictionary<string, string>
+            {
+                ["achv_boss_knight"] = "Defeat Knight",
+                ["achv_boss_demon_slime"] = "Slay Demon Slime",
+                ["achv_boss_witch"] = "Defeat Witch",
+                ["achv_boss_game_master"] = "Slay Game Master",
+                ["achv_kill_300"] = "Slay 300 enemies",
+                ["achv_statue_trial"] = "Beat Statue Trial",
+                ["achv_crystal_defense"] = "Defend Crystal",
+                ["achv_skill_run_100"] = "100 skills (1 run)",
+                ["achv_set_6"] = "6 same-set relics",
+                ["achv_relic_15"] = "Equip 15 relics",
+                ["achv_low_health_boss"] = "Boss at 10% HP",
+                ["achv_no_hit_boss"] = "No-hit boss clear",
+                ["achv_no_relic_knight"] = "Relicless Knight",
+                ["achv_one_weapon_clear"] = "One-weapon clear"
             };
 
         public static readonly IReadOnlyDictionary<string, string> MilestoneEnglishDescriptions =
@@ -276,7 +317,21 @@ namespace Nytherion.Editor.Localization
                 ["milestone_speedrunner"] = "Reach 300 seconds (5 minutes) of total play time.",
                 ["milestone_survivor"] = "Take a total of 1,000 damage from enemy attacks.",
                 ["milestone_untouchable"] = "Reach floor 5 and prove your mastery of survival.",
-                ["YarnUntangler"] = "Clear a room with 'Tangled Yarn' equipped and at least 3 additional relics across series, excluding the first relic in each series."
+                ["YarnUntangler"] = "Clear a room with 'Tangled Yarn' equipped and at least 3 additional relics across series, excluding the first relic in each series.",
+                ["achv_boss_knight"] = "Defeat the boss Knight.",
+                ["achv_boss_demon_slime"] = "Defeat the boss Demon Slime.",
+                ["achv_boss_witch"] = "Defeat the boss Witch.",
+                ["achv_boss_game_master"] = "Defeat the final boss Game Master.",
+                ["achv_kill_300"] = "Defeat a total of 300 enemies.",
+                ["achv_statue_trial"] = "Complete all stages of a Statue Trial to the very end.",
+                ["achv_crystal_defense"] = "Successfully defend the Crystal in a Crystal Defense encounter.",
+                ["achv_skill_run_100"] = "Successfully use skills 100 times in a single run.",
+                ["achv_set_6"] = "Equip 6 relics belonging to the same set at once.",
+                ["achv_relic_15"] = "Equip 15 relics on the relic board at once.",
+                ["achv_low_health_boss"] = "Defeat any boss while alive at 10% or less of max health.",
+                ["achv_no_hit_boss"] = "Defeat any boss without taking health or shield damage from spawn to defeat.",
+                ["achv_no_relic_knight"] = "Defeat the Knight with 0 relics equipped on the board from start to finish.",
+                ["achv_one_weapon_clear"] = "Defeat the Game Master while keeping the same weapon type equipped for every enemy kill in the run."
             };
 
         public static readonly IReadOnlyDictionary<string, string> RelicEnglishDescriptions =

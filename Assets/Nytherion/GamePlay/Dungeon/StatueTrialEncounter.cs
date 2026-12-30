@@ -232,6 +232,10 @@ namespace Nytherion.GamePlay.Dungeon
             var player = manager.playerObject.GetComponent<PlayerManager>();
             if (player == null) return;
             state.finished = state.rewardGranted = true;
+            if (state.bonuses != null && state.bonuses.Count > 0 && state.completedStages >= state.bonuses.Count)
+            {
+                manager.EventManager?.TriggerStatueTrialCompleted();
+            }
             player.GrantStatueBonus(state.stat, state.bonuses[state.completedStages - 1]);
             manager.RequestCrystalDefenseSave();
         }

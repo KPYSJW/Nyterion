@@ -97,7 +97,7 @@ namespace Nytherion.Editor
             refs.SkillPageText = pages.Find("Page").GetComponent<TMP_Text>();
             refs.SkillPreviousPageButton.onClick = new Button.ButtonClickedEvent();
             refs.SkillNextPageButton.onClick = new Button.ButtonClickedEvent();
-            refs.SkillPageText.text = "1/1";
+            refs.SkillPageText.text = "1 / 1";
             Button sort = pages.Find("Sort")?.GetComponent<Button>();
             if (sort == null)
             {
@@ -141,6 +141,8 @@ namespace Nytherion.Editor
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             layout.constraintCount = SkillUIController.StorageColumns;
             layout.cellSize = Vector2.one * SkillUIController.StorageSlotSize;
+            layout.spacing = Vector2.one * SkillUIController.StorageSlotSpacing;
+            layout.padding = new RectOffset(0, 0, 0, 0);
             content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                 layout.padding.vertical + SkillUIController.StorageRows * SkillUIController.StorageSlotSize +
                 (SkillUIController.StorageRows - 1) * layout.spacing.y);
@@ -188,20 +190,20 @@ namespace Nytherion.Editor
                     refresh();
                     int pages = Mathf.Max(1, Mathf.CeilToInt(count / (float)pageSize));
                     ui.ChangeStoragePage(-100);
-                    if (label.text != $"1/{pages}" || previous.interactable || next.interactable != (pages > 1))
+                    if (label.text != $"1 / {pages}" || previous.interactable || next.interactable != (pages > 1))
                         throw new InvalidOperationException("첫 페이지 표시 오류: " + count);
                     if (pages > 1)
                     {
                         next.onClick.Invoke();
-                        if (label.text != $"2/{pages}")
+                        if (label.text != $"2 / {pages}")
                             throw new InvalidOperationException("다음 페이지 버튼 연결 또는 중복 구독 오류");
                         previous.onClick.Invoke();
-                        if (label.text != $"1/{pages}")
+                        if (label.text != $"1 / {pages}")
                             throw new InvalidOperationException("이전 페이지 버튼 연결 오류");
                     }
                     ui.ChangeStoragePage(100);
                     SkillSlotUI[] slots = (SkillSlotUI[])type.GetField("storageSlots", flags).GetValue(ui);
-                    if (label.text != $"{pages}/{pages}" || next.interactable ||
+                    if (label.text != $"{pages} / {pages}" || next.interactable ||
                         slots.Count(slot => slot.gameObject.activeSelf) != pageSize ||
                         slots.Count(slot => slot.GetSkill() != null) != count)
                         throw new InvalidOperationException("마지막 페이지 또는 숨겨진 스킬 보존 오류: " + count);
@@ -211,7 +213,8 @@ namespace Nytherion.Editor
                     throw new InvalidOperationException("페이지 밖 스킬 저장 동기화 오류");
                 manager.storageSkills = new SkillData[pageSize];
                 refresh();
-                if (label.text != "1/1" || previous.gameObject.activeSelf || next.gameObject.activeSelf || label.gameObject.activeSelf)
+                if (label.text != "1 / 1" || !previous.gameObject.activeSelf || !next.gameObject.activeSelf || !label.gameObject.activeSelf ||
+                    previous.interactable || next.interactable)
                     throw new InvalidOperationException("페이지 감소 후 표시 오류");
                 VerifySorting(root, ui, manager, sort, label);
             }
@@ -249,7 +252,7 @@ namespace Nytherion.Editor
                     sort.onClick.Invoke();
                     SkillData[] expected = { skills[0], skills[2], skills[1] };
                     if (!manager.storageSkills.Take(3).SequenceEqual(expected) ||
-                        manager.storageSkills.Skip(3).Any(data => data != null) || label.text != "1/1" ||
+                        manager.storageSkills.Skip(3).Any(data => data != null) || label.text != "1 / 1" ||
                         manager.equippedSkills[0] != skills[1] || !sort.gameObject.activeSelf)
                         throw new InvalidOperationException("레벨·이름 정렬, 페이지 초기화 또는 장착 유지 오류");
 

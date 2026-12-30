@@ -1,6 +1,7 @@
 using Nytherion.UI.RelicBoard;
 using Nytherion.UI.Inventory;
 using Nytherion.UI.Map;
+using Nytherion.UI.Progression;
 using Nytherion.UI.Shop;
 using Nytherion.UI.Skill;
 using TMPro;
@@ -161,7 +162,24 @@ public class GameSceneUIRefs : MonoBehaviour
     [Header("Progression UI")]
     public GameObject ProgressionMainPanel; 
     public TMP_Text ProgressionTitleText;   
+    public TMP_Text ProgressionCountText;
     public Transform ProgressionSlotParent;
+    public Button ProgressionPreviousPageButton;
+    public Button ProgressionNextPageButton;
+    public GameObject ProgressionPageLabelRoot;
+    public TMP_Text ProgressionPageLabelText;
+    public MilestoneTooltip MilestoneTooltip;
+
+    [Header("Progression Toast Assets")]
+    public Sprite ProgressionToastSprite;
+    public Sprite ProgressionToastDoneSprite;
+    public Sprite ProgressionSlotSprite;
+    public Sprite ProgressionSlotDoneSprite;
+    public Sprite ProgressionBarSprite;
+    public Sprite ProgressionBarFillSprite;
+    public Material ProgressionSilhouetteMaterial;
+    public TMP_FontAsset ProgressionBoldFont;
+    public TMP_FontAsset ProgressionRegularFont;
 
     [Header("Skill UI")]
     [SerializeField] private SkillTooltip skillTooltip;

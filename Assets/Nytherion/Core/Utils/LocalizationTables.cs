@@ -27,6 +27,7 @@ namespace Nytherion.Core.Utils
         public static string RelicModuleDescription(string moduleId) => $"relic_module.{moduleId}.description";
 
         public static string MilestoneTitle(string milestoneId) => $"milestone.{milestoneId}.title";
+        public static string MilestoneCondition(string milestoneId) => $"milestone.{milestoneId}.condition";
         public static string MilestoneDescription(string milestoneId) => $"milestone.{milestoneId}.description";
 
         public static string StageName(string stageId) => $"stage.{stageId}.name";

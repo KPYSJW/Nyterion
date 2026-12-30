@@ -218,6 +218,8 @@ namespace Nytherion.Services
             data.progressionState.completedMilestones ??= new List<string>();
             data.progressionState.activeProgresses ??= new List<MilestoneProgressEntry>();
             data.progressionState.unlockedProjectiles ??= new List<string>();
+            data.progressionState.runFirstKillWeaponId ??= string.Empty;
+            if (data.progressionState.runSkillUseCount < 0) data.progressionState.runSkillUseCount = 0;
             data.dungeonMapData ??= new DungeonMapSaveData();
         }
 

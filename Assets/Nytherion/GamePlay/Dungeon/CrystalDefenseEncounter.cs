@@ -262,6 +262,7 @@ namespace Nytherion.GamePlay.Dungeon
             if (!restorationComplete || state.nextWave < state.waves.Count ||
                 room.enemies.Any(enemy => enemy != null && !enemy.isDead)) return;
             state.finished = true;
+            manager.EventManager?.TriggerCrystalDefenseSucceeded();
             state.elapsed += Mathf.Max(0f, Time.time - lastTickAt);
             lastTickAt = Time.time;
             state.bonusEarned = state.elapsed <= state.duration;

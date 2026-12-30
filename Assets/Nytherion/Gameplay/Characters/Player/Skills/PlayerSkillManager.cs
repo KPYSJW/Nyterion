@@ -28,6 +28,7 @@ namespace Nytherion.GamePlay.Characters.Player
         public float CurrentMana { get; private set; } = 100f;
         public event System.Action<float, float> ManaChanged;
         public event System.Action<SkillBase> SkillUsed;
+        public event System.Action<SkillBase> SkillUseSucceeded;
         public event System.Action ManaSpent;
 
         private readonly List<float> manaCostMultipliers = new List<float>();
@@ -193,8 +194,7 @@ namespace Nytherion.GamePlay.Characters.Player
                 if (equippedSkills[index].TryUse())
                 {
                     GetComponent<PlayerController>()?.NotifyCombatActivity();
-                    // 스킬 사용 진척도 업데이트
-                    progressionManager?.ProcessAction(ProgressionType.UseSkill, 1);
+                    SkillUseSucceeded?.Invoke(equippedSkills[index]);
                 }
             }
         }

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2eae4ef8975327449a1091606fd9690, type: 3}
+  m_Name: achv_no_hit_boss
+  m_EditorClassIdentifier: 
+  milestoneID: achv_no_hit_boss
+  title: "\uBB34\uC0C1\uCC98"
+  conditionText: "\uB9DE\uC9C0 \uC54A\uACE0 \uBCF4\uC2A4 \uCC98\uCE58"
+  description: "\uBCF4\uC2A4 \uB4F1\uC7A5\uBD80\uD130 \uC0AC\uB9DD\uAE4C\uC9C0 \uCCB4\uB825\xB7\uBCF4\uD638\uB9C9
+    \uD53C\uD574\uB97C \uD55C \uBC88\uB3C4 \uBC1B\uC9C0 \uC54A\uACE0 \uCC98\uCE58\uD55C\uB2E4."
+  icon: {fileID: 21300000, guid: e303a002b1c24d3e8f4a5b6c7d8e9f02, type: 3}
+  progressionType: 26
+  targetValue: 1
+  targetEnemy: {fileID: 0}
+  requiredMilestones: []
+  rewards:
+  - rewardType: 5
+    amount: 1
+    skillData: {fileID: 0}
+    itemData: {fileID: 0}
+    relicData: {fileID: 11400000, guid: f403b002c2d34e5f8a1b2c3d4e5f6a02, type: 2}

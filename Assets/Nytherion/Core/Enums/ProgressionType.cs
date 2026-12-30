@@ -20,6 +20,16 @@ namespace Nytherion.Core.Enums
         TangledYarnRoomClear, // 꼬인 실타래 장착 및 시리즈별 추가 유물 합계 3개 이상 상태로 방 클리어
         SqueakyGearTrigger, // 삐걱이는 톱니 효과 발동
         GlassCapBossClear,  // 유리 병뚜껑 장착 상태로 보스 처치
-        LuckyCloverResetInOneBattle // 네잎클로버 대쉬 초기화 3회 이상 획득 (한 전투 내)
+        LuckyCloverResetInOneBattle, // 네잎클로버 대쉬 초기화 3회 이상 획득 (한 전투 내)
+        DefeatBoss,                  // 특정 보스 처치
+        CompleteStatueTrial,         // 석상 시련 마지막 단계까지 완수
+        CompleteCrystalDefense,      // 수정 방어 성공
+        UseSkillInRun,               // 한 판에 스킬 사용
+        MaxEquippedSameSetRelics,    // 같은 세트 유물 최대 장착 수
+        MaxEquippedRelics,           // 유물 최대 장착 수
+        DefeatBossLowHealth,         // 체력 10% 이하로 보스 처치
+        DefeatBossNoHit,             // 피격 없이 보스 처치
+        DefeatKnightNoRelic,         // 유물 없이 기사 처치
+        ClearWithOneWeapon           // 한 무기로 게임 마스터 처치
     }
 }

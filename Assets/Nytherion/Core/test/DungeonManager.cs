@@ -76,6 +76,7 @@ namespace Nytherion.GamePlay.Dungeon
         public StageManager _stageManager;
         private DungeonData currentDungeonData;
         public DungeonData CurrentDungeonData => currentDungeonData;
+        public EventManager EventManager => _eventManager;
         public bool IsBossStage => _stageManager?.CurrentStage?.isBossStage ?? true;
         public bool IsDungeonReady { get; private set; }
         public bool GenerationFailed { get; private set; }
@@ -761,55 +762,6 @@ namespace Nytherion.GamePlay.Dungeon
             if (room != null && !room.cleared && IsRoomCleared(room))
             {
                 room.cleared = true;
-
-                // 꼬인 실타래 장착 시 시리즈별 추가 유물 합계가 3개 이상이면 진행도를 갱신한다.
-                RelicManager relicManager = UnityEngine.Object.FindObjectOfType<RelicManager>();
-                if (relicManager != null)
-                {
-                    bool isTangledYarnMet = false;
-                    foreach (KeyValuePair<string, Vector2Int> pair in relicManager.GetPlacedBlocks())
-                    {
-                        RelicBlock block = relicManager.GetBlockAt(pair.Value.y, pair.Value.x);
-                        if (block != null && block.RelicId == "TangledYarn" && !block.SourceData.isDisabled)
-                        {
-                            // 꼬인 실타래 조건 만족 여부 확인
-                            HashSet<string> seriesIds = new HashSet<string>();
-                            foreach (KeyValuePair<string, Vector2Int> p in relicManager.GetPlacedBlocks())
-                            {
-                                RelicBlock b = relicManager.GetBlockAt(p.Value.y, p.Value.x);
-                                if (b != null && b.SourceData != null && !string.IsNullOrEmpty(b.SourceData.synergySeriesId))
-                                {
-                                    seriesIds.Add(b.SourceData.synergySeriesId);
-                                }
-                            }
-
-                            int totalLinks = 0;
-                            foreach (string seriesId in seriesIds)
-                            {
-                                int count = relicManager.GetEquippedSeriesRelicCount(seriesId);
-                                if (count >= 2)
-                                {
-                                    totalLinks += (count - 1);
-                                }
-                            }
-
-                            if (totalLinks >= 3)
-                            {
-                                isTangledYarnMet = true;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (isTangledYarnMet)
-                    {
-                        ProgressionManager progressionManager = DataLifetimeScope.Instance != null ? DataLifetimeScope.Instance.GetDataManager<ProgressionManager>() : null;
-                        if (progressionManager != null)
-                        {
-                            progressionManager.ProcessAction(ProgressionType.TangledYarnRoomClear, 1);
-                        }
-                    }
-                }
 
                 if (room.type == RoomFirstDungeonGenerator.RoomType.Boss)
                 {
