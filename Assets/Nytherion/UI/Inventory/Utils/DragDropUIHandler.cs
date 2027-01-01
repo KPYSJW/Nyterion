@@ -20,6 +20,9 @@ namespace Nytherion.UI.Inventory.Utils
                 if (slotBeingDragged.IconImage != null)
                 {
                     DragItemIcon.Instance.SetSlotIcon(slotBeingDragged.IconImage);
+                    Vector2? dragIconSize = slotBeingDragged.DragIconSize;
+                    if (dragIconSize.HasValue)
+                        DragItemIcon.Instance.iconImage.rectTransform.sizeDelta = dragIconSize.Value;
                 }
                 else
                 {

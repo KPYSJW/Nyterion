@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 89f3ca5cc92820dde0be8a10384f568b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 363
+        width: 117
+        height: 132
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb38132a4a036be0800000000000000
+      internalID: 159567526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 219
+        width: 124
+        height: 132
+      alignment: 9
+      pivot: {x: 0.411290, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c598e752fb7959420800000000000000
+      internalID: 233378548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 358
+        width: 102
+        height: 137
+      alignment: 9
+      pivot: {x: 0.274510, y: 0.459854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c48bb67640f306550800000000000000
+      internalID: 197326793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 357
+        width: 80
+        height: 138
+      alignment: 9
+      pivot: {x: 0.087500, y: 0.471014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7301cc9507908dc0800000000000000
+      internalID: 251706822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 358
+        width: 79
+        height: 137
+      alignment: 9
+      pivot: {x: 0.088608, y: 0.474453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ba065f853d6a2970800000000000000
+      internalID: 194604826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 352
+        width: 76
+        height: 143
+      alignment: 9
+      pivot: {x: 0.052632, y: 0.496503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0797d97991e2cd60800000000000000
+      internalID: 189396228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 360
+        width: 77
+        height: 135
+      alignment: 9
+      pivot: {x: 0.051948, y: 0.518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01166ab41b9d87930800000000000000
+      internalID: 49302019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 359
+        width: 78
+        height: 136
+      alignment: 9
+      pivot: {x: 0.064103, y: 0.529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5f50fbadb51ad0a0800000000000000
+      internalID: 18373929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_0
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 220
+        width: 118
+        height: 131
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.557252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cab6f7c9216e5960800000000000000
+      internalID: 59901187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_1
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 362
+        width: 123
+        height: 133
+      alignment: 9
+      pivot: {x: 0.398374, y: 0.548872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b4d15e4cb1ba780800000000000000
+      internalID: 26101150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 357
+        width: 98
+        height: 138
+      alignment: 9
+      pivot: {x: 0.255102, y: 0.514493}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dadf5e5b772e7250800000000000000
+      internalID: 72032554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_3
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 360
+        width: 74
+        height: 135
+      alignment: 9
+      pivot: {x: 0.013514, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a7b8e5d1bf624a50800000000000000
+      internalID: 32827494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_4
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 360
+        width: 67
+        height: 135
+      alignment: 9
+      pivot: {x: -0.074627, y: 0.503704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab3dceddc643e6700800000000000000
+      internalID: 160459608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_5
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 224
+        width: 67
+        height: 127
+      alignment: 9
+      pivot: {x: -0.074627, y: 0.480315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 671d1dbee873a0060800000000000000
+      internalID: 53434588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_6
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 223
+        width: 69
+        height: 128
+      alignment: 9
+      pivot: {x: -0.057971, y: 0.484375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57dbce9f0b1b66a30800000000000000
+      internalID: 108978891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Return_7
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 244
+        width: 48
+        height: 107
+      alignment: 9
+      pivot: {x: -0.500000, y: 0.485981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f123e3f3ca92396f0800000000000000
+      internalID: 245862773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 4
+        width: 111
+        height: 20
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b31291d1fea21e70800000000000000
+      internalID: 192542272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 92
+        width: 112
+        height: 26
+      alignment: 9
+      pivot: {x: 0.017857, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c79a2551bf786de60800000000000000
+      internalID: 14487246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 109
+        height: 22
+      alignment: 9
+      pivot: {x: -0.027523, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea6349cb69c3650b0800000000000000
+      internalID: 109884557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 94
+        width: 110
+        height: 24
+      alignment: 9
+      pivot: {x: -0.018182, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7416920dfa33970800000000000000
+      internalID: 80167698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 94
+        width: 107
+        height: 24
+      alignment: 9
+      pivot: {x: -0.028037, y: 0.541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808123adf82171800800000000000000
+      internalID: 250044129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 3
+        width: 81
+        height: 21
+      alignment: 9
+      pivot: {x: -0.395062, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f41e12982fb89e0a0800000000000000
+      internalID: 72680572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 11
+        width: 82
+        height: 13
+      alignment: 9
+      pivot: {x: -0.402439, y: 0.846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecf42f08430ee3230800000000000000
+      internalID: 94784634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 17
+        width: 20
+        height: 7
+      alignment: 9
+      pivot: {x: -4.750000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459a71b8e6d26a860800000000000000
+      internalID: 72815218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 26
+        width: 174
+        height: 92
+      alignment: 9
+      pivot: {x: 0.408046, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6bc621bf0a44b370800000000000000
+      internalID: 103314715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 122
+        width: 176
+        height: 96
+      alignment: 9
+      pivot: {x: 0.420455, y: 0.447917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19497a94953c17d10800000000000000
+      internalID: 72990591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 250
+        width: 158
+        height: 101
+      alignment: 9
+      pivot: {x: 0.354430, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe4fcbde1a1e2b6a0800000000000000
+      internalID: 9802105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 252
+        width: 120
+        height: 99
+      alignment: 9
+      pivot: {x: 0.150000, y: 0.484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a83920e003eb18700800000000000000
+      internalID: 163841799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 121
+        width: 122
+        height: 97
+      alignment: 9
+      pivot: {x: 0.163934, y: 0.474227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ef591996cea4f4d0800000000000000
+      internalID: 47808142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 251
+        width: 120
+        height: 100
+      alignment: 9
+      pivot: {x: 0.158333, y: 0.470000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a63525860b137550800000000000000
+      internalID: 156454573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 120
+        width: 101
+        height: 98
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.459184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc1c18f414c7ae70800000000000000
+      internalID: 252900562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 251
+        width: 99
+        height: 100
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe1f34d94ad366f0800000000000000
+      internalID: 226647652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 26
+        width: 173
+        height: 92
+      alignment: 9
+      pivot: {x: 0.421965, y: 0.554348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd7e89a087787100800000000000000
+      internalID: 142873723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 25
+        width: 178
+        height: 93
+      alignment: 9
+      pivot: {x: 0.438202, y: 0.548387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91bad38fdbb4091b0800000000000000
+      internalID: 37529918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 122
+        width: 148
+        height: 96
+      alignment: 9
+      pivot: {x: 0.324324, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34791cbc22044cc50800000000000000
+      internalID: 127511699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 122
+        width: 113
+        height: 96
+      alignment: 9
+      pivot: {x: 0.115044, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c0ef699872b8c70800000000000000
+      internalID: 116985826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 120
+        width: 115
+        height: 98
+      alignment: 9
+      pivot: {x: 0.121739, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd212b24b6f77c90800000000000000
+      internalID: 239899008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 119
+        width: 93
+        height: 99
+      alignment: 9
+      pivot: {x: -0.086022, y: 0.515152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5caebff9a98bdef40800000000000000
+      internalID: 4862090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 249
+        width: 89
+        height: 102
+      alignment: 9
+      pivot: {x: -0.101124, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb0f69182e44e460800000000000000
+      internalID: 13991770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Demonic_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 32
+        width: 80
+        height: 86
+      alignment: 9
+      pivot: {x: -0.250000, y: 0.383721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81cbb8376c5218e20800000000000000
+      internalID: 101787688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipPlain_Legendary_Demonic_Swing_0: 159567526
+      WhipPlain_Legendary_Demonic_Swing_1: 233378548
+      WhipPlain_Legendary_Demonic_Swing_2: 197326793
+      WhipPlain_Legendary_Demonic_Swing_3: 251706822
+      WhipPlain_Legendary_Demonic_Swing_4: 194604826
+      WhipPlain_Legendary_Demonic_Swing_5: 189396228
+      WhipPlain_Legendary_Demonic_Swing_6: 49302019
+      WhipPlain_Legendary_Demonic_Swing_7: 18373929
+      WhipPlain_Legendary_Demonic_Return_0: 59901187
+      WhipPlain_Legendary_Demonic_Return_1: 26101150
+      WhipPlain_Legendary_Demonic_Return_2: 72032554
+      WhipPlain_Legendary_Demonic_Return_3: 32827494
+      WhipPlain_Legendary_Demonic_Return_4: 160459608
+      WhipPlain_Legendary_Demonic_Return_5: 53434588
+      WhipPlain_Legendary_Demonic_Return_6: 108978891
+      WhipPlain_Legendary_Demonic_Return_7: 245862773
+      WhipPlain_Legendary_Demonic_Thrust_0: 192542272
+      WhipPlain_Legendary_Demonic_Thrust_1: 14487246
+      WhipPlain_Legendary_Demonic_Thrust_2: 109884557
+      WhipPlain_Legendary_Demonic_Thrust_3: 80167698
+      WhipPlain_Legendary_Demonic_Thrust_4: 250044129
+      WhipPlain_Legendary_Demonic_Thrust_5: 72680572
+      WhipPlain_Legendary_Demonic_Thrust_6: 94784634
+      WhipPlain_Legendary_Demonic_Thrust_7: 72815218
+      WhipPlain_Legendary_Demonic_Lash_0: 103314715
+      WhipPlain_Legendary_Demonic_Lash_1: 72990591
+      WhipPlain_Legendary_Demonic_Lash_2: 9802105
+      WhipPlain_Legendary_Demonic_Lash_3: 163841799
+      WhipPlain_Legendary_Demonic_Lash_4: 47808142
+      WhipPlain_Legendary_Demonic_Lash_5: 156454573
+      WhipPlain_Legendary_Demonic_Lash_6: 252900562
+      WhipPlain_Legendary_Demonic_Lash_7: 226647652
+      WhipPlain_Legendary_Demonic_LashBack_0: 142873723
+      WhipPlain_Legendary_Demonic_LashBack_1: 37529918
+      WhipPlain_Legendary_Demonic_LashBack_2: 127511699
+      WhipPlain_Legendary_Demonic_LashBack_3: 116985826
+      WhipPlain_Legendary_Demonic_LashBack_4: 239899008
+      WhipPlain_Legendary_Demonic_LashBack_5: 4862090
+      WhipPlain_Legendary_Demonic_LashBack_6: 13991770
+      WhipPlain_Legendary_Demonic_LashBack_7: 101787688
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

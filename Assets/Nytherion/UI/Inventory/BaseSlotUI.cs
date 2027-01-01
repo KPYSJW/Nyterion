@@ -39,6 +39,8 @@ namespace Nytherion.UI.Inventory
 
         [SerializeField] protected Image iconImage;
         public Image IconImage => iconImage;
+        /// <summary>드래그 중 아이콘 크기를 슬롯 표시와 다르게 쓸 때 지정한다. null이면 슬롯에 보이는 크기를 따른다.</summary>
+        public virtual Vector2? DragIconSize => null;
         [Tooltip("무기 이외 아이템의 아이콘 크기입니다. 무기는 WeaponData의 Icon Slot Scale을 사용합니다.")]
         [SerializeField, Min(0.1f)] protected float iconSlotScale = 1.3f;
         [SerializeField] protected TextMeshProUGUI countText;
@@ -63,7 +65,7 @@ namespace Nytherion.UI.Inventory
         [SerializeField] protected Sprite epicSlotSprite;
         [SerializeField] protected Sprite legendarySlotSprite;
 
-        public Sprite CurrentSlotBackgroundSprite
+        public virtual Sprite CurrentSlotBackgroundSprite
         {
             get
             {
@@ -179,13 +181,18 @@ namespace Nytherion.UI.Inventory
                 return;
             }
 
-            Rarity targetRarity = Rarity.Common;
-            if (item is EquipmentData equipmentData)
+            Sprite chosenSlotSprite = GetRaritySlotSprite(item);
+            if (chosenSlotSprite != null)
             {
-                targetRarity = equipmentData.rarity;
+                targetSlotImage.sprite = chosenSlotSprite;
             }
+        }
 
-            Sprite chosenSlotSprite = targetRarity switch
+        /// <summary>아이템 등급에 맞는 칸 그림을 반환한다.</summary>
+        protected Sprite GetRaritySlotSprite(ItemData item)
+        {
+            Rarity targetRarity = item is EquipmentData equipmentData ? equipmentData.rarity : Rarity.Common;
+            return targetRarity switch
             {
                 Rarity.Common => commonSlotSprite != null ? commonSlotSprite : defaultSlotSprite,
                 Rarity.Uncommon => uncommonSlotSprite != null ? uncommonSlotSprite : defaultSlotSprite,
@@ -194,11 +201,6 @@ namespace Nytherion.UI.Inventory
                 Rarity.Legendary => legendarySlotSprite != null ? legendarySlotSprite : defaultSlotSprite,
                 _ => defaultSlotSprite
             };
-
-            if (chosenSlotSprite != null)
-            {
-                targetSlotImage.sprite = chosenSlotSprite;
-            }
         }
 
         public virtual void SetItem(ItemData item, int count)

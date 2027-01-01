@@ -15,21 +15,41 @@ MonoBehaviour:
   relicName: Wraith Stone
   koreanName: "\uC6D0\uD63C\uC11D"
   englishName: 
-  description_KR: "[저주 적 처치 시]\n• 반경 3 내 적에게 남은 저주 전파 (레벨당 반경 +0.25)"
-  description_EN: "[On Cursed Kill]\n• Spreads remaining Curse within radius 3 (+0.25 / Lv)"
+  description_KR: "[\uC800\uC8FC \uC801 \uCC98\uCE58 \uC2DC]\n\u2022 \uBC18\uACBD
+    3 \uB0B4 \uC801\uC5D0\uAC8C \uB0A8\uC740 \uC800\uC8FC \uC804\uD30C (\uB808\uBCA8\uB2F9
+    \uBC18\uACBD +0.25)"
+  description_EN: "[On Cursed Kill]\n\u2022 Spreads remaining Curse within radius
+    3 (+0.25 / Lv)"
   Image: {fileID: 21300000, guid: 2f54325af6ec927468dac129dcd0a23f, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,10 +60,10 @@ MonoBehaviour:
   - offset: {x: 1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 8192
   references:
     version: 2
     RefIds:

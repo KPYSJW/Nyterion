@@ -27,7 +27,7 @@ namespace Nytherion.GamePlay.Characters.Player
         private const float BlinkDuration = 0.12f;
         // 탑승 둥실거림 오프셋은 1/64유닛 단위로 양자화해 런타임 스프라이트 캐시 크기를 제한합니다.
         public const float BobQuantizationStep = 1f / 64f;
-        private const int MaxBobQuantizedSteps = 32;
+        private const int MaxBobQuantizedSteps = 128;
         private const float BobDashDampSpeed = 10f;
         private const float BobResumeSpeed = 6f;
 
@@ -92,6 +92,9 @@ namespace Nytherion.GamePlay.Characters.Player
         private Vector2 verificationAimOverride;
 
         private Object mountOwner;
+        private Object externalVerticalOffsetOwner;
+        private float externalVerticalOffsetUnits;
+        private int externalVerticalOffsetStep;
         private float currentBobAmplitude;
         private float currentBobPeriod;
         private float bobPhase;
@@ -153,6 +156,40 @@ namespace Nytherion.GamePlay.Characters.Player
 
             ApplyCurrentSprite(isDashing);
         }
+
+        /// <summary>외부 연출(비상 탈출 낙하산·재탑승 도약 등)로 캐릭터 몸체 스프라이트만 수직으로 띄웁니다.</summary>
+        public void SetExternalVerticalOffset(Object owner, float offsetUnits)
+        {
+            if (owner == null) return;
+            externalVerticalOffsetOwner = owner;
+            externalVerticalOffsetUnits = Mathf.Max(0f, offsetUnits);
+            // 1픽셀(1/32유닛 = BobQuantizationStep * 2) 단위로 양자화해 캐시 스프라이트 수를 제한합니다.
+            int pixelSteps = Mathf.Clamp(Mathf.RoundToInt(externalVerticalOffsetUnits * 32f), 0, MaxBobQuantizedSteps / 2);
+            externalVerticalOffsetStep = pixelSteps * 2;
+            if (IsActive)
+            {
+                ApplyCurrentSprite(playerController != null && playerController.IsDashing);
+            }
+        }
+
+        /// <summary>외부 수직 오프셋을 해제합니다.</summary>
+        public void ClearExternalVerticalOffset(Object owner)
+        {
+            if (owner == null || externalVerticalOffsetOwner != owner) return;
+            externalVerticalOffsetOwner = null;
+            externalVerticalOffsetUnits = 0f;
+            externalVerticalOffsetStep = 0;
+            if (IsActive)
+            {
+                ApplyCurrentSprite(playerController != null && playerController.IsDashing);
+            }
+            else
+            {
+                RestoreBaseSpriteIfNeeded();
+            }
+        }
+
+        public float ExternalVerticalOffset => externalVerticalOffsetOwner != null ? externalVerticalOffsetUnits : 0f;
 
         /// <summary>
         /// 탑승 무기 장착 중 달리기/대시 대신 대기 자세(깜빡임 포함)와 둥실거림을 활성화하거나 해제합니다.
@@ -268,14 +305,17 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void ApplyCurrentSprite(bool isDashing)
         {
-            Sprite baseSprite = mountOwner != null
+            bool airborne = externalVerticalOffsetOwner != null && externalVerticalOffsetStep > 0;
+            Sprite baseSprite = (mountOwner != null || airborne)
                 ? GetIdleSprite()
                 : (isDashing ? GetSprite(dashSprites, 0) : GetLocomotionSprite());
 
             lastBaseSprite = baseSprite;
-            if (mountOwner != null && currentVerticalOffsetStep != 0)
+            int totalStep = (mountOwner != null ? currentVerticalOffsetStep : 0) +
+                (externalVerticalOffsetOwner != null ? externalVerticalOffsetStep : 0);
+            if (totalStep != 0)
             {
-                Sprite offsetSprite = GetVerticalOffsetSprite(baseSprite, currentVerticalOffsetStep);
+                Sprite offsetSprite = GetVerticalOffsetSprite(baseSprite, totalStep);
                 lastAppliedOffsetSprite = offsetSprite;
                 spriteRenderer.sprite = offsetSprite;
             }
@@ -344,6 +384,20 @@ namespace Nytherion.GamePlay.Characters.Player
             if (!IsActive || Time.timeScale <= 0f) return;
             bool isDashing = playerController != null && playerController.IsDashing;
             UpdateDirection(isDashing);
+        }
+
+        /// <summary>
+        /// 발사 직전 등 목표 조준 벡터가 이미 계산된 경우 해당 조준 방향으로 즉시 동기화합니다.
+        /// </summary>
+        public void SyncDirectionNow(Vector2 aimOverride)
+        {
+            if (!IsActive || Time.timeScale <= 0f) return;
+            if (aimOverride.sqrMagnitude > 0.0001f)
+            {
+                UpdateDirectionFromAim(aimOverride);
+                return;
+            }
+            SyncDirectionNow();
         }
 
         /// <summary>
@@ -491,6 +545,9 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void OnDisable()
         {
+            externalVerticalOffsetOwner = null;
+            externalVerticalOffsetUnits = 0f;
+            externalVerticalOffsetStep = 0;
             RestoreBaseSpriteIfNeeded();
         }
 

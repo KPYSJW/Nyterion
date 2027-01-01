@@ -11,6 +11,8 @@ using VContainer;
 using VContainer.Unity;
 using TMPro;
 using Nytherion.Core.Utils;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 namespace Nytherion.UI.Inventory
 {
@@ -30,6 +32,16 @@ namespace Nytherion.UI.Inventory
         [SerializeField] private TextMeshProUGUI summaryName;
         [SerializeField] private TextMeshProUGUI summaryStats;
         [SerializeField] private Image summaryNameBackground;
+
+        [Header("Window Layout")]
+        [SerializeField] private bool useFixedWindowLayout;
+        [SerializeField] private RectTransform windowIconContainer;
+        [SerializeField] private TextMeshProUGUI windowNameText;
+        [SerializeField] private TextMeshProUGUI windowRarityText;
+        [SerializeField] private TMP_FontAsset windowBoldFont;
+        [SerializeField] private TMP_FontAsset windowRegularFont;
+        [SerializeField] private float windowNameMaxWidthPx = 350f;
+        private bool isLocalizationSubscribed;
 
         [Inject]
         public void Construct(EquipmentDataManager equipmentDataManager, InventoryDataManager inventoryDataManager,
@@ -99,7 +111,7 @@ namespace Nytherion.UI.Inventory
 
         protected override void UpdateVisuals(ItemData item, int count)
         {
-            if (item != null && count > 0 && iconImage != null && iconImage.transform != transform)
+            if (!useFixedWindowLayout && item != null && count > 0 && iconImage != null && iconImage.transform != transform)
                 PixelPerfectItemIcon.Apply(iconImage, transform as RectTransform,
                     item is WeaponData weaponData ? weaponData.inventoryIconScale : 1f, item is WeaponData,
                     item is WeaponData weapon ? weapon.inventoryIconSizeMultiplier : 1f);
@@ -107,8 +119,42 @@ namespace Nytherion.UI.Inventory
             RefreshEquipmentSummary();
         }
 
+        // 새 본 화면은 칸 그림을 그리지 않으므로 툴팁에는 등급 칸 그림을 직접 넘긴다.
+        public override Sprite CurrentSlotBackgroundSprite => useFixedWindowLayout
+            ? (IsEmpty ? defaultSlotSprite : GetRaritySlotSprite(CurrentItem))
+            : base.CurrentSlotBackgroundSprite;
+
+        // 장착 그림은 크게 보이지만 끌 때는 보관 칸과 같은 크기로 표시한다.
+        public override Vector2? DragIconSize
+        {
+            get
+            {
+                if (!useFixedWindowLayout || iconImage == null || iconImage.sprite == null) return null;
+                Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(iconImage.sprite).size;
+                float overrideScale = CurrentItem is WeaponData weapon ? weapon.windowIconPixelScale : 0f;
+                return iconImage.sprite.rect.size *
+                    InventoryWindowLayout.GetStorageIconScale(Mathf.Max(artSize.x, artSize.y), overrideScale);
+            }
+        }
+
+        protected override void UpdateSlotBackground(ItemData item, bool hasItem)
+        {
+            if (useFixedWindowLayout)
+            {
+                // 새 인벤토리 본 화면에서는 장착 칸 테두리·등급 배경을 그리지 않는다.
+                return;
+            }
+            base.UpdateSlotBackground(item, hasItem);
+        }
+
         private void RefreshEquipmentSummary()
         {
+            if (useFixedWindowLayout)
+            {
+                RefreshWindowEquipmentSummary();
+                return;
+            }
+
             if (slotType != EquipmentSlotType.Weapon || summaryName == null || summaryStats == null) return;
 
             if (!(CurrentItem is WeaponData weapon) || CurrentCount <= 0)
@@ -152,8 +198,62 @@ namespace Nytherion.UI.Inventory
             summaryStats.text = attack + "\n" + speed;
         }
 
+        private void RefreshWindowEquipmentSummary()
+        {
+            if (slotType != EquipmentSlotType.Weapon) return;
+
+            if (!(CurrentItem is WeaponData weapon) || CurrentCount <= 0)
+            {
+                if (windowNameText != null)
+                {
+                    if (windowRegularFont != null) windowNameText.font = windowRegularFont;
+                    windowNameText.fontSize = InventoryWindowLayout.SmallFontSize;
+                    windowNameText.fontStyle = FontStyles.Normal;
+                    windowNameText.enableAutoSizing = false;
+                    windowNameText.color = InventoryWindowLayout.SecondaryTextColor;
+                    windowNameText.text = LocalizationText.Get(
+                        LocalizationTables.UI,
+                        "ui.inventory.no_weapon",
+                        "무기 미장착",
+                        "No weapon equipped");
+                }
+                if (windowRarityText != null)
+                {
+                    windowRarityText.text = string.Empty;
+                }
+                return;
+            }
+
+            if (windowNameText != null)
+            {
+                if (windowBoldFont != null) windowNameText.font = windowBoldFont;
+                windowNameText.color = InventoryWindowLayout.PrimaryTextColor;
+                InventoryWindowLayout.FitStepText(windowNameText, weapon.itemName, windowNameMaxWidthPx, true);
+            }
+
+            if (windowRarityText != null)
+            {
+                if (windowBoldFont != null) windowRarityText.font = windowBoldFont;
+                windowRarityText.fontSize = InventoryWindowLayout.SmallFontSize;
+                windowRarityText.fontStyle = FontStyles.Normal;
+                windowRarityText.enableAutoSizing = false;
+                windowRarityText.color = InventoryWindowLayout.GetRarityColor(weapon.rarity);
+                windowRarityText.text = InventoryWindowLayout.GetRarityDisplayName(weapon.rarity);
+            }
+        }
+
         protected override void ApplyIconLayout()
         {
+            if (useFixedWindowLayout)
+            {
+                if (iconImage != null && iconImage.enabled && iconImage.sprite != null && iconImage.transform != transform)
+                {
+                    RectTransform container = windowIconContainer != null ? windowIconContainer : transform as RectTransform;
+                    float overrideScale = CurrentItem is WeaponData weapon ? weapon.windowIconPixelScale : 0f;
+                    FixedScaleItemIcon.Apply(iconImage, container, InventoryWindowLayout.GetEquippedIconScale(overrideScale));
+                }
+                return;
+            }
             // 보관함과 같은 배율, 원본 방향, 픽셀 정렬을 사용한다.
             if (iconImage != null) iconImage.GetComponent<PixelPerfectItemIcon>()?.Refresh();
         }
@@ -174,7 +274,17 @@ namespace Nytherion.UI.Inventory
         {
             LocalizationText.LanguageChanged -= RefreshEquipmentSummary;
             LocalizationText.LanguageChanged += RefreshEquipmentSummary;
+            if (LocalizationText.IsConfigured && !isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+                isLocalizationSubscribed = true;
+            }
             SubscribeAndRefreshEquipment();
+        }
+
+        private void OnLocaleChanged(Locale _)
+        {
+            RefreshEquipmentSummary();
         }
 
         private void SubscribeAndRefreshEquipment()
@@ -196,6 +306,11 @@ namespace Nytherion.UI.Inventory
         public void OnDisable()
         {
             LocalizationText.LanguageChanged -= RefreshEquipmentSummary;
+            if (isLocalizationSubscribed)
+            {
+                LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+                isLocalizationSubscribed = false;
+            }
             if (summaryPlayerManager != null)
                 summaryPlayerManager.OnPlayerStatsChanged -= RefreshEquipmentSummary;
             if (equipmentDataManager != null)

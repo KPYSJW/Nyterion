@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneGuidedMissile
+  m_EditorClassIdentifier: 
+  relicName: DroneGuidedMissile
+  koreanName: "\uC720\uB3C4 \uBBF8\uC0AC\uC77C"
+  englishName: Guided Missile
+  description_KR: "\uBC1C\uD0A4\uB9AC\uAC00 \uC804\uD22C \uC911 5\uCD08\uB9C8\uB2E4
+    \uC720\uB3C4 \uBBF8\uC0AC\uC77C 4\uBC1C\uC744 \uC3D8\uC544 \uC62C\uB9BD\uB2C8\uB2E4.
+    \uBBF8\uC0AC\uC77C\uC740 \uC801\uC744 \uCD94\uC801\uD574 \uD3ED\uBC1C\uD569\uB2C8\uB2E4.\n\uB808\uBCA8\uC774
+    \uC624\uB974\uBA74 \uD53C\uD574\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  description_EN: 'While in combat, Valkyrie launches 4 guided missiles every 5 seconds
+    that track enemies and explode.
+
+    Higher levels increase damage.'
+  Image: {fileID: 21300000, guid: 5e56a3d363955b94a87602e1499cf769, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uC804\uD22C \uC911 \uC8FC\uAE30\uC801\uC73C\uB85C
+      \uC720\uB3C4 \uBBF8\uC0AC\uC77C 4\uBC1C\uC744 \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
+    description_EN: While riding Valkyrie, periodically launches 4 homing missiles
+      during combat.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258608842145803
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
+  influenceZones:
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: -1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: 1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: 1, y: 1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AirForceSeries
+  synergySetBonusData: {fileID: 11400000, guid: f4c3e8a03be49354089f179e1600505f, type: 2}
+  unlockMilestoneID: 
+  keywords: 32768
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258608842145803
+      type: {class: DroneGuidedMissileRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        missilePrefab: {fileID: 9176836655705707375, guid: 4a832bc0a84acde4481326ff23ec9911, type: 3}
+        explosionVfxPrefab: {fileID: 6820626477649304988, guid: 2bd67f9f835d34744a972ba98e33f073, type: 3}
+        smokeFrames:
+        - {fileID: 115317282, guid: 80e4d04e131a79449b6c6cf66b076153, type: 3}
+        - {fileID: -9776776, guid: 80e4d04e131a79449b6c6cf66b076153, type: 3}
+        - {fileID: 312973703, guid: 80e4d04e131a79449b6c6cf66b076153, type: 3}
+        - {fileID: -871083806, guid: 80e4d04e131a79449b6c6cf66b076153, type: 3}
+        - {fileID: 1585189020, guid: 80e4d04e131a79449b6c6cf66b076153, type: 3}
+        damageMultiplierByLevel:
+        - 1.5
+        - 1.7
+        - 1.9
+        - 2.1
+        - 2.3
+        - 2.5
+        - 2.7
+        salvoInterval: 5
+        missilesPerSalvo: 4
+        shotInterval: 0.1
+        explosionRadius: 0.6
+        missileLifetime: 4

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: TigerPaw
   m_EditorClassIdentifier: 
   uniqueID: c2f0a4d6-7b1e-4a83-9d35-5e8f6b7a1c29
-  itemName_KR: "\uD638\uB791\uC774 \uC55E\uBC1C"
-  itemName_EN: Tiger Paw
+  itemName_KR: "\uC0B0\uAD70"
+  itemName_EN: Mountain Lord
   icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}
   description_KR: "\uC55E\uBC1C\uB85C \uB09C\uD0C0\uD55C \uB4A4 \uD638\uB791\uC774\uAC00
     \uB2EC\uB824\uB4E4\uC5B4 \uC801\uC744 \uBB3C\uC5B4\uB72F\uC2B5\uB2C8\uB2E4."
@@ -24,7 +24,7 @@ MonoBehaviour:
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
-  _rarity: 3
+  _rarity: 4
   traits: 
   statModifiers: []
   useDiagonalIcon: 0
@@ -32,19 +32,17 @@ MonoBehaviour:
   iconSlotScale: 1.15
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 1
   damage: 7
   range: 6
   cooldown: 0.3
   weaponType: 0
-  minimumRarity: 3
+  minimumRarity: 4
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
   tierVisuals:
-  - rarity: 3
-    weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
-    icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: 71148b97a451cab29ac4841c4b9a9e1d, type: 3}
     icon: {fileID: 21300000, guid: f6b114b4b0623d53fc37b5ce64781f07, type: 3}

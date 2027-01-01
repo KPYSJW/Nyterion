@@ -252,7 +252,7 @@ namespace Nytherion.Editor
             },
             new[] { 6, 10, 16 });
 
-        private sealed class DummyTarget : MonoBehaviour, IDamageable
+        internal sealed class DummyTarget : MonoBehaviour, IDamageable
         {
             public int HitCount;
             public float TotalDamage;
@@ -1282,7 +1282,13 @@ namespace Nytherion.Editor
                 if (combo == null) continue;
 
                 int replacedIndex = GetPrivateInt(combo, "replacedStepIndex", -1);
-                Check(replacedIndex == -1, $"[기존 근접] {name}.replacedStepIndex={replacedIndex} (기대 -1)", failures);
+                // 채찍은 세 번째 공격이 기본으로 휘감기로 바뀐다. 나머지 무기에는 동작을 바꾸는 유물이 없어야 합니다.
+                bool isWhip = name == "Whip";
+                int expectedIndex = isWhip ? 2 : -1;
+                Check(replacedIndex == expectedIndex, $"[기존 근접] {name}.replacedStepIndex={replacedIndex} (기대 {expectedIndex})", failures);
+                ComboMeleeWeapon.ChainHopSettings chainHop = GetPrivateField<ComboMeleeWeapon.ChainHopSettings>(combo, "chainHop");
+                bool chainHopEnabled = chainHop != null && chainHop.enabled;
+                Check(chainHopEnabled == isWhip, $"[기존 근접] {name}.chainHop.enabled={chainHopEnabled} (기대 {isWhip})", failures);
 
                 CheckStepsDefaultNewFields(name, "comboSteps", GetPrivateField<ComboMeleeWeapon.Step[]>(combo, "comboSteps"), failures);
                 CheckStepsDefaultNewFields(name, "flurrySteps", GetPrivateField<ComboMeleeWeapon.Step[]>(combo, "flurrySteps"), failures);
@@ -1318,7 +1324,7 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void AdvanceStepUntilEnded(ComboMeleeWeapon weapon)
+        internal static void AdvanceStepUntilEnded(ComboMeleeWeapon weapon)
         {
             float dt = 1f / 30f;
             for (int guard = 0; guard < 120; guard++)
@@ -1328,7 +1334,7 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void EquipWeaponSafe(PlayerCombat playerCombat, WeaponData weaponData)
+        internal static void EquipWeaponSafe(PlayerCombat playerCombat, WeaponData weaponData)
         {
             if (playerCombat.currentWeapon != null)
             {
@@ -1471,7 +1477,7 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void RegisterRelicInDatabaseOnce(RelicDatabaseSO database, RelicData relic)
+        internal static void RegisterRelicInDatabaseOnce(RelicDatabaseSO database, RelicData relic)
         {
             if (database.allRelics == null)
             {
@@ -1508,7 +1514,7 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void RegisterRelicInGachaPoolOnce(GachaPoolSO pool, RelicData relic, int weight)
+        internal static void RegisterRelicInGachaPoolOnce(GachaPoolSO pool, RelicData relic, int weight)
         {
             if (pool.items == null)
             {
@@ -1545,7 +1551,7 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void RegisterRelicLocalization(RelicData relic)
+        internal static void RegisterRelicLocalization(RelicData relic)
         {
             StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationTables.Relics);
             if (collection == null || collection.StringTables == null || relic == null) return;
@@ -1783,7 +1789,7 @@ namespace Nytherion.Editor
             return null;
         }
 
-        private static object InvokeMethod(object target, string methodName, params object[] args)
+        internal static object InvokeMethod(object target, string methodName, params object[] args)
         {
             Type type = target.GetType();
             while (type != null)
@@ -1795,7 +1801,7 @@ namespace Nytherion.Editor
             throw new MissingMethodException(target.GetType().Name, methodName);
         }
 
-        private static void InvokeMethodIfExists(object target, string methodName, params object[] args)
+        internal static void InvokeMethodIfExists(object target, string methodName, params object[] args)
         {
             Type type = target.GetType();
             while (type != null)

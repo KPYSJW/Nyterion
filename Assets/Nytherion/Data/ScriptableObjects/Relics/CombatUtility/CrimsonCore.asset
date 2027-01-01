@@ -11,12 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: CrimsonCore
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: CrimsonCore
-  koreanName: "\ub3d9\ub825 \ud050\ube0c"
-  englishName: "Power Cube"
-  description_KR: "[대시 시]\n• 충전 1스택 획득 (최대 3중첩)\n• 다음 직접 타격 피해 중첩당 +35% (레벨당 +5%)"
-  description_EN: "[On Dash]\n• Gain 1 charge stack (max 3)\n• Next direct hit deals +35% damage per stack (+5% / Lv)"
+  koreanName: "\uB3D9\uB825 \uD050\uBE0C"
+  englishName: Power Cube
+  description_KR: "[\uB300\uC2DC \uC2DC]\n\u2022 \uCDA9\uC804 1\uC2A4\uD0DD \uD68D\uB4DD
+    (\uCD5C\uB300 3\uC911\uCCA9)\n\u2022 \uB2E4\uC74C \uC9C1\uC811 \uD0C0\uACA9 \uD53C\uD574
+    \uC911\uCCA9\uB2F9 +35% (\uB808\uBCA8\uB2F9 +5%)"
+  description_EN: "[On Dash]\n\u2022 Gain 1 charge stack (max 3)\n\u2022 Next direct
+    hit deals +35% damage per stack (+5% / Lv)"
   Image: {fileID: 21300000, guid: e202a002b1c24d3e8f4a5b6c7d8e9f02, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +68,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: MobileWarriorSeries
   synergySetBonusData: {fileID: 11400000, guid: 7b3d90ce1f2c4e4ebab8c9f534f67823, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 32
   references:
     version: 2
     RefIds:

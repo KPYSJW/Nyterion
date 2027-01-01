@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: 5a6d0f8160bc6e44a849af45f71a435d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 327
+        width: 118
+        height: 136
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.426471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8721351ab27b2f8e0800000000000000
+      internalID: 30065382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 331
+        width: 125
+        height: 132
+      alignment: 9
+      pivot: {x: 0.408000, y: 0.446970}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6d7af3f9a3f5940800000000000000
+      internalID: 231543561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 324
+        width: 97
+        height: 139
+      alignment: 9
+      pivot: {x: 0.226804, y: 0.496403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a399d38a04054cd90800000000000000
+      internalID: 92170240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 332
+        width: 77
+        height: 131
+      alignment: 9
+      pivot: {x: 0.025974, y: 0.488550}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cbe147549fe4e750800000000000000
+      internalID: 77794676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 330
+        width: 56
+        height: 133
+      alignment: 9
+      pivot: {x: -0.303571, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9cc4ffe13f9b9620800000000000000
+      internalID: 11737821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 336
+        width: 65
+        height: 127
+      alignment: 9
+      pivot: {x: -0.123077, y: 0.551181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc7126ce47cd935e0800000000000000
+      internalID: 205819177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 216
+        width: 65
+        height: 103
+      alignment: 9
+      pivot: {x: -0.153846, y: 0.679612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 871dc5e187c782600800000000000000
+      internalID: 203248532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 12
+        width: 18
+        height: 81
+      alignment: 9
+      pivot: {x: -2.444444, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18f2dfbfcaf0867f0800000000000000
+      internalID: 165264655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 193
+        width: 118
+        height: 126
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9b6eb33f57c0a970800000000000000
+      internalID: 191612815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 320
+        width: 124
+        height: 143
+      alignment: 9
+      pivot: {x: 0.403226, y: 0.524476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b412934ee5cbd7510800000000000000
+      internalID: 224132587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 330
+        width: 99
+        height: 133
+      alignment: 9
+      pivot: {x: 0.242424, y: 0.533835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6fdfbabff45ea8e0800000000000000
+      internalID: 12865842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 332
+        width: 71
+        height: 131
+      alignment: 9
+      pivot: {x: -0.056338, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8648ee60cb319aee0800000000000000
+      internalID: 194806988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 326
+        width: 66
+        height: 137
+      alignment: 9
+      pivot: {x: -0.106061, y: 0.503650}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c2833751d3d62d30800000000000000
+      internalID: 129218201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 214
+        width: 59
+        height: 105
+      alignment: 9
+      pivot: {x: -0.288136, y: 0.380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5af312827d70c420800000000000000
+      internalID: 2312708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 198
+        width: 57
+        height: 121
+      alignment: 9
+      pivot: {x: -0.280702, y: 0.438017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d728b4cbaf80d50800000000000000
+      internalID: 217320806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Return_7
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 12
+        width: 30
+        height: 81
+      alignment: 9
+      pivot: {x: -1.066667, y: 0.555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd5e42b25ca31310800000000000000
+      internalID: 136518339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 80
+        width: 113
+        height: 13
+      alignment: 9
+      pivot: {x: 0.035398, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939a87d46be0a3870800000000000000
+      internalID: 43388168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 67
+        width: 111
+        height: 26
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db965c97343129f20800000000000000
+      internalID: 254969930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 76
+        width: 101
+        height: 17
+      alignment: 9
+      pivot: {x: -0.138614, y: 0.705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdac4bfbbce462330800000000000000
+      internalID: 183539627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 76
+        width: 93
+        height: 17
+      alignment: 9
+      pivot: {x: -0.193548, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3454993afd3af5e0800000000000000
+      internalID: 186420230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 83
+        width: 42
+        height: 10
+      alignment: 9
+      pivot: {x: -1.571429, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0723ad7b653fcc8d0800000000000000
+      internalID: 76850568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 81
+        width: 73
+        height: 12
+      alignment: 9
+      pivot: {x: -0.438356, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8d41e5090f9fdfd0800000000000000
+      internalID: 144815798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 89
+        width: 19
+        height: 4
+      alignment: 9
+      pivot: {x: -4.684211, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c82a72be7970f690800000000000000
+      internalID: 145011037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 92
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.000000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67dd4cdfd45153830800000000000000
+      internalID: 190286404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 167
+        height: 90
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73537797e27250b0800000000000000
+      internalID: 180283361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 97
+        width: 174
+        height: 95
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fcec542375eb920800000000000000
+      internalID: 115288461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 97
+        width: 157
+        height: 95
+      alignment: 9
+      pivot: {x: 0.369427, y: 0.484211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1689e4d70ff031350800000000000000
+      internalID: 146267027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 219
+        width: 111
+        height: 100
+      alignment: 9
+      pivot: {x: 0.108108, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79d189a1654bb49a0800000000000000
+      internalID: 150994134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: -0.009615, y: 0.468750}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 986925c076b34d290800000000000000
+      internalID: 178106397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 220
+        width: 99
+        height: 99
+      alignment: 9
+      pivot: {x: -0.050505, y: 0.494949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aff9a6b45ea64690800000000000000
+      internalID: 232697064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 219
+        width: 103
+        height: 100
+      alignment: 9
+      pivot: {x: 0.009709, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a7e03141f7c6c460800000000000000
+      internalID: 32116075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 11
+        width: 73
+        height: 82
+      alignment: 9
+      pivot: {x: -0.356164, y: 0.426829}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06402a34cc47b98c0800000000000000
+      internalID: 55772586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 101
+        width: 169
+        height: 91
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbddc5839fe631d20800000000000000
+      internalID: 163071188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 94
+        width: 169
+        height: 98
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.530612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaf8fccec969a0630800000000000000
+      internalID: 179092105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.326389, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0710fdf791dcd01e0800000000000000
+      internalID: 134380260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 220
+        width: 120
+        height: 99
+      alignment: 9
+      pivot: {x: 0.183333, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fb7493b02ce453f0800000000000000
+      internalID: 109421732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 94
+        width: 96
+        height: 98
+      alignment: 9
+      pivot: {x: -0.093750, y: 0.510204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a80afc8e98afc10800000000000000
+      internalID: 131819600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 217
+        width: 97
+        height: 102
+      alignment: 9
+      pivot: {x: -0.072165, y: 0.480392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac52d4372db665a00800000000000000
+      internalID: 261189310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 219
+        width: 94
+        height: 100
+      alignment: 9
+      pivot: {x: -0.085106, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e63b1d81b2e8c60800000000000000
+      internalID: 261951306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Lightning_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 14
+        width: 66
+        height: 79
+      alignment: 9
+      pivot: {x: -0.484848, y: 0.405063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8835cda48aa186130800000000000000
+      internalID: 121090947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipPlain_Epic_Lightning_Swing_0: 30065382
+      WhipPlain_Epic_Lightning_Swing_1: 231543561
+      WhipPlain_Epic_Lightning_Swing_2: 92170240
+      WhipPlain_Epic_Lightning_Swing_3: 77794676
+      WhipPlain_Epic_Lightning_Swing_4: 11737821
+      WhipPlain_Epic_Lightning_Swing_5: 205819177
+      WhipPlain_Epic_Lightning_Swing_6: 203248532
+      WhipPlain_Epic_Lightning_Swing_7: 165264655
+      WhipPlain_Epic_Lightning_Return_0: 191612815
+      WhipPlain_Epic_Lightning_Return_1: 224132587
+      WhipPlain_Epic_Lightning_Return_2: 12865842
+      WhipPlain_Epic_Lightning_Return_3: 194806988
+      WhipPlain_Epic_Lightning_Return_4: 129218201
+      WhipPlain_Epic_Lightning_Return_5: 2312708
+      WhipPlain_Epic_Lightning_Return_6: 217320806
+      WhipPlain_Epic_Lightning_Return_7: 136518339
+      WhipPlain_Epic_Lightning_Thrust_0: 43388168
+      WhipPlain_Epic_Lightning_Thrust_1: 254969930
+      WhipPlain_Epic_Lightning_Thrust_2: 183539627
+      WhipPlain_Epic_Lightning_Thrust_3: 186420230
+      WhipPlain_Epic_Lightning_Thrust_4: 76850568
+      WhipPlain_Epic_Lightning_Thrust_5: 144815798
+      WhipPlain_Epic_Lightning_Thrust_6: 145011037
+      WhipPlain_Epic_Lightning_Thrust_7: 190286404
+      WhipPlain_Epic_Lightning_Lash_0: 180283361
+      WhipPlain_Epic_Lightning_Lash_1: 115288461
+      WhipPlain_Epic_Lightning_Lash_2: 146267027
+      WhipPlain_Epic_Lightning_Lash_3: 150994134
+      WhipPlain_Epic_Lightning_Lash_4: 178106397
+      WhipPlain_Epic_Lightning_Lash_5: 232697064
+      WhipPlain_Epic_Lightning_Lash_6: 32116075
+      WhipPlain_Epic_Lightning_Lash_7: 55772586
+      WhipPlain_Epic_Lightning_LashBack_0: 163071188
+      WhipPlain_Epic_Lightning_LashBack_1: 179092105
+      WhipPlain_Epic_Lightning_LashBack_2: 134380260
+      WhipPlain_Epic_Lightning_LashBack_3: 109421732
+      WhipPlain_Epic_Lightning_LashBack_4: 131819600
+      WhipPlain_Epic_Lightning_LashBack_5: 261189310
+      WhipPlain_Epic_Lightning_LashBack_6: 261951306
+      WhipPlain_Epic_Lightning_LashBack_7: 121090947
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

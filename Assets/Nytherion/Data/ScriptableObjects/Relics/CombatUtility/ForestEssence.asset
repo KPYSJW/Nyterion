@@ -11,12 +11,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ForestEssence
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ForestEssence
-  koreanName: "\uc232\uc758 \uc815\uc218"
-  englishName: "Forest Essence"
-  description_KR: "• 최대 체력 +15% (레벨당 +3%)\n[초과 회복 시]\n• 초과 회복량의 50%를 보호막 전환 (레벨당 +5%, 최대 체력의 30% 상한)"
-  description_EN: "• Max Health +15% (+3% / Lv)\n[On Overheal]\n• Convert 50% overhealing into Shield (+5% / Lv, cap 30% Max HP)"
+  koreanName: "\uC232\uC758 \uC815\uC218"
+  englishName: Forest Essence
+  description_KR: "\u2022 \uCD5C\uB300 \uCCB4\uB825 +15% (\uB808\uBCA8\uB2F9 +3%)\n[\uCD08\uACFC
+    \uD68C\uBCF5 \uC2DC]\n\u2022 \uCD08\uACFC \uD68C\uBCF5\uB7C9\uC758 50%\uB97C
+    \uBCF4\uD638\uB9C9 \uC804\uD658 (\uB808\uBCA8\uB2F9 +5%, \uCD5C\uB300 \uCCB4\uB825\uC758
+    30% \uC0C1\uD55C)"
+  description_EN: "\u2022 Max Health +15% (+3% / Lv)\n[On Overheal]\n\u2022 Convert
+    50% overhealing into Shield (+5% / Lv, cap 30% Max HP)"
   Image: {fileID: 21300000, guid: e202a009b1c24d3e8f4a5b6c7d8e9f09, type: 3}
   rarity: 4
   level: 1
@@ -32,6 +36,19 @@ MonoBehaviour:
     - rid: 1002
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -50,7 +67,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 24
   references:
     version: 2
     RefIds:

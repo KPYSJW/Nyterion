@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 3eb533caf7fe70b56cf1bc5f9c3d888c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 43
+        width: 21
+        height: 17
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5ceaa4ab431ef2d0800000000000000
+      internalID: 27727831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 17
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.604651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df922bc4dd5b7e090800000000000000
+      internalID: 55741928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 75
+        width: 55
+        height: 59
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.610169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b124449d1d5d4ed40800000000000000
+      internalID: 108288543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 67
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.456140, y: 0.611940}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d07a766c36b5da90800000000000000
+      internalID: 48200275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 64
+        width: 56
+        height: 70
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75a213b732c134330800000000000000
+      internalID: 197354825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 64
+        width: 54
+        height: 70
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c732056cddb9a30800000000000000
+      internalID: 45990710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 34
+        width: 45
+        height: 26
+      alignment: 9
+      pivot: {x: 0.288889, y: 1.076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7111023334e6f4240800000000000000
+      internalID: 255593327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_0
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 42
+        width: 21
+        height: 18
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50fcaa8717a136c50800000000000000
+      internalID: 150563124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 14
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70511bd739658d50800000000000000
+      internalID: 22665774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_2
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 74
+        width: 57
+        height: 60
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e3faf48c96841aa0800000000000000
+      internalID: 116676596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_3
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 65
+        width: 61
+        height: 69
+      alignment: 9
+      pivot: {x: 0.426230, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4247735be7fee35c0800000000000000
+      internalID: 123638419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 60
+        height: 72
+      alignment: 9
+      pivot: {x: 0.383333, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f853e079f6280af80800000000000000
+      internalID: 131567448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 62
+        width: 58
+        height: 72
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1325d4759e0c7ecb0800000000000000
+      internalID: 60762720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Return_6
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 37
+        width: 38
+        height: 23
+      alignment: 9
+      pivot: {x: 0.210526, y: -0.130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2e889867e4d466e0800000000000000
+      internalID: 196808137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 37
+        width: 15
+        height: 23
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec702a28106230cd0800000000000000
+      internalID: 257804644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 13
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084eecebcdd4c3ea0800000000000000
+      internalID: 178537527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 73
+        width: 60
+        height: 61
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.508197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ff3dbde8aaf78d0800000000000000
+      internalID: 127569023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 69
+        width: 68
+        height: 65
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd0ffbe211f0c3480800000000000000
+      internalID: 255820892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 71
+        width: 72
+        height: 63
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b63a0a327695e5e70800000000000000
+      internalID: 163320449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 6
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfe9c129c36a85a50800000000000000
+      internalID: 181904650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 9
+        width: 7
+        height: 51
+      alignment: 9
+      pivot: {x: -2.285714, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59457143ab2f12b50800000000000000
+      internalID: 190459587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 39
+        width: 18
+        height: 21
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f947acc93f77720800000000000000
+      internalID: 199655526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 15
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e905d31fd66977b0800000000000000
+      internalID: 251452664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 76
+        width: 59
+        height: 58
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab380e89dcaab830800000000000000
+      internalID: 28126818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 72
+        width: 68
+        height: 62
+      alignment: 9
+      pivot: {x: 0.455882, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f01115250d643bf0800000000000000
+      internalID: 154180986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 74
+        width: 72
+        height: 60
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.616667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1acd944c96fcc7210800000000000000
+      internalID: 18717366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 76
+        width: 72
+        height: 58
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff51377a1bff13d0800000000000000
+      internalID: 187582104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 22
+        width: 23
+        height: 38
+      alignment: 9
+      pivot: {x: -0.173913, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96697eb78c28897c0800000000000000
+      internalID: 189706926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 39
+        width: 17
+        height: 21
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c800048e9911d50800000000000000
+      internalID: 184230971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 18
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.404762, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30c2b3572c1d30490800000000000000
+      internalID: 166276230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 58
+        height: 55
+      alignment: 9
+      pivot: {x: 0.396552, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaea4cc75eaa4d580800000000000000
+      internalID: 37294520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 66
+        height: 57
+      alignment: 9
+      pivot: {x: 0.393939, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9263e5f4414e75c00800000000000000
+      internalID: 236372239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 4
+        width: 70
+        height: 56
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff59a2c88c178c10800000000000000
+      internalID: 58751363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 7
+        width: 70
+        height: 53
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.396226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84434279367b137c0800000000000000
+      internalID: 28063938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Ice_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 15
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.311111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cbae16418537cd0800000000000000
+      internalID: 47124886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipTip_Ice_Swing_0: 27727831
+      WhipTip_Ice_Swing_1: 55741928
+      WhipTip_Ice_Swing_2: 108288543
+      WhipTip_Ice_Swing_3: 48200275
+      WhipTip_Ice_Swing_4: 197354825
+      WhipTip_Ice_Swing_5: 45990710
+      WhipTip_Ice_Swing_6: 255593327
+      WhipTip_Ice_Return_0: 150563124
+      WhipTip_Ice_Return_1: 22665774
+      WhipTip_Ice_Return_2: 116676596
+      WhipTip_Ice_Return_3: 123638419
+      WhipTip_Ice_Return_4: 131567448
+      WhipTip_Ice_Return_5: 60762720
+      WhipTip_Ice_Return_6: 196808137
+      WhipTip_Ice_Thrust_0: 257804644
+      WhipTip_Ice_Thrust_1: 178537527
+      WhipTip_Ice_Thrust_2: 127569023
+      WhipTip_Ice_Thrust_3: 255820892
+      WhipTip_Ice_Thrust_4: 163320449
+      WhipTip_Ice_Thrust_5: 181904650
+      WhipTip_Ice_Thrust_6: 190459587
+      WhipTip_Ice_Lash_0: 199655526
+      WhipTip_Ice_Lash_1: 251452664
+      WhipTip_Ice_Lash_2: 28126818
+      WhipTip_Ice_Lash_3: 154180986
+      WhipTip_Ice_Lash_4: 18717366
+      WhipTip_Ice_Lash_5: 187582104
+      WhipTip_Ice_Lash_6: 189706926
+      WhipTip_Ice_LashBack_0: 184230971
+      WhipTip_Ice_LashBack_1: 166276230
+      WhipTip_Ice_LashBack_2: 37294520
+      WhipTip_Ice_LashBack_3: 236372239
+      WhipTip_Ice_LashBack_4: 58751363
+      WhipTip_Ice_LashBack_5: 28063938
+      WhipTip_Ice_LashBack_6: 47124886
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

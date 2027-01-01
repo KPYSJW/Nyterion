@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneEmergencyButton
+  m_EditorClassIdentifier: 
+  relicName: DroneEmergencyButton
+  koreanName: "\uBE44\uC0C1 \uBC84\uD2BC"
+  englishName: Emergency Button
+  description_KR: "\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911 \uC8FD\uC744 \uD53C\uD574\uB97C
+    \uBC1B\uC73C\uBA74 \uD53C\uD574\uB97C \uB9C9\uACE0 \uBE44\uC0C1 \uD0C8\uCD9C\uD569\uB2C8\uB2E4.
+    \uCD5C\uB300 \uCCB4\uB825\uC758 20%\uB85C \uC0B4\uC544\uB0A8\uC544 \uAD8C\uCD1D\uC73C\uB85C
+    \uC2F8\uC6B0\uBA70, \uAC8C\uC774\uC9C0\uAC00 \uCC28\uBA74 \uC0C8 \uB4DC\uB860\uC5D0
+    \uB2E4\uC2DC \uD0D1\uC2B9\uD558\uACE0 \uCCB4\uB825\uC744 20% \uD68C\uBCF5\uD569\uB2C8\uB2E4.\n\uC7AC\uC0AC\uC6A9
+    \uB300\uAE30\uC2DC\uAC04\uC740 \uB2E4\uC2DC \uD0D1\uC2B9\uD55C \uB4A4 120\uCD08\uC774\uBA70,
+    \uB808\uBCA8\uC774 \uC624\uB974\uBA74 \uC9E7\uC544\uC9D1\uB2C8\uB2E4."
+  description_EN: 'When taking fatal damage while riding Valkyrie, blocks the fatal
+    hit and ejects to safety. Survive at 20% max HP fighting with a pistol, then
+    board a new drone and heal 20% HP once the gauge fills.
+
+    Cooldown is 120s
+    after reboarding and decreases with level.'
+  Image: {fileID: 21300000, guid: 73db7c54729a6d04ab1ffde52a326eb1, type: 3}
+  rarity: 4
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911 \uCE58\uBA85 \uD53C\uD574\uB97C
+      \uB9C9\uACE0 \uBE44\uC0C1 \uD0C8\uCD9C\uD55C \uB4A4 \uAC8C\uC774\uC9C0\uB97C
+      \uCC44\uC6CC \uC0C8 \uB4DC\uB860\uC5D0 \uC7AC\uD0D1\uC2B9\uD569\uB2C8\uB2E4."
+    description_EN: Prevents fatal damage while riding Valkyrie, ejects with a pistol,
+      and reboards a new drone when the gauge fills.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258618495074304
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: 1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AirForceSeries
+  synergySetBonusData: {fileID: 11400000, guid: f4c3e8a03be49354089f179e1600505f, type: 2}
+  unlockMilestoneID: 
+  keywords: 32776
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258618495074304
+      type: {class: DroneEmergencyButtonRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        cooldownByLevel:
+        - 120
+        - 115
+        - 110
+        - 105
+        - 100
+        - 95
+        - 90
+        surviveHealthRatio: 0.2
+        ejectInvulnerabilitySeconds: 1
+        ejectDuration: 0.9
+        retreatDistance: 1.9
+        ejectPeakHeight: 1.4
+        parachuteOpenProgress: 0.16
+        wreckDropDuration: 0.25
+        wreckDropDistance: 0.15
+        wreckExplosionDelay: 0.45
+        wreckExplosionFrameDuration: 0.05
+        wreckBurstFrameNumber: 6
+        wreckChunkLifetime: 1
+        wreckExplosionOffsetY: -0.58
+        wreckChunkGroundOffsetY: -0.55
+        wreckShadowOffsetY: -0.5
+        descendingShadowOffsetY: -0.5
+        remountSmokeOffsetY: -0.5
+        ejectPlayerShadowOffsetY: -0.4
+        onFootMoveSpeedBonus: 0.1
+        passiveGaugeFillSeconds: 20
+        targetPistolHitFillSeconds: 9
+        minGaugeFillSeconds: 6
+        remountDescentDuration: 0.8
+        remountHopDuration: 0.25
+        remountHealRatio: 0.2
+        remountInvulnerabilitySeconds: 0.5
+        emergencyPistolData: {fileID: 11400000, guid: e9a04aa0c6a982d4db567fd4c4599bf6, type: 2}
+        rescueBarPrefab: {fileID: 7387644533443710736, guid: d61a480ef58e16740866e2104597d64a, type: 3}
+        wreckFrames:
+        - {fileID: -1353082750, guid: e6f78ab4d6539d34db226de955a2e919, type: 3}
+        - {fileID: -1547014729, guid: e6f78ab4d6539d34db226de955a2e919, type: 3}
+        - {fileID: 627944048, guid: e6f78ab4d6539d34db226de955a2e919, type: 3}
+        - {fileID: -1851975689, guid: e6f78ab4d6539d34db226de955a2e919, type: 3}
+        - {fileID: 630063520, guid: e6f78ab4d6539d34db226de955a2e919, type: 3}
+        wreckExplosionFrames:
+        - {fileID: -706436050, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1479489595, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 34311210, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1377746622, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1434785837, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1917412735, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 275335983, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 289651988, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -1894736895, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1080400292, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -1005286249, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 677033463, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -1127817341, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: 1351922049, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -212435412, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -1203268226, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -1522364409, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        - {fileID: -377594083, guid: 5571e2e7f9a4d514f8567c4eaa3b93ec, type: 3}
+        wreckChunkFrames:
+        - {fileID: -851585136, guid: bd19d5b55df143c4e89ff7fcf3a929dc, type: 3}
+        - {fileID: 650263553, guid: bd19d5b55df143c4e89ff7fcf3a929dc, type: 3}
+        - {fileID: 509662994, guid: bd19d5b55df143c4e89ff7fcf3a929dc, type: 3}
+        - {fileID: 1289298100, guid: bd19d5b55df143c4e89ff7fcf3a929dc, type: 3}
+        - {fileID: 135533894, guid: bd19d5b55df143c4e89ff7fcf3a929dc, type: 3}
+        playerParachuteFrames:
+        - {fileID: -1853694688, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        - {fileID: -916171449, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        - {fileID: -764810812, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        - {fileID: -552254986, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        - {fileID: 1668848785, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        - {fileID: -703485168, guid: b25cae88128ea10448c760b32634e2c5, type: 3}
+        droneParachuteFrames:
+        - {fileID: 496332554, guid: 040adca41b95c2845988420d53c7beb8, type: 3}
+        - {fileID: -1107153633, guid: 040adca41b95c2845988420d53c7beb8, type: 3}
+        - {fileID: -2118601549, guid: 040adca41b95c2845988420d53c7beb8, type: 3}
+        - {fileID: -263151537, guid: 040adca41b95c2845988420d53c7beb8, type: 3}
+        smokeFrames:
+        - {fileID: -2027809807, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1031123363, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -663604380, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1542622495, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 55736755, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -139491255, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 2076485492, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 1653546122, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 1866480510, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -615629594, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -773687724, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1589905185, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -411116234, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -341473871, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        shadowSprite: {fileID: 21300000, guid: 67b49c34b9fa1224dbdf14cbf83d5ac0, type: 3}
+        descendingDroneBackSprite: {fileID: 545008273, guid: 25d78e35e09a9d04dbac9d9dedc649bb, type: 3}
+        descendingDroneFrontSprite: {fileID: 1234308334, guid: 4f8dca77a68ce5b42a96a1dbd33b2178, type: 3}

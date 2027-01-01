@@ -28,6 +28,7 @@ namespace Nytherion.Core.Managers
         private SkillDataManager skillDataManager;
         private PlayerController playerController;
         public EventManager EventManager => eventManager;
+        public EquipmentDataManager EquipmentDataManager => equipmentDataManager;
         private IObjectResolver objectResolver;
         public ObjectPoolManager ObjectPool => objectResolver != null &&
             objectResolver.TryResolve<ObjectPoolManager>(out var pool) ? pool : null;
@@ -151,6 +152,7 @@ namespace Nytherion.Core.Managers
 
         private void HandlePlayerDied()
         {
+            if (this == null) return;
             CurrentRunKillCount = 0;
             ClearStatueBonuses();
         }
@@ -246,6 +248,18 @@ namespace Nytherion.Core.Managers
         {
             if (PlayerCombat == null || equipmentDataManager == null) return;
             var weaponData = equipmentDataManager.GetEquipment(EquipmentSlotType.Weapon) as WeaponData;
+            var emergencyRuntime = GetComponent<Nytherion.Gameplay.Relics.Modules.ValkyrieEmergencyRuntime>();
+            if (emergencyRuntime != null &&
+                emergencyRuntime.TryResolveSynchronizedWeaponOverride(weaponData, out Nytherion.GamePlay.Combat.WeaponBase overridePrefab, out WeaponData overrideData))
+            {
+                if (overridePrefab != null &&
+                    (PlayerCombat.currentWeapon == null || PlayerCombat.currentWeapon.weaponData != overrideData))
+                {
+                    PlayerCombat.EquipWeapon(overridePrefab, overrideData);
+                }
+                return;
+            }
+
             if (weaponData == null)
             {
                 if (PlayerCombat.currentWeapon != null) PlayerCombat.EquipWeapon(null);

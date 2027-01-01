@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 28
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -101,7 +101,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1182
-        y: 122
+        y: 110
         width: 56
         height: 65
       alignment: 9
@@ -122,7 +122,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 730
-        y: 209
+        y: 197
         width: 74
         height: 89
       alignment: 9
@@ -143,7 +143,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1829
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -164,7 +164,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1829
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -185,7 +185,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1829
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -206,7 +206,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1829
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -227,7 +227,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1886
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -248,7 +248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1886
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -269,7 +269,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1886
-        y: 230
+        y: 218
         width: 55
         height: 68
       alignment: 9
@@ -290,7 +290,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 440
-        y: 120
+        y: 108
         width: 57
         height: 67
       alignment: 9
@@ -310,8 +310,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw1_10
       rect:
         serializedVersion: 2
-        x: 1710
-        y: 127
+        x: 1519
+        y: 115
         width: 49
         height: 60
       alignment: 9
@@ -331,8 +331,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw1_11
       rect:
         serializedVersion: 2
-        x: 1162
-        y: 62
+        x: 878
+        y: 50
         width: 38
         height: 55
       alignment: 9
@@ -352,8 +352,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw2_0
       rect:
         serializedVersion: 2
-        x: 433
-        y: 61
+        x: 149
+        y: 49
         width: 46
         height: 56
       alignment: 9
@@ -374,7 +374,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1178
-        y: 224
+        y: 212
         width: 67
         height: 74
       alignment: 9
@@ -395,7 +395,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1178
-        y: 224
+        y: 212
         width: 67
         height: 74
       alignment: 9
@@ -416,7 +416,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1011
-        y: 219
+        y: 207
         width: 66
         height: 79
       alignment: 9
@@ -437,7 +437,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 499
-        y: 120
+        y: 108
         width: 57
         height: 67
       alignment: 9
@@ -458,7 +458,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 499
-        y: 120
+        y: 108
         width: 57
         height: 67
       alignment: 9
@@ -478,8 +478,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw2_6
       rect:
         serializedVersion: 2
-        x: 1761
-        y: 127
+        x: 1570
+        y: 115
         width: 49
         height: 60
       alignment: 9
@@ -499,8 +499,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw2_7
       rect:
         serializedVersion: 2
-        x: 1202
-        y: 62
+        x: 918
+        y: 50
         width: 38
         height: 55
       alignment: 9
@@ -520,8 +520,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Claw2_8
       rect:
         serializedVersion: 2
-        x: 1202
-        y: 62
+        x: 918
+        y: 50
         width: 38
         height: 55
       alignment: 9
@@ -541,8 +541,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_0
       rect:
         serializedVersion: 2
-        x: 804
-        y: 18
+        x: 277
+        y: 6
         width: 42
         height: 39
       alignment: 9
@@ -562,8 +562,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_1
       rect:
         serializedVersion: 2
-        x: 848
-        y: 18
+        x: 321
+        y: 6
         width: 42
         height: 39
       alignment: 9
@@ -583,8 +583,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_2
       rect:
         serializedVersion: 2
-        x: 892
-        y: 18
+        x: 365
+        y: 6
         width: 43
         height: 39
       alignment: 9
@@ -604,8 +604,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_3
       rect:
         serializedVersion: 2
-        x: 714
-        y: 17
+        x: 187
+        y: 5
         width: 43
         height: 40
       alignment: 9
@@ -625,8 +625,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_4
       rect:
         serializedVersion: 2
-        x: 759
-        y: 17
+        x: 232
+        y: 5
         width: 43
         height: 40
       alignment: 9
@@ -646,8 +646,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_5
       rect:
         serializedVersion: 2
-        x: 577
-        y: 16
+        x: 50
+        y: 4
         width: 43
         height: 41
       alignment: 9
@@ -667,8 +667,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_6
       rect:
         serializedVersion: 2
-        x: 622
-        y: 16
+        x: 95
+        y: 4
         width: 44
         height: 41
       alignment: 9
@@ -688,8 +688,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_7
       rect:
         serializedVersion: 2
-        x: 668
-        y: 16
+        x: 141
+        y: 4
         width: 44
         height: 41
       alignment: 9
@@ -709,8 +709,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_8
       rect:
         serializedVersion: 2
-        x: 482
-        y: 14
+        x: 1954
+        y: 62
         width: 45
         height: 43
       alignment: 9
@@ -730,8 +730,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_9
       rect:
         serializedVersion: 2
-        x: 529
-        y: 14
+        x: 2
+        y: 2
         width: 46
         height: 43
       alignment: 9
@@ -751,8 +751,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_10
       rect:
         serializedVersion: 2
-        x: 289
-        y: 12
+        x: 1761
+        y: 60
         width: 46
         height: 45
       alignment: 9
@@ -772,8 +772,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_11
       rect:
         serializedVersion: 2
-        x: 337
-        y: 12
+        x: 1809
+        y: 60
         width: 46
         height: 45
       alignment: 9
@@ -793,8 +793,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_12
       rect:
         serializedVersion: 2
-        x: 385
-        y: 12
+        x: 1857
+        y: 60
         width: 46
         height: 45
       alignment: 9
@@ -814,8 +814,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_13
       rect:
         serializedVersion: 2
-        x: 433
-        y: 12
+        x: 1905
+        y: 60
         width: 47
         height: 45
       alignment: 9
@@ -835,8 +835,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_14
       rect:
         serializedVersion: 2
-        x: 131
-        y: 9
+        x: 1603
+        y: 57
         width: 47
         height: 48
       alignment: 9
@@ -856,8 +856,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_15
       rect:
         serializedVersion: 2
-        x: 1891
-        y: 129
+        x: 1700
+        y: 117
         width: 96
         height: 58
       alignment: 9
@@ -877,8 +877,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_16
       rect:
         serializedVersion: 2
-        x: 2
-        y: 59
+        x: 1798
+        y: 117
         width: 95
         height: 58
       alignment: 9
@@ -898,8 +898,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_17
       rect:
         serializedVersion: 2
-        x: 481
-        y: 61
+        x: 197
+        y: 49
         width: 103
         height: 56
       alignment: 9
@@ -919,8 +919,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_18
       rect:
         serializedVersion: 2
-        x: 586
-        y: 61
+        x: 302
+        y: 49
         width: 98
         height: 56
       alignment: 9
@@ -940,8 +940,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_19
       rect:
         serializedVersion: 2
-        x: 686
-        y: 61
+        x: 402
+        y: 49
         width: 103
         height: 56
       alignment: 9
@@ -961,8 +961,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_20
       rect:
         serializedVersion: 2
-        x: 791
-        y: 61
+        x: 507
+        y: 49
         width: 103
         height: 56
       alignment: 9
@@ -982,8 +982,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Aura_21
       rect:
         serializedVersion: 2
-        x: 99
-        y: 59
+        x: 1895
+        y: 117
         width: 102
         height: 58
       alignment: 9
@@ -1004,7 +1004,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1240
-        y: 122
+        y: 110
         width: 93
         height: 65
       alignment: 9
@@ -1025,7 +1025,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 918
-        y: 121
+        y: 109
         width: 129
         height: 66
       alignment: 9
@@ -1046,7 +1046,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 558
-        y: 120
+        y: 108
         width: 114
         height: 67
       alignment: 9
@@ -1067,7 +1067,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 119
+        y: 107
         width: 106
         height: 68
       alignment: 9
@@ -1088,7 +1088,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 110
-        y: 119
+        y: 107
         width: 104
         height: 68
       alignment: 9
@@ -1109,7 +1109,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 674
-        y: 120
+        y: 108
         width: 120
         height: 67
       alignment: 9
@@ -1130,7 +1130,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 216
-        y: 119
+        y: 107
         width: 114
         height: 68
       alignment: 9
@@ -1151,7 +1151,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 332
-        y: 119
+        y: 107
         width: 106
         height: 68
       alignment: 9
@@ -1172,7 +1172,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1049
-        y: 121
+        y: 109
         width: 104
         height: 66
       alignment: 9
@@ -1193,7 +1193,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 796
-        y: 120
+        y: 108
         width: 120
         height: 67
       alignment: 9
@@ -1213,8 +1213,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Roar_10
       rect:
         serializedVersion: 2
-        x: 1455
-        y: 126
+        x: 1390
+        y: 114
         width: 100
         height: 61
       alignment: 9
@@ -1234,8 +1234,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Roar_11
       rect:
         serializedVersion: 2
-        x: 1601
-        y: 64
+        x: 1166
+        y: 52
         width: 100
         height: 53
       alignment: 9
@@ -1255,8 +1255,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Roar_12
       rect:
         serializedVersion: 2
-        x: 1703
-        y: 64
+        x: 1268
+        y: 52
         width: 100
         height: 53
       alignment: 9
@@ -1276,8 +1276,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Roar_13
       rect:
         serializedVersion: 2
-        x: 1805
-        y: 64
+        x: 1370
+        y: 52
         width: 100
         height: 53
       alignment: 9
@@ -1297,12 +1297,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_0
       rect:
         serializedVersion: 2
-        x: 1509
-        y: 63
-        width: 68
-        height: 54
+        x: 684
+        y: 15
+        width: 46
+        height: 30
       alignment: 9
-      pivot: {x: 0.441176, y: 0.500000}
+      pivot: {x: 0.456522, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1318,12 +1318,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_1
       rect:
         serializedVersion: 2
-        x: 68
-        y: 7
-        width: 61
-        height: 50
+        x: 732
+        y: 17
+        width: 43
+        height: 28
       alignment: 9
-      pivot: {x: 0.442623, y: 0.500000}
+      pivot: {x: 0.465116, y: 0.535714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1339,12 +1339,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_2
       rect:
         serializedVersion: 2
-        x: 1907
-        y: 64
-        width: 55
-        height: 53
+        x: 777
+        y: 19
+        width: 42
+        height: 26
       alignment: 9
-      pivot: {x: 0.454545, y: 0.584906}
+      pivot: {x: 0.452381, y: 0.576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1360,12 +1360,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_3
       rect:
         serializedVersion: 2
-        x: 1557
-        y: 126
-        width: 48
-        height: 61
+        x: 594
+        y: 13
+        width: 38
+        height: 32
       alignment: 9
-      pivot: {x: 0.458333, y: 0.475410}
+      pivot: {x: 0.447368, y: 0.406250}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1381,12 +1381,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_4
       rect:
         serializedVersion: 2
-        x: 1390
-        y: 125
-        width: 63
-        height: 62
+        x: 461
+        y: 8
+        width: 43
+        height: 37
       alignment: 9
-      pivot: {x: 0.301587, y: 0.500000}
+      pivot: {x: 0.488372, y: 0.513514}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1402,12 +1402,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_5
       rect:
         serializedVersion: 2
-        x: 1242
-        y: 62
-        width: 79
-        height: 55
+        x: 506
+        y: 9
+        width: 42
+        height: 36
       alignment: 9
-      pivot: {x: 0.493671, y: 0.509091}
+      pivot: {x: 0.500000, y: 0.527778}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1423,12 +1423,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_6
       rect:
         serializedVersion: 2
-        x: 289
-        y: 60
-        width: 81
-        height: 57
+        x: 550
+        y: 11
+        width: 42
+        height: 34
       alignment: 9
-      pivot: {x: 0.444444, y: 0.438596}
+      pivot: {x: 0.523810, y: 0.529412}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1444,12 +1444,12 @@ TextureImporter:
       name: TigerPawSpecial_Fire_Pull_7
       rect:
         serializedVersion: 2
-        x: 1607
-        y: 126
-        width: 74
-        height: 61
+        x: 634
+        y: 13
+        width: 48
+        height: 32
       alignment: 9
-      pivot: {x: 0.445946, y: 0.508197}
+      pivot: {x: 0.458333, y: 0.531250}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1465,8 +1465,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_0
       rect:
         serializedVersion: 2
-        x: 180
-        y: 11
+        x: 1652
+        y: 59
         width: 54
         height: 46
       alignment: 9
@@ -1486,8 +1486,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_1
       rect:
         serializedVersion: 2
-        x: 1964
-        y: 65
+        x: 1472
+        y: 53
         width: 63
         height: 52
       alignment: 9
@@ -1507,8 +1507,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_2
       rect:
         serializedVersion: 2
-        x: 896
-        y: 61
+        x: 612
+        y: 49
         width: 64
         height: 56
       alignment: 9
@@ -1528,8 +1528,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_3
       rect:
         serializedVersion: 2
-        x: 1323
-        y: 62
+        x: 958
+        y: 50
         width: 76
         height: 55
       alignment: 9
@@ -1550,7 +1550,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1751
-        y: 229
+        y: 217
         width: 76
         height: 69
       alignment: 9
@@ -1571,7 +1571,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1279
-        y: 225
+        y: 213
         width: 74
         height: 73
       alignment: 9
@@ -1592,7 +1592,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1532
-        y: 227
+        y: 215
         width: 71
         height: 71
       alignment: 9
@@ -1612,8 +1612,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_7
       rect:
         serializedVersion: 2
-        x: 203
-        y: 59
+        x: 2
+        y: 47
         width: 57
         height: 58
       alignment: 9
@@ -1633,8 +1633,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_8
       rect:
         serializedVersion: 2
-        x: 962
-        y: 61
+        x: 678
+        y: 49
         width: 50
         height: 56
       alignment: 9
@@ -1654,8 +1654,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_9
       rect:
         serializedVersion: 2
-        x: 1401
-        y: 62
+        x: 1036
+        y: 50
         width: 39
         height: 55
       alignment: 9
@@ -1675,8 +1675,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD0_10
       rect:
         serializedVersion: 2
-        x: 937
-        y: 18
+        x: 410
+        y: 6
         width: 24
         height: 39
       alignment: 9
@@ -1696,8 +1696,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_0
       rect:
         serializedVersion: 2
-        x: 236
-        y: 11
+        x: 1708
+        y: 59
         width: 51
         height: 46
       alignment: 9
@@ -1717,8 +1717,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_1
       rect:
         serializedVersion: 2
-        x: 2
-        y: 5
+        x: 1537
+        y: 53
         width: 64
         height: 52
       alignment: 9
@@ -1738,8 +1738,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_2
       rect:
         serializedVersion: 2
-        x: 1014
-        y: 61
+        x: 730
+        y: 49
         width: 70
         height: 56
       alignment: 9
@@ -1759,8 +1759,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_3
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 128
+        x: 1621
+        y: 116
         width: 77
         height: 59
       alignment: 9
@@ -1781,7 +1781,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1675
-        y: 228
+        y: 216
         width: 74
         height: 70
       alignment: 9
@@ -1802,7 +1802,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1355
-        y: 226
+        y: 214
         width: 71
         height: 72
       alignment: 9
@@ -1823,7 +1823,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1428
-        y: 226
+        y: 214
         width: 70
         height: 72
       alignment: 9
@@ -1843,8 +1843,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_7
       rect:
         serializedVersion: 2
-        x: 372
-        y: 60
+        x: 88
+        y: 48
         width: 59
         height: 57
       alignment: 9
@@ -1864,8 +1864,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_8
       rect:
         serializedVersion: 2
-        x: 1086
-        y: 61
+        x: 802
+        y: 49
         width: 47
         height: 56
       alignment: 9
@@ -1885,8 +1885,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_9
       rect:
         serializedVersion: 2
-        x: 1442
-        y: 62
+        x: 1077
+        y: 50
         width: 38
         height: 55
       alignment: 9
@@ -1906,8 +1906,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveD2_10
       rect:
         serializedVersion: 2
-        x: 963
-        y: 18
+        x: 436
+        y: 6
         width: 23
         height: 39
       alignment: 9
@@ -1927,8 +1927,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveB0_0
       rect:
         serializedVersion: 2
-        x: 262
-        y: 59
+        x: 61
+        y: 47
         width: 25
         height: 58
       alignment: 9
@@ -1949,7 +1949,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1155
-        y: 121
+        y: 109
         width: 25
         height: 66
       alignment: 9
@@ -1970,7 +1970,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1605
-        y: 227
+        y: 215
         width: 29
         height: 71
       alignment: 9
@@ -1991,7 +1991,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1079
-        y: 219
+        y: 207
         width: 31
         height: 79
       alignment: 9
@@ -2012,7 +2012,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 906
-        y: 213
+        y: 201
         width: 33
         height: 85
       alignment: 9
@@ -2033,7 +2033,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 624
-        y: 207
+        y: 195
         width: 34
         height: 91
       alignment: 9
@@ -2054,7 +2054,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 430
-        y: 201
+        y: 189
         width: 29
         height: 97
       alignment: 9
@@ -2075,7 +2075,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 180
-        y: 197
+        y: 185
         width: 30
         height: 101
       alignment: 9
@@ -2096,7 +2096,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 212
-        y: 197
+        y: 185
         width: 31
         height: 101
       alignment: 9
@@ -2117,7 +2117,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 806
-        y: 209
+        y: 197
         width: 27
         height: 89
       alignment: 9
@@ -2138,7 +2138,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 189
+        y: 177
         width: 27
         height: 109
       alignment: 9
@@ -2158,8 +2158,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveB1_0
       rect:
         serializedVersion: 2
-        x: 1482
-        y: 62
+        x: 1117
+        y: 50
         width: 25
         height: 55
       alignment: 9
@@ -2180,7 +2180,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1335
-        y: 122
+        y: 110
         width: 26
         height: 65
       alignment: 9
@@ -2201,7 +2201,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1500
-        y: 226
+        y: 214
         width: 30
         height: 72
       alignment: 9
@@ -2222,7 +2222,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1112
-        y: 219
+        y: 207
         width: 30
         height: 79
       alignment: 9
@@ -2243,7 +2243,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 872
-        y: 211
+        y: 199
         width: 32
         height: 87
       alignment: 9
@@ -2264,7 +2264,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 589
-        y: 205
+        y: 193
         width: 33
         height: 93
       alignment: 9
@@ -2285,7 +2285,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 527
-        y: 204
+        y: 192
         width: 33
         height: 94
       alignment: 9
@@ -2306,7 +2306,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 402
-        y: 200
+        y: 188
         width: 26
         height: 98
       alignment: 9
@@ -2327,7 +2327,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 279
-        y: 198
+        y: 186
         width: 27
         height: 100
       alignment: 9
@@ -2348,7 +2348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 31
-        y: 189
+        y: 177
         width: 27
         height: 109
       alignment: 9
@@ -2369,7 +2369,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 122
-        y: 191
+        y: 179
         width: 26
         height: 107
       alignment: 9
@@ -2389,8 +2389,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveB2_0
       rect:
         serializedVersion: 2
-        x: 1135
-        y: 61
+        x: 851
+        y: 49
         width: 25
         height: 56
       alignment: 9
@@ -2411,7 +2411,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1363
-        y: 122
+        y: 110
         width: 25
         height: 65
       alignment: 9
@@ -2432,7 +2432,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1636
-        y: 227
+        y: 215
         width: 37
         height: 71
       alignment: 9
@@ -2453,7 +2453,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1144
-        y: 220
+        y: 208
         width: 32
         height: 78
       alignment: 9
@@ -2474,7 +2474,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 941
-        y: 213
+        y: 201
         width: 33
         height: 85
       alignment: 9
@@ -2495,7 +2495,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 660
-        y: 207
+        y: 195
         width: 35
         height: 91
       alignment: 9
@@ -2516,7 +2516,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 697
-        y: 208
+        y: 196
         width: 31
         height: 90
       alignment: 9
@@ -2537,7 +2537,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 461
-        y: 202
+        y: 190
         width: 31
         height: 96
       alignment: 9
@@ -2558,7 +2558,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 90
-        y: 190
+        y: 178
         width: 30
         height: 108
       alignment: 9
@@ -2579,7 +2579,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 60
-        y: 189
+        y: 177
         width: 28
         height: 109
       alignment: 9
@@ -2600,7 +2600,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 191
+        y: 179
         width: 28
         height: 107
       alignment: 9
@@ -2620,8 +2620,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveB3_0
       rect:
         serializedVersion: 2
-        x: 1579
-        y: 63
+        x: 1144
+        y: 51
         width: 20
         height: 54
       alignment: 9
@@ -2641,8 +2641,8 @@ TextureImporter:
       name: TigerPawSpecial_Fire_WaveB3_1
       rect:
         serializedVersion: 2
-        x: 1683
-        y: 126
+        x: 1492
+        y: 114
         width: 25
         height: 61
       alignment: 9
@@ -2663,7 +2663,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1247
-        y: 224
+        y: 212
         width: 30
         height: 74
       alignment: 9
@@ -2684,7 +2684,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 976
-        y: 217
+        y: 205
         width: 33
         height: 81
       alignment: 9
@@ -2705,7 +2705,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 835
-        y: 209
+        y: 197
         width: 35
         height: 89
       alignment: 9
@@ -2726,7 +2726,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 494
-        y: 203
+        y: 191
         width: 31
         height: 95
       alignment: 9
@@ -2747,7 +2747,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 562
-        y: 204
+        y: 192
         width: 25
         height: 94
       alignment: 9
@@ -2768,7 +2768,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 308
-        y: 198
+        y: 186
         width: 26
         height: 100
       alignment: 9
@@ -2789,7 +2789,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 336
-        y: 199
+        y: 187
         width: 32
         height: 99
       alignment: 9
@@ -2810,7 +2810,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 245
-        y: 197
+        y: 185
         width: 32
         height: 101
       alignment: 9
@@ -2831,7 +2831,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 370
-        y: 199
+        y: 187
         width: 30
         height: 99
       alignment: 9

@@ -23,6 +23,7 @@ MonoBehaviour:
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
+  _rarity: 0
   traits: 00000000
   statModifiers: []
   useDiagonalIcon: 0
@@ -30,6 +31,7 @@ MonoBehaviour:
   iconSlotScale: 1.5
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
   damage: 12
   range: 5
   cooldown: 0.65
@@ -55,13 +57,13 @@ MonoBehaviour:
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: b39e954a2077b7e49ab7a864ef1f8e05, type: 3}
     icon: {fileID: 21300000, guid: ff8bb2ace35eaf24393e36b5d8ea403a, type: 3}
-  firePointOffset: {x: 0.85, y: 0, z: 0}
+  firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
-  visualPositionOffset: {x: -0.25, y: -0.05, z: 0}
-  visualScale: 0.4
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualScale: 0.6
   sortingOrderOffset: 5
   useFixedFacingPose: 0
-  useStaffRecoil: 1
+  useStaffRecoil: 0
   staffMotionType: 0
   staffMotionStrength: 1
   staffMotionDuration: 0
@@ -113,5 +115,12 @@ MonoBehaviour:
   chargeThresholdTime: 0.15
   requiredRelicId: 
   hitEffectPrefab: {fileID: 8931144520979107329, guid: c5d247e72f571b04d8dc22e29a94d90c, type: 3}
-  weaponPrefab: {fileID: -2914722070659980993, guid: 13f0acf08dec30a44b07ddd1938a7372, type: 3}
+  weaponPrefab: {fileID: 1536460394698617657, guid: 7c74e85077bd35a42b6cce547304e0f8, type: 3}
   isArchivable: 1
+  rarityCooldownMultipliers: []
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

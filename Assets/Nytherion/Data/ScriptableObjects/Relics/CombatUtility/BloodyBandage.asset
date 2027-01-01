@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: BloodyBandage
   m_EditorClassIdentifier: 
   relicName: BloodyBandage
-  koreanName: "피 묻은 붕대"
-  englishName: "Bloody Bandage"
-  description_KR: "[체력 50% 이하]\n• 공격력 +25% (레벨당 +5%)\n• 공격 속도 +15% (레벨당 +2%)"
-  description_EN: "[HP 50% or Below]\n• Attack +25% (+5% / Lv)\n• Attack Speed +15% (+2% / Lv)"
+  koreanName: "\uD53C \uBB3B\uC740 \uBD95\uB300"
+  englishName: Bloody Bandage
+  description_KR: "[\uCCB4\uB825 50% \uC774\uD558]\n\u2022 \uACF5\uACA9\uB825 +25%
+    (\uB808\uBCA8\uB2F9 +5%)\n\u2022 \uACF5\uACA9 \uC18D\uB3C4 +15% (\uB808\uBCA8\uB2F9
+    +2%)"
+  description_EN: "[HP 50% or Below]\n\u2022 Attack +25% (+5% / Lv)\n\u2022 Attack
+    Speed +15% (+2% / Lv)"
   Image: {fileID: 21300000, guid: d067d4ccf89741c5b802102051f62da5, type: 3}
   rarity: 2
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 1
@@ -50,6 +66,7 @@ MonoBehaviour:
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 3
   references:
     version: 2
     RefIds:

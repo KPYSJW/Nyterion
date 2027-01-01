@@ -34,8 +34,6 @@ namespace Nytherion.UI.RelicBoard
     public bool IsDecreasePreview { get; private set; }
     public bool IsDraggingEffectPreview { get; private set; }
     private Component effectPreviewOwner;
-    private Component dragLockOwner;
-    private RelicBlock dragLockedBlock;
     private Component currentHoverOwner;
 
     public bool IsFixedWindowPanel => useFixedWindowPanel;
@@ -43,24 +41,8 @@ namespace Nytherion.UI.RelicBoard
     public float CurrentDescriptionScrollOffset => windowDescScrollOffset;
     public float MaxDescriptionScrollOffset => windowDescMaxScroll;
 
-    public void SetDragLock(RelicBlock block, Component owner)
-    {
-        dragLockOwner = owner;
-        dragLockedBlock = block;
-        if (block != null) Show(block, owner);
-    }
-
-    public void ClearDragLock(Component owner)
-    {
-        if (dragLockOwner != owner) return;
-        dragLockOwner = null;
-        dragLockedBlock = null;
-        Hide();
-    }
-
     public void HideForOwner(Component owner)
     {
-        if (dragLockOwner != null && dragLockedBlock != null) return;
         if (owner != null && currentHoverOwner != null && currentHoverOwner != owner) return;
         Hide();
     }
@@ -101,12 +83,10 @@ namespace Nytherion.UI.RelicBoard
     [SerializeField] private RelicEffectTooltip setEffectTooltip;
     [SerializeField] private RelicEffectTooltip transcendenceEffectTooltip;
 
-    [Header("유물창 확정 디자인 설명 패널")]
+    [Header("유물창 확정 디자인 설명창(떠 있는 툴팁)")]
     [SerializeField] private bool useFixedWindowPanel;
     [SerializeField] private GameObject windowContentRoot;
-    [SerializeField] private GameObject windowEmptyRoot;
-    [SerializeField] private TextMeshProUGUI windowEmptyLine1;
-    [SerializeField] private TextMeshProUGUI windowEmptyLine2;
+    [SerializeField] private Image windowBackground;
     [SerializeField] private Image windowIconFrame;
     [SerializeField] private Sprite[] windowIconFrames;
     [SerializeField] private Image windowItemImage;
@@ -122,21 +102,22 @@ namespace Nytherion.UI.RelicBoard
     [SerializeField] private RectTransform windowInfluenceGrid5Root;
     [SerializeField] private Sprite windowInfluenceCenter3Sprite;
     [SerializeField] private Sprite windowInfluenceCenter5Sprite;
+    [SerializeField] private Sprite windowInfluenceEmpty3Sprite;
+    [SerializeField] private Sprite windowInfluenceEmpty5Sprite;
     [SerializeField] private RectTransform windowLegendRoot;
     [SerializeField] private TextMeshProUGUI windowLegendUpText;
     [SerializeField] private TextMeshProUGUI windowLegendDownText;
     [SerializeField] private TMP_FontAsset windowBoldFont;
 
-    private static readonly Color32 WindowCellEmptyColor = new Color32(0x26, 0x22, 0x23, 0xFF);   // #262223
     private static readonly Color32 WindowCellUpColor = new Color32(0x1F, 0x5A, 0x38, 0xFF);      // #1F5A38
     private static readonly Color32 WindowCellUpTextColor = new Color32(0x9F, 0xF0, 0xB8, 0xFF);  // #9FF0B8
     private static readonly Color32 WindowCellDownColor = new Color32(0x6A, 0x24, 0x28, 0xFF);    // #6A2428
     private static readonly Color32 WindowCellDownTextColor = new Color32(0xFF, 0xA8, 0xA0, 0xFF);// #FFA8A0
     private static readonly Color32 WindowCellSilenceColor = new Color32(0x4A, 0x2F, 0x6A, 0xFF); // #4A2F6A
-    private static readonly Color32 WindowNameColor = new Color32(0xF0, 0xE4, 0xD0, 0xFF);        // #F0E4D0
+    private static readonly Color32 WindowNameColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);        // #E6F4F8
     private static readonly Color32 WindowDescColor = new Color32(0xE6, 0xDC, 0xCB, 0xFF);        // #E6DCCB
     private const float WindowNameMaxWidth = RelicWindowLayout.DescNameMaxWidthPx;
-    private const float WindowDescWidth = RelicWindowLayout.DescWidthPx; // 380px
+    private const float WindowDescWidth = RelicWindowLayout.DescWidthPx;
     private const float WindowDescScrollStep = RelicWindowLayout.DescLineStepPx;
     private const float AutoScrollStartDelay = 1.5f;
     private const float AutoScrollStepInterval = 1.0f;
@@ -421,7 +402,7 @@ namespace Nytherion.UI.RelicBoard
         namePosition.y = hasSetBadge ? nameBasePositionY : -95f;
         nameText.rectTransform.anchoredPosition = namePosition;
         descriptionText.color = Color.white;
-        descriptionText.text = RelicDescriptionFormatter.Format(block.SourceData.Description);
+        descriptionText.text = RelicDescriptionFormatter.Format(block.SourceData.Description, block.SourceData.keywords);
 
         UpdateInfluenceGrid(block);
 
@@ -429,7 +410,7 @@ namespace Nytherion.UI.RelicBoard
 
     public void ShowStatus(string title, string description, bool isTranscendence = false,
         Color? titleColor = null, Sprite icon = null, IReadOnlyList<Sprite> requirementIcons = null,
-        string countText = null)
+        string countText = null, Sprite titleBase = null)
     {
         if (!useFixedWindowPanel)
         {
@@ -449,7 +430,7 @@ namespace Nytherion.UI.RelicBoard
             Debug.LogWarning("[RelicTooltip] 하이라키의 세트/초월 효과 툴팁 참조가 비어 있습니다.");
             return;
         }
-        effectTooltip.Show(title, description, titleColor, icon, requirementIcons, countText);
+        effectTooltip.Show(title, description, titleColor, icon, requirementIcons, countText, titleBase);
     }
 
     public void HideStatus()
@@ -464,10 +445,6 @@ namespace Nytherion.UI.RelicBoard
         {
             setEffectTooltip?.Hide();
             transcendenceEffectTooltip?.Hide();
-            if (dragLockOwner != null && dragLockedBlock != null)
-            {
-                return;
-            }
             currentBlock = null;
             currentHoverOwner = null;
             windowDescScrollOffset = 0f;
@@ -475,11 +452,6 @@ namespace Nytherion.UI.RelicBoard
             autoScrollPhase = AutoScrollPhase.Idle;
             autoScrollTimer = 0f;
             if (windowContentRoot != null) windowContentRoot.SetActive(false);
-            if (windowEmptyRoot != null)
-            {
-                UpdateWindowEmptyLocalization();
-                windowEmptyRoot.SetActive(true);
-            }
             return;
         }
 
@@ -494,7 +466,7 @@ namespace Nytherion.UI.RelicBoard
     {
         if (useFixedWindowPanel)
         {
-            UpdateWindowEmptyLocalization();
+            UpdateWindowLegendLocalization();
             if (currentBlock != null) ShowWindowPanel(currentBlock);
             return;
         }
@@ -507,9 +479,18 @@ namespace Nytherion.UI.RelicBoard
 
     private void InitializeWindowPanel()
     {
+        EnsureWindowBoldFontRegistered();
         CacheWindowGrid(windowInfluenceGrid3Root, 3, out windowCells3, out windowTexts3, out windowCenterIcons3);
         CacheWindowGrid(windowInfluenceGrid5Root, 5, out windowCells5, out windowTexts5, out windowCenterIcons5);
-        UpdateWindowEmptyLocalization();
+        UpdateWindowLegendLocalization();
+    }
+
+    private void EnsureWindowBoldFontRegistered()
+    {
+        if (windowBoldFont != null)
+        {
+            MaterialReferenceManager.AddFontAsset(windowBoldFont);
+        }
     }
 
     private void CacheWindowGrid(RectTransform gridRoot, int size, out Image[] cells, out TextMeshProUGUI[] texts, out Image[] centerIcons)
@@ -530,18 +511,8 @@ namespace Nytherion.UI.RelicBoard
         }
     }
 
-    private void UpdateWindowEmptyLocalization()
+    private void UpdateWindowLegendLocalization()
     {
-        if (windowEmptyLine1 != null)
-        {
-            windowEmptyLine1.text = LocalizationText.Get(
-                LocalizationTables.UI, "ui.relic.desc_empty_line1", "유물에 마우스를 올리면", "Hover over a relic");
-        }
-        if (windowEmptyLine2 != null)
-        {
-            windowEmptyLine2.text = LocalizationText.Get(
-                LocalizationTables.UI, "ui.relic.desc_empty_line2", "설명이 나옵니다", "to see its details");
-        }
         if (windowLegendUpText != null)
         {
             windowLegendUpText.text = LocalizationText.Get(
@@ -556,9 +527,8 @@ namespace Nytherion.UI.RelicBoard
 
     private void ShowWindowPanel(RelicBlock block)
     {
-        if (windowEmptyRoot != null) windowEmptyRoot.SetActive(false);
         if (windowContentRoot != null) windowContentRoot.SetActive(true);
-        UpdateWindowEmptyLocalization();
+        UpdateWindowLegendLocalization();
 
         RelicData data = block.SourceData;
         if (windowIconFrame != null && windowIconFrames != null && windowIconFrames.Length >= 5)
@@ -609,13 +579,55 @@ namespace Nytherion.UI.RelicBoard
         }
 
         bool hasInfluence = UpdateWindowInfluenceGrid(block, out bool is3x3Grid);
-        UpdateWindowDescription(data.Description, hasInfluence, is3x3Grid);
+        UpdateWindowDescription(data.Description, data.keywords, hasInfluence, is3x3Grid);
+        PlaceWindowPanel(currentHoverOwner);
     }
 
-    private void UpdateWindowDescription(string rawDescription, bool hasInfluence, bool is3x3Grid)
+    /// <summary>설명창을 보드 칸이면 보드 오른쪽, 보관함 칸이면 칸 왼쪽, 분해 칸이면 칸 오른쪽에 놓고 화면 안으로 맞춘다.</summary>
+    private void PlaceWindowPanel(Component owner)
+    {
+        if (windowContentRoot == null) return;
+        RectTransform panel = (RectTransform)windowContentRoot.transform;
+        RectTransform area = panel.parent as RectTransform;
+        RectTransform slot = owner != null ? owner.transform as RectTransform : null;
+        if (area == null || slot == null) return;
+
+        RelicBlockDraggable draggable = owner as RelicBlockDraggable;
+        bool placed = draggable != null && draggable.isPlaced;
+        bool preferLeft = draggable != null && !draggable.isPlaced && !draggable.isDismantleStaged;
+        Rect slotRect = GetRectInArea(slot, area);
+        Rect avoid = placed && slot.parent is RectTransform board ? GetRectInArea(board, area) : slotRect;
+        float gap = RelicWindowLayout.Dots(placed ? RelicWindowLayout.TipBoardGapDots : RelicWindowLayout.TipSlotGapDots);
+        float margin = RelicWindowLayout.Dots(RelicWindowLayout.TipScreenMarginDots);
+        Vector2 size = panel.sizeDelta;
+        Rect bounds = area.rect;
+
+        float right = avoid.xMax + gap;
+        float left = avoid.xMin - gap - size.x;
+        bool fitsRight = right + size.x <= bounds.xMax - margin;
+        bool fitsLeft = left >= bounds.xMin + margin;
+        float x = preferLeft ? (fitsLeft || !fitsRight ? left : right) : (fitsRight || !fitsLeft ? right : left);
+        x = Mathf.Clamp(x, bounds.xMin + margin, Mathf.Max(bounds.xMin + margin, bounds.xMax - margin - size.x));
+
+        // 설명창 아이콘(위에서 9도트)이 가리킨 칸과 나란히 오게 맞춘다.
+        float top = slotRect.yMax + RelicWindowLayout.Dots(9f);
+        top = Mathf.Clamp(top, Mathf.Min(bounds.yMin + margin + size.y, bounds.yMax - margin), bounds.yMax - margin);
+        panel.anchoredPosition = new Vector2(Mathf.Round(x - bounds.xMin), Mathf.Round(top - bounds.yMax));
+    }
+
+    private Rect GetRectInArea(RectTransform target, RectTransform area)
+    {
+        target.GetWorldCorners(tooltipCorners);
+        Vector3 min = area.InverseTransformPoint(tooltipCorners[0]);
+        Vector3 max = area.InverseTransformPoint(tooltipCorners[2]);
+        return Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
+    }
+
+    private void UpdateWindowDescription(string rawDescription, RelicKeyword keywords, bool hasInfluence, bool is3x3Grid)
     {
         if (windowDescriptionText == null) return;
 
+        EnsureWindowBoldFontRegistered();
         windowDescriptionText.color = WindowDescColor;
         windowDescriptionText.fontSize = RelicWindowTextUtility.SmallFontSize;
         windowDescriptionText.fontStyle = FontStyles.Normal;
@@ -624,25 +636,59 @@ namespace Nytherion.UI.RelicBoard
         windowDescriptionText.richText = true;
         windowDescriptionText.lineSpacing = RelicWindowTextUtility.LineSpacing24To36;
         windowDescriptionText.paragraphSpacing = 0f;
-        windowDescriptionText.text = RelicDescriptionFormatter.FormatForWindow(rawDescription);
+        windowDescriptionText.text = RelicDescriptionFormatter.FormatForWindow(rawDescription, keywords);
 
-        // 설명 보이는 높이는 글줄이 반쯤 잘리지 않게 온전한 줄 수로 제한한다(영향 격자 있음 5줄=180px, 없음 10줄=360px).
-        float viewportHeight = !hasInfluence
-            ? RelicWindowLayout.DescVisibleLinesNoGrid * RelicWindowLayout.DescLineStepPx
-            : RelicWindowLayout.DescVisibleLinesWithGrid * RelicWindowLayout.DescLineStepPx;
+        // 설명 줄 수만큼 창을 늘리고, 화면보다 커질 때만 온전한 줄 단위로 잘라 자동으로 넘긴다.
+        float lineDots = WindowDescScrollStep / RelicWindowLayout.DotToPx;
+        float gridDots = is3x3Grid ? RelicWindowLayout.TipGrid3Dots : RelicWindowLayout.TipGrid5Dots;
+        float belowDots = RelicWindowLayout.TipBottomPaddingDots +
+            (hasInfluence ? RelicWindowLayout.TipGridGapDots + gridDots : 0f);
+        Vector2 preferred = windowDescriptionText.GetPreferredValues(windowDescriptionText.text, WindowDescWidth, Mathf.Infinity);
+        int totalLines = Mathf.Max(1, Mathf.CeilToInt((preferred.y - 1f) / WindowDescScrollStep));
+        int maxLines = Mathf.FloorToInt((RelicWindowLayout.TipMaxHeightDots - RelicWindowLayout.TipDescTopDots - belowDots) / lineDots);
+        int visibleLines = Mathf.Min(totalLines, maxLines);
+        float viewportHeight = visibleLines * WindowDescScrollStep;
         if (windowDescriptionViewport != null)
         {
             windowDescriptionViewport.sizeDelta = new Vector2(WindowDescWidth, viewportHeight);
         }
 
-        Vector2 preferred = windowDescriptionText.GetPreferredValues(windowDescriptionText.text, WindowDescWidth, Mathf.Infinity);
+        float descBottomDots = Mathf.Ceil(RelicWindowLayout.TipDescTopDots + visibleLines * lineDots);
+        float heightDots = descBottomDots + RelicWindowLayout.TipBottomPaddingDots;
+        if (hasInfluence)
+        {
+            float gridTopDots = Mathf.Max(RelicWindowLayout.TipGridMinTopDots, descBottomDots + RelicWindowLayout.TipGridGapDots);
+            heightDots = Mathf.Max(RelicWindowLayout.TipMinHeightDots, gridTopDots + gridDots + RelicWindowLayout.TipBottomPaddingDots);
+            if (windowInfluenceSectionRoot != null)
+            {
+                ((RectTransform)windowInfluenceSectionRoot.transform).anchoredPosition =
+                    new Vector2(0f, -RelicWindowLayout.Dots(gridTopDots));
+            }
+        }
+        if (windowContentRoot != null)
+        {
+            ((RectTransform)windowContentRoot.transform).sizeDelta =
+                new Vector2(RelicWindowLayout.Dots(RelicWindowLayout.TipWidthDots), RelicWindowLayout.Dots(heightDots));
+        }
+        ApplyWindowBackgroundScale();
+
         float textHeight = Mathf.Max(viewportHeight, preferred.y + 4f);
         windowDescriptionText.rectTransform.sizeDelta = new Vector2(WindowDescWidth, textHeight);
         windowDescScrollOffset = 0f;
-        windowDescMaxScroll = Mathf.Max(0f, preferred.y - viewportHeight);
+        windowDescMaxScroll = (totalLines - visibleLines) * WindowDescScrollStep;
         windowDescriptionText.rectTransform.anchoredPosition = Vector2.zero;
         autoScrollTimer = 0f;
         autoScrollPhase = windowDescMaxScroll > 0.5f ? AutoScrollPhase.StartPause : AutoScrollPhase.Idle;
+    }
+
+    private void ApplyWindowBackgroundScale()
+    {
+        if (windowBackground == null || windowBackground.sprite == null) return;
+        Canvas parentCanvas = windowBackground.canvas;
+        if (parentCanvas == null) return;
+        windowBackground.type = Image.Type.Sliced;
+        windowBackground.pixelsPerUnitMultiplier =
+            parentCanvas.rootCanvas.referencePixelsPerUnit / windowBackground.sprite.pixelsPerUnit / RelicWindowLayout.DotToPx;
     }
 
     private bool UpdateWindowInfluenceGrid(RelicBlock block, out bool use3x3)
@@ -672,6 +718,7 @@ namespace Nytherion.UI.RelicBoard
         TextMeshProUGUI[] texts = use3x3 ? windowTexts3 : windowTexts5;
         Image[] centerIcons = use3x3 ? windowCenterIcons3 : windowCenterIcons5;
         Sprite centerSprite = use3x3 ? windowInfluenceCenter3Sprite : windowInfluenceCenter5Sprite;
+        Sprite emptySprite = use3x3 ? windowInfluenceEmpty3Sprite : windowInfluenceEmpty5Sprite;
 
         if (cells == null || cells.Length < size * size) return true;
 
@@ -682,8 +729,8 @@ namespace Nytherion.UI.RelicBoard
         {
             if (cells[i] != null)
             {
-                cells[i].sprite = null;
-                cells[i].color = WindowCellEmptyColor;
+                cells[i].sprite = emptySprite;
+                cells[i].color = Color.white;
                 cells[i].type = Image.Type.Simple;
             }
             if (texts[i] != null)
@@ -728,6 +775,7 @@ namespace Nytherion.UI.RelicBoard
 
             if (zone.type == InfluenceType.LevelUp)
             {
+                cells[idx].sprite = null;
                 cells[idx].color = WindowCellUpColor;
                 if (texts[idx] != null)
                 {
@@ -738,6 +786,7 @@ namespace Nytherion.UI.RelicBoard
             }
             else if (zone.type == InfluenceType.LevelDown)
             {
+                cells[idx].sprite = null;
                 cells[idx].color = WindowCellDownColor;
                 if (texts[idx] != null)
                 {
@@ -748,17 +797,17 @@ namespace Nytherion.UI.RelicBoard
             }
             else if (zone.type == InfluenceType.Silence)
             {
+                cells[idx].sprite = null;
                 cells[idx].color = WindowCellSilenceColor;
                 if (texts[idx] != null) texts[idx].gameObject.SetActive(false);
             }
         }
 
-        // 범례 위치: 3x3=(260,97), 5x5=(264,96) 창 도트 기준 -> 화면 도트 (+37, +16)
         if (windowLegendRoot != null)
         {
-            float legendX = RelicWindowLayout.Dots(use3x3 ? RelicWindowLayout.DescLegend3XDots : RelicWindowLayout.DescLegend5XDots);
-            float legendTopY = RelicWindowLayout.Dots(use3x3 ? RelicWindowLayout.DescLegend3YDots : RelicWindowLayout.DescLegend5YDots);
-            windowLegendRoot.anchoredPosition = new Vector2(legendX, -legendTopY);
+            windowLegendRoot.anchoredPosition = new Vector2(
+                RelicWindowLayout.Dots(use3x3 ? RelicWindowLayout.TipLegend3XDots : RelicWindowLayout.TipLegend5XDots),
+                -RelicWindowLayout.Dots(RelicWindowLayout.TipLegendYDots));
         }
 
         return true;

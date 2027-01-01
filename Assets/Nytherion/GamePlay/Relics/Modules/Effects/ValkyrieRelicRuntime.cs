@@ -8,8 +8,10 @@ using Nytherion.GamePlay.Characters.Player;
 using Nytherion.GamePlay.Combat;
 using Nytherion.GamePlay.Dungeon;
 using Nytherion.GamePlay.Skills;
+using Nytherion.UI.HUD;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 namespace Nytherion.Gameplay.Relics.Modules
 {
@@ -29,8 +31,10 @@ namespace Nytherion.Gameplay.Relics.Modules
         private PlayerManager playerManager;
         private PlayerCombat playerCombat;
         private PlayerHealth playerHealth;
+        private PlayerController playerController;
         private PlayerEightDirectionSprite eightDirectionSprite;
         private SpriteRenderer playerSprite;
+        private SortingGroup playerSortingGroup;
         private DungeonManager dungeonManager;
 
         // 대상별 구독 상태를 따로 추적해 참조가 늦게 생기거나 교체돼도 이전 대상을 해제하고 새 대상을 구독합니다.
@@ -142,7 +146,113 @@ namespace Nytherion.Gameplay.Relics.Modules
         private float plasmaExplosionDamageRatio;
         private float plasmaExplosionRadius = 0.8f;
 
+        // === B7. 회전 총열 (DroneRotaryBarrel) ===
+        private const float RotaryHeatSmokeInterval = 0.14f;
+        private const float RotaryHeatSmokeStartYOffset = 0.15f;
+        private const float RotaryHeatStageHysteresis = 0.03f;
+        private static readonly float[] RotaryHeatStageThresholds = { 0.2f, 0.5f, 0.8f };
+
+        private object rotaryBarrelSource;
+        private bool rotaryBarrelActive;
+        private bool rotaryBarrelPendingRemove;
+        private GameObject gatlingProjectilePrefab;
+        private GameObject gatlingMuzzlePrefab;
+        private Sprite[] gatlingCasingFrames;
+        private float rotaryDamageMultiplier = 1f;
+        private float rotaryMaxFireRateMultiplier = 2.5f;
+        private float rotarySpinUpDuration = 1.2f;
+        private float rotarySpinDownDuration = 0.6f;
+        private float rotaryHeatUpDuration = 5f;
+        private float rotaryCoolDownDuration = 1.5f;
+        private float rotaryOverheatDuration = 1.8f;
+        private float rotaryMaxHeatDamageMultiplier = 1.3f;
+        private Sprite[] rotaryHeatSmokeFrames;
+        private GameObject rotaryHeatGaugeHudPrefab;
+        private GameObject rotaryHeatBarPrefab;
+        private float rotaryHeat;
+        private bool rotaryOverheated;
+        private float rotaryOverheatRemaining;
+        private int rotaryHeatStage;
+        private float rotaryTimeSinceLastShot = float.PositiveInfinity;
+        private float rotaryHoldWindow = 0.25f;
+        private float rotaryHeatSmokeTimer;
+        private bool rotaryHeatSmokeNextLeft = true;
+        private int rotaryHeatSmokeSetCounter;
+        private ValkyrieHeatSmokeHost heatSmokeHost;
+        private ValkyrieHeatGaugeHUD heatGaugeHudInstance;
+        private ValkyrieHeatBar heatBarInstance;
+
+        // === B8. 유도 미사일 (DroneGuidedMissile) ===
+        private object guidedMissileSource;
+        private bool guidedMissileActive;
+        private bool guidedMissilePendingRemove;
+        private GameObject guidedMissilePrefab;
+        private GameObject guidedMissileExplosionPrefab;
+        private Sprite[] guidedMissileSmokeFrames;
+        private float missileDamageMultiplier = 1.5f;
+        private float missileSalvoInterval = 5f;
+        private int missileCountPerSalvo = 4;
+        private float missileShotInterval = 0.1f;
+        private float missileExplosionRadius = 0.6f;
+        private float missileLifetime = 4f;
+        private float missileCooldownTimer;
+        private bool missilePodEmpty;
+        private int missileSalvoRemaining;
+        private int missileSalvoShotIndex;
+        private float missileSalvoShotTimer;
+        private readonly List<Transform> missileSalvoTargets = new List<Transform>(8);
+        private readonly List<ValkyrieGuidedMissile> activeGuidedMissiles = new List<ValkyrieGuidedMissile>(8);
+        private readonly List<EnemyBase> roomEnemyCandidates = new List<EnemyBase>(32);
+        private ValkyrieMissileSmokeHost missileSmokeHost;
+        private int totalGuidedMissilesFired;
+
+        // === B9. 공군 세트 (AirForceSeries) ===
+        private object airForceSetSource;
+        private bool airForceSetActive;
+        private bool airForceSetPendingRemove;
+        private float airForceMoveSpeedBonus;
+        private int airForceEscortCount;
+        private GameObject escortDronePrefab;
+        private GameObject escortProjectilePrefab;
+        private GameObject escortPlasmaProjectilePrefab;
+        private GameObject escortMuzzlePrefab;
+        private GameObject escortPlasmaMuzzlePrefab;
+        private StatModifier appliedAirForceMoveSpeedMod;
+        private readonly List<ValkyrieEscortDrone> activeEscortDrones = new List<ValkyrieEscortDrone>(2);
+        private bool escortsSnapPending;
+        private Vector3 lastEscortPlayerPos;
+        private bool hasLastEscortPlayerPos;
+        private bool? verificationEscortAttackHeldOverride;
+        private Vector3? verificationEscortAimWorldOverride;
+        private ValkyrieEmergencyRuntime emergencyRuntime;
+
         private bool lastMountedState;
+
+        private bool IsAirForcePreservedForEmergency
+        {
+            get
+            {
+                if (emergencyRuntime == null) emergencyRuntime = GetComponent<ValkyrieEmergencyRuntime>();
+                return emergencyRuntime != null && emergencyRuntime.ShouldPreserveAirForce;
+            }
+        }
+
+        private bool IsAirForceEffective => airForceSetActive && (IsMounted || IsAirForcePreservedForEmergency);
+
+        public void NotifyEmergencyStateChanged()
+        {
+            RefreshAirForceModifiers();
+            SyncEscortDrones();
+            SyncRotaryHeatPresentation();
+        }
+
+        public void ResetMissileSalvoForEmergencyRemount()
+        {
+            DespawnAllGuidedMissilesWithoutExplosion();
+            missileCooldownTimer = 0f;
+            missilePodEmpty = false;
+            SyncDroneVisuals();
+        }
 
         public bool IsMounted => GetMountedDrone() != null;
         public bool IsThrusterActive => thrusterActive;
@@ -176,6 +286,44 @@ namespace Nytherion.Gameplay.Relics.Modules
         public float PlasmaDirectDamageMultiplier => plasmaMagazineActive ? plasmaDirectDamageMultiplier : 1f;
         public float PlasmaExplosionDamageRatio => plasmaMagazineActive ? plasmaExplosionDamageRatio : 0f;
         public float PlasmaExplosionRadius => plasmaExplosionRadius;
+
+        public bool IsRotaryBarrelActive => rotaryBarrelActive;
+        public GameObject GatlingProjectilePrefab => rotaryBarrelActive ? gatlingProjectilePrefab : null;
+        public GameObject GatlingMuzzlePrefab => rotaryBarrelActive ? gatlingMuzzlePrefab : null;
+        public Sprite[] GatlingCasingFrames => rotaryBarrelActive ? gatlingCasingFrames : null;
+        public float RotaryDamageMultiplier => rotaryBarrelActive ? rotaryDamageMultiplier : 1f;
+        public float RotaryMaxFireRateMultiplier => rotaryMaxFireRateMultiplier;
+        public float RotarySpinUpDuration => rotarySpinUpDuration;
+        public float RotarySpinDownDuration => rotarySpinDownDuration;
+        public float RotaryHeatUpDuration => rotaryHeatUpDuration;
+        public float RotaryCoolDownDuration => rotaryCoolDownDuration;
+        public float RotaryOverheatDuration => rotaryOverheatDuration;
+        public float RotaryMaxHeatDamageMultiplier => rotaryMaxHeatDamageMultiplier;
+        public float RotaryHeat => rotaryBarrelActive ? rotaryHeat : 0f;
+        public bool IsRotaryOverheated => rotaryBarrelActive && rotaryOverheated;
+        public float RotaryOverheatRemaining => rotaryBarrelActive && rotaryOverheated ? rotaryOverheatRemaining : 0f;
+        public int RotaryHeatStage => rotaryBarrelActive ? rotaryHeatStage : 0;
+        public float CurrentRotaryHeatDamageMultiplier => rotaryBarrelActive
+            ? Mathf.Lerp(1f, rotaryMaxHeatDamageMultiplier, Mathf.Clamp01(rotaryHeat))
+            : 1f;
+        public ValkyrieHeatSmokeHost HeatSmokeHost => heatSmokeHost;
+        public ValkyrieHeatGaugeHUD HeatGaugeHudInstance => heatGaugeHudInstance;
+        public ValkyrieHeatBar HeatBarInstance => heatBarInstance;
+
+        public bool IsGuidedMissileActive => guidedMissileActive;
+        public bool IsMissilePodEmpty => guidedMissileActive && missilePodEmpty;
+        public float MissileCooldownTimer => missileCooldownTimer;
+        public int ActiveGuidedMissileCount => activeGuidedMissiles.Count;
+        public IReadOnlyList<ValkyrieGuidedMissile> ActiveGuidedMissiles => activeGuidedMissiles;
+        public ValkyrieMissileSmokeHost MissileSmokeHost => missileSmokeHost;
+        public int TotalGuidedMissilesFired => totalGuidedMissilesFired;
+        public int MissileSalvoRemaining => missileSalvoRemaining;
+
+        public bool IsAirForceSetActive => airForceSetActive;
+        public float AirForceMoveSpeedBonus => airForceSetActive ? airForceMoveSpeedBonus : 0f;
+        public int TargetEscortDroneCount => IsAirForceEffective ? airForceEscortCount : 0;
+        public int ActiveEscortDroneCount => activeEscortDrones.Count;
+        public IReadOnlyList<ValkyrieEscortDrone> ActiveEscortDrones => activeEscortDrones;
 
         public static ValkyrieRelicRuntime GetOrCreate(PlayerManager owner)
         {
@@ -231,6 +379,8 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             if (eightDirectionSprite == null) eightDirectionSprite = playerManager.GetComponent<PlayerEightDirectionSprite>();
             if (playerSprite == null) playerSprite = playerManager.GetComponent<SpriteRenderer>();
+            if (playerController == null) playerController = playerManager.GetComponent<PlayerController>();
+            if (playerSortingGroup == null) playerSortingGroup = playerManager.GetComponent<SortingGroup>();
 
             DungeonManager resolvedDungeon = playerManager.DungeonManager;
             if (resolvedDungeon != null) dungeonManager = resolvedDungeon;
@@ -251,6 +401,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             drone.BindRelicRuntime(this);
             drone.SetThrusterVisualActive(thrusterActive);
             drone.SetShieldGlowActive(IsShieldUp);
+            drone.SetArmsVisualState(rotaryBarrelActive, guidedMissileActive, IsMissilePodEmpty);
+            drone.SetRotaryHeatStage(rotaryBarrelActive ? rotaryHeatStage : 0);
+            SyncRotaryHeatPresentation();
         }
 
         // ============================================================
@@ -1122,6 +1275,937 @@ namespace Nytherion.Gameplay.Relics.Modules
         }
 
         // ============================================================
+        // B7. 회전 총열 (DroneRotaryBarrel)
+        // ============================================================
+        public void ApplyRotaryBarrel(
+            object source,
+            GameObject projectilePrefab,
+            GameObject muzzlePrefab,
+            Sprite[] casingFrames,
+            float damageMultiplier,
+            float maxFireRateMultiplier,
+            float spinUpDuration,
+            float spinDownDuration,
+            float heatUpDuration = 5f,
+            float coolDownDuration = 1.5f,
+            float overheatDuration = 1.8f,
+            float maxHeatDamageMultiplier = 1.3f,
+            Sprite[] heatSmokeFrames = null,
+            GameObject heatGaugeHudPrefab = null,
+            GameObject heatBarPrefab = null)
+        {
+            rotaryBarrelSource = source;
+            rotaryBarrelActive = true;
+            rotaryBarrelPendingRemove = false;
+            gatlingProjectilePrefab = projectilePrefab;
+            gatlingMuzzlePrefab = muzzlePrefab;
+            gatlingCasingFrames = casingFrames;
+            rotaryDamageMultiplier = Mathf.Max(0.01f, damageMultiplier);
+            rotaryMaxFireRateMultiplier = Mathf.Max(1f, maxFireRateMultiplier);
+            rotarySpinUpDuration = Mathf.Max(0.05f, spinUpDuration);
+            rotarySpinDownDuration = Mathf.Max(0.05f, spinDownDuration);
+            rotaryHeatUpDuration = Mathf.Max(0.1f, heatUpDuration);
+            rotaryCoolDownDuration = Mathf.Max(0.1f, coolDownDuration);
+            rotaryOverheatDuration = Mathf.Max(0.1f, overheatDuration);
+            rotaryMaxHeatDamageMultiplier = Mathf.Max(1f, maxHeatDamageMultiplier);
+            rotaryHeatSmokeFrames = heatSmokeFrames;
+            rotaryHeatGaugeHudPrefab = heatGaugeHudPrefab;
+            rotaryHeatBarPrefab = heatBarPrefab;
+
+            SyncDroneVisuals();
+            SyncRotaryHeatPresentation();
+            ValkyrieWeapon mountedDrone = GetMountedDrone();
+            if (mountedDrone != null)
+            {
+                mountedDrone.BindRelicRuntime(this);
+                mountedDrone.RequestPoolPrewarm();
+            }
+        }
+
+        public void RequestRemoveRotaryBarrel(object source)
+        {
+            if (rotaryBarrelSource != source) return;
+            rotaryBarrelPendingRemove = true;
+        }
+
+        private void CompleteRemoveRotaryBarrel()
+        {
+            rotaryBarrelSource = null;
+            rotaryBarrelActive = false;
+            rotaryBarrelPendingRemove = false;
+            gatlingProjectilePrefab = null;
+            gatlingMuzzlePrefab = null;
+            gatlingCasingFrames = null;
+            rotaryHeatSmokeFrames = null;
+            rotaryDamageMultiplier = 1f;
+            ResetRotaryHeatState(clearSmoke: true);
+            GetMountedDrone()?.ResetRotaryBarrelState();
+            SyncDroneVisuals();
+            SyncRotaryHeatPresentation();
+        }
+
+        public void NotifyRotaryShotFired(float holdWindow)
+        {
+            if (!rotaryBarrelActive || rotaryOverheated) return;
+            rotaryTimeSinceLastShot = 0f;
+            rotaryHoldWindow = Mathf.Max(0.05f, holdWindow);
+        }
+
+        public void NotifyAttackPressedWhileOverheated()
+        {
+            if (!crystalActive || !isActiveAndEnabled || !IsMounted || !IsRotaryOverheated) return;
+            if (playerHealth != null && playerHealth.CurrentHealth <= 0f) return;
+            if (laserCooldownRemaining > 0f) return;
+            if (laserInstance != null && laserInstance.IsBusy) return;
+            TriggerFocusLaser(ResolveLiveMouseAimDirection());
+        }
+
+        public static int EvaluateRotaryHeatStage(int currentStage, float heat)
+        {
+            int stage = Mathf.Clamp(currentStage, 0, RotaryHeatStageThresholds.Length);
+            float clamped = Mathf.Clamp01(heat);
+            while (stage < RotaryHeatStageThresholds.Length && clamped >= RotaryHeatStageThresholds[stage])
+            {
+                stage++;
+            }
+            while (stage > 0 && clamped < RotaryHeatStageThresholds[stage - 1] - RotaryHeatStageHysteresis)
+            {
+                stage--;
+            }
+            return stage;
+        }
+
+        public void ResetRotaryHeatState(bool clearSmoke = true)
+        {
+            rotaryHeat = 0f;
+            rotaryOverheated = false;
+            rotaryOverheatRemaining = 0f;
+            rotaryHeatStage = 0;
+            rotaryTimeSinceLastShot = float.PositiveInfinity;
+            rotaryHeatSmokeTimer = 0f;
+            rotaryHeatSmokeNextLeft = true;
+            rotaryHeatSmokeSetCounter = 0;
+            if (clearSmoke && heatSmokeHost != null)
+            {
+                heatSmokeHost.ClearAll();
+            }
+            GetMountedDrone()?.SetRotaryHeatStage(0);
+            SyncRotaryHeatPresentation();
+        }
+
+        private void StepRotaryHeatSystem(float deltaTime, bool mounted)
+        {
+            if (!rotaryBarrelActive) return;
+
+            if (!float.IsPositiveInfinity(rotaryTimeSinceLastShot))
+            {
+                rotaryTimeSinceLastShot += deltaTime;
+            }
+
+            bool triggeredOverheatThisStep = false;
+            if (rotaryOverheated)
+            {
+                rotaryOverheatRemaining = Mathf.Max(0f, rotaryOverheatRemaining - deltaTime);
+                rotaryHeat = rotaryOverheatDuration > 0f
+                    ? Mathf.Clamp01(rotaryOverheatRemaining / rotaryOverheatDuration)
+                    : 0f;
+
+                if (rotaryOverheatRemaining <= 0f)
+                {
+                    rotaryOverheated = false;
+                    rotaryHeat = 0f;
+                    rotaryTimeSinceLastShot = float.PositiveInfinity;
+                    rotaryHeatSmokeTimer = 0f;
+                }
+                else if (mounted)
+                {
+                    rotaryHeatSmokeTimer -= deltaTime;
+                    while (rotaryHeatSmokeTimer <= 0.00001f)
+                    {
+                        SpawnRotaryOverheatSmokePuff();
+                        rotaryHeatSmokeTimer += RotaryHeatSmokeInterval;
+                    }
+                }
+            }
+            else
+            {
+                bool isFiring = mounted && rotaryTimeSinceLastShot <= rotaryHoldWindow;
+                if (isFiring)
+                {
+                    rotaryHeat = Mathf.Min(1f, rotaryHeat + deltaTime / Mathf.Max(0.1f, rotaryHeatUpDuration));
+                    if (rotaryHeat >= 1f)
+                    {
+                        rotaryHeat = 1f;
+                        rotaryOverheated = true;
+                        rotaryOverheatRemaining = rotaryOverheatDuration;
+                        rotaryTimeSinceLastShot = float.PositiveInfinity;
+                        rotaryHeatSmokeTimer = RotaryHeatSmokeInterval;
+                        triggeredOverheatThisStep = true;
+                        GetMountedDrone()?.CancelPendingBurstForOverheat();
+                        if (mounted)
+                        {
+                            SpawnRotaryOverheatSmokePuff();
+                        }
+                    }
+                }
+                else
+                {
+                    rotaryHeat = Mathf.Max(0f, rotaryHeat - deltaTime / Mathf.Max(0.1f, rotaryCoolDownDuration));
+                }
+            }
+
+            int nextStage = EvaluateRotaryHeatStage(rotaryHeatStage, rotaryHeat);
+            if (nextStage != rotaryHeatStage)
+            {
+                rotaryHeatStage = nextStage;
+                GetMountedDrone()?.SetRotaryHeatStage(rotaryHeatStage);
+            }
+
+            SyncRotaryHeatPresentation(triggeredOverheatThisStep);
+        }
+
+        private void SpawnRotaryOverheatSmokePuff()
+        {
+            if (rotaryHeatSmokeFrames == null || rotaryHeatSmokeFrames.Length == 0) return;
+            ValkyrieWeapon drone = GetMountedDrone();
+            if (drone == null) return;
+
+            Transform muzzle = rotaryHeatSmokeNextLeft ? drone.LeftMuzzle : drone.RightMuzzle;
+            rotaryHeatSmokeNextLeft = !rotaryHeatSmokeNextLeft;
+            if (muzzle == null) muzzle = drone.transform;
+
+            EnsureHeatSmokeHost();
+            if (heatSmokeHost == null) return;
+
+            Vector3 startPos = muzzle.position + new Vector3(0f, RotaryHeatSmokeStartYOffset, 0f);
+            int layerId = drone.FrontRenderer != null
+                ? drone.FrontRenderer.sortingLayerID
+                : (playerSprite != null ? playerSprite.sortingLayerID : 0);
+            int order = drone.FrontRenderer != null
+                ? Mathf.Max(5, drone.FrontRenderer.sortingOrder + 2)
+                : (playerSprite != null ? playerSprite.sortingOrder + 3 : 5);
+
+            int setIdx = rotaryHeatSmokeSetCounter & 1;
+            rotaryHeatSmokeSetCounter++;
+            heatSmokeHost.SpawnSmoke(startPos, rotaryHeatSmokeFrames, setIdx, layerId, order);
+        }
+
+        private void EnsureHeatSmokeHost()
+        {
+            if (heatSmokeHost != null) return;
+            Material mat = playerSprite != null ? playerSprite.sharedMaterial : null;
+            heatSmokeHost = ValkyrieHeatSmokeHost.Create(gameObject.scene, mat);
+        }
+
+        private void EnsureRotaryHeatUIInstances()
+        {
+            if (heatGaugeHudInstance == null && rotaryHeatGaugeHudPrefab != null)
+            {
+                GameObject hudObj = Instantiate(rotaryHeatGaugeHudPrefab);
+                hudObj.name = rotaryHeatGaugeHudPrefab.name;
+                if (hudObj.scene != gameObject.scene)
+                {
+                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(hudObj, gameObject.scene);
+                }
+                heatGaugeHudInstance = hudObj.GetComponent<ValkyrieHeatGaugeHUD>();
+                heatGaugeHudInstance?.SetVisible(false);
+            }
+
+            if (heatBarInstance == null && rotaryHeatBarPrefab != null)
+            {
+                GameObject barObj = Instantiate(rotaryHeatBarPrefab);
+                barObj.name = rotaryHeatBarPrefab.name;
+                if (barObj.scene != gameObject.scene)
+                {
+                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(barObj, gameObject.scene);
+                }
+                heatBarInstance = barObj.GetComponent<ValkyrieHeatBar>();
+                if (heatBarInstance != null)
+                {
+                    heatBarInstance.Bind(playerManager != null ? playerManager.transform : transform);
+                }
+            }
+        }
+
+        private void SyncRotaryHeatPresentation(bool triggerOverheatFlash = false)
+        {
+            bool shouldShowGauge = isActiveAndEnabled && rotaryBarrelActive && !rotaryBarrelPendingRemove && IsMounted &&
+                (playerHealth == null || playerHealth.CurrentHealth > 0f);
+
+            if (shouldShowGauge)
+            {
+                EnsureRotaryHeatUIInstances();
+                if (heatGaugeHudInstance != null)
+                {
+                    heatGaugeHudInstance.SetVisible(true);
+                    heatGaugeHudInstance.SyncState(rotaryHeat, rotaryOverheated);
+                    if (triggerOverheatFlash)
+                    {
+                        heatGaugeHudInstance.TriggerOverheatFlash();
+                    }
+                }
+
+                if (heatBarInstance != null)
+                {
+                    if (rotaryOverheated)
+                    {
+                        heatBarInstance.ShowOverheatProgress(rotaryHeat);
+                        if (triggerOverheatFlash)
+                        {
+                            heatBarInstance.TriggerOverheatFlash();
+                        }
+                    }
+                    else
+                    {
+                        heatBarInstance.HideImmediate();
+                    }
+                }
+            }
+            else
+            {
+                heatGaugeHudInstance?.SetVisible(false);
+                heatBarInstance?.HideImmediate();
+            }
+        }
+
+        // ============================================================
+        // B8. 유도 미사일 (DroneGuidedMissile)
+        // ============================================================
+        public void ApplyGuidedMissile(
+            object source,
+            GameObject missilePrefab,
+            GameObject explosionPrefab,
+            Sprite[] smokeFrames,
+            float damageMultiplier,
+            float salvoInterval,
+            int countPerSalvo,
+            float shotInterval,
+            float explosionRadius,
+            float lifetime)
+        {
+            bool wasActive = guidedMissileActive;
+            guidedMissileSource = source;
+            guidedMissileActive = true;
+            guidedMissilePendingRemove = false;
+
+            guidedMissilePrefab = missilePrefab;
+            guidedMissileExplosionPrefab = explosionPrefab;
+            guidedMissileSmokeFrames = smokeFrames;
+            missileDamageMultiplier = Mathf.Max(0.01f, damageMultiplier);
+            missileSalvoInterval = Mathf.Max(0.5f, salvoInterval);
+            missileCountPerSalvo = Mathf.Max(1, countPerSalvo);
+            missileShotInterval = Mathf.Max(0.01f, shotInterval);
+            missileExplosionRadius = Mathf.Max(0.05f, explosionRadius);
+            missileLifetime = Mathf.Max(0.5f, lifetime);
+
+            if (!wasActive)
+            {
+                // 신규 장착 시 공짜 즉시 발사를 막고 타이머는 상한 이내로 유지합니다.
+                missileCooldownTimer = Mathf.Min(missileCooldownTimer, missileSalvoInterval);
+                missilePodEmpty = false;
+            }
+
+            SyncDroneVisuals();
+        }
+
+        public void RequestRemoveGuidedMissile(object source)
+        {
+            if (guidedMissileSource != source) return;
+            guidedMissilePendingRemove = true;
+        }
+
+        private void CompleteRemoveGuidedMissile()
+        {
+            guidedMissileSource = null;
+            guidedMissileActive = false;
+            guidedMissilePendingRemove = false;
+            missilePodEmpty = false;
+            missileSalvoRemaining = 0;
+            missileSalvoShotIndex = 0;
+            missileSalvoShotTimer = 0f;
+            missileSalvoTargets.Clear();
+            DespawnAllGuidedMissilesWithoutExplosion();
+            SyncDroneVisuals();
+        }
+
+        public void DespawnAllGuidedMissilesWithoutExplosion()
+        {
+            missileSalvoRemaining = 0;
+            missileSalvoShotIndex = 0;
+            missileSalvoShotTimer = 0f;
+            missileSalvoTargets.Clear();
+
+            for (int i = activeGuidedMissiles.Count - 1; i >= 0; i--)
+            {
+                ValkyrieGuidedMissile missile = activeGuidedMissiles[i];
+                if (missile != null)
+                {
+                    missile.DespawnWithoutExplosion();
+                }
+            }
+            activeGuidedMissiles.Clear();
+
+            if (missileSmokeHost != null)
+            {
+                missileSmokeHost.ClearAll();
+            }
+        }
+
+        private void StepGuidedMissileSystem(float deltaTime, bool forceCombat)
+        {
+            if (!guidedMissileActive) return;
+
+            CleanupDeadGuidedMissileReferences();
+
+            if (missileSalvoRemaining > 0)
+            {
+                missileCooldownTimer = Mathf.Min(missileCooldownTimer + deltaTime, missileSalvoInterval);
+                missileSalvoShotTimer -= deltaTime;
+                while (missileSalvoRemaining > 0 && missileSalvoShotTimer <= 0.00001f)
+                {
+                    LaunchSalvoShot(missileSalvoShotIndex);
+                    missileSalvoShotIndex++;
+                    missileSalvoRemaining--;
+                    if (missileSalvoRemaining > 0)
+                    {
+                        missileSalvoShotTimer += missileShotInterval;
+                    }
+                    else
+                    {
+                        missileSalvoShotTimer = 0f;
+                    }
+                }
+            }
+            else
+            {
+                missileCooldownTimer += deltaTime;
+                if (missileCooldownTimer >= missileSalvoInterval)
+                {
+                    if (forceCombat || HasAliveEnemyInCurrentRoom())
+                    {
+                        BeginGuidedMissileSalvo();
+                        return;
+                    }
+
+                    // 적이 없으면 타이머를 상한에 고정해 전투 진입 직후 자연스럽게 발사되도록 유지
+                    missileCooldownTimer = missileSalvoInterval;
+                }
+            }
+
+            // 발사대 상태: 4발을 쏘는 순간부터 다음 발사 1초 전까지 빈 상자, 이후 장전
+            if (missilePodEmpty && missileCooldownTimer + 0.0001f >= Mathf.Max(0f, missileSalvoInterval - 1f))
+            {
+                missilePodEmpty = false;
+                SyncDroneVisuals();
+            }
+        }
+
+        private void BeginGuidedMissileSalvo()
+        {
+            if (guidedMissilePrefab == null || playerManager == null) return;
+
+            CollectSortedAliveEnemiesInCurrentRoom(playerManager.transform.position, roomEnemyCandidates);
+            missileSalvoTargets.Clear();
+            if (roomEnemyCandidates.Count > 0)
+            {
+                for (int i = 0; i < missileCountPerSalvo; i++)
+                {
+                    EnemyBase enemy = roomEnemyCandidates[i % roomEnemyCandidates.Count];
+                    missileSalvoTargets.Add(enemy != null ? enemy.transform : null);
+                }
+            }
+
+            missileCooldownTimer = 0f;
+            missilePodEmpty = true;
+            missileSalvoRemaining = missileCountPerSalvo;
+            missileSalvoShotIndex = 0;
+            missileSalvoShotTimer = 0f;
+            SyncDroneVisuals();
+
+            // 첫 발 즉시 발사
+            LaunchSalvoShot(0);
+            missileSalvoShotIndex = 1;
+            missileSalvoRemaining--;
+            missileSalvoShotTimer = missileSalvoRemaining > 0 ? missileShotInterval : 0f;
+        }
+
+        private void LaunchSalvoShot(int shotIndex)
+        {
+            if (guidedMissilePrefab == null || playerManager == null) return;
+
+            ValkyrieWeapon drone = GetMountedDrone();
+            Vector3 launchPos = drone != null
+                ? drone.GetMissileLaunchWorldPosition(shotIndex)
+                : playerManager.transform.position;
+
+            ObjectPoolManager pool = ResolveObjectPool();
+            GameObject missileObj = pool != null
+                ? pool.SpawnFromPool(guidedMissilePrefab, launchPos, Quaternion.identity, 8)
+                : Instantiate(guidedMissilePrefab, launchPos, Quaternion.identity);
+            if (missileObj == null) return;
+
+            if (missileObj.scene != gameObject.scene)
+            {
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(missileObj, gameObject.scene);
+            }
+
+            ValkyrieGuidedMissile missile = missileObj.GetComponent<ValkyrieGuidedMissile>();
+            if (missile == null)
+            {
+                if (pool != null) pool.ReturnToPool(guidedMissilePrefab.name, missileObj);
+                else DestroySafe(missileObj);
+                return;
+            }
+
+            EnsureMissileSmokeHost();
+
+            // 발키리 기본 한 발 피해(급탄기·플라즈마·회전 총열 배율 제외) × 레벨별 배율
+            float baseShotDamage = GetPlayerAttackPower(playerManager);
+            float finalDamage = baseShotDamage * missileDamageMultiplier;
+
+            Transform assignedTarget = shotIndex < missileSalvoTargets.Count ? missileSalvoTargets[shotIndex] : null;
+            if (assignedTarget == null)
+            {
+                assignedTarget = FindNearestAliveEnemyInCurrentRoom(launchPos);
+            }
+
+            // 수직(90도) 기준 ±8도 범위로 발사
+            float spreadOffset = ((shotIndex & 1) == 0 ? -1f : 1f) * (2.5f + (shotIndex / 2) * 2.5f);
+            float launchAngle = 90f + Mathf.Clamp(spreadOffset + UnityEngine.Random.Range(-2f, 2f), -8f, 8f);
+
+            int layerId = playerSprite != null ? playerSprite.sortingLayerID : 0;
+            int missileOrder = drone != null && drone.FrontRenderer != null
+                ? Mathf.Max(10, drone.FrontRenderer.sortingOrder + 2)
+                : (playerSprite != null ? playerSprite.sortingOrder + 4 : 10);
+
+            activeGuidedMissiles.Add(missile);
+            totalGuidedMissilesFired++;
+            missile.ConfigureAndLaunch(
+                pool,
+                guidedMissilePrefab.name,
+                guidedMissileExplosionPrefab,
+                missileSmokeHost,
+                guidedMissileSmokeFrames,
+                launchPos,
+                launchAngle,
+                assignedTarget,
+                finalDamage,
+                missileExplosionRadius,
+                missileLifetime,
+                layerId,
+                missileOrder,
+                FindNearestAliveEnemyInCurrentRoom,
+                HandleGuidedMissileClosed);
+        }
+
+        private void HandleGuidedMissileClosed(ValkyrieGuidedMissile missile)
+        {
+            activeGuidedMissiles.Remove(missile);
+        }
+
+        private void CleanupDeadGuidedMissileReferences()
+        {
+            for (int i = activeGuidedMissiles.Count - 1; i >= 0; i--)
+            {
+                if (activeGuidedMissiles[i] == null || !activeGuidedMissiles[i].gameObject.activeInHierarchy)
+                {
+                    activeGuidedMissiles.RemoveAt(i);
+                }
+            }
+        }
+
+        private void EnsureMissileSmokeHost()
+        {
+            if (missileSmokeHost != null) return;
+            Material mat = playerSprite != null ? playerSprite.sharedMaterial : null;
+            missileSmokeHost = ValkyrieMissileSmokeHost.Create(gameObject.scene, mat);
+        }
+
+        private Transform FindNearestAliveEnemyInCurrentRoom(Vector2 fromPosition)
+        {
+            CollectSortedAliveEnemiesInCurrentRoom(fromPosition, roomEnemyCandidates);
+            return roomEnemyCandidates.Count > 0 ? roomEnemyCandidates[0].transform : null;
+        }
+
+        private void CollectSortedAliveEnemiesInCurrentRoom(Vector2 referencePos, List<EnemyBase> output)
+        {
+            output.Clear();
+            RefreshOwnerComponentReferences();
+
+            if (dungeonManager != null && dungeonManager.CurrentPlayerRoom != null)
+            {
+                RoomFirstDungeonGenerator.Room currentRoom = dungeonManager.CurrentPlayerRoom;
+                if (currentRoom.enemies != null)
+                {
+                    for (int i = 0; i < currentRoom.enemies.Count; i++)
+                    {
+                        EnemyBase enemy = currentRoom.enemies[i];
+                        if (enemy != null && enemy.isActiveAndEnabled && !enemy.isDead && !output.Contains(enemy))
+                        {
+                            output.Add(enemy);
+                        }
+                    }
+                }
+
+                float roomHalfDiagonal = ((Vector2)currentRoom.size).magnitude * 0.5f;
+                float queryRadius = Mathf.Max(2f, roomHalfDiagonal + 1f);
+                Vector2 queryCenter = currentRoom.size.sqrMagnitude > 0
+                    ? currentRoom.center
+                    : referencePos;
+
+                ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
+                combatCheckResults.Clear();
+                int hitCount = Physics2D.OverlapCircle(queryCenter, queryRadius, filter, combatCheckResults);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    Collider2D col = combatCheckResults[i];
+                    if (col == null || !CollisionObject.IsEnemyCollider(col)) continue;
+                    EnemyBase enemy = col.GetComponentInParent<EnemyBase>();
+                    if (enemy == null || !enemy.isActiveAndEnabled || enemy.isDead) continue;
+                    if (IsEnemyInsideRoom(enemy, currentRoom) && !output.Contains(enemy))
+                    {
+                        output.Add(enemy);
+                    }
+                }
+            }
+            else if (playerManager != null)
+            {
+                ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
+                combatCheckResults.Clear();
+                int hitCount = Physics2D.OverlapCircle(
+                    playerManager.transform.position,
+                    CombatEnemyFallbackSearchRadius,
+                    filter,
+                    combatCheckResults);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    Collider2D col = combatCheckResults[i];
+                    if (col == null || !CollisionObject.IsEnemyCollider(col)) continue;
+                    EnemyBase enemy = col.GetComponentInParent<EnemyBase>();
+                    if (enemy != null && enemy.isActiveAndEnabled && !enemy.isDead && !output.Contains(enemy))
+                    {
+                        output.Add(enemy);
+                    }
+                }
+            }
+
+            if (output.Count > 1)
+            {
+                output.Sort((a, b) =>
+                {
+                    float da = ((Vector2)a.transform.position - referencePos).sqrMagnitude;
+                    float db = ((Vector2)b.transform.position - referencePos).sqrMagnitude;
+                    return da.CompareTo(db);
+                });
+            }
+        }
+
+        // ============================================================
+        // B9. 공군 세트 (AirForceSeries)
+        // ============================================================
+        public void ApplyAirForceSetBonus(
+            object source,
+            float moveSpeedBonus,
+            int escortCount,
+            GameObject dronePrefab,
+            GameObject projectilePrefab,
+            GameObject plasmaProjectilePrefab,
+            GameObject muzzlePrefab,
+            GameObject plasmaMuzzlePrefab)
+        {
+            airForceSetSource = source;
+            airForceSetActive = true;
+            airForceSetPendingRemove = false;
+            airForceMoveSpeedBonus = Mathf.Max(0f, moveSpeedBonus);
+            airForceEscortCount = Mathf.Clamp(escortCount, 0, 2);
+            escortDronePrefab = dronePrefab;
+            escortProjectilePrefab = projectilePrefab;
+            escortPlasmaProjectilePrefab = plasmaProjectilePrefab;
+            escortMuzzlePrefab = muzzlePrefab;
+            escortPlasmaMuzzlePrefab = plasmaMuzzlePrefab;
+
+            RefreshAirForceModifiers();
+            SyncEscortDrones();
+        }
+
+        public void RequestRemoveAirForceSetBonus(object source)
+        {
+            if (airForceSetSource != source) return;
+            airForceSetPendingRemove = true;
+        }
+
+        private void CompleteRemoveAirForceSetBonus()
+        {
+            airForceSetSource = null;
+            airForceSetActive = false;
+            airForceSetPendingRemove = false;
+            airForceMoveSpeedBonus = 0f;
+            airForceEscortCount = 0;
+            escortDronePrefab = null;
+            escortProjectilePrefab = null;
+            escortPlasmaProjectilePrefab = null;
+            escortMuzzlePrefab = null;
+            escortPlasmaMuzzlePrefab = null;
+            RefreshAirForceModifiers();
+            DespawnAllEscortDrones();
+        }
+
+        public void SetEscortVerificationOverrides(bool? attackHeld, Vector3? aimWorldPos)
+        {
+            verificationEscortAttackHeldOverride = attackHeld;
+            verificationEscortAimWorldOverride = aimWorldPos;
+        }
+
+        private void RefreshAirForceModifiers()
+        {
+            if (playerManager == null) return;
+            if (appliedAirForceMoveSpeedMod != null)
+            {
+                playerManager.RemoveTemporaryStatModifier(appliedAirForceMoveSpeedMod);
+                appliedAirForceMoveSpeedMod = null;
+            }
+
+            if (!IsAirForceEffective || !isActiveAndEnabled || airForceMoveSpeedBonus <= 0f)
+            {
+                return;
+            }
+
+            appliedAirForceMoveSpeedMod = new StatModifier
+            {
+                stat = StatType.MoveSpeed,
+                value = airForceMoveSpeedBonus,
+                isPercentage = true
+            };
+            playerManager.AddTemporaryStatModifier(appliedAirForceMoveSpeedMod);
+        }
+
+        private void SyncEscortDrones()
+        {
+            // 해제 예약 중에는 그대로 두어 유물 재계산(Remove→Apply)으로 드론이 다시 생성되지 않게 합니다.
+            int desired = (isActiveAndEnabled && IsAirForceEffective &&
+                (playerHealth == null || playerHealth.CurrentHealth > 0f) && escortDronePrefab != null)
+                ? airForceEscortCount
+                : 0;
+
+            for (int i = activeEscortDrones.Count - 1; i >= desired; i--)
+            {
+                ValkyrieEscortDrone excess = activeEscortDrones[i];
+                activeEscortDrones.RemoveAt(i);
+                if (excess != null)
+                {
+                    DestroySafe(excess.gameObject);
+                }
+            }
+
+            if (desired <= 0)
+            {
+                return;
+            }
+
+            ValkyrieWeapon drone = GetMountedDrone();
+            Vector3 playerPos = playerManager != null ? playerManager.transform.position : transform.position;
+            ValkyrieFacing facing = drone != null ? drone.CurrentFacing : ValkyrieFacing.Right;
+            bool flipX = drone != null && drone.CurrentFlipX;
+            Vector2 aimDir = ResolveEscortAimDirection(playerPos, out _);
+
+            while (activeEscortDrones.Count < desired)
+            {
+                int slotIdx = activeEscortDrones.Count;
+                GameObject obj = Instantiate(escortDronePrefab);
+                obj.name = $"{escortDronePrefab.name}_{slotIdx}";
+                if (obj.scene != gameObject.scene)
+                {
+                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(obj, gameObject.scene);
+                }
+                ValkyrieEscortDrone escort = obj.GetComponent<ValkyrieEscortDrone>();
+                if (escort == null)
+                {
+                    DestroySafe(obj);
+                    break;
+                }
+
+                float phaseOffset = slotIdx == 0 ? 0f : Mathf.PI;
+                escort.ConfigureSlot(phaseOffset, 0f);
+                Vector2 offset = ValkyrieEscortDrone.ComputeSlotOffset(slotIdx, desired, aimDir, facing, flipX);
+                escort.SnapToPosition(playerPos + (Vector3)offset, playerPos);
+                activeEscortDrones.Add(escort);
+            }
+        }
+
+        public void DespawnAllEscortDrones()
+        {
+            for (int i = activeEscortDrones.Count - 1; i >= 0; i--)
+            {
+                if (activeEscortDrones[i] != null)
+                {
+                    DestroySafe(activeEscortDrones[i].gameObject);
+                }
+            }
+            activeEscortDrones.Clear();
+        }
+
+        private static void ResolveEightDirectionFacing(Vector2 aimDir, out ValkyrieFacing facing, out bool flipX)
+        {
+            if (aimDir.sqrMagnitude <= 0.0001f)
+            {
+                facing = ValkyrieFacing.Right;
+                flipX = false;
+                return;
+            }
+
+            float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
+            int idx = Mathf.RoundToInt((angle + 90f) / 45f);
+            idx = ((idx % 8) + 8) % 8;
+            flipX = idx >= 5;
+            switch (idx)
+            {
+                case 0: facing = ValkyrieFacing.Down; break;
+                case 1:
+                case 7: facing = ValkyrieFacing.DownRight; break;
+                case 2:
+                case 6: facing = ValkyrieFacing.Right; break;
+                case 3:
+                case 5: facing = ValkyrieFacing.UpRight; break;
+                default: facing = ValkyrieFacing.Up; break;
+            }
+        }
+
+        private void StepEscortDrones(float deltaTime, ValkyrieWeapon drone)
+        {
+            SyncEscortDrones();
+            int count = activeEscortDrones.Count;
+            if (count == 0 || playerManager == null) return;
+
+            Nytherion.Data.ScriptableObjects.Weapons.WeaponData referenceValkyrieData = drone != null
+                ? drone.weaponData
+                : (emergencyRuntime != null ? emergencyRuntime.ActiveValkyrieWeaponData : null);
+            if (drone == null && referenceValkyrieData == null) return;
+
+            Vector3 playerPos = playerManager.transform.position;
+            Vector2 aimDir = ResolveEscortAimDirection(playerPos, out Vector3 aimWorldPos);
+            bool controlLocked = playerController != null && playerController.IsExternalControlLocked;
+            bool attackHeld = verificationEscortAttackHeldOverride.HasValue
+                ? verificationEscortAttackHeldOverride.Value
+                : (!controlLocked && ((playerCombat != null && playerCombat.IsAttackActive) || (drone != null && drone.IsAttackHeld)));
+
+            ValkyrieFacing facing;
+            bool flipX;
+            if (drone != null)
+            {
+                facing = drone.CurrentFacing;
+                flipX = drone.CurrentFlipX;
+            }
+            else
+            {
+                ResolveEightDirectionFacing(aimDir, out facing, out flipX);
+            }
+
+            bool snapImmediate = escortsSnapPending ||
+                (playerController != null && playerController.IsDashing) ||
+                (hasLastEscortPlayerPos && (playerPos - lastEscortPlayerPos).sqrMagnitude >= 4f);
+            escortsSnapPending = false;
+            lastEscortPlayerPos = playerPos;
+            hasLastEscortPlayerPos = true;
+
+            int sortingLayerId = playerSprite != null ? playerSprite.sortingLayerID : 0;
+            int playerGroupOrder = playerSortingGroup != null ? playerSortingGroup.sortingOrder : 2;
+
+            float attackSpeedMult = playerManager.currentPlayerData != null && playerManager.currentPlayerData.rangedSpeed > 0.01f
+                ? playerManager.currentPlayerData.rangedSpeed
+                : 1f;
+            float baseCooldown = referenceValkyrieData != null
+                ? Mathf.Max(0.02f, referenceValkyrieData.cooldown / attackSpeedMult)
+                : 0.2f;
+            float effectiveCooldown = rotaryBarrelActive
+                ? Mathf.Max(0.02f, baseCooldown / ValkyrieEscortDrone.RotaryCooldownDivisor)
+                : baseCooldown;
+
+            float baseShotDamage = drone != null
+                ? GetPlayerAttackPower(playerManager)
+                : (referenceValkyrieData != null
+                    ? Mathf.Max(0f, referenceValkyrieData.damage * playerManager.GetWeaponDamageMultiplier(referenceValkyrieData))
+                    : GetPlayerAttackPower(playerManager));
+            float shotDamage = baseShotDamage * ValkyrieEscortDrone.BaseDamageRatio;
+            if (rotaryBarrelActive) shotDamage *= rotaryDamageMultiplier;
+            if (plasmaMagazineActive) shotDamage *= plasmaDirectDamageMultiplier;
+
+            float projSpeed = referenceValkyrieData != null ? referenceValkyrieData.projectileSpeed : 12f;
+            bool usePlasma = plasmaMagazineActive && escortPlasmaProjectilePrefab != null;
+            GameObject projPrefab = usePlasma ? escortPlasmaProjectilePrefab : escortProjectilePrefab;
+            GameObject muzPrefab = usePlasma ? escortPlasmaMuzzlePrefab : escortMuzzlePrefab;
+            ObjectPoolManager pool = ResolveObjectPool();
+
+            for (int i = 0; i < count; i++)
+            {
+                ValkyrieEscortDrone escort = activeEscortDrones[i];
+                if (escort == null) continue;
+
+                Vector2 slotOffset = ValkyrieEscortDrone.ComputeSlotOffset(i, count, aimDir, facing, flipX);
+                Vector3 targetPos = playerPos + (Vector3)slotOffset;
+
+                escort.StepMotionAndVisuals(
+                    deltaTime,
+                    playerPos,
+                    targetPos,
+                    snapImmediate,
+                    facing,
+                    flipX,
+                    rotaryBarrelActive,
+                    attackHeld,
+                    sortingLayerId,
+                    playerGroupOrder);
+
+                bool fired = escort.StepAttack(
+                    deltaTime,
+                    attackHeld,
+                    aimWorldPos,
+                    effectiveCooldown,
+                    shotDamage,
+                    projSpeed,
+                    plasmaMagazineActive,
+                    plasmaExplosionDamageRatio,
+                    plasmaExplosionRadius,
+                    projPrefab,
+                    muzPrefab,
+                    pool,
+                    playerManager.transform);
+
+                if (fired && count == 2)
+                {
+                    // 한 대가 쏘면 다른 한 대는 최소 반 박자 뒤에 쏘게 해 엇갈린 박자를 유지합니다.
+                    ValkyrieEscortDrone other = activeEscortDrones[1 - i];
+                    if (other != null) other.HoldFireForHalfBeat(effectiveCooldown);
+                }
+            }
+        }
+
+        private Vector2 ResolveEscortAimDirection(Vector3 playerPos, out Vector3 aimWorldPos)
+        {
+            if (verificationEscortAimWorldOverride.HasValue)
+            {
+                aimWorldPos = verificationEscortAimWorldOverride.Value;
+                Vector2 diff = (Vector2)(aimWorldPos - playerPos);
+                if (diff.sqrMagnitude > 0.0001f) return diff.normalized;
+            }
+
+            Camera mainCam = Camera.main;
+            if (mainCam != null && Mouse.current != null)
+            {
+                Vector2 mouseScreen = Mouse.current.position.ReadValue();
+                Vector3 mouseWorld = mainCam.ScreenToWorldPoint(new Vector3(mouseScreen.x, mouseScreen.y, 0f));
+                mouseWorld.z = 0f;
+                aimWorldPos = mouseWorld;
+                Vector2 diff = (Vector2)(mouseWorld - playerPos);
+                if (diff.sqrMagnitude > 0.0001f) return diff.normalized;
+            }
+
+            ValkyrieWeapon drone = GetMountedDrone();
+            Vector2 fallback = drone != null && drone.CurrentFlipX ? Vector2.left : Vector2.right;
+            aimWorldPos = playerPos + (Vector3)(fallback * 6f);
+            return fallback;
+        }
+
+        // ============================================================
         // 공통 업데이트·무기 교체·방 이동·사망·정리
         // ============================================================
         public void FlushPendingRemovals()
@@ -1132,6 +2216,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (crystalPendingRemove) CompleteRemoveFocusCrystal();
             if (burstFeederPendingRemove) CompleteRemoveBurstFeeder();
             if (plasmaMagazinePendingRemove) CompleteRemovePlasmaMagazine();
+            if (rotaryBarrelPendingRemove) CompleteRemoveRotaryBarrel();
+            if (guidedMissilePendingRemove) CompleteRemoveGuidedMissile();
+            if (airForceSetPendingRemove) CompleteRemoveAirForceSetBonus();
         }
 
         public void StepSimulation(float deltaTime, bool forceCombatForBombSpawn = false, Vector2? overrideLaserAim = null)
@@ -1148,10 +2235,19 @@ namespace Nytherion.Gameplay.Relics.Modules
                 return;
             }
 
+            // 회전 총열 열/과열 시간은 다른 무기를 든 동안에도 흐릅니다(무기 교체로 공짜 해제를 막고 자연 냉각 유지).
+            bool mounted = IsMounted;
+            StepRotaryHeatSystem(deltaTime, mounted);
+
             // 드론 유물 4종은 발키리를 장착 중일 때만 타이머·투하·재생·쿨타임을 진행합니다.
             // 비장착 중에는 보호막 잔량·재생 대기·레이저 쿨타임·폭탄 타이머를 멈춘 채 보존합니다.
-            if (!IsMounted)
+            // 비상 탈출 중 맨몸 전투에서는 공군 세트 호위 드론만 계속 추적·공격합니다.
+            if (!mounted)
             {
+                if (IsAirForcePreservedForEmergency)
+                {
+                    StepEscortDrones(deltaTime, null);
+                }
                 return;
             }
 
@@ -1208,6 +2304,22 @@ namespace Nytherion.Gameplay.Relics.Modules
                 laserCooldownRemaining = Mathf.Max(0f, laserCooldownRemaining - deltaTime);
             }
 
+            // 과열 중 총 발사가 막혀 OnPlayerAttack이 발생하지 않아도 공격 입력이 유지되면 레이저는 정상 발사합니다.
+            if (crystalActive && IsRotaryOverheated && laserCooldownRemaining <= 0f &&
+                (laserInstance == null || !laserInstance.IsBusy))
+            {
+                ValkyrieWeapon mountedDrone = GetMountedDrone();
+                bool attackInputActive = (playerCombat != null && playerCombat.IsAttackActive) ||
+                    (mountedDrone != null && mountedDrone.IsAttackHeld);
+                if (attackInputActive)
+                {
+                    Vector2 laserAim = overrideLaserAim.HasValue && overrideLaserAim.Value.sqrMagnitude > 0.0001f
+                        ? overrideLaserAim.Value.normalized
+                        : ResolveLiveMouseAimDirection();
+                    TriggerFocusLaser(laserAim);
+                }
+            }
+
             if (laserInstance != null && laserInstance.IsBusy)
             {
                 Vector2 aimDir = overrideLaserAim.HasValue && overrideLaserAim.Value.sqrMagnitude > 0.0001f
@@ -1216,6 +2328,12 @@ namespace Nytherion.Gameplay.Relics.Modules
                 ResolveLaserOriginAndSorting(aimDir, out Vector2 origin, out int layerId, out int order);
                 laserInstance.Step(deltaTime, origin, aimDir, layerId, order);
             }
+
+            // 4. 유도 미사일 발사 타이머 및 연사 진행
+            StepGuidedMissileSystem(deltaTime, forceCombatForBombSpawn);
+
+            // 5. 공군 세트 호위 드론 추적·애니메이션·공격 (발키리 과열 중에도 계속 공격)
+            StepEscortDrones(deltaTime, GetMountedDrone());
         }
 
         private void Update()
@@ -1285,16 +2403,24 @@ namespace Nytherion.Gameplay.Relics.Modules
             lastMountedState = mounted;
 
             RefreshThrusterModifiers();
+            RefreshAirForceModifiers();
             SyncShieldAbsorberRegistration();
 
             if (!mounted)
             {
-                // 드론 해제/다른 무기 교체 시 즉시 로봇 무폭발 회수, 보호막 VFX 숨김(파괴 연출 없음), 진행 중 레이저 취소
+                // 드론 해제/다른 무기 교체 시 즉시 로봇·미사일 무폭발 회수, 보호막 VFX 숨김(파괴 연출 없음), 진행 중 레이저 취소
                 DespawnAllBombBotsWithoutExplosion();
+                DespawnAllGuidedMissilesWithoutExplosion();
+                if (!IsAirForcePreservedForEmergency)
+                {
+                    DespawnAllEscortDrones();
+                }
+                heatSmokeHost?.ClearAll();
                 DeactivateShieldHitEffects();
                 shieldVfxInstance?.HideImmediate();
                 laserInstance?.CancelImmediate();
                 SyncShieldDisplay();
+                SyncRotaryHeatPresentation();
             }
             else
             {
@@ -1316,6 +2442,9 @@ namespace Nytherion.Gameplay.Relics.Modules
                     mountedDrone.BindRelicRuntime(this);
                     mountedDrone.RequestPoolPrewarm();
                 }
+                SyncRotaryHeatPresentation();
+                escortsSnapPending = true;
+                SyncEscortDrones();
             }
 
             SyncDroneVisuals();
@@ -1328,6 +2457,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 drone.SetThrusterVisualActive(thrusterActive);
                 drone.SetShieldGlowActive(IsShieldUp);
+                drone.SetArmsVisualState(rotaryBarrelActive, guidedMissileActive, IsMissilePodEmpty);
+                drone.SetRotaryHeatStage(rotaryBarrelActive ? rotaryHeatStage : 0);
             }
 
             if (shieldVfxInstance != null)
@@ -1501,15 +2632,25 @@ namespace Nytherion.Gameplay.Relics.Modules
         public void HandleRoomTransitionCleanup()
         {
             DespawnAllBombBotsWithoutExplosion();
+            DespawnAllGuidedMissilesWithoutExplosion();
+            escortsSnapPending = true;
+            heatSmokeHost?.ClearAll();
             laserInstance?.CancelImmediate();
-            GetMountedDrone()?.ClearDashEffects();
+            ValkyrieWeapon drone = GetMountedDrone();
+            drone?.ClearDashEffects();
+            drone?.ClearCasings();
         }
 
         public void HandlePlayerDied()
         {
             DespawnAllBombBotsWithoutExplosion();
+            DespawnAllGuidedMissilesWithoutExplosion();
+            DespawnAllEscortDrones();
+            ResetRotaryHeatState(clearSmoke: true);
             laserInstance?.CancelImmediate();
-            GetMountedDrone()?.ClearDashEffects();
+            ValkyrieWeapon drone = GetMountedDrone();
+            drone?.ClearDashEffects();
+            drone?.ClearCasings();
 
             // 사망 시 실드 상태와 몸체 글로우를 즉시 내리고 재생 대기부터 다시 시작합니다.
             if (shieldEquipped)
@@ -1541,6 +2682,12 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 RefreshThrusterModifiers();
             }
+            if (airForceSetActive && !airForceSetPendingRemove)
+            {
+                RefreshAirForceModifiers();
+                escortsSnapPending = true;
+                SyncEscortDrones();
+            }
 
             // 비활성 후 재활성 시 드론 탑승 중이고 기존 실드가 켜져 있던 경우에만 시각 복구(꺼져 있던 실드는 재충전하지 않음)
             if (IsMounted && shieldEquipped && !shieldPendingRemove && shieldIsUp && shieldCurrent > 0f)
@@ -1571,6 +2718,11 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (shieldHitAudioSource != null) shieldHitAudioSource.Stop();
             lastShieldHitSoundTime = float.NegativeInfinity;
             DespawnAllBombBotsWithoutExplosion();
+            DespawnAllGuidedMissilesWithoutExplosion();
+            DespawnAllEscortDrones();
+            ResetRotaryHeatState(clearSmoke: true);
+            heatGaugeHudInstance?.SetVisible(false);
+            heatBarInstance?.HideImmediate();
             laserInstance?.CancelImmediate();
             shieldVfxInstance?.HideImmediate();
             ValkyrieWeapon mountedDrone = GetMountedDrone();
@@ -1578,12 +2730,19 @@ namespace Nytherion.Gameplay.Relics.Modules
             {
                 mountedDrone.SetThrusterVisualActive(false);
                 mountedDrone.SetShieldGlowActive(false);
+                mountedDrone.SetArmsVisualState(false, false, false);
+                mountedDrone.ResetRotaryBarrelState();
             }
             if (playerManager != null)
             {
                 for (int i = 0; i < appliedThrusterModifiers.Count; i++)
                 {
                     playerManager.RemoveTemporaryStatModifier(appliedThrusterModifiers[i]);
+                }
+                if (appliedAirForceMoveSpeedMod != null)
+                {
+                    playerManager.RemoveTemporaryStatModifier(appliedAirForceMoveSpeedMod);
+                    appliedAirForceMoveSpeedMod = null;
                 }
             }
             appliedThrusterModifiers.Clear();
@@ -1594,7 +2753,29 @@ namespace Nytherion.Gameplay.Relics.Modules
             UnsubscribeEvents();
             ClearDisplayedShield();
             DespawnAllBombBotsWithoutExplosion();
+            DespawnAllGuidedMissilesWithoutExplosion();
+            DespawnAllEscortDrones();
             shieldHitEffects.Clear();
+            if (missileSmokeHost != null)
+            {
+                DestroySafe(missileSmokeHost.gameObject);
+                missileSmokeHost = null;
+            }
+            if (heatSmokeHost != null)
+            {
+                DestroySafe(heatSmokeHost.gameObject);
+                heatSmokeHost = null;
+            }
+            if (heatGaugeHudInstance != null)
+            {
+                DestroySafe(heatGaugeHudInstance.gameObject);
+                heatGaugeHudInstance = null;
+            }
+            if (heatBarInstance != null)
+            {
+                DestroySafe(heatBarInstance.gameObject);
+                heatBarInstance = null;
+            }
             if (shieldHitAudioSource != null)
             {
                 DestroySafe(shieldHitAudioSource.gameObject);

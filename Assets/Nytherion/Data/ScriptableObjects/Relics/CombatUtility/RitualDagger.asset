@@ -15,12 +15,17 @@ MonoBehaviour:
   relicName: RitualDagger
   koreanName: "\uC758\uC2DD\uC6A9 \uB2E8\uAC80"
   englishName: Ritual Dagger
-  description_KR: "• 최대 체력 -20%\n[적 처치 시]\n• 공격력 +0.35% (최대 +30%, 레벨당 한도 +5%)\n• 흡혈 +0.05% (최대 +6%, 레벨당 한도 +1.5%)"
-  description_EN: "• Max Health -20%\n[On Kill]\n• Attack +0.35% (max +30%, +5% cap / Lv)\n• Lifesteal +0.05% (max +6%, +1.5% cap / Lv)"
+  description_KR: "\u2022 \uCD5C\uB300 \uCCB4\uB825 -20%\n[\uC801 \uCC98\uCE58 \uC2DC]\n\u2022
+    \uACF5\uACA9\uB825 +0.35% (\uCD5C\uB300 +30%, \uB808\uBCA8\uB2F9 \uD55C\uB3C4
+    +5%)\n\u2022 \uD761\uD608 +0.05% (\uCD5C\uB300 +6%, \uB808\uBCA8\uB2F9 \uD55C\uB3C4
+    +1.5%)"
+  description_EN: "\u2022 Max Health -20%\n[On Kill]\n\u2022 Attack +0.35% (max +30%,
+    +5% cap / Lv)\n\u2022 Lifesteal +0.05% (max +6%, +1.5% cap / Lv)"
   Image: {fileID: 21300000, guid: 2d7114440c008e744aed13f364bec1e4, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -32,8 +37,22 @@ MonoBehaviour:
     - rid: 1314306264876711960
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -50,10 +69,10 @@ MonoBehaviour:
   - offset: {x: 1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 9
   references:
     version: 2
     RefIds:

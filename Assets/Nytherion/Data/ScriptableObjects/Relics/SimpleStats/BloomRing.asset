@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Bloom Ring
   koreanName: "\uAF43\uBC18\uC9C0"
-  description_KR: "[스킬 사용 시 · 3초간]\n• 공격 속도 +20% (레벨당 +4%)"
-  description_EN: "[On Skill Use · 3s]\n• Attack Speed +20% (+4% / Lv)"
+  englishName: 
+  description_KR: "[\uC2A4\uD0AC \uC0AC\uC6A9 \uC2DC \xB7 3\uCD08\uAC04]\n\u2022
+    \uACF5\uACA9 \uC18D\uB3C4 +20% (\uB808\uBCA8\uB2F9 +4%)"
+  description_EN: "[On Skill Use \xB7 3s]\n\u2022 Attack Speed +20% (+4% / Lv)"
   Image: {fileID: 21300000, guid: 78aedf68b04bce846b5cd9a21326c24d, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -37,9 +58,10 @@ MonoBehaviour:
   - offset: {x: 1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 2
   simpleStatModifiers: []
   references:
     version: 2

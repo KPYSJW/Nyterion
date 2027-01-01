@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 704b2d191f5c95d4b90a02e036a33ad3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 28.571428
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AzureDragonCharged_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b32ef77901dfc884eb7abb6e8271d6c1
+      internalID: 848788817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 450
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5033d5822054c9145a132c79d2dda8df
+      internalID: 1851500023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_2
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 450
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed28159c630c9214ca5377bf00ac1d30
+      internalID: -1530163348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_3
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 450
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eb7d9a5a86ef65418a0b37b9705103e
+      internalID: 154268555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_4
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 450
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ec9b7fd4774fd44acdbf5490592982
+      internalID: 1911343971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b12aa62a19ed4a408f7ff2608684c8e
+      internalID: -1676387858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 300
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dac36ea364576b428f63bdce2bfcc0f
+      internalID: 1626197387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_7
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 300
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f50db230416f1499d3760cc0c70401
+      internalID: 598873055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_8
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 300
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16cbe0e1a14ec5a4cab1cf63bb15263d
+      internalID: 500016320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_9
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 300
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 894b50999d8c245488f978850aebed9a
+      internalID: 39356289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40a8fdeb47db9d4a9a5def81bb3e1ec
+      internalID: -1567969605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_11
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 150
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bc6d522f1b331148b516586064f9258
+      internalID: 1894279994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_12
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 150
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14927851512a9aa459fdfad2beac6149
+      internalID: -696223262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_13
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 150
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e87bbf18d007b1943a9b8b8ef3000379
+      internalID: -809023469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_14
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 150
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c4cc694449504c4093341b3c5e460d7
+      internalID: -315007487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7263da9b260a3f49be24884d09ee443
+      internalID: -576530796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_16
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db6bd36ac94c38d46976e58e906fe45e
+      internalID: -627976862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_17
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcaebbe65f7f79a4e8c2299d66c6d60b
+      internalID: 1734948906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_18
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 0
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5127d109e5c9d7f4285e89e2e5f92603
+      internalID: -1954265773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AzureDragonCharged_19
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 260
+        height: 150
+      alignment: 9
+      pivot: {x: 0.115384616, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78be42314b757204292ea9cd8972c692
+      internalID: 170695013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AzureDragonCharged_0: 848788817
+      AzureDragonCharged_1: 1851500023
+      AzureDragonCharged_10: -1567969605
+      AzureDragonCharged_11: 1894279994
+      AzureDragonCharged_12: -696223262
+      AzureDragonCharged_13: -809023469
+      AzureDragonCharged_14: -315007487
+      AzureDragonCharged_15: -576530796
+      AzureDragonCharged_16: -627976862
+      AzureDragonCharged_17: 1734948906
+      AzureDragonCharged_18: -1954265773
+      AzureDragonCharged_19: 170695013
+      AzureDragonCharged_2: -1530163348
+      AzureDragonCharged_3: 154268555
+      AzureDragonCharged_4: 1911343971
+      AzureDragonCharged_5: -1676387858
+      AzureDragonCharged_6: 1626197387
+      AzureDragonCharged_7: 598873055
+      AzureDragonCharged_8: 500016320
+      AzureDragonCharged_9: 39356289
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Cracked Orbs
   koreanName: "\uAE68\uC9C4 \uAD6C\uC2AC"
-  description_KR: "[어둠 장비]\n• 공격력 +12% (레벨당 +2.4%)"
-  description_EN: "[Dark Gear]\n• Attack +12% (+2.4% / Lv)"
+  englishName: 
+  description_KR: "[\uC5B4\uB460 \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +12% (\uB808\uBCA8\uB2F9
+    +2.4%)"
+  description_EN: "[Dark Gear]\n\u2022 Attack +12% (+2.4% / Lv)"
   Image: {fileID: 21300000, guid: 53e4299de8861094bb4181568b1111af, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147236
     effects:
     - rid: 6716071130084147237
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -37,9 +58,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 1
   references:
     version: 2
     RefIds:

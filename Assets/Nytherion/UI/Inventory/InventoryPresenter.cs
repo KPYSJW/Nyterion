@@ -36,6 +36,7 @@ namespace Nytherion.UI.Presenters
 
         private List<InventorySlotUI> slotPool = new List<InventorySlotUI>();
         private InventoryDataManager inventoryDataManager;
+        private InventoryWindowController windowController;
         private bool isInitialized = false;
         public bool IsInitialized => isInitialized;
         private IObjectResolver container;
@@ -51,6 +52,7 @@ namespace Nytherion.UI.Presenters
             previousPageButton = gameSceneuiRefs.InventoryPreviousPageButton;
             nextPageButton = gameSceneuiRefs.InventoryNextPageButton;
             pageText = gameSceneuiRefs.InventoryPageText;
+            windowController = gameSceneuiRefs.InventoryWindowController;
         }
 
         private InventoryDataManager GetInventoryDataManager()
@@ -79,7 +81,14 @@ namespace Nytherion.UI.Presenters
                 return;
             }
 
-            ApplyStorageBackground();
+            if (windowController == null)
+            {
+                ApplyStorageBackground();
+            }
+            else if (windowController.StorageScrollRelay != null)
+            {
+                windowController.StorageScrollRelay.Bind(ChangeStoragePage);
+            }
             BindPagination();
 
             // 프리팹이 없는 수동 테스트 UI는 배치된 슬롯을 그대로 사용한다.
@@ -316,7 +325,10 @@ namespace Nytherion.UI.Presenters
             }
 
             EnsureSlotPoolCapacity(manager.MaxSlotCount);
-            ConfigureStorageGrid();
+            if (windowController == null)
+            {
+                ConfigureStorageGrid();
+            }
 
             for (int i = 0; i < slotPool.Count; i++)
             {
@@ -335,7 +347,16 @@ namespace Nytherion.UI.Presenters
                 slotPool[i].gameObject.SetActive(i >= firstIndex && i < firstIndex + SlotsPerPage && i < maxSlots);
             if (previousPageButton != null) previousPageButton.interactable = storagePage > 0;
             if (nextPageButton != null) nextPageButton.interactable = storagePage + 1 < pageCount;
-            if (pageText != null) pageText.text = (storagePage + 1).ToString();
+            if (pageText != null)
+            {
+                pageText.text = windowController != null
+                    ? $"{storagePage + 1} / {pageCount}"
+                    : (storagePage + 1).ToString();
+            }
+            if (windowController != null)
+            {
+                windowController.UpdateStorageCount(inventoryDataManager.GetOccupiedSlotCount(), maxSlots);
+            }
         }
     }
 }

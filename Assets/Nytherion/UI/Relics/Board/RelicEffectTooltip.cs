@@ -27,6 +27,7 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private TextMeshProUGUI countText;
         [SerializeField] private Image backgroundImage;
         [SerializeField] private RectTransform outerBorderRect;
+        [SerializeField] private Image titleBaseImage;
 
         private const float WindowTooltipWidth = RelicWindowLayout.SetTooltipTotalWidthPx;
         private const float WindowBodyWidth = RelicWindowLayout.SetTooltipBodyWidthPx;
@@ -68,7 +69,7 @@ namespace Nytherion.UI.RelicBoard
         }
 
         public void Show(string title, string description, Color? titleColor = null, Sprite icon = null,
-            IReadOnlyList<Sprite> requirementIcons = null, string countLabel = null)
+            IReadOnlyList<Sprite> requirementIcons = null, string countLabel = null, Sprite titleBase = null)
         {
             gameObject.SetActive(true);
             if (panelRect == null) panelRect = (RectTransform)transform;
@@ -76,7 +77,7 @@ namespace Nytherion.UI.RelicBoard
 
             if (useWindowStyle)
             {
-                ShowWindowStyle(title, description, titleColor, icon, countLabel);
+                ShowWindowStyle(title, description, titleColor, icon, countLabel, titleBase);
                 return;
             }
 
@@ -99,7 +100,7 @@ namespace Nytherion.UI.RelicBoard
             UpdatePosition();
         }
 
-        private void ShowWindowStyle(string title, string description, Color? titleColor, Sprite icon, string countLabel)
+        private void ShowWindowStyle(string title, string description, Color? titleColor, Sprite icon, string countLabel, Sprite titleBase)
         {
             Color resolvedColor = titleColor ?? defaultTitleColor;
             if (titleText != null)
@@ -113,6 +114,12 @@ namespace Nytherion.UI.RelicBoard
                 countText.color = resolvedColor;
                 countText.text = countLabel ?? string.Empty;
                 countText.gameObject.SetActive(!string.IsNullOrEmpty(countLabel));
+            }
+
+            if (titleBaseImage != null)
+            {
+                titleBaseImage.sprite = titleBase;
+                titleBaseImage.enabled = titleBase != null;
             }
 
             if (titleIcon != null)
@@ -148,8 +155,7 @@ namespace Nytherion.UI.RelicBoard
                 panelRect.sizeDelta = new Vector2(WindowTooltipWidth, totalHeight);
                 if (outerBorderRect != null)
                 {
-                    float margin = RelicWindowLayout.Dots(RelicWindowLayout.SetTooltipOuterMarginDots);
-                    outerBorderRect.sizeDelta = new Vector2(WindowTooltipWidth + margin, totalHeight + margin);
+                    outerBorderRect.sizeDelta = new Vector2(WindowTooltipWidth, totalHeight);
                 }
             }
 

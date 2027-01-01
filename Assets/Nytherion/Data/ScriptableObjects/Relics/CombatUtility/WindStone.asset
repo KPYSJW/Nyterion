@@ -14,12 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: WindStone
   koreanName: "\uD48D\uC11D"
-  description_KR: "[적중 시 · 20% 확률]\n• 적중 피해 50%의 풍석 발사 (레벨당 +10%, 0.25초 쿨타임)"
-  description_EN: "[On Hit · 20% Chance]\n• Fire a windstone for 50% hit damage (+10% / Lv, 0.25s CD)"
+  englishName: 
+  description_KR: "[\uC801\uC911 \uC2DC \xB7 20% \uD655\uB960]\n\u2022 \uC801\uC911
+    \uD53C\uD574 50%\uC758 \uD48D\uC11D \uBC1C\uC0AC (\uB808\uBCA8\uB2F9 +10%, 0.25\uCD08
+    \uCFE8\uD0C0\uC784)"
+  description_EN: "[On Hit \xB7 20% Chance]\n\u2022 Fire a windstone for 50% hit
+    damage (+10% / Lv, 0.25s CD)"
   Image: {fileID: 21300000, guid: 885d76e122f5ff941aae2431c47098a2, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: "\uACF5\uACA9 \uC801\uC911 \uC2DC 20% \uD655\uB960\uB85C \uD50C\uB808\uC774\uC5B4
       \uC8FC\uBCC0\uC5D0\uC11C \uACF5\uACA9 \uBC29\uD5A5\uC73C\uB85C \uD48D\uC11D\uC744
@@ -36,8 +41,22 @@ MonoBehaviour:
     - rid: 1314305648946053121
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 1, y: 0}
     type: 1
@@ -51,10 +70,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 512
   references:
     version: 2
     RefIds:

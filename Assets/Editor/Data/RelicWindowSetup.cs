@@ -32,13 +32,19 @@ namespace Nytherion.Editor
     public static class RelicWindowSetup
     {
         public const string Output = "output/relic-window";
-        private const string SourceSpritesDir = "C:/Users/kyung/Desktop/ArtDrafts/WindowSize/Final2/Relic";
+        /// <summary>문양·받침이 있어야 하는 유물 세트 수(공군 포함).</summary>
+        private const int SetCount = 16;
+        private const string SourceSpritesDir = "C:/Users/kyung/Desktop/ArtDrafts/RelicUI/FinalStone/Relic";
         private const string WindowArtRoot = "Assets/Nytherion/Art/UI/Relics/Window/";
         private const string WindowPrefabRoot = "Assets/Prefabs/UI/Relic/Window/";
         private const string LegacyRelicArtRoot = "Assets/Nytherion/Art/UI/Relics/";
         private const string RelicsDataRoot = "Assets/Nytherion/Data/ScriptableObjects/Relics/";
         private const string BoldFontPath = "Assets/Nytherion/Art/UI/Fonts/Galmuri/Galmuri11-Bold SDF.asset";
         private const string RegularFontPath = "Assets/Nytherion/Art/UI/Fonts/Galmuri/Galmuri11 SDF.asset";
+        private const string TitleFontPath = "Assets/Nytherion/Art/UI/Fonts/Galmuri/Galmuri9 SDF.asset";
+        private const string IconShaderPath = "Assets/Nytherion/Art/Common/Shaders/PixelArtUISharpBilinear.shader";
+        private const string IconMaterialPath = WindowArtRoot + "RelicIconSharp.mat";
+        private const int SourceSpriteCount = 123;
         private const string ScenePath = "Assets/Scenes/GameScene.unity";
 
         private const string SlotCellPrefabPath = WindowPrefabRoot + "RelicSlotCell_Window.prefab";
@@ -47,121 +53,97 @@ namespace Nytherion.Editor
         private const string DraggablePrefabPath = WindowPrefabRoot + "RelicBlockDraggable_Window.prefab";
         private const string SetEntryPrefabPath = WindowPrefabRoot + "SetStatusEntry_Window.prefab";
 
-        /// <summary>유물창 5배(Final2) 배치 좌표 상수 표(화면 도트 단위, 1도트 = 5px, 창 원점 (37,16)도트 = (185,80)px).</summary>
+        /// <summary>유물창(달빛 룬 석판) 배치 좌표 표. 모두 화면 도트(384x216, 1도트 = 5px) 기준이다.</summary>
         public static class Layout
         {
             public const float DotToPx = RelicWindowLayout.DotToPx;
-            public const float OriginX = 37f;
-            public const float OriginY = 16f;
-            private static Vector2 W(float x, float y) => new Vector2(OriginX + x, OriginY + y);
+            private static Vector2 V(float x, float y) => new Vector2(x, y);
 
-            public static readonly Vector2 PanelWindowPos = W(0f, 0f);
-            public static readonly Vector2 PanelWindowSize = new Vector2(310f, 184f);
-            public static readonly Vector2 CornerTLPos = W(3f, 3f);
-            public static readonly Vector2 CornerTRPos = W(290f, 3f);
-            public static readonly Vector2 CornerBLPos = W(3f, 164f);
-            public static readonly Vector2 CornerBRPos = W(290f, 164f);
-            public static readonly Vector2 CornerSize = new Vector2(17f, 17f);
+            public static readonly Vector2 PanelSetPos = V(22f, 22f);
+            public static readonly Vector2 PanelSetSize = V(70f, 184f);
+            public static readonly Vector2 SetTitleCenter = V(57f, 38.5f);
+            public static readonly Vector2 SetViewportPos = V(29f, 47f);
+            public static readonly Vector2 SetViewportSize = V(57f, 132f);
+            public static readonly Vector2 SetScrollHintPos = V(55f, 183f);
+            public static readonly Vector2 SetScrollHintSize = V(5f, 3f);
 
-            public static readonly Vector2 PanelSetPos = W(11f, 11f);
-            public static readonly Vector2 PanelSetSize = new Vector2(78f, 106f);
-            public static readonly Vector2 SetTitlePos = W(17f, 18.5f);
-            public static readonly Vector2 SetViewportPos = W(12f, 27f);
-            public static readonly Vector2 SetViewportSize = new Vector2(76f, 85f);
-            public static readonly Vector2 SetScrollHintPos = W(47f, 113f);
-            public static readonly Vector2 SetScrollHintSize = new Vector2(5f, 3f);
-
-            public static readonly Vector2 PanelBoardPos = W(94f, 11f);
-            public static readonly Vector2 PanelBoardSize = new Vector2(106f, 106f);
-            public static readonly Vector2 BoardGridOrigin = W(98f, 15f);
-            public const float BoardCellSize = 18f;
-            public const float BoardCellStep = 20f;
-            public static readonly Vector2 BoardGridSize = new Vector2(98f, 98f);
-
-            public static readonly Vector2 StorageGridOrigin = W(13f, 141f);
-            public const float StorageSlotSize = 14f;
-            public const float StorageSlotStep = 15f;
-            public static readonly Vector2 StorageGridSize = new Vector2(284f, 29f);
-
-            public const float StorageTabStartX = OriginX + 17f;
-            public const float StorageTabStepX = 19f;
-            public const float StorageTabOnY = OriginY + 123f;
-            public const float StorageTabOffY = OriginY + 126f;
-            public static readonly Vector2 StorageTabOnSize = new Vector2(18f, 17f);
-            public static readonly Vector2 StorageTabOffSize = new Vector2(18f, 14f);
-            public const float StorageTabOnTextCenterY = OriginY + 131.5f;
-            public const float StorageTabOffTextCenterY = OriginY + 133f;
-
-            public static readonly Vector2 EquippedPipsOrigin = W(96f, 125f);
+            // 판 그림에 머리돌(위 15도트)이 함께 들어 있다.
+            public static readonly Vector2 PanelBoardPos = V(92f, 7f);
+            public static readonly Vector2 PanelBoardSize = V(136f, 199f);
+            public static readonly Vector2 BoardGridOrigin = V(103f, 48f);
+            public const float BoardCellSize = 22f;
+            public const float BoardCellStep = 23f;
+            public static readonly Vector2 BoardGridSize = V(114f, 114f);
+            public static readonly Vector2 EquippedPipsOrigin = V(108f, 174f);
             public const float EquippedPipStepX = 7f;
-            public static readonly Vector2 PipSize = new Vector2(5f, 5f);
+            public static readonly Vector2 PipSize = V(5f, 5f);
 
-            public static readonly Vector2 FilterButtonPos = W(225f, 122f);
-            public static readonly Vector2 FilterButtonSize = new Vector2(46f, 11f);
-            public static readonly Vector2 FilterButtonLabelCenter = W(243f, 127.5f);
-            public static readonly Vector2 DismantleButtonPos = W(274f, 122f);
-            public static readonly Vector2 SortButtonPos = W(288f, 122f);
-            public static readonly Vector2 SquareButtonSize = new Vector2(11f, 11f);
+            public static readonly Vector2 PanelStoragePos = V(228f, 22f);
+            public static readonly Vector2 PanelStorageSize = V(135f, 184f);
+            public static readonly Vector2 StorageGridOrigin = V(239f, 47f);
+            public const float StorageSlotSize = 18f;
+            public const float StorageSlotStep = 19f;
+            public static readonly Vector2 StorageGridSize = V(113f, 132f);
 
-            public static readonly Vector2 DescIconPos = W(211f, 16f);
-            public static readonly Vector2 DescIconSize = new Vector2(22f, 22f);
-            public static readonly Vector2 DescNamePos = W(236f, 20f);
-            public static readonly Vector2 DescSubtitlePos = W(236f, 28f);
-            public static readonly Vector2 DescPipOrigin = W(236f, 33f);
-            public const float DescPipStepX = 7f;
-            public static readonly Vector2 DescDividerPos = W(211f, 42f);
-            public static readonly Vector2 DescDividerSize = new Vector2(82f, 1f);
-            public static readonly Vector2 DescViewportPos = W(211f, 44.8f);
-            public static readonly Vector2 DescEmptyLine1Center = W(252f, 60f);
-            public static readonly Vector2 DescEmptyLine2Center = W(252f, 68f);
-            public static readonly Vector2 DescGrid3Pos = W(211f, 77f);
-            public static readonly Vector2 DescGrid5Pos = W(211f, 74f);
+            // 단추 그림은 검은 외곽선 1도트를 포함한다.
+            public static readonly Vector2 SquareButtonSize = V(13f, 13f);
+            public static readonly Vector2 FilterButtonPos = V(238f, 32f);
+            public static readonly Vector2 FilterButtonSize = V(48f, 13f);
+            public static readonly Vector2 FilterButtonLabelCenter = V(257f, 38.6f);
+            public static readonly Vector2 DismantleButtonPos = V(326f, 32f);
+            public static readonly Vector2 SortButtonPos = V(340f, 32f);
+            public static readonly Vector2 StoragePrevPos = V(269f, 182f);
+            public static readonly Vector2 StorageNextPos = V(309f, 182f);
+            public static readonly Vector2 StoragePageCenter = V(295.5f, 188.6f);
 
-            public static readonly Vector2 PanelFilterPos = W(10f, 9f);
-            public static readonly Vector2 PanelFilterSize = new Vector2(290f, 113f);
-            public static readonly Vector2 FilterTitlePos = W(18f, 21.5f);
-            public static readonly Vector2 FilterViewportPos = W(18f, 33f);
-            public static readonly Vector2 FilterViewportSize = new Vector2(279f, 84f);
+            public static readonly Vector2 PanelFilterPos = V(236f, 43f);
+            public static readonly Vector2 PanelFilterSize = V(119f, 153f);
+            public static readonly Vector2 FilterSetTabPos = V(RelicWindowLayout.FilterSetTabXDots, RelicWindowLayout.FilterTabYDots);
+            public static readonly Vector2 FilterEffectTabPos = V(RelicWindowLayout.FilterEffectTabXDots, RelicWindowLayout.FilterTabYDots);
+            public static readonly Vector2 FilterTabSize = V(RelicWindowLayout.FilterTabWidthDots, RelicWindowLayout.FilterTabHeightDots);
+            public static readonly Vector2 FilterSetTabLabelCenter = V(RelicWindowLayout.FilterSetTabLabelCenterXDots, RelicWindowLayout.FilterTabLabelCenterYDots);
+            public static readonly Vector2 FilterEffectTabLabelCenter = V(RelicWindowLayout.FilterEffectTabLabelCenterXDots, RelicWindowLayout.FilterTabLabelCenterYDots);
+            public static readonly Vector2 FilterViewportPos = V(RelicWindowLayout.FilterViewportXDots, RelicWindowLayout.FilterViewportYDots);
+            public static readonly Vector2 FilterViewportSize = V(RelicWindowLayout.FilterViewportWidthDots, RelicWindowLayout.FilterViewportHeightDots);
+            public static readonly Vector2 FilterScrollHintPos = V(RelicWindowLayout.FilterScrollHintXDots, RelicWindowLayout.FilterScrollHintYDots);
+            public static readonly Vector2 FilterScrollHintSize = V(RelicWindowLayout.FilterScrollHintWidthDots, RelicWindowLayout.FilterScrollHintHeightDots);
 
-            public static readonly Vector2 PanelDismantlePos = W(11f, 11f);
-            public static readonly Vector2 PanelDismantleSize = new Vector2(189f, 106f);
-            public static readonly Vector2 DismantleSlotOrigin = W(19f, 32f);
-            public const float DismantleSlotStepX = 22f;
-            public const float DismantleSlotStepY = 20f;
-            public const float DismantleTabStartX = OriginX + 19f;
-            public const float DismantleTabStepX = 19f;
-            public const float DismantleTabOnY = OriginY + 13f;
-            public const float DismantleTabOffY = OriginY + 16f;
-            public static readonly Vector2 DismantleTabOnSize = new Vector2(18f, 16f);
-            public static readonly Vector2 DismantleTabOffSize = new Vector2(18f, 13f);
-            public const float DismantleTabOnTextCenterY = OriginY + 21f;
-            public const float DismantleTabOffTextCenterY = OriginY + 22.5f;
-            public static readonly Vector2 DismantleGoldRightCenter = W(174f, 19.5f);
-            public static readonly Vector2 CloseButtonPos = W(180f, 14f);
-            public static readonly Vector2 DismantleEmptyLine1Center = W(105.5f, 57f);
-            public static readonly Vector2 DismantleEmptyLine2Center = W(105.5f, 65f);
-            public static readonly Vector2 DropdownPos = W(19f, 98f);
-            public static readonly Vector2 DropdownSize = new Vector2(56f, 13f);
-            public static readonly Vector2 DropdownListPos = W(18f, 29f);
-            public static readonly Vector2 DropdownListSize = new Vector2(58f, 69f);
-            public static readonly Vector2 BulkButtonPos = W(78f, 98f);
-            public static readonly Vector2 BulkButtonSize = new Vector2(39f, 13f);
-            public static readonly Vector2 ResetButtonPos = W(123f, 98f);
-            public static readonly Vector2 ResetButtonSize = new Vector2(33f, 13f);
-            public static readonly Vector2 SalvageButtonPos = W(159f, 98f);
-            public static readonly Vector2 SalvageButtonSize = new Vector2(32f, 13f);
-            public const float DismantleBottomLabelCenterY = OriginY + 104.6f;
+            public static readonly Vector2 PanelDismantlePos = V(22f, 7f);
+            public static readonly Vector2 PanelDismantleSize = V(206f, 199f);
+            public static readonly Vector2 DismantleSlotOrigin = V(33f, 50f);
+            public const float DismantleSlotStep = 23f;
+            public static readonly Vector2 DismantlePrevPos = V(32f, 31f);
+            public static readonly Vector2 DismantleNextPos = V(68f, 31f);
+            public static readonly Vector2 DismantlePageCenter = V(56.5f, 37.6f);
+            public static readonly Vector2 DismantleGoldRightCenter = V(200f, 37.6f);
+            public static readonly Vector2 CloseButtonPos = V(205f, 31f);
+            public static readonly Vector2 DismantleEmptyLine1Center = V(125f, 80f);
+            public static readonly Vector2 DismantleEmptyLine2Center = V(125f, 88f);
+            public static readonly Vector2 DropdownPos = V(32f, 176f);
+            public static readonly Vector2 DropdownSize = V(62f, 13f);
+            public const float DropdownLabelCenterX = 57f;
+            public static readonly Vector2 DropdownListPos = V(31f, 104f);
+            public static readonly Vector2 DropdownListSize = V(64f, 71f);
+            public static readonly Vector2 BulkButtonPos = V(96f, 176f);
+            public static readonly Vector2 BulkButtonSize = V(44f, 13f);
+            public static readonly Vector2 ResetButtonPos = V(142f, 176f);
+            public static readonly Vector2 ResetButtonSize = V(37f, 13f);
+            public static readonly Vector2 SalvageButtonPos = V(181f, 176f);
+            public static readonly Vector2 SalvageButtonSize = V(37f, 13f);
+            public const float DismantleBottomLabelCenterY = 182.6f;
         }
 
-        private static readonly Color32 CreamTextColor = new Color32(0xF0, 0xE4, 0xD0, 0xFF);
-        private static readonly Color32 DisabledTextColor = new Color32(0x6A, 0x61, 0x56, 0xFF);
+        private static readonly Color32 MainTextColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);
+        private static readonly Color32 DisabledTextColor = new Color32(0x66, 0x70, 0x7F, 0xFF);
         private static readonly Color32 SalvageTextColor = new Color32(0xFF, 0xE4, 0xD4, 0xFF);
-        private static readonly Color32 GoldLabelColor = new Color32(0xA8, 0x9C, 0x8A, 0xFF);
+        private static readonly Color32 GoldLabelColor = new Color32(0x8F, 0xA2, 0xB4, 0xFF);
         private static readonly Color32 GoldActiveColor = new Color32(0xFF, 0xD2, 0x7A, 0xFF);
-        private static readonly Color32 EmptyDescColor = new Color32(0x7D, 0x74, 0x68, 0xFF);
-        private static readonly Color32 EmptyDismantleColor = new Color32(0xB8, 0xAB, 0x92, 0xFF);
-        private static readonly Color32 DividerColor = new Color32(0x3A, 0x34, 0x33, 0xFF);
-        private static readonly Color32 DropdownHighlightColor = new Color32(0x3A, 0x2E, 0x22, 0xFF);
+        private static readonly Color32 EmptyDismantleColor = new Color32(0xC4, 0xD2, 0xDC, 0xFF);
+        private static readonly Color32 DividerColor = new Color32(0x3B, 0x47, 0x57, 0xFF);
+        private static readonly Color32 DropdownHighlightColor = new Color32(0x1F, 0x4A, 0x56, 0xFF);
+
+        private static Material iconMaterial;
+        private static TMP_FontAsset titleFont;
 
         private static int lastCompileErrors = -1;
         private static int lastCompileWarnings = -1;
@@ -245,6 +227,7 @@ namespace Nytherion.Editor
                 return;
             }
 
+            CopySourceSprites();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             Dictionary<string, Sprite> sprites = ConfigureAndLoadAllSprites();
             TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
@@ -252,6 +235,7 @@ namespace Nytherion.Editor
             if (boldFont == null || regularFont == null)
                 throw new InvalidOperationException("Galmuri11 폰트 에셋이 없습니다.");
 
+            LoadSharedAssets();
             LinkSetBonusSprites(sprites);
             UpdateLocalizationTables();
             BuildWindowPrefabs(sprites, boldFont);
@@ -291,10 +275,50 @@ namespace Nytherion.Editor
             Dictionary<string, Sprite> sprites = ConfigureAndLoadAllSprites();
             TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
             TMP_FontAsset regularFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(RegularFontPath);
+            LoadSharedAssets();
             RunVerification(sprites, boldFont, regularFont, null, null);
         }
 
         #region 1. Sprites, Set Data, Localization
+
+        /// <summary>확정 그림 폴더에서 내용이 달라졌거나 새로 생긴 PNG만 가져온다(.meta/GUID는 그대로 둔다).</summary>
+        private static void CopySourceSprites()
+        {
+            foreach (string src in Directory.GetFiles(SourceSpritesDir, "*.png"))
+            {
+                string dst = WindowArtRoot + Path.GetFileName(src);
+                if (!File.Exists(dst) || ComputeSha256(src) != ComputeSha256(dst)) File.Copy(src, dst, true);
+            }
+        }
+
+        /// <summary>56px 아이콘용 재질과 판 제목 폰트를 준비한다.</summary>
+        private static void LoadSharedAssets()
+        {
+            iconMaterial = AssetDatabase.LoadAssetAtPath<Material>(IconMaterialPath);
+            if (iconMaterial == null)
+            {
+                Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(IconShaderPath);
+                if (shader == null) throw new FileNotFoundException("아이콘 셰이더 누락", IconShaderPath);
+                iconMaterial = new Material(shader) { name = "RelicIconSharp" };
+                AssetDatabase.CreateAsset(iconMaterial, IconMaterialPath);
+            }
+
+            titleFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(TitleFontPath);
+            if (titleFont == null) throw new FileNotFoundException("Galmuri9 폰트 에셋 누락", TitleFontPath);
+            const string titleCharacters = "세트 효과Set Effects0123456789/";
+            if (!titleFont.HasCharacters(titleCharacters))
+            {
+                titleFont.TryAddCharacters(titleCharacters);
+                EditorUtility.SetDirty(titleFont);
+                AssetDatabase.SaveAssetIfDirty(titleFont);
+            }
+        }
+
+        private static Vector4 ExpectedBorder(string fileName)
+        {
+            return string.Equals(fileName, "Relic_Tooltip_Set.png", StringComparison.OrdinalIgnoreCase)
+                ? new Vector4(8f, 8f, 8f, 8f) : Vector4.zero;
+        }
 
         private static Dictionary<string, Sprite> ConfigureAndLoadAllSprites()
         {
@@ -314,9 +338,7 @@ namespace Nytherion.Editor
                     if (!File.Exists(destPath))
                         throw new FileNotFoundException("Window 스프라이트 누락", destPath);
 
-                    Vector4 expectedBorder = string.Equals(fileName, "Relic_Tooltip_Set.png", StringComparison.OrdinalIgnoreCase)
-                        ? new Vector4(11f, 11f, 11f, 11f)
-                        : Vector4.zero;
+                    Vector4 expectedBorder = ExpectedBorder(fileName);
 
                     var importer = AssetImporter.GetAtPath(destPath) as TextureImporter;
                     if (importer == null) continue;
@@ -349,6 +371,7 @@ namespace Nytherion.Editor
                         settings.spriteMeshType = SpriteMeshType.FullRect;
                         settings.spriteBorder = expectedBorder;
                         importer.SetTextureSettings(settings);
+                        AssetDatabase.WriteImportSettingsIfDirty(destPath);
                         toReimport.Add(destPath);
                     }
                 }
@@ -360,7 +383,16 @@ namespace Nytherion.Editor
 
             foreach (string path in toReimport)
             {
-                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp != null)
+                {
+                    imp.spritePixelsPerUnit = 100f;
+                    imp.SaveAndReimport();
+                }
+                else
+                {
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                }
             }
 
             foreach (string sourcePath in sourceFiles)
@@ -400,8 +432,8 @@ namespace Nytherion.Editor
                 }
                 linkedCount++;
             }
-            if (linkedCount != 15)
-                throw new InvalidOperationException($"15개 세트 스프라이트 매칭 실패: linked={linkedCount}");
+            if (linkedCount != SetCount)
+                throw new InvalidOperationException($"{SetCount}개 세트 스프라이트 매칭 실패: linked={linkedCount}");
         }
 
         private static void UpdateLocalizationTables()
@@ -412,15 +444,21 @@ namespace Nytherion.Editor
             SetLocalizationEntry(LocalizationTables.UI, "ui.rarity.epic", "영웅", "Epic");
             SetLocalizationEntry(LocalizationTables.UI, "ui.rarity.legendary", "전설", "Legendary");
             SetLocalizationEntry(LocalizationTables.UI, "ui.relic.set_effects_title", "세트 효과", "Set Effects");
-            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.filter_title", "세트별로 보기", "View by Set");
-            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.desc_empty_line1", "유물에 마우스를 올리면", "Hover over a relic");
-            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.desc_empty_line2", "설명이 나옵니다", "to see its details");
             SetLocalizationEntry(LocalizationTables.UI, "ui.relic.legend_up", "레벨 상승", "Level Up");
             SetLocalizationEntry(LocalizationTables.UI, "ui.relic.legend_down", "레벨 하락", "Level Down");
             SetLocalizationEntry(LocalizationTables.UI, "ui.relic.sealed", "봉인", "Sealed");
             SetLocalizationEntry(LocalizationTables.UI, "ui.dismantle.expected_gold_label", "예상 획득 골드", "Expected Gold");
             SetLocalizationEntry(LocalizationTables.UI, "ui.dismantle.relic_empty_line1", "보관함의 유물을 끌어다 놓거나", "Drag relics from storage or");
             SetLocalizationEntry(LocalizationTables.UI, "ui.dismantle.relic_empty_line2", "오른쪽 클릭하면 여기에 담깁니다", "right-click them to add here");
+            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.filter_tab_set", "세트", "Set");
+            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.filter_tab_effect", "효과", "Effect");
+            SetLocalizationEntry(LocalizationTables.UI, "ui.relic.keyword_button.attack_speed", "공격 속도", "Atk Speed");
+            foreach (RelicKeyword keyword in RelicWindowTextUtility.OrderedFilterKeywords)
+            {
+                string key = RelicWindowTextUtility.GetKeywordLocalizationKey(keyword);
+                var (kr, en) = RelicWindowTextUtility.GetKeywordFallbackNames(keyword);
+                SetLocalizationEntry(LocalizationTables.UI, key, kr, en);
+            }
         }
 
         private static void SetLocalizationEntry(string tableName, string key, string korean, string english)
@@ -460,7 +498,7 @@ namespace Nytherion.Editor
         {
             Directory.CreateDirectory(WindowPrefabRoot);
 
-            // 1) RelicSlotCell_Window (20x20 도트 = 120x120)
+            // 1) RelicSlotCell_Window (22x22 도트 = 110x110)
             SavePrefab(SlotCellPrefabPath, () =>
             {
                 GameObject root = new GameObject("RelicSlotCell_Window", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RelicSlotCell), typeof(RelicSlotVisual));
@@ -486,7 +524,7 @@ namespace Nytherion.Editor
                 return root;
             });
 
-            // 2) StorageSlot_Window (13x13 도트 = 78x78)
+            // 2) StorageSlot_Window (18x18 도트 = 90x90)
             SavePrefab(StorageSlotPrefabPath, () =>
             {
                 GameObject root = new GameObject("StorageSlot_Window", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RelicSlotVisual), typeof(RelicSlotHoverRelay));
@@ -500,14 +538,14 @@ namespace Nytherion.Editor
                 bg.preserveAspect = true;
                 bg.raycastTarget = true;
 
-                Image icon = CreateCenteredIcon(rt, "Icon", 64f);
+                Image icon = CreateCenteredIcon(rt, "Icon", RelicWindowLayout.StorageIconSizePx);
                 icon.enabled = false;
 
                 ConfigureSlotVisual(root.GetComponent<RelicSlotVisual>(), sprites, "Relic_StorageSlot_", null, true);
                 return root;
             });
 
-            // 3) DismantleSlot_Window (20x20 도트 = 120x120, 빈칸 Slot_Empty)
+            // 3) DismantleSlot_Window (22x22 도트 = 110x110, 빈칸 Slot_Empty)
             SavePrefab(DismantleSlotPrefabPath, () =>
             {
                 GameObject root = new GameObject("DismantleSlot_Window", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RelicSlotVisual), typeof(RelicSlotHoverRelay));
@@ -554,7 +592,7 @@ namespace Nytherion.Editor
                 return root;
             });
 
-            // 5) SetStatusEntry_Window (76x17 도트 = 380x85)
+            // 5) SetStatusEntry_Window (57x22 도트 = 285x110)
             SavePrefab(SetEntryPrefabPath, () =>
             {
                 GameObject root = new GameObject("SetStatusEntry_Window", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RelicSetEffectStatusEntryUI));
@@ -568,24 +606,23 @@ namespace Nytherion.Editor
                 hit.color = Color.clear;
                 hit.raycastTarget = true;
 
-                // Viewport (12, 27) 기준: Base (16, 28) -> (4, 1) 15x15, Emblem Base+(+9px, +9px) 56x56px, Name (35, 35.5) -> (23, 8.5)
-                Image baseImg = CreateSimpleImage(rt, "Base", sprites["Relic_SetBase_None"], 4f, 1f, RelicWindowLayout.SetBaseDots, RelicWindowLayout.SetBaseDots, false);
-                Image emblemImg = CreateTopLeftImagePx(rt, "Image", null,
-                    4f * Layout.DotToPx + RelicWindowLayout.SetEmblemOffsetPx,
-                    1f * Layout.DotToPx + RelicWindowLayout.SetEmblemOffsetPx,
+                // 줄 왼쪽 위 (29, 47) 기준: 받침 (33, 51) -> (4, 4), 문양은 받침 안쪽 10px, 이름 (49.5, 58) -> (20.5, 11)
+                Image baseImg = CreateSimpleImage(rt, "Base", sprites["Relic_SetBase_None"], 4f, 4f, RelicWindowLayout.SetBaseDots, RelicWindowLayout.SetBaseDots, false);
+                float emblemPx = 4f * Layout.DotToPx + RelicWindowLayout.EmblemOffsetPx;
+                Image emblemImg = CreateTopLeftImagePx(rt, "Image", null, emblemPx, emblemPx,
                     RelicWindowLayout.EmblemSizePx, RelicWindowLayout.EmblemSizePx, false);
                 emblemImg.enabled = false;
 
                 // 증가/감소 화살표 (문양 오른쪽 아래 겹침)
                 Sprite upArrow = AssetDatabase.LoadAssetAtPath<Sprite>(LegacyRelicArtRoot + "EffectHighlightArrow.png");
                 Sprite downArrow = AssetDatabase.LoadAssetAtPath<Sprite>(LegacyRelicArtRoot + "EffectDecreaseArrow.png");
-                Image hlImg = CreateSimpleImage(rt, "HighlightIcon", upArrow, 14f, 11f, 5f, 5f, false);
+                Image hlImg = CreateSimpleImage(rt, "HighlightIcon", upArrow, 14f, 14f, 5f, 5f, false);
                 hlImg.enabled = false;
                 Image decImg = CreateSimpleImage(hlImg.rectTransform, "DecreaseIcon", downArrow, 0f, 0f, 5f, 5f, false);
                 decImg.enabled = false;
 
-                TextMeshProUGUI label = CreateLabel(rt, "Text (TMP)", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineLeft,
-                    new Vector2(23f * Layout.DotToPx, -8.5f * Layout.DotToPx), new Vector2(RelicWindowLayout.SetNameMaxWidthPx, 44f), new Vector2(0f, 0.5f));
+                TextMeshProUGUI label = CreateLabel(rt, "Text (TMP)", boldFont, 24f, MainTextColor, TextAlignmentOptions.MidlineLeft,
+                    new Vector2(20.5f * Layout.DotToPx, -11f * Layout.DotToPx), new Vector2(RelicWindowLayout.SetNameMaxWidthPx, 36f), new Vector2(0f, 0.5f));
 
                 var so = new SerializedObject(root.GetComponent<RelicSetEffectStatusEntryUI>());
                 so.FindProperty("useWindowStyle").boolValue = true;
@@ -706,17 +743,11 @@ namespace Nytherion.Editor
             blockerImg.color = Color.clear;
             blockerImg.raycastTarget = true;
 
-            // 2) 바깥 패널 Panel_Window (8, 6, 304x169)
-            CreateSimpleImage(root, "Panel_Window", sprites["Relic_Panel_Window"],
-                Layout.PanelWindowPos.x, Layout.PanelWindowPos.y, Layout.PanelWindowSize.x, Layout.PanelWindowSize.y, false);
-
-            // 3) 세트 패널 Panel_Set (13, 11, 88x112)
+            // 2) 세트 판
             Image setPanelImg = CreateSimpleImage(root, "SetPanel", sprites["Relic_Panel_Set"],
                 Layout.PanelSetPos.x, Layout.PanelSetPos.y, Layout.PanelSetSize.x, Layout.PanelSetSize.y, true);
             RectTransform setPanelRt = setPanelImg.rectTransform;
-            CreateLabel(setPanelRt, "Title", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineLeft,
-                new Vector2((Layout.SetTitlePos.x - Layout.PanelSetPos.x) * Layout.DotToPx, -(Layout.SetTitlePos.y - Layout.PanelSetPos.y) * Layout.DotToPx),
-                new Vector2(76f * Layout.DotToPx, 48f), new Vector2(0f, 0.5f), "세트 효과");
+            CreateTitleLabel(setPanelRt, "Title", Layout.SetTitleCenter - Layout.PanelSetPos, 56f, "세트 효과");
 
             RectTransform setViewport = CreateTopLeftRect(setPanelRt, "Viewport", uiLayer,
                 Layout.SetViewportPos.x - Layout.PanelSetPos.x, Layout.SetViewportPos.y - Layout.PanelSetPos.y,
@@ -729,13 +760,14 @@ namespace Nytherion.Editor
                 Layout.SetScrollHintSize.x, Layout.SetScrollHintSize.y, false);
             scrollHint.gameObject.SetActive(false);
 
-            // 4) 보드 패널 Panel_Board (104, 11, 112x112)
+            // 3) 장착 판(머리돌 포함)
             Image boardPanelImg = CreateSimpleImage(root, "BoardPanel", sprites["Relic_Panel_Board"],
                 Layout.PanelBoardPos.x, Layout.PanelBoardPos.y, Layout.PanelBoardSize.x, Layout.PanelBoardSize.y, false);
             RectTransform boardPanelRt = boardPanelImg.rectTransform;
 
             RectTransform gridUiRt = CreateStretchRect(boardPanelRt, "RelicGridUI", uiLayer);
-            RelicGridUI gridUI = gridUiRt.gameObject.AddComponent<RelicGridUI>();
+            // 분해 창이 장착 판을 꺼도 보관함은 계속 갱신돼야 하므로 항상 켜져 있는 창 루트에 붙인다.
+            RelicGridUI gridUI = root.gameObject.AddComponent<RelicGridUI>();
 
             float boardLocalX = Layout.BoardGridOrigin.x - Layout.PanelBoardPos.x;
             float boardLocalY = Layout.BoardGridOrigin.y - Layout.PanelBoardPos.y;
@@ -756,18 +788,13 @@ namespace Nytherion.Editor
             RectTransform previewContainer = CreateTopLeftRect(gridUiRt, "PreviewContainer", uiLayer,
                 boardLocalX, boardLocalY, Layout.BoardGridSize.x, Layout.BoardGridSize.y);
 
-            // 5) 설명 패널 (고정 패널, RelicTooltip 호스팅)
-            RelicTooltip relicTooltip = BuildDescriptionArea(root, uiLayer, sprites, boldFont, regularFont);
-
-            // 6) 보관함 영역 (휠 스크롤 수신 + 19x2 슬롯)
-            RectTransform storageArea = CreateTopLeftRect(root, "StorageArea", uiLayer,
-                Layout.OriginX + 8f, Layout.OriginY + 122f, 294f, 56f);
-            Image storageAreaHit = storageArea.gameObject.AddComponent<Image>();
-            storageAreaHit.color = Color.clear;
-            storageAreaHit.raycastTarget = true;
+            // 4) 보관함 판 (휠 스크롤 수신 + 6x7 칸 + 쪽 넘김)
+            Image storageAreaImg = CreateSimpleImage(root, "StorageArea", sprites["Relic_Panel_Storage"],
+                Layout.PanelStoragePos.x, Layout.PanelStoragePos.y, Layout.PanelStorageSize.x, Layout.PanelStorageSize.y, true);
+            RectTransform storageArea = storageAreaImg.rectTransform;
 
             RectTransform blockStorageParent = CreateTopLeftRect(storageArea, "BlockStoragePanel", uiLayer,
-                Layout.StorageGridOrigin.x - (Layout.OriginX + 8f), Layout.StorageGridOrigin.y - (Layout.OriginY + 122f),
+                Layout.StorageGridOrigin.x - Layout.PanelStoragePos.x, Layout.StorageGridOrigin.y - Layout.PanelStoragePos.y,
                 Layout.StorageGridSize.x, Layout.StorageGridSize.y);
             GridLayoutGroup storageLayout = blockStorageParent.gameObject.AddComponent<GridLayoutGroup>();
             storageLayout.cellSize = new Vector2(Layout.StorageSlotSize * Layout.DotToPx, Layout.StorageSlotSize * Layout.DotToPx);
@@ -779,24 +806,11 @@ namespace Nytherion.Editor
             storageLayout.startAxis = GridLayoutGroup.Axis.Horizontal;
             storageLayout.childAlignment = TextAnchor.UpperLeft;
 
-            // 7) 보관함 탭 (최대 5개, 패널 테두리 위에 겹침)
-            RectTransform storageTabsRoot = CreateStretchRect(root, "StorageTabs", uiLayer);
-            var storageTabs = new RelicWindowPageTab[5];
-            for (int n = 0; n < 5; n++)
-            {
-                storageTabs[n] = CreatePageTab(
-                    storageTabsRoot, $"StorageTab_{n + 1}", uiLayer, boldFont,
-                    sprites["Relic_Tab_On"], sprites["Relic_Tab_Off"], sprites["Relic_Tab_Hover"],
-                    new Vector2(Layout.StorageTabStartX + Layout.StorageTabStepX * n, Layout.StorageTabOnY),
-                    Layout.StorageTabOnSize,
-                    new Vector2(Layout.StorageTabStartX + Layout.StorageTabStepX * n, Layout.StorageTabOffY),
-                    Layout.StorageTabOffSize,
-                    Layout.StorageTabOnTextCenterY, Layout.StorageTabOffTextCenterY);
-                storageTabs[n].Bind(n, n == 0);
-                storageTabs[n].gameObject.SetActive(n == 0);
-            }
+            Button storagePrev = CreatePagerButton(storageArea, "PreviousPageButton", uiLayer, Layout.StoragePrevPos - Layout.PanelStoragePos, sprites, "Prev");
+            Button storageNext = CreatePagerButton(storageArea, "NextPageButton", uiLayer, Layout.StorageNextPos - Layout.PanelStoragePos, sprites, "Next");
+            TextMeshProUGUI storagePageText = CreateTitleLabel(storageArea, "PageText", Layout.StoragePageCenter - Layout.PanelStoragePos, 27f, "1 / 1");
 
-            // 8) 장착 수 점 15개
+            // 5) 장착 수 점 15개
             RectTransform pipsRoot = CreateStretchRect(root, "EquippedCountPips", uiLayer);
             var equippedPips = new Image[15];
             for (int i = 0; i < 15; i++)
@@ -806,32 +820,25 @@ namespace Nytherion.Editor
                     Layout.PipSize.x, Layout.PipSize.y, false);
             }
 
-            // 9) 분해 버튼 (283, 126, 11x11) & 정렬 버튼 (296, 126, 11x11)
+            // 6) 분해 버튼 & 정렬 버튼
             Button dismantleBtn = CreateSpriteButton(root, "DismantleButton", uiLayer,
                 Layout.DismantleButtonPos, Layout.SquareButtonSize,
-                sprites["Relic_Button_Dismantle"], sprites["Relic_Button_Dismantle_Hover"], null, null,
+                sprites["Relic_Button_Dismantle"], sprites["Relic_Button_Dismantle_Hover"], null, sprites["Relic_Button_Dismantle_On"],
                 out RelicWindowButtonVisual dismantleBtnVis);
             Button sortBtn = CreateSpriteButton(root, "SortButton", uiLayer,
                 Layout.SortButtonPos, Layout.SquareButtonSize,
                 sprites["Relic_Button_Sort"], sprites["Relic_Button_Sort_Hover"], null, null,
                 out RelicWindowButtonVisual sortBtnVis);
 
-            // 10) 분해 창 (13, 11, 203x112)
+            // 7) 분해 판(세트·장착 판 자리를 함께 쓴다)
             RelicDismantlePanel dismantlePanel = BuildDismantlePanel(
                 root, uiLayer, sprites, boldFont, regularFont,
                 new[] { setPanelImg.gameObject, boardPanelImg.gameObject });
 
-            // 10.5) 모서리 장식 4개 (모든 구역·분해 창보다 앞, 필터 창·등급 목록·툴팁보다 뒤, raycast 없음)
-            RectTransform cornersRoot = CreateStretchRect(root, "CornerOrnaments", uiLayer);
-            CreateSimpleImage(cornersRoot, "Corner_TL", sprites["Relic_Corner_TL"], Layout.CornerTLPos.x, Layout.CornerTLPos.y, Layout.CornerSize.x, Layout.CornerSize.y, false);
-            CreateSimpleImage(cornersRoot, "Corner_TR", sprites["Relic_Corner_TR"], Layout.CornerTRPos.x, Layout.CornerTRPos.y, Layout.CornerSize.x, Layout.CornerSize.y, false);
-            CreateSimpleImage(cornersRoot, "Corner_BL", sprites["Relic_Corner_BL"], Layout.CornerBLPos.x, Layout.CornerBLPos.y, Layout.CornerSize.x, Layout.CornerSize.y, false);
-            CreateSimpleImage(cornersRoot, "Corner_BR", sprites["Relic_Corner_BR"], Layout.CornerBRPos.x, Layout.CornerBRPos.y, Layout.CornerSize.x, Layout.CornerSize.y, false);
-
-            // 11) 필터 덮개 (#08080A alpha 0.55) -> 필터 버튼 (244, 126, 덮개 위!) -> 필터 패널 (55, 14)
+            // 8) 투명 덮개(바깥을 누르면 닫힘) -> 필터 버튼 -> 필터 창. 화면은 어둡게 하지 않는다.
             RectTransform filterBackdrop = CreateStretchRect(root, "FilterBackdrop", uiLayer);
             Image filterDim = filterBackdrop.gameObject.AddComponent<Image>();
-            filterDim.color = new Color(8f / 255f, 8f / 255f, 10f / 255f, 0.55f);
+            filterDim.color = Color.clear;
             filterDim.raycastTarget = true;
             Button filterDismiss = filterBackdrop.gameObject.AddComponent<Button>();
             filterDismiss.transition = Selectable.Transition.None;
@@ -842,7 +849,7 @@ namespace Nytherion.Editor
                 Layout.FilterButtonPos, Layout.FilterButtonSize,
                 sprites["Relic_Button_Filter"], sprites["Relic_Button_Filter_Hover"], null, sprites["Relic_Button_Filter_Open"],
                 out RelicWindowButtonVisual filterBtnVis);
-            TextMeshProUGUI filterBtnLabel = CreateLabel((RectTransform)filterBtn.transform, "Label", boldFont, 24f, CreamTextColor,
+            TextMeshProUGUI filterBtnLabel = CreateLabel((RectTransform)filterBtn.transform, "Label", boldFont, 24f, MainTextColor,
                 TextAlignmentOptions.Center,
                 new Vector2((Layout.FilterButtonLabelCenter.x - Layout.FilterButtonPos.x) * Layout.DotToPx,
                     -(Layout.FilterButtonLabelCenter.y - Layout.FilterButtonPos.y) * Layout.DotToPx),
@@ -850,7 +857,8 @@ namespace Nytherion.Editor
 
             RectTransform filterPanel = BuildFilterPanel(root, uiLayer, sprites, boldFont);
 
-            // 12) 세트 툴팁 (가장 위)
+            // 9) 유물 설명창 -> 세트 툴팁 (가장 위)
+            RelicTooltip relicTooltip = BuildDescriptionArea(root, uiLayer, sprites, boldFont, regularFont);
             RelicEffectTooltip setEffectTooltip = BuildSetEffectTooltip(root, uiLayer, sprites, boldFont, regularFont);
 
             // RelicTooltip에 세트/초월 툴팁 연결
@@ -879,10 +887,9 @@ namespace Nytherion.Editor
             gridSo.FindProperty("storageSortButton").objectReferenceValue = sortBtn;
             gridSo.FindProperty("useWindowLayout").boolValue = true;
             gridSo.FindProperty("storagePanelRoot").objectReferenceValue = storageArea;
-            SerializedProperty tabsProp = gridSo.FindProperty("storagePageTabs");
-            tabsProp.arraySize = storageTabs.Length;
-            for (int i = 0; i < storageTabs.Length; i++)
-                tabsProp.GetArrayElementAtIndex(i).objectReferenceValue = storageTabs[i];
+            gridSo.FindProperty("previousPageButton").objectReferenceValue = storagePrev;
+            gridSo.FindProperty("nextPageButton").objectReferenceValue = storageNext;
+            gridSo.FindProperty("pageText").objectReferenceValue = storagePageText;
             gridSo.FindProperty("equippedCountPipsRoot").objectReferenceValue = pipsRoot;
             SerializedProperty pipsProp = gridSo.FindProperty("equippedCountPips");
             pipsProp.arraySize = equippedPips.Length;
@@ -897,9 +904,21 @@ namespace Nytherion.Editor
             gridSo.FindProperty("windowFilterPanel").objectReferenceValue = filterPanel;
             SerializedProperty filterArtProp = gridSo.FindProperty("windowFilterArt");
             filterArtProp.FindPropertyRelative("filterBaseAll").objectReferenceValue = sprites["Relic_FilterBase_All"];
-            filterArtProp.FindPropertyRelative("filterBaseEdge").objectReferenceValue = sprites["Relic_FilterBase_Edge"];
             filterArtProp.FindPropertyRelative("filterRowOn").objectReferenceValue = sprites["Relic_FilterRow_On"];
             filterArtProp.FindPropertyRelative("filterRowHover").objectReferenceValue = sprites["Relic_FilterRow_Hover"];
+            filterArtProp.FindPropertyRelative("filterTabOn").objectReferenceValue = sprites["Relic_FilterTab_On"];
+            filterArtProp.FindPropertyRelative("filterTabOff").objectReferenceValue = sprites["Relic_FilterTab_Off"];
+            filterArtProp.FindPropertyRelative("filterTabHover").objectReferenceValue = sprites["Relic_FilterTab_Hover"];
+            SerializedProperty kwIconsProp = filterArtProp.FindPropertyRelative("keywordIcons");
+            RelicKeyword[] orderedKeywords = RelicWindowTextUtility.OrderedFilterKeywords;
+            kwIconsProp.arraySize = orderedKeywords.Length;
+            for (int i = 0; i < orderedKeywords.Length; i++)
+            {
+                string spriteName = "Relic_FilterKeyword_" + orderedKeywords[i];
+                if (!sprites.TryGetValue(spriteName, out Sprite kwSprite) || kwSprite == null)
+                    throw new InvalidOperationException($"효과 필터 아이콘 누락: {spriteName}");
+                kwIconsProp.GetArrayElementAtIndex(i).objectReferenceValue = kwSprite;
+            }
             gridSo.FindProperty("dismantleButtonVisual").objectReferenceValue = dismantleBtnVis;
             gridSo.FindProperty("sortButtonVisual").objectReferenceValue = sortBtnVis;
             gridSo.FindProperty("influenceUpSprite").objectReferenceValue = sprites["Relic_Influence_Up"];
@@ -926,45 +945,36 @@ namespace Nytherion.Editor
             RectTransform descArea = CreateStretchRect(root, "DescArea", uiLayer);
             RelicTooltip tooltip = descArea.gameObject.AddComponent<RelicTooltip>();
 
-            // 빈 상태
-            RectTransform emptyRoot = CreateStretchRect(descArea, "EmptyState", uiLayer);
-            TextMeshProUGUI empty1 = CreateLabel(emptyRoot, "Line1", regularFont, 24f, EmptyDescColor, TextAlignmentOptions.Center,
-                new Vector2(Layout.DescEmptyLine1Center.x * Layout.DotToPx, -Layout.DescEmptyLine1Center.y * Layout.DotToPx),
-                new Vector2(80f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "유물에 마우스를 올리면");
-            TextMeshProUGUI empty2 = CreateLabel(emptyRoot, "Line2", regularFont, 24f, EmptyDescColor, TextAlignmentOptions.Center,
-                new Vector2(Layout.DescEmptyLine2Center.x * Layout.DotToPx, -Layout.DescEmptyLine2Center.y * Layout.DotToPx),
-                new Vector2(80f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "설명이 나옵니다");
+            // 창 하나로 떠 있는 설명창. 마우스 입력을 가로채지 않는다.
+            RectTransform contentRoot = CreateTopLeftRect(descArea, "Content", uiLayer, 230f, 60f,
+                RelicWindowLayout.TipWidthDots, RelicWindowLayout.TipMinHeightDots);
+            CanvasGroup contentGroup = contentRoot.gameObject.AddComponent<CanvasGroup>();
+            contentGroup.interactable = false;
+            contentGroup.blocksRaycasts = false;
+            Image background = CreateStretchRect(contentRoot, "Background", uiLayer).gameObject.AddComponent<Image>();
+            background.sprite = sprites["Relic_Tooltip_Set"];
+            background.type = Image.Type.Sliced;
+            background.raycastTarget = false;
 
-            // 내용
-            RectTransform contentRoot = CreateStretchRect(descArea, "Content", uiLayer);
-            Image iconFrame = CreateSimpleImage(contentRoot, "IconFrame", sprites["Relic_Icon_Common"],
-                Layout.DescIconPos.x, Layout.DescIconPos.y, Layout.DescIconSize.x, Layout.DescIconSize.y, false);
+            Image iconFrame = CreateSimpleImage(contentRoot, "IconFrame", sprites["Relic_Icon_Common"], 9f, 9f, 22f, 22f, false);
             Image itemIcon = CreateCenteredIcon(iconFrame.rectTransform, "ItemIcon", RelicWindowLayout.DescIconSizePx);
 
-            TextMeshProUGUI nameText = CreateLabel(contentRoot, "NameText", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineLeft,
-                new Vector2(Layout.DescNamePos.x * Layout.DotToPx, -Layout.DescNamePos.y * Layout.DotToPx),
+            TextMeshProUGUI nameText = CreateLabel(contentRoot, "NameText", boldFont, 36f, MainTextColor, TextAlignmentOptions.MidlineLeft,
+                new Vector2(35f * Layout.DotToPx, -14f * Layout.DotToPx),
                 new Vector2(RelicWindowLayout.DescNameMaxWidthPx, 48f), new Vector2(0f, 0.5f));
             TextMeshProUGUI subtitleText = CreateLabel(contentRoot, "SubtitleText", regularFont, 24f, RelicWindowTextUtility.RarityCommonColor, TextAlignmentOptions.MidlineLeft,
-                new Vector2(Layout.DescSubtitlePos.x * Layout.DotToPx, -Layout.DescSubtitlePos.y * Layout.DotToPx),
+                new Vector2(35f * Layout.DotToPx, -21.5f * Layout.DotToPx),
                 new Vector2(RelicWindowLayout.DescNameMaxWidthPx, 36f), new Vector2(0f, 0.5f));
 
             var levelPips = new Image[7];
             for (int i = 0; i < 7; i++)
-            {
-                levelPips[i] = CreateSimpleImage(contentRoot, $"LevelPip_{i + 1}", sprites["Relic_Pip_Off"],
-                    Layout.DescPipOrigin.x + Layout.DescPipStepX * i, Layout.DescPipOrigin.y,
-                    Layout.PipSize.x, Layout.PipSize.y, false);
-            }
+                levelPips[i] = CreateSimpleImage(contentRoot, $"LevelPip_{i + 1}", sprites["Relic_Pip_Off"], 35f + 7f * i, 26f, 5f, 5f, false);
 
-            CreateSolidRect(contentRoot, "Divider", DividerColor,
-                Layout.DescDividerPos.x, Layout.DescDividerPos.y, Layout.DescDividerSize.x, Layout.DescDividerSize.y);
+            CreateSolidRect(contentRoot, "Divider", DividerColor, 9f, 35f, 94f, 1f);
 
-            float defaultDescHeightPx = RelicWindowLayout.DescVisibleLinesWithGrid * RelicWindowLayout.DescLineStepPx;
+            float defaultDescHeightPx = 4f * RelicWindowLayout.DescLineStepPx;
             RectTransform descViewport = CreateTopLeftRect(contentRoot, "DescViewport", uiLayer,
-                Layout.DescViewportPos.x, Layout.DescViewportPos.y, 82f, defaultDescHeightPx / Layout.DotToPx);
-            Image descViewportHit = descViewport.gameObject.AddComponent<Image>();
-            descViewportHit.color = Color.clear;
-            descViewportHit.raycastTarget = true;
+                9f, RelicWindowLayout.TipDescTopDots, 94f, defaultDescHeightPx / Layout.DotToPx);
             descViewport.gameObject.AddComponent<RectMask2D>();
 
             TextMeshProUGUI descText = CreateLabel(descViewport, "DescriptionText", regularFont, 24f, new Color32(0xE6, 0xDC, 0xCB, 0xFF),
@@ -973,19 +983,19 @@ namespace Nytherion.Editor
             descText.lineSpacing = RelicWindowTextUtility.LineSpacing24To36;
 
             // 영향 격자 섹션
-            RectTransform influenceSection = CreateStretchRect(contentRoot, "InfluenceSection", uiLayer);
-            RectTransform grid3 = BuildInfluenceGrid(influenceSection, "Grid3x3", uiLayer, boldFont, Layout.DescGrid3Pos, 3, 11f, 1f);
-            RectTransform grid5 = BuildInfluenceGrid(influenceSection, "Grid5x5", uiLayer, boldFont, Layout.DescGrid5Pos, 5, 7f, 1f);
+            RectTransform influenceSection = CreateTopLeftRect(contentRoot, "InfluenceSection", uiLayer, 0f, RelicWindowLayout.TipGridMinTopDots, RelicWindowLayout.TipWidthDots, RelicWindowLayout.TipGrid5Dots);
+            RectTransform grid3 = BuildInfluenceGrid(influenceSection, "Grid3x3", uiLayer, boldFont, new Vector2(9f, 0f), 3, 8f, 1f);
+            RectTransform grid5 = BuildInfluenceGrid(influenceSection, "Grid5x5", uiLayer, boldFont, new Vector2(9f, 0f), 5, 7f, 1f);
             grid5.gameObject.SetActive(false);
 
             RectTransform legend = CreateTopLeftRect(influenceSection, "Legend", uiLayer,
-                RelicWindowLayout.DescLegend3XDots, RelicWindowLayout.DescLegend3YDots, 44f, 18f);
+                RelicWindowLayout.TipLegend3XDots, RelicWindowLayout.TipLegendYDots, 48f, 18f);
             CreateSolidRect(legend, "UpSwatch", new Color32(0x1F, 0x5A, 0x38, 0xFF), 0f, 0f, 5f, 5f);
             TextMeshProUGUI upLabel = CreateLabel(legend, "UpLabel", regularFont, 24f, new Color32(0x9F, 0xF0, 0xB8, 0xFF), TextAlignmentOptions.MidlineLeft,
-                new Vector2(8f * Layout.DotToPx, -2.5f * Layout.DotToPx), new Vector2(36f * Layout.DotToPx, 32f), new Vector2(0f, 0.5f), "레벨 상승");
-            CreateSolidRect(legend, "DownSwatch", new Color32(0x6A, 0x24, 0x28, 0xFF), 0f, 10f, 5f, 5f);
+                new Vector2(8f * Layout.DotToPx, -2.5f * Layout.DotToPx), new Vector2(40f * Layout.DotToPx, 32f), new Vector2(0f, 0.5f), "레벨 상승");
+            CreateSolidRect(legend, "DownSwatch", new Color32(0x6A, 0x24, 0x28, 0xFF), 0f, 11f, 5f, 5f);
             TextMeshProUGUI downLabel = CreateLabel(legend, "DownLabel", regularFont, 24f, new Color32(0xFF, 0xA8, 0xA0, 0xFF), TextAlignmentOptions.MidlineLeft,
-                new Vector2(8f * Layout.DotToPx, -12.5f * Layout.DotToPx), new Vector2(36f * Layout.DotToPx, 32f), new Vector2(0f, 0.5f), "레벨 하락");
+                new Vector2(8f * Layout.DotToPx, -13.5f * Layout.DotToPx), new Vector2(40f * Layout.DotToPx, 32f), new Vector2(0f, 0.5f), "레벨 하락");
 
             contentRoot.gameObject.SetActive(false);
 
@@ -993,9 +1003,7 @@ namespace Nytherion.Editor
             so.FindProperty("tooltipPanel").objectReferenceValue = descArea.gameObject;
             so.FindProperty("useFixedWindowPanel").boolValue = true;
             so.FindProperty("windowContentRoot").objectReferenceValue = contentRoot.gameObject;
-            so.FindProperty("windowEmptyRoot").objectReferenceValue = emptyRoot.gameObject;
-            so.FindProperty("windowEmptyLine1").objectReferenceValue = empty1;
-            so.FindProperty("windowEmptyLine2").objectReferenceValue = empty2;
+            so.FindProperty("windowBackground").objectReferenceValue = background;
             so.FindProperty("windowIconFrame").objectReferenceValue = iconFrame;
             SerializedProperty framesProp = so.FindProperty("windowIconFrames");
             framesProp.arraySize = 5;
@@ -1019,6 +1027,8 @@ namespace Nytherion.Editor
             so.FindProperty("windowInfluenceGrid5Root").objectReferenceValue = grid5;
             so.FindProperty("windowInfluenceCenter3Sprite").objectReferenceValue = sprites["Relic_InfluenceCell_Center3"];
             so.FindProperty("windowInfluenceCenter5Sprite").objectReferenceValue = sprites["Relic_InfluenceCell_Center5"];
+            so.FindProperty("windowInfluenceEmpty3Sprite").objectReferenceValue = sprites["Relic_InfluenceCell_Empty3"];
+            so.FindProperty("windowInfluenceEmpty5Sprite").objectReferenceValue = sprites["Relic_InfluenceCell_Empty5"];
             so.FindProperty("windowLegendRoot").objectReferenceValue = legend;
             so.FindProperty("windowLegendUpText").objectReferenceValue = upLabel;
             so.FindProperty("windowLegendDownText").objectReferenceValue = downLabel;
@@ -1039,7 +1049,7 @@ namespace Nytherion.Editor
             {
                 int col = i % count;
                 int row = i / count;
-                Image cell = CreateSolidRect(grid, $"Cell_{i}", new Color32(0x26, 0x22, 0x23, 0xFF),
+                Image cell = CreateSolidRect(grid, $"Cell_{i}", Color.white,
                     col * stepDots, row * stepDots, cellDots, cellDots);
                 TextMeshProUGUI lbl = CreateLabel(cell.rectTransform, "Label", boldFont, 24f, Color.white, TextAlignmentOptions.Center,
                     new Vector2(cellDots * 0.5f * Layout.DotToPx, -(cellDots * 0.5f) * Layout.DotToPx),
@@ -1048,6 +1058,7 @@ namespace Nytherion.Editor
                 // 아이콘은 정수 px에 놓는다(칸 안 여백이 홀수면 왼쪽·위를 1px 작게)
                 float padPx = Mathf.Floor((cellDots * Layout.DotToPx - 32f) * 0.5f);
                 Image centerIcon = CreateTopLeftImagePx(cell.rectTransform, "CenterIcon", null, padPx, padPx, 32f, 32f, false);
+                centerIcon.material = iconMaterial;
                 centerIcon.enabled = false;
             }
             return grid;
@@ -1062,49 +1073,37 @@ namespace Nytherion.Editor
             RectTransform panelRt = panelImg.rectTransform;
             RelicDismantlePanel panel = panelRt.gameObject.AddComponent<RelicDismantlePanel>();
 
-            // 탭 최대 4개
-            var tabs = new RelicWindowPageTab[RelicWindowLayout.DismantleMaxVisibleTabs];
-            for (int n = 0; n < tabs.Length; n++)
-            {
-                tabs[n] = CreatePageTab(
-                    panelRt, $"DismantleTab_{n + 1}", uiLayer, boldFont,
-                    sprites["Relic_DismantleTab_On"], sprites["Relic_DismantleTab_Off"], sprites["Relic_DismantleTab_Hover"],
-                    new Vector2(Layout.DismantleTabStartX + Layout.DismantleTabStepX * n - Layout.PanelDismantlePos.x,
-                        Layout.DismantleTabOnY - Layout.PanelDismantlePos.y),
-                    Layout.DismantleTabOnSize,
-                    new Vector2(Layout.DismantleTabStartX + Layout.DismantleTabStepX * n - Layout.PanelDismantlePos.x,
-                        Layout.DismantleTabOffY - Layout.PanelDismantlePos.y),
-                    Layout.DismantleTabOffSize,
-                    Layout.DismantleTabOnTextCenterY - Layout.PanelDismantlePos.y,
-                    Layout.DismantleTabOffTextCenterY - Layout.PanelDismantlePos.y);
-                tabs[n].Bind(n, n == 0);
-                tabs[n].gameObject.SetActive(n == 0);
-            }
+            // 쪽 넘김
+            Button prevBtn = CreatePagerButton(panelRt, "PreviousPageButton", uiLayer, Layout.DismantlePrevPos - Layout.PanelDismantlePos, sprites, "Prev");
+            Button nextBtn = CreatePagerButton(panelRt, "NextPageButton", uiLayer, Layout.DismantleNextPos - Layout.PanelDismantlePos, sprites, "Next");
+            Vector2 pageCenter = Layout.DismantlePageCenter - Layout.PanelDismantlePos;
+            TextMeshProUGUI pageText = CreateLabel(panelRt, "PageText", boldFont, 24f, MainTextColor, TextAlignmentOptions.Center,
+                new Vector2(pageCenter.x * Layout.DotToPx, -pageCenter.y * Layout.DotToPx), new Vector2(23f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "1 / 1");
 
-            // 예상 획득 골드 (오른쪽 끝 x=188, 중심 y=20)
+            // 예상 획득 골드 (오른쪽 끝 기준)
             float goldRightX = (Layout.DismantleGoldRightCenter.x - Layout.PanelDismantlePos.x) * Layout.DotToPx;
             float goldCenterY = -(Layout.DismantleGoldRightCenter.y - Layout.PanelDismantlePos.y) * Layout.DotToPx;
-            TextMeshProUGUI goldAmount = CreateLabel(panelRt, "ExpectedGoldAmount", boldFont, 36f, GoldActiveColor,
+            TextMeshProUGUI goldAmount = CreateLabel(panelRt, "ExpectedGoldAmount", boldFont, 24f, GoldActiveColor,
                 TextAlignmentOptions.MidlineRight, new Vector2(goldRightX, goldCenterY), new Vector2(400f, 48f), new Vector2(1f, 0.5f), "0 G");
             TextMeshProUGUI goldLabel = CreateLabel(panelRt, "ExpectedGoldLabel", regularFont, 24f, GoldLabelColor,
-                TextAlignmentOptions.MidlineRight, new Vector2(goldRightX - 100f, goldCenterY - 0.1f * Layout.DotToPx), new Vector2(360f, 36f), new Vector2(1f, 0.5f), "예상 획득 골드");
+                TextAlignmentOptions.MidlineRight, new Vector2(goldRightX - 100f, goldCenterY), new Vector2(360f, 36f), new Vector2(1f, 0.5f), "예상 획득 골드");
 
-            // 닫기 버튼 (194, 14, 11x11)
+            // 닫기 버튼
             Button closeBtn = CreateSpriteButton(panelRt, "CloseButton", uiLayer,
                 Layout.CloseButtonPos - Layout.PanelDismantlePos, Layout.SquareButtonSize,
                 sprites["Relic_Button_Close"], sprites["Relic_Button_Close_Hover"], null, null, out _);
 
-            // 24개 재사용 슬롯 (8x3)
+            // 40개 재사용 슬롯 (8x5)
             RectTransform slotsRoot = CreateStretchRect(panelRt, "SlotsRoot", uiLayer);
             GameObject slotPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(DismantleSlotPrefabPath);
-            var reusableSlots = new GameObject[24];
-            for (int i = 0; i < 24; i++)
+            var reusableSlots = new GameObject[RelicWindowLayout.DismantleSlotsPerPage];
+            for (int i = 0; i < reusableSlots.Length; i++)
             {
                 GameObject slot = (GameObject)PrefabUtility.InstantiatePrefab(slotPrefab, slotsRoot);
                 slot.name = $"DismantleSlot_{i + 1}";
                 RectTransform slotRt = (RectTransform)slot.transform;
-                float sx = Layout.DismantleSlotOrigin.x + (i % 8) * Layout.DismantleSlotStepX - Layout.PanelDismantlePos.x;
-                float sy = Layout.DismantleSlotOrigin.y + (i / 8) * Layout.DismantleSlotStepY - Layout.PanelDismantlePos.y;
+                float sx = Layout.DismantleSlotOrigin.x + (i % RelicWindowLayout.DismantleColumns) * Layout.DismantleSlotStep - Layout.PanelDismantlePos.x;
+                float sy = Layout.DismantleSlotOrigin.y + (i / RelicWindowLayout.DismantleColumns) * Layout.DismantleSlotStep - Layout.PanelDismantlePos.y;
                 slotRt.anchorMin = slotRt.anchorMax = new Vector2(0f, 1f);
                 slotRt.pivot = new Vector2(0f, 1f);
                 slotRt.anchoredPosition = new Vector2(sx * Layout.DotToPx, -sy * Layout.DotToPx);
@@ -1115,11 +1114,11 @@ namespace Nytherion.Editor
 
             // 빈 상태 안내
             RectTransform emptyHint = CreateStretchRect(panelRt, "EmptyHint", uiLayer);
-            TextMeshProUGUI eh1 = CreateLabel(emptyHint, "Line1", regularFont, 24f, EmptyDismantleColor, TextAlignmentOptions.Center,
+            TextMeshProUGUI eh1 = CreateLabel(emptyHint, "Line1", boldFont, 24f, EmptyDismantleColor, TextAlignmentOptions.Center,
                 new Vector2((Layout.DismantleEmptyLine1Center.x - Layout.PanelDismantlePos.x) * Layout.DotToPx,
                     -(Layout.DismantleEmptyLine1Center.y - Layout.PanelDismantlePos.y) * Layout.DotToPx),
                 new Vector2(180f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "보관함의 유물을 끌어다 놓거나");
-            TextMeshProUGUI eh2 = CreateLabel(emptyHint, "Line2", regularFont, 24f, EmptyDismantleColor, TextAlignmentOptions.Center,
+            TextMeshProUGUI eh2 = CreateLabel(emptyHint, "Line2", boldFont, 24f, EmptyDismantleColor, TextAlignmentOptions.Center,
                 new Vector2((Layout.DismantleEmptyLine2Center.x - Layout.PanelDismantlePos.x) * Layout.DotToPx,
                     -(Layout.DismantleEmptyLine2Center.y - Layout.PanelDismantlePos.y) * Layout.DotToPx),
                 new Vector2(180f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "오른쪽 클릭하면 여기에 담깁니다");
@@ -1128,11 +1127,11 @@ namespace Nytherion.Editor
             Button bulkBtn = CreateLabeledSpriteButton(panelRt, "BulkStageButton", uiLayer, boldFont, "일괄 등록",
                 Layout.BulkButtonPos - Layout.PanelDismantlePos, Layout.BulkButtonSize,
                 sprites["Relic_Button_Bulk"], sprites["Relic_Button_Bulk_Hover"], sprites["Relic_Button_Bulk_Off"],
-                CreamTextColor, DisabledTextColor, out RelicWindowButtonVisual bulkVis);
+                MainTextColor, DisabledTextColor, out RelicWindowButtonVisual bulkVis);
             Button resetBtn = CreateLabeledSpriteButton(panelRt, "ResetButton", uiLayer, boldFont, "초기화",
                 Layout.ResetButtonPos - Layout.PanelDismantlePos, Layout.ResetButtonSize,
                 sprites["Relic_Button_Reset"], sprites["Relic_Button_Reset_Hover"], sprites["Relic_Button_Reset_Off"],
-                CreamTextColor, DisabledTextColor, out RelicWindowButtonVisual resetVis);
+                MainTextColor, DisabledTextColor, out RelicWindowButtonVisual resetVis);
             Button salvageBtn = CreateLabeledSpriteButton(panelRt, "DismantleButton", uiLayer, boldFont, "분해",
                 Layout.SalvageButtonPos - Layout.PanelDismantlePos, Layout.SalvageButtonSize,
                 sprites["Relic_Button_Salvage"], sprites["Relic_Button_Salvage_Hover"], sprites["Relic_Button_Salvage_Off"],
@@ -1153,12 +1152,12 @@ namespace Nytherion.Editor
             SerializedProperty repProp = so.FindProperty("replacedPanels");
             repProp.arraySize = replacedPanels.Length;
             for (int i = 0; i < replacedPanels.Length; i++) repProp.GetArrayElementAtIndex(i).objectReferenceValue = replacedPanels[i];
-            so.FindProperty("slotsPerPage").intValue = 24;
+            so.FindProperty("slotsPerPage").intValue = RelicWindowLayout.DismantleSlotsPerPage;
             so.FindProperty("useWindowStyle").boolValue = true;
             so.FindProperty("closeButton").objectReferenceValue = closeBtn;
-            SerializedProperty tabsProp = so.FindProperty("pageTabs");
-            tabsProp.arraySize = tabs.Length;
-            for (int i = 0; i < tabs.Length; i++) tabsProp.GetArrayElementAtIndex(i).objectReferenceValue = tabs[i];
+            so.FindProperty("previousPageButton").objectReferenceValue = prevBtn;
+            so.FindProperty("nextPageButton").objectReferenceValue = nextBtn;
+            so.FindProperty("pageText").objectReferenceValue = pageText;
             SerializedProperty slotsProp = so.FindProperty("reusableSlots");
             slotsProp.arraySize = reusableSlots.Length;
             for (int i = 0; i < reusableSlots.Length; i++) slotsProp.GetArrayElementAtIndex(i).objectReferenceValue = reusableSlots[i];
@@ -1194,13 +1193,12 @@ namespace Nytherion.Editor
             dd.navigation = new Navigation { mode = Navigation.Mode.None };
             dd.alphaFadeSpeed = 0f;
 
-            // 글자 중심 창 x=42 (드롭다운 x=19 기준 로컬 23도트), y=104.6 (로컬 6.6도트)
-            TextMeshProUGUI caption = CreateLabel(ddRt, "Label", boldFont, 24f, CreamTextColor, TextAlignmentOptions.Center,
-                new Vector2(23f * Layout.DotToPx, -(Layout.DismantleBottomLabelCenterY - Layout.DropdownPos.y) * Layout.DotToPx),
+            TextMeshProUGUI caption = CreateLabel(ddRt, "Label", boldFont, 24f, MainTextColor, TextAlignmentOptions.Center,
+                new Vector2((Layout.DropdownLabelCenterX - Layout.DropdownPos.x) * Layout.DotToPx, -(Layout.DismantleBottomLabelCenterY - Layout.DropdownPos.y) * Layout.DotToPx),
                 new Vector2(44f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "일반 이하");
             dd.captionText = caption;
 
-            // Template: Dropdown_List (18, 29, 58x69) -> Dropdown (19, 98) 기준 위쪽 (-1, -69)
+            // 목록은 단추 위쪽으로 펼친다.
             RectTransform template = CreateTopLeftRect(ddRt, "Template", uiLayer,
                 Layout.DropdownListPos.x - Layout.DropdownPos.x,
                 Layout.DropdownListPos.y - Layout.DropdownPos.y,
@@ -1216,14 +1214,14 @@ namespace Nytherion.Editor
             sr.vertical = false;
             sr.movementType = ScrollRect.MovementType.Clamped;
 
-            // 5줄: 항목 중심 (47, 37.5+13i), 리스트 (18,29) 기준 뷰포트 (2,2) 54x65, 항목 54x13
-            RectTransform viewport = CreateTopLeftRect(template, "Viewport", uiLayer, 2f, 2f, 54f, 65f);
+            // 5줄: 목록 그림(외곽선 포함) 기준 뷰포트 (4,4) 56x65, 항목 56x13
+            RectTransform viewport = CreateTopLeftRect(template, "Viewport", uiLayer, 4f, 4f, 56f, 65f);
             viewport.gameObject.AddComponent<RectMask2D>();
-            RectTransform content = CreateTopLeftRect(viewport, "Content", uiLayer, 0f, 0f, 54f, 65f);
+            RectTransform content = CreateTopLeftRect(viewport, "Content", uiLayer, 0f, 0f, 56f, 65f);
             sr.viewport = viewport;
             sr.content = content;
 
-            RectTransform itemRt = CreateTopLeftRect(content, "Item", uiLayer, 0f, 0f, 54f, 13f);
+            RectTransform itemRt = CreateTopLeftRect(content, "Item", uiLayer, 0f, 0f, 56f, 13f);
             Toggle itemToggle = itemRt.gameObject.AddComponent<Toggle>();
             itemToggle.transition = Selectable.Transition.ColorTint;
             itemToggle.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -1240,11 +1238,11 @@ namespace Nytherion.Editor
             itemToggle.colors = colors;
             itemToggle.targetGraphic = itemBg;
 
-            Image checkmark = CreateSolidRect(itemRt, "Item Checkmark", DropdownHighlightColor, 0f, 0f, 54f, 13f);
+            Image checkmark = CreateSolidRect(itemRt, "Item Checkmark", DropdownHighlightColor, 0f, 0f, 56f, 13f);
             itemToggle.graphic = checkmark;
 
             TextMeshProUGUI itemLabel = CreateLabel(itemRt, "Item Label", boldFont, 24f, Color.white, TextAlignmentOptions.Center,
-                new Vector2(27f * Layout.DotToPx, -6.5f * Layout.DotToPx), new Vector2(52f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "일반 이하");
+                new Vector2(28f * Layout.DotToPx, -6.5f * Layout.DotToPx), new Vector2(54f * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), "일반 이하");
             itemLabel.richText = true;
 
             dd.template = template;
@@ -1270,10 +1268,13 @@ namespace Nytherion.Editor
                 Layout.PanelFilterPos.x, Layout.PanelFilterPos.y, Layout.PanelFilterSize.x, Layout.PanelFilterSize.y, true);
             RectTransform panelRt = panelImg.rectTransform;
 
-            CreateLabel(panelRt, "Title", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineLeft,
-                new Vector2((Layout.FilterTitlePos.x - Layout.PanelFilterPos.x) * Layout.DotToPx,
-                    -(Layout.FilterTitlePos.y - Layout.PanelFilterPos.y) * Layout.DotToPx),
-                new Vector2(180f * Layout.DotToPx, 48f), new Vector2(0f, 0.5f), "세트별로 보기");
+            Color32 tabSelectedColor = new Color32(0xB6, 0xFB, 0xFF, 0xFF);
+            BuildFilterTab(panelRt, "SetTab", uiLayer, sprites["Relic_FilterTab_On"], boldFont,
+                Layout.FilterSetTabPos - Layout.PanelFilterPos, Layout.FilterTabSize,
+                Layout.FilterSetTabLabelCenter - Layout.FilterSetTabPos, tabSelectedColor, "세트");
+            BuildFilterTab(panelRt, "EffectTab", uiLayer, sprites["Relic_FilterTab_Off"], boldFont,
+                Layout.FilterEffectTabPos - Layout.PanelFilterPos, Layout.FilterTabSize,
+                Layout.FilterEffectTabLabelCenter - Layout.FilterEffectTabPos, MainTextColor, "효과");
 
             RectTransform viewport = CreateTopLeftRect(panelRt, "Viewport", uiLayer,
                 Layout.FilterViewportPos.x - Layout.PanelFilterPos.x, Layout.FilterViewportPos.y - Layout.PanelFilterPos.y,
@@ -1281,15 +1282,36 @@ namespace Nytherion.Editor
             viewport.gameObject.AddComponent<RectMask2D>();
             CreateTopLeftRect(viewport, "Content", uiLayer, 0f, 0f, Layout.FilterViewportSize.x, Layout.FilterViewportSize.y);
 
+            Image scrollHint = CreateSimpleImage(panelRt, "ScrollHint", sprites["Relic_ScrollHint"],
+                Layout.FilterScrollHintPos.x - Layout.PanelFilterPos.x, Layout.FilterScrollHintPos.y - Layout.PanelFilterPos.y,
+                Layout.FilterScrollHintSize.x, Layout.FilterScrollHintSize.y, false);
+            scrollHint.gameObject.SetActive(false);
+
             panelRt.gameObject.SetActive(false);
             return panelRt;
+        }
+
+        private static void BuildFilterTab(
+            RectTransform panelRt, string name, int uiLayer, Sprite initialSprite, TMP_FontAsset boldFont,
+            Vector2 localPosDots, Vector2 sizeDots, Vector2 labelCenterLocalDots, Color32 textColor, string labelText)
+        {
+            Image tabImg = CreateSimpleImage(panelRt, name, initialSprite,
+                localPosDots.x, localPosDots.y, sizeDots.x, sizeDots.y, true);
+            Button tabBtn = tabImg.gameObject.AddComponent<Button>();
+            tabBtn.targetGraphic = tabImg;
+            tabBtn.transition = Selectable.Transition.None;
+            tabBtn.navigation = new Navigation { mode = Navigation.Mode.None };
+
+            CreateLabel(tabImg.rectTransform, "Label", boldFont, 24f, textColor, TextAlignmentOptions.Center,
+                new Vector2(labelCenterLocalDots.x * Layout.DotToPx, -labelCenterLocalDots.y * Layout.DotToPx),
+                new Vector2((sizeDots.x - 4f) * Layout.DotToPx, 36f), new Vector2(0.5f, 0.5f), labelText);
         }
 
         private static RelicEffectTooltip BuildSetEffectTooltip(
             RectTransform root, int uiLayer, Dictionary<string, Sprite> sprites,
             TMP_FontAsset boldFont, TMP_FontAsset regularFont)
         {
-            // Tooltip_Set(28x28, border 11)은 테두리 바깥 2도트(장식1+외곽선1)를 포함 -> 전체 폭 124도트(테두리 120도트)
+            // 바탕 그림은 바깥 외곽선 2도트를 포함한다.
             RectTransform ttRt = CreateTopLeftRect(root, "SetEffectTooltip", uiLayer, 0f, 0f,
                 RelicWindowLayout.SetTooltipTotalWidthDots, 64f);
             ttRt.pivot = new Vector2(0f, 1f);
@@ -1306,22 +1328,19 @@ namespace Nytherion.Editor
             bgImg.color = Color.white;
             bgImg.raycastTarget = false;
 
-            // 테두리 기준 (40px,34px) = 스프라이트 기준 (+10px,+10px) = (50px, 44px), 문양 56x56px
-            Image emblem = CreateTopLeftImagePx(ttRt, "Emblem", null, 50f, 44f, RelicWindowLayout.EmblemSizePx, RelicWindowLayout.EmblemSizePx, false);
+            Image emblemBase = CreateSimpleImage(ttRt, "EmblemBase", sprites["Relic_SetBase_None"], 7f, 6f, RelicWindowLayout.SetBaseDots, RelicWindowLayout.SetBaseDots, false);
+            Image emblem = CreateTopLeftImagePx(ttRt, "Emblem", null, 45f, 40f, RelicWindowLayout.EmblemSizePx, RelicWindowLayout.EmblemSizePx, false);
 
-            // 이름 x=23(+2=25), 개수 오른쪽 끝 120-9=111(+2=113), 둘 다 중심 y=12.5(+2=14.5)
-            TextMeshProUGUI title = CreateLabel(ttRt, "Title", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineLeft,
-                new Vector2(25f * Layout.DotToPx, -14.5f * Layout.DotToPx), new Vector2(RelicWindowLayout.SetTooltipTitleMaxWidthPx, 48f), new Vector2(0f, 0.5f));
-            TextMeshProUGUI count = CreateLabel(ttRt, "Count", boldFont, 36f, CreamTextColor, TextAlignmentOptions.MidlineRight,
-                new Vector2(113f * Layout.DotToPx, -14.5f * Layout.DotToPx), new Vector2(24f * Layout.DotToPx, 48f), new Vector2(1f, 0.5f));
+            TextMeshProUGUI title = CreateLabel(ttRt, "Title", boldFont, 36f, MainTextColor, TextAlignmentOptions.MidlineLeft,
+                new Vector2(24f * Layout.DotToPx, -13f * Layout.DotToPx), new Vector2(RelicWindowLayout.SetTooltipTitleMaxWidthPx, 48f), new Vector2(0f, 0.5f));
+            TextMeshProUGUI count = CreateLabel(ttRt, "Count", boldFont, 36f, MainTextColor, TextAlignmentOptions.MidlineRight,
+                new Vector2(121f * Layout.DotToPx, -13f * Layout.DotToPx), new Vector2(24f * Layout.DotToPx, 48f), new Vector2(1f, 0.5f));
 
-            // 구분선 x=8(+2=10), 폭 120-16=104, y=22(+2=24)
-            CreateSolidRect(ttRt, "Divider", DividerColor, 10f, 24f, RelicWindowLayout.SetTooltipBodyWidthDots, 1f);
+            CreateSolidRect(ttRt, "Divider", DividerColor, 8f, 24f, RelicWindowLayout.SetTooltipBodyWidthDots, 1f);
 
-            // 본문 x=8(+2=10), 폭 104도트, 첫 줄 중심 y=28.5(+2=30.5 -> top 27.5도트)
-            TextMeshProUGUI desc = CreateLabel(ttRt, "Description", regularFont, 24f, new Color32(0xCF, 0xC4, 0xB0, 0xFF),
+            TextMeshProUGUI desc = CreateLabel(ttRt, "Description", regularFont, 24f, new Color32(0xC4, 0xD2, 0xDC, 0xFF),
                 TextAlignmentOptions.TopLeft,
-                new Vector2(10f * Layout.DotToPx, -RelicWindowLayout.SetTooltipBodyTopDots * Layout.DotToPx),
+                new Vector2(8f * Layout.DotToPx, -RelicWindowLayout.SetTooltipBodyTopDots * Layout.DotToPx),
                 new Vector2(RelicWindowLayout.SetTooltipBodyWidthPx, 120f), new Vector2(0f, 1f));
             desc.enableWordWrapping = true;
             desc.lineSpacing = RelicWindowTextUtility.LineSpacing24To36;
@@ -1335,7 +1354,7 @@ namespace Nytherion.Editor
             so.FindProperty("useWindowStyle").boolValue = true;
             so.FindProperty("countText").objectReferenceValue = count;
             so.FindProperty("backgroundImage").objectReferenceValue = bgImg;
-            so.FindProperty("outerBorderRect").objectReferenceValue = null;
+            so.FindProperty("titleBaseImage").objectReferenceValue = emblemBase;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             return effectTooltip;
@@ -1422,6 +1441,7 @@ namespace Nytherion.Editor
             img.type = Image.Type.Simple;
             img.preserveAspect = true;
             img.color = Color.white;
+            img.material = iconMaterial; // 32px 원본을 56px로 그려도 도트 굵기가 고르게 보이게 한다.
             img.raycastTarget = false;
             return img;
         }
@@ -1452,58 +1472,20 @@ namespace Nytherion.Editor
             return tmp;
         }
 
-        private static RelicWindowPageTab CreatePageTab(
-            Transform parent, string name, int layer, TMP_FontAsset boldFont,
-            Sprite onSprite, Sprite offSprite, Sprite hoverSprite,
-            Vector2 onPosDots, Vector2 onSizeDots, Vector2 offPosDots, Vector2 offSizeDots,
-            float onTextCenterYDots, float offTextCenterYDots)
+        /// <summary>Galmuri9 30px 판 제목·쪽 표시 글자(중심 좌표 기준).</summary>
+        private static TextMeshProUGUI CreateTitleLabel(Transform parent, string name, Vector2 centerDots, float widthDots, string text)
         {
-            RectTransform rt = CreateTopLeftRect(parent, name, layer, offPosDots.x, offPosDots.y, offSizeDots.x, offSizeDots.y);
-            Image bg = rt.gameObject.AddComponent<Image>();
-            bg.sprite = offSprite;
-            bg.type = Image.Type.Simple;
-            bg.preserveAspect = true;
-            bg.color = Color.white;
-            bg.raycastTarget = true;
+            TextMeshProUGUI label = CreateLabel(parent, name, titleFont, RelicWindowTextUtility.TitleFontSize, MainTextColor, TextAlignmentOptions.Center,
+                new Vector2(centerDots.x * Layout.DotToPx, -centerDots.y * Layout.DotToPx),
+                new Vector2(widthDots * Layout.DotToPx, 44f), new Vector2(0.5f, 0.5f), text);
+            label.fontStyle = FontStyles.Bold;
+            return label;
+        }
 
-            Button btn = rt.gameObject.AddComponent<Button>();
-            btn.targetGraphic = bg;
-            btn.transition = Selectable.Transition.None;
-            btn.navigation = new Navigation { mode = Navigation.Mode.None };
-
-            GameObject textGo = new GameObject("Number", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-            textGo.layer = layer;
-            RectTransform textRt = textGo.GetComponent<RectTransform>();
-            textRt.SetParent(rt, false);
-            textRt.anchorMin = textRt.anchorMax = new Vector2(0.5f, 1f);
-            textRt.pivot = new Vector2(0.5f, 0.5f);
-            textRt.sizeDelta = new Vector2(offSizeDots.x * Layout.DotToPx, 48f);
-
-            TextMeshProUGUI label = textGo.GetComponent<TextMeshProUGUI>();
-            label.font = boldFont;
-            label.fontSize = 36f;
-            label.fontStyle = FontStyles.Normal;
-            label.alignment = TextAlignmentOptions.Center;
-            label.enableAutoSizing = false;
-            label.enableWordWrapping = false;
-            label.raycastTarget = false;
-
-            RelicWindowPageTab tab = rt.gameObject.AddComponent<RelicWindowPageTab>();
-            var so = new SerializedObject(tab);
-            so.FindProperty("button").objectReferenceValue = btn;
-            so.FindProperty("backgroundImage").objectReferenceValue = bg;
-            so.FindProperty("pageNumberText").objectReferenceValue = label;
-            so.FindProperty("onSprite").objectReferenceValue = onSprite;
-            so.FindProperty("offSprite").objectReferenceValue = offSprite;
-            so.FindProperty("hoverSprite").objectReferenceValue = hoverSprite;
-            so.FindProperty("onPosition").vector2Value = new Vector2(onPosDots.x * Layout.DotToPx, -onPosDots.y * Layout.DotToPx);
-            so.FindProperty("onSize").vector2Value = onSizeDots * Layout.DotToPx;
-            so.FindProperty("offPosition").vector2Value = new Vector2(offPosDots.x * Layout.DotToPx, -offPosDots.y * Layout.DotToPx);
-            so.FindProperty("offSize").vector2Value = offSizeDots * Layout.DotToPx;
-            so.FindProperty("onTextOffsetY").floatValue = -(onTextCenterYDots - onPosDots.y) * Layout.DotToPx;
-            so.FindProperty("offTextOffsetY").floatValue = -(offTextCenterYDots - offPosDots.y) * Layout.DotToPx;
-            so.ApplyModifiedPropertiesWithoutUndo();
-            return tab;
+        private static Button CreatePagerButton(Transform parent, string name, int layer, Vector2 posDots, Dictionary<string, Sprite> sprites, string kind)
+        {
+            return CreateSpriteButton(parent, name, layer, posDots, Layout.SquareButtonSize,
+                sprites["Relic_Button_" + kind], sprites["Relic_Button_" + kind + "_Hover"], sprites["Relic_Button_" + kind + "_Off"], null, out _);
         }
 
         private static Button CreateSpriteButton(
@@ -1580,7 +1562,7 @@ namespace Nytherion.Editor
                 sb.AppendLine($"{(c1 ? "미확인" : "FAIL")} [1] 도메인 리로드 이후 CompilationPipeline 메시지 없음 (scriptCompilationFailed={EditorUtility.scriptCompilationFailed})");
             }
 
-            // [2] 그림 100개 해시·임포트 설정 일치
+            // [2] 그림 해시·임포트 설정 일치
             allPass &= VerifySpritesCriterion(sb);
 
             // [3] 저장본 기준 명세 숫자 표 대조 (Layout 상수 미사용)
@@ -1592,7 +1574,7 @@ namespace Nytherion.Editor
             // [5] 14개 세트 문양·받침, n/최대 값, 단계 색
             allPass &= VerifySetDataCriterion(sb);
 
-            // [6][7][8][9] + [25칸 보드 아이콘/영향 위치] + [A1/A3/A4] + [C. 7종 RenderTexture 캡처]
+            // [6][7][8][9] + [25칸 보드 아이콘/영향 위치] + [A1/A3/A4] + [C. 8종 RenderTexture 캡처]
             allPass &= VerifyLiveClonedWindowAndCapture(sprites, sb);
 
             // [10] 유물창/유물툴팁 밖 컴포넌트 값 변경 0, 임시 오브젝트 0
@@ -1615,8 +1597,7 @@ namespace Nytherion.Editor
             {
                 string fileName = Path.GetFileName(src);
                 string dst = WindowArtRoot + fileName;
-                Vector4 expectedBorder = string.Equals(fileName, "Relic_Tooltip_Set.png", StringComparison.OrdinalIgnoreCase)
-                    ? new Vector4(11f, 11f, 11f, 11f) : Vector4.zero;
+                Vector4 expectedBorder = ExpectedBorder(fileName);
 
                 var importer = AssetImporter.GetAtPath(dst) as TextureImporter;
                 Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(dst);
@@ -1640,18 +1621,16 @@ namespace Nytherion.Editor
             }
 
             string[] windowPngs = Directory.GetFiles(WindowArtRoot, "*.png");
-            bool pass = failures.Count == 0 && ok == 102 && windowPngs.Length == 102;
-            sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [2] 그림 102개 해시·임포트 설정 일치 ({ok}/102, 폴더={windowPngs.Length}{(failures.Count > 0 ? ", 실패=" + string.Join(",", failures) : "")})");
+            bool pass = failures.Count == 0 && ok == SourceSpriteCount && windowPngs.Length >= SourceSpriteCount;
+            sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [2] 그림 해시·임포트 설정 일치 ({ok}/{SourceSpriteCount}, 폴더={windowPngs.Length}{(failures.Count > 0 ? ", 실패=" + string.Join(",", failures) : "")})");
             return pass;
         }
 
         private static bool VerifySavedSceneCriterion(
             Dictionary<string, Sprite> sprites, TMP_FontAsset boldFont, TMP_FontAsset regularFont, StringBuilder sb)
         {
-            // 명세 5배 독립 상수 표 (Layout 상수 재사용 금지, 창 원점 화면 도트 (37, 16), 1도트 = 5px)
-            const float px = 5f;
-            const float ox = 37f;
-            const float oy = 16f;
+            // 확정 시안 좌표를 그대로 적은 독립 숫자 표 (Layout 상수 재사용 금지, 화면 도트 기준, 1도트 = 5px)
+            var titleColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);
             var failures = new List<string>();
             Scene scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
@@ -1670,94 +1649,85 @@ namespace Nytherion.Editor
                 if (winRoot == null) failures.Add("RelicWindowRoot 누락");
                 else
                 {
-                    CheckSpecRect(winRoot.Find("Panel_Window"), ox + 0f, oy + 0f, 310f, 184f, sprites["Relic_Panel_Window"], failures);
-                    CheckSpecRect(winRoot.Find("SetPanel"), ox + 11f, oy + 11f, 78f, 106f, sprites["Relic_Panel_Set"], failures);
-                    CheckSpecRect(winRoot.Find("BoardPanel"), ox + 94f, oy + 11f, 106f, 106f, sprites["Relic_Panel_Board"], failures);
-                    CheckSpecRect(winRoot.Find("FilterButton"), ox + 225f, oy + 122f, 46f, 11f, sprites["Relic_Button_Filter"], failures);
-                    CheckSpecRect(winRoot.Find("DismantleButton"), ox + 274f, oy + 122f, 11f, 11f, sprites["Relic_Button_Dismantle"], failures);
-                    CheckSpecRect(winRoot.Find("SortButton"), ox + 288f, oy + 122f, 11f, 11f, sprites["Relic_Button_Sort"], failures);
-                    CheckSpecRect(winRoot.Find("FilterPanel"), ox + 10f, oy + 9f, 290f, 113f, sprites["Relic_Panel_Filter"], failures);
-                    CheckSpecRect(winRoot.Find("DismantlePanel"), ox + 11f, oy + 11f, 189f, 106f, sprites["Relic_Panel_Dismantle"], failures);
+                    Transform setP = winRoot.Find("SetPanel");
+                    Transform boardP = winRoot.Find("BoardPanel");
+                    Transform storage = winRoot.Find("StorageArea");
+                    Transform disPanel = winRoot.Find("DismantlePanel");
+                    CheckSpecRect(setP, 22f, 22f, 70f, 184f, sprites["Relic_Panel_Set"], failures);
+                    CheckSpecRect(boardP, 92f, 7f, 136f, 199f, sprites["Relic_Panel_Board"], failures);
+                    CheckSpecRect(storage, 228f, 22f, 135f, 184f, sprites["Relic_Panel_Storage"], failures);
+                    CheckSpecRect(disPanel, 22f, 7f, 206f, 199f, sprites["Relic_Panel_Dismantle"], failures);
+                    Transform filterP = winRoot.Find("FilterPanel");
+                    CheckSpecRect(filterP, 236f, 43f, 119f, 153f, sprites["Relic_Panel_Filter"], failures);
+                    CheckSpecRect(filterP?.Find("SetTab"), 241f - 236f, 51f - 43f, 55f, 13f, sprites["Relic_FilterTab_On"], failures);
+                    CheckSpecRect(filterP?.Find("EffectTab"), 295f - 236f, 51f - 43f, 55f, 13f, sprites["Relic_FilterTab_Off"], failures);
+                    CheckSpecText(filterP?.Find("SetTab/Label"), boldFont, 24f, new Color32(0xB6, 0xFB, 0xFF, 0xFF), failures);
+                    CheckSpecText(filterP?.Find("EffectTab/Label"), boldFont, 24f, titleColor, failures);
+                    CheckSpecRect(filterP?.Find("Viewport"), 241f - 236f, 70f - 43f, 109f, 118f, null, failures);
+                    CheckSpecRect(filterP?.Find("ScrollHint"), 293f - 236f, 190f - 43f, 5f, 3f, sprites["Relic_ScrollHint"], failures);
+                    CheckSpecRect(winRoot.Find("FilterButton"), 238f, 32f, 48f, 13f, sprites["Relic_Button_Filter"], failures);
+                    CheckSpecRect(winRoot.Find("DismantleButton"), 326f, 32f, 13f, 13f, sprites["Relic_Button_Dismantle"], failures);
+                    CheckSpecRect(winRoot.Find("SortButton"), 340f, 32f, 13f, 13f, sprites["Relic_Button_Sort"], failures);
+                    CheckSpecRect(boardP?.Find("RelicGridUI/GridContainer"), 103f - 92f, 48f - 7f, 114f, 114f, null, failures);
+                    CheckSpecRect(storage?.Find("BlockStoragePanel"), 239f - 228f, 47f - 22f, 113f, 132f, null, failures);
+                    CheckSpecRect(storage?.Find("PreviousPageButton"), 269f - 228f, 182f - 22f, 13f, 13f, sprites["Relic_Button_Prev"], failures);
+                    CheckSpecRect(storage?.Find("NextPageButton"), 309f - 228f, 182f - 22f, 13f, 13f, sprites["Relic_Button_Next"], failures);
+                    CheckSpecText(storage?.Find("PageText"), titleFont, 30f, titleColor, failures, FontStyles.Bold);
 
-                    Transform corners = winRoot.Find("CornerOrnaments");
-                    CheckSpecRect(corners?.Find("Corner_TL"), ox + 3f, oy + 3f, 17f, 17f, sprites["Relic_Corner_TL"], failures);
-                    CheckSpecRect(corners?.Find("Corner_TR"), ox + 290f, oy + 3f, 17f, 17f, sprites["Relic_Corner_TR"], failures);
-                    CheckSpecRect(corners?.Find("Corner_BL"), ox + 3f, oy + 164f, 17f, 17f, sprites["Relic_Corner_BL"], failures);
-                    CheckSpecRect(corners?.Find("Corner_BR"), ox + 290f, oy + 164f, 17f, 17f, sprites["Relic_Corner_BR"], failures);
-                    if (corners != null)
-                    {
-                        foreach (Image cImg in corners.GetComponentsInChildren<Image>(true))
-                            if (cImg.raycastTarget) failures.Add($"{cImg.name} raycastTarget=true");
-                        Transform setP = winRoot.Find("SetPanel");
-                        Transform boardP = winRoot.Find("BoardPanel");
-                        Transform dis = winRoot.Find("DismantlePanel");
-                        Transform fbd = winRoot.Find("FilterBackdrop");
-                        Transform fp = winRoot.Find("FilterPanel");
-                        Transform stt = winRoot.Find("SetEffectTooltip");
-                        if (setP != null && corners.GetSiblingIndex() <= setP.GetSiblingIndex()) failures.Add("CornerOrnaments가 SetPanel 뒤");
-                        if (boardP != null && corners.GetSiblingIndex() <= boardP.GetSiblingIndex()) failures.Add("CornerOrnaments가 BoardPanel 뒤");
-                        if (dis != null && corners.GetSiblingIndex() <= dis.GetSiblingIndex()) failures.Add("CornerOrnaments가 DismantlePanel 뒤");
-                        if (fbd != null && corners.GetSiblingIndex() >= fbd.GetSiblingIndex()) failures.Add("CornerOrnaments가 FilterBackdrop 앞");
-                        if (fp != null && corners.GetSiblingIndex() >= fp.GetSiblingIndex()) failures.Add("CornerOrnaments가 FilterPanel 앞");
-                        if (stt != null && corners.GetSiblingIndex() >= stt.GetSiblingIndex()) failures.Add("CornerOrnaments가 SetEffectTooltip 앞");
-                    }
+                    // 옛 배치의 바깥 판·모서리 장식·번호 탭이 남아 있지 않은지 확인
+                    foreach (string oldName in new[] { "Panel_Window", "CornerOrnaments", "StorageTabs", "FilterPanel/Title", "DescArea/EmptyState" })
+                        if (winRoot.Find(oldName) != null) failures.Add($"{oldName} 잔존");
 
-                    Transform sTabs = winRoot.Find("StorageTabs");
-                    for (int n = 0; n < 5; n++)
+                    // 겹침 순서: 판 < 분해 판 < 필터 덮개 < 필터 버튼 < 필터 창 < 설명창 < 세트 툴팁
+                    string[] order = { "SetPanel", "BoardPanel", "StorageArea", "DismantlePanel", "FilterBackdrop", "FilterButton", "FilterPanel", "DescArea", "SetEffectTooltip" };
+                    int lastSibling = -1;
+                    foreach (string orderName in order)
                     {
-                        Transform t = sTabs?.Find($"StorageTab_{n + 1}");
-                        if (t == null) { failures.Add($"StorageTab_{n + 1} 누락"); continue; }
-                        bool isFirst = n == 0;
-                        CheckSpecRect(t, ox + 17f + 19f * n, oy + (isFirst ? 123f : 126f), 18f, isFirst ? 17f : 14f,
-                            isFirst ? sprites["Relic_Tab_On"] : sprites["Relic_Tab_Off"], failures);
-                        CheckSpecText(t.Find("Number"), boldFont, 36f, isFirst ? new Color32(0xFF, 0xE2, 0xA0, 0xFF) : new Color32(0xA0, 0x8C, 0x6C, 0xFF), failures);
+                        Transform t = winRoot.Find(orderName);
+                        if (t == null) { failures.Add($"{orderName} 누락"); continue; }
+                        if (t.GetSiblingIndex() <= lastSibling) failures.Add($"{orderName} 겹침 순서 오류");
+                        lastSibling = t.GetSiblingIndex();
                     }
 
                     Transform pips = winRoot.Find("EquippedCountPips");
                     for (int i = 0; i < 15; i++)
-                        CheckSpecRect(pips?.Find($"Pip_{i + 1}"), ox + 96f + 7f * i, oy + 125f, 5f, 5f, sprites["Relic_Pip_Off"], failures);
+                        CheckSpecRect(pips?.Find($"Pip_{i + 1}"), 108f + 7f * i, 174f, 5f, 5f, sprites["Relic_Pip_Off"], failures);
 
-                    CheckSpecText(winRoot.Find("SetPanel/Title"), boldFont, 36f, new Color32(0xF0, 0xE4, 0xD0, 0xFF), failures);
+                    CheckSpecText(setP?.Find("Title"), titleFont, 30f, titleColor, failures, FontStyles.Bold);
 
                     Transform descContent = winRoot.Find("DescArea/Content");
-                    CheckSpecRect(descContent?.Find("IconFrame"), ox + 211f, oy + 16f, 22f, 22f, sprites["Relic_Icon_Common"], failures);
-                    CheckSpecText(descContent?.Find("NameText"), boldFont, 36f, new Color32(0xF0, 0xE4, 0xD0, 0xFF), failures);
+                    CanvasGroup descGroup = descContent != null ? descContent.GetComponent<CanvasGroup>() : null;
+                    if (descGroup == null || descGroup.blocksRaycasts) failures.Add("설명창이 마우스 입력을 가로챔");
+                    CheckSpecRect(descContent?.Find("IconFrame"), 9f, 9f, 22f, 22f, sprites["Relic_Icon_Common"], failures);
+                    CheckSpecText(descContent?.Find("NameText"), boldFont, 36f, titleColor, failures);
                     CheckSpecText(descContent?.Find("SubtitleText"), regularFont, 24f, null, failures);
                     for (int i = 0; i < 7; i++)
-                        CheckSpecRect(descContent?.Find($"LevelPip_{i + 1}"), ox + 236f + 7f * i, oy + 33f, 5f, 5f, sprites["Relic_Pip_Off"], failures);
-                    CheckSpecRect(descContent?.Find("Divider"), ox + 211f, oy + 42f, 82f, 1f, null, failures);
-                    CheckSpecRect(descContent?.Find("InfluenceSection/Grid3x3"), ox + 211f, oy + 77f, 35f, 35f, null, failures);
-                    CheckSpecRect(descContent?.Find("InfluenceSection/Grid5x5"), ox + 211f, oy + 74f, 39f, 39f, null, failures);
-                    CheckSpecText(winRoot.Find("DescArea/EmptyState/Line1"), regularFont, 24f, new Color32(0x7D, 0x74, 0x68, 0xFF), failures);
-                    CheckSpecText(winRoot.Find("DescArea/EmptyState/Line2"), regularFont, 24f, new Color32(0x7D, 0x74, 0x68, 0xFF), failures);
+                        CheckSpecRect(descContent?.Find($"LevelPip_{i + 1}"), 35f + 7f * i, 26f, 5f, 5f, sprites["Relic_Pip_Off"], failures);
+                    CheckSpecRect(descContent?.Find("Divider"), 9f, 35f, 94f, 1f, null, failures);
+                    CheckSpecRect(descContent?.Find("InfluenceSection/Grid3x3"), 9f, 0f, 26f, 26f, null, failures);
+                    CheckSpecRect(descContent?.Find("InfluenceSection/Grid5x5"), 9f, 0f, 39f, 39f, null, failures);
 
-                    Transform disPanel = winRoot.Find("DismantlePanel");
-                    for (int i = 0; i < 24; i++)
-                        CheckSpecRect(disPanel?.Find($"SlotsRoot/DismantleSlot_{i + 1}"), 19f + 22f * (i % 8) - 11f, 32f + 20f * (i / 8) - 11f, 18f, 18f, sprites["Relic_Slot_Empty"], failures);
-                    for (int n = 0; n < 4; n++)
-                    {
-                        bool isFirst = n == 0;
-                        CheckSpecRect(disPanel?.Find($"DismantleTab_{n + 1}"), 19f + 19f * n - 11f, (isFirst ? 13f : 16f) - 11f, 18f, isFirst ? 16f : 13f,
-                            isFirst ? sprites["Relic_DismantleTab_On"] : sprites["Relic_DismantleTab_Off"], failures);
-                    }
-                    if (disPanel?.Find("DismantleTab_5") != null) failures.Add("DismantleTab_5 잔존(최대 4탭)");
-                    CheckSpecRect(disPanel?.Find("CloseButton"), 180f - 11f, 14f - 11f, 11f, 11f, sprites["Relic_Button_Close"], failures);
-                    CheckSpecRect(disPanel?.Find("BulkStageButton"), 78f - 11f, 98f - 11f, 39f, 13f, sprites["Relic_Button_Bulk"], failures);
-                    CheckSpecRect(disPanel?.Find("ResetButton"), 123f - 11f, 98f - 11f, 33f, 13f, sprites["Relic_Button_Reset"], failures);
-                    CheckSpecRect(disPanel?.Find("DismantleButton"), 159f - 11f, 98f - 11f, 32f, 13f, sprites["Relic_Button_Salvage"], failures);
-                    CheckSpecRect(disPanel?.Find("MaxRarityDropdown"), 19f - 11f, 98f - 11f, 56f, 13f, sprites["Relic_Dropdown"], failures);
-                    CheckSpecRect(disPanel?.Find("MaxRarityDropdown/Template"), 18f - 19f, 29f - 98f, 58f, 69f, sprites["Relic_Dropdown_List"], failures);
-                    CheckSpecText(disPanel?.Find("ExpectedGoldAmount"), boldFont, 36f, new Color32(0xFF, 0xD2, 0x7A, 0xFF), failures);
-                    CheckSpecText(disPanel?.Find("ExpectedGoldLabel"), regularFont, 24f, new Color32(0xA8, 0x9C, 0x8A, 0xFF), failures);
-
-                    CheckSpecText(winRoot.Find("FilterPanel/Title"), boldFont, 36f, new Color32(0xF0, 0xE4, 0xD0, 0xFF), failures);
-                    CheckSpecText(winRoot.Find("FilterButton/Label"), boldFont, 24f, new Color32(0xF0, 0xE4, 0xD0, 0xFF), failures);
+                    for (int i = 0; i < 40; i++)
+                        CheckSpecRect(disPanel?.Find($"SlotsRoot/DismantleSlot_{i + 1}"), 33f + 23f * (i % 8) - 22f, 50f + 23f * (i / 8) - 7f, 22f, 22f, sprites["Relic_Slot_Empty"], failures);
+                    if (disPanel?.Find("DismantleTab_1") != null) failures.Add("DismantleTab 잔존");
+                    CheckSpecRect(disPanel?.Find("PreviousPageButton"), 32f - 22f, 31f - 7f, 13f, 13f, sprites["Relic_Button_Prev"], failures);
+                    CheckSpecRect(disPanel?.Find("NextPageButton"), 68f - 22f, 31f - 7f, 13f, 13f, sprites["Relic_Button_Next"], failures);
+                    CheckSpecText(disPanel?.Find("PageText"), boldFont, 24f, titleColor, failures);
+                    CheckSpecRect(disPanel?.Find("CloseButton"), 205f - 22f, 31f - 7f, 13f, 13f, sprites["Relic_Button_Close"], failures);
+                    CheckSpecRect(disPanel?.Find("BulkStageButton"), 96f - 22f, 176f - 7f, 44f, 13f, sprites["Relic_Button_Bulk"], failures);
+                    CheckSpecRect(disPanel?.Find("ResetButton"), 142f - 22f, 176f - 7f, 37f, 13f, sprites["Relic_Button_Reset"], failures);
+                    CheckSpecRect(disPanel?.Find("DismantleButton"), 181f - 22f, 176f - 7f, 37f, 13f, sprites["Relic_Button_Salvage"], failures);
+                    CheckSpecRect(disPanel?.Find("MaxRarityDropdown"), 32f - 22f, 176f - 7f, 62f, 13f, sprites["Relic_Dropdown"], failures);
+                    CheckSpecRect(disPanel?.Find("MaxRarityDropdown/Template"), 31f - 32f, 104f - 176f, 64f, 71f, sprites["Relic_Dropdown_List"], failures);
+                    CheckSpecText(disPanel?.Find("ExpectedGoldAmount"), boldFont, 24f, new Color32(0xFF, 0xD2, 0x7A, 0xFF), failures);
+                    CheckSpecText(disPanel?.Find("ExpectedGoldLabel"), regularFont, 24f, new Color32(0x8F, 0xA2, 0xB4, 0xFF), failures);
+                    CheckSpecText(winRoot.Find("FilterButton/Label"), boldFont, 24f, titleColor, failures);
 
                     Transform setTt = winRoot.Find("SetEffectTooltip");
                     if (setTt == null) failures.Add("SetEffectTooltip 누락");
                     else
                     {
-                        if (Mathf.Abs(((RectTransform)setTt).sizeDelta.x - 124f * px) > 1f) failures.Add("SetEffectTooltip 폭 불일치");
+                        if (Mathf.Abs(((RectTransform)setTt).sizeDelta.x - 650f) > 1f) failures.Add("SetEffectTooltip 폭 불일치");
                         CheckSpecText(setTt.Find("Title"), boldFont, 36f, null, failures);
                         CheckSpecText(setTt.Find("Count"), boldFont, 36f, null, failures);
                         CheckSpecText(setTt.Find("Description"), regularFont, 24f, null, failures);
@@ -1811,14 +1781,14 @@ namespace Nytherion.Editor
             }
         }
 
-        private static void CheckSpecText(Transform t, TMP_FontAsset expectedFont, float expectedSize, Color32? expectedColor, List<string> failures)
+        private static void CheckSpecText(Transform t, TMP_FontAsset expectedFont, float expectedSize, Color32? expectedColor, List<string> failures, FontStyles expectedStyle = FontStyles.Normal)
         {
             if (t == null) { failures.Add("텍스트 누락"); return; }
             TMP_Text tmp = t.GetComponent<TMP_Text>();
             if (tmp == null) { failures.Add($"{t.name} TMP_Text 누락"); return; }
             if (tmp.font != expectedFont) failures.Add($"{t.name} font 불일치");
             if (Mathf.Abs(tmp.fontSize - expectedSize) > 0.1f) failures.Add($"{t.name} fontSize={tmp.fontSize}!={expectedSize}");
-            if (tmp.fontStyle != FontStyles.Normal) failures.Add($"{t.name} fontStyle={tmp.fontStyle}");
+            if (tmp.fontStyle != expectedStyle) failures.Add($"{t.name} fontStyle={tmp.fontStyle}");
             if (expectedColor.HasValue)
             {
                 Color32 actual = tmp.color;
@@ -1856,6 +1826,8 @@ namespace Nytherion.Editor
                     TextMeshProUGUI nameTmp = cloneRoot.transform.Find("DescArea/Content/NameText")?.GetComponent<TextMeshProUGUI>();
                     TextMeshProUGUI subTmp = cloneRoot.transform.Find("DescArea/Content/SubtitleText")?.GetComponent<TextMeshProUGUI>();
 
+                    RectTransform tipPanel = cloneRoot.transform.Find("DescArea/Content") as RectTransform;
+                    float maxTipHeight = 0f;
                     int overlapCount = 0;
                     var krOverflows = new List<string>();
                     int enScrollCount = 0;
@@ -1887,19 +1859,21 @@ namespace Nytherion.Editor
                             string gridKind = activeGrid == grid3 ? "3x3" : activeGrid == grid5 ? "5x5" : "none";
                             int actualLines = descText.textInfo.lineCount;
                             int fitLines = Mathf.FloorToInt(descViewport.rect.height / 36f);
-                            krOverflows.Add($"{relic.koreanName}({gridKind}, 실제={actualLines}줄, 가용={fitLines}줄, prefH={descText.GetPreferredValues(descText.text, 410f, Mathf.Infinity).y:F0}px/vpH={descViewport.rect.height:F0}px)");
+                            krOverflows.Add($"{relic.koreanName}({gridKind}, 실제={actualLines}줄, 가용={fitLines}줄, prefH={descText.GetPreferredValues(descText.text, 470f, Mathf.Infinity).y:F0}px/vpH={descViewport.rect.height:F0}px)");
                         }
 
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, relic.koreanName, 60f * 5f, true))
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, relic.koreanName, 68f * 5f, true))
                             nameTruncated.Add($"KR:{relic.koreanName}");
                         string subKr = relic.synergySetBonusData != null
                             ? $"{RelicWindowTextUtility.GetRarityDisplayName(relic.rarity)} · {relic.synergySetBonusData.setName_KR}"
                             : RelicWindowTextUtility.GetRarityDisplayName(relic.rarity);
-                        if (RelicWindowTextUtility.FitStepText(subTmp, subKr, 60f * 5f, false))
+                        if (RelicWindowTextUtility.FitStepText(subTmp, subKr, 68f * 5f, false))
                             subTruncated.Add($"KR:{subKr}");
 
+                        maxTipHeight = Mathf.Max(maxTipHeight, tipPanel.sizeDelta.y);
                         LocalizationText.SetTemporaryLanguage(SupportedLanguage.English);
                         tooltip.Show(block);
+                        maxTipHeight = Mathf.Max(maxTipHeight, tipPanel.sizeDelta.y);
                         Canvas.ForceUpdateCanvases();
                         descText.ForceMeshUpdate(true, true);
                         activeGrid = grid3.gameObject.activeInHierarchy ? grid3 : (grid5.gameObject.activeInHierarchy ? grid5 : null);
@@ -1910,12 +1884,12 @@ namespace Nytherion.Editor
                             if (cornersA[0].y < cornersB[1].y - 1f) overlapCount++;
                         }
                         if (tooltip.MaxDescriptionScrollOffset > 0.5f) enScrollCount++;
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, relic.EnglishName, 60f * 5f, true))
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, relic.EnglishName, 68f * 5f, true))
                             nameTruncated.Add($"EN:{relic.EnglishName}");
                         string subEn = relic.synergySetBonusData != null
                             ? $"{RelicWindowTextUtility.GetRarityDisplayName(relic.rarity)} · {relic.synergySetBonusData.DisplayName}"
                             : RelicWindowTextUtility.GetRarityDisplayName(relic.rarity);
-                        if (RelicWindowTextUtility.FitStepText(subTmp, subEn, 60f * 5f, false))
+                        if (RelicWindowTextUtility.FitStepText(subTmp, subEn, 68f * 5f, false))
                             subTruncated.Add($"EN:{subEn}");
 
                         Object.DestroyImmediate(inst);
@@ -1931,28 +1905,28 @@ namespace Nytherion.Editor
                     {
                         RelicSetBonusData s = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(AssetDatabase.GUIDToAssetPath(g));
                         if (s == null || s.statusIcon == null) continue;
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_KR, 51f * 5f, true)) setTruncated.Add($"세트패널KR:{s.setName_KR}");
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_EN, 51f * 5f, true)) setTruncated.Add($"세트패널EN:{s.setName_EN}");
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_KR, 47f * 5f, true)) setTruncated.Add($"필터KR:{s.setName_KR}");
-                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_EN, 47f * 5f, true)) setTruncated.Add($"필터EN:{s.setName_EN}");
-                        if (RelicWindowTextUtility.FitStepText(subTmp, s.setName_KR, 29f * 5f, false)) setTruncated.Add($"필터버튼KR:{s.setName_KR}");
-                        if (RelicWindowTextUtility.FitStepText(subTmp, s.setName_EN, 29f * 5f, false)) setTruncated.Add($"필터버튼EN:{s.setName_EN}");
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_KR, 36f * 5f, false)) setTruncated.Add($"세트패널KR:{s.setName_KR}");
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_EN, 36f * 5f, false)) setTruncated.Add($"세트패널EN:{s.setName_EN}");
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_KR, 36f * 5f, false)) setTruncated.Add($"필터KR:{s.setName_KR}");
+                        if (RelicWindowTextUtility.FitStepText(nameTmp, s.setName_EN, 36f * 5f, false)) setTruncated.Add($"필터EN:{s.setName_EN}");
+                        if (RelicWindowTextUtility.FitStepText(subTmp, s.setName_KR, 32f * 5f, false)) setTruncated.Add($"필터버튼KR:{s.setName_KR}");
+                        if (RelicWindowTextUtility.FitStepText(subTmp, s.setName_EN, 32f * 5f, false)) setTruncated.Add($"필터버튼EN:{s.setName_EN}");
                     }
                     // 분해 하단 버튼/드롭다운 한/영 폭 검사 (Bold24)
                     nameTmp.fontSize = 24f;
                     foreach (var (lbl, maxPx) in new (string, float)[]
                     {
                         ("일반 이하", 44f * 5f), ("전설 이하", 44f * 5f), ("Up to Common", 44f * 5f), ("Up to Legendary", 44f * 5f),
-                        ("일괄 등록", 39f * 5f), ("Bulk Add", 39f * 5f),
-                        ("초기화", 33f * 5f), ("Reset", 33f * 5f),
-                        ("분해", 32f * 5f), ("Dismantle", 32f * 5f),
+                        ("일괄 등록", 42f * 5f), ("Bulk Add", 42f * 5f),
+                        ("초기화", 35f * 5f), ("Reset", 35f * 5f),
+                        ("분해", 35f * 5f), ("Dismantle", 35f * 5f),
                     })
                     {
                         float w = nameTmp.GetPreferredValues(lbl).x;
                         if (w > maxPx - 4f) btnIssues.Add($"{lbl}({w:F0}/{maxPx:F0}px)");
                     }
-                    // 분해 탭 4개(오른쪽 끝 = 19 + 3*19 + 18 = 94도트 = 470px) vs 골드 라벨 왼쪽 끝(x=174도트=870px - 금액폭 - 25px - 라벨폭)
-                    float tabs4RightPx = 94f * 5f; // 470px (창 기준)
+                    // 쪽 넘김 오른쪽 끝(81도트) vs 골드 라벨 왼쪽 끝(200도트 - 금액폭 - 4도트 - 라벨폭)
+                    float pagerRightPx = 81f * 5f;
                     foreach (var (langLabel, goldStr, prefixStr) in new (string, string, string)[]
                     {
                         ("KR", "10,280 G", "예상 획득 골드"),
@@ -1960,24 +1934,24 @@ namespace Nytherion.Editor
                         ("EN_large", "999,999 G", "Expected Gold"),
                     })
                     {
-                        nameTmp.fontSize = 36f;
+                        nameTmp.fontSize = 24f;
                         float amtW = nameTmp.GetPreferredValues(goldStr).x;
                         subTmp.fontSize = 24f;
                         float lblW = subTmp.GetPreferredValues(prefixStr).x;
-                        float lblLeftPx = 174f * 5f - amtW - 25f - lblW;
-                        float gapPx = lblLeftPx - tabs4RightPx;
+                        float lblLeftPx = 200f * 5f - amtW - 20f - lblW;
+                        float gapPx = lblLeftPx - pagerRightPx;
                         goldIssues.Add(gapPx < 5f ? $"{langLabel}:겹침({gapPx:F0}px,앞글자숨김대상)" : $"{langLabel}:여유+{gapPx:F0}px");
                     }
 
-                    bool pass = overlapCount == 0;
-                    sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [4] 실제 RelicTooltip 한/영 전수 측정: 뷰포트-격자 겹침={overlapCount}, KR자동스크롤={krOverflows.Count}, EN자동스크롤={enScrollCount}");
+                    bool pass = overlapCount == 0 && krOverflows.Count == 0 && maxTipHeight <= 208f * 5f;
+                    sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [4] 실제 RelicTooltip 한/영 전수 측정: 뷰포트-격자 겹침={overlapCount}, KR자동스크롤={krOverflows.Count}, EN자동스크롤={enScrollCount}, 설명창 최대 높이={maxTipHeight:F0}px");
                     if (krOverflows.Count > 0)
                         sb.AppendLine($"  KR 초과 목록({krOverflows.Count}): {string.Join(" | ", krOverflows)}");
                     sb.AppendLine($"  이름 말줄임({nameTruncated.Count}): {(nameTruncated.Count > 0 ? string.Join(", ", nameTruncated) : "없음")}");
                     sb.AppendLine($"  등급·세트 말줄임({subTruncated.Count}): {(subTruncated.Count > 0 ? string.Join(", ", subTruncated) : "없음")}");
                     sb.AppendLine($"  세트/필터 말줄임({setTruncated.Count}): {(setTruncated.Count > 0 ? string.Join(", ", setTruncated) : "없음")}");
                     sb.AppendLine($"  버튼 폭 초과({btnIssues.Count}): {(btnIssues.Count > 0 ? string.Join(", ", btnIssues) : "없음")}");
-                    sb.AppendLine($"  분해 5탭-골드 간격: {string.Join(", ", goldIssues)}");
+                    sb.AppendLine($"  분해 쪽 넘김-골드 간격: {string.Join(", ", goldIssues)}");
                     return pass;
                 }
             }
@@ -2015,8 +1989,8 @@ namespace Nytherion.Editor
                 }
             }
 
-            bool pass = valid == 15 && prefabScriptErrors.Count == 0;
-            sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [5-데이터/프리팹] 15개 세트 문양·받침({valid}/15, DiceOfFate 포함), Window 프리팹 빈 스크립트={prefabScriptErrors.Count}{(prefabScriptErrors.Count > 0 ? " (" + string.Join(",", prefabScriptErrors) + ")" : "")}");
+            bool pass = valid == SetCount && prefabScriptErrors.Count == 0;
+            sb.AppendLine($"{(pass ? "PASS" : "FAIL")} [5-데이터/프리팹] {SetCount}개 세트 문양·받침({valid}/{SetCount}, DiceOfFate 포함), Window 프리팹 빈 스크립트={prefabScriptErrors.Count}{(prefabScriptErrors.Count > 0 ? " (" + string.Join(",", prefabScriptErrors) + ")" : "")}");
             return pass;
         }
 
@@ -2096,16 +2070,16 @@ namespace Nytherion.Editor
                     statusUI.Initialize(rm, setContent, null, setEntryPrefab, null, tooltip);
 
                     bool boardPosOk = VerifyAll25BoardCellPositions(rm, gridUI, allAvail, out string boardPosDetail);
-                    sb.AppendLine($"{(boardPosOk ? "PASS" : "FAIL")} [보드위치] 25칸 64px 아이콘·영향 표시·회전·교환·재오픈·드래그 정렬 중심 오차 <=1px ({boardPosDetail})");
+                    sb.AppendLine($"{(boardPosOk ? "PASS" : "FAIL")} [보드위치] 25칸 56px 아이콘·영향 표시·회전·교환·재오픈·드래그 정렬 중심 오차 <=1px ({boardPosDetail})");
 
                     bool setPanelOk = VerifyLiveSetPanelTiers(cloneRoot, rm, statusUI, setContent, allAvail, out string setPanelDetail);
-                    sb.AppendLine($"{(setPanelOk ? "PASS" : "FAIL")} [5-실제세트패널] 미달/1/2/3단계 받침·이름색·문양원색·툴팁제목색 및 세트 4/5/6개 표시·휠·화살표 검증 ({setPanelDetail})");
+                    sb.AppendLine($"{(setPanelOk ? "PASS" : "FAIL")} [5-실제세트패널] 미달/1/2/3단계 받침·이름색·문양원색·툴팁제목색 및 세트 5/6/7개 표시·휠·화살표 검증 ({setPanelDetail})");
 
                     bool filterLangOk = VerifyFilterLanguageSwitch(cloneRoot, gridUI, out string filterLangDetail);
                     sb.AppendLine($"{(filterLangOk ? "PASS" : "FAIL")} [필터언어전환] 한/영 전환 시 필터 버튼·열린 목록 즉시 갱신 ({filterLangDetail})");
 
                     bool c6 = VerifyRealStorageAndDismantlePaging(rm, gridUI, dismantle, allAvail, out string c6Detail);
-                    sb.AppendLine($"{(c6 ? "PASS" : "FAIL")} [6] 실제 RelicGridUI·RelicDismantlePanel 페이지화(보관 0/1/37/38/39/190/191, 분해 0/1/24/25/96/120/200 최대4탭·골드앞글자숨김) ({c6Detail})");
+                    sb.AppendLine($"{(c6 ? "PASS" : "FAIL")} [6] 실제 RelicGridUI·RelicDismantlePanel 페이지화(보관 0/1/42/43/84/210/211, 분해 0/1/40/41/80/120/200) ({c6Detail})");
 
                     bool c7 = VerifyRealDismantleBehavior(rm, gridUI, dismantle, rewards, allAvail, out string c7Detail);
                     sb.AppendLine($"{(c7 ? "PASS" : "FAIL")} [7] 분해 정렬·불변·쪽 유지/이동·필터 일괄 등록·골드 ({c7Detail})");
@@ -2113,16 +2087,19 @@ namespace Nytherion.Editor
                     bool c8 = VerifyRealBoardAndStorageOperations(rm, gridUI, allAvail, out string c8Detail);
                     sb.AppendLine($"{(c8 ? "PASS" : "FAIL")} [8] 장착·해제·회전·교환·보관 순서 변경·필터 드롭·저장 왕복 ({c8Detail})");
 
-                    bool c9 = VerifyPanelRestore(cloneRoot, gridUI, dismantle, out string c9Detail);
+                    bool c9 = VerifyPanelRestore(cloneRoot, rm, allAvail, gridUI, dismantle, out string c9Detail);
                     sb.AppendLine($"{(c9 ? "PASS" : "FAIL")} [9] 분해/필터 열림 후 닫기·재오픈 시 세트·보드·장착점 복구 ({c9Detail})");
 
                     bool ca = VerifyBugFixesA1A3A4(rm, gridUI, dismantle, tooltip, allAvail, out string caDetail);
                     sb.AppendLine($"{(ca ? "PASS" : "FAIL")} [A1/A3/A4] 긴 설명 자동 스크롤·호버 해제·분해 재사용 슬롯 호버 갱신 ({caDetail})");
 
-                    CaptureAll7Screens(cam, canvas, cloneRoot, rm, gridUI, dismantle, tooltip, statusUI, setContent, allAvail, sb);
+                    bool tipOk = VerifyTooltipPlacement(cloneRoot, rm, gridUI, dismantle, tooltip, allAvail, out string tipDetail);
+                    sb.AppendLine($"{(tipOk ? "PASS" : "FAIL")} [설명창위치] 보드 25칸·보관함 42칸·분해 40칸에서 화면 안 표시, 가리킨 칸(보드는 전체) 안 가림, 드래그 중 숨김 ({tipDetail})");
+
+                    CaptureScreens(cam, canvas, cloneRoot, rm, gridUI, dismantle, tooltip, statusUI, setContent, allAvail, sb);
 
                     resolver.Dispose();
-                    return boardPosOk && setPanelOk && filterLangOk && c6 && c7 && c8 && c9 && ca;
+                    return boardPosOk && setPanelOk && filterLangOk && c6 && c7 && c8 && c9 && ca && tipOk;
                 }
             }
             finally
@@ -2135,7 +2112,7 @@ namespace Nytherion.Editor
         {
             float maxIconErr = 0f;
             float maxPreviewErr = 0f;
-            bool iconSize64Ok = true;
+            bool iconSizeOk = true;
             var storageField = typeof(RelicManager).GetField("storageBlocks", BindingFlags.Instance | BindingFlags.NonPublic);
             var storage = (List<RelicBlock>)storageField.GetValue(rm);
 
@@ -2162,7 +2139,7 @@ namespace Nytherion.Editor
                     RelicSlotCell cell = gridUI.GetSlotCell(drg.gridPosition.y, drg.gridPosition.x);
                     Vector3 cellCenter = ((RectTransform)cell.transform).TransformPoint(((RectTransform)cell.transform).rect.center);
                     RectTransform iconRt = drg.transform.Find("Icon") as RectTransform;
-                    if (Vector2.Distance(iconRt.sizeDelta, new Vector2(64f, 64f)) > 0.5f) iconSize64Ok = false;
+                    if (Vector2.Distance(iconRt.sizeDelta, new Vector2(56f, 56f)) > 0.5f) iconSizeOk = false;
                     Vector3 iconCenter = iconRt.TransformPoint(iconRt.rect.center);
                     float err = Vector2.Distance(cellCenter, iconCenter);
                     if (err > maxIconErr) maxIconErr = err;
@@ -2223,9 +2200,9 @@ namespace Nytherion.Editor
                 if (err > maxIconErr) maxIconErr = err;
             }
 
-            // 드래그 중 유물 64px 아이콘이 마우스 위치(보드 칸 (2,2) 중심)에 정확히 맞는지 확인
+            // 드래그 중 유물 56px 아이콘이 마우스 위치(보드 칸 (2,2) 중심)에 정확히 맞는지 확인
             float dragAlignErr = 999f;
-            bool dragSize64Ok = false;
+            bool dragSizeOk = false;
             RelicBlockDraggable dragTarget = gridUI.placedBlocksContainer.GetComponentInChildren<RelicBlockDraggable>(false);
             if (dragTarget != null && gridUI.rootCanvas != null)
             {
@@ -2242,7 +2219,7 @@ namespace Nytherion.Editor
                 RectTransform dragIconRt = dragTarget.transform.Find("Icon") as RectTransform;
                 if (dragIconRt != null)
                 {
-                    dragSize64Ok = Vector2.Distance(dragIconRt.sizeDelta, new Vector2(64f, 64f)) <= 0.5f;
+                    dragSizeOk = Vector2.Distance(dragIconRt.sizeDelta, new Vector2(56f, 56f)) <= 0.5f;
                     Vector3 dragWorldCenter = dragIconRt.TransformPoint(dragIconRt.rect.center);
                     dragAlignErr = Vector2.Distance(cellWorldCenter, dragWorldCenter);
                 }
@@ -2250,8 +2227,8 @@ namespace Nytherion.Editor
                 if (dragTarget != null) Object.DestroyImmediate(dragTarget.gameObject);
             }
 
-            detail = $"maxIconErr={maxIconErr:F2}px, maxPreviewErr={maxPreviewErr:F2}px, icon64={iconSize64Ok}, dragSize64={dragSize64Ok}, dragErr={dragAlignErr:F2}px";
-            return maxIconErr <= 1f && maxPreviewErr <= 1f && iconSize64Ok && dragSize64Ok && dragAlignErr <= 1f;
+            detail = $"maxIconErr={maxIconErr:F2}px, maxPreviewErr={maxPreviewErr:F2}px, icon56={iconSizeOk}, dragSize56={dragSizeOk}, dragErr={dragAlignErr:F2}px";
+            return maxIconErr <= 1f && maxPreviewErr <= 1f && iconSizeOk && dragSizeOk && dragAlignErr <= 1f;
         }
 
         private static bool VerifyRealStorageAndDismantlePaging(
@@ -2261,9 +2238,8 @@ namespace Nytherion.Editor
             var storage = (List<RelicBlock>)storageField.GetValue(rm);
             var failures = new List<string>();
 
-            int[] storageCounts = { 0, 1, 37, 38, 39, 190, 191 };
-            int[] expectedStoragePages = { 1, 1, 1, 1, 2, 5, 6 };
-            int[] expectedStorageTabs = { 1, 1, 1, 1, 2, 5, 5 };
+            int[] storageCounts = { 0, 1, 42, 43, 84, 210, 211 };
+            int[] expectedStoragePages = { 1, 1, 1, 2, 2, 5, 6 };
 
             for (int k = 0; k < storageCounts.Length; k++)
             {
@@ -2273,32 +2249,35 @@ namespace Nytherion.Editor
                 gridUI.SetStoragePage(0);
                 gridUI.RefreshAllUISync();
 
-                int activeTabs = gridUI.StoragePageTabs.Count(t => t != null && t.gameObject.activeSelf);
-                if (gridUI.StoragePageCount != expectedStoragePages[k] || activeTabs != expectedStorageTabs[k])
-                    failures.Add($"보관({storageCounts[k]}): pages={gridUI.StoragePageCount}/{expectedStoragePages[k]}, tabs={activeTabs}/{expectedStorageTabs[k]}");
+                int pages = expectedStoragePages[k];
+                if (gridUI.StoragePageCount != pages || gridUI.PageLabel != $"1 / {pages}" ||
+                    gridUI.PreviousPageButton.interactable || gridUI.NextPageButton.interactable != pages > 1)
+                    failures.Add($"보관({storageCounts[k]}): pages={gridUI.StoragePageCount}/{pages}, label={gridUI.PageLabel}, prev={gridUI.PreviousPageButton.interactable}, next={gridUI.NextPageButton.interactable}");
 
-                if (storageCounts[k] == 191)
+                if (storageCounts[k] == 211)
                 {
                     var relay = gridUI.StoragePanelRoot.GetComponent<RelicWindowScrollRelay>();
                     relay.OnScroll(new PointerEventData(EventSystem.current) { scrollDelta = new Vector2(0f, -1f) });
                     gridUI.RefreshAllUISync();
                     if (gridUI.CurrentStoragePage != 1) failures.Add("보관 휠 이동 실패");
 
-                    gridUI.SetStoragePage(4);
+                    gridUI.NextPageButton.onClick.Invoke();
                     gridUI.RefreshAllUISync();
-                    string nums = string.Join(",", gridUI.StoragePageTabs.Select(t => t.GetComponentInChildren<TMP_Text>().text));
-                    if (nums != "2,3,4,5,6") failures.Add($"보관 191개 5쪽 탭구간={nums}!=2,3,4,5,6");
+                    if (gridUI.CurrentStoragePage != 2 || gridUI.PageLabel != "3 / 6") failures.Add($"보관 다음 단추 실패({gridUI.PageLabel})");
+                    gridUI.PreviousPageButton.onClick.Invoke();
+                    gridUI.RefreshAllUISync();
+                    if (gridUI.CurrentStoragePage != 1) failures.Add("보관 이전 단추 실패");
 
                     gridUI.SetStoragePage(5);
                     gridUI.RefreshAllUISync();
                     int filledLast = gridUI.GetStorageSlotObjects().Count(s => s.GetComponentInChildren<RelicBlockDraggable>(false) != null);
-                    if (filledLast != 1) failures.Add($"보관 191개 마지막쪽 칸={filledLast}!=1");
+                    if (filledLast != 1) failures.Add($"보관 211개 마지막쪽 칸={filledLast}!=1");
+                    if (!gridUI.PreviousPageButton.interactable || gridUI.NextPageButton.interactable) failures.Add("보관 마지막쪽 화살표 상태 오류");
                 }
             }
 
-            int[] disCounts = { 0, 1, 24, 25, 96, 120, 200 };
-            int[] expectedDisPages = { 1, 1, 1, 2, 4, 5, 9 };
-            int[] expectedDisTabs = { 1, 1, 1, 2, 4, 4, 4 };
+            int[] disCounts = { 0, 1, 40, 41, 80, 120, 200 };
+            int[] expectedDisPages = { 1, 1, 1, 2, 2, 3, 5 };
 
             dismantle.Toggle();
             for (int k = 0; k < disCounts.Length; k++)
@@ -2311,49 +2290,49 @@ namespace Nytherion.Editor
                     rm.StageForDismantle(storage[i]);
                 dismantle.Refresh();
 
-                int activeTabs = dismantle.PageTabs.Count(t => t != null && t.gameObject.activeSelf);
-                if (dismantle.PageCount != expectedDisPages[k] || activeTabs != expectedDisTabs[k])
-                    failures.Add($"분해({disCounts[k]}): pages={dismantle.PageCount}/{expectedDisPages[k]}, tabs={activeTabs}/{expectedDisTabs[k]}");
+                int pages = expectedDisPages[k];
+                bool pagerOk = dismantle.PageLabel == $"{dismantle.CurrentPage + 1} / {pages}" &&
+                               dismantle.PreviousPageButton.interactable == dismantle.CurrentPage > 0 &&
+                               dismantle.NextPageButton.interactable == dismantle.CurrentPage + 1 < pages;
+                if (dismantle.PageCount != pages || !pagerOk)
+                    failures.Add($"분해({disCounts[k]}): pages={dismantle.PageCount}/{pages}, label={dismantle.PageLabel}");
 
                 if (disCounts[k] == 0)
                 {
-                    bool middleHidden = true;
-                    for (int s = 8; s < 16; s++) if (dismantle.ReusableSlots[s].activeSelf) middleHidden = false;
-                    if (!middleHidden) failures.Add("분해 0개 가운데 8칸 미숨김");
-                }
-                if (disCounts[k] == 96)
-                {
-                    string nums = string.Join(",", dismantle.PageTabs.Select(t => t.GetComponentInChildren<TMP_Text>().text));
-                    if (nums != "1,2,3,4") failures.Add($"분해 96개(4쪽) 탭구간={nums}!=1,2,3,4");
-                }
-                if (disCounts[k] == 120)
-                {
-                    dismantle.SetPage(4);
-                    string nums = string.Join(",", dismantle.PageTabs.Select(t => t.GetComponentInChildren<TMP_Text>().text));
-                    if (nums != "2,3,4,5") failures.Add($"분해 120개(5쪽) 5쪽 탭구간={nums}!=2,3,4,5");
+                    bool allShown = dismantle.ReusableSlots.Count == 40 && dismantle.ReusableSlots.All(s => s.activeSelf);
+                    bool hintShown = dismantle.transform.Find("EmptyHint").gameObject.activeSelf;
+                    if (!allShown || !hintShown) failures.Add($"분해 0개 빈 칸/안내 표시 오류(칸={allShown}, 안내={hintShown})");
                 }
                 if (disCounts[k] == 200)
                 {
-                    dismantle.SetPage(5);
-                    string nums = string.Join(",", dismantle.PageTabs.Select(t => t.GetComponentInChildren<TMP_Text>().text));
-                    if (nums != "4,5,6,7") failures.Add($"분해 200개(9쪽) 6쪽 탭구간={nums}!=4,5,6,7");
+                    dismantle.SetPage(3);
                     dismantle.OnScroll(new PointerEventData(EventSystem.current) { scrollDelta = new Vector2(0f, 1f) });
-                    if (dismantle.CurrentPage != 4) failures.Add("분해 휠 이전쪽 이동 실패");
+                    if (dismantle.CurrentPage != 2) failures.Add("분해 휠 이전쪽 이동 실패");
+                    dismantle.NextPageButton.onClick.Invoke();
+                    if (dismantle.CurrentPage != 3) failures.Add("분해 다음 단추 실패");
+                    dismantle.PreviousPageButton.onClick.Invoke();
+                    if (dismantle.CurrentPage != 2) failures.Add("분해 이전 단추 실패");
 
-                    // 4탭 상태에서 큰 금액(영어)이면 앞 글자가 탭과 겹쳐 숨겨지는지 확인
+                    // 큰 금액(영어)이어도 앞 글자가 쪽 넘김 단추와 겹치지 않는지 확인
                     LocalizationText.SetTemporaryLanguage(SupportedLanguage.English);
                     var updateGoldMi = typeof(RelicDismantlePanel).GetMethod("UpdateExpectedGoldDisplay", BindingFlags.Instance | BindingFlags.NonPublic);
                     Transform goldLbl = dismantle.transform.Find("ExpectedGoldLabel");
                     updateGoldMi?.Invoke(dismantle, new object[] { 999999999L });
-                    if (goldLbl != null && goldLbl.gameObject.activeSelf) failures.Add("분해 4탭+큰 금액 시 앞 글자 미숨김");
+                    if (goldLbl != null && goldLbl.gameObject.activeSelf)
+                    {
+                        RectTransform lblRt = (RectTransform)goldLbl;
+                        float lblLeft = lblRt.anchoredPosition.x - goldLbl.GetComponent<TMP_Text>().GetPreferredValues().x;
+                        RectTransform nextRt = (RectTransform)dismantle.NextPageButton.transform;
+                        if (lblLeft < nextRt.anchoredPosition.x + nextRt.sizeDelta.x) failures.Add("분해 큰 금액 앞 글자가 쪽 넘김과 겹침");
+                    }
                     updateGoldMi?.Invoke(dismantle, new object[] { 100L });
-                    if (goldLbl != null && !goldLbl.gameObject.activeSelf) failures.Add("분해 4탭+작은 금액 시 앞 글자 미표시");
+                    if (goldLbl != null && !goldLbl.gameObject.activeSelf) failures.Add("분해 작은 금액 시 앞 글자 미표시");
                     LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
                 }
             }
             dismantle.Close();
 
-            detail = failures.Count == 0 ? "보관 7구간·분해 7구간(4/5/9쪽 탭·앞글자숨김 포함) 전부 일치" : string.Join("; ", failures);
+            detail = failures.Count == 0 ? "보관 7구간·분해 7구간(쪽 표시·화살표·휠·앞 글자 포함) 전부 일치" : string.Join("; ", failures);
             return failures.Count == 0;
         }
 
@@ -2363,20 +2342,20 @@ namespace Nytherion.Editor
             var storageField = typeof(RelicManager).GetField("storageBlocks", BindingFlags.Instance | BindingFlags.NonPublic);
             var storage = (List<RelicBlock>)storageField.GetValue(rm);
             rm.LoadFromSaveData(new SaveData());
-            for (int i = 0; i < 30; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
+            for (int i = 0; i < 46; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
             List<string> origOrder = storage.Select(b => b.BlockId).ToList();
 
             dismantle.Toggle();
-            for (int i = 0; i < 25; i++) dismantle.TryStage(storage[i]);
+            for (int i = 0; i < 41; i++) dismantle.TryStage(storage[i]);
             dismantle.SetPage(1);
             var sortedBefore = RelicDismantlePanel.SortDismantleDisplayBlocks(rm.GetDismantleBlocks());
-            dismantle.ReturnItem(sortedBefore[24]);
+            dismantle.ReturnItem(sortedBefore[40]);
             bool unstageClampOk = dismantle.CurrentPage == 0;
 
             dismantle.SetPage(0);
-            dismantle.TryStage(storage[25]);
+            dismantle.TryStage(storage[41]);
             var sortedAfterAdd = RelicDismantlePanel.SortDismantleDisplayBlocks(rm.GetDismantleBlocks());
-            int expectedPage = sortedAfterAdd.FindIndex(b => b == storage[25]) / 24;
+            int expectedPage = sortedAfterAdd.FindIndex(b => b == storage[41]) / 40;
             bool singleAddJumpOk = dismantle.CurrentPage == expectedPage;
 
             dismantle.ResetItems();
@@ -2430,7 +2409,7 @@ namespace Nytherion.Editor
             return equipRotOk && moveOk && reorderOk && roundtripOk && unequipOk;
         }
 
-        private static bool VerifyPanelRestore(GameObject cloneRoot, RelicGridUI gridUI, RelicDismantlePanel dismantle, out string detail)
+        private static bool VerifyPanelRestore(GameObject cloneRoot, RelicManager rm, List<RelicData> allAvail, RelicGridUI gridUI, RelicDismantlePanel dismantle, out string detail)
         {
             GameObject setPanel = cloneRoot.transform.Find("SetPanel").gameObject;
             GameObject boardPanel = cloneRoot.transform.Find("BoardPanel").gameObject;
@@ -2438,6 +2417,36 @@ namespace Nytherion.Editor
 
             dismantle.Toggle();
             gridUI.ToggleStorageFilter();
+            // 분해 창이 열린 동안에도 상태 변경 알림이 보관함 갱신으로 이어지는지 실제 경로로 확인한다.
+            var storage = (List<RelicBlock>)typeof(RelicManager).GetField("storageBlocks", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(rm);
+            rm.LoadFromSaveData(new SaveData());
+            for (int i = 0; i < 3; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i])));
+            gridUI.RefreshAllUISync();
+            gridUI.CloseStorageFilter();
+            FieldInfo routine = typeof(RelicGridUI).GetField("refreshRoutine", BindingFlags.Instance | BindingFlags.NonPublic);
+            int StorageIcons() => gridUI.GetStorageSlotObjects().Count(s => s.GetComponentInChildren<RelicBlockDraggable>(false) != null);
+            bool RefreshAfter(System.Action act)
+            {
+                routine.SetValue(gridUI, null);
+                act();
+                bool requested = gridUI.isActiveAndEnabled && routine.GetValue(gridUI) != null;
+                // 편집 모드에서는 코루틴 다음 프레임이 오지 않으므로, 갱신 요청이 있었을 때만 이어서 실행한다.
+                if (requested) gridUI.RefreshAllUISync();
+                routine.SetValue(gridUI, null);
+                return requested;
+            }
+            Sprite emptySlot = gridUI.GetStorageSlotObjects()[2].GetComponent<RelicSlotVisual>().GetRaritySprite(null);
+            InvokeMethod(gridUI, "OnEnable");
+            RelicBlock clicked = storage[0];
+            RelicBlock dragged = storage[1];
+            bool clickOk = RefreshAfter(() => dismantle.TryStage(clicked)) && StorageIcons() == 2;
+            bool dragOk = RefreshAfter(() => { rm.StartDraggingFromStorage(dragged); rm.EndDrag(null); dismantle.TryStage(dragged); }) &&
+                          StorageIcons() == 1 && gridUI.GetStorageSlotObjects()[1].GetComponent<Image>().sprite == emptySlot;
+            bool returnOk = RefreshAfter(() => dismantle.ReturnItem(clicked)) && StorageIcons() == 2;
+            bool sortOk = RefreshAfter(gridUI.SortStorage);
+            bool liveStorage = clickOk && dragOk && returnOk && sortOk;
+            gridUI.ToggleStorageFilter();
+
             bool hiddenDuringOpen = !setPanel.activeSelf && !boardPanel.activeSelf && !pips.activeSelf && gridUI.IsStorageFilterOpen;
 
             gridUI.CancelActiveDrag();
@@ -2445,8 +2454,8 @@ namespace Nytherion.Editor
             gridUI.CloseDismantle();
             bool restored = setPanel.activeSelf && boardPanel.activeSelf && pips.activeSelf && !dismantle.IsOpen && !gridUI.IsStorageFilterOpen;
 
-            detail = $"hiddenDuringOpen={hiddenDuringOpen}, restored={restored}";
-            return hiddenDuringOpen && restored;
+            detail = $"hiddenDuringOpen={hiddenDuringOpen}, restored={restored}, 분해 중 보관함 갱신(클릭={clickOk}, 드래그={dragOk}, 되돌리기={returnOk}, 정렬={sortOk})";
+            return hiddenDuringOpen && restored && liveStorage;
         }
 
         private static bool VerifyBugFixesA1A3A4(
@@ -2456,14 +2465,10 @@ namespace Nytherion.Editor
             var storage = (List<RelicBlock>)storageField.GetValue(rm);
 
             LocalizationText.SetTemporaryLanguage(SupportedLanguage.English);
-            RelicBlock longBlock = null;
-            foreach (RelicData candidate in allAvail)
-            {
-                var testBlk = new RelicBlock(Object.Instantiate(candidate));
-                tooltip.Show(testBlk);
-                if (tooltip.MaxDescriptionScrollOffset > 0.5f) { longBlock = testBlk; break; }
-                Object.DestroyImmediate(testBlk.SourceData);
-            }
+            RelicData longData = Object.Instantiate(allAvail[0]);
+            longData.description_KR = longData.description_EN = string.Join("\n", Enumerable.Range(1, 40).Select(n => $"Line {n}"));
+            RelicBlock longBlock = new RelicBlock(longData);
+            tooltip.Show(longBlock);
             RelicData shortRelic = allAvail.FirstOrDefault(r => !string.IsNullOrEmpty(r.description_EN) && r.description_EN.Length < 45) ?? allAvail[1];
             bool a1LongOk = false;
             if (longBlock != null && tooltip.MaxDescriptionScrollOffset > 0.5f)
@@ -2488,7 +2493,7 @@ namespace Nytherion.Editor
             LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
 
             rm.LoadFromSaveData(new SaveData());
-            for (int i = 0; i < 42; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
+            for (int i = 0; i < 44; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
             gridUI.SetStoragePage(0);
             gridUI.RefreshAllUISync();
             var slot5 = gridUI.GetStorageSlotObjects()[5];
@@ -2519,6 +2524,90 @@ namespace Nytherion.Editor
 
             detail = $"A1(long={a1LongOk},short={a1ShortOk}), A3={a3Ok}, A4={a4Ok}";
             return a1LongOk && a1ShortOk && a3Ok && a4Ok;
+        }
+
+        private static bool VerifyTooltipPlacement(
+            GameObject cloneRoot, RelicManager rm, RelicGridUI gridUI, RelicDismantlePanel dismantle, RelicTooltip tooltip,
+            List<RelicData> allAvail, out string detail)
+        {
+            var storage = (List<RelicBlock>)typeof(RelicManager).GetField("storageBlocks", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(rm);
+            var failures = new List<string>();
+            int checkedCount = 0;
+            RectTransform area = (RectTransform)cloneRoot.transform.Find("DescArea");
+            RectTransform tip = (RectTransform)area.Find("Content");
+            Rect RectIn(RectTransform rt)
+            {
+                var c = new Vector3[4];
+                rt.GetWorldCorners(c);
+                Vector2 a = area.InverseTransformPoint(c[0]);
+                Vector2 b = area.InverseTransformPoint(c[2]);
+                return Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+            }
+            void Check(RelicBlockDraggable drg, RectTransform keepVisible, string label)
+            {
+                drg.NotifyHovered();
+                Canvas.ForceUpdateCanvases();
+                checkedCount++;
+                Rect t = RectIn(tip);
+                Rect s = area.rect;
+                if (!tip.gameObject.activeInHierarchy || tooltip.CurrentBlock != drg.blockData) failures.Add($"{label}: 미표시");
+                if (t.xMin < s.xMin || t.xMax > s.xMax || t.yMin < s.yMin || t.yMax > s.yMax) failures.Add($"{label}: 화면 밖 {t}");
+                if (t.Overlaps(RectIn(keepVisible))) failures.Add($"{label}: 가림");
+                drg.OnPointerExit(null);
+                if (tip.gameObject.activeSelf) failures.Add($"{label}: 벗어나도 남음");
+            }
+
+            for (int batch = 0; batch < 2; batch++)
+            {
+                rm.LoadFromSaveData(new SaveData());
+                for (int idx = batch * 15; idx < (batch == 0 ? 15 : 25); idx++)
+                {
+                    var blk = new RelicBlock(Object.Instantiate(allAvail[idx % allAvail.Count]));
+                    storage.Add(blk);
+                    rm.StartDraggingFromStorage(blk);
+                    rm.EndDrag(new Vector2Int(idx % 5, idx / 5));
+                }
+                gridUI.RefreshAllUISync();
+                Canvas.ForceUpdateCanvases();
+                foreach (RelicBlockDraggable drg in gridUI.placedBlocksContainer.GetComponentsInChildren<RelicBlockDraggable>(false))
+                    Check(drg, gridUI.placedBlocksContainer, $"보드{drg.gridPosition}");
+            }
+
+            rm.LoadFromSaveData(new SaveData());
+            for (int i = 0; i < 82; i++) storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
+            gridUI.SetStoragePage(0);
+            gridUI.RefreshAllUISync();
+            Canvas.ForceUpdateCanvases();
+            foreach (GameObject slot in gridUI.GetStorageSlotObjects())
+            {
+                var drg = slot.GetComponentInChildren<RelicBlockDraggable>(false);
+                if (drg == null) failures.Add($"{slot.name}: 유물 없음");
+                else Check(drg, (RectTransform)slot.transform, slot.name);
+            }
+
+            var first = gridUI.GetStorageSlotObjects()[0].GetComponentInChildren<RelicBlockDraggable>(false);
+            InvokeMethod(first, "Awake");
+            first.NotifyHovered();
+            first.OnBeginDrag(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left, position = new Vector2(960f, 540f) });
+            if (tip.gameObject.activeSelf) failures.Add("드래그 중 설명창 표시");
+            first.CancelDrag();
+            if (first != null) Object.DestroyImmediate(first.gameObject);
+            gridUI.RefreshAllUISync();
+
+            dismantle.Toggle();
+            for (int i = 0; i < 40; i++) rm.StageForDismantle(storage[i]);
+            dismantle.Refresh();
+            Canvas.ForceUpdateCanvases();
+            foreach (GameObject slot in dismantle.ReusableSlots)
+            {
+                var drg = slot.GetComponentInChildren<RelicBlockDraggable>(false);
+                if (drg == null) failures.Add($"{slot.name}: 유물 없음");
+                else Check(drg, (RectTransform)slot.transform, slot.name);
+            }
+            dismantle.Close();
+
+            detail = $"{checkedCount}칸 확인" + (failures.Count == 0 ? ", 전부 일치" : ": " + string.Join("; ", failures.Take(12)));
+            return failures.Count == 0;
         }
 
         private static bool VerifyLiveSetPanelTiers(
@@ -2609,18 +2698,18 @@ namespace Nytherion.Editor
                 entry.OnPointerExit(null);
             }
 
-            // 세트 4/5/6개일 때 표시·휠·ScrollHint 화살표 검증 (5줄 표시, 6개 이상부터 ScrollHint)
+            // 세트 5/6/7개일 때 표시·휠·ScrollHint 화살표 검증 (6줄 표시, 7개부터 ScrollHint)
             GameObject scrollHint = cloneRoot.transform.Find("SetPanel/ScrollHint")?.gameObject;
             var scrollRelay = cloneRoot.transform.Find("SetPanel")?.GetComponent<RelicWindowScrollRelay>();
             var distinctSetRelics = allAvail.Where(r => r.synergySetBonusData != null)
                 .GroupBy(r => r.synergySetBonusData)
                 .Select(g => g.First())
-                .Take(6)
+                .Take(7)
                 .ToList();
-            if (distinctSetRelics.Count < 6) failures.Add($"세트 6종 부족({distinctSetRelics.Count})");
+            if (distinctSetRelics.Count < 7) failures.Add($"세트 7종 부족({distinctSetRelics.Count})");
             else
             {
-                foreach (int count in new[] { 4, 5, 6 })
+                foreach (int count in new[] { 5, 6, 7 })
                 {
                     rm.LoadFromSaveData(new SaveData());
                     for (int i = 0; i < count; i++)
@@ -2634,22 +2723,22 @@ namespace Nytherion.Editor
                     int shownEntries = setContent.GetComponentsInChildren<RelicSetEffectStatusEntryUI>(false).Length;
                     bool hintOn = scrollHint != null && scrollHint.activeSelf;
                     if (shownEntries != count) failures.Add($"세트{count}개 항목수={shownEntries}");
-                    if (count <= 5 && hintOn) failures.Add($"세트{count}개 ScrollHint 켜짐");
-                    if (count == 6 && !hintOn) failures.Add("세트6개 ScrollHint 꺼짐");
-                    if (count == 6 && scrollRelay != null)
+                    if (count <= 6 && hintOn) failures.Add($"세트{count}개 ScrollHint 켜짐");
+                    if (count == 7 && !hintOn) failures.Add("세트7개 ScrollHint 꺼짐");
+                    if (count == 7 && scrollRelay != null)
                     {
                         scrollRelay.OnScroll(new PointerEventData(EventSystem.current) { scrollDelta = new Vector2(0f, -1f) });
                         if (Mathf.Abs(setContent.anchoredPosition.y - RelicWindowLayout.SetItemStepPx) > 0.5f)
-                            failures.Add($"세트6개 휠아래 y={setContent.anchoredPosition.y}!={RelicWindowLayout.SetItemStepPx}");
-                        if (scrollHint != null && scrollHint.activeSelf) failures.Add("세트6개 끝스크롤 ScrollHint 미숨김");
+                            failures.Add($"세트7개 휠아래 y={setContent.anchoredPosition.y}!={RelicWindowLayout.SetItemStepPx}");
+                        if (scrollHint != null && scrollHint.activeSelf) failures.Add("세트7개 끝스크롤 ScrollHint 미숨김");
                         scrollRelay.OnScroll(new PointerEventData(EventSystem.current) { scrollDelta = new Vector2(0f, 1f) });
-                        if (Mathf.Abs(setContent.anchoredPosition.y) > 0.5f) failures.Add("세트6개 휠위 복귀 실패");
-                        if (scrollHint != null && !scrollHint.activeSelf) failures.Add("세트6개 휠위 복귀 ScrollHint 미표시");
+                        if (Mathf.Abs(setContent.anchoredPosition.y) > 0.5f) failures.Add("세트7개 휠위 복귀 실패");
+                        if (scrollHint != null && !scrollHint.activeSelf) failures.Add("세트7개 휠위 복귀 ScrollHint 미표시");
                     }
                 }
             }
 
-            detail = failures.Count == 0 ? "미달/1/2/3단계·세트 4/5/6개 휠·화살표 전부 일치" : string.Join("; ", failures);
+            detail = failures.Count == 0 ? "미달/1/2/3단계·세트 5/6/7개 휠·화살표 전부 일치" : string.Join("; ", failures);
             return failures.Count == 0;
         }
 
@@ -2662,24 +2751,24 @@ namespace Nytherion.Editor
         private static bool VerifyFilterLanguageSwitch(GameObject cloneRoot, RelicGridUI gridUI, out string detail)
         {
             TMP_Text btnLabel = cloneRoot.transform.Find("FilterButton/Label")?.GetComponent<TMP_Text>();
-            TMP_Text panelTitle = cloneRoot.transform.Find("FilterPanel/Title")?.GetComponent<TMP_Text>();
+            TMP_Text FirstOption() => cloneRoot.transform.Find("FilterPanel/Viewport/Content/FilterOption_0/Label")?.GetComponent<TMP_Text>();
 
             LocalizationText.SetTemporaryLanguage(SupportedLanguage.English);
             gridUI.HandleLanguageChanged();
             gridUI.ToggleStorageFilter();
-            bool enOk = btnLabel != null && btnLabel.text == "All" && panelTitle != null && panelTitle.text == "View by Set";
+            bool enOk = btnLabel != null && btnLabel.text == "All" && FirstOption()?.text == "All";
 
-            // 필터 창이 열린 상태에서 한국어로 전환 -> 버튼과 열린 목록 제목 즉시 갱신 확인
+            // 필터 창이 열린 상태에서 한국어로 전환 -> 버튼과 열린 목록 즉시 갱신 확인
             LocalizationText.SetTemporaryLanguage(SupportedLanguage.Korean);
             gridUI.HandleLanguageChanged();
-            bool krOk = btnLabel != null && btnLabel.text == "전체" && panelTitle != null && panelTitle.text == "세트별로 보기";
+            bool krOk = btnLabel != null && btnLabel.text == "전체" && FirstOption()?.text == "전체";
 
             gridUI.CloseStorageFilter();
-            detail = $"EN(btn={btnLabel?.text},open={enOk}), KR(btn={btnLabel?.text},title={panelTitle?.text},open={krOk})";
+            detail = $"EN(btn={btnLabel?.text},open={enOk}), KR(btn={btnLabel?.text},first={FirstOption()?.text},open={krOk})";
             return enOk && krOk;
         }
 
-        private static void CaptureAll7Screens(
+        private static void CaptureScreens(
             Camera cam, Canvas canvas, GameObject cloneRoot, RelicManager rm, RelicGridUI gridUI,
             RelicDismantlePanel dismantle, RelicTooltip tooltip, RelicEffectStatusUI statusUI,
             RectTransform setContent, List<RelicData> allAvail, StringBuilder sb)
@@ -2728,15 +2817,14 @@ namespace Nytherion.Editor
             for (int i = 0; i < 45; i++)
                 storage.Add(new RelicBlock(Object.Instantiate(allAvail[i % allAvail.Count])));
 
-            gridUI.SetStoragePage(1);
+            gridUI.SetStoragePage(0);
             gridUI.RefreshAllUISync();
             statusUI.Refresh();
+            RenderCanvasToPng(cam, capDir + "/main_plain.png");
             RelicBlock hoveredBoard = rm.GetBlockAt(1, 2);
-            if (hoveredBoard != null)
-            {
-                tooltip.Show(hoveredBoard);
-                gridUI.ShowPlacementPreview(hoveredBoard, new Vector2Int(2, 1));
-            }
+            void HoverBoard() => gridUI.placedBlocksContainer.GetComponentsInChildren<RelicBlockDraggable>(false)
+                .FirstOrDefault(d => d.blockData == hoveredBoard)?.NotifyHovered();
+            HoverBoard();
             RenderCanvasToPng(cam, capDir + "/main.png");
 
             // 2) main_en.png: 영어 상태
@@ -2744,11 +2832,7 @@ namespace Nytherion.Editor
             gridUI.HandleLanguageChanged();
             gridUI.RefreshAllUISync();
             statusUI.Refresh();
-            if (hoveredBoard != null)
-            {
-                tooltip.Show(hoveredBoard);
-                gridUI.ShowPlacementPreview(hoveredBoard, new Vector2Int(2, 1));
-            }
+            HoverBoard();
             RenderCanvasToPng(cam, capDir + "/main_en.png");
 
             // 3) desc5.png: 한국어 복귀 + main.png와 다른 5x5 영향 유물(풍요의 주머니 우선)
@@ -2768,7 +2852,7 @@ namespace Nytherion.Editor
                     return (maxX - minX > 2) || (maxY - minY > 2);
                 })
                 ?? allAvail[0];
-            tooltip.Show(new RelicBlock(Object.Instantiate(fiveByFive)));
+            tooltip.Show(new RelicBlock(Object.Instantiate(fiveByFive)), gridUI.GetStorageSlotObjects()[8].GetComponentInChildren<RelicBlockDraggable>(false));
             RenderCanvasToPng(cam, capDir + "/desc5.png");
 
             // 4) filter.png: 필터 창 열림
@@ -2786,18 +2870,16 @@ namespace Nytherion.Editor
             {
                 targetEntry.OnPointerEnter(null);
                 RectTransform setTtRt = cloneRoot.transform.Find("SetEffectTooltip") as RectTransform;
-                if (setTtRt != null) setTtRt.anchoredPosition = new Vector2((Layout.OriginX + 54f - 2f) * Layout.DotToPx, -(Layout.OriginY + 36f - 2f) * Layout.DotToPx);
+                if (setTtRt != null) setTtRt.anchoredPosition = new Vector2(84f * Layout.DotToPx, -50f * Layout.DotToPx);
                 RenderCanvasToPng(cam, capDir + "/set_tooltip.png");
                 targetEntry.OnPointerExit(null);
             }
 
-            // 6) dismantle.png: 분해 창 28개 등록 (2쪽)
+            // 6) dismantle.png: 분해 창 41개 등록 (1쪽)
             dismantle.Toggle();
-            for (int i = 0; i < 28 && i < storage.Count; i++) dismantle.TryStage(storage[i]);
-            dismantle.SetPage(1);
+            for (int i = 0; i < 41 && i < storage.Count; i++) dismantle.TryStage(storage[i]);
+            dismantle.SetPage(0);
             dismantle.Refresh();
-            var stagedSample = rm.GetDismantleBlocks().FirstOrDefault();
-            if (stagedSample != null) tooltip.Show(stagedSample);
             RenderCanvasToPng(cam, capDir + "/dismantle.png");
 
             // 7) dismantle_empty.png: 빈 분해 창 + 등급 목록 열림
@@ -2835,7 +2917,7 @@ namespace Nytherion.Editor
             Object.DestroyImmediate(tempList);
             dismantle.Close();
 
-            sb.AppendLine("PASS [C] 7종 1920x1080 RenderTexture 캡처 저장 완료 (output/relic-window/capture/)");
+            sb.AppendLine("PASS [C] 8종 1920x1080 RenderTexture 캡처 저장 완료 (output/relic-window/capture/)");
         }
 
         private static void RenderCanvasToPng(Camera cam, string filePath)

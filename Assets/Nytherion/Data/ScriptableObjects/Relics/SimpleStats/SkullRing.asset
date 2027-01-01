@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Skull Ring
   koreanName: "\uD574\uACE8 \uBC18\uC9C0"
-  description_KR: "• 치명타 피해 +25% (레벨당 +5%)"
-  description_EN: "• Crit Damage +25% (+5% / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uCE58\uBA85\uD0C0 \uD53C\uD574 +25% (\uB808\uBCA8\uB2F9
+    +5%)"
+  description_EN: "\u2022 Crit Damage +25% (+5% / Lv)"
   Image: {fileID: 21300000, guid: 562652bc2ccd54b46a89ece4420f4121, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071700472005005
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -37,9 +58,10 @@ MonoBehaviour:
   - offset: {x: 1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 4
   simpleStatModifiers:
   - stat: 14
     value: 0.25

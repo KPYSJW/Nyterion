@@ -94,6 +94,13 @@ namespace Nytherion.GamePlay.Combat
             float? effectiveDamageMultiplier = null)
         {
             Vector3 spawnPos = spawnPosition ?? new Vector3(firePoint.position.x, firePoint.position.y, 0f) + spawnOffset;
+            Vector2 normalizedDir = GetProjectileDirection(direction).normalized;
+            float angle = Mathf.Atan2(normalizedDir.y, normalizedDir.x) * Mathf.Rad2Deg;
+            if (weaponData != null)
+            {
+                angle += weaponData.projectileRotationOffset;
+            }
+            Quaternion initialRotation = Quaternion.AngleAxis(angle, Vector3.forward);
             
             GameObject projectile;
             bool useChargedProjectile = weaponData != null && weaponData.chargedProjectilePrefab != null &&
@@ -101,11 +108,11 @@ namespace Nytherion.GamePlay.Combat
             GameObject projectilePrefab = GetProjectilePrefab(useChargedProjectile);
             if (projectilePrefab != null)
             {
-                projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePrefab, spawnPos, Quaternion.identity);
+                projectile = ObjectPoolManager.Instance.SpawnFromPool(projectilePrefab, spawnPos, initialRotation);
             }
             else
             {
-                projectile = ObjectPoolManager.Instance.SpawnFromPool(GetProjectilePoolTag(), spawnPos, Quaternion.identity);
+                projectile = ObjectPoolManager.Instance.SpawnFromPool(GetProjectilePoolTag(), spawnPos, initialRotation);
             }
 
             if (projectile == null) return null;
@@ -124,13 +131,7 @@ namespace Nytherion.GamePlay.Combat
 
             ApplyProjectileVisual(projectile, useChargedProjectile);
 
-            Vector2 normalizedDir = GetProjectileDirection(direction).normalized;
-            float angle = Mathf.Atan2(normalizedDir.y, normalizedDir.x) * Mathf.Rad2Deg;
-            if (weaponData != null)
-            {
-                angle += weaponData.projectileRotationOffset;
-            }
-            projectile.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            projectile.transform.rotation = initialRotation;
 
             //  Rigidbody2D가 있으면 속도 적용
             Rigidbody2D rb;

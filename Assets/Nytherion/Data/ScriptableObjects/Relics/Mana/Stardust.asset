@@ -15,21 +15,39 @@ MonoBehaviour:
   relicName: Stardust
   koreanName: "\uBCC4\uBE5B\uAC00\uB8E8"
   englishName: Stardust
-  description_KR: "[적 처치 시]\n• 마나 +3 회복 (레벨당 +1)"
-  description_EN: "[On Kill]\n• Restore +3 Mana (+1 / Lv)"
+  description_KR: "[\uC801 \uCC98\uCE58 \uC2DC]\n\u2022 \uB9C8\uB098 +3 \uD68C\uBCF5
+    (\uB808\uBCA8\uB2F9 +1)"
+  description_EN: "[On Kill]\n\u2022 Restore +3 Mana (+1 / Lv)"
   Image: {fileID: 21300000, guid: 8cef2b57eb9960f46b210f1a51668ae4, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -43,10 +61,10 @@ MonoBehaviour:
   - offset: {x: 2, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 256
   simpleStatModifiers: []
   references:
     version: 2

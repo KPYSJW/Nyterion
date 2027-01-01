@@ -97,6 +97,12 @@ namespace Nytherion.Editor
         public static void Apply()
         {
             Directory.CreateDirectory(Output);
+            if (File.Exists("Assets/Prefabs/UI/Inventory/Window/InventorySlot_Window.prefab"))
+            {
+                Debug.LogWarning("[InventorySlotFrameSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 옛 슬롯 테두리 설정을 건너뜁니다.");
+                File.WriteAllText(Output + "/setup.txt", "SKIP 확정 인벤토리 본 화면 디자인 사용 중");
+                return;
+            }
             foreach (string name in SpriteNames)
             {
                 string path = ArtPath + name + ".png";

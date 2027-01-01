@@ -18,9 +18,9 @@ namespace Nytherion.Data.ScriptableObjects.Relics
     {
         private const string ActiveTierColorHex = "#FFFFFF";
         private const string InactiveTierColorHex = "#808080";
-        private const string WindowDescriptionColorHex = "#CFC4B0";
+        private const string WindowDescriptionColorHex = "#C4D2DC";
         private const string WindowActiveTierColorHex = "#FFFFFF";
-        private const string WindowInactiveTierColorHex = "#77716A";
+        private const string WindowInactiveTierColorHex = "#6D7A88";
 
         [Header("UI 표시")]
         public string setName_KR;

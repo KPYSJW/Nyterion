@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Laurel Sprig
   koreanName: "\uC6D4\uACC4\uC218 \uAC00\uC9C0"
-  description_KR: "• 치명타 확률 +8% (레벨당 +1.5%)"
-  description_EN: "• Crit Chance +8% (+1.5% / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uCE58\uBA85\uD0C0 \uD655\uB960 +8% (\uB808\uBCA8\uB2F9
+    +1.5%)"
+  description_EN: "\u2022 Crit Chance +8% (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: 652e5238deb680547a71c34c1dcbc799, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071712345678901
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 1, y: 0}
     type: 1
@@ -40,9 +61,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 4
   simpleStatModifiers:
   - stat: 13
     value: 0.08

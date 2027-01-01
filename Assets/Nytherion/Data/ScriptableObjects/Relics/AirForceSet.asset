@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66ec21aca54c46cf9bedfe6d1a690647, type: 3}
+  m_Name: AirForceSet
+  m_EditorClassIdentifier: 
+  setName_KR: "\uACF5\uAD70"
+  setName_EN: Air Force
+  statusIcon: {fileID: 21300000, guid: 3ea6ad284aaded440a5ba5a1b91fa59f, type: 3}
+  windowEmblem: {fileID: 21300000, guid: f75e5e64942dfac41b7aaf506205b2c6, type: 3}
+  filterBase: {fileID: 21300000, guid: 0dce4f11150f54348a0e0269e4dc6e17, type: 3}
+  badgeBackgroundColor: {r: 0.14901961, g: 0.22745098, b: 0.3764706, a: 0.9607843}
+  badgeTextColor: {r: 1, g: 1, b: 1, a: 1}
+  description_KR: "\uBC1C\uD0A4\uB9AC\uC758 \uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0
+    \uD638\uC704 \uB4DC\uB860\uC744 \uBD80\uB985\uB2C8\uB2E4."
+  description_EN: Boosts Valkyrie's mobility and calls in escort drones.
+  synergySeriesId: AirForceSeries
+  bonusModules:
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911 \uC774\uB3D9 \uC18D\uB3C4
+      +8%"
+    description_EN: +8% move speed while riding Valkyrie
+    condition:
+      rid: 3880258608842145816
+    effects:
+    - rid: 3880258608842145817
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911 \uC774\uB3D9 \uC18D\uB3C4
+      +8%, \uD568\uAED8 \uACF5\uACA9\uD558\uB294 \uD638\uC704 \uB4DC\uB860 1\uB300"
+    description_EN: +8% move speed while riding Valkyrie, 1 escort drone that attacks
+      with you
+    condition:
+      rid: 3880258608842145818
+    effects:
+    - rid: 3880258608842145819
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911 \uC774\uB3D9 \uC18D\uB3C4
+      +8%, \uD568\uAED8 \uACF5\uACA9\uD558\uB294 \uD638\uC704 \uB4DC\uB860 2\uB300"
+    description_EN: +8% move speed while riding Valkyrie, 2 escort drones that attack
+      with you
+    condition:
+      rid: 3880258608842145820
+    effects:
+    - rid: 3880258608842145821
+  linkedTranscendenceEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3880258608842145816
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: AirForceSeries
+        measure: 1
+        requiredChainLength: 2
+    - rid: 3880258608842145817
+      type: {class: AirForceSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        mountedMoveSpeedBonus: 0.08
+        escortDroneCount: 0
+        escortDronePrefab: {fileID: 4098510704473620370, guid: b913b5f86dd5be14fb1d6538f4699e78, type: 3}
+        escortProjectilePrefab: {fileID: 7931700060586083797, guid: baab91d7ca5ce8647bd6bf90925ac5c7, type: 3}
+        escortPlasmaProjectilePrefab: {fileID: 1492427351976221122, guid: 399c2065fc869354581d91ca9400de7d, type: 3}
+        escortMuzzlePrefab: {fileID: 2200445560209019633, guid: 98397d63d8fc56a4f982ad5bfd64674b, type: 3}
+        escortPlasmaMuzzlePrefab: {fileID: 1227089051520403035, guid: 0151881637998d147b2883090c0cbe86, type: 3}
+    - rid: 3880258608842145818
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: AirForceSeries
+        measure: 1
+        requiredChainLength: 4
+    - rid: 3880258608842145819
+      type: {class: AirForceSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        mountedMoveSpeedBonus: 0.08
+        escortDroneCount: 1
+        escortDronePrefab: {fileID: 4098510704473620370, guid: b913b5f86dd5be14fb1d6538f4699e78, type: 3}
+        escortProjectilePrefab: {fileID: 7931700060586083797, guid: baab91d7ca5ce8647bd6bf90925ac5c7, type: 3}
+        escortPlasmaProjectilePrefab: {fileID: 1492427351976221122, guid: 399c2065fc869354581d91ca9400de7d, type: 3}
+        escortMuzzlePrefab: {fileID: 2200445560209019633, guid: 98397d63d8fc56a4f982ad5bfd64674b, type: 3}
+        escortPlasmaMuzzlePrefab: {fileID: 1227089051520403035, guid: 0151881637998d147b2883090c0cbe86, type: 3}
+    - rid: 3880258608842145820
+      type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        targetSeriesId: AirForceSeries
+        measure: 1
+        requiredChainLength: 6
+    - rid: 3880258608842145821
+      type: {class: AirForceSetBonusEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        mountedMoveSpeedBonus: 0.08
+        escortDroneCount: 2
+        escortDronePrefab: {fileID: 4098510704473620370, guid: b913b5f86dd5be14fb1d6538f4699e78, type: 3}
+        escortProjectilePrefab: {fileID: 7931700060586083797, guid: baab91d7ca5ce8647bd6bf90925ac5c7, type: 3}
+        escortPlasmaProjectilePrefab: {fileID: 1492427351976221122, guid: 399c2065fc869354581d91ca9400de7d, type: 3}
+        escortMuzzlePrefab: {fileID: 2200445560209019633, guid: 98397d63d8fc56a4f982ad5bfd64674b, type: 3}
+        escortPlasmaMuzzlePrefab: {fileID: 1227089051520403035, guid: 0151881637998d147b2883090c0cbe86, type: 3}

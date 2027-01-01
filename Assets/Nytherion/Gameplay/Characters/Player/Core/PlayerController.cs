@@ -58,6 +58,33 @@ namespace Nytherion.GamePlay.Characters.Player
         public bool IsDashing { get; set; } = false;
         public bool IsKnockedBack { get; private set; } = false;
         public float LastDashTime { get; set; } = -999f;
+        public bool IsExternalControlLocked => externalControlLocks.Count > 0;
+
+        private readonly List<object> externalControlLocks = new List<object>(2);
+
+        public void SetExternalControlLock(object source, bool locked)
+        {
+            if (source == null) return;
+            if (locked)
+            {
+                if (!externalControlLocks.Contains(source))
+                {
+                    externalControlLocks.Add(source);
+                }
+                if (IsDashing)
+                {
+                    ChangeState(new IdleState());
+                }
+                if (rb != null)
+                {
+                    rb.velocity = Vector2.zero;
+                }
+            }
+            else
+            {
+                externalControlLocks.Remove(source);
+            }
+        }
 
         private InputManager inputManager;
         private PlayerManager playerManager;
@@ -303,6 +330,11 @@ namespace Nytherion.GamePlay.Characters.Player
 
             Vector2 moveInput = MoveInput;
 
+            if (IsExternalControlLocked)
+            {
+                return;
+            }
+
             if (IsKnockedBack)
             {
                 HandleSpriteFlip();
@@ -325,6 +357,12 @@ namespace Nytherion.GamePlay.Characters.Player
                 return;
             }
 
+            if (IsExternalControlLocked)
+            {
+                if (rb != null) rb.velocity = Vector2.zero;
+                return;
+            }
+
             if (IsKnockedBack)
             {
                 UpdateKnockback();
@@ -336,7 +374,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         public void HandleMovement()
         {
-            if (IsDashing || IsKnockedBack)
+            if (IsDashing || IsKnockedBack || IsExternalControlLocked)
             {
                 return;
             }
@@ -568,6 +606,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void OnDisable()
         {
+            externalControlLocks.Clear();
             RestoreAnimationSpeed();
             if (dashProtectionActive)
             {

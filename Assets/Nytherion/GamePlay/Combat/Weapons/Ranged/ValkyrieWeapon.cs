@@ -4,6 +4,7 @@ using Nytherion.GamePlay.Characters.Player;
 using Nytherion.Gameplay.Relics.Modules;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 namespace Nytherion.GamePlay.Combat
 {
@@ -14,6 +15,33 @@ namespace Nytherion.GamePlay.Combat
         UpRight = 2,
         Down = 3,
         Up = 4
+    }
+
+    [System.Serializable]
+    public struct ValkyrieArmsSpriteSet
+    {
+        public int columnsPerRow;
+        public Sprite[] bodySprites;
+        public Sprite[] glowSprites;
+        public Sprite[] ghostSprites;
+        public Sprite[] heat1BodySprites;
+        public Sprite[] heat2BodySprites;
+        public Sprite[] heat3BodySprites;
+
+        public Sprite[] GetBodySpritesForHeatStage(int heatStage)
+        {
+            switch (heatStage)
+            {
+                case 1:
+                    return heat1BodySprites != null && heat1BodySprites.Length > 0 ? heat1BodySprites : bodySprites;
+                case 2:
+                    return heat2BodySprites != null && heat2BodySprites.Length > 0 ? heat2BodySprites : bodySprites;
+                case 3:
+                    return heat3BodySprites != null && heat3BodySprites.Length > 0 ? heat3BodySprites : bodySprites;
+                default:
+                    return bodySprites;
+            }
+        }
     }
 
     /// <summary>
@@ -63,6 +91,68 @@ namespace Nytherion.GamePlay.Combat
         private static readonly Vector2 LaserOriginRight = new Vector2(0.466f, -0.074f);
         private static readonly Vector2 LaserOriginUpRight = new Vector2(0.340f, 0.100f);
         private static readonly Vector2 LaserOriginUp = new Vector2(0f, 0.180f);
+
+        // 회전 총열(개틀링) 오른쪽 방향 기준 총구 로컬 좌표 (flipX 시 X 부호 반전)
+        private static readonly Vector2 GatlingLeftMuzzleDown = new Vector2(0.3531f, -0.5563f);
+        private static readonly Vector2 GatlingRightMuzzleDown = new Vector2(-0.3531f, -0.5563f);
+        private static readonly Vector2 GatlingLeftMuzzleDownRight = new Vector2(0.6911f, -0.3096f);
+        private static readonly Vector2 GatlingRightMuzzleDownRight = new Vector2(0.1662f, -0.6005f);
+        private static readonly Vector2 GatlingLeftMuzzleRight = new Vector2(0.6406f, 0.0555f);
+        private static readonly Vector2 GatlingRightMuzzleRight = new Vector2(0.6406f, -0.3793f);
+        private static readonly Vector2 GatlingLeftMuzzleUpRight = new Vector2(0.1662f, 0.2766f);
+        private static readonly Vector2 GatlingRightMuzzleUpRight = new Vector2(0.6911f, -0.0143f);
+        private static readonly Vector2 GatlingLeftMuzzleUp = new Vector2(-0.3531f, 0.2325f);
+        private static readonly Vector2 GatlingRightMuzzleUp = new Vector2(0.3531f, 0.2325f);
+
+        // 회전 총열(개틀링) 탄피 배출 로컬 좌표 (flipX 시 X 부호 반전)
+        private static readonly Vector2 GatlingLeftCasingDown = new Vector2(0.4688f, -0.1635f);
+        private static readonly Vector2 GatlingRightCasingDown = new Vector2(-0.4688f, -0.1635f);
+        private static readonly Vector2 GatlingLeftCasingDownRight = new Vector2(0.3902f, 0.0395f);
+        private static readonly Vector2 GatlingRightCasingDownRight = new Vector2(-0.3065f, -0.3467f);
+        private static readonly Vector2 GatlingLeftCasingRight = new Vector2(0.0625f, 0.1636f);
+        private static readonly Vector2 GatlingRightCasingRight = new Vector2(0.0625f, -0.4136f);
+        private static readonly Vector2 GatlingLeftCasingUpRight = new Vector2(-0.3065f, 0.0967f);
+        private static readonly Vector2 GatlingRightCasingUpRight = new Vector2(0.3902f, -0.2895f);
+        private static readonly Vector2 GatlingLeftCasingUp = new Vector2(-0.4688f, -0.0865f);
+        private static readonly Vector2 GatlingRightCasingUp = new Vector2(0.4688f, -0.0865f);
+
+        // 유도 미사일 발사대 4발 로컬 좌표 [shotIndex 0..3, dirIndex 0:Down, 1:DownRight, 2:Right, 3:UpRight, 4:Up]
+        private static readonly Vector2[,] MissilePodLocalOffsets =
+        {
+            {
+                new Vector2(0.4437f, 0.2452f),
+                new Vector2(0.1416f, 0.3835f),
+                new Vector2(-0.2812f, 0.3452f),
+                new Vector2(-0.518f, 0.1261f),
+                new Vector2(-0.4437f, -0.1012f)
+            },
+            {
+                new Vector2(-0.4437f, 0.149f),
+                new Vector2(-0.4134f, -0.0536f),
+                new Vector2(-0.125f, -0.2012f),
+                new Vector2(0.2461f, -0.168f),
+                new Vector2(0.4437f, -0.005f)
+            },
+            {
+                new Vector2(0.4437f, 0.149f),
+                new Vector2(0.2461f, 0.312f),
+                new Vector2(-0.125f, 0.3452f),
+                new Vector2(-0.4134f, 0.1976f),
+                new Vector2(-0.4437f, -0.005f)
+            },
+            {
+                new Vector2(-0.4437f, 0.2452f),
+                new Vector2(-0.518f, 0.0179f),
+                new Vector2(-0.2812f, -0.2012f),
+                new Vector2(0.1416f, -0.2395f),
+                new Vector2(0.4437f, -0.1012f)
+            }
+        };
+
+        private const float RotaryMinConvergeDistance = 2.5f;
+        private const float RotaryMinHoldWindow = 0.25f;
+        private const float RotaryBarrelStartFps = 8f;
+        private const float RotaryBarrelMaxFps = 24f;
 
         [Header("드론 렌더러 및 총구")]
         [SerializeField] private SpriteRenderer shadowRenderer;
@@ -154,13 +244,23 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField, Min(0.1f)] private float bobPeriod = 1.6f;
         [SerializeField, Range(0f, 0.2f)] private float shadowMaxShrink = 0.06f;
 
+        [Header("무장 유물 외형 세트 (회전 총열 / 유도 미사일)")]
+        [SerializeField] private ValkyrieArmsSpriteSet gatBaseArms;
+        [SerializeField] private ValkyrieArmsSpriteSet gatBoostArms;
+        [SerializeField] private ValkyrieArmsSpriteSet misBaseArms;
+        [SerializeField] private ValkyrieArmsSpriteSet misBoostArms;
+        [SerializeField] private ValkyrieArmsSpriteSet gatMisBaseArms;
+        [SerializeField] private ValkyrieArmsSpriteSet gatMisBoostArms;
+
         private PlayerEightDirectionSprite eightDirectionSprite;
         private PlayerCombat ownerCombat;
         private PlayerController ownerController;
         private Rigidbody2D ownerRigidbody;
         private SpriteRenderer ownerSpriteRenderer;
+        private SortingGroup ownerSortingGroup;
         private ValkyrieWeapon cloneMuzzleOwner;
         private ValkyrieDashEffectHost dashEffectHost;
+        private ValkyrieGatlingCasingHost casingHost;
 
         private bool initialized;
         private bool isDeathSubscribed;
@@ -174,6 +274,16 @@ namespace Nytherion.GamePlay.Combat
 
         private bool isThrusterVisualActive;
         private bool isShieldGlowActive;
+        private bool isRotaryBarrelVisualActive;
+        private bool isGuidedMissileVisualActive;
+        private bool isMissilePodEmptyVisual;
+        private int rotaryHeatStageVisual;
+        private float rotarySpinProgress;
+        private float timeSinceLastRotaryShot = float.PositiveInfinity;
+        private float rotaryBarrelPhase;
+        private int rotaryBarrelFrameIndex;
+        private int gatlingMuzzleVariantCounter;
+        private readonly Sprite[][] cachedArmsGhostSlices = new Sprite[30][];
         private float flameElapsed;
         private int lastFlameStateBand = -1;
         private bool hasCachedFlameBaseOrder;
@@ -236,6 +346,149 @@ namespace Nytherion.GamePlay.Combat
         public float ShotConvergeDistance => shotConvergeDistance;
         public int CurrentFlameStateBand => ResolveFlameStateBand();
         public ValkyrieDashEffectHost DashEffectHost => dashEffectHost;
+        public ValkyrieGatlingCasingHost CasingHost => casingHost;
+        public bool IsRotaryBarrelVisualActive => isRotaryBarrelVisualActive;
+        public bool IsGuidedMissileVisualActive => isGuidedMissileVisualActive;
+        public bool IsMissilePodEmptyVisual => isMissilePodEmptyVisual;
+        public int RotaryHeatStageVisual => rotaryHeatStageVisual;
+        public float RotarySpinProgress => rotarySpinProgress;
+        public int RotaryBarrelFrameIndex => rotaryBarrelFrameIndex;
+        public float CurrentEffectiveCooldown => EffectiveCooldown;
+
+        public float CurrentRotaryFireRateMultiplier
+        {
+            get
+            {
+                ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+                if (runtime == null || !runtime.IsRotaryBarrelActive) return 1f;
+                float progress = IsCloneWeapon && cloneMuzzleOwner != null
+                    ? cloneMuzzleOwner.rotarySpinProgress
+                    : rotarySpinProgress;
+                return Mathf.Lerp(1f, runtime.RotaryMaxFireRateMultiplier, Mathf.Clamp01(progress));
+            }
+        }
+
+        protected override float EffectiveCooldown
+        {
+            get
+            {
+                float baseCd = base.EffectiveCooldown;
+                if (baseCd <= 0f) return 0f;
+                ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+                if (runtime != null && runtime.IsRotaryBarrelActive)
+                {
+                    float fireRateMult = CurrentRotaryFireRateMultiplier;
+                    float rawCd = weaponData != null
+                        ? (weaponData.cooldown / PlayerAttackSpeedMultiplier) / Mathf.Max(1f, fireRateMult)
+                        : baseCd / Mathf.Max(1f, fireRateMult);
+                    return Mathf.Max(0.02f, rawCd);
+                }
+                return baseCd;
+            }
+        }
+
+        public bool ShouldDrawMuzzleBehindBack()
+        {
+            ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime == null || !runtime.IsRotaryBarrelActive || runtime.IsPlasmaMagazineActive) return false;
+            return currentFacing == ValkyrieFacing.Up || currentFacing == ValkyrieFacing.UpRight;
+        }
+
+        public int ConsumeGatlingMuzzleVariant(int variantCount)
+        {
+            if (variantCount <= 1) return 0;
+            int idx = gatlingMuzzleVariantCounter % variantCount;
+            gatlingMuzzleVariantCounter = (gatlingMuzzleVariantCounter + 1) % variantCount;
+            return idx;
+        }
+
+        public static void GetGatlingMuzzleLocalOffsets(ValkyrieFacing facing, bool flipX, out Vector2 leftOffset, out Vector2 rightOffset)
+        {
+            switch (facing)
+            {
+                case ValkyrieFacing.Down:
+                    leftOffset = GatlingLeftMuzzleDown;
+                    rightOffset = GatlingRightMuzzleDown;
+                    break;
+                case ValkyrieFacing.DownRight:
+                    leftOffset = GatlingLeftMuzzleDownRight;
+                    rightOffset = GatlingRightMuzzleDownRight;
+                    break;
+                case ValkyrieFacing.UpRight:
+                    leftOffset = GatlingLeftMuzzleUpRight;
+                    rightOffset = GatlingRightMuzzleUpRight;
+                    break;
+                case ValkyrieFacing.Up:
+                    leftOffset = GatlingLeftMuzzleUp;
+                    rightOffset = GatlingRightMuzzleUp;
+                    break;
+                default:
+                    leftOffset = GatlingLeftMuzzleRight;
+                    rightOffset = GatlingRightMuzzleRight;
+                    break;
+            }
+
+            if (flipX)
+            {
+                leftOffset.x = -leftOffset.x;
+                rightOffset.x = -rightOffset.x;
+            }
+        }
+
+        public static Vector2 GetGatlingCasingLocalOffset(ValkyrieFacing facing, bool flipX, bool isLeftGun)
+        {
+            Vector2 offset;
+            switch (facing)
+            {
+                case ValkyrieFacing.Down:
+                    offset = isLeftGun ? GatlingLeftCasingDown : GatlingRightCasingDown;
+                    break;
+                case ValkyrieFacing.DownRight:
+                    offset = isLeftGun ? GatlingLeftCasingDownRight : GatlingRightCasingDownRight;
+                    break;
+                case ValkyrieFacing.UpRight:
+                    offset = isLeftGun ? GatlingLeftCasingUpRight : GatlingRightCasingUpRight;
+                    break;
+                case ValkyrieFacing.Up:
+                    offset = isLeftGun ? GatlingLeftCasingUp : GatlingRightCasingUp;
+                    break;
+                default:
+                    offset = isLeftGun ? GatlingLeftCasingRight : GatlingRightCasingRight;
+                    break;
+            }
+
+            if (flipX) offset.x = -offset.x;
+            return offset;
+        }
+
+        public static Vector2 GetMissilePodLocalOffset(int shotIndex, ValkyrieFacing facing, bool flipX)
+        {
+            int safeShot = ((shotIndex % 4) + 4) % 4;
+            int dirRow = ToArmsDirectionRow(facing);
+            Vector2 offset = MissilePodLocalOffsets[safeShot, dirRow];
+            if (flipX) offset.x = -offset.x;
+            return offset;
+        }
+
+        public Vector3 GetMissileLaunchWorldPosition(int shotIndex)
+        {
+            Vector2 local = GetMissilePodLocalOffset(shotIndex, currentFacing, currentFlipX);
+            local.y += currentVerticalOffset;
+            return transform.TransformPoint(new Vector3(local.x, local.y, 0f));
+        }
+
+        private static int ToArmsDirectionRow(ValkyrieFacing facing)
+        {
+            switch (facing)
+            {
+                case ValkyrieFacing.Down: return 0;
+                case ValkyrieFacing.DownRight: return 1;
+                case ValkyrieFacing.Right: return 2;
+                case ValkyrieFacing.UpRight: return 3;
+                case ValkyrieFacing.Up: return 4;
+                default: return 2;
+            }
+        }
 
         public static void GetMuzzleLocalOffsets(ValkyrieFacing facing, bool flipX, out Vector2 leftOffset, out Vector2 rightOffset)
         {
@@ -396,6 +649,11 @@ namespace Nytherion.GamePlay.Combat
                 : 0;
 
             float cooldown = EffectiveCooldown > 0.001f ? EffectiveCooldown : 0.2f;
+            if (runtime != null && runtime.IsRotaryBarrelActive && weaponData != null)
+            {
+                float maxRateCooldown = Mathf.Max(0.02f, (weaponData.cooldown / PlayerAttackSpeedMultiplier) / Mathf.Max(1f, runtime.RotaryMaxFireRateMultiplier));
+                cooldown = Mathf.Min(cooldown, maxRateCooldown);
+            }
             float attacksPerSecond = 1f / cooldown;
             int projectilesPerAttack = shotsPerMuzzle + extra;
 
@@ -433,6 +691,57 @@ namespace Nytherion.GamePlay.Combat
             if (shieldGlowBackRenderer != null) shieldGlowBackRenderer.enabled = active;
             if (shieldGlowFrontRenderer != null) shieldGlowFrontRenderer.enabled = active;
             ApplyVisualFrame();
+        }
+
+        public void SetArmsVisualState(bool rotaryActive, bool missileActive, bool missilePodEmpty)
+        {
+            if (IsCloneWeapon) return;
+            bool changed = isRotaryBarrelVisualActive != rotaryActive ||
+                isGuidedMissileVisualActive != missileActive ||
+                isMissilePodEmptyVisual != missilePodEmpty;
+            isRotaryBarrelVisualActive = rotaryActive;
+            isGuidedMissileVisualActive = missileActive;
+            isMissilePodEmptyVisual = missileActive && missilePodEmpty;
+            if (!rotaryActive)
+            {
+                ResetRotaryBarrelState();
+            }
+            if (changed)
+            {
+                ApplySyncedTransformAndVisuals();
+            }
+        }
+
+        public void SetRotaryHeatStage(int stage)
+        {
+            if (IsCloneWeapon) return;
+            int clamped = Mathf.Clamp(stage, 0, 3);
+            if (rotaryHeatStageVisual == clamped) return;
+            rotaryHeatStageVisual = clamped;
+            ApplyVisualFrame();
+        }
+
+        public void CancelPendingBurstForOverheat()
+        {
+            if (IsCloneWeapon) return;
+            ClearPendingBurst();
+        }
+
+        public void ResetRotaryBarrelState()
+        {
+            rotarySpinProgress = 0f;
+            timeSinceLastRotaryShot = float.PositiveInfinity;
+            rotaryBarrelPhase = 0f;
+            rotaryBarrelFrameIndex = 0;
+            rotaryHeatStageVisual = 0;
+        }
+
+        public void ClearCasings()
+        {
+            if (casingHost != null)
+            {
+                casingHost.ClearAll();
+            }
         }
 
         public void PlayMountedDashEffect(Vector2 direction, float distance, float duration)
@@ -580,6 +889,28 @@ namespace Nytherion.GamePlay.Combat
             RequestPoolPrewarm();
         }
 
+        public override bool CanAttack()
+        {
+            if (!IsCloneWeapon)
+            {
+                ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+                if (runtime != null && runtime.IsRotaryOverheated)
+                {
+                    return false;
+                }
+            }
+            return base.CanAttack();
+        }
+
+        public override void SetAttackHeld(bool held)
+        {
+            base.SetAttackHeld(held);
+            if (held && !IsCloneWeapon)
+            {
+                ResolveRelicRuntime()?.NotifyAttackPressedWhileOverheated();
+            }
+        }
+
         public override void Attack(Vector2 direction, Vector3 targetPosition = default)
         {
             if (!initialized && !IsCloneWeapon && weaponData != null)
@@ -594,9 +925,33 @@ namespace Nytherion.GamePlay.Combat
             bool fireLeft = nextFireLeft;
             lastFiredLeft = fireLeft;
             nextFireLeft = !fireLeft;
-            lastAttackTime = Time.time;
 
             ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+            bool rotaryActive = runtime != null && runtime.IsRotaryBarrelActive;
+            if (rotaryActive)
+            {
+                float cooldown = EffectiveCooldown;
+                float holdWindow = Mathf.Max(RotaryMinHoldWindow, cooldown * 1.5f);
+                float elapsed = Time.time - lastAttackTime;
+                float overrun = elapsed - cooldown;
+                float carry = 0f;
+                if (overrun > 0f && timeSinceLastRotaryShot <= holdWindow)
+                {
+                    // 프레임 간격보다 쿨타임이 조금 길 때 손실을 줄이되 최대 한 프레임분만 이월합니다.
+                    carry = Mathf.Min(overrun, Mathf.Min(Time.deltaTime, cooldown * 0.99f));
+                }
+                lastAttackTime = Time.time - carry;
+                timeSinceLastRotaryShot = 0f;
+                if (!IsCloneWeapon)
+                {
+                    runtime.NotifyRotaryShotFired(holdWindow);
+                }
+            }
+            else
+            {
+                lastAttackTime = Time.time;
+            }
+
             int shotsPerMuzzle = 1;
             float burstDmgMult = 1f;
             float shotInterval = 0f;
@@ -617,12 +972,18 @@ namespace Nytherion.GamePlay.Combat
             float plasmaDmgMult = runtime != null && runtime.IsPlasmaMagazineActive
                 ? runtime.PlasmaDirectDamageMultiplier
                 : 1f;
+            float rotaryDmgMult = rotaryActive
+                ? runtime.RotaryDamageMultiplier
+                : 1f;
+            float heatDmgMult = !IsCloneWeapon && rotaryActive
+                ? runtime.CurrentRotaryHeatDamageMultiplier
+                : 1f;
 
             FireSingleMuzzleShot(
                 fireLeft,
                 direction,
                 targetPosition,
-                burstDmgMult * plasmaDmgMult,
+                burstDmgMult * plasmaDmgMult * rotaryDmgMult * heatDmgMult,
                 includeExtraProjectiles: true,
                 triggerRangedAttackEvent: true);
 
@@ -666,6 +1027,10 @@ namespace Nytherion.GamePlay.Combat
             }
             else
             {
+                // 발사 프레임에 LateUpdate보다 먼저 실행되어도 몸 방향과 총구 좌표를 현재 조준에 맞춥니다.
+                Vector2 syncAim = (Vector2)targetPosition - ResolveOwnerPosition();
+                if (syncAim.sqrMagnitude <= 0.0001f) syncAim = fallbackDirection;
+                eightDirectionSprite?.SyncDirectionNow(syncAim);
                 SyncPoseAndVisuals(0f);
                 activeMuzzle = fireLeft ? leftMuzzle : rightMuzzle;
                 if (activeMuzzle == null) activeMuzzle = transform;
@@ -685,6 +1050,7 @@ namespace Nytherion.GamePlay.Combat
                 recoilSide = fireLeft ? RecoilSide.Left : RecoilSide.Right;
                 recoilElapsed = 0f;
                 ApplyVisualFrame();
+                TryEjectGatlingCasing(fireLeft);
             }
 
             FireProjectiles(
@@ -699,7 +1065,51 @@ namespace Nytherion.GamePlay.Combat
         private void Update()
         {
             if (Time.timeScale <= 0f) return;
+            StepRotaryBarrel(Time.deltaTime);
             StepBurst(Time.deltaTime);
+        }
+
+        /// <summary>
+        /// 회전 총열 가속·감속 및 총열 회전 프레임을 경과 시간만큼 진행합니다.
+        /// </summary>
+        public void StepRotaryBarrel(float deltaTime)
+        {
+            if (IsCloneWeapon || deltaTime <= 0f) return;
+            ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime == null || !runtime.IsRotaryBarrelActive)
+            {
+                if (rotarySpinProgress > 0f)
+                {
+                    ResetRotaryBarrelState();
+                }
+                return;
+            }
+
+            if (!float.IsPositiveInfinity(timeSinceLastRotaryShot))
+            {
+                timeSinceLastRotaryShot += deltaTime;
+            }
+
+            float holdWindow = Mathf.Max(RotaryMinHoldWindow, EffectiveCooldown * 1.5f);
+            bool isFiring = timeSinceLastRotaryShot <= holdWindow;
+
+            if (isFiring)
+            {
+                rotarySpinProgress = Mathf.Min(1f, rotarySpinProgress + deltaTime / Mathf.Max(0.05f, runtime.RotarySpinUpDuration));
+            }
+            else
+            {
+                rotarySpinProgress = Mathf.Max(0f, rotarySpinProgress - deltaTime / Mathf.Max(0.05f, runtime.RotarySpinDownDuration));
+            }
+
+            if (isFiring || rotarySpinProgress > 0.0001f)
+            {
+                float fps = isFiring
+                    ? Mathf.Lerp(RotaryBarrelStartFps, RotaryBarrelMaxFps, rotarySpinProgress)
+                    : Mathf.Lerp(0f, RotaryBarrelMaxFps, rotarySpinProgress);
+                rotaryBarrelPhase += fps * deltaTime;
+                rotaryBarrelFrameIndex = Mathf.FloorToInt(rotaryBarrelPhase) & 3;
+            }
         }
 
         /// <summary>
@@ -717,17 +1127,29 @@ namespace Nytherion.GamePlay.Combat
             burstShotTimer -= deltaTime;
             while (pendingBurstShots > 0 && burstShotTimer <= 0.00001f)
             {
-                pendingBurstShots--;
                 ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+                if (!IsCloneWeapon && runtime != null && runtime.IsRotaryOverheated)
+                {
+                    ClearPendingBurst();
+                    return;
+                }
+
+                pendingBurstShots--;
                 float plasmaDmgMult = runtime != null && runtime.IsPlasmaMagazineActive
                     ? runtime.PlasmaDirectDamageMultiplier
+                    : 1f;
+                float rotaryDmgMult = runtime != null && runtime.IsRotaryBarrelActive
+                    ? runtime.RotaryDamageMultiplier
+                    : 1f;
+                float heatDmgMult = !IsCloneWeapon && runtime != null && runtime.IsRotaryBarrelActive
+                    ? runtime.CurrentRotaryHeatDamageMultiplier
                     : 1f;
 
                 FireSingleMuzzleShot(
                     burstFireLeft,
                     burstFallbackDirection,
                     burstTargetPosition,
-                    burstDamageMultiplier * plasmaDmgMult,
+                    burstDamageMultiplier * plasmaDmgMult * rotaryDmgMult * heatDmgMult,
                     includeExtraProjectiles: false,
                     triggerRangedAttackEvent: false);
 
@@ -754,6 +1176,10 @@ namespace Nytherion.GamePlay.Combat
             {
                 return runtime.PlasmaProjectilePrefab;
             }
+            if (runtime != null && runtime.IsRotaryBarrelActive && runtime.GatlingProjectilePrefab != null)
+            {
+                return runtime.GatlingProjectilePrefab;
+            }
             return base.GetProjectilePrefab(useChargedProjectile);
         }
 
@@ -764,6 +1190,10 @@ namespace Nytherion.GamePlay.Combat
             {
                 return runtime.PlasmaMuzzlePrefab;
             }
+            if (runtime != null && runtime.IsRotaryBarrelActive && runtime.GatlingMuzzlePrefab != null)
+            {
+                return runtime.GatlingMuzzlePrefab;
+            }
             return base.GetFireEffectPrefab();
         }
 
@@ -773,6 +1203,10 @@ namespace Nytherion.GamePlay.Combat
             if (runtime != null && runtime.IsPlasmaMagazineActive && runtime.PlasmaProjectilePrefab != null)
             {
                 return runtime.PlasmaProjectilePrefab.name;
+            }
+            if (runtime != null && runtime.IsRotaryBarrelActive && runtime.GatlingProjectilePrefab != null)
+            {
+                return runtime.GatlingProjectilePrefab.name;
             }
             return base.GetProjectilePoolTag();
         }
@@ -859,6 +1293,7 @@ namespace Nytherion.GamePlay.Combat
 
         private void HandlePlayerStatsChanged()
         {
+            if (this == null) return;
             RequestPoolPrewarm();
         }
 
@@ -867,8 +1302,27 @@ namespace Nytherion.GamePlay.Combat
             if (projectile == null) return;
             if (frontRenderer != null && projectile.TryGetComponent(out SpriteRenderer projSprite))
             {
+                int normalOrder = Mathf.Max(10, frontRenderer.sortingOrder + 1);
                 projSprite.sortingLayerID = frontRenderer.sortingLayerID;
-                projSprite.sortingOrder = Mathf.Max(10, frontRenderer.sortingOrder + 1);
+                projSprite.sortingOrder = normalOrder;
+
+                if (!IsCloneWeapon)
+                {
+                    int playerGroupOrder = ownerSortingGroup != null ? ownerSortingGroup.sortingOrder : 2;
+                    // 바닥(-10)·벽(-1, 0)보다 위(>= 1)이면서 플레이어 SortingGroup(2)보다 낮은 순서로 시작해
+                    // 중앙 피벗 탄의 뒤쪽 꼬리가 총열과 불꽃 뿌리를 덮지 않게 합니다.
+                    int spawnOrder = Mathf.Max(1, playerGroupOrder - 1);
+                    float spriteWorldWidth = projSprite.sprite != null
+                        ? (projSprite.sprite.rect.width / Mathf.Max(1f, projSprite.sprite.pixelsPerUnit))
+                        : 0.75f;
+                    float halfLength = spriteWorldWidth * 0.5f * Mathf.Abs(projectile.transform.lossyScale.x) * Mathf.Max(0.1f, EffectSizeMultiplier);
+
+                    if (!projectile.TryGetComponent(out ValkyrieProjectileSortingOrder sortingOrderCtrl))
+                    {
+                        sortingOrderCtrl = projectile.AddComponent<ValkyrieProjectileSortingOrder>();
+                    }
+                    sortingOrderCtrl.ConfigureSpawnOrder(projectile.transform.position, halfLength, spawnOrder, normalOrder);
+                }
             }
 
             if (projectile.TryGetComponent(out PlasmaExplosionModifier plasmaModifier))
@@ -1120,7 +1574,16 @@ namespace Nytherion.GamePlay.Combat
                 if (shadowSprite != null) shadowRenderer.sprite = shadowSprite;
             }
 
-            GetMuzzleLocalOffsets(currentFacing, currentFlipX, out Vector2 leftBase, out Vector2 rightBase);
+            Vector2 leftBase;
+            Vector2 rightBase;
+            if (isRotaryBarrelVisualActive)
+            {
+                GetGatlingMuzzleLocalOffsets(currentFacing, currentFlipX, out leftBase, out rightBase);
+            }
+            else
+            {
+                GetMuzzleLocalOffsets(currentFacing, currentFlipX, out leftBase, out rightBase);
+            }
             if (leftMuzzle != null)
             {
                 leftMuzzle.localPosition = new Vector3(leftBase.x, leftBase.y + currentVerticalOffset, 0f);
@@ -1133,24 +1596,145 @@ namespace Nytherion.GamePlay.Combat
             ApplyVisualFrame();
         }
 
+        private bool TryResolveActiveArmsSpriteSet(bool boost, out ValkyrieArmsSpriteSet set, out int column, out int setIndex)
+        {
+            set = default;
+            column = 0;
+            setIndex = -1;
+
+            bool hasGat = isRotaryBarrelVisualActive;
+            bool hasMis = isGuidedMissileVisualActive;
+            if (!hasGat && !hasMis) return false;
+
+            if (hasGat && hasMis)
+            {
+                set = boost ? gatMisBoostArms : gatMisBaseArms;
+                setIndex = boost ? 5 : 4;
+                column = (isMissilePodEmptyVisual ? 4 : 0) + (rotaryBarrelFrameIndex & 3);
+            }
+            else if (hasGat)
+            {
+                set = boost ? gatBoostArms : gatBaseArms;
+                setIndex = boost ? 1 : 0;
+                column = rotaryBarrelFrameIndex & 3;
+            }
+            else
+            {
+                set = boost ? misBoostArms : misBaseArms;
+                setIndex = boost ? 3 : 2;
+                column = (isMissilePodEmptyVisual ? 5 : 0) + EvaluateRecoilFrameIndex();
+            }
+
+            return set.columnsPerRow > 0 && set.bodySprites != null && set.bodySprites.Length >= 10 * set.columnsPerRow;
+        }
+
+        private static Sprite SampleArmsGrid(Sprite[] sprites, int columnsPerRow, int row, int column)
+        {
+            if (sprites == null || columnsPerRow <= 0) return null;
+            int safeCol = Mathf.Clamp(column, 0, columnsPerRow - 1);
+            int idx = row * columnsPerRow + safeCol;
+            if (idx < 0 || idx >= sprites.Length) return null;
+            return sprites[idx];
+        }
+
         private void ApplyVisualFrame()
         {
             int frameIndex = EvaluateRecoilFrameIndex();
-            Sprite[] backFrames = GetBackFrames(currentFacing, isThrusterVisualActive);
-            Sprite[] frontFrames = GetFrontFrames(currentFacing, isThrusterVisualActive);
+            bool useArmsSet = TryResolveActiveArmsSpriteSet(isThrusterVisualActive, out ValkyrieArmsSpriteSet armsSet, out int armsCol, out _);
+            int armsDirRow = ToArmsDirectionRow(currentFacing);
 
-            if (backRenderer != null && backFrames != null && backFrames.Length > 0)
+            if (useArmsSet)
             {
-                int safeIndex = Mathf.Clamp(frameIndex, 0, backFrames.Length - 1);
-                if (backFrames[safeIndex] != null) backRenderer.sprite = backFrames[safeIndex];
-                backRenderer.flipX = currentFlipX;
+                int backRow = armsDirRow * 2;
+                int frontRow = armsDirRow * 2 + 1;
+                Sprite[] activeBodySprites = isRotaryBarrelVisualActive
+                    ? armsSet.GetBodySpritesForHeatStage(rotaryHeatStageVisual)
+                    : armsSet.bodySprites;
+
+                if (backRenderer != null)
+                {
+                    Sprite backSp = SampleArmsGrid(activeBodySprites, armsSet.columnsPerRow, backRow, armsCol);
+                    if (backSp != null) backRenderer.sprite = backSp;
+                    backRenderer.flipX = currentFlipX;
+                }
+
+                if (frontRenderer != null)
+                {
+                    Sprite frontSp = SampleArmsGrid(activeBodySprites, armsSet.columnsPerRow, frontRow, armsCol);
+                    if (frontSp != null) frontRenderer.sprite = frontSp;
+                    frontRenderer.flipX = currentFlipX;
+                }
+
+                if (shieldGlowBackRenderer != null)
+                {
+                    if (isShieldGlowActive)
+                    {
+                        Sprite glowBackSp = SampleArmsGrid(armsSet.glowSprites, armsSet.columnsPerRow, backRow, armsCol);
+                        if (glowBackSp != null) shieldGlowBackRenderer.sprite = glowBackSp;
+                        shieldGlowBackRenderer.flipX = currentFlipX;
+                    }
+                    if (!IsCloneWeapon) shieldGlowBackRenderer.enabled = isShieldGlowActive;
+                }
+
+                if (shieldGlowFrontRenderer != null)
+                {
+                    if (isShieldGlowActive)
+                    {
+                        Sprite glowFrontSp = SampleArmsGrid(armsSet.glowSprites, armsSet.columnsPerRow, frontRow, armsCol);
+                        if (glowFrontSp != null) shieldGlowFrontRenderer.sprite = glowFrontSp;
+                        shieldGlowFrontRenderer.flipX = currentFlipX;
+                    }
+                    if (!IsCloneWeapon) shieldGlowFrontRenderer.enabled = isShieldGlowActive;
+                }
             }
-
-            if (frontRenderer != null && frontFrames != null && frontFrames.Length > 0)
+            else
             {
-                int safeIndex = Mathf.Clamp(frameIndex, 0, frontFrames.Length - 1);
-                if (frontFrames[safeIndex] != null) frontRenderer.sprite = frontFrames[safeIndex];
-                frontRenderer.flipX = currentFlipX;
+                Sprite[] backFrames = GetBackFrames(currentFacing, isThrusterVisualActive);
+                Sprite[] frontFrames = GetFrontFrames(currentFacing, isThrusterVisualActive);
+
+                if (backRenderer != null && backFrames != null && backFrames.Length > 0)
+                {
+                    int safeIndex = Mathf.Clamp(frameIndex, 0, backFrames.Length - 1);
+                    if (backFrames[safeIndex] != null) backRenderer.sprite = backFrames[safeIndex];
+                    backRenderer.flipX = currentFlipX;
+                }
+
+                if (frontRenderer != null && frontFrames != null && frontFrames.Length > 0)
+                {
+                    int safeIndex = Mathf.Clamp(frameIndex, 0, frontFrames.Length - 1);
+                    if (frontFrames[safeIndex] != null) frontRenderer.sprite = frontFrames[safeIndex];
+                    frontRenderer.flipX = currentFlipX;
+                }
+
+                if (shieldGlowBackRenderer != null)
+                {
+                    if (isShieldGlowActive)
+                    {
+                        Sprite[] glowBack = GetShieldGlowBackFrames(currentFacing, isThrusterVisualActive);
+                        if (glowBack != null && glowBack.Length > 0)
+                        {
+                            int safeGlow = Mathf.Clamp(frameIndex, 0, glowBack.Length - 1);
+                            if (glowBack[safeGlow] != null) shieldGlowBackRenderer.sprite = glowBack[safeGlow];
+                        }
+                        shieldGlowBackRenderer.flipX = currentFlipX;
+                    }
+                    if (!IsCloneWeapon) shieldGlowBackRenderer.enabled = isShieldGlowActive;
+                }
+
+                if (shieldGlowFrontRenderer != null)
+                {
+                    if (isShieldGlowActive)
+                    {
+                        Sprite[] glowFront = GetShieldGlowFrontFrames(currentFacing, isThrusterVisualActive);
+                        if (glowFront != null && glowFront.Length > 0)
+                        {
+                            int safeGlow = Mathf.Clamp(frameIndex, 0, glowFront.Length - 1);
+                            if (glowFront[safeGlow] != null) shieldGlowFrontRenderer.sprite = glowFront[safeGlow];
+                        }
+                        shieldGlowFrontRenderer.flipX = currentFlipX;
+                    }
+                    if (!IsCloneWeapon) shieldGlowFrontRenderer.enabled = isShieldGlowActive;
+                }
             }
 
             if (flameRenderer != null)
@@ -1168,36 +1752,6 @@ namespace Nytherion.GamePlay.Combat
                     flameRenderer.flipX = currentFlipX;
                 }
                 if (!IsCloneWeapon) flameRenderer.enabled = isThrusterVisualActive;
-            }
-
-            if (shieldGlowBackRenderer != null)
-            {
-                if (isShieldGlowActive)
-                {
-                    Sprite[] glowBack = GetShieldGlowBackFrames(currentFacing, isThrusterVisualActive);
-                    if (glowBack != null && glowBack.Length > 0)
-                    {
-                        int safeGlow = Mathf.Clamp(frameIndex, 0, glowBack.Length - 1);
-                        if (glowBack[safeGlow] != null) shieldGlowBackRenderer.sprite = glowBack[safeGlow];
-                    }
-                    shieldGlowBackRenderer.flipX = currentFlipX;
-                }
-                if (!IsCloneWeapon) shieldGlowBackRenderer.enabled = isShieldGlowActive;
-            }
-
-            if (shieldGlowFrontRenderer != null)
-            {
-                if (isShieldGlowActive)
-                {
-                    Sprite[] glowFront = GetShieldGlowFrontFrames(currentFacing, isThrusterVisualActive);
-                    if (glowFront != null && glowFront.Length > 0)
-                    {
-                        int safeGlow = Mathf.Clamp(frameIndex, 0, glowFront.Length - 1);
-                        if (glowFront[safeGlow] != null) shieldGlowFrontRenderer.sprite = glowFront[safeGlow];
-                    }
-                    shieldGlowFrontRenderer.flipX = currentFlipX;
-                }
-                if (!IsCloneWeapon) shieldGlowFrontRenderer.enabled = isShieldGlowActive;
             }
         }
 
@@ -1333,6 +1887,25 @@ namespace Nytherion.GamePlay.Combat
 
         private Sprite[] GetDashGhostFrames(bool boost, ValkyrieFacing facing)
         {
+            if (TryResolveActiveArmsSpriteSet(boost, out ValkyrieArmsSpriteSet armsSet, out _, out int setIndex) &&
+                setIndex >= 0 && armsSet.ghostSprites != null && armsSet.ghostSprites.Length >= 25)
+            {
+                int dirRow = ToArmsDirectionRow(facing);
+                int cacheSlot = setIndex * 5 + dirRow;
+                Sprite[] slice = cachedArmsGhostSlices[cacheSlot];
+                if (slice == null)
+                {
+                    slice = new Sprite[5];
+                    cachedArmsGhostSlices[cacheSlot] = slice;
+                }
+                int rowStart = dirRow * 5;
+                for (int i = 0; i < 5; i++)
+                {
+                    slice[i] = armsSet.ghostSprites[rowStart + i];
+                }
+                return slice;
+            }
+
             if (boost)
             {
                 switch (facing)
@@ -1374,6 +1947,50 @@ namespace Nytherion.GamePlay.Combat
             dashEffectHost = null;
         }
 
+        private void TryEjectGatlingCasing(bool isLeftGun)
+        {
+            if (IsCloneWeapon) return;
+            ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+            if (runtime == null || !runtime.IsRotaryBarrelActive || runtime.IsPlasmaMagazineActive) return;
+
+            Sprite[] casingFrames = runtime.GatlingCasingFrames;
+            if (casingFrames == null || casingFrames.Length == 0) return;
+
+            EnsureCasingHost();
+            if (casingHost == null) return;
+
+            Vector2 local = GetGatlingCasingLocalOffset(currentFacing, currentFlipX, isLeftGun);
+            local.y += currentVerticalOffset;
+            Vector3 worldPos = transform.TransformPoint(new Vector3(local.x, local.y, 0f));
+
+            // 몸 바깥쪽으로 튀는 방향 계산 (오른쪽 기준 법선 후 flipX 반영)
+            Vector2 baseFacing = GetFacingUnitVector(currentFacing, false);
+            Vector2 outward = isLeftGun
+                ? new Vector2(-baseFacing.y, baseFacing.x)
+                : new Vector2(baseFacing.y, -baseFacing.x);
+            if (currentFlipX) outward.x = -outward.x;
+
+            int layerId = frontRenderer != null ? frontRenderer.sortingLayerID : 0;
+            int order = frontRenderer != null ? frontRenderer.sortingOrder + 1 : 5;
+            casingHost.SpawnCasing(worldPos, outward, casingFrames, layerId, order);
+        }
+
+        private void EnsureCasingHost()
+        {
+            if (casingHost != null) return;
+            Material mat = backRenderer != null ? backRenderer.sharedMaterial : null;
+            casingHost = ValkyrieGatlingCasingHost.Create(gameObject.scene, mat);
+        }
+
+        private void DestroyCasingHost()
+        {
+            if (casingHost == null) return;
+            casingHost.ClearAll();
+            if (Application.isPlaying) Destroy(casingHost.gameObject);
+            else DestroyImmediate(casingHost.gameObject);
+            casingHost = null;
+        }
+
         private Vector2 ResolveShotDirection(Vector2 fallbackDirection, Vector3 targetPosition, Transform activeMuzzle)
         {
             Vector2 fallback = fallbackDirection.sqrMagnitude > 0.0001f
@@ -1407,12 +2024,16 @@ namespace Nytherion.GamePlay.Combat
                     playerToMouseDir.x * sin + playerToMouseDir.y * cos).normalized;
             }
 
-            if (shotConvergeDistance <= 0.0001f)
+            ValkyrieRelicRuntime runtime = ResolveRelicRuntime();
+            bool rotaryActive = runtime != null && runtime.IsRotaryBarrelActive;
+            if (!rotaryActive && shotConvergeDistance <= 0.0001f)
             {
                 return baseDir;
             }
 
-            float convergeDist = Mathf.Max(shotConvergeDistance, centerToMouseDist);
+            float convergeDist = rotaryActive
+                ? Mathf.Max(RotaryMinConvergeDistance, centerToMouseDist)
+                : Mathf.Max(shotConvergeDistance, centerToMouseDist);
             Vector2 convergeTarget = muzzleCenter + baseDir * convergeDist;
             Vector2 muzzlePos = activeMuzzle != null ? (Vector2)activeMuzzle.position : muzzleCenter;
             Vector2 muzzleToTarget = convergeTarget - muzzlePos;
@@ -1460,6 +2081,10 @@ namespace Nytherion.GamePlay.Combat
             if (ownerSpriteRenderer == null && ownerCombat != null)
             {
                 ownerSpriteRenderer = ownerCombat.GetComponent<SpriteRenderer>();
+            }
+            if (ownerSortingGroup == null)
+            {
+                ownerSortingGroup = GetComponentInParent<SortingGroup>();
             }
         }
 
@@ -1577,7 +2202,9 @@ namespace Nytherion.GamePlay.Combat
             recoilSide = RecoilSide.None;
             recoilElapsed = 0f;
             currentVerticalOffset = 0f;
+            ResetRotaryBarrelState();
             ClearDashEffects();
+            ClearCasings();
             ReleaseMountPose();
         }
 
@@ -1599,7 +2226,9 @@ namespace Nytherion.GamePlay.Combat
             recoilSide = RecoilSide.None;
             recoilElapsed = 0f;
             currentVerticalOffset = 0f;
+            ResetRotaryBarrelState();
             ClearDashEffects();
+            ClearCasings();
             UnsubscribePlayerDeath();
             UnsubscribePlayerStatsChanged();
             InvalidateRelicRuntimeCache();
@@ -1615,6 +2244,7 @@ namespace Nytherion.GamePlay.Combat
         private void OnDestroy()
         {
             DestroyDashEffectHost();
+            DestroyCasingHost();
             UnsubscribePlayerDeath();
             UnsubscribePlayerStatsChanged();
             InvalidateRelicRuntimeCache();

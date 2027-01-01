@@ -11,12 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: FryingPan
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: FryingPan
-  koreanName: "\ud504\ub77c\uc774\ud32c"
-  englishName: "Frying Pan"
-  description_KR: "[6초마다]\n• 적의 공격 피해 1회 무효화 (레벨당 쿨타임 -0.4초, 최소 2초)"
-  description_EN: "[Every 6s]\n• Block 1 incoming hit (-0.4s / Lv, min 2s)"
+  koreanName: "\uD504\uB77C\uC774\uD32C"
+  englishName: Frying Pan
+  description_KR: "[6\uCD08\uB9C8\uB2E4]\n\u2022 \uC801\uC758 \uACF5\uACA9 \uD53C\uD574
+    1\uD68C \uBB34\uD6A8\uD654 (\uB808\uBCA8\uB2F9 \uCFE8\uD0C0\uC784 -0.4\uCD08,
+    \uCD5C\uC18C 2\uCD08)"
+  description_EN: "[Every 6s]\n\u2022 Block 1 incoming hit (-0.4s / Lv, min 2s)"
   Image: {fileID: 21300000, guid: e101a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +33,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +67,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 16
   references:
     version: 2
     RefIds:

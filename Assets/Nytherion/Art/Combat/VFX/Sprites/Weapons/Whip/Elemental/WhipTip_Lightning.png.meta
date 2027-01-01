@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 6ba1f8afe728ae916f373d4649d2ac50
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 43
+        width: 21
+        height: 17
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90fbd91171f2aea20800000000000000
+      internalID: 162849061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 17
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.604651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c0c097f22ea019d0800000000000000
+      internalID: 44240650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 75
+        width: 55
+        height: 59
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.610169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea28b0af897d8d7b0800000000000000
+      internalID: 26131956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 67
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.456140, y: 0.611940}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64813478b50a4daf0800000000000000
+      internalID: 101091156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 64
+        width: 56
+        height: 70
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81a015e7d81a7cf50800000000000000
+      internalID: 73944218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 64
+        width: 54
+        height: 70
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2fa380ba19a3bae0800000000000000
+      internalID: 138706419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 34
+        width: 45
+        height: 26
+      alignment: 9
+      pivot: {x: 0.288889, y: 1.076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 806c98a86883fc6c0800000000000000
+      internalID: 85123852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_0
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 42
+        width: 21
+        height: 18
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6012656721adb2570800000000000000
+      internalID: 199862567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 14
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d633706c227f4010800000000000000
+      internalID: 82064398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_2
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 74
+        width: 57
+        height: 60
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05454e973511bf130800000000000000
+      internalID: 37511329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_3
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 65
+        width: 61
+        height: 69
+      alignment: 9
+      pivot: {x: 0.426230, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b48e2d1794fb89fc0800000000000000
+      internalID: 132501057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 60
+        height: 72
+      alignment: 9
+      pivot: {x: 0.383333, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 732222e9a67cada60800000000000000
+      internalID: 200232148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 62
+        width: 58
+        height: 72
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e94974cb8b4baa230800000000000000
+      internalID: 58550223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Return_6
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 37
+        width: 38
+        height: 23
+      alignment: 9
+      pivot: {x: 0.210526, y: -0.130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6498b849d5972b50800000000000000
+      internalID: 165738499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 37
+        width: 15
+        height: 23
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b2621bd4f8874f0800000000000000
+      internalID: 141177849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 13
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 318b1321d9c1b93b0800000000000000
+      internalID: 195492812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 73
+        width: 60
+        height: 61
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.508197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e1f572c87f69790800000000000000
+      internalID: 184131001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 69
+        width: 68
+        height: 65
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c4c9be8c4351c3b0800000000000000
+      internalID: 154566214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 71
+        width: 72
+        height: 63
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19bcf39cacdd08a70800000000000000
+      internalID: 66430347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 6
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723d19fa21a5ba2c0800000000000000
+      internalID: 203930194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 9
+        width: 7
+        height: 51
+      alignment: 9
+      pivot: {x: -2.285714, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc5ddb7eb7d82fb60800000000000000
+      internalID: 194415431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 39
+        width: 18
+        height: 21
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c0a8a3d1d9ca2850800000000000000
+      internalID: 178861522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 15
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722fefec0c64f3ed0800000000000000
+      internalID: 23179345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 76
+        width: 59
+        height: 58
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd4eda273d66e9820800000000000000
+      internalID: 237816987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 72
+        width: 68
+        height: 62
+      alignment: 9
+      pivot: {x: 0.455882, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca6097b0a4fd63bb0800000000000000
+      internalID: 151695264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 74
+        width: 72
+        height: 60
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.616667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45565b7efa9975ce0800000000000000
+      internalID: 109610265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 76
+        width: 72
+        height: 58
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d683c944f9d036d0800000000000000
+      internalID: 194394801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 22
+        width: 23
+        height: 38
+      alignment: 9
+      pivot: {x: -0.173913, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40e587c86c4005dc0800000000000000
+      internalID: 151973173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 39
+        width: 17
+        height: 21
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c63ec2896807d60800000000000000
+      internalID: 151932829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 18
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.404762, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8501f77448d963690800000000000000
+      internalID: 237037986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 58
+        height: 55
+      alignment: 9
+      pivot: {x: 0.396552, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e47a8a536485380800000000000000
+      internalID: 38116725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 66
+        height: 57
+      alignment: 9
+      pivot: {x: 0.393939, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20ae2b0bc81fcbe80800000000000000
+      internalID: 54576044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 4
+        width: 70
+        height: 56
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d562acbeb433f0550800000000000000
+      internalID: 224160209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 7
+        width: 70
+        height: 53
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.396226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77433c4c1cef9cb00800000000000000
+      internalID: 112932416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Lightning_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 15
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.311111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86d7c72211960720800000000000000
+      internalID: 12637223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipTip_Lightning_Swing_0: 162849061
+      WhipTip_Lightning_Swing_1: 44240650
+      WhipTip_Lightning_Swing_2: 26131956
+      WhipTip_Lightning_Swing_3: 101091156
+      WhipTip_Lightning_Swing_4: 73944218
+      WhipTip_Lightning_Swing_5: 138706419
+      WhipTip_Lightning_Swing_6: 85123852
+      WhipTip_Lightning_Return_0: 199862567
+      WhipTip_Lightning_Return_1: 82064398
+      WhipTip_Lightning_Return_2: 37511329
+      WhipTip_Lightning_Return_3: 132501057
+      WhipTip_Lightning_Return_4: 200232148
+      WhipTip_Lightning_Return_5: 58550223
+      WhipTip_Lightning_Return_6: 165738499
+      WhipTip_Lightning_Thrust_0: 141177849
+      WhipTip_Lightning_Thrust_1: 195492812
+      WhipTip_Lightning_Thrust_2: 184131001
+      WhipTip_Lightning_Thrust_3: 154566214
+      WhipTip_Lightning_Thrust_4: 66430347
+      WhipTip_Lightning_Thrust_5: 203930194
+      WhipTip_Lightning_Thrust_6: 194415431
+      WhipTip_Lightning_Lash_0: 178861522
+      WhipTip_Lightning_Lash_1: 23179345
+      WhipTip_Lightning_Lash_2: 237816987
+      WhipTip_Lightning_Lash_3: 151695264
+      WhipTip_Lightning_Lash_4: 109610265
+      WhipTip_Lightning_Lash_5: 194394801
+      WhipTip_Lightning_Lash_6: 151973173
+      WhipTip_Lightning_LashBack_0: 151932829
+      WhipTip_Lightning_LashBack_1: 237037986
+      WhipTip_Lightning_LashBack_2: 38116725
+      WhipTip_Lightning_LashBack_3: 54576044
+      WhipTip_Lightning_LashBack_4: 224160209
+      WhipTip_Lightning_LashBack_5: 112932416
+      WhipTip_Lightning_LashBack_6: 12637223
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

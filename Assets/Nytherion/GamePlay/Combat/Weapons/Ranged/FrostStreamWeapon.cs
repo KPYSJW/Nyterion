@@ -20,6 +20,8 @@ namespace Nytherion.GamePlay.Combat.Weapons
         [SerializeField] private Sprite[] frames;
         [SerializeField, Tooltip("발사를 시작할 때 한 번 재생한 뒤 반복 프레임으로 이어집니다.")]
         private Sprite[] startupFrames;
+        [SerializeField, Tooltip("발사를 멈출 때 한 번 재생한 뒤 방사를 끄는 마무리 프레임입니다.")]
+        private Sprite[] endFrames;
         [SerializeField, Min(1f)] private float framesPerSecond = 16f;
         [SerializeField] private LayerMask enemyLayers;
 
@@ -50,59 +52,128 @@ namespace Nytherion.GamePlay.Combat.Weapons
         private FrostStreamDeformation deformation;
         private FrostStreamResidue residue;
         private bool firing;
+        private bool ending;
         private float startedAt;
+        private float endSequenceStartTime;
         private float nextDamageAt;
         private Sprite currentFrame;
+        private FrostStreamBackpack backpack;
+
+        // 편집 모드 검증에서 프레임 단위 시간 진행을 결정적으로 제어할 때만 사용합니다.
+        private float testTime = -1f;
+        public bool IsFiring => firing;
+        public bool IsEnding => ending;
+        public bool IsStreamActive => stream != null && stream.activeSelf;
+        public Sprite CurrentStreamFrame => currentFrame;
+#if UNITY_EDITOR
+        public void SetTestTimeForVerification(float time) => testTime = time;
+        public void StepStreamForVerification(float deltaTime) => StepStream(deltaTime);
+#endif
+
+        private float CurrentTime => testTime >= 0f ? testTime : Time.time;
 
         // 지속 방사는 누름/해제 입력을 그대로 사용합니다.
         public override bool SupportsGenericCharging => false;
 
-        public override bool CanAttack() => !firing && firePoint != null && weaponData != null &&
-            frames != null && frames.Length == 8 && base.CanAttack();
+        public override bool CanAttack()
+        {
+            if (firing || firePoint == null || weaponData == null || frames == null || frames.Length != 8)
+                return false;
+            return testTime >= 0f ? CurrentTime - lastAttackTime >= EffectiveCooldown : base.CanAttack();
+        }
 
         public override void Initialize(WeaponData data)
         {
-            AttackEnd();
+            StopStreamImmediate();
             base.Initialize(data);
+            if (backpack == null) backpack = GetComponent<FrostStreamBackpack>();
+            if (backpack != null) backpack.NotifyWeaponDataChanged();
         }
 
         public override void Attack(Vector2 direction, Vector3 targetPosition = default)
         {
             if (!CanAttack()) return;
-            if (stream == null)
-            {
-                // 무기 본체의 축소/좌우 반전과 독립된 월드 크기로 관리합니다.
-                stream = new GameObject("FrostStream");
-                streamRenderer = stream.AddComponent<SpriteRenderer>();
-                weaponRenderer = GetComponent<SpriteRenderer>();
-                streamRenderer.sharedMaterial = weaponRenderer.sharedMaterial;
-                streamCollider = stream.AddComponent<PolygonCollider2D>();
-                streamCollider.isTrigger = true;
-                // 물리 충돌 이벤트 없이 OverlapCollider 조회에만 사용합니다.
-                streamCollider.enabled = false;
-                deformation = stream.AddComponent<FrostStreamDeformation>();
-            }
+            EnsureStreamObjects();
+            float now = CurrentTime;
             stream.SetActive(true);
             firing = true;
-            startedAt = Time.time;
-            nextDamageAt = Time.time;
+            ending = false;
+            startedAt = now;
+            endSequenceStartTime = 0f;
+            nextDamageAt = now;
             currentFrame = null;
             if (residue != null) residue.ResetEmission();
             deformation.ResetDirection(firePoint.TransformVector(Vector3.right));
-            lastAttackTime = Time.time;
+            lastAttackTime = now;
+        }
+
+        private void EnsureStreamObjects()
+        {
+            if (stream != null) return;
+            // 무기 본체의 축소/좌우 반전과 독립된 월드 크기로 관리합니다.
+            stream = new GameObject("FrostStream");
+            if (gameObject.scene.IsValid())
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(stream, gameObject.scene);
+            streamRenderer = stream.AddComponent<SpriteRenderer>();
+            weaponRenderer = GetComponent<SpriteRenderer>();
+            if (weaponRenderer != null) streamRenderer.sharedMaterial = weaponRenderer.sharedMaterial;
+            streamCollider = stream.AddComponent<PolygonCollider2D>();
+            streamCollider.isTrigger = true;
+            // 물리 충돌 이벤트 없이 OverlapCollider 조회에만 사용합니다.
+            streamCollider.enabled = false;
+            deformation = stream.AddComponent<FrostStreamDeformation>();
         }
 
         private void LateUpdate()
         {
-            if (!firing) return;
-            if (weaponData == null || firePoint == null) { AttackEnd(); return; }
-            int elapsedFrames = Mathf.FloorToInt((Time.time - startedAt) * Mathf.Max(1f, framesPerSecond));
+            StepStream(Time.deltaTime);
+        }
+
+        internal void StepStream(float deltaTime)
+        {
+            if (!firing && !ending) return;
+            if (weaponData == null || firePoint == null) { StopStreamImmediate(); return; }
+            if (weaponRenderer == null) weaponRenderer = GetComponent<SpriteRenderer>();
+
+            float now = CurrentTime;
+            float fps = Mathf.Max(1f, framesPerSecond);
             int startupCount = startupFrames != null ? startupFrames.Length : 0;
-            Sprite frame = elapsedFrames < startupCount
-                ? startupFrames[elapsedFrames]
-                : frames[(elapsedFrames - startupCount) % frames.Length];
-            if (frame == null) { AttackEnd(); return; }
-            bool damageDue = Time.time >= nextDamageAt;
+            Sprite frame;
+            if (firing)
+            {
+                int elapsedFrames = Mathf.Max(0, Mathf.FloorToInt((now - startedAt) * fps));
+                frame = elapsedFrames < startupCount
+                    ? startupFrames[elapsedFrames]
+                    : frames[(elapsedFrames - startupCount) % frames.Length];
+            }
+            else
+            {
+                if (endFrames == null || endFrames.Length == 0)
+                {
+                    StopStreamImmediate();
+                    return;
+                }
+
+                if (now < endSequenceStartTime && startupCount > 0)
+                {
+                    int startupIndex = Mathf.Clamp(Mathf.FloorToInt((now - startedAt) * fps), 0, startupCount - 1);
+                    frame = startupFrames[startupIndex];
+                }
+                else
+                {
+                    int endIndex = Mathf.Max(0, Mathf.FloorToInt((now - endSequenceStartTime) * fps));
+                    if (endIndex >= endFrames.Length)
+                    {
+                        StopStreamImmediate();
+                        return;
+                    }
+                    frame = endFrames[endIndex];
+                }
+            }
+
+            if (frame == null) { StopStreamImmediate(); return; }
+
+            bool damageDue = firing && now >= nextDamageAt;
             bool drawInertia = useInertia && deformation.SetVisible(true);
             if (!drawInertia) deformation.SetVisible(false);
             if (frame != currentFrame || !drawInertia)
@@ -120,16 +191,19 @@ namespace Nytherion.GamePlay.Combat.Weapons
                     streamCollider.SetPath(i, shape);
                 }
             }
+
             Vector2 aim = firePoint.TransformVector(Vector3.right);
             Vector2 muzzleUp = firePoint.TransformVector(Vector3.up);
-            // 왼쪽에서 맞춘 이미지 방향을 기준으로 오른쪽에서도 같은 높이 관계를 유지합니다.
-            float widthSign = aim.x * muzzleUp.y - aim.y * muzzleUp.x < 0f ? 1f : -1f;
+            // 좌우 어느 방향을 보더라도 방사 이미지의 위쪽이 화면 위를 향하도록 폭 부호를 맞춥니다.
+            float widthSign = aim.x * muzzleUp.y - aim.y * muzzleUp.x < 0f ? -1f : 1f;
+            int sortingLayerId = weaponRenderer != null ? weaponRenderer.sortingLayerID : 0;
+
             // 이미지의 왼쪽 끝은 총구에, 오른쪽 끝은 조준 방향에 맞춥니다.
             stream.transform.SetPositionAndRotation(firePoint.position,
                 Quaternion.Euler(0f, 0f, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg));
             float streamScale = Mathf.Max(0.01f, weaponData.range) * EffectSizeMultiplier / frame.bounds.size.x;
             stream.transform.localScale = new Vector3(streamScale, streamScale * widthSign, 1f);
-            streamRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
+            streamRenderer.sortingLayerID = sortingLayerId;
             // 무기 순서 대신 공용 광선 기준을 사용해 바닥 위, 적 본체 아래에 표시합니다.
             streamRenderer.sortingOrder = WeaponVFXHelper.BackgroundBeamSortingOrder;
             streamRenderer.enabled = !drawInertia;
@@ -139,26 +213,31 @@ namespace Nytherion.GamePlay.Combat.Weapons
                 stream.transform.SetPositionAndRotation(firePoint.position, Quaternion.identity);
                 stream.transform.localScale = Vector3.one;
                 deformation.Draw(frame, aim, Mathf.Max(0.01f, weaponData.range) * EffectSizeMultiplier,
-                    tipFollowDelay, maximumBendAngle, Time.deltaTime, streamCollider,
-                    weaponRenderer.sortingLayerID, WeaponVFXHelper.BackgroundBeamSortingOrder, widthSign, damageDue);
+                    tipFollowDelay, maximumBendAngle, deltaTime, streamCollider,
+                    sortingLayerId, WeaponVFXHelper.BackgroundBeamSortingOrder, widthSign, damageDue);
             }
+
+            if (!firing) return;
+
             if (leaveFrostParticles && frostParticlesPerSecond > 0f && frostParticleSource != null)
             {
                 if (residue == null)
                 {
                     // 방사 오브젝트와 분리해 버튼을 놓아도 이미 나온 입자는 수명을 유지합니다.
                     GameObject particles = new GameObject("FrostStream 서리 입자");
+                    if (gameObject.scene.IsValid())
+                        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(particles, gameObject.scene);
                     residue = particles.AddComponent<FrostStreamResidue>();
                     residue.Initialize(frostParticleSource);
                 }
                 Vector2[] points = GetEmissionPoints(frame);
                 residue.EmitFrom(stream.transform, frame, points, drawInertia ? deformation : null,
                     Mathf.Max(0.01f, weaponData.range) * EffectSizeMultiplier, aim, frostParticleSpreadHalfAngle,
-                    frostParticlesPerSecond, frostParticleLifetime, EffectSizeMultiplier, Time.deltaTime,
-                    weaponRenderer.sortingLayerID, WeaponVFXHelper.BackgroundBeamSortingOrder - 1);
+                    frostParticlesPerSecond, frostParticleLifetime, EffectSizeMultiplier, deltaTime,
+                    sortingLayerId, WeaponVFXHelper.BackgroundBeamSortingOrder - 1);
             }
             if (!damageDue) return;
-            nextDamageAt = Time.time + EffectiveCooldown;
+            nextDamageAt = now + EffectiveCooldown;
             DealStreamDamage();
         }
 
@@ -203,17 +282,46 @@ namespace Nytherion.GamePlay.Combat.Weapons
 
         public override void AttackEnd()
         {
+            if (!firing) return;
             firing = false;
+            damagedTargets.Clear();
+
+            if (endFrames == null || endFrames.Length == 0 || stream == null || !stream.activeSelf)
+            {
+                StopStreamImmediate();
+                return;
+            }
+
+            float now = CurrentTime;
+            float fps = Mathf.Max(1f, framesPerSecond);
+            int startupCount = startupFrames != null ? startupFrames.Length : 0;
+            float startupEndTime = startedAt + startupCount / fps;
+            // 시작 프레임이 아직 남아 있으면 피해 없이 끝까지 재생한 뒤 마무리 프레임으로 이어집니다.
+            endSequenceStartTime = now < startupEndTime ? startupEndTime : now;
+            ending = true;
+        }
+
+        private void StopStreamImmediate()
+        {
+            firing = false;
+            ending = false;
+            currentFrame = null;
             if (stream != null) stream.SetActive(false);
+            if (deformation != null) deformation.SetVisible(false);
             damagedTargets.Clear();
         }
 
-        private void OnDisable() => AttackEnd();
+        private void OnDisable() => StopStreamImmediate();
 
         private void OnDestroy()
         {
+            StopStreamImmediate();
             if (residue != null) residue.Release();
-            if (stream != null) Destroy(stream);
+            if (stream != null)
+            {
+                if (Application.isPlaying) Destroy(stream);
+                else DestroyImmediate(stream);
+            }
         }
     }
 }

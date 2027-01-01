@@ -33,7 +33,6 @@ namespace Nytherion.UI.RelicBoard
         [Header("유물창 확정 디자인 UI")]
         [SerializeField] private bool useWindowStyle;
         [SerializeField] private Button closeButton;
-        [SerializeField] private RelicWindowPageTab[] pageTabs;
         [SerializeField] private GameObject[] reusableSlots;
         [SerializeField] private TMP_Text expectedGoldLabelText;
         [SerializeField] private TMP_Text expectedGoldAmountText;
@@ -45,7 +44,9 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private RelicWindowButtonVisual dropdownButtonVisual;
 
         private static readonly Color32 GoldActiveColor = new Color32(0xFF, 0xD2, 0x7A, 0xFF); // #FFD27A
-        private static readonly Color32 GoldZeroColor = new Color32(0x7D, 0x74, 0x68, 0xFF);   // #7D7468
+        private static readonly Color32 GoldZeroColor = new Color32(0x8F, 0xA2, 0xB4, 0xFF);   // #8FA2B4
+        private static readonly Color32 CaptionColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);      // #E6F4F8
+        private static readonly Color32 CaptionOpenColor = new Color32(0xB6, 0xFB, 0xFF, 0xFF);  // #B6FBFF
         private const float ExpectedGoldGapPx = RelicWindowLayout.DismantleGoldGapPx;
         private const float WindowSlotSizePx = RelicWindowLayout.DismantleSlotPx;
 
@@ -69,7 +70,9 @@ namespace Nytherion.UI.RelicBoard
         public int CurrentPage => currentPage;
         public int PageCount => currentPageCount;
         public IReadOnlyList<GameObject> ReusableSlots => reusableSlots;
-        public IReadOnlyList<RelicWindowPageTab> PageTabs => pageTabs;
+        public Button PreviousPageButton => previousPageButton;
+        public Button NextPageButton => nextPageButton;
+        public string PageLabel => pageText != null ? pageText.text : string.Empty;
         public TMP_Dropdown MaxRarityDropdown => maxRarityDropdown;
 
         public void Initialize(RelicManager manager, CurrencyDataManager currency, RelicGridUI gridUI,
@@ -105,13 +108,6 @@ namespace Nytherion.UI.RelicBoard
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
-            }
-            if (pageTabs != null)
-            {
-                for (int i = 0; i < pageTabs.Length; i++)
-                {
-                    pageTabs[i]?.SetClickHandler(SetPage);
-                }
             }
             if (useWindowStyle && maxRarityDropdown != null)
             {
@@ -160,6 +156,8 @@ namespace Nytherion.UI.RelicBoard
             for (int i = 0; i < replacedPanels.Length; i++)
                 if (replacedPanels[i] != null) replacedPanels[i].SetActive(replacedPanelStates[i]);
             gridUI?.SetRelicCountHiddenForDismantle(false);
+            // 장착판이 꺼진 동안 그려진 유물을 다시 켜진 상태에서 새로 그린다.
+            gridUI?.RequestRefresh();
             tooltip?.Hide();
             audioManager?.RequestUISound(UISoundType.Close);
         }
@@ -238,7 +236,7 @@ namespace Nytherion.UI.RelicBoard
             if (useWindowStyle && maxRarityDropdown != null && maxRarityDropdown.captionText != null)
             {
                 maxRarityDropdown.captionText.text = StripRichTextColor(maxRarityDropdown.captionText.text);
-                maxRarityDropdown.captionText.color = new Color32(0xF0, 0xE4, 0xD0, 0xFF);
+                maxRarityDropdown.captionText.color = CaptionColor;
             }
             Refresh();
         }
@@ -252,8 +250,8 @@ namespace Nytherion.UI.RelicBoard
             if (maxRarityDropdown.captionText != null)
             {
                 maxRarityDropdown.captionText.color = dropdownOpen
-                    ? new Color32(0xFF, 0xE2, 0xA0, 0xFF)
-                    : new Color32(0xF0, 0xE4, 0xD0, 0xFF);
+                    ? CaptionOpenColor
+                    : CaptionColor;
             }
         }
 
@@ -303,9 +301,6 @@ namespace Nytherion.UI.RelicBoard
                 {
                     GameObject slotObj = reusableSlots[i];
                     if (slotObj == null) continue;
-                    // 비어 있으면 가운데 줄(8~15번 칸, 8x3 기준)을 숨긴다.
-                    bool hideMiddleRow = isEmpty && i >= 8 && i < 16;
-                    slotObj.SetActive(!hideMiddleRow);
                     RelicBlock block = (!isEmpty && i < visibleCount) ? blocks[startIndex + i] : null;
                     gridUI.BindReusableDismantleSlot(slotObj, block, WindowSlotSizePx);
                 }
@@ -356,20 +351,16 @@ namespace Nytherion.UI.RelicBoard
                 float labelWidth = expectedGoldLabelText.GetPreferredValues(expectedGoldLabelText.text).x;
                 RectTransform amountRect = expectedGoldAmountText.rectTransform;
                 RectTransform labelRect = expectedGoldLabelText.rectTransform;
-                // 금액 오른쪽 끝에서 금액 폭 + 5도트만큼 왼쪽으로 앞 글자를 밀고, 탭과 겹치면 앞 글자를 숨긴다.
+                // 금액 왼쪽에 앞 글자를 붙이고, 쪽 넘김 단추와 겹치면 앞 글자를 숨긴다.
                 float labelRightX = amountRect.anchoredPosition.x - amountWidth - ExpectedGoldGapPx;
                 float labelLeftX = labelRightX - labelWidth;
-                int visibleTabs = pageTabs != null && pageTabs.Length > 0
-                    ? Mathf.Min(Mathf.Max(1, currentPageCount), pageTabs.Length)
-                    : 0;
-                float tabsRightEdgePx = visibleTabs > 0
-                    ? RelicWindowLayout.Dots(
-                        RelicWindowLayout.DismantleTabLocalStartXDots +
-                        (visibleTabs - 1) * RelicWindowLayout.DismantleTabStepXDots +
-                        RelicWindowLayout.DismantleTabWidthDots)
-                    : 0f;
-                bool overlapsTabs = visibleTabs > 0 && labelLeftX < tabsRightEdgePx + RelicWindowLayout.DotToPx;
-                expectedGoldLabelText.gameObject.SetActive(!overlapsTabs);
+                bool overlapsPager = false;
+                if (nextPageButton != null)
+                {
+                    RectTransform nextRect = (RectTransform)nextPageButton.transform;
+                    overlapsPager = labelLeftX < nextRect.anchoredPosition.x + nextRect.sizeDelta.x + RelicWindowLayout.DotToPx;
+                }
+                expectedGoldLabelText.gameObject.SetActive(!overlapsPager);
                 labelRect.anchoredPosition = new Vector2(labelRightX, amountRect.anchoredPosition.y);
                 return;
             }
@@ -408,23 +399,9 @@ namespace Nytherion.UI.RelicBoard
 
         private void UpdatePagination(int pageCount)
         {
-            if (useWindowStyle && pageTabs != null && pageTabs.Length > 0)
+            if (useWindowStyle)
             {
-                int maxTabs = pageTabs.Length;
-                int startPage = RelicWindowPageTab.ComputeWindowStart(currentPage, pageCount, maxTabs);
-                int visibleTabs = Mathf.Min(pageCount, maxTabs);
-                for (int i = 0; i < maxTabs; i++)
-                {
-                    RelicWindowPageTab tab = pageTabs[i];
-                    if (tab == null) continue;
-                    bool show = i < visibleTabs;
-                    tab.gameObject.SetActive(show);
-                    if (show)
-                    {
-                        int pageIndex = startPage + i;
-                        tab.Bind(pageIndex, pageIndex == currentPage);
-                    }
-                }
+                RelicWindowTextUtility.SetPagerState(previousPageButton, nextPageButton, pageText, currentPage, pageCount);
                 return;
             }
 
@@ -486,7 +463,7 @@ namespace Nytherion.UI.RelicBoard
 
             if (useWindowStyle)
             {
-                // 목록에서 등급별 색을 유지하고 선택된 라벨은 #F0E4D0을 쓰도록 색 태그를 적용한다.
+                // 목록에서 등급별 색을 유지하고 선택된 라벨은 #E6F4F8을 쓰도록 색 태그를 적용한다.
                 for (int i = 0; i < labels.Length; i++)
                 {
                     string hex = RelicWindowTextUtility.GetRarityColorHex((Rarity)i);
@@ -510,7 +487,7 @@ namespace Nytherion.UI.RelicBoard
             if (useWindowStyle && maxRarityDropdown.captionText != null)
             {
                 maxRarityDropdown.captionText.text = StripRichTextColor(maxRarityDropdown.captionText.text);
-                maxRarityDropdown.captionText.color = new Color32(0xF0, 0xE4, 0xD0, 0xFF);
+                maxRarityDropdown.captionText.color = CaptionColor;
             }
         }
 

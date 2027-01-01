@@ -14,19 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Demon Talon
   koreanName: "\uC545\uB9C8\uC758 \uBC1C\uD1B1"
-  description_KR: "[어둠 장비]\n• 공격력 +15% (레벨당 +3%)\n• 어둠 디버프 방어 감소 +15%\n• 어둠 대상 치명타 피해 +30%"
-  description_EN: "[Dark Gear]\n• Attack +15% (+3% / Lv)\n• Dark debuff Defense reduction +15%\n• Crit Damage vs Dark targets +30%"
+  englishName: 
+  description_KR: "[\uC5B4\uB460 \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +15% (\uB808\uBCA8\uB2F9
+    +3%)\n\u2022 \uC5B4\uB460 \uB514\uBC84\uD504 \uBC29\uC5B4 \uAC10\uC18C +15%\n\u2022
+    \uC5B4\uB460 \uB300\uC0C1 \uCE58\uBA85\uD0C0 \uD53C\uD574 +30%"
+  description_EN: "[Dark Gear]\n\u2022 Attack +15% (+3% / Lv)\n\u2022 Dark debuff
+    Defense reduction +15%\n\u2022 Crit Damage vs Dark targets +30%"
   Image: {fileID: 21300000, guid: f33c48354ed019142bcaab262b67870f, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147370
     effects:
     - rid: 6716071130084147371
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,9 +63,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 8197
   references:
     version: 2
     RefIds:

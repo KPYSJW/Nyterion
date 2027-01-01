@@ -68,6 +68,8 @@ public class GameSceneUIRefs : MonoBehaviour
     public Button InventoryDismantleButton => inventoryDismantleButton;
     [SerializeField] private InventoryDismantlePanel dismantlePanel;
     public InventoryDismantlePanel DismantlePanel => dismantlePanel;
+    [SerializeField] private InventoryWindowController inventoryWindowController;
+    public InventoryWindowController InventoryWindowController => inventoryWindowController;
     
 
     [Header("Settings UI")]

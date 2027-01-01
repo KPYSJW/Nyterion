@@ -80,6 +80,7 @@ namespace Nytherion.GamePlay.Combat
         public static void Copy(Component source, GameObject projectile)
         {
             if (source == null || projectile == null) return;
+            ShurikenProjectileVisual.Copy(source, projectile);
             if (!source.TryGetComponent(out ProjectileRarityVisual original)) return;
             if (original.currentOverride == null && original.currentHitEffectOverride == null) return;
             if (!projectile.TryGetComponent(out ProjectileRarityVisual visual)) return;

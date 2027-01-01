@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Haste Rune
   koreanName: "\uAC00\uC18D\uB8EC "
-  description_KR: "• 차징 시간 -10% (레벨당 -2%)"
-  description_EN: "• Charge Time -10% (-2% / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uCC28\uC9D5 \uC2DC\uAC04 -10% (\uB808\uBCA8\uB2F9 -2%)"
+  description_EN: "\u2022 Charge Time -10% (-2% / Lv)"
   Image: {fileID: 21300000, guid: 666b6474eba4c824291a2178b59150a0, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +31,22 @@ MonoBehaviour:
     - rid: 6716071130084147201
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 1, y: 0}
     type: 1
@@ -44,10 +60,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 2048
   references:
     version: 2
     RefIds:

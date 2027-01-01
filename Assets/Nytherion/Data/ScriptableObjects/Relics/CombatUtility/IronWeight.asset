@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: IronWeight
+  m_EditorClassIdentifier: 
+  relicName: IronWeight
+  koreanName: "\uC1E0\uCD94"
+  englishName: Iron Weight
+  description_KR: "[\uCC44\uCC0D \uC804\uC6A9]\n\u2022 \uCC44\uCC0D \uB05D\uC5D0
+    \uB9DE\uC740 \uC801\uC774 100% \uB354 \uD070 \uD53C\uD574\uB97C \uBC1B\uC74C\n\u2022
+    \uCD94\uAC00 \uD53C\uD574\uAC00 \uB808\uBCA8\uB2F9 +10% \uC99D\uAC00 (2\uB808\uBCA8\uBD80\uD130)"
+  description_EN: "[Whip Only]\n\u2022 Enemies struck by the whip's tip take 100%
+    more damage\n\u2022 Bonus +10% per level from Lv2"
+  Image: {fileID: 21300000, guid: 40984c576df41460dca8e56d8befb87c, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
+  unlockMilestoneID: 
+  keywords: 32768
+  references:
+    version: 2
+    RefIds: []

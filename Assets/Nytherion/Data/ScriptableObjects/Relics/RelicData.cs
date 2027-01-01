@@ -374,6 +374,10 @@ namespace Nytherion.Data.ScriptableObjects.Relics
         [Tooltip("이 유물을 해금하기 위해 필요한 마일스톤 ID (비어있으면 기본 해금)")]
         public string unlockMilestoneID;
 
+        [Header("효과 분류")]
+        [Tooltip("유물 보관함 효과 필터에 사용하는 분류 플래그입니다.")]
+        public RelicKeyword keywords;
+
         private void OnValidate()
         {
             if (shape == null)

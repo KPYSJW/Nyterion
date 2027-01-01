@@ -11,22 +11,40 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: WorldTreeTwig
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: WorldTreeTwig
-  koreanName: "\uc138\uacc4\uc218\uc758 \uc794\uac00\uc9c0"
-  englishName: "World Tree Twig"
-  description_KR: "• 마나 회복 +1.2/초 (레벨당 +0.24)"
-  description_EN: "• Mana Regen +1.2/s (+0.24 / Lv)"
+  koreanName: "\uC138\uACC4\uC218\uC758 \uC794\uAC00\uC9C0"
+  englishName: World Tree Twig
+  description_KR: "\u2022 \uB9C8\uB098 \uD68C\uBCF5 +1.2/\uCD08 (\uB808\uBCA8\uB2F9
+    +0.24)"
+  description_EN: "\u2022 Mana Regen +1.2/s (+0.24 / Lv)"
   Image: {fileID: 21300000, guid: 93f5f3ed33a543b6ab03ff3bee8dbb8c, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -40,9 +58,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 256
   references:
     version: 2
     RefIds:

@@ -1,0 +1,1522 @@
+fileFormatVersion: 2
+guid: 01a324dbbd0c99602f2673a7a3b8d6e8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Front_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 129
+        width: 68
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.680000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9037962f4429c1c0800000000000000
+      internalID: 10562575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Front_1
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 129
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.760000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7fdcea5f1e65e240800000000000000
+      internalID: 42232266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Front_2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 102
+        width: 40
+        height: 20
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a9fd3e777613a990800000000000000
+      internalID: 259256604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Front_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 11
+        width: 37
+        height: 8
+      alignment: 9
+      pivot: {x: 0.432432, y: 1.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7441da9f407a894a0800000000000000
+      internalID: 219313057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Front_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 81
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4945ddc5725ed0aa0800000000000000
+      internalID: 149736035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Back_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 81
+        width: 62
+        height: 14
+      alignment: 9
+      pivot: {x: 0.548387, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 502230f638ccc6b80800000000000000
+      internalID: 265295333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Back_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 97
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6cc5f5f88e36b9b0800000000000000
+      internalID: 155390475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Back_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 76
+        width: 40
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a56321e6151af2a00800000000000000
+      internalID: 188415714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Back_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 61
+        width: 40
+        height: 13
+      alignment: 9
+      pivot: {x: 0.475000, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b723a010ced0f90800000000000000
+      internalID: 79763289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring0Back_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 60
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af256e4b38365f3d0800000000000000
+      internalID: 197308942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Front_0
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 127
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: 0.492537, y: 0.629630}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cf8f534a68e70560800000000000000
+      internalID: 142077005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Front_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c9bee75777b4470800000000000000
+      internalID: 157610405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Front_2
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63b90e2a90cae7050800000000000000
+      internalID: 130055127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Front_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 62
+        width: 41
+        height: 12
+      alignment: 9
+      pivot: {x: 0.512195, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c34649b85b5f14e0800000000000000
+      internalID: 159748840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Front_4
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 62
+        width: 36
+        height: 12
+      alignment: 9
+      pivot: {x: 0.416667, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb80636206ca35e0800000000000000
+      internalID: 51419880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Back_0
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 127
+        width: 57
+        height: 27
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b786ad8bf553b8f40800000000000000
+      internalID: 101099154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Back_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a25838f2cd96dd00800000000000000
+      internalID: 124027247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Back_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f5e1d25c2c97e70800000000000000
+      internalID: 130750986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Back_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 80
+        width: 42
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822a660cd1d05a030800000000000000
+      internalID: 94584820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring1Back_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 80
+        width: 46
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251c1b4d2cbea2d70800000000000000
+      internalID: 236033981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Front_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 124
+        width: 66
+        height: 30
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e16112cf381c9b9a0800000000000000
+      internalID: 84301366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Front_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c2e5b70762a2690800000000000000
+      internalID: 245117585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Front_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.708333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b73867a352cee0d0800000000000000
+      internalID: 202430043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Front_3
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 78
+        width: 42
+        height: 17
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb9416aada01308d0800000000000000
+      internalID: 190833382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Front_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 77
+        width: 45
+        height: 18
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87f406a8f5a48e830800000000000000
+      internalID: 152899771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Back_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 77
+        width: 61
+        height: 18
+      alignment: 9
+      pivot: {x: 0.540984, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378e161cc13c3ce10800000000000000
+      internalID: 57815575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Back_1
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00cb33bd054f1eb80800000000000000
+      internalID: 9563322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Back_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13de68dafee9285a0800000000000000
+      internalID: 187016182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Back_3
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 35
+        width: 35
+        height: 9
+      alignment: 9
+      pivot: {x: 0.600000, y: -0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba7e9eecf924ab30800000000000000
+      internalID: 29535819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring2Back_4
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 61
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.387097, y: 0.153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4655a8113292a2ac0800000000000000
+      internalID: 153865496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Front_0
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 99
+        width: 68
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80a5f7074c38b0760800000000000000
+      internalID: 3267502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Front_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.791667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46fb42e38a8337120800000000000000
+      internalID: 50203370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Front_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eaf4c25db84ffd10800000000000000
+      internalID: 236007465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Front_3
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 60
+        width: 35
+        height: 14
+      alignment: 9
+      pivot: {x: 0.371429, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c1d894854c37bf90800000000000000
+      internalID: 147306485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Front_4
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6edc04e4ee5b41fe0800000000000000
+      internalID: 191539949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Back_0
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 99
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f50bf0f4989587620800000000000000
+      internalID: 39027177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Back_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a479a436d2106c710800000000000000
+      internalID: 204422759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Back_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef0dcb560cf2b6fd0800000000000000
+      internalID: 260057389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Back_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 62
+        width: 42
+        height: 12
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a7067580a337300800000000000000
+      internalID: 192420996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Ring3Back_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a20339adaac821600800000000000000
+      internalID: 159532731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link0_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 11
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0441dff5da38b30800000000000000
+      internalID: 111282456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link0_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 24
+        height: 5
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d07968ad71ee01f0800000000000000
+      internalID: 38161597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link0_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 23
+        height: 4
+      alignment: 9
+      pivot: {x: -0.043478, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4262eb0c2a0ec4ee0800000000000000
+      internalID: 252108666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link1_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 34
+        width: 40
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56f74adfcac87c200800000000000000
+      internalID: 131042022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link1_1
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 12
+        width: 40
+        height: 7
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e0aeadaeca4e350800000000000000
+      internalID: 225192980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link1_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 3
+        width: 34
+        height: 5
+      alignment: 9
+      pivot: {x: -0.029412, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2be529525804fd140800000000000000
+      internalID: 113313688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link2_0
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 62
+        width: 56
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac4a9c02c0f868340800000000000000
+      internalID: 64214647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link2_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 56
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e573fed3ff84a820800000000000000
+      internalID: 54564365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link2_2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 12
+        width: 54
+        height: 7
+      alignment: 9
+      pivot: {x: -0.018519, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa7bb1b563cb0ab50800000000000000
+      internalID: 92706472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 46
+        width: 72
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eed0824102c72ba0800000000000000
+      internalID: 25874335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link3_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 21
+        width: 72
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1951dcd8c26363890800000000000000
+      internalID: 49655262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link3_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 21
+        width: 71
+        height: 9
+      alignment: 9
+      pivot: {x: -0.014085, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05273249f76e3a030800000000000000
+      internalID: 89213639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link4_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 46
+        width: 88
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a21fa3a7b5e668d0800000000000000
+      internalID: 45488606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link4_1
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 21
+        width: 88
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a3bff4d9ac4e6a0800000000000000
+      internalID: 187501164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link4_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 11
+        width: 84
+        height: 8
+      alignment: 9
+      pivot: {x: -0.011905, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5eff8ec38c76d930800000000000000
+      internalID: 266337228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link5_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 46
+        width: 104
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89e358aa31832c410800000000000000
+      internalID: 193138195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link5_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 21
+        width: 104
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390388761cc8d10b0800000000000000
+      internalID: 231841958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link5_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 21
+        width: 103
+        height: 9
+      alignment: 9
+      pivot: {x: -0.009709, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060ecc3c0f411a460800000000000000
+      internalID: 47742937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link6_0
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 46
+        width: 120
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5fb126b59bc3a650800000000000000
+      internalID: 14309787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link6_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 34
+        width: 120
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3b2680e2f1fbcf0800000000000000
+      internalID: 182698472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link6_2
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 11
+        width: 114
+        height: 8
+      alignment: 9
+      pivot: {x: -0.008772, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 526408c741d8d1e10800000000000000
+      internalID: 132453935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link7_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 32
+        width: 136
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 237bd743ae744a1c0800000000000000
+      internalID: 179622152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link7_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 34
+        width: 136
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da080521aa45a2ac0800000000000000
+      internalID: 200559693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Poison_Link7_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 10
+        width: 134
+        height: 9
+      alignment: 9
+      pivot: {x: -0.007463, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55b9f6d43f0e36080800000000000000
+      internalID: 46484795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipHop_Base_Poison_Ring0Front_0: 10562575
+      WhipHop_Base_Poison_Ring0Front_1: 42232266
+      WhipHop_Base_Poison_Ring0Front_2: 259256604
+      WhipHop_Base_Poison_Ring0Front_3: 219313057
+      WhipHop_Base_Poison_Ring0Front_4: 149736035
+      WhipHop_Base_Poison_Ring0Back_0: 265295333
+      WhipHop_Base_Poison_Ring0Back_1: 155390475
+      WhipHop_Base_Poison_Ring0Back_2: 188415714
+      WhipHop_Base_Poison_Ring0Back_3: 79763289
+      WhipHop_Base_Poison_Ring0Back_4: 197308942
+      WhipHop_Base_Poison_Ring1Front_0: 142077005
+      WhipHop_Base_Poison_Ring1Front_1: 157610405
+      WhipHop_Base_Poison_Ring1Front_2: 130055127
+      WhipHop_Base_Poison_Ring1Front_3: 159748840
+      WhipHop_Base_Poison_Ring1Front_4: 51419880
+      WhipHop_Base_Poison_Ring1Back_0: 101099154
+      WhipHop_Base_Poison_Ring1Back_1: 124027247
+      WhipHop_Base_Poison_Ring1Back_2: 130750986
+      WhipHop_Base_Poison_Ring1Back_3: 94584820
+      WhipHop_Base_Poison_Ring1Back_4: 236033981
+      WhipHop_Base_Poison_Ring2Front_0: 84301366
+      WhipHop_Base_Poison_Ring2Front_1: 245117585
+      WhipHop_Base_Poison_Ring2Front_2: 202430043
+      WhipHop_Base_Poison_Ring2Front_3: 190833382
+      WhipHop_Base_Poison_Ring2Front_4: 152899771
+      WhipHop_Base_Poison_Ring2Back_0: 57815575
+      WhipHop_Base_Poison_Ring2Back_1: 9563322
+      WhipHop_Base_Poison_Ring2Back_2: 187016182
+      WhipHop_Base_Poison_Ring2Back_3: 29535819
+      WhipHop_Base_Poison_Ring2Back_4: 153865496
+      WhipHop_Base_Poison_Ring3Front_0: 3267502
+      WhipHop_Base_Poison_Ring3Front_1: 50203370
+      WhipHop_Base_Poison_Ring3Front_2: 236007465
+      WhipHop_Base_Poison_Ring3Front_3: 147306485
+      WhipHop_Base_Poison_Ring3Front_4: 191539949
+      WhipHop_Base_Poison_Ring3Back_0: 39027177
+      WhipHop_Base_Poison_Ring3Back_1: 204422759
+      WhipHop_Base_Poison_Ring3Back_2: 260057389
+      WhipHop_Base_Poison_Ring3Back_3: 192420996
+      WhipHop_Base_Poison_Ring3Back_4: 159532731
+      WhipHop_Base_Poison_Link0_0: 111282456
+      WhipHop_Base_Poison_Link0_1: 38161597
+      WhipHop_Base_Poison_Link0_2: 252108666
+      WhipHop_Base_Poison_Link1_0: 131042022
+      WhipHop_Base_Poison_Link1_1: 225192980
+      WhipHop_Base_Poison_Link1_2: 113313688
+      WhipHop_Base_Poison_Link2_0: 64214647
+      WhipHop_Base_Poison_Link2_1: 54564365
+      WhipHop_Base_Poison_Link2_2: 92706472
+      WhipHop_Base_Poison_Link3_0: 25874335
+      WhipHop_Base_Poison_Link3_1: 49655262
+      WhipHop_Base_Poison_Link3_2: 89213639
+      WhipHop_Base_Poison_Link4_0: 45488606
+      WhipHop_Base_Poison_Link4_1: 187501164
+      WhipHop_Base_Poison_Link4_2: 266337228
+      WhipHop_Base_Poison_Link5_0: 193138195
+      WhipHop_Base_Poison_Link5_1: 231841958
+      WhipHop_Base_Poison_Link5_2: 47742937
+      WhipHop_Base_Poison_Link6_0: 14309787
+      WhipHop_Base_Poison_Link6_1: 182698472
+      WhipHop_Base_Poison_Link6_2: 132453935
+      WhipHop_Base_Poison_Link7_0: 179622152
+      WhipHop_Base_Poison_Link7_1: 200559693
+      WhipHop_Base_Poison_Link7_2: 46484795
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -15,12 +15,14 @@ MonoBehaviour:
   relicName: OrbOfGrudge
   koreanName: "\uC6D0\uD55C\uC758 \uAD6C\uC2AC"
   englishName: Orb of Grudge
-  description_KR: "[저주 장비]\n• 공격력 +15% (레벨당 +3%)"
-  description_EN: "[Curse Gear]\n• Attack +15% (+3% / Lv)"
+  description_KR: "[\uC800\uC8FC \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +15% (\uB808\uBCA8\uB2F9
+    +3%)"
+  description_EN: "[Curse Gear]\n\u2022 Attack +15% (+3% / Lv)"
   Image: {fileID: 21300000, guid: acd94b973bb80824a89aa40682a92f5f, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +32,19 @@ MonoBehaviour:
     - rid: 6716071130084147341
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 1
@@ -46,6 +61,7 @@ MonoBehaviour:
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 1
   references:
     version: 2
     RefIds:

@@ -15,12 +15,13 @@ MonoBehaviour:
   relicName: BlueFish
   koreanName: "\uCCAD\uC5B4"
   englishName: Blue Fish
-  description_KR: "• 최대 마나 +20 (레벨당 +4)"
-  description_EN: "• Max Mana +20 (+4 / Lv)"
+  description_KR: "\u2022 \uCD5C\uB300 \uB9C8\uB098 +20 (\uB808\uBCA8\uB2F9 +4)"
+  description_EN: "\u2022 Max Mana +20 (+4 / Lv)"
   Image: {fileID: 21300000, guid: edf78772794e013468ddb72be01a985f, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +31,22 @@ MonoBehaviour:
     - rid: 1314306264876711936
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -45,10 +60,10 @@ MonoBehaviour:
   - offset: {x: 2, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 256
   simpleStatModifiers:
   - stat: 17
     value: 20

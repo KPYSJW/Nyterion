@@ -15,12 +15,16 @@ MonoBehaviour:
   relicName: Corrupted Face
   koreanName: "\uBD88\uAE38\uD55C \uAC00\uBA74"
   englishName: Ominous Mask
-  description_KR: "[어둠 장비]\n• 공격력 +20% (레벨당 +4%)\n• 치명타 확률 +8% (레벨당 +1%)\n• 치명타 피해 +30% (레벨당 +6%)"
-  description_EN: "[Dark Gear]\n• Attack +20% (+4% / Lv)\n• Crit Chance +8% (+1% / Lv)\n• Crit Damage +30% (+6% / Lv)"
+  description_KR: "[\uC5B4\uB460 \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +20% (\uB808\uBCA8\uB2F9
+    +4%)\n\u2022 \uCE58\uBA85\uD0C0 \uD655\uB960 +8% (\uB808\uBCA8\uB2F9 +1%)\n\u2022
+    \uCE58\uBA85\uD0C0 \uD53C\uD574 +30% (\uB808\uBCA8\uB2F9 +6%)"
+  description_EN: "[Dark Gear]\n\u2022 Attack +20% (+4% / Lv)\n\u2022 Crit Chance
+    +8% (+1% / Lv)\n\u2022 Crit Damage +30% (+6% / Lv)"
   Image: {fileID: 21300000, guid: 86d9103ea9574494984f782cbbe4e52b, type: 3}
   rarity: 4
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +34,22 @@ MonoBehaviour:
     - rid: 6716071130084147381
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,10 +63,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 5
   references:
     version: 2
     RefIds:

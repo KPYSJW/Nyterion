@@ -14,19 +14,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Phoenix Feather
   koreanName: "\uBD88\uC0AC\uC870\uC758 \uAE43\uD138"
-  description_KR: "• 최대 체력 +45 (레벨당 +8)"
-  description_EN: "• Max Health +45 (+8 / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uCD5C\uB300 \uCCB4\uB825 +45 (\uB808\uBCA8\uB2F9 +8)"
+  description_EN: "\u2022 Max Health +45 (+8 / Lv)"
   Image: {fileID: 21300000, guid: 97023b59e50ca1d4388d40668b67f4a5, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071652329783305
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,9 +60,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 8
   simpleStatModifiers:
   - stat: 0
     value: 45

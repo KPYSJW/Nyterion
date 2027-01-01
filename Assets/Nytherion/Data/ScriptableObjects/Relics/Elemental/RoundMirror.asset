@@ -14,19 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Round Mirror
   koreanName: "\uB465\uADFC \uAC70\uC6B8"
-  description_KR: "[봉인 장비]\n• 봉인 장비의 감소 능력치 50% 완화 (레벨당 +5%)"
-  description_EN: "[Sealed Gear]\n• Reduces negative stats on Sealed gear by 50% (+5% / Lv)"
+  englishName: 
+  description_KR: "[\uBD09\uC778 \uC7A5\uBE44]\n\u2022 \uBD09\uC778 \uC7A5\uBE44\uC758
+    \uAC10\uC18C \uB2A5\uB825\uCE58 50% \uC644\uD654 (\uB808\uBCA8\uB2F9 +5%)"
+  description_EN: "[Sealed Gear]\n\u2022 Reduces negative stats on Sealed gear by
+    50% (+5% / Lv)"
   Image: {fileID: 21300000, guid: f57d77def181d3644b87846a791d6501, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071130084147204
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -40,9 +62,10 @@ MonoBehaviour:
   - offset: {x: 1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 32768
   references:
     version: 2
     RefIds:

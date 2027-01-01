@@ -13,14 +13,18 @@ MonoBehaviour:
   m_Name: Sentinel
   m_EditorClassIdentifier: 
   relicName: Sentinel
-  koreanName: 감시자
+  koreanName: "\uAC10\uC2DC\uC790"
   englishName: Sentinel
-  description_KR: "[공격 시 · 소환]\n• 3초간 고속 직선탄을 연사하는 소환물 생성"
-  description_EN: "[On Attack · Summon]\n• Spawns a 3s orb rapid-firing straight shots"
+  description_KR: "[\uACF5\uACA9 \uC2DC \xB7 \uC18C\uD658]\n\u2022 3\uCD08\uAC04
+    \uACE0\uC18D \uC9C1\uC120\uD0C4\uC744 \uC5F0\uC0AC\uD558\uB294 \uC18C\uD658\uBB3C
+    \uC0DD\uC131"
+  description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb rapid-firing straight
+    shots"
   Image: {fileID: 21300000, guid: daffafd6edf9be14b84d6519c9e85831, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +34,22 @@ MonoBehaviour:
     - rid: 4130249087503114321
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -48,10 +66,10 @@ MonoBehaviour:
   - offset: {x: 1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: ElementalCompanionSeries
   synergySetBonusData: {fileID: 11400000, guid: c4b4cf54910f4d20a0ace10a1a4fa75e, type: 2}
   unlockMilestoneID: 
+  keywords: 1024
   references:
     version: 2
     RefIds:

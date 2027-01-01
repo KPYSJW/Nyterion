@@ -11,12 +11,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ThunderRing
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ThunderRing
-  koreanName: "\ub1cc\uc804\uc758 \uace0\ub9ac"
-  englishName: "Thunder Ring"
-  description_KR: "[번개 장비]\n• 대시 시 주변에 충격파 피해\n[적중 4회마다 · 4초간]\n• 공격 속도 +35% (레벨당 +5%)\n• 치명타 확률 +15%"
-  description_EN: "[Lightning Gear]\n• Dashing unleashes a shockwave\n[4s Every 4 Hits]\n• Attack Speed +35% (+5% / Lv)\n• Crit Chance +15%"
+  koreanName: "\uB1CC\uC804\uC758 \uACE0\uB9AC"
+  englishName: Thunder Ring
+  description_KR: "[\uBC88\uAC1C \uC7A5\uBE44]\n\u2022 \uB300\uC2DC \uC2DC \uC8FC\uBCC0\uC5D0
+    \uCDA9\uACA9\uD30C \uD53C\uD574\n[\uC801\uC911 4\uD68C\uB9C8\uB2E4 \xB7 4\uCD08\uAC04]\n\u2022
+    \uACF5\uACA9 \uC18D\uB3C4 +35% (\uB808\uBCA8\uB2F9 +5%)\n\u2022 \uCE58\uBA85\uD0C0
+    \uD655\uB960 +15%"
+  description_EN: "[Lightning Gear]\n\u2022 Dashing unleashes a shockwave\n[4s Every
+    4 Hits]\n\u2022 Attack Speed +35% (+5% / Lv)\n\u2022 Crit Chance +15%"
   Image: {fileID: 21300000, guid: e505a009b1c24d3e8f4a5b6c7d8e9f09, type: 3}
   rarity: 4
   level: 1
@@ -32,6 +36,19 @@ MonoBehaviour:
     - rid: 1002
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -50,7 +67,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: StormArcherSeries
   synergySetBonusData: {fileID: 11400000, guid: 2b58d07a0be049d0ae64c7aad4390f1a, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 38
   references:
     version: 2
     RefIds:

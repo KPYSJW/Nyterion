@@ -516,7 +516,10 @@ namespace Nytherion.UI.Test
             "DroneShieldCore",
             "DroneFocusCrystal",
             "DroneBurstFeeder",
-            "DronePlasmaMagazine"
+            "DronePlasmaMagazine",
+            "DroneRotaryBarrel",
+            "DroneGuidedMissile",
+            "DroneEmergencyButton"
         };
 
         public void AddDroneRelics()
@@ -556,7 +559,7 @@ namespace Nytherion.UI.Test
 
             if (missingCount == DroneRelicIds.Length)
             {
-                UpdateStatusText("유물 데이터베이스에서 드론 유물 6종을 찾을 수 없습니다.");
+                UpdateStatusText("유물 데이터베이스에서 드론 유물 8종을 찾을 수 없습니다.");
                 return;
             }
 

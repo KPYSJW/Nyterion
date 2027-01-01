@@ -19,7 +19,7 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>
-    /// 호랑이 앞발(에픽·전설 단일 무기)의 프리팹과 데이터를 만듭니다.
+    /// 산군(호랑이 앞발, 전설 전용 단일 무기)의 프리팹과 데이터를 만듭니다.
     /// 재질·소리·정렬·쿨타임은 건틀릿과 같게 두고 동작의 그림, 자세, 판정만 바꿉니다.
     /// </summary>
     [InitializeOnLoad]
@@ -44,11 +44,14 @@ namespace Nytherion.Editor
         private const int BiteStart = 10;
         private const int BiteEnd = 19;
         private const int BiteHitTick = 15;
+        // 시안은 20PPU 기준 수치이고 표시 크기만 줄인 배율. 바꾸면 ArtDrafts의 pack.py PPU도 맞춥니다.
+        private const float EffectPixelsPerUnit = 28f;
+        private const float EffectScale = 20f / EffectPixelsPerUnit;
         // 대시 할퀴기가 나오는 거리와 두 번째 자국이 겹치는 거리(픽셀)
-        private const float ClawDistance = 88f;
+        private const float ClawDistance = 88f * EffectScale;
         // 포효 파동이 첫 틱에 닿는 거리와 한 틱에 나아가는 거리(픽셀)
-        private const float WaveStart = 60f;
-        private const float WaveSpeed = 21f;
+        private const float WaveStart = 60f * EffectScale;
+        private const float WaveSpeed = 21f * EffectScale;
         // 허상이 비스듬히 뻗는 각도를 구할 때 쓰는 앞쪽 거리(픽셀)
         private const float GhostTravel = 62f;
 
@@ -128,8 +131,8 @@ namespace Nytherion.Editor
                 Set(combo, "dashStep", BuildClaws(Copy(Get<ComboMeleeWeapon.Step>(original, "dashStep")), body, attack));
                 Set(combo, "chargedAttack", BuildRoar(Copy(Get<ComboMeleeWeapon.ChargedAttack>(original, "chargedAttack").step), tornWave, body, attack));
                 Set(combo, "elementEffects", elements);
-                // 확정한 시안과 같은 크기로 보이게 하고 전설만 조금 키웁니다.
-                Set(combo, "raritySizeMultipliers", new[] { 1f, 1f, 1f, 1f, 1.08f });
+                // 전설 전용 단일 무기이므로 등급별 추가 확대 없이 그대로 표시합니다.
+                Set(combo, "raritySizeMultipliers", new[] { 1f, 1f, 1f, 1f, 1f });
                 EditorUtility.SetDirty(combo);
                 PrefabUtility.SaveAsPrefabAsset(root, WeaponPrefabPath, out bool saved);
                 if (!saved) throw new InvalidOperationException("호랑이 앞발 프리팹 저장 실패");
@@ -144,15 +147,14 @@ namespace Nytherion.Editor
                 !AssetDatabase.CopyAsset(GauntletWeaponSetup.DataPath, DataPath))
                 throw new InvalidOperationException("건틀릿 데이터를 복사하지 못했습니다.");
             WeaponData data = Load<WeaponData>(DataPath);
-            data.itemName_KR = "호랑이 앞발";
-            data.itemName_EN = "Tiger Paw";
+            data.itemName_KR = "산군";
+            data.itemName_EN = "Mountain Lord";
             data.description_KR = "앞발로 난타한 뒤 호랑이가 달려들어 적을 물어뜯습니다.";
             data.description_EN = "After a flurry of claws, a tiger lunges forward and bites enemies.";
             data.icon = icon;
             data.weaponSprite = held;
-            data.minimumRarity = Rarity.Epic;
-            data.tierVisuals = Enumerable.Range((int)Rarity.Epic, 2)
-                .Select(rarity => new WeaponTierVisual { rarity = (Rarity)rarity, weaponSprite = held, icon = icon }).ToArray();
+            data.minimumRarity = Rarity.Legendary;
+            data.tierVisuals = new[] { new WeaponTierVisual { rarity = Rarity.Legendary, weaponSprite = held, icon = icon } };
             data.damage = gauntlet.damage;
             data.cooldown = gauntlet.cooldown;
             data.rarityCooldownMultipliers = (float[])gauntlet.rarityCooldownMultipliers.Clone();
@@ -160,7 +162,7 @@ namespace Nytherion.Editor
             data.weaponPrefab = Load<GameObject>(WeaponPrefabPath).GetComponent<ComboMeleeWeapon>();
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("uniqueID").stringValue = UniqueId;
-            serialized.FindProperty("_rarity").enumValueIndex = (int)Rarity.Epic;
+            serialized.FindProperty("_rarity").enumValueIndex = (int)Rarity.Legendary;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssetIfDirty(data);
@@ -180,7 +182,7 @@ namespace Nytherion.Editor
             Dictionary<string, Sprite> body, Dictionary<string, Sprite> attack)
         {
             Prepare(source, reach, body, index => false);
-            source.effects = new[] { Effect(tick, new Vector2(60f, side), 0f, Frames(attack, effect), false) };
+            source.effects = new[] { Effect(tick, new Vector2(60f * EffectScale, side), 0f, Frames(attack, effect), false) };
             // 가장 밝은 앞발이 적을 파고드는 다음 틱에 맞습니다.
             source.hits = new[] { Hit(source.hits[0], tick + 1, range, width, Frames(attack, hitEffect)) };
             return source;
@@ -191,7 +193,7 @@ namespace Nytherion.Editor
         {
             Prepare(source, new Dictionary<int, float>(), body, index => false);
             source.raritySideScale = Array.Empty<float>();
-            source.effects = BarrageLanes.Select((lane, i) => Effect(i * 2, new Vector2(70f + lane.z, lane.x),
+            source.effects = BarrageLanes.Select((lane, i) => Effect(i * 2, new Vector2((70f + lane.z) * EffectScale, lane.x * EffectScale),
                 Mathf.Atan2(lane.x - lane.y, GhostTravel) * Mathf.Rad2Deg, Frames(attack, "Ghost" + (i * 5 + i / 3) % 6), false)).ToArray();
             source.hits = source.hits.Select((hit, i) => Hit(hit, i * 2 + 1, 100f, 84f, Frames(attack, "HitSmall" + i % 3))).ToArray();
             return source;
@@ -208,7 +210,7 @@ namespace Nytherion.Editor
             {
                 Effect(0, new Vector2(-28f, 3.2f), 0f, Frames(attack, "Gather"), false),
                 // 플레이어를 가리지 않게 호랑이는 캐릭터 뒤에 그립니다.
-                Effect(BiteStart, new Vector2(-8f, 0f), 0f, Frames(attack, "Bite"), true)
+                Effect(BiteStart, new Vector2(-8f * EffectScale, 0f), 0f, Frames(attack, "Bite"), true)
             };
             source.hits = new[] { Hit(source.hits[0], BiteHitTick, 160f, 72f, Frames(attack, "HitBig")) };
             return source;
@@ -222,9 +224,9 @@ namespace Nytherion.Editor
             // 치켜든 자리에서 아래로 긋고, 아래에서 당겼다가 위로 긋습니다: 틱, 뻗는 거리, 높이, 각도
             Vector4[] keys =
             {
-                new Vector4(-1f, -10f, 24f, 35f), new Vector4(1f, 36f, 26f, -20f), new Vector4(3f, 40f, -26f, -50f),
-                new Vector4(5f, 4f, -26f, -25f), new Vector4(6f, 0f, -24f, -20f), new Vector4(7f, 38f, -24f, 25f),
-                new Vector4(9f, 44f, 28f, 50f), new Vector4(13f, 24f, 10f, 20f), new Vector4(17f, 9f, -3.2f, 0f)
+                new Vector4(-1f, -10f, 24f * EffectScale, 35f), new Vector4(1f, 36f, 26f * EffectScale, -20f), new Vector4(3f, 40f, -26f * EffectScale, -50f),
+                new Vector4(5f, 4f, -26f * EffectScale, -25f), new Vector4(6f, 0f, -24f * EffectScale, -20f), new Vector4(7f, 38f, -24f * EffectScale, 25f),
+                new Vector4(9f, 44f, 28f * EffectScale, 50f), new Vector4(13f, 24f, 10f * EffectScale, 20f), new Vector4(17f, 9f, -3.2f, 0f)
             };
             for (int tick = 0; tick < source.poses.Length; tick++)
             {
@@ -240,7 +242,7 @@ namespace Nytherion.Editor
             source.effects = new[]
             {
                 Effect(1, new Vector2(ClawDistance, 0f), 0f, Frames(attack, "Claw1", "Special"), false),
-                Effect(7, new Vector2(ClawDistance - 4f, 0f), 0f, Frames(attack, "Claw2", "Special"), false)
+                Effect(7, new Vector2(ClawDistance - 4f * EffectScale, 0f), 0f, Frames(attack, "Claw2", "Special"), false)
             };
             source.hits = new[]
             {
@@ -326,8 +328,8 @@ namespace Nytherion.Editor
         private static ComboMeleeWeapon.HitCue Hit(ComboMeleeWeapon.HitCue hit, int tick, float range, float width, Sprite[] frames)
         {
             hit.tick = tick;
-            hit.range = range;
-            hit.lineWidth = width;
+            hit.range = range * EffectScale;
+            hit.lineWidth = width * EffectScale;
             hit.hitEffectRarityFrames = Repeat(frames);
             return hit;
         }
@@ -380,7 +382,8 @@ namespace Nytherion.Editor
             Check(database.allItems.Count(item => item == data) == 1, "아이템 목록 등록 수가 1이 아님");
             Check(database.allItems.Count(item => item != null && item.ID == data.ID) == 1, "uniqueID 중복");
             Check(data.ID != gauntlet.ID, "건틀릿과 ID가 같음");
-            Check(data.ClampRarity(Rarity.Common) == Rarity.Epic, "최소 등급이 에픽이 아님");
+            Check(data.ClampRarity(Rarity.Common) == Rarity.Legendary && !data.SupportsRarity(Rarity.Epic) &&
+                data.rarity == Rarity.Legendary && data.tierVisuals.Length == 1, "전설 전용이 아님");
             foreach (Object asset in new Object[] { data, data.weaponPrefab })
             {
                 SerializedProperty property = new SerializedObject(asset).GetIterator();
@@ -428,7 +431,7 @@ namespace Nytherion.Editor
             EquipmentTrait.Curse, EquipmentTrait.Holy, EquipmentTrait.Demonic
         };
 
-        /// <summary>모든 그림에 속성 그림이 있고 장수가 같은지 확인합니다.</summary>
+        /// <summary>모든 그림에 속성 그림이 있고 장수와 PPU가 맞는지 확인합니다.</summary>
         private static void VerifyElements(ComboMeleeWeapon combo, IEnumerable<ComboMeleeWeapon.Step> steps,
             ComboMeleeWeapon.ChargedAttack roar, List<string> failures)
         {
@@ -437,6 +440,11 @@ namespace Nytherion.Editor
                 .Concat(step.hits.Select(hit => hit.hitEffectRarityFrames[0].frames))).ToList();
             clips.Add(roar.gatherFrames[0].frames);
             clips.Add(roar.auraFrames[0].frames);
+            foreach (Sprite[] clip in clips)
+            {
+                if (clip.Any(sprite => sprite == null || !Mathf.Approximately(sprite.pixelsPerUnit, EffectPixelsPerUnit)))
+                    failures.Add($"PPU 오류({EffectPixelsPerUnit} 아님): {clip[0]?.name}");
+            }
             foreach (EquipmentTrait trait in Elements)
             {
                 foreach (Sprite[] clip in clips)
@@ -444,6 +452,8 @@ namespace Nytherion.Editor
                     Sprite[] changed = elements.GetFrames(trait, clip);
                     if (changed == clip || changed.Length != clip.Length || changed.Any(sprite => sprite == null || !sprite.name.Contains("_" + trait + "_")))
                         failures.Add($"{trait} 그림 오류: {clip[0].name}");
+                    else if (changed.Any(sprite => !Mathf.Approximately(sprite.pixelsPerUnit, EffectPixelsPerUnit)))
+                        failures.Add($"{trait} PPU 오류({EffectPixelsPerUnit} 아님): {clip[0].name}");
                 }
             }
         }
@@ -524,7 +534,7 @@ namespace Nytherion.Editor
                 WeaponData data = Object.Instantiate(source);
                 data.hideFlags = HideFlags.HideAndDontSave;
                 cleanup.Add(data);
-                data.ApplyRarityStats(Rarity.Epic);
+                data.ApplyRarityStats(Rarity.Legendary);
                 combat.EquipWeapon(data.weaponPrefab, data);
                 ComboMeleeWeapon weapon = combat.currentWeapon as ComboMeleeWeapon;
                 if (weapon == null)
@@ -540,7 +550,7 @@ namespace Nytherion.Editor
                 foreach (Vector2 aim in new[] { Vector2.right, Vector2.left, Vector2.up })
                 {
                     // 86픽셀은 시안의 적 거리, 150픽셀은 호랑이만 닿는 거리입니다.
-                    foreach ((float distance, int expected) in new[] { (86f, 12), (150f, 1) })
+                    foreach ((float distance, int expected) in new[] { (86f * EffectScale, 12), (150f * EffectScale, 1) })
                     {
                         enemyObject.transform.position = root.transform.position + (Vector3)(aim * (distance / 32f));
                         Physics2D.SyncTransforms();
@@ -554,7 +564,7 @@ namespace Nytherion.Editor
                                 Call(weapon, "AdvanceStep", 1f / 30f);
                                 Call(weapon, "DrawWeapon");
                                 Call(weapon, "DrawStabEffects", 1f / 30f);
-                                if (distance < 100f && aim != Vector2.up && Array.IndexOf(CaptureTicks[step], tick) >= 0)
+                                if (distance < 100f * EffectScale && aim != Vector2.up && Array.IndexOf(CaptureTicks[step], tick) >= 0)
                                     Capture(root, $"{(aim.x > 0f ? "right" : "left")}-{step}-{tick}");
                             }
                         }
@@ -604,8 +614,8 @@ namespace Nytherion.Editor
                 Call(weapon, "BeginStep", dash, aim);
                 Play(weapon, tick => { });
                 if (enemy.hits != 2) failures.Add($"[대시 {aim}] 적중={enemy.hits} (기대 2)");
-                // 위쪽 240픽셀은 카메라(위아래 5칸) 밖이므로 건틀릿 레이저처럼 맞지 않습니다.
-                foreach ((float distance, int expected) in new[] { (100f, 2), (150f, 2), (240f, aim == Vector2.up ? 0 : 1) })
+                // 위쪽 240픽셀(배율 적용)은 카메라(위아래 5칸) 밖이므로 건틀릿 레이저처럼 맞지 않습니다.
+                foreach ((float distance, int expected) in new[] { (100f * EffectScale, 2), (150f * EffectScale, 2), (240f * EffectScale, aim == Vector2.up ? 0 : 1) })
                 {
                     Place(aim * (distance / 32f));
                     weapon.AttackWithGenericCharge(aim, default, 1f);
@@ -624,8 +634,8 @@ namespace Nytherion.Editor
             weapon.AttackWithGenericCharge(Vector2.right, default, 1f);
             Play(weapon, tick => waves = Mathf.Max(waves, tick >= 3 ? root.GetComponentsInChildren<SpriteRenderer>(true)
                 .Count(item => item.enabled && item.sprite != null && item.sprite.name.Contains("_Wave") &&
-                    // 벽은 96픽셀 앞에 있어 세 번째 그림(102픽셀)부터는 보이면 안 됩니다.
-                    int.Parse(item.sprite.name.Substring(item.sprite.name.LastIndexOf('_') + 1)) >= 2) : 0));
+                    // 벽은 96픽셀 앞에 있고 파동은 k번째 그림에서 약 43+15k픽셀이므로 다섯 번째 그림(약 103픽셀)부터는 보이면 안 됩니다.
+                    int.Parse(item.sprite.name.Substring(item.sprite.name.LastIndexOf('_') + 1)) >= 4) : 0));
             if (enemy.hits != 0 || waves != 0) failures.Add($"[포효] 벽 뒤 적중={enemy.hits}, 벽을 넘은 파동={waves}");
             Object.DestroyImmediate(wall);
             Place(new Vector2(100f, 0f));

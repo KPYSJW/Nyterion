@@ -11,12 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: FirstAidKit
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: FirstAidKit
-  koreanName: "\uad6c\uae09\uc0c1\uc790"
-  englishName: "First Aid Kit"
-  description_KR: "[6초간 피격 없음]\n• 매초 잃은 체력의 +4% 회복 (레벨당 +0.8%)"
-  description_EN: "[6s Without Damage]\n• Regenerate +4% missing Health/s (+0.8% / Lv)"
+  koreanName: "\uAD6C\uAE09\uC0C1\uC790"
+  englishName: First Aid Kit
+  description_KR: "[6\uCD08\uAC04 \uD53C\uACA9 \uC5C6\uC74C]\n\u2022 \uB9E4\uCD08
+    \uC783\uC740 \uCCB4\uB825\uC758 +4% \uD68C\uBCF5 (\uB808\uBCA8\uB2F9 +0.8%)"
+  description_EN: "[6s Without Damage]\n\u2022 Regenerate +4% missing Health/s (+0.8%
+    / Lv)"
   Image: {fileID: 21300000, guid: e202a007b1c24d3e8f4a5b6c7d8e9f07, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +33,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +67,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 8
   references:
     version: 2
     RefIds:

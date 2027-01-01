@@ -14,15 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: 'Pyro Essence '
   koreanName: "\uD654\uB839\uC758 \uC815\uC218"
-  description_KR: "[화염 상태이상]\n• 화상 지속 시간 +50%"
-  description_EN: "[Fire Status]\n• Burn duration +50%"
+  englishName: 
+  description_KR: "[\uD654\uC5FC \uC0C1\uD0DC\uC774\uC0C1]\n\u2022 \uD654\uC0C1 \uC9C0\uC18D
+    \uC2DC\uAC04 +50%"
+  description_EN: "[Fire Status]\n\u2022 Burn duration +50%"
   Image: {fileID: 21300000, guid: 08433541ac11d404fb4a23fd47911cca, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -36,10 +55,10 @@ MonoBehaviour:
   - offset: {x: 0, y: 4}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: PyromancerSeries
   synergySetBonusData: {fileID: 11400000, guid: 6a2c8fbd0e1b4d3da9c7b8e423e56712, type: 2}
   unlockMilestoneID: 
+  keywords: 8192
   references:
     version: 2
     RefIds: []

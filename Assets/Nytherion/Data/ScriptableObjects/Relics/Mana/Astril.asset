@@ -15,12 +15,15 @@ MonoBehaviour:
   relicName: Astril
   koreanName: "\uC544\uC2A4\uD2B8\uB9B4"
   englishName: Astril
-  description_KR: "• 최대 마나 +25 (레벨당 +5)\n• 마나 회복 +1/초 (레벨당 +0.2)"
-  description_EN: "• Max Mana +25 (+5 / Lv)\n• Mana Regen +1/s (+0.2 / Lv)"
+  description_KR: "\u2022 \uCD5C\uB300 \uB9C8\uB098 +25 (\uB808\uBCA8\uB2F9 +5)\n\u2022
+    \uB9C8\uB098 \uD68C\uBCF5 +1/\uCD08 (\uB808\uBCA8\uB2F9 +0.2)"
+  description_EN: "\u2022 Max Mana +25 (+5 / Lv)\n\u2022 Mana Regen +1/s (+0.2 /
+    Lv)"
   Image: {fileID: 21300000, guid: 19d7c3f45acb6a7408601861244e255e, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +33,22 @@ MonoBehaviour:
     - rid: 1314306264876711942
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -45,10 +62,10 @@ MonoBehaviour:
   - offset: {x: 2, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 256
   simpleStatModifiers:
   - stat: 17
     value: 25

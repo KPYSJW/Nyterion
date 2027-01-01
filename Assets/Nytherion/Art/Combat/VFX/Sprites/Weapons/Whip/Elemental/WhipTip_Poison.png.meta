@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 7a3843113879bf301591992fd2e50660
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 43
+        width: 21
+        height: 17
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 979b419b775058090800000000000000
+      internalID: 228859414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 17
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.604651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae24e524734b13660800000000000000
+      internalID: 71417856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 75
+        width: 55
+        height: 59
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.610169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4892ab2220fb45830800000000000000
+      internalID: 88432506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 67
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.456140, y: 0.611940}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f38b547313faff50800000000000000
+      internalID: 92113390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 64
+        width: 56
+        height: 70
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce32daa1c90071060800000000000000
+      internalID: 225954882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 64
+        width: 54
+        height: 70
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e4b549b9fbe44450800000000000000
+      internalID: 241255211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 34
+        width: 45
+        height: 26
+      alignment: 9
+      pivot: {x: 0.288889, y: 1.076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b6e6d024838a4640800000000000000
+      internalID: 65553155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_0
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 42
+        width: 21
+        height: 18
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 550e9dcf7b99b6a00800000000000000
+      internalID: 159063119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 14
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 200ecad7f4e5a6950800000000000000
+      internalID: 265804089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_2
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 74
+        width: 57
+        height: 60
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86078193f74605cd0800000000000000
+      internalID: 168883589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_3
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 65
+        width: 61
+        height: 69
+      alignment: 9
+      pivot: {x: 0.426230, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b719cca827fdb800800000000000000
+      internalID: 8057844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 60
+        height: 72
+      alignment: 9
+      pivot: {x: 0.383333, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce5a258477db7c010800000000000000
+      internalID: 24240517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 62
+        width: 58
+        height: 72
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03950eb5d4fdd16f0800000000000000
+      internalID: 67659932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Return_6
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 37
+        width: 38
+        height: 23
+      alignment: 9
+      pivot: {x: 0.210526, y: -0.130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb1e32c2370d6000800000000000000
+      internalID: 243500866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 37
+        width: 15
+        height: 23
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c48d4390c9ca38bb0800000000000000
+      internalID: 246519958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 13
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec14bcac2d47ad1b0800000000000000
+      internalID: 125849470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 73
+        width: 60
+        height: 61
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.508197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a28acd655bf879c50800000000000000
+      internalID: 253423451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 69
+        width: 68
+        height: 65
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c440f26721b185a70800000000000000
+      internalID: 101897559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 71
+        width: 72
+        height: 63
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 246c3cfd375f5d160800000000000000
+      internalID: 187483731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 6
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d4b239229d763ce0800000000000000
+      internalID: 63830342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 9
+        width: 7
+        height: 51
+      alignment: 9
+      pivot: {x: -2.285714, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 851bcdac370a969d0800000000000000
+      internalID: 27832167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 39
+        width: 18
+        height: 21
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 423dbff35192e9f70800000000000000
+      internalID: 129691344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 15
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09edc5080fc061810800000000000000
+      internalID: 107372379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 76
+        width: 59
+        height: 58
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b33e5e851991c870800000000000000
+      internalID: 162755659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 72
+        width: 68
+        height: 62
+      alignment: 9
+      pivot: {x: 0.455882, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10dd7b7d71ed6f930800000000000000
+      internalID: 21742448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 74
+        width: 72
+        height: 60
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.616667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d670e93f49aebd70800000000000000
+      internalID: 124430026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 76
+        width: 72
+        height: 58
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7b9388af5eeb09c0800000000000000
+      internalID: 201357857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 22
+        width: 23
+        height: 38
+      alignment: 9
+      pivot: {x: -0.173913, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e9f5420a049e610800000000000000
+      internalID: 185643865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 39
+        width: 17
+        height: 21
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13915a2e8757a0c0800000000000000
+      internalID: 65563979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 18
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.404762, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 932ee3263ad6c2380800000000000000
+      internalID: 204770629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 58
+        height: 55
+      alignment: 9
+      pivot: {x: 0.396552, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 874881272dd254fc0800000000000000
+      internalID: 169863851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 66
+        height: 57
+      alignment: 9
+      pivot: {x: 0.393939, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 869814baa50905d30800000000000000
+      internalID: 182598026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 4
+        width: 70
+        height: 56
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e36dfdd55a81fa10800000000000000
+      internalID: 147904685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 7
+        width: 70
+        height: 53
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.396226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd314a4d43146ad60800000000000000
+      internalID: 222651535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Poison_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 15
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.311111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0bc9684424a9a160800000000000000
+      internalID: 194818158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipTip_Poison_Swing_0: 228859414
+      WhipTip_Poison_Swing_1: 71417856
+      WhipTip_Poison_Swing_2: 88432506
+      WhipTip_Poison_Swing_3: 92113390
+      WhipTip_Poison_Swing_4: 225954882
+      WhipTip_Poison_Swing_5: 241255211
+      WhipTip_Poison_Swing_6: 65553155
+      WhipTip_Poison_Return_0: 159063119
+      WhipTip_Poison_Return_1: 265804089
+      WhipTip_Poison_Return_2: 168883589
+      WhipTip_Poison_Return_3: 8057844
+      WhipTip_Poison_Return_4: 24240517
+      WhipTip_Poison_Return_5: 67659932
+      WhipTip_Poison_Return_6: 243500866
+      WhipTip_Poison_Thrust_0: 246519958
+      WhipTip_Poison_Thrust_1: 125849470
+      WhipTip_Poison_Thrust_2: 253423451
+      WhipTip_Poison_Thrust_3: 101897559
+      WhipTip_Poison_Thrust_4: 187483731
+      WhipTip_Poison_Thrust_5: 63830342
+      WhipTip_Poison_Thrust_6: 27832167
+      WhipTip_Poison_Lash_0: 129691344
+      WhipTip_Poison_Lash_1: 107372379
+      WhipTip_Poison_Lash_2: 162755659
+      WhipTip_Poison_Lash_3: 21742448
+      WhipTip_Poison_Lash_4: 124430026
+      WhipTip_Poison_Lash_5: 201357857
+      WhipTip_Poison_Lash_6: 185643865
+      WhipTip_Poison_LashBack_0: 65563979
+      WhipTip_Poison_LashBack_1: 204770629
+      WhipTip_Poison_LashBack_2: 169863851
+      WhipTip_Poison_LashBack_3: 182598026
+      WhipTip_Poison_LashBack_4: 147904685
+      WhipTip_Poison_LashBack_5: 222651535
+      WhipTip_Poison_LashBack_6: 194818158
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

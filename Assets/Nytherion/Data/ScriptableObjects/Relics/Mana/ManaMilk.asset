@@ -11,12 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ManaMilk
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ManaMilk
-  koreanName: "\ub9c8\ub098 \uc6b0\uc720"
-  englishName: "Mana Milk"
-  description_KR: "• 최대 마나 +20 (레벨당 +4)\n• 5초마다 마나 +4 회복 (레벨당 +0.8)"
-  description_EN: "• Max Mana +20 (+4 / Lv)\n• Restore +4 Mana every 5s (+0.8 / Lv)"
+  koreanName: "\uB9C8\uB098 \uC6B0\uC720"
+  englishName: Mana Milk
+  description_KR: "\u2022 \uCD5C\uB300 \uB9C8\uB098 +20 (\uB808\uBCA8\uB2F9 +4)\n\u2022
+    5\uCD08\uB9C8\uB2E4 \uB9C8\uB098 +4 \uD68C\uBCF5 (\uB808\uBCA8\uB2F9 +0.8)"
+  description_EN: "\u2022 Max Mana +20 (+4 / Lv)\n\u2022 Restore +4 Mana every 5s
+    (+0.8 / Lv)"
   Image: {fileID: 21300000, guid: e101a007b1c24d3e8f4a5b6c7d8e9f07, type: 3}
   rarity: 1
   level: 1
@@ -32,6 +34,19 @@ MonoBehaviour:
     - rid: 1002
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -47,7 +62,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 256
   references:
     version: 2
     RefIds:

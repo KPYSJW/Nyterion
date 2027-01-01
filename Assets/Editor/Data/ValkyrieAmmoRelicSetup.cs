@@ -1691,8 +1691,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>
@@ -1732,8 +1731,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>

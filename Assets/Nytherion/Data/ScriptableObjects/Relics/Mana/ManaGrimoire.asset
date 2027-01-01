@@ -15,12 +15,16 @@ MonoBehaviour:
   relicName: ManaGrimoire
   koreanName: "\uADF8\uB9AC\uBAA8\uC5B4"
   englishName: Grimoire
-  description_KR: "• 최대 마나 +20% (레벨당 +4%)\n• 최대 마나 100당 스킬 피해 +10% (레벨당 +2%)\n• 스킬 쿨타임 +20%"
-  description_EN: "• Max Mana +20% (+4% / Lv)\n• Skill Damage +10% per 100 Max Mana (+2% / Lv)\n• Skill Cooldown +20%"
+  description_KR: "\u2022 \uCD5C\uB300 \uB9C8\uB098 +20% (\uB808\uBCA8\uB2F9 +4%)\n\u2022
+    \uCD5C\uB300 \uB9C8\uB098 100\uB2F9 \uC2A4\uD0AC \uD53C\uD574 +10% (\uB808\uBCA8\uB2F9
+    +2%)\n\u2022 \uC2A4\uD0AC \uCFE8\uD0C0\uC784 +20%"
+  description_EN: "\u2022 Max Mana +20% (+4% / Lv)\n\u2022 Skill Damage +10% per
+    100 Max Mana (+2% / Lv)\n\u2022 Skill Cooldown +20%"
   Image: {fileID: 21300000, guid: 0e2d6b07379f1f541bc8b24d28718c45, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -31,8 +35,22 @@ MonoBehaviour:
     - rid: 1314306264876711962
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -49,10 +67,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 384
   references:
     version: 2
     RefIds:

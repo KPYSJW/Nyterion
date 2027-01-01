@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 25050a4d6172b0e9aac4fcbe6ef107dd
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.460317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c73429de6d4882c0800000000000000
+      internalID: 44838170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.460317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f4e7d1546ccef40800000000000000
+      internalID: 79640051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 196
+        width: 89
+        height: 130
+      alignment: 9
+      pivot: {x: 0.247191, y: 0.476923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c1be0e53d4ab530800000000000000
+      internalID: 222238263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 195
+        width: 63
+        height: 131
+      alignment: 9
+      pivot: {x: -0.063492, y: 0.488550}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ce08d52a905fc7a0800000000000000
+      internalID: 91183975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 204
+        width: 50
+        height: 122
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.532787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 665b2b745f0827a20800000000000000
+      internalID: 218507529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 220
+        width: 50
+        height: 106
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.613208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3e283b0988d90f40800000000000000
+      internalID: 135317094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 34
+        width: 51
+        height: 68
+      alignment: 9
+      pivot: {x: -0.313725, y: 0.955882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c7bf211c622d4a00800000000000000
+      internalID: 148072624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_0
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cec9979aec6a23e50800000000000000
+      internalID: 201803163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_1
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 200
+        width: 111
+        height: 126
+      alignment: 9
+      pivot: {x: 0.396396, y: 0.539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390cc60b9a06925c0800000000000000
+      internalID: 156861416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_2
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 196
+        width: 91
+        height: 130
+      alignment: 9
+      pivot: {x: 0.263736, y: 0.523077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0f783c5138248a0800000000000000
+      internalID: 118894480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 195
+        width: 63
+        height: 131
+      alignment: 9
+      pivot: {x: -0.063492, y: 0.511450}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbded2073f7bcc070800000000000000
+      internalID: 32863350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_4
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 204
+        width: 50
+        height: 122
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.467213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d79326cb587996ee0800000000000000
+      internalID: 37307356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 221
+        width: 50
+        height: 105
+      alignment: 9
+      pivot: {x: -0.340000, y: 0.380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72f31a171ec71d270800000000000000
+      internalID: 256531425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Return_6
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 34
+        width: 47
+        height: 68
+      alignment: 9
+      pivot: {x: -0.425532, y: 0.073529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddce33b9e3aa36600800000000000000
+      internalID: 157315272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 89
+        width: 111
+        height: 13
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02c534ba9214d4900800000000000000
+      internalID: 51495316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 89
+        width: 111
+        height: 13
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e680f8038414cd60800000000000000
+      internalID: 185913804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 97
+        height: 11
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b390f90efa3db10800000000000000
+      internalID: 156194646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 9
+        width: 80
+        height: 5
+      alignment: 9
+      pivot: {x: -0.387500, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4aff8ece7c2a06f0800000000000000
+      internalID: 223139787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 13
+        width: 42
+        height: 1
+      alignment: 9
+      pivot: {x: -1.571429, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b3df42d3cfecef70800000000000000
+      internalID: 122489649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 13
+        width: 38
+        height: 1
+      alignment: 9
+      pivot: {x: -1.763158, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a964d8b0fb5f76ba0800000000000000
+      internalID: 152209483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 13
+        width: 15
+        height: 1
+      alignment: 9
+      pivot: {x: -6.200000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a18efcce9811f340800000000000000
+      internalID: 5739795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 107
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 091d8abc843b323b0800000000000000
+      internalID: 242088673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 107
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.425150, y: 0.465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 156ddbeea9c41ef70800000000000000
+      internalID: 43177397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 105
+        width: 145
+        height: 88
+      alignment: 9
+      pivot: {x: 0.337931, y: 0.477273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b5c3f625267bc70800000000000000
+      internalID: 137362195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 104
+        width: 108
+        height: 89
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.483146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c4753059b3f5a10800000000000000
+      internalID: 178476347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 106
+        width: 73
+        height: 87
+      alignment: 9
+      pivot: {x: -0.315068, y: 0.505747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc3d5bce5439e300800000000000000
+      internalID: 166554737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 25
+        width: 75
+        height: 77
+      alignment: 9
+      pivot: {x: -0.280000, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb3af201d42cadb0800000000000000
+      internalID: 196301520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 47
+        width: 74
+        height: 55
+      alignment: 9
+      pivot: {x: -0.283784, y: 0.781818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 059a892908f797ff0800000000000000
+      internalID: 250202707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 16
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.523256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cda37f20d5cefd60800000000000000
+      internalID: 184606788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 16
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.431953, y: 0.523256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34ca0e827edd53fb0800000000000000
+      internalID: 106563409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 105
+        width: 143
+        height: 88
+      alignment: 9
+      pivot: {x: 0.328671, y: 0.511364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f511c4bf2418f00d0800000000000000
+      internalID: 79748313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 104
+        width: 108
+        height: 89
+      alignment: 9
+      pivot: {x: 0.111111, y: 0.505618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40fbcc98324a61df0800000000000000
+      internalID: 100510506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 106
+        width: 73
+        height: 87
+      alignment: 9
+      pivot: {x: -0.315068, y: 0.482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de9c2e39aedd09f0800000000000000
+      internalID: 72399099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 25
+        width: 75
+        height: 77
+      alignment: 9
+      pivot: {x: -0.280000, y: 0.415584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79dd3b0af35a2ff70800000000000000
+      internalID: 134385511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Base_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 48
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: -0.319444, y: 0.185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6e495a7d8a4f840800000000000000
+      internalID: 229397349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipPlain_Base_Swing_0: 44838170
+      WhipPlain_Base_Swing_1: 79640051
+      WhipPlain_Base_Swing_2: 222238263
+      WhipPlain_Base_Swing_3: 91183975
+      WhipPlain_Base_Swing_4: 218507529
+      WhipPlain_Base_Swing_5: 135317094
+      WhipPlain_Base_Swing_6: 148072624
+      WhipPlain_Base_Return_0: 201803163
+      WhipPlain_Base_Return_1: 156861416
+      WhipPlain_Base_Return_2: 118894480
+      WhipPlain_Base_Return_3: 32863350
+      WhipPlain_Base_Return_4: 37307356
+      WhipPlain_Base_Return_5: 256531425
+      WhipPlain_Base_Return_6: 157315272
+      WhipPlain_Base_Thrust_0: 51495316
+      WhipPlain_Base_Thrust_1: 185913804
+      WhipPlain_Base_Thrust_2: 156194646
+      WhipPlain_Base_Thrust_3: 223139787
+      WhipPlain_Base_Thrust_4: 122489649
+      WhipPlain_Base_Thrust_5: 152209483
+      WhipPlain_Base_Thrust_6: 5739795
+      WhipPlain_Base_Lash_0: 242088673
+      WhipPlain_Base_Lash_1: 43177397
+      WhipPlain_Base_Lash_2: 137362195
+      WhipPlain_Base_Lash_3: 178476347
+      WhipPlain_Base_Lash_4: 166554737
+      WhipPlain_Base_Lash_5: 196301520
+      WhipPlain_Base_Lash_6: 250202707
+      WhipPlain_Base_LashBack_0: 184606788
+      WhipPlain_Base_LashBack_1: 106563409
+      WhipPlain_Base_LashBack_2: 79748313
+      WhipPlain_Base_LashBack_3: 100510506
+      WhipPlain_Base_LashBack_4: 72399099
+      WhipPlain_Base_LashBack_5: 134385511
+      WhipPlain_Base_LashBack_6: 229397349
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

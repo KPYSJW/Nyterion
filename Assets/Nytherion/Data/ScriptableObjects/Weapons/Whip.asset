@@ -17,9 +17,11 @@ MonoBehaviour:
   itemName_EN: Whip
   icon: {fileID: 21300000, guid: 4157bc0b9ac0504364f6e137cef61cd0, type: 3}
   description_KR: "\uB2E4\uC12F \uBC88 \uC5F0\uB2EC\uC544 \uD6C4\uB824\uCE58\uB294
-    \uCC44\uCC0D\uC785\uB2C8\uB2E4. \uC138 \uBC88\uC9F8 \uACF5\uACA9\uC740 \uBA40\uB9AC
-    \uCC0C\uB985\uB2C8\uB2E4."
-  description_EN: Lashes five times in a row. The third hit strikes far ahead.
+    \uCC44\uCC0D\uC785\uB2C8\uB2E4. \uC138 \uBC88\uC9F8 \uACF5\uACA9\uC740 \uAC00\uAE4C\uC6B4
+    \uC801\uC744 \uD718\uAC10\uACE0 \uC606\uC758 \uC801\uC5D0\uAC8C \uC62E\uACA8
+    \uAC11\uB2C8\uB2E4."
+  description_EN: Lashes five times in a row. The third hit coils around a nearby
+    enemy, then leaps to another.
   isStackable: 0
   maxStack: 1
   unlockMilestoneID: 
@@ -33,8 +35,9 @@ MonoBehaviour:
   iconSlotScale: 1.7
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
   damage: 6
-  range: 5.3125
+  range: 3.03125
   cooldown: 0.3
   weaponType: 0
   minimumRarity: 0

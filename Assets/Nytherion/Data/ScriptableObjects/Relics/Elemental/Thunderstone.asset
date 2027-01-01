@@ -15,12 +15,16 @@ MonoBehaviour:
   relicName: Thunderstone
   koreanName: "\uBCBC\uB77D \uB9DE\uC740 \uB3CC"
   englishName: Thunderstone
-  description_KR: "[번개 장비]\n• 차징 시간 -12% (레벨당 -2.4%)\n• 공격력 +12% (레벨당 +2.4%)"
-  description_EN: "[Lightning Gear]\n• Charge Time -12% (-2.4% / Lv)\n• Attack +12% (+2.4% / Lv)"
+  description_KR: "[\uBC88\uAC1C \uC7A5\uBE44]\n\u2022 \uCC28\uC9D5 \uC2DC\uAC04
+    -12% (\uB808\uBCA8\uB2F9 -2.4%)\n\u2022 \uACF5\uACA9\uB825 +12% (\uB808\uBCA8\uB2F9
+    +2.4%)"
+  description_EN: "[Lightning Gear]\n\u2022 Charge Time -12% (-2.4% / Lv)\n\u2022
+    Attack +12% (+2.4% / Lv)"
   Image: {fileID: 21300000, guid: b142c67487db98740b4c0c81e29a8b00, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +34,22 @@ MonoBehaviour:
     - rid: 6716071130084147301
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -42,10 +60,10 @@ MonoBehaviour:
   - offset: {x: 1, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: StormArcherSeries
   synergySetBonusData: {fileID: 11400000, guid: 2b58d07a0be049d0ae64c7aad4390f1a, type: 2}
   unlockMilestoneID: 
+  keywords: 2049
   references:
     version: 2
     RefIds:

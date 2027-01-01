@@ -13,10 +13,14 @@ MonoBehaviour:
   m_Name: FrostHelm
   m_EditorClassIdentifier: 
   relicName: FrostHelm
-  koreanName: "서리 투구"
+  koreanName: "\uC11C\uB9AC \uD22C\uAD6C"
   englishName: Frost Helm
-  description_KR: "• 냉기 상태의 적을 8회 적중할 때마다 최대 체력의 8% 보호막 획득 (레벨당 +1.6%p, 상한 24%, 재발동 대기 5초)"
-  description_EN: "• Every 8 hits on chilled enemies grants a shield equal to 8% of Max Health (+1.6%p / Lv, cap 24%, 5s cooldown)"
+  description_KR: "\u2022 \uB0C9\uAE30 \uC0C1\uD0DC\uC758 \uC801\uC744 8\uD68C \uC801\uC911\uD560
+    \uB54C\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825\uC758 8% \uBCF4\uD638\uB9C9 \uD68D\uB4DD
+    (\uB808\uBCA8\uB2F9 +1.6%p, \uC0C1\uD55C 24%, \uC7AC\uBC1C\uB3D9 \uB300\uAE30
+    5\uCD08)"
+  description_EN: "\u2022 Every 8 hits on chilled enemies grants a shield equal to
+    8% of Max Health (+1.6%p / Lv, cap 24%, 5s cooldown)"
   Image: {fileID: 21300000, guid: ca700fea8b88469db53ad914834ce09e, type: 3}
   rarity: 2
   level: 1
@@ -31,6 +35,19 @@ MonoBehaviour:
     - rid: 1314306302675517441
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 1
@@ -50,6 +67,7 @@ MonoBehaviour:
   synergySeriesId: FrostWardenSeries
   synergySetBonusData: {fileID: 11400000, guid: 8a24e6b5472c42cfbd2e54670dc28ec5, type: 2}
   unlockMilestoneID: 
+  keywords: 8208
   references:
     version: 2
     RefIds:

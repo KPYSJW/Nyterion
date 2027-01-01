@@ -15,9 +15,64 @@ namespace Nytherion.UI.Inventory
 {
     public class CharacterStatsUI : MonoBehaviour, IInitializable
     {
+        public readonly struct StatDefinition
+        {
+            public readonly int GroupIndex;
+            public readonly int RowIndexInGroup;
+            public readonly string FieldName;
+
+            public StatDefinition(int groupIndex, int rowIndexInGroup, string fieldName)
+            {
+                GroupIndex = groupIndex;
+                RowIndexInGroup = rowIndexInGroup;
+                FieldName = fieldName;
+            }
+        }
+
+        [System.Serializable]
+        public struct FixedStatRow
+        {
+            public string fieldName;
+            public TextMeshProUGUI labelText;
+            public TextMeshProUGUI valueText;
+        }
+
+        public static readonly StatDefinition[] FixedStatDefinitions =
+        {
+            // 공격 (6종)
+            new StatDefinition(0, 1, "rangedDamage"),
+            new StatDefinition(0, 2, "rangedSpeed"),
+            new StatDefinition(0, 3, "critChance"),
+            new StatDefinition(0, 4, "critDamageMultiplier"),
+            new StatDefinition(0, 5, "projectileSizeMultiplier"),
+            new StatDefinition(0, 6, "extraProjectiles"),
+            // 생존 (4종)
+            new StatDefinition(1, 1, "maxHealth"),
+            new StatDefinition(1, 2, "defense"),
+            new StatDefinition(1, 3, "moveSpeed"),
+            new StatDefinition(1, 4, "lifesteal"),
+            // 스킬 (5종)
+            new StatDefinition(2, 1, "skillDamageMultiplier"),
+            new StatDefinition(2, 2, "skillCooldownMultiplier"),
+            new StatDefinition(2, 3, "maxMana"),
+            new StatDefinition(2, 4, "manaRegenPerSecond"),
+            new StatDefinition(2, 5, "chargeTimeReduction"),
+        };
+
+        public static readonly string[] ExcludedPlayerDataFields =
+        {
+            "dashSpeed", "dashDuration", "dashCooldown", "dashDistance",
+            "meleeDamage", "meleeSpeed"
+        };
+
         [Header("References")]
         [SerializeField] private RectTransform statsContainer;
         [SerializeField] private GameObject statCellPrefab;
+
+        [Header("Window Fixed Layout")]
+        [SerializeField] private bool useFixedRows;
+        [SerializeField] private TextMeshProUGUI[] groupHeaderTexts;
+        [SerializeField] private FixedStatRow[] fixedStatRows;
 
 
         private readonly List<GameObject> statCells = new List<GameObject>();
@@ -84,6 +139,10 @@ namespace Nytherion.UI.Inventory
                 Debug.LogError("PlayerManager를 찾을 수 없습니다.", this);
                 return false;
             }
+            if (useFixedRows)
+            {
+                return fixedStatRows != null && fixedStatRows.Length > 0;
+            }
             if (statsContainer == null)
             {
                 Debug.LogError("Stats Container가 할당되지 않았습니다.", this);
@@ -102,9 +161,81 @@ namespace Nytherion.UI.Inventory
         {
             if (!ValidateReferences()) return;
 
+            if (useFixedRows)
+            {
+                RefreshFixedRows();
+                return;
+            }
+
             ClearStatsUI();
             CreateStatCells();
+        }
 
+        private void RefreshFixedRows()
+        {
+            PlayerData currentPlayerData = playerManager.currentPlayerData;
+            if (currentPlayerData == null) return;
+
+            if (groupHeaderTexts != null)
+            {
+                if (groupHeaderTexts.Length > 0 && groupHeaderTexts[0] != null)
+                    groupHeaderTexts[0].text = LocalizationText.Get(LocalizationTables.UI, "ui.inventory.stats.attack", "공격", "Attack");
+                if (groupHeaderTexts.Length > 1 && groupHeaderTexts[1] != null)
+                    groupHeaderTexts[1].text = LocalizationText.Get(LocalizationTables.UI, "ui.inventory.stats.survival", "생존", "Survival");
+                if (groupHeaderTexts.Length > 2 && groupHeaderTexts[2] != null)
+                    groupHeaderTexts[2].text = LocalizationText.Get(LocalizationTables.UI, "ui.inventory.stats.skill", "스킬", "Skill");
+            }
+
+            if (fixedStatRows == null) return;
+            for (int i = 0; i < fixedStatRows.Length; i++)
+            {
+                FixedStatRow row = fixedStatRows[i];
+                if (row.labelText != null)
+                    row.labelText.text = GetLocalizedStatName(row.fieldName);
+                if (row.valueText != null)
+                    row.valueText.text = FormatStatValue(row.fieldName, currentPlayerData);
+            }
+        }
+
+        public static string FormatStatValue(string fieldName, PlayerData data)
+        {
+            if (data == null || string.IsNullOrEmpty(fieldName)) return string.Empty;
+            return fieldName switch
+            {
+                "rangedDamage" => FormatFloatStat(fieldName, data.rangedDamage),
+                "rangedSpeed" => FormatFloatStat(fieldName, data.rangedSpeed),
+                "critChance" => FormatFloatStat(fieldName, data.critChance),
+                "critDamageMultiplier" => FormatFloatStat(fieldName, data.critDamageMultiplier),
+                "projectileSizeMultiplier" => FormatFloatStat(fieldName, data.projectileSizeMultiplier),
+                "extraProjectiles" => FormatFloatStat(fieldName, data.extraProjectiles),
+                "maxHealth" => FormatFloatStat(fieldName, data.maxHealth),
+                "defense" => FormatFloatStat(fieldName, data.defense),
+                "moveSpeed" => FormatFloatStat(fieldName, data.moveSpeed),
+                "lifesteal" => FormatFloatStat(fieldName, data.lifesteal),
+                "skillDamageMultiplier" => FormatFloatStat(fieldName, data.skillDamageMultiplier),
+                "skillCooldownMultiplier" => FormatFloatStat(fieldName, data.skillCooldownMultiplier),
+                "maxMana" => FormatFloatStat(fieldName, data.maxMana),
+                "manaRegenPerSecond" => FormatFloatStat(fieldName, data.manaRegenPerSecond),
+                "chargeTimeReduction" => FormatFloatStat(fieldName, data.chargeTimeReduction),
+                _ => string.Empty
+            };
+        }
+
+        public static string FormatFloatStat(string fieldName, float floatValue)
+        {
+            if (fieldName == "critChance" || fieldName == "lifesteal" || fieldName == "chargeTimeReduction" || fieldName == "critDamageMultiplier")
+            {
+                return $"{Mathf.RoundToInt(floatValue * 100f)}%";
+            }
+            if (fieldName == "skillDamageMultiplier" || fieldName == "skillCooldownMultiplier")
+            {
+                return $"{floatValue * 100f:0.##}%";
+            }
+            if (fieldName == "rangedSpeed" || fieldName == "maxMana" || fieldName == "manaRegenPerSecond")
+            {
+                return $"{floatValue:0.##}";
+            }
+            return Mathf.RoundToInt(floatValue).ToString();
         }
 
         private void CreateStatCells()
@@ -123,30 +254,9 @@ namespace Nytherion.UI.Inventory
                 object value = field.GetValue(currentPlayerData);
                 if (value == null) continue;
 
-                string displayValue = value.ToString();
-                if (value is float floatValue)
-                {
-                    if (field.Name == "critChance" || field.Name == "lifesteal" || field.Name == "chargeTimeReduction" || field.Name == "critDamageMultiplier")
-                    {
-                        displayValue = $"{Mathf.RoundToInt(floatValue * 100f)}%";
-                    }
-                    else if (field.Name == "skillDamageMultiplier" || field.Name == "skillCooldownMultiplier")
-                    {
-                        displayValue = $"{floatValue * 100f:0.##}%";
-                    }
-                    else if (field.Name == "rangedSpeed")
-                    {
-                        displayValue = $"{floatValue:0.##}";
-                    }
-                    else if (field.Name == "maxMana" || field.Name == "manaRegenPerSecond")
-                    {
-                        displayValue = $"{floatValue:0.##}";
-                    }
-                    else
-                    {
-                        displayValue = Mathf.RoundToInt(floatValue).ToString();
-                    }
-                }
+                string displayValue = value is float floatValue
+                    ? FormatFloatStat(field.Name, floatValue)
+                    : value.ToString();
 
                 GameObject cell = CreateStatCell(field.Name, displayValue);
                 if (cell != null)

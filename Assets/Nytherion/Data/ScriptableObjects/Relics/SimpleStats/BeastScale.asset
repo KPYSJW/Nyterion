@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Beast Scale
   koreanName: "\uAD34\uC218\uC758 \uBE44\uB298"
-  description_KR: "[피격 시 · 4초간]\n• 방어력 +3 (레벨당 +1, 최대 3중첩)"
-  description_EN: "[On Hit Taken · 4s]\n• Defense +3 (+1 / Lv, max 3 stacks)"
+  englishName: 
+  description_KR: "[\uD53C\uACA9 \uC2DC \xB7 4\uCD08\uAC04]\n\u2022 \uBC29\uC5B4\uB825
+    +3 (\uB808\uBCA8\uB2F9 +1, \uCD5C\uB300 3\uC911\uCCA9)"
+  description_EN: "[On Hit Taken \xB7 4s]\n\u2022 Defense +3 (+1 / Lv, max 3 stacks)"
   Image: {fileID: 21300000, guid: 7dbcbddcc245d08438dc5cf6af546391, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,10 +61,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
   unlockMilestoneID: 
+  keywords: 16
   simpleStatModifiers: []
   references:
     version: 2

@@ -11,22 +11,39 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: OceanEssence
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: OceanEssence
-  koreanName: "\ubc14\ub2e4\uc758 \uc815\uc218"
-  englishName: "Ocean Essence"
-  description_KR: "• 마나 회복 +25% (레벨당 +5%)"
-  description_EN: "• Mana Regen +25% (+5% / Lv)"
+  koreanName: "\uBC14\uB2E4\uC758 \uC815\uC218"
+  englishName: Ocean Essence
+  description_KR: "\u2022 \uB9C8\uB098 \uD68C\uBCF5 +25% (\uB808\uBCA8\uB2F9 +5%)"
+  description_EN: "\u2022 Mana Regen +25% (+5% / Lv)"
   Image: {fileID: 21300000, guid: fdacb6a25394491c947acc414ac1572f, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -43,9 +60,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 256
   references:
     version: 2
     RefIds:

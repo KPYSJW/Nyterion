@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ArcaneAwl
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ArcaneAwl
-  koreanName: "\ud654\uc5fc\uc218\uc758 \uac08\uae30"
-  englishName: "Flame Beast's Mane"
-  description_KR: "[마탄 강화]\n• 마탄이 적을 최대 2회 관통"
-  description_EN: "[Magic Bolt]\n• Pierces up to 2 enemies"
+  koreanName: "\uD654\uC5FC\uC218\uC758 \uAC08\uAE30"
+  englishName: Flame Beast's Mane
+  description_KR: "[\uB9C8\uD0C4 \uAC15\uD654]\n\u2022 \uB9C8\uD0C4\uC774 \uC801\uC744
+    \uCD5C\uB300 2\uD68C \uAD00\uD1B5"
+  description_EN: "[Magic Bolt]\n\u2022 Pierces up to 2 enemies"
   Image: {fileID: 21300000, guid: c77b77e2c481411285ba1a7ab803e886, type: 3}
   rarity: 2
   level: 1
@@ -33,6 +34,11 @@ MonoBehaviour:
     manaDiscount: 0
     manaPerHit: 0
     manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -49,9 +55,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 640
   references:
     version: 2
     RefIds: []

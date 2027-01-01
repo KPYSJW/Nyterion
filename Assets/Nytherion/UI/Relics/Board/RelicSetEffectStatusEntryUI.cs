@@ -27,6 +27,7 @@ namespace Nytherion.UI.RelicBoard
         private Color defaultLabelColor;
         private Color tooltipTitleColor;
         private Sprite tooltipIcon;
+        private Sprite TooltipBase => useWindowStyle && baseImage != null ? baseImage.sprite : null;
         private bool hovering;
         private bool initialized;
 
@@ -77,7 +78,7 @@ namespace Nytherion.UI.RelicBoard
                     baseImage.preserveAspect = true;
                     baseImage.color = Color.white;
                 }
-                RelicWindowTextUtility.FitStepText(labelText, label, maxNameWidth, true);
+                RelicWindowTextUtility.FitStepText(labelText, label, maxNameWidth, false);
             }
             else
             {
@@ -90,14 +91,14 @@ namespace Nytherion.UI.RelicBoard
             tooltipTitle = title;
             tooltipBody = body;
             tooltipCount = countText;
-            if (hovering) tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon, null, tooltipCount);
+            if (hovering) tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon, null, tooltipCount, TooltipBase);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (!initialized) return;
             hovering = true;
-            tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon, null, tooltipCount);
+            tooltip.ShowStatus(tooltipTitle, tooltipBody, false, tooltipTitleColor, tooltipIcon, null, tooltipCount, TooltipBase);
         }
 
         public void OnPointerExit(PointerEventData eventData)

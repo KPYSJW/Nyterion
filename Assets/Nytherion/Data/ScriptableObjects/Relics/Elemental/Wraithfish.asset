@@ -14,19 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Wraithfish
   koreanName: "\uB9DD\uB839\uC5B4"
-  description_KR: "[저주 장비]\n• 공격력 +16% (레벨당 +3%)\n• 저주 피해 증폭 +25%"
-  description_EN: "[Curse Gear]\n• Attack +16% (+3% / Lv)\n• Curse damage amplification +25%"
+  englishName: 
+  description_KR: "[\uC800\uC8FC \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +16% (\uB808\uBCA8\uB2F9
+    +3%)\n\u2022 \uC800\uC8FC \uD53C\uD574 \uC99D\uD3ED +25%"
+  description_EN: "[Curse Gear]\n\u2022 Attack +16% (+3% / Lv)\n\u2022 Curse damage
+    amplification +25%"
   Image: {fileID: 21300000, guid: 7d2ea051e945cbe45bdbf2ab9acb2bee, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147350
     effects:
     - rid: 6716071130084147351
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,9 +62,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 8193
   references:
     version: 2
     RefIds:

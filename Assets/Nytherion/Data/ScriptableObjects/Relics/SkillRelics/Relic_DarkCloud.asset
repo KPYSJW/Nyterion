@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: Relic_DarkCloud
   m_EditorClassIdentifier: 
   relicName: Relic of Dark Cloud
-  koreanName: "구름 생성기"
+  koreanName: "\uAD6C\uB984 \uC0DD\uC131\uAE30"
   englishName: Cloud Generator
-  description_KR: "[소환]\n• 적에게 벼락을 내려 감전시키는 먹구름 소환"
-  description_EN: "[Summon]\n• Summons a Dark Cloud striking enemies with shock lightning"
+  description_KR: "[\uC18C\uD658]\n\u2022 \uC801\uC5D0\uAC8C \uBCBC\uB77D\uC744 \uB0B4\uB824
+    \uAC10\uC804\uC2DC\uD0A4\uB294 \uBA39\uAD6C\uB984 \uC18C\uD658"
+  description_EN: "[Summon]\n\u2022 Summons a Dark Cloud striking enemies with shock
+    lightning"
   Image: {fileID: 21300000, guid: 0a74dd499cf14afe82ca82a6780ef81a, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +33,22 @@ MonoBehaviour:
     - rid: 1314306310148456448
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,10 +62,10 @@ MonoBehaviour:
   - offset: {x: 2, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: ElementalCompanionSeries
   synergySetBonusData: {fileID: 11400000, guid: c4b4cf54910f4d20a0ace10a1a4fa75e, type: 2}
   unlockMilestoneID: 
+  keywords: 9216
   references:
     version: 2
     RefIds:

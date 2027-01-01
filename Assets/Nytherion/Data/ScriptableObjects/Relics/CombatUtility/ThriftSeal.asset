@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ThriftSeal
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ThriftSeal
-  koreanName: "\ud669\ud63c\uc758 \ube44\ub298"
-  englishName: "Twilight Scale"
-  description_KR: "[마탄 강화]\n• 마탄 스킬 마나 소모 -2"
-  description_EN: "[Magic Bolt]\n• Magic bolt Mana Cost -2"
+  koreanName: "\uD669\uD63C\uC758 \uBE44\uB298"
+  englishName: Twilight Scale
+  description_KR: "[\uB9C8\uD0C4 \uAC15\uD654]\n\u2022 \uB9C8\uD0C4 \uC2A4\uD0AC
+    \uB9C8\uB098 \uC18C\uBAA8 -2"
+  description_EN: "[Magic Bolt]\n\u2022 Magic bolt Mana Cost -2"
   Image: {fileID: 21300000, guid: 6218fbbf4cec4ad882a1a5813aae272e, type: 3}
   rarity: 2
   level: 1
@@ -33,6 +34,11 @@ MonoBehaviour:
     manaDiscount: 2
     manaPerHit: 0
     manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -49,9 +55,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 384
   references:
     version: 2
     RefIds: []

@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Azure Berry
   koreanName: "\uBCBD\uCCAD \uBCA0\uB9AC"
-  description_KR: "[루티 강화]\n• 루티 투사체 +2"
-  description_EN: "[Rooti Upgrade]\n• Rooti projectiles +2"
+  englishName: 
+  description_KR: "[\uB8E8\uD2F0 \uAC15\uD654]\n\u2022 \uB8E8\uD2F0 \uD22C\uC0AC\uCCB4
+    +2"
+  description_EN: "[Rooti Upgrade]\n\u2022 Rooti projectiles +2"
   Image: {fileID: 21300000, guid: b07f5d1fb9786954fa3c77d2d4c7a62a, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: "\uB8E8\uD2F0\uC758 \uACF5\uACA9 \uD22C\uC0AC\uCCB4 \uC218\uAC00
       2 \uC99D\uAC00\uD569\uB2C8\uB2E4."
@@ -30,8 +33,22 @@ MonoBehaviour:
     - rid: 7227149965484097539
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -45,10 +62,10 @@ MonoBehaviour:
   - offset: {x: 2, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 1536
   references:
     version: 2
     RefIds:

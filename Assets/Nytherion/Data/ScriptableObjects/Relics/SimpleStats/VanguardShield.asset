@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Vanguard Shield
   koreanName: "\uC120\uBD09\uC7A5\uC758 \uBC29\uD328"
-  description_KR: "• 방어력 +14 (레벨당 +2.5)\n• 최대 체력 +35 (레벨당 +6)"
-  description_EN: "• Defense +14 (+2.5 / Lv)\n• Max Health +35 (+6 / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uBC29\uC5B4\uB825 +14 (\uB808\uBCA8\uB2F9 +2.5)\n\u2022
+    \uCD5C\uB300 \uCCB4\uB825 +35 (\uB808\uBCA8\uB2F9 +6)"
+  description_EN: "\u2022 Defense +14 (+2.5 / Lv)\n\u2022 Max Health +35 (+6 / Lv)"
   Image: {fileID: 21300000, guid: 134bb7a238023d043a3d6129be61ddcc, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071652329783297
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,10 +61,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
   unlockMilestoneID: 
+  keywords: 24
   simpleStatModifiers:
   - stat: 1
     value: 14

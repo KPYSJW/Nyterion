@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: FrozenWatch
   m_EditorClassIdentifier: 
   relicName: FrozenWatch
-  koreanName: "얼어붙은 시계"
+  koreanName: "\uC5BC\uC5B4\uBD99\uC740 \uC2DC\uACC4"
   englishName: Frozen Watch
-  description_KR: "• 냉기 상태의 적 적중 시 장착 스킬의 재사용 대기시간 0.2초 감소 (레벨당 +0.04초, 초당 최대 3회)"
-  description_EN: "• Hitting chilled enemies reduces equipped skill cooldowns by 0.2s (+0.04s / Lv, up to 3 times/sec)"
+  description_KR: "\u2022 \uB0C9\uAE30 \uC0C1\uD0DC\uC758 \uC801 \uC801\uC911 \uC2DC
+    \uC7A5\uCC29 \uC2A4\uD0AC\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 0.2\uCD08
+    \uAC10\uC18C (\uB808\uBCA8\uB2F9 +0.04\uCD08, \uCD08\uB2F9 \uCD5C\uB300 3\uD68C)"
+  description_EN: "\u2022 Hitting chilled enemies reduces equipped skill cooldowns
+    by 0.2s (+0.04s / Lv, up to 3 times/sec)"
   Image: {fileID: 21300000, guid: 64fdc486799146ff86ea1da2e85cb1f3, type: 3}
   rarity: 2
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1314306302675517443
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 1
@@ -50,6 +66,7 @@ MonoBehaviour:
   synergySeriesId: FrostWardenSeries
   synergySetBonusData: {fileID: 11400000, guid: 8a24e6b5472c42cfbd2e54670dc28ec5, type: 2}
   unlockMilestoneID: 
+  keywords: 8320
   references:
     version: 2
     RefIds:

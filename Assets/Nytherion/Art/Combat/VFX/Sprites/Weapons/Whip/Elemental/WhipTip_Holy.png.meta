@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: b8e6fe2f6930f93a18b6d85ad8c9958b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 43
+        width: 21
+        height: 17
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01257ec5715d5dfd0800000000000000
+      internalID: 63567622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 17
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.523810, y: 0.604651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 827cff404ffbee670800000000000000
+      internalID: 133996115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 75
+        width: 55
+        height: 59
+      alignment: 9
+      pivot: {x: 0.490909, y: 0.610169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ecb93863acffe500800000000000000
+      internalID: 96719586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 67
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.456140, y: 0.611940}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6c18fdea21dd870800000000000000
+      internalID: 222461743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 64
+        width: 56
+        height: 70
+      alignment: 9
+      pivot: {x: 0.410714, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e937aaad35589bcf0800000000000000
+      internalID: 156278758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 64
+        width: 54
+        height: 70
+      alignment: 9
+      pivot: {x: 0.388889, y: 0.614286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15ef6b0d07b4f2f0800000000000000
+      internalID: 213659538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 34
+        width: 45
+        height: 26
+      alignment: 9
+      pivot: {x: 0.288889, y: 1.076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbdf376629d1dc3c0800000000000000
+      internalID: 124979209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 42
+        width: 21
+        height: 18
+      alignment: 9
+      pivot: {x: 0.571429, y: 0.777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66638b28697424e50800000000000000
+      internalID: 3386110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 14
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ada4ab95f595e1af0800000000000000
+      internalID: 130767401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 74
+        width: 57
+        height: 60
+      alignment: 9
+      pivot: {x: 0.473684, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a97018a1c508b8a0800000000000000
+      internalID: 222489667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 65
+        width: 61
+        height: 69
+      alignment: 9
+      pivot: {x: 0.426230, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0575e48fe3e0a90800000000000000
+      internalID: 212268621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 60
+        height: 72
+      alignment: 9
+      pivot: {x: 0.383333, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f15ee7e464c67470800000000000000
+      internalID: 700042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 62
+        width: 58
+        height: 72
+      alignment: 9
+      pivot: {x: 0.344828, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f82964e37b7305890800000000000000
+      internalID: 36581120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 37
+        width: 38
+        height: 23
+      alignment: 9
+      pivot: {x: 0.210526, y: -0.130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2055b0b478baf0660800000000000000
+      internalID: 185630478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 37
+        width: 15
+        height: 23
+      alignment: 9
+      pivot: {x: 0.800000, y: 0.521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b2a53a00410ffb0800000000000000
+      internalID: 15969074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 13
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 277aa9e02739208b0800000000000000
+      internalID: 211102193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 73
+        width: 60
+        height: 61
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.508197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3979dfab73be14190800000000000000
+      internalID: 78786610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 69
+        width: 68
+        height: 65
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.507692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54dc265d1d6e4c9f0800000000000000
+      internalID: 106573935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 71
+        width: 72
+        height: 63
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da27056d7cd66ef0800000000000000
+      internalID: 98896668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 6
+        width: 72
+        height: 54
+      alignment: 9
+      pivot: {x: 0.458333, y: 0.462963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3d3f3b48a05c7e40800000000000000
+      internalID: 2607966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 9
+        width: 7
+        height: 51
+      alignment: 9
+      pivot: {x: -2.285714, y: 0.490196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1069264c8e9fabea0800000000000000
+      internalID: 104108696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 39
+        width: 18
+        height: 21
+      alignment: 9
+      pivot: {x: 0.722222, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d5e2e94dfb3cb920800000000000000
+      internalID: 107077707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 15
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.466667, y: 0.511111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bdb4c53f80fef240800000000000000
+      internalID: 198527435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 76
+        width: 59
+        height: 58
+      alignment: 9
+      pivot: {x: 0.457627, y: 0.534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf71eb77fefbe450800000000000000
+      internalID: 52787087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 72
+        width: 68
+        height: 62
+      alignment: 9
+      pivot: {x: 0.455882, y: 0.580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b317e9488c5d820800000000000000
+      internalID: 12904217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 74
+        width: 72
+        height: 60
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.616667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d2a9542f5059d840800000000000000
+      internalID: 242527887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 76
+        width: 72
+        height: 58
+      alignment: 9
+      pivot: {x: 0.444444, y: 0.655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44fcb3b5a15653200800000000000000
+      internalID: 101114274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 22
+        width: 23
+        height: 38
+      alignment: 9
+      pivot: {x: -0.173913, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e4c10a801aedcf00800000000000000
+      internalID: 192267742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 39
+        width: 17
+        height: 21
+      alignment: 9
+      pivot: {x: 0.705882, y: 0.619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e134da428eec5f0800000000000000
+      internalID: 32374452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 18
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.404762, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6f93b7acb2bb58f0800000000000000
+      internalID: 80041080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 58
+        height: 55
+      alignment: 9
+      pivot: {x: 0.396552, y: 0.509091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74f25c3f7bf886480800000000000000
+      internalID: 36112669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 66
+        height: 57
+      alignment: 9
+      pivot: {x: 0.393939, y: 0.473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 449347a5ecb5b6170800000000000000
+      internalID: 240091981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 4
+        width: 70
+        height: 56
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 041a25e6b12ffc940800000000000000
+      internalID: 46553996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 7
+        width: 70
+        height: 53
+      alignment: 9
+      pivot: {x: 0.385714, y: 0.396226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82743848f53629730800000000000000
+      internalID: 87594901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipTip_Holy_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 15
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: -0.076923, y: 0.311111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08e4db1bd9e7c7020800000000000000
+      internalID: 7490960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipTip_Holy_Swing_0: 63567622
+      WhipTip_Holy_Swing_1: 133996115
+      WhipTip_Holy_Swing_2: 96719586
+      WhipTip_Holy_Swing_3: 222461743
+      WhipTip_Holy_Swing_4: 156278758
+      WhipTip_Holy_Swing_5: 213659538
+      WhipTip_Holy_Swing_6: 124979209
+      WhipTip_Holy_Return_0: 3386110
+      WhipTip_Holy_Return_1: 130767401
+      WhipTip_Holy_Return_2: 222489667
+      WhipTip_Holy_Return_3: 212268621
+      WhipTip_Holy_Return_4: 700042
+      WhipTip_Holy_Return_5: 36581120
+      WhipTip_Holy_Return_6: 185630478
+      WhipTip_Holy_Thrust_0: 15969074
+      WhipTip_Holy_Thrust_1: 211102193
+      WhipTip_Holy_Thrust_2: 78786610
+      WhipTip_Holy_Thrust_3: 106573935
+      WhipTip_Holy_Thrust_4: 98896668
+      WhipTip_Holy_Thrust_5: 2607966
+      WhipTip_Holy_Thrust_6: 104108696
+      WhipTip_Holy_Lash_0: 107077707
+      WhipTip_Holy_Lash_1: 198527435
+      WhipTip_Holy_Lash_2: 52787087
+      WhipTip_Holy_Lash_3: 12904217
+      WhipTip_Holy_Lash_4: 242527887
+      WhipTip_Holy_Lash_5: 101114274
+      WhipTip_Holy_Lash_6: 192267742
+      WhipTip_Holy_LashBack_0: 32374452
+      WhipTip_Holy_LashBack_1: 80041080
+      WhipTip_Holy_LashBack_2: 36112669
+      WhipTip_Holy_LashBack_3: 240091981
+      WhipTip_Holy_LashBack_4: 46553996
+      WhipTip_Holy_LashBack_5: 87594901
+      WhipTip_Holy_LashBack_6: 7490960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Fulmen
   koreanName: "\uD480\uBA58"
-  description_KR: "[공격 시 · 소환]\n• 3초간 연쇄 번개를 쏘는 소환물 생성"
-  description_EN: "[On Attack · Summon]\n• Spawns a 3s orb firing chain lightning"
+  englishName: 
+  description_KR: "[\uACF5\uACA9 \uC2DC \xB7 \uC18C\uD658]\n\u2022 3\uCD08\uAC04
+    \uC5F0\uC1C4 \uBC88\uAC1C\uB97C \uC3D8\uB294 \uC18C\uD658\uBB3C \uC0DD\uC131"
+  description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing chain lightning"
   Image: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -29,8 +32,22 @@ MonoBehaviour:
     - rid: 7025403621137746615
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -47,10 +64,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: ElementalCompanionSeries
   synergySetBonusData: {fileID: 11400000, guid: c4b4cf54910f4d20a0ace10a1a4fa75e, type: 2}
   unlockMilestoneID: 
+  keywords: 1024
   references:
     version: 2
     RefIds:
@@ -59,7 +76,6 @@ MonoBehaviour:
     - rid: 7025403621137746615
       type: {class: FulmenRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        lightningEffectPrefab: {fileID: 6856125335028078497, guid: 49e4afd1439a0e148a3ec68f9931dc41, type: 3}
         companionSprite: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
         localOffset: {x: 0.35, y: 0.3, z: 0}
         companionScale: {x: 0.32, y: 0.32, z: 0.32}
@@ -78,3 +94,4 @@ MonoBehaviour:
         attackInterval: 0.7
         damageRatio: 0.35
         damageRatioPerLevel: 0.07
+        lightningEffectPrefab: {fileID: 6856125335028078497, guid: 49e4afd1439a0e148a3ec68f9931dc41, type: 3}

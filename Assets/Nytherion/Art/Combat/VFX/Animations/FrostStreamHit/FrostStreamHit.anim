@@ -31,6 +31,10 @@ AnimationClip:
     - time: 0.2
       value: {fileID: -1456784030, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
     - time: 0.25
+      value: {fileID: -970227094, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
+    - time: 0.3
+      value: {fileID: 1769627005, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
+    - time: 0.35
       value: {fileID: 0}
     attribute: m_Sprite
     path: 
@@ -59,13 +63,15 @@ AnimationClip:
     - {fileID: -63646895, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
     - {fileID: -997949967, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
     - {fileID: -1456784030, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
+    - {fileID: -970227094, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
+    - {fileID: 1769627005, guid: c5a21e770a0da2440a229df6ab4d4e99, type: 3}
     - {fileID: 0}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.3
+    m_StopTime: 0.4
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -85,7 +91,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.25
+  - time: 0.35
     functionName: AnimationFinished
     data: 
     objectReferenceParameter: {fileID: 0}

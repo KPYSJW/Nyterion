@@ -14,19 +14,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Crimson Leaf
   koreanName: "\uBD89\uC740 \uC78E\uC0AC\uADC0"
-  description_KR: "• 흡혈 +2.5% (레벨당 +0.5%)"
-  description_EN: "• Lifesteal +2.5% (+0.5% / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uD761\uD608 +2.5% (\uB808\uBCA8\uB2F9 +0.5%)"
+  description_EN: "\u2022 Lifesteal +2.5% (+0.5% / Lv)"
   Image: {fileID: 21300000, guid: 4848d38a5cd7a8a48b9c8ea86d3aa491, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071652329783302
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -37,9 +57,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 8
   simpleStatModifiers:
   - stat: 11
     value: 0.025

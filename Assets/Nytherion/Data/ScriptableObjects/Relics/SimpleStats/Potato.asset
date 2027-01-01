@@ -14,19 +14,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: WornShield
   koreanName: "\uB2F3\uC740 \uBC29\uD328"
-  description_KR: "• 방어력 +3 (레벨당 +0.6)"
-  description_EN: "• Defense +3 (+0.6 / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uBC29\uC5B4\uB825 +3 (\uB808\uBCA8\uB2F9 +0.6)"
+  description_EN: "\u2022 Defense +3 (+0.6 / Lv)"
   Image: {fileID: 21300000, guid: 9a5d7a344ab55cd4da85deaea8383f3c, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071700472005004
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,9 +60,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 16
   simpleStatModifiers:
   - stat: 1
     value: 3

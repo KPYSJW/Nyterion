@@ -73,7 +73,6 @@ namespace Nytherion.UI.RelicBoard
         [Header("유물창 확정 디자인 UI")]
         [SerializeField] private bool useWindowLayout;
         [SerializeField] private RectTransform storagePanelRoot;
-        [SerializeField] private RelicWindowPageTab[] storagePageTabs;
         [SerializeField] private RectTransform equippedCountPipsRoot;
         [SerializeField] private Image[] equippedCountPips;
         [SerializeField] private Sprite pipOnSprite;
@@ -95,7 +94,9 @@ namespace Nytherion.UI.RelicBoard
         public bool IsWindowMode => useWindowLayout;
         public int CurrentStoragePage => storagePage;
         public int StoragePageCount => storagePageCount;
-        public IReadOnlyList<RelicWindowPageTab> StoragePageTabs => storagePageTabs;
+        public Button PreviousPageButton => previousPageButton;
+        public Button NextPageButton => nextPageButton;
+        public string PageLabel => pageText != null ? pageText.text : string.Empty;
         public RectTransform StoragePanelRoot => storagePanelRoot;
         public RectTransform EquippedCountPipsRoot => equippedCountPipsRoot;
         internal RelicStorageFilter StorageFilter => storageFilter;
@@ -240,6 +241,9 @@ namespace Nytherion.UI.RelicBoard
             }
         }
 
+        /// <summary>다음 프레임에 장착판과 보관함을 다시 그린다.</summary>
+        public void RequestRefresh() => HandleRelicStateChanged();
+
         private IEnumerator RefreshAllUICoroutine()
         {
             // 같은 프레임의 장착·회전·레벨 이벤트를 하나의 갱신으로 합친다.
@@ -336,7 +340,7 @@ namespace Nytherion.UI.RelicBoard
 
         public void SetRelicCountHiddenForDismantle(bool hidden)
         {
-            dismantleButtonVisual?.SetForceHover(hidden);
+            dismantleButtonVisual?.SetOpen(hidden);
             if (relicCountHiddenForDismantle == hidden) return;
 
             if (equippedCountPipsRoot != null)
@@ -357,7 +361,7 @@ namespace Nytherion.UI.RelicBoard
 
         private void InitializeGridCells()
         {
-            foreach (Transform child in gridRoot) RetireVisual(child.gameObject);
+            RetireChildren(gridRoot);
             GridLayoutGroup layout = gridRoot.GetComponent<GridLayoutGroup>();
             if (layout != null && !useWindowLayout) layout.cellSize = Vector2.one * EquippedSlotSize;
 
@@ -393,7 +397,7 @@ namespace Nytherion.UI.RelicBoard
 
         private void ClearAllVisuals()
         {
-            foreach (Transform child in placedBlocksContainer) RetireVisual(child.gameObject);
+            RetireChildren(placedBlocksContainer);
             foreach (RelicSlotCell cell in slotCells)
             {
                 if (cell == null) continue;
@@ -415,6 +419,12 @@ namespace Nytherion.UI.RelicBoard
             ClearPreview();
         }
 
+        // 에디터에서는 즉시 삭제되어 순서가 당겨지므로 뒤에서부터 지운다.
+        private static void RetireChildren(Transform parent)
+        {
+            for (int i = parent.childCount - 1; i >= 0; i--) RetireVisual(parent.GetChild(i).gameObject);
+        }
+
         private static void RetireVisual(GameObject visual)
         {
             visual.GetComponent<RelicBlockDraggable>()?.NotifyRetired();
@@ -428,7 +438,7 @@ namespace Nytherion.UI.RelicBoard
         private void InitializeStorageSlots()
         {
             if (storageSlots.Count == StorageSlotsPerPage) return;
-            foreach (Transform child in blockStorageParent) RetireVisual(child.gameObject);
+            RetireChildren(blockStorageParent);
             storageSlots.Clear();
             if (!useWindowLayout) ConfigureStorageLayout(blockStorageParent);
             for (int i = 0; i < StorageSlotsPerPage; i++)
@@ -581,6 +591,14 @@ namespace Nytherion.UI.RelicBoard
         public void ToggleStorageFilter() => storageFilter?.Toggle();
         public bool IsStorageFilterOpen => storageFilter != null && storageFilter.IsOpen;
         public void SelectStorageFilterSetForTest(RelicSetBonusData set) => storageFilter?.SelectSetForTest(set);
+        public void SelectStorageFilterKeywordForTest(RelicKeyword keyword) => storageFilter?.SelectKeywordForTest(keyword);
+        public RelicKeyword SelectedStorageFilterKeyword => storageFilter != null ? storageFilter.SelectedKeyword : RelicKeyword.None;
+        public RelicSetBonusData SelectedStorageFilterSet => storageFilter != null ? storageFilter.SelectedSet : null;
+        public RelicFilterTab ActiveStorageFilterTab => storageFilter != null ? storageFilter.ActiveTab : RelicFilterTab.Set;
+        public void SwitchStorageFilterTabForTest(RelicFilterTab tab) => storageFilter?.SwitchTab(tab);
+        public void ScrollStorageFilterForTest(int delta) => storageFilter?.ScrollWindowRows(delta);
+        public int StorageFilterScrollRow => storageFilter != null ? storageFilter.ScrollRow : 0;
+        public int StorageFilterMaxScrollRow => storageFilter != null ? storageFilter.MaxScrollRow : 0;
 
         private void CreateBlockOnGrid(RelicBlock blockData, Vector2Int position)
         {
@@ -640,13 +658,7 @@ namespace Nytherion.UI.RelicBoard
                     storageSortButton.onClick.AddListener(SortStorage);
                 }
 
-                if (storagePageTabs != null)
-                {
-                    for (int i = 0; i < storagePageTabs.Length; i++)
-                    {
-                        storagePageTabs[i]?.SetClickHandler(SetStoragePage);
-                    }
-                }
+                BindPageButtons();
 
                 if (storagePanelRoot != null)
                 {
@@ -678,20 +690,31 @@ namespace Nytherion.UI.RelicBoard
                 return;
             }
 
-            previousPageButton.onClick.RemoveListener(ShowPreviousStoragePage);
-            previousPageButton.onClick.AddListener(ShowPreviousStoragePage);
-            nextPageButton.onClick.RemoveListener(ShowNextStoragePage);
-            nextPageButton.onClick.AddListener(ShowNextStoragePage);
+            BindPageButtons();
             storageSortButton.onClick.RemoveListener(SortStorage);
             storageSortButton.onClick.AddListener(SortStorage);
             storageFilter ??= new RelicStorageFilter(paginationRoot, pageText.font, storageFilterArt, relicManager, OnFilterChanged);
         }
 
-        internal bool IsStorageVisible(RelicBlock block)
+        private void BindPageButtons()
+        {
+            if (previousPageButton != null)
+            {
+                previousPageButton.onClick.RemoveListener(ShowPreviousStoragePage);
+                previousPageButton.onClick.AddListener(ShowPreviousStoragePage);
+            }
+            if (nextPageButton != null)
+            {
+                nextPageButton.onClick.RemoveListener(ShowNextStoragePage);
+                nextPageButton.onClick.AddListener(ShowNextStoragePage);
+            }
+        }
+
+        public bool IsStorageVisible(RelicBlock block)
         {
             return block?.SourceData != null && block.SourceData.IsRuntimeAvailable &&
                    !relicManager.IsStagedForDismantle(block) &&
-                   (storageFilter == null || storageFilter.Matches(block.SourceData.synergySetBonusData));
+                   (storageFilter == null || storageFilter.Matches(block.SourceData));
         }
 
         private void OnFilterChanged()
@@ -709,22 +732,8 @@ namespace Nytherion.UI.RelicBoard
         {
             if (useWindowLayout)
             {
-                if (storagePageTabs == null || storagePageTabs.Length == 0) return;
-                int maxTabs = storagePageTabs.Length;
-                int startPage = RelicWindowPageTab.ComputeWindowStart(storagePage, storagePageCount, maxTabs);
-                int visibleTabs = Mathf.Min(storagePageCount, maxTabs);
-                for (int i = 0; i < maxTabs; i++)
-                {
-                    RelicWindowPageTab tab = storagePageTabs[i];
-                    if (tab == null) continue;
-                    bool show = i < visibleTabs;
-                    tab.gameObject.SetActive(show);
-                    if (show)
-                    {
-                        int pageIndex = startPage + i;
-                        tab.Bind(pageIndex, pageIndex == storagePage);
-                    }
-                }
+                // 한 쪽뿐이어도 쪽 표시는 그대로 두고, 못 넘기는 화살표만 흐리게 한다.
+                RelicWindowTextUtility.SetPagerState(previousPageButton, nextPageButton, pageText, storagePage, storagePageCount);
                 return;
             }
 
@@ -1013,7 +1022,7 @@ namespace Nytherion.UI.RelicBoard
             textObj.layer = go.layer;
             RectTransform textRt = textObj.GetComponent<RectTransform>();
             textRt.SetParent(rt, false);
-            // 24x24 프레임은 22x22 칸보다 사방 1도트 바깥이므로 칸 기준 (17, 4) = 프레임 기준 (18, 5)
+            // 24x24 프레임은 22x22 칸보다 사방 1도트 바깥이므로 칸 기준 (17, 4.5) = 프레임 기준 (18, 5.5)
             textRt.anchorMin = textRt.anchorMax = new Vector2(0f, 1f);
             textRt.pivot = new Vector2(0.5f, 0.5f);
             textRt.anchoredPosition = new Vector2(

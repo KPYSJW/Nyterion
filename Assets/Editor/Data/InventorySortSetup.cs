@@ -121,6 +121,22 @@ namespace Nytherion.Editor
                 if (!alreadyOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
                 try
                 {
+                    GameSceneUIRefs windowCheck = scene.GetRootGameObjects()
+                        .SelectMany(root => root.GetComponentsInChildren<GameSceneUIRefs>(true))
+                        .FirstOrDefault();
+                    if (windowCheck != null && windowCheck.InventoryWindowController != null)
+                    {
+                        Debug.LogWarning("[InventorySortSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 옛 정렬 버튼 덮어쓰기를 건너뜁니다: " + path);
+                        continue;
+                    }
+                }
+                finally
+                {
+                    if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true);
+                }
+                if (!alreadyOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                try
+                {
                     GameSceneUIRefs refs = FindRefs(scene);
                     Require(refs != null && refs.InventoryCloseButton != null, path + " 인벤토리 UI 참조");
                     Transform panel = refs.InventoryCloseButton.transform.parent;

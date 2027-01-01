@@ -14,19 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Candle
   koreanName: "\uC591\uCD08"
-  description_KR: "[빛 장비]\n• 모든 능력치 +10% (레벨당 +2%)\n• 최대 체력 +25 (레벨당 +5)"
-  description_EN: "[Light Gear]\n• All Stats +10% (+2% / Lv)\n• Max Health +25 (+5 / Lv)"
+  englishName: 
+  description_KR: "[\uBE5B \uC7A5\uBE44]\n\u2022 \uBAA8\uB4E0 \uB2A5\uB825\uCE58
+    +10% (\uB808\uBCA8\uB2F9 +2%)\n\u2022 \uCD5C\uB300 \uCCB4\uB825 +25 (\uB808\uBCA8\uB2F9
+    +5)"
+  description_EN: "[Light Gear]\n\u2022 All Stats +10% (+2% / Lv)\n\u2022 Max Health
+    +25 (+5 / Lv)"
   Image: {fileID: 21300000, guid: 5b0913d93573a2e428c64224de8d4cae, type: 3}
   rarity: 4
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147216
     effects:
     - rid: 6716071130084147217
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -34,10 +57,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 1
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: SanctuarySeries
   synergySetBonusData: {fileID: 11400000, guid: 5d2cda7a57d046df82c7996fa1312004, type: 2}
   unlockMilestoneID: 
+  keywords: 63
   references:
     version: 2
     RefIds:

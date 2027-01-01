@@ -188,12 +188,19 @@ namespace Nytherion.Editor
                         .FirstOrDefault(item => item.DismantlePanel != null);
                     Require(refs != null && refs.DismantlePanel != null, scenePath + " InventoryDismantlePanel 누락");
 
-                    // 멱등성 확보를 위해 2회 연속 적용해도 결과가 동일한지 확인한다.
-                    ApplyInventoryPanel(refs.DismantlePanel, sprites);
-                    ApplyInventoryPanel(refs.DismantlePanel, sprites);
-                    VerifyInventoryPanelConfig(refs.DismantlePanel, sprites);
-                    VerifyInventoryPagingRuntime(refs);
-                    report.Add("PASS " + scenePath + " InventoryDismantlePanel: 배치·스프라이트·Inspector 참조·격리 페이지 런타임(0/25/26/60개, 휠, 추가 이동, 초기화 clamp, 전체 골드/분해) 검증");
+                    if (refs.InventoryWindowController != null)
+                    {
+                        report.Add("SKIP " + scenePath + " InventoryDismantlePanel: 확정 인벤토리 본 화면 디자인 사용 중");
+                    }
+                    else
+                    {
+                        // 멱등성 확보를 위해 2회 연속 적용해도 결과가 동일한지 확인한다.
+                        ApplyInventoryPanel(refs.DismantlePanel, sprites);
+                        ApplyInventoryPanel(refs.DismantlePanel, sprites);
+                        VerifyInventoryPanelConfig(refs.DismantlePanel, sprites);
+                        VerifyInventoryPagingRuntime(refs);
+                        report.Add("PASS " + scenePath + " InventoryDismantlePanel: 배치·스프라이트·Inspector 참조·격리 페이지 런타임(0/25/26/60개, 휠, 추가 이동, 초기화 clamp, 전체 골드/분해) 검증");
+                    }
                 }
 
                 RelicGridUI[] relicUIs = scene.GetRootGameObjects()

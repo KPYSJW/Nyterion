@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: BoomMaker
   m_EditorClassIdentifier: 
   relicName: BoomMaker
-  koreanName: "화약 정령 표본"
+  koreanName: "\uD654\uC57D \uC815\uB839 \uD45C\uBCF8"
   englishName: Gunpowder Spirit Specimen
-  description_KR: "[소환]\n• 추적 폭발 로봇을 내보내는 폭탄마 소환"
-  description_EN: "[Summon]\n• Summons Boom Maker deploying homing bomb bots"
+  description_KR: "[\uC18C\uD658]\n\u2022 \uCD94\uC801 \uD3ED\uBC1C \uB85C\uBD07\uC744
+    \uB0B4\uBCF4\uB0B4\uB294 \uD3ED\uD0C4\uB9C8 \uC18C\uD658"
+  description_EN: "[Summon]\n\u2022 Summons Boom Maker deploying homing bomb bots"
   Image: {fileID: 21300000, guid: e31cf2cafcb09944187a788605df16e0, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: "\uC801\uC744 \uCD94\uC801\uD574 \uD3ED\uBC1C\uD558\uB294 \uD3ED\uBC1C
       \uB85C\uBD07\uC744 \uC8FC\uAE30\uC801\uC73C\uB85C \uC18C\uD658\uD569\uB2C8\uB2E4."
@@ -32,8 +34,22 @@ MonoBehaviour:
     - rid: 7227149813345157120
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -50,10 +66,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: SummonedCreatureSeries
   synergySetBonusData: {fileID: 11400000, guid: c8dd4f60b0b84dbda16774328e1a99ff, type: 2}
   unlockMilestoneID: 
+  keywords: 1024
   references:
     version: 2
     RefIds:

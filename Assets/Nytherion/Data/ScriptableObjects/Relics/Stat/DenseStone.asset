@@ -15,12 +15,14 @@ MonoBehaviour:
   relicName: DenseStone
   koreanName: "\uC751\uCD95\uB41C \uB3CC"
   englishName: Dense Stone
-  description_KR: "• 스킬 쿨타임 -4% (레벨당 -0.8%)"
-  description_EN: "• Skill Cooldown -4% (-0.8% / Lv)"
+  description_KR: "\u2022 \uC2A4\uD0AC \uCFE8\uD0C0\uC784 -4% (\uB808\uBCA8\uB2F9
+    -0.8%)"
+  description_EN: "\u2022 Skill Cooldown -4% (-0.8% / Lv)"
   Image: {fileID: 21300000, guid: 1e7fd743d7cd7d5489c73ab3730c29b5, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +32,22 @@ MonoBehaviour:
     - rid: 1314306287687958528
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,10 +61,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 128
   simpleStatModifiers:
   - stat: 20
     value: -0.04

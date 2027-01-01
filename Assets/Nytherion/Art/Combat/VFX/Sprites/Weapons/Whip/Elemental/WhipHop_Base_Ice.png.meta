@@ -1,0 +1,1522 @@
+fileFormatVersion: 2
+guid: 3766d5a9078818fb1c46d274d7f7daa6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Front_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 129
+        width: 68
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.680000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c88f0fb76b0268250800000000000000
+      internalID: 110096781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Front_1
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 129
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.760000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a9850ba9c7bc0950800000000000000
+      internalID: 184052137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Front_2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 102
+        width: 40
+        height: 20
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 257a4c5cc15af1800800000000000000
+      internalID: 254534772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Front_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 11
+        width: 37
+        height: 8
+      alignment: 9
+      pivot: {x: 0.432432, y: 1.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0582823c04ebbd070800000000000000
+      internalID: 3356490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Front_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 81
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05534448b3eb2fe50800000000000000
+      internalID: 142581674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Back_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 81
+        width: 62
+        height: 14
+      alignment: 9
+      pivot: {x: 0.548387, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a1cbd9503c6f9870800000000000000
+      internalID: 121037838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Back_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 97
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc1382aaa8b7e6740800000000000000
+      internalID: 21590243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Back_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 76
+        width: 40
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0465b3e4ac2b63b50800000000000000
+      internalID: 98795394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Back_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 61
+        width: 40
+        height: 13
+      alignment: 9
+      pivot: {x: 0.475000, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb371535fcce928a0800000000000000
+      internalID: 145892514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring0Back_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 60
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c5f0a072ad66a6a0800000000000000
+      internalID: 46127514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Front_0
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 127
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: 0.492537, y: 0.629630}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531cb2d16eb3270b0800000000000000
+      internalID: 73459570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Front_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a552e050f47d5b0800000000000000
+      internalID: 173716546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Front_2
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f45de1fa6ecce190800000000000000
+      internalID: 236851377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Front_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 62
+        width: 41
+        height: 12
+      alignment: 9
+      pivot: {x: 0.512195, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 791d2f000ab36f6f0800000000000000
+      internalID: 183867772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Front_4
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 62
+        width: 36
+        height: 12
+      alignment: 9
+      pivot: {x: 0.416667, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b4147710a6667d0800000000000000
+      internalID: 189714939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Back_0
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 127
+        width: 57
+        height: 27
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06c3f532ca892cd00800000000000000
+      internalID: 92538604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Back_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d427daf95af89db0800000000000000
+      internalID: 212815163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Back_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fca9a25f513e7060800000000000000
+      internalID: 106241527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Back_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 80
+        width: 42
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de81f1cdefa2249c0800000000000000
+      internalID: 156655563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring1Back_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 80
+        width: 46
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6fafa26f2d5aaf40800000000000000
+      internalID: 76151152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Front_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 124
+        width: 66
+        height: 30
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4994b27fdf321130800000000000000
+      internalID: 190150338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Front_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 249ecc54181e8b470800000000000000
+      internalID: 1373329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Front_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.708333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ec5d6396590e280800000000000000
+      internalID: 78384869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Front_3
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 78
+        width: 42
+        height: 17
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7b081a84a5bef910800000000000000
+      internalID: 223022838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Front_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 77
+        width: 45
+        height: 18
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1a3fc9e7c3250950800000000000000
+      internalID: 169632135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Back_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 77
+        width: 61
+        height: 18
+      alignment: 9
+      pivot: {x: 0.540984, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212b147df2a28a080800000000000000
+      internalID: 203596318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Back_1
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a6ff2a10a67e2f0800000000000000
+      internalID: 3710296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Back_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f5f02a24ce1acf0800000000000000
+      internalID: 238657705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Back_3
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 35
+        width: 35
+        height: 9
+      alignment: 9
+      pivot: {x: 0.600000, y: -0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7176983e41a74e60800000000000000
+      internalID: 26805643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring2Back_4
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 61
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.387097, y: 0.153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410aaa7b40933c780800000000000000
+      internalID: 261528833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Front_0
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 99
+        width: 68
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164b2a222cdf36d50800000000000000
+      internalID: 1045417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Front_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.791667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3be302f1ebba0d710800000000000000
+      internalID: 206752304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Front_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa0dd4e2e9fea9230800000000000000
+      internalID: 26398511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Front_3
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 60
+        width: 35
+        height: 14
+      alignment: 9
+      pivot: {x: 0.371429, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6892fd9d95a1e00800000000000000
+      internalID: 25187664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Front_4
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2add1e3123b3242b0800000000000000
+      internalID: 179409277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Back_0
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 99
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 862ef8ccc49ed6f90800000000000000
+      internalID: 26851627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Back_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87761c8c4d9cb7070800000000000000
+      internalID: 115979036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Back_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d837e821b20025c0800000000000000
+      internalID: 251754524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Back_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 62
+        width: 42
+        height: 12
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf0c5bc4dfbc9b60800000000000000
+      internalID: 187786766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Ring3Back_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a12ce1dfca1d010800000000000000
+      internalID: 207584018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link0_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 11
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7194f405fbb233950800000000000000
+      internalID: 205736291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link0_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 24
+        height: 5
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b550e1203a4c8f0800000000000000
+      internalID: 131046031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link0_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 23
+        height: 4
+      alignment: 9
+      pivot: {x: -0.043478, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f474a2b5439f7f0800000000000000
+      internalID: 145696497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link1_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 34
+        width: 40
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a88e0d6b72c270f80800000000000000
+      internalID: 45408704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link1_1
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 12
+        width: 40
+        height: 7
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09c4294f566728f90800000000000000
+      internalID: 241069081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link1_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 3
+        width: 34
+        height: 5
+      alignment: 9
+      pivot: {x: -0.029412, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ba887e4f538c640800000000000000
+      internalID: 158013103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link2_0
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 62
+        width: 56
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 005e3f38e8965fbf0800000000000000
+      internalID: 122602211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link2_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 56
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ade55ed97c48be070800000000000000
+      internalID: 193394693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link2_2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 12
+        width: 54
+        height: 7
+      alignment: 9
+      pivot: {x: -0.018519, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bca368675ba050b0800000000000000
+      internalID: 99815782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 46
+        width: 72
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8b0aa0d79814b370800000000000000
+      internalID: 153626829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link3_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 21
+        width: 72
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc3b4d885fe96f020800000000000000
+      internalID: 211000404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link3_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 21
+        width: 71
+        height: 9
+      alignment: 9
+      pivot: {x: -0.014085, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a100d3ab7b43700800000000000000
+      internalID: 193027315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link4_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 46
+        width: 88
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 348c15d4385d7d070800000000000000
+      internalID: 60834522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link4_1
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 21
+        width: 88
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e535ff7b84344570800000000000000
+      internalID: 66981769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link4_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 11
+        width: 84
+        height: 8
+      alignment: 9
+      pivot: {x: -0.011905, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 473b2cb7bb8850960800000000000000
+      internalID: 137655354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link5_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 46
+        width: 104
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b576df42613488310800000000000000
+      internalID: 89502306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link5_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 21
+        width: 104
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e82f402d94a1f9b40800000000000000
+      internalID: 101339446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link5_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 21
+        width: 103
+        height: 9
+      alignment: 9
+      pivot: {x: -0.009709, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f943fd85311a91a0800000000000000
+      internalID: 155604135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link6_0
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 46
+        width: 120
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f4866f63b261c060800000000000000
+      internalID: 65717448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link6_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 34
+        width: 120
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf0b5bdd79b1e1220800000000000000
+      internalID: 32428115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link6_2
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 11
+        width: 114
+        height: 8
+      alignment: 9
+      pivot: {x: -0.008772, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c62d822e135feb6f0800000000000000
+      internalID: 113005669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link7_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 32
+        width: 136
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c493c948c078c22d0800000000000000
+      internalID: 184996492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link7_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 34
+        width: 136
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7dbb249a615064b0800000000000000
+      internalID: 256025666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Ice_Link7_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 10
+        width: 134
+        height: 9
+      alignment: 9
+      pivot: {x: -0.007463, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa808483d0b674320800000000000000
+      internalID: 56842929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipHop_Base_Ice_Ring0Front_0: 110096781
+      WhipHop_Base_Ice_Ring0Front_1: 184052137
+      WhipHop_Base_Ice_Ring0Front_2: 254534772
+      WhipHop_Base_Ice_Ring0Front_3: 3356490
+      WhipHop_Base_Ice_Ring0Front_4: 142581674
+      WhipHop_Base_Ice_Ring0Back_0: 121037838
+      WhipHop_Base_Ice_Ring0Back_1: 21590243
+      WhipHop_Base_Ice_Ring0Back_2: 98795394
+      WhipHop_Base_Ice_Ring0Back_3: 145892514
+      WhipHop_Base_Ice_Ring0Back_4: 46127514
+      WhipHop_Base_Ice_Ring1Front_0: 73459570
+      WhipHop_Base_Ice_Ring1Front_1: 173716546
+      WhipHop_Base_Ice_Ring1Front_2: 236851377
+      WhipHop_Base_Ice_Ring1Front_3: 183867772
+      WhipHop_Base_Ice_Ring1Front_4: 189714939
+      WhipHop_Base_Ice_Ring1Back_0: 92538604
+      WhipHop_Base_Ice_Ring1Back_1: 212815163
+      WhipHop_Base_Ice_Ring1Back_2: 106241527
+      WhipHop_Base_Ice_Ring1Back_3: 156655563
+      WhipHop_Base_Ice_Ring1Back_4: 76151152
+      WhipHop_Base_Ice_Ring2Front_0: 190150338
+      WhipHop_Base_Ice_Ring2Front_1: 1373329
+      WhipHop_Base_Ice_Ring2Front_2: 78384869
+      WhipHop_Base_Ice_Ring2Front_3: 223022838
+      WhipHop_Base_Ice_Ring2Front_4: 169632135
+      WhipHop_Base_Ice_Ring2Back_0: 203596318
+      WhipHop_Base_Ice_Ring2Back_1: 3710296
+      WhipHop_Base_Ice_Ring2Back_2: 238657705
+      WhipHop_Base_Ice_Ring2Back_3: 26805643
+      WhipHop_Base_Ice_Ring2Back_4: 261528833
+      WhipHop_Base_Ice_Ring3Front_0: 1045417
+      WhipHop_Base_Ice_Ring3Front_1: 206752304
+      WhipHop_Base_Ice_Ring3Front_2: 26398511
+      WhipHop_Base_Ice_Ring3Front_3: 25187664
+      WhipHop_Base_Ice_Ring3Front_4: 179409277
+      WhipHop_Base_Ice_Ring3Back_0: 26851627
+      WhipHop_Base_Ice_Ring3Back_1: 115979036
+      WhipHop_Base_Ice_Ring3Back_2: 251754524
+      WhipHop_Base_Ice_Ring3Back_3: 187786766
+      WhipHop_Base_Ice_Ring3Back_4: 207584018
+      WhipHop_Base_Ice_Link0_0: 205736291
+      WhipHop_Base_Ice_Link0_1: 131046031
+      WhipHop_Base_Ice_Link0_2: 145696497
+      WhipHop_Base_Ice_Link1_0: 45408704
+      WhipHop_Base_Ice_Link1_1: 241069081
+      WhipHop_Base_Ice_Link1_2: 158013103
+      WhipHop_Base_Ice_Link2_0: 122602211
+      WhipHop_Base_Ice_Link2_1: 193394693
+      WhipHop_Base_Ice_Link2_2: 99815782
+      WhipHop_Base_Ice_Link3_0: 153626829
+      WhipHop_Base_Ice_Link3_1: 211000404
+      WhipHop_Base_Ice_Link3_2: 193027315
+      WhipHop_Base_Ice_Link4_0: 60834522
+      WhipHop_Base_Ice_Link4_1: 66981769
+      WhipHop_Base_Ice_Link4_2: 137655354
+      WhipHop_Base_Ice_Link5_0: 89502306
+      WhipHop_Base_Ice_Link5_1: 101339446
+      WhipHop_Base_Ice_Link5_2: 155604135
+      WhipHop_Base_Ice_Link6_0: 65717448
+      WhipHop_Base_Ice_Link6_1: 32428115
+      WhipHop_Base_Ice_Link6_2: 113005669
+      WhipHop_Base_Ice_Link7_0: 184996492
+      WhipHop_Base_Ice_Link7_1: 256025666
+      WhipHop_Base_Ice_Link7_2: 56842929
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

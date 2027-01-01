@@ -14,19 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Poisoned Chalice
   koreanName: "\uB3C5\uC774 \uB4E0 \uC131\uBC30"
-  description_KR: "[독 장비]\n• 공격력 +10% (레벨당 +2%)\n• 독 지속 시간 +50%"
-  description_EN: "[Poison Gear]\n• Attack +10% (+2% / Lv)\n• Poison duration +50%"
+  englishName: 
+  description_KR: "[\uB3C5 \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +10% (\uB808\uBCA8\uB2F9
+    +2%)\n\u2022 \uB3C5 \uC9C0\uC18D \uC2DC\uAC04 +50%"
+  description_EN: "[Poison Gear]\n\u2022 Attack +10% (+2% / Lv)\n\u2022 Poison duration
+    +50%"
   Image: {fileID: 21300000, guid: 71f7b03ddf287bc4ea7ca194efd467fc, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147250
     effects:
     - rid: 6716071130084147251
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -37,10 +59,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: PlagueAlchemistSeries
   synergySetBonusData: {fileID: 11400000, guid: 3c69e18b6a8e48aca8ff2d1de1568b24, type: 2}
   unlockMilestoneID: 
+  keywords: 8193
   references:
     version: 2
     RefIds:

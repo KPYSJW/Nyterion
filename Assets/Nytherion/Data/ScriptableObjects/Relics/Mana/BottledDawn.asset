@@ -13,14 +13,20 @@ MonoBehaviour:
   m_Name: BottledDawn
   m_EditorClassIdentifier: 
   relicName: BottledDawn
-  koreanName: "별이 담긴 병"
+  koreanName: "\uBCC4\uC774 \uB2F4\uAE34 \uBCD1"
   englishName: Star in a Bottle
-  description_KR: "• 마나 회복 +1.2/초 (레벨당 +0.2)\n[마나 50% 이상]\n• 스킬 피해 +35% (레벨당 +7%)\n• 스킬 마나 소모 +30%\n[마나 50% 미만]\n• 마나 회복 -35%"
-  description_EN: "• Mana Regen +1.2/s (+0.2 / Lv)\n[50%+ Mana]\n• Skill Damage +35% (+7% / Lv)\n• Skill Mana Cost +30%\n[Below 50% Mana]\n• Mana Regen -35%"
+  description_KR: "\u2022 \uB9C8\uB098 \uD68C\uBCF5 +1.2/\uCD08 (\uB808\uBCA8\uB2F9
+    +0.2)\n[\uB9C8\uB098 50% \uC774\uC0C1]\n\u2022 \uC2A4\uD0AC \uD53C\uD574 +35%
+    (\uB808\uBCA8\uB2F9 +7%)\n\u2022 \uC2A4\uD0AC \uB9C8\uB098 \uC18C\uBAA8 +30%\n[\uB9C8\uB098
+    50% \uBBF8\uB9CC]\n\u2022 \uB9C8\uB098 \uD68C\uBCF5 -35%"
+  description_EN: "\u2022 Mana Regen +1.2/s (+0.2 / Lv)\n[50%+ Mana]\n\u2022 Skill
+    Damage +35% (+7% / Lv)\n\u2022 Skill Mana Cost +30%\n[Below 50% Mana]\n\u2022
+    Mana Regen -35%"
   Image: {fileID: 21300000, guid: 94561880f426a1047963af3b933ad78e, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -31,8 +37,22 @@ MonoBehaviour:
     - rid: 1314306264876711941
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -49,10 +69,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 384
   simpleStatModifiers:
   - stat: 18
     value: 1.2

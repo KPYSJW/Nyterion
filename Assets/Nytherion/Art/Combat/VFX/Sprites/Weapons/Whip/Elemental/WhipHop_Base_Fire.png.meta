@@ -1,0 +1,1522 @@
+fileFormatVersion: 2
+guid: 217c018f3a3c4fa7d20dc815b5eb2b04
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Front_0
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 129
+        width: 68
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.680000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285eec4fdf2ebbf30800000000000000
+      internalID: 131112623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Front_1
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 129
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.760000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c47c3beef0b712b0800000000000000
+      internalID: 169662244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Front_2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 102
+        width: 40
+        height: 20
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bb75801f93ad92e0800000000000000
+      internalID: 190665752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Front_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 11
+        width: 37
+        height: 8
+      alignment: 9
+      pivot: {x: 0.432432, y: 1.125000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb2e8b13a53ea970800000000000000
+      internalID: 248248230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Front_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 81
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f42752b711c0bea60800000000000000
+      internalID: 156674325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Back_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 81
+        width: 62
+        height: 14
+      alignment: 9
+      pivot: {x: 0.548387, y: -0.214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa7303e3be547fa0800000000000000
+      internalID: 23269844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Back_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 97
+        width: 46
+        height: 25
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32a2d27e151172520800000000000000
+      internalID: 208042764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Back_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 76
+        width: 40
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af091b7f9e5341d30800000000000000
+      internalID: 9363435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Back_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 61
+        width: 40
+        height: 13
+      alignment: 9
+      pivot: {x: 0.475000, y: 0.307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a248c62cd7ceb0960800000000000000
+      internalID: 191743791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring0Back_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 60
+        width: 46
+        height: 14
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa8635c0ae01771c0800000000000000
+      internalID: 192027192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Front_0
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 127
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: 0.492537, y: 0.629630}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57bf042c27b8e0300800000000000000
+      internalID: 263714507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Front_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c224dcf6cbf5bd580800000000000000
+      internalID: 176475914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Front_2
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee740f54524fc740800000000000000
+      internalID: 170260591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Front_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 62
+        width: 41
+        height: 12
+      alignment: 9
+      pivot: {x: 0.512195, y: 0.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65cbb84da598a3b60800000000000000
+      internalID: 247098674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Front_4
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 62
+        width: 36
+        height: 12
+      alignment: 9
+      pivot: {x: 0.416667, y: 0.833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386a3ed90b06f8eb0800000000000000
+      internalID: 57216269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Back_0
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 127
+        width: 57
+        height: 27
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.370370}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc016260fc0b21360800000000000000
+      internalID: 40236024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Back_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 128
+        width: 46
+        height: 26
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f6c7e4b68171aa0800000000000000
+      internalID: 60139549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Back_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 100
+        width: 40
+        height: 22
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf48381066197a2b0800000000000000
+      internalID: 60538470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Back_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 80
+        width: 42
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.400000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9a5cf3dd80e2eda0800000000000000
+      internalID: 16646702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring1Back_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 80
+        width: 46
+        height: 15
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1330a3a6b9f3627f0800000000000000
+      internalID: 239816093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Front_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 124
+        width: 66
+        height: 30
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.600000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602481de57f27ddd0800000000000000
+      internalID: 260312006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Front_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe5454369e58bae90800000000000000
+      internalID: 114742385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Front_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.708333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0280038da91a07880800000000000000
+      internalID: 11140879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Front_3
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 78
+        width: 42
+        height: 17
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3961a495605a25e0800000000000000
+      internalID: 245151445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Front_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 77
+        width: 45
+        height: 18
+      alignment: 9
+      pivot: {x: 0.511111, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d2b197fedd146fd0800000000000000
+      internalID: 148457489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Back_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 77
+        width: 61
+        height: 18
+      alignment: 9
+      pivot: {x: 0.540984, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c13fe0817e1beaf0800000000000000
+      internalID: 193182583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Back_1
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 125
+        width: 45
+        height: 29
+      alignment: 9
+      pivot: {x: 0.488889, y: 0.586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82a6de57c5da7ab00800000000000000
+      internalID: 246768317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Back_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 98
+        width: 40
+        height: 24
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f15da1d921bc470800000000000000
+      internalID: 49982067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Back_3
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 35
+        width: 35
+        height: 9
+      alignment: 9
+      pivot: {x: 0.600000, y: -0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea9607d562d00510800000000000000
+      internalID: 229232394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring2Back_4
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 61
+        width: 31
+        height: 13
+      alignment: 9
+      pivot: {x: 0.387097, y: 0.153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29028217837ba4790800000000000000
+      internalID: 163820501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Front_0
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 99
+        width: 68
+        height: 23
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d75b159202cdc4dd0800000000000000
+      internalID: 200491387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Front_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.791667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e30849d555fd8e850800000000000000
+      internalID: 78472171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Front_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97f6d0300efde96b0800000000000000
+      internalID: 231664088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Front_3
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 60
+        width: 35
+        height: 14
+      alignment: 9
+      pivot: {x: 0.371429, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7e07b9b334397f60800000000000000
+      internalID: 240612891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Front_4
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.489362, y: 0.642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94ec8bd8bf0cdc7b0800000000000000
+      internalID: 147998183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Back_0
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 99
+        width: 57
+        height: 23
+      alignment: 9
+      pivot: {x: 0.596491, y: 0.304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e0f36d297ad4190800000000000000
+      internalID: 107192132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Back_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 98
+        width: 47
+        height: 24
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f506f9c5e7bc8ca00800000000000000
+      internalID: 206977978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Back_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 76
+        width: 42
+        height: 19
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abb0bad5f155d5840800000000000000
+      internalID: 9024201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Back_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 62
+        width: 42
+        height: 12
+      alignment: 9
+      pivot: {x: 0.500000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a63d42b9ea0c460e0800000000000000
+      internalID: 219220295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Ring3Back_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 60
+        width: 47
+        height: 14
+      alignment: 9
+      pivot: {x: 0.510638, y: 0.357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c95caa24e2ed83650800000000000000
+      internalID: 115492757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link0_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 11
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cf1f8cc2801f1660800000000000000
+      internalID: 47765199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link0_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 24
+        height: 5
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49ceef2d5521c74d0800000000000000
+      internalID: 64809279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link0_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 23
+        height: 4
+      alignment: 9
+      pivot: {x: -0.043478, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3626ded080373570800000000000000
+      internalID: 240801994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link1_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 34
+        width: 40
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.300000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cf452f8538978750800000000000000
+      internalID: 174462532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link1_1
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 12
+        width: 40
+        height: 7
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dc80be66b9b05800800000000000000
+      internalID: 255098980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link1_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 3
+        width: 34
+        height: 5
+      alignment: 9
+      pivot: {x: -0.029412, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9809e7e205353f1d0800000000000000
+      internalID: 264277196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link2_0
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 62
+        width: 56
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09469d9d1c7a49b60800000000000000
+      internalID: 96894207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link2_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 21
+        width: 56
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f56639f9ae8c0ec0800000000000000
+      internalID: 100233832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link2_2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 12
+        width: 54
+        height: 7
+      alignment: 9
+      pivot: {x: -0.018519, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6477605934f8f9650800000000000000
+      internalID: 150434085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link3_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 46
+        width: 72
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7000f979b72b96b10800000000000000
+      internalID: 143585319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link3_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 21
+        width: 72
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3400eccc6dc17f70800000000000000
+      internalID: 240847397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link3_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 21
+        width: 71
+        height: 9
+      alignment: 9
+      pivot: {x: -0.014085, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0973604efd225390800000000000000
+      internalID: 17533657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link4_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 46
+        width: 88
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46fe9332925f398a0800000000000000
+      internalID: 191314172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link4_1
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 21
+        width: 88
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 150fc36e848d72ea0800000000000000
+      internalID: 159581207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link4_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 11
+        width: 84
+        height: 8
+      alignment: 9
+      pivot: {x: -0.011905, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fd4a15b106145db0800000000000000
+      internalID: 216546116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link5_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 46
+        width: 104
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17084f38f88dc92d0800000000000000
+      internalID: 150598899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link5_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 21
+        width: 104
+        height: 9
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca4dbdfb28951b990800000000000000
+      internalID: 68630971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link5_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 21
+        width: 103
+        height: 9
+      alignment: 9
+      pivot: {x: -0.009709, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc62a504a1c2d2060800000000000000
+      internalID: 250514395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link6_0
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 46
+        width: 120
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf269331e3d3bce0800000000000000
+      internalID: 79591586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link6_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 34
+        width: 120
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0875fe97e6d2f0c00800000000000000
+      internalID: 108974765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link6_2
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 11
+        width: 114
+        height: 8
+      alignment: 9
+      pivot: {x: -0.008772, y: 0.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 674b089006c572d20800000000000000
+      internalID: 50792018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link7_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 32
+        width: 136
+        height: 12
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6b1987769297be00800000000000000
+      internalID: 216608987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link7_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 34
+        width: 136
+        height: 10
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69fa834dc6715e350800000000000000
+      internalID: 75555348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipHop_Base_Fire_Link7_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 10
+        width: 134
+        height: 9
+      alignment: 9
+      pivot: {x: -0.007463, y: 0.111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe342c669728d5420800000000000000
+      internalID: 44725597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipHop_Base_Fire_Ring0Front_0: 131112623
+      WhipHop_Base_Fire_Ring0Front_1: 169662244
+      WhipHop_Base_Fire_Ring0Front_2: 190665752
+      WhipHop_Base_Fire_Ring0Front_3: 248248230
+      WhipHop_Base_Fire_Ring0Front_4: 156674325
+      WhipHop_Base_Fire_Ring0Back_0: 23269844
+      WhipHop_Base_Fire_Ring0Back_1: 208042764
+      WhipHop_Base_Fire_Ring0Back_2: 9363435
+      WhipHop_Base_Fire_Ring0Back_3: 191743791
+      WhipHop_Base_Fire_Ring0Back_4: 192027192
+      WhipHop_Base_Fire_Ring1Front_0: 263714507
+      WhipHop_Base_Fire_Ring1Front_1: 176475914
+      WhipHop_Base_Fire_Ring1Front_2: 170260591
+      WhipHop_Base_Fire_Ring1Front_3: 247098674
+      WhipHop_Base_Fire_Ring1Front_4: 57216269
+      WhipHop_Base_Fire_Ring1Back_0: 40236024
+      WhipHop_Base_Fire_Ring1Back_1: 60139549
+      WhipHop_Base_Fire_Ring1Back_2: 60538470
+      WhipHop_Base_Fire_Ring1Back_3: 16646702
+      WhipHop_Base_Fire_Ring1Back_4: 239816093
+      WhipHop_Base_Fire_Ring2Front_0: 260312006
+      WhipHop_Base_Fire_Ring2Front_1: 114742385
+      WhipHop_Base_Fire_Ring2Front_2: 11140879
+      WhipHop_Base_Fire_Ring2Front_3: 245151445
+      WhipHop_Base_Fire_Ring2Front_4: 148457489
+      WhipHop_Base_Fire_Ring2Back_0: 193182583
+      WhipHop_Base_Fire_Ring2Back_1: 246768317
+      WhipHop_Base_Fire_Ring2Back_2: 49982067
+      WhipHop_Base_Fire_Ring2Back_3: 229232394
+      WhipHop_Base_Fire_Ring2Back_4: 163820501
+      WhipHop_Base_Fire_Ring3Front_0: 200491387
+      WhipHop_Base_Fire_Ring3Front_1: 78472171
+      WhipHop_Base_Fire_Ring3Front_2: 231664088
+      WhipHop_Base_Fire_Ring3Front_3: 240612891
+      WhipHop_Base_Fire_Ring3Front_4: 147998183
+      WhipHop_Base_Fire_Ring3Back_0: 107192132
+      WhipHop_Base_Fire_Ring3Back_1: 206977978
+      WhipHop_Base_Fire_Ring3Back_2: 9024201
+      WhipHop_Base_Fire_Ring3Back_3: 219220295
+      WhipHop_Base_Fire_Ring3Back_4: 115492757
+      WhipHop_Base_Fire_Link0_0: 47765199
+      WhipHop_Base_Fire_Link0_1: 64809279
+      WhipHop_Base_Fire_Link0_2: 240801994
+      WhipHop_Base_Fire_Link1_0: 174462532
+      WhipHop_Base_Fire_Link1_1: 255098980
+      WhipHop_Base_Fire_Link1_2: 264277196
+      WhipHop_Base_Fire_Link2_0: 96894207
+      WhipHop_Base_Fire_Link2_1: 100233832
+      WhipHop_Base_Fire_Link2_2: 150434085
+      WhipHop_Base_Fire_Link3_0: 143585319
+      WhipHop_Base_Fire_Link3_1: 240847397
+      WhipHop_Base_Fire_Link3_2: 17533657
+      WhipHop_Base_Fire_Link4_0: 191314172
+      WhipHop_Base_Fire_Link4_1: 159581207
+      WhipHop_Base_Fire_Link4_2: 216546116
+      WhipHop_Base_Fire_Link5_0: 150598899
+      WhipHop_Base_Fire_Link5_1: 68630971
+      WhipHop_Base_Fire_Link5_2: 250514395
+      WhipHop_Base_Fire_Link6_0: 79591586
+      WhipHop_Base_Fire_Link6_1: 108974765
+      WhipHop_Base_Fire_Link6_2: 50792018
+      WhipHop_Base_Fire_Link7_0: 216608987
+      WhipHop_Base_Fire_Link7_1: 75555348
+      WhipHop_Base_Fire_Link7_2: 44725597
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

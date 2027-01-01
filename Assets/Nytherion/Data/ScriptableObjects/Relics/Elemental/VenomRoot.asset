@@ -11,12 +11,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: VenomRoot
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: VenomRoot
-  koreanName: "\ub3c5\ubfcc\ub9ac"
-  englishName: "Venom Root"
-  description_KR: "[독 장비]\n• 공격력 +15% (레벨당 +3%)\n[적중 5회마다 · 4초간]\n• 공격 속도 +20% (레벨당 +3%)\n• 치명타 확률 +8%"
-  description_EN: "[Poison Gear]\n• Attack +15% (+3% / Lv)\n[4s Every 5 Hits]\n• Attack Speed +20% (+3% / Lv)\n• Crit Chance +8%"
+  koreanName: "\uB3C5\uBFCC\uB9AC"
+  englishName: Venom Root
+  description_KR: "[\uB3C5 \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +15% (\uB808\uBCA8\uB2F9
+    +3%)\n[\uC801\uC911 5\uD68C\uB9C8\uB2E4 \xB7 4\uCD08\uAC04]\n\u2022 \uACF5\uACA9
+    \uC18D\uB3C4 +20% (\uB808\uBCA8\uB2F9 +3%)\n\u2022 \uCE58\uBA85\uD0C0 \uD655\uB960
+    +8%"
+  description_EN: "[Poison Gear]\n\u2022 Attack +15% (+3% / Lv)\n[4s Every 5 Hits]\n\u2022
+    Attack Speed +20% (+3% / Lv)\n\u2022 Crit Chance +8%"
   Image: {fileID: 21300000, guid: e202a008b1c24d3e8f4a5b6c7d8e9f08, type: 3}
   rarity: 3
   level: 1
@@ -32,6 +36,19 @@ MonoBehaviour:
     - rid: 1002
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -53,7 +70,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: PlagueAlchemistSeries
   synergySetBonusData: {fileID: 11400000, guid: 3c69e18b6a8e48aca8ff2d1de1568b24, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 7
   references:
     version: 2
     RefIds:

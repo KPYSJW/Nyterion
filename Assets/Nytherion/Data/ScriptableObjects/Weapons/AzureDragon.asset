@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fcc6bc6f7a9e7d4998a440e0763228a, type: 3}
+  m_Name: AzureDragon
+  m_EditorClassIdentifier: 
+  uniqueID: a7c4e912-3f68-4b5d-8e21-9c0d5f4a2b71
+  itemName_KR: "\uCCAD\uB8E1"
+  itemName_EN: Azure Dragon
+  icon: {fileID: 21300000, guid: 4c742350b9d22524d8689a839af5e581, type: 3}
+  description_KR: "\uCD1D\uAD6C\uC5D0\uC11C \uCCAD\uB8E1\uC774 \uD280\uC5B4\uB098\uC640
+    \uC55E\uC758 \uC801\uB4E4\uC744 \uB36E\uCCD0 \uBB3C\uC5B4\uB72F\uC2B5\uB2C8\uB2E4."
+  description_EN: An azure dragon lunges from the muzzle to bite enemies ahead.
+  isStackable: 0
+  maxStack: 1
+  unlockMilestoneID: 
+  baseValue: 1600
+  equipmentType: 0
+  _rarity: 4
+  traits: 
+  statModifiers: []
+  useDiagonalIcon: 0
+  iconRotationOffset: 0
+  iconSlotScale: 1.15
+  inventoryIconScale: 1
+  inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  damage: 18
+  range: 4.41
+  cooldown: 1.2
+  weaponType: 0
+  minimumRarity: 4
+  isDisabled: 0
+  weaponSprite: {fileID: 21300000, guid: 0aef9312024c74a49883f54648edd355, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  tierVisuals:
+  - rarity: 4
+    weaponSprite: {fileID: 21300000, guid: 0aef9312024c74a49883f54648edd355, type: 3}
+    icon: {fileID: 21300000, guid: 4c742350b9d22524d8689a839af5e581, type: 3}
+  firePointOffset: {x: 0.4, y: -0.09375, z: 0}
+  spriteRotationOffset: 0
+  visualPositionOffset: {x: -0.28, y: -0.08, z: 0}
+  visualScale: 0.8
+  sortingOrderOffset: 5
+  useFixedFacingPose: 0
+  useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
+  weaponEffectPrefab: {fileID: 0}
+  fireEffectPrefab: {fileID: 2315151339096044259, guid: 7a3e32a961b42b9408fb92225dda305f, type: 3}
+  chargedFireEffectPrefab: {fileID: 2851069463499128532, guid: c6f6da20cebf9d549bc943d6e70f9389, type: 3}
+  chargeEffectPrefab: {fileID: 3436120491217176297, guid: f66307bf8b63bbb44a896b2938f74c10, type: 3}
+  chargeEffectRotationSpeed: 0
+  fireSound: {fileID: 8300000, guid: a8360f33f5145a34cbaf20741efa70b4, type: 3}
+  fireSoundVariants: []
+  fireSoundVolume: 0.65
+  animatorController: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
+  projectileStartEffectVariants: []
+  projectileSpeed: 0
+  projectileRotationOffset: 0
+  extraProjectileMode: 0
+  maxChargeTime: 1
+  fullChargeRangeMultiplier: 1
+  fullChargeProjectileCountMultiplier: 1
+  fullChargeProjectileInterval: 0
+  fullChargePreparationTime: 0
+  hasHomingProjectiles: 0
+  usePlayerCircleSpawn: 0
+  playerCircleSpawnRadius: 0.65
+  playerCircleSpawnPointCount: 12
+  useHomingLaunchAngles: 0
+  homingLaunchAngles:
+  - 30
+  - 15
+  - 0
+  - -15
+  - -30
+  homingTurnSpeed: 180
+  useConstantHomingSpeed: 0
+  homingSearchRadius: 10
+  homingLaunchDuration: 0.15
+  homingLifetime: 4
+  chargeThresholdTime: 0.15
+  requiredRelicId: 
+  hitEffectPrefab: {fileID: 2051591796938764053, guid: 84c41bbab5be1b645b5389277d3eba36, type: 3}
+  weaponPrefab: {fileID: 4855457178445027518, guid: d42ddd0c2736fb241874d0448a4fce10, type: 3}
+  isArchivable: 0
+  rarityCooldownMultipliers: []
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}

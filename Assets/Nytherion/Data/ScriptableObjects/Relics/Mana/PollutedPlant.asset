@@ -15,12 +15,14 @@ MonoBehaviour:
   relicName: PollutedPlant
   koreanName: "\uC624\uC5FC\uB41C \uC2DD\uBB3C"
   englishName: Polluted Plant
-  description_KR: "• 마나 회복 +2/초 (레벨당 +0.4)\n• 최대 마나 -20"
-  description_EN: "• Mana Regen +2/s (+0.4 / Lv)\n• Max Mana -20"
+  description_KR: "\u2022 \uB9C8\uB098 \uD68C\uBCF5 +2/\uCD08 (\uB808\uBCA8\uB2F9
+    +0.4)\n\u2022 \uCD5C\uB300 \uB9C8\uB098 -20"
+  description_EN: "\u2022 Mana Regen +2/s (+0.4 / Lv)\n\u2022 Max Mana -20"
   Image: {fileID: 21300000, guid: 94e94da575c6bcf4fa037a6f72606546, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +32,22 @@ MonoBehaviour:
     - rid: 1314306264876711941
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -42,10 +58,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 256
   simpleStatModifiers:
   - stat: 17
     value: -20

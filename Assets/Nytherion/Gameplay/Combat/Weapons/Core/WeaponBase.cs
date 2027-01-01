@@ -87,7 +87,7 @@ namespace Nytherion.GamePlay.Combat
         protected float PlayerAttackSpeedMultiplier =>
             playerManager != null && playerManager.currentPlayerData != null
                 ? Mathf.Max(0.1f, playerManager.currentPlayerData.rangedSpeed) : 1f;
-        protected float EffectiveCooldown =>
+        protected virtual float EffectiveCooldown =>
             weaponData != null ? Mathf.Max(0.02f, weaponData.cooldown / PlayerAttackSpeedMultiplier) : 0f;
         protected float EffectiveDamageMultiplier =>
             damageMultiplier * genericChargeDamageMultiplier * activeChargedDamageBonusMultiplier * CloneDamageRatio * PlayerAttackDamageMultiplier;

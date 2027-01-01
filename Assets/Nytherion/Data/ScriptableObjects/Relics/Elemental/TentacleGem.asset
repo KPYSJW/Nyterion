@@ -11,12 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: TentacleGem
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: TentacleGem
-  koreanName: "\ucd09\uc218 \ubcf4\uc11d"
-  englishName: "Tentacle Gem"
-  description_KR: "[저주 장비 · 적 처치 시]\n• 공격력 +0.35% (최대 +35%, 레벨당 한도 +5%)"
-  description_EN: "[Curse Gear · On Kill]\n• Attack +0.35% (max +35%, +5% cap / Lv)"
+  koreanName: "\uCD09\uC218 \uBCF4\uC11D"
+  englishName: Tentacle Gem
+  description_KR: "[\uC800\uC8FC \uC7A5\uBE44 \xB7 \uC801 \uCC98\uCE58 \uC2DC]\n\u2022
+    \uACF5\uACA9\uB825 +0.35% (\uCD5C\uB300 +35%, \uB808\uBCA8\uB2F9 \uD55C\uB3C4
+    +5%)"
+  description_EN: "[Curse Gear \xB7 On Kill]\n\u2022 Attack +0.35% (max +35%, +5%
+    cap / Lv)"
   Image: {fileID: 21300000, guid: e505a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +68,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 1
   references:
     version: 2
     RefIds:

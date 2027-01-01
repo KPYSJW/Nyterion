@@ -15,12 +15,14 @@ MonoBehaviour:
   relicName: ThornSpirit
   koreanName: "\uAC00\uC2DC\uB839"
   englishName: Thorn Spirit
-  description_KR: "[소환]\n• 적 발밑에 가시를 솟게 하는 가시령 소환"
-  description_EN: "[Summon]\n• Summons Thorn Spirit erupting spikes under enemies"
+  description_KR: "[\uC18C\uD658]\n\u2022 \uC801 \uBC1C\uBC11\uC5D0 \uAC00\uC2DC\uB97C
+    \uC19F\uAC8C \uD558\uB294 \uAC00\uC2DC\uB839 \uC18C\uD658"
+  description_EN: "[Summon]\n\u2022 Summons Thorn Spirit erupting spikes under enemies"
   Image: {fileID: 21300000, guid: cfd14cfa68fe7e540a5897a3f964d2cd, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: "\uC8FC\uBCC0 \uC801\uC758 \uBC1C\uBC11\uC5D0 \uAC00\uC2DC\uB97C
       \uC19F\uAC8C \uD574 \uBC94\uC704 \uD53C\uD574\uB97C \uC8FC\uB294 \uAC00\uC2DC\uB839\uC744
@@ -33,6 +35,19 @@ MonoBehaviour:
     - rid: 4304072385576304641
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -55,6 +70,7 @@ MonoBehaviour:
   synergySeriesId: SummonedCreatureSeries
   synergySetBonusData: {fileID: 11400000, guid: c8dd4f60b0b84dbda16774328e1a99ff, type: 2}
   unlockMilestoneID: 
+  keywords: 1024
   references:
     version: 2
     RefIds:

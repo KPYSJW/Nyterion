@@ -20,15 +20,25 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("왼쪽으로 발사할 때 이미지의 위아래 방향을 유지합니다.")]
         [SerializeField] private bool preserveVerticalOrientation;
 
+        [Tooltip("발사 순간의 회전·정렬 순서를 유지하고, 발키리 방향이 바뀌면 새 총구로 순간이동하지 않고 소유자 이동만 따라갑니다.")]
+        [SerializeField] private bool lockPoseAndSortingOnPlay;
+
         [Header("표시 순서")]
         [SerializeField] private int sortingOrderOffset = 2;
         [SerializeField] private int minimumSortingOrder = -32768;
+
+        [Header("교대 애니메이션 상태 (비어 있으면 기본 상태 재생)")]
+        [SerializeField] private string[] alternateStateNames;
+
+        private static int globalAlternateCounter;
 
         public float Duration => animationClip != null ? animationClip.length : 0f;
 
         private Animator effectAnimator;
         private SpriteRenderer effectRenderer;
         private SpriteRenderer weaponRenderer;
+        private WeaponBase ownerWeapon;
+        private ValkyrieEscortDrone ownerEscortDrone;
         private ObjectPoolManager pool;
         private Transform muzzle;
         private bool hasMuzzle;
@@ -37,6 +47,19 @@ namespace Nytherion.GamePlay.Combat
         private float elapsed;
         private Vector3 effectScale;
         private Vector3 positionOffset;
+        private bool hasLockedSnapshot;
+        private Quaternion lockedRotation = Quaternion.identity;
+        private bool lockedFlipY;
+        private int lockedSortingLayerId;
+        private int lockedSortingOrder;
+        private Transform ownerRootTransform;
+        private bool hasLockedFacing;
+        private ValkyrieFacing lockedFacing;
+        private bool lockedFlipX;
+        private Vector3 lockedOwnerOffset;
+        private bool detachedFromMuzzle;
+
+        public bool LockPoseAndSortingOnPlay => lockPoseAndSortingOnPlay;
 
         public void Play(ObjectPoolManager effectPool, Transform firePoint, Vector3 prefabOffset = default)
         {
@@ -46,11 +69,23 @@ namespace Nytherion.GamePlay.Combat
             muzzle = firePoint;
             hasMuzzle = muzzle != null;
             WeaponBase weapon = hasMuzzle ? muzzle.GetComponentInParent<WeaponBase>() : null;
+            ownerWeapon = weapon;
+            ownerEscortDrone = weapon == null && hasMuzzle ? muzzle.GetComponentInParent<ValkyrieEscortDrone>() : null;
+            ownerRootTransform = weapon != null
+                ? weapon.transform
+                : (ownerEscortDrone != null ? ownerEscortDrone.transform : (hasMuzzle ? muzzle.parent : null));
             weaponRenderer = weapon != null ? weapon.GetComponent<SpriteRenderer>() : null;
             if (weaponRenderer == null && weapon != null && inheritMuzzleTransform)
                 weaponRenderer = weapon.GetComponentInChildren<SpriteRenderer>();
+            if (weaponRenderer == null && ownerEscortDrone != null)
+                weaponRenderer = ownerEscortDrone.BodyRenderer;
+            if (weaponRenderer == null && hasMuzzle)
+                weaponRenderer = muzzle.GetComponentInParent<SpriteRenderer>();
             effectScale = transform.localScale;
             positionOffset = usePrefabPositionOffset ? prefabOffset : muzzleOffset;
+            hasLockedSnapshot = false;
+            hasLockedFacing = false;
+            detachedFromMuzzle = false;
             if (animationClip == null || effectAnimator.runtimeAnimatorController == null)
             {
                 ReturnEffect();
@@ -66,9 +101,58 @@ namespace Nytherion.GamePlay.Combat
             effectAnimator.enabled = false;
             effectAnimator.speed = 1f;
             effectAnimator.Rebind();
-            effectAnimator.Play(0, 0, 0f);
+            if (alternateStateNames != null && alternateStateNames.Length > 0)
+            {
+                int stateIdx = weapon is ValkyrieWeapon valkyrie
+                    ? valkyrie.ConsumeGatlingMuzzleVariant(alternateStateNames.Length)
+                    : (ownerEscortDrone != null
+                        ? ownerEscortDrone.ConsumeMuzzleVariant(alternateStateNames.Length)
+                        : (globalAlternateCounter++ % alternateStateNames.Length));
+                string stateName = alternateStateNames[stateIdx];
+                if (!string.IsNullOrEmpty(stateName))
+                    effectAnimator.Play(stateName, 0, 0f);
+                else
+                    effectAnimator.Play(0, 0, 0f);
+            }
+            else
+            {
+                effectAnimator.Play(0, 0, 0f);
+            }
             effectAnimator.Update(0f);
             FollowMuzzle();
+            if (lockPoseAndSortingOnPlay)
+            {
+                CaptureLockedSnapshot();
+            }
+        }
+
+        private void CaptureLockedSnapshot()
+        {
+            hasLockedSnapshot = true;
+            lockedRotation = transform.rotation;
+            lockedFlipY = effectRenderer != null && effectRenderer.flipY;
+            if (effectRenderer != null)
+            {
+                lockedSortingLayerId = effectRenderer.sortingLayerID;
+                lockedSortingOrder = effectRenderer.sortingOrder;
+            }
+            if (ownerWeapon is ValkyrieWeapon valkyrie)
+            {
+                hasLockedFacing = true;
+                lockedFacing = valkyrie.CurrentFacing;
+                lockedFlipX = valkyrie.CurrentFlipX;
+            }
+            else if (ownerEscortDrone != null)
+            {
+                hasLockedFacing = true;
+                lockedFacing = ownerEscortDrone.CurrentFacing;
+                lockedFlipX = ownerEscortDrone.CurrentFlipX;
+            }
+            if (ownerRootTransform != null)
+            {
+                lockedOwnerOffset = transform.position - ownerRootTransform.position;
+            }
+            detachedFromMuzzle = false;
         }
 
         private void LateUpdate()
@@ -91,6 +175,56 @@ namespace Nytherion.GamePlay.Combat
 
         private void FollowMuzzle()
         {
+            if (lockPoseAndSortingOnPlay && hasLockedSnapshot)
+            {
+                if (!detachedFromMuzzle && hasLockedFacing)
+                {
+                    if (ownerWeapon is ValkyrieWeapon valk &&
+                        (valk.CurrentFacing != lockedFacing || valk.CurrentFlipX != lockedFlipX))
+                    {
+                        detachedFromMuzzle = true;
+                    }
+                    else if (ownerEscortDrone != null &&
+                        (ownerEscortDrone.CurrentFacing != lockedFacing || ownerEscortDrone.CurrentFlipX != lockedFlipX))
+                    {
+                        detachedFromMuzzle = true;
+                    }
+                }
+
+                if (!detachedFromMuzzle && muzzle != null)
+                {
+                    if (inheritMuzzleTransform)
+                    {
+                        transform.position = muzzle.position + lockedRotation * Vector3.Scale(positionOffset, muzzle.lossyScale);
+                        transform.localScale = Vector3.Scale(effectScale, muzzle.lossyScale);
+                    }
+                    else
+                    {
+                        transform.position = muzzle.position + lockedRotation * positionOffset;
+                    }
+                    if (ownerRootTransform != null)
+                    {
+                        lockedOwnerOffset = transform.position - ownerRootTransform.position;
+                    }
+                }
+                else if (ownerRootTransform != null)
+                {
+                    transform.position = ownerRootTransform.position + lockedOwnerOffset;
+                }
+
+                transform.rotation = lockedRotation;
+                if (effectRenderer != null)
+                {
+                    effectRenderer.sortingLayerID = lockedSortingLayerId;
+                    effectRenderer.sortingOrder = lockedSortingOrder;
+                    if (preserveVerticalOrientation)
+                    {
+                        effectRenderer.flipY = lockedFlipY;
+                    }
+                }
+                return;
+            }
+
             if (muzzle != null)
             {
                 if (inheritMuzzleTransform)
@@ -105,7 +239,12 @@ namespace Nytherion.GamePlay.Combat
                     transform.rotation = muzzle.rotation;
                 }
             }
-            if (weaponRenderer != null)
+            if (ownerWeapon is ValkyrieWeapon valkyrie && valkyrie.ShouldDrawMuzzleBehindBack() && valkyrie.BackRenderer != null)
+            {
+                effectRenderer.sortingLayerID = valkyrie.BackRenderer.sortingLayerID;
+                effectRenderer.sortingOrder = valkyrie.BackRenderer.sortingOrder - 1;
+            }
+            else if (weaponRenderer != null)
             {
                 effectRenderer.sortingLayerID = weaponRenderer.sortingLayerID;
                 effectRenderer.sortingOrder = Mathf.Max(minimumSortingOrder, weaponRenderer.sortingOrder + sortingOrderOffset);
@@ -139,6 +278,12 @@ namespace Nytherion.GamePlay.Combat
             muzzle = null;
             hasMuzzle = false;
             weaponRenderer = null;
+            ownerWeapon = null;
+            ownerEscortDrone = null;
+            ownerRootTransform = null;
+            hasLockedSnapshot = false;
+            hasLockedFacing = false;
+            detachedFromMuzzle = false;
             if (effectRenderer != null)
             {
                 effectRenderer.enabled = false;

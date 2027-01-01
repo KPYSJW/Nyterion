@@ -14,19 +14,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Crystal Ball
   koreanName: "\uC218\uC815\uAD6C\uC2AC"
-  description_KR: "[어둠 장비]\n• 어둠 장비의 감소 능력치 무효화\n• 2레벨부터 감소량의 일부를 증가로 전환 (레벨당 +5%)"
-  description_EN: "[Dark Gear]\n• Nullifies negative stats on Dark gear\n• From Lv.2, converts part of negative stats into bonuses (+5% / Lv)"
+  englishName: 
+  description_KR: "[\uC5B4\uB460 \uC7A5\uBE44]\n\u2022 \uC5B4\uB460 \uC7A5\uBE44\uC758
+    \uAC10\uC18C \uB2A5\uB825\uCE58 \uBB34\uD6A8\uD654\n\u2022 2\uB808\uBCA8\uBD80\uD130
+    \uAC10\uC18C\uB7C9\uC758 \uC77C\uBD80\uB97C \uC99D\uAC00\uB85C \uC804\uD658 (\uB808\uBCA8\uB2F9
+    +5%)"
+  description_EN: "[Dark Gear]\n\u2022 Nullifies negative stats on Dark gear\n\u2022
+    From Lv.2, converts part of negative stats into bonuses (+5% / Lv)"
   Image: {fileID: 21300000, guid: cb02e281e2c4bec48adacaf4f9aabd2c, type: 3}
   rarity: 4
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147204
     effects:
     - rid: 6716071130084147205
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -34,9 +58,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 1
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 32768
   references:
     version: 2
     RefIds:

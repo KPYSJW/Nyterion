@@ -126,7 +126,7 @@ namespace Nytherion.UI.RelicBoard
         private GameObject windowScrollHint;
         private int windowScrollIndex;
         private const int WindowVisibleSetCount = RelicWindowLayout.SetVisibleCount;
-        private const float WindowItemStepPx = RelicWindowLayout.SetItemStepPx; // 17도트 = 85px
+        private const float WindowItemStepPx = RelicWindowLayout.SetItemStepPx;
 
         public void Initialize(
             RelicManager manager,

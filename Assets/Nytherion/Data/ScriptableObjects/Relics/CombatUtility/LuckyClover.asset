@@ -14,15 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: LuckyClover
   koreanName: "\uB124\uC78E\uD074\uB85C\uBC84"
-  description_KR: "[치명타 적중 시]\n• 5% 확률로 대시 쿨타임 초기화"
-  description_EN: "[On Critical Hit]\n• 5% chance to reset Dash Cooldown"
+  englishName: 
+  description_KR: "[\uCE58\uBA85\uD0C0 \uC801\uC911 \uC2DC]\n\u2022 5% \uD655\uB960\uB85C
+    \uB300\uC2DC \uCFE8\uD0C0\uC784 \uCD08\uAE30\uD654"
+  description_EN: "[On Critical Hit]\n\u2022 5% chance to reset Dash Cooldown"
   Image: {fileID: 21300000, guid: d8edc57c276626f449084ba691022a1c, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -33,10 +52,10 @@ MonoBehaviour:
   - offset: {x: 1, y: 1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: MobileWarriorSeries
   synergySetBonusData: {fileID: 11400000, guid: 7b3d90ce1f2c4e4ebab8c9f534f67823, type: 2}
   unlockMilestoneID: 
+  keywords: 36
   references:
     version: 2
     RefIds: []

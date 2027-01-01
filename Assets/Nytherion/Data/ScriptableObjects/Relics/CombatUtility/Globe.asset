@@ -14,17 +14,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Globe
   koreanName: "\uC9C0\uAD6C\uBCF8"
-  description_KR: "• 모든 투사체가 적을 관통"
-  description_EN: "• Projectiles pierce enemies"
+  englishName: 
+  description_KR: "\u2022 \uBAA8\uB4E0 \uD22C\uC0AC\uCCB4\uAC00 \uC801\uC744 \uAD00\uD1B5"
+  description_EN: "\u2022 Projectiles pierce enemies"
   Image: {fileID: 21300000, guid: e701d9dd66b9d6f40a38a1b06f6a2ef8, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 1
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -38,10 +54,10 @@ MonoBehaviour:
   - offset: {x: 2, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 512
   references:
     version: 2
     RefIds: []

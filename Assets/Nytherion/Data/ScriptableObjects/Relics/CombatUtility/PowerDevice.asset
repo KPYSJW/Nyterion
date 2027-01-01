@@ -13,19 +13,36 @@ MonoBehaviour:
   m_Name: PowerDevice
   m_EditorClassIdentifier: 
   relicName: PowerDevice
-  koreanName: "동력장치"
+  koreanName: "\uB3D9\uB825\uC7A5\uCE58"
   englishName: Power Device
-  description_KR: "[광란 전용]\n• 풀차징 후 공격 버튼을 유지하는 동안 무한 연사"
-  description_EN: "[Frenzy Only]\n• Full charge fires continuously while held"
+  description_KR: "[\uAD11\uB780 \uC804\uC6A9]\n\u2022 \uD480\uCC28\uC9D5 \uD6C4
+    \uACF5\uACA9 \uBC84\uD2BC\uC744 \uC720\uC9C0\uD558\uB294 \uB3D9\uC548 \uBB34\uD55C
+    \uC5F0\uC0AC"
+  description_EN: "[Frenzy Only]\n\u2022 Full charge fires continuously while held"
   Image: {fileID: 21300000, guid: 980bc70a95234823b3657b8eb2c56308, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -39,10 +56,10 @@ MonoBehaviour:
   - offset: {x: 2, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 34816
   references:
     version: 2
     RefIds: []

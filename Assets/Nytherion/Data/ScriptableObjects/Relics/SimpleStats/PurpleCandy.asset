@@ -15,12 +15,16 @@ MonoBehaviour:
   relicName: Purple Candy
   koreanName: "\uBCF4\uB77C\uC0C9 \uC0AC\uD0D5"
   englishName: 
-  description_KR: "• 추가 투사체 +1\n• 추가 투사체는 투사체 무기와 일부 스킬에만 적용"
-  description_EN: "• Extra Projectiles +1\n• Extra projectiles only affect projectile weapons and some skills"
+  description_KR: "\u2022 \uCD94\uAC00 \uD22C\uC0AC\uCCB4 +1\n\u2022 \uCD94\uAC00
+    \uD22C\uC0AC\uCCB4\uB294 \uD22C\uC0AC\uCCB4 \uBB34\uAE30\uC640 \uC77C\uBD80 \uC2A4\uD0AC\uC5D0\uB9CC
+    \uC801\uC6A9"
+  description_EN: "\u2022 Extra Projectiles +1\n\u2022 Extra projectiles only affect
+    projectile weapons and some skills"
   Image: {fileID: 21300000, guid: 07e3028f5e69dbc4abde2435c1de12b2, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,6 +34,19 @@ MonoBehaviour:
     - rid: 6716071107867705345
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 1
@@ -49,6 +66,7 @@ MonoBehaviour:
   synergySeriesId: TrickshotEngineerSeries
   synergySetBonusData: {fileID: 11400000, guid: 37f8c0c11e534f409d420d1de6d5cb90, type: 2}
   unlockMilestoneID: 
+  keywords: 512
   references:
     version: 2
     RefIds:

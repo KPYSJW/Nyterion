@@ -14,19 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Scripture
   koreanName: "\uC131\uC11C"
-  description_KR: "[빛 장비]\n• 공격력 +8% (레벨당 +1.5%)\n• 최대 체력 +12 (레벨당 +2.4)\n• 흡혈 +1.5% (레벨당 +0.3%)"
-  description_EN: "[Light Gear]\n• Attack +8% (+1.5% / Lv)\n• Max Health +12 (+2.4 / Lv)\n• Lifesteal +1.5% (+0.3% / Lv)"
+  englishName: 
+  description_KR: "[\uBE5B \uC7A5\uBE44]\n\u2022 \uACF5\uACA9\uB825 +8% (\uB808\uBCA8\uB2F9
+    +1.5%)\n\u2022 \uCD5C\uB300 \uCCB4\uB825 +12 (\uB808\uBCA8\uB2F9 +2.4)\n\u2022
+    \uD761\uD608 +1.5% (\uB808\uBCA8\uB2F9 +0.3%)"
+  description_EN: "[Light Gear]\n\u2022 Attack +8% (+1.5% / Lv)\n\u2022 Max Health
+    +12 (+2.4 / Lv)\n\u2022 Lifesteal +1.5% (+0.3% / Lv)"
   Image: {fileID: 21300000, guid: 5ed3e19e25f6b6b4e83b75c398b70550, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: 6716071130084147232
     effects:
     - rid: 6716071130084147233
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -40,10 +63,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: SanctuarySeries
   synergySetBonusData: {fileID: 11400000, guid: 5d2cda7a57d046df82c7996fa1312004, type: 2}
   unlockMilestoneID: 
+  keywords: 9
   references:
     version: 2
     RefIds:

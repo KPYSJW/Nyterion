@@ -796,8 +796,9 @@ namespace Nytherion.Editor
                 {
                     int dbCount = relicDb.allRelics.Count(r => r == relic);
                     if (dbCount != 1) throw new InvalidOperationException($"RelicDatabase 등록 횟수 오류: {relic.relicName}={dbCount}");
-                    if (relic.Image == null || !string.IsNullOrEmpty(relic.synergySeriesId) ||
-                        relic.synergySetBonusData != null || !string.IsNullOrEmpty(relic.unlockMilestoneID))
+                    // 공군 세트(AirForceSeries) 편입 이후 드론 유물 4종은 AirForceSet에 연결됩니다.
+                    if (relic.Image == null || relic.synergySeriesId != "AirForceSeries" ||
+                        relic.synergySetBonusData == null || !string.IsNullOrEmpty(relic.unlockMilestoneID))
                     {
                         throw new InvalidOperationException($"유물 기본 속성 검증 실패: {relic.relicName}");
                     }
@@ -3063,8 +3064,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>
@@ -3106,8 +3106,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>
@@ -3165,8 +3164,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>
@@ -3215,8 +3213,7 @@ namespace Nytherion.Editor
             relic.level = 1;
             relic.isDisabled = false;
             relic.saveOnly = false;
-            relic.synergySeriesId = string.Empty;
-            relic.synergySetBonusData = null;
+            ValkyrieAirForceSetSetup.LinkRelicToSet(relic);
             relic.unlockMilestoneID = string.Empty;
             relic.shape = new List<Vector2Int> { Vector2Int.zero };
             relic.effectModules = new List<RelicEffectModule>

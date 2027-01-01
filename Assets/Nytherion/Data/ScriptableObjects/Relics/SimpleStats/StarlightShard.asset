@@ -14,19 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Starlight Shard
   koreanName: "\uBCC4\uBE5B \uC870\uAC01"
-  description_KR: "• 치명타 확률 +5% (레벨당 +1%)"
-  description_EN: "• Crit Chance +5% (+1% / Lv)"
+  englishName: 
+  description_KR: "\u2022 \uCE58\uBA85\uD0C0 \uD655\uB960 +5% (\uB808\uBCA8\uB2F9
+    +1%)"
+  description_EN: "\u2022 Crit Chance +5% (+1% / Lv)"
   Image: {fileID: 21300000, guid: ec2e33a4ea32b8e4fb5a56a10f53ba4c, type: 3}
   rarity: 1
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 6716071700472005006
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: -1, y: 1}
     type: 1
@@ -37,9 +58,10 @@ MonoBehaviour:
   - offset: {x: 1, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 4
   simpleStatModifiers:
   - stat: 13
     value: 0.05

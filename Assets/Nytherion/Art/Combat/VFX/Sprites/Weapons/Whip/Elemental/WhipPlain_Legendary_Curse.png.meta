@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: d21a16ad374beede1fbe1172459249d3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 348
+        width: 117
+        height: 131
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e46faf11db73f10800000000000000
+      internalID: 53085666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 348
+        width: 122
+        height: 131
+      alignment: 9
+      pivot: {x: 0.401639, y: 0.442748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c73d17b5fbda46700800000000000000
+      internalID: 237433744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 342
+        width: 99
+        height: 137
+      alignment: 9
+      pivot: {x: 0.262626, y: 0.467153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9964813420c281350800000000000000
+      internalID: 236330350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 344
+        width: 75
+        height: 135
+      alignment: 9
+      pivot: {x: 0.040000, y: 0.474074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2583f320f2d5c0940800000000000000
+      internalID: 162300534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 347
+        width: 76
+        height: 132
+      alignment: 9
+      pivot: {x: 0.052632, y: 0.492424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd68fd1eed05e9cd0800000000000000
+      internalID: 222865243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 212
+        width: 61
+        height: 125
+      alignment: 9
+      pivot: {x: -0.196721, y: 0.552000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8328134e39410d7e0800000000000000
+      internalID: 24804537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 209
+        width: 62
+        height: 128
+      alignment: 9
+      pivot: {x: -0.177419, y: 0.554688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9baf7099ee9504d70800000000000000
+      internalID: 31370367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 222
+        width: 46
+        height: 115
+      alignment: 9
+      pivot: {x: -0.304348, y: 0.626087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3884ce79cd0ac6e0800000000000000
+      internalID: 252256597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_0
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 347
+        width: 117
+        height: 132
+      alignment: 9
+      pivot: {x: 0.376068, y: 0.560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27ad7b3f0fbd184c0800000000000000
+      internalID: 92769665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 347
+        width: 118
+        height: 132
+      alignment: 9
+      pivot: {x: 0.381356, y: 0.560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390480a492f8a6d20800000000000000
+      internalID: 202551406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 338
+        width: 97
+        height: 141
+      alignment: 9
+      pivot: {x: 0.247423, y: 0.524823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783cb40394cf98800800000000000000
+      internalID: 107633058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 338
+        width: 72
+        height: 141
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f742c8a70cd81e20800000000000000
+      internalID: 149022333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_4
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 347
+        width: 60
+        height: 132
+      alignment: 9
+      pivot: {x: -0.166667, y: 0.507576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f082aa2fa37789b0800000000000000
+      internalID: 124920974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_5
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 219
+        width: 54
+        height: 118
+      alignment: 9
+      pivot: {x: -0.314815, y: 0.449153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 737bdc6dfa8850370800000000000000
+      internalID: 65198769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_6
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 221
+        width: 51
+        height: 116
+      alignment: 9
+      pivot: {x: -0.392157, y: 0.456897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43051e90827d0830800000000000000
+      internalID: 117864833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Return_7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 232
+        width: 35
+        height: 105
+      alignment: 9
+      pivot: {x: -0.714286, y: 0.485714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd4bd1ad2fc9a760800000000000000
+      internalID: 111355605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 89
+        width: 111
+        height: 19
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03e4786c9821e5830800000000000000
+      internalID: 26215124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 84
+        width: 111
+        height: 24
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e73b18d5c570c9e40800000000000000
+      internalID: 12781987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 87
+        width: 97
+        height: 21
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.523810}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30b3cfd54ffaa0a20800000000000000
+      internalID: 213477875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 89
+        width: 92
+        height: 19
+      alignment: 9
+      pivot: {x: -0.206522, y: 0.631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f62ec29f483b6b730800000000000000
+      internalID: 171704737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 88
+        width: 75
+        height: 20
+      alignment: 9
+      pivot: {x: -0.440000, y: 0.650000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d325405bc66fce60800000000000000
+      internalID: 170489176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 89
+        width: 72
+        height: 19
+      alignment: 9
+      pivot: {x: -0.458333, y: 0.631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34ddc08777b8cb60800000000000000
+      internalID: 19529996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 76
+        height: 11
+      alignment: 9
+      pivot: {x: -0.421053, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 332c70dd02d0b45d0800000000000000
+      internalID: 75475404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 11
+        width: 3
+        height: 4
+      alignment: 9
+      pivot: {x: -31.333333, y: 1.750000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1841650dc88ef1e00800000000000000
+      internalID: 265742391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 16
+        width: 173
+        height: 92
+      alignment: 9
+      pivot: {x: 0.410405, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8ecc805a0e53b630800000000000000
+      internalID: 1193463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 110
+        width: 173
+        height: 98
+      alignment: 9
+      pivot: {x: 0.410405, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92ce337d0998ae170800000000000000
+      internalID: 52582234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 237
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.324503, y: 0.490000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57d828ec6dfa3df30800000000000000
+      internalID: 184373871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 237
+        width: 113
+        height: 100
+      alignment: 9
+      pivot: {x: 0.106195, y: 0.480000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 465a26c0409438950800000000000000
+      internalID: 208078546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 109
+        width: 100
+        height: 99
+      alignment: 9
+      pivot: {x: -0.010000, y: 0.474747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42673d1652d503b80800000000000000
+      internalID: 75828164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 236
+        width: 98
+        height: 101
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.465347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3731cec0b9f31f0800000000000000
+      internalID: 3196273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 236
+        width: 101
+        height: 101
+      alignment: 9
+      pivot: {x: 0.009901, y: 0.455446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 086bf6c5f18252e30800000000000000
+      internalID: 252526964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 235
+        width: 98
+        height: 102
+      alignment: 9
+      pivot: {x: 0.010204, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f886d6b49aed1260800000000000000
+      internalID: 164302114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 17
+        width: 175
+        height: 91
+      alignment: 9
+      pivot: {x: 0.417143, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12d779a295928330800000000000000
+      internalID: 123140396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 115
+        width: 182
+        height: 93
+      alignment: 9
+      pivot: {x: 0.439560, y: 0.537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7edb440e1c552bc00800000000000000
+      internalID: 156514954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 112
+        width: 149
+        height: 96
+      alignment: 9
+      pivot: {x: 0.315436, y: 0.510417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a476a687f652570800000000000000
+      internalID: 193406721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 113
+        width: 110
+        height: 95
+      alignment: 9
+      pivot: {x: 0.109091, y: 0.515789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4d3f1a67202b59b0800000000000000
+      internalID: 222097814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 110
+        width: 92
+        height: 98
+      alignment: 9
+      pivot: {x: -0.086957, y: 0.520408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63c36f23830f60e80800000000000000
+      internalID: 150799808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 237
+        width: 90
+        height: 100
+      alignment: 9
+      pivot: {x: -0.088889, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6adb7570196c94290800000000000000
+      internalID: 15199209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 111
+        width: 91
+        height: 97
+      alignment: 9
+      pivot: {x: -0.098901, y: 0.525773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6396d21835111ee0800000000000000
+      internalID: 143408520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Legendary_Curse_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 31
+        width: 67
+        height: 77
+      alignment: 9
+      pivot: {x: -0.477612, y: 0.389610}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5cb4b05fd9700e40800000000000000
+      internalID: 22316383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipPlain_Legendary_Curse_Swing_0: 53085666
+      WhipPlain_Legendary_Curse_Swing_1: 237433744
+      WhipPlain_Legendary_Curse_Swing_2: 236330350
+      WhipPlain_Legendary_Curse_Swing_3: 162300534
+      WhipPlain_Legendary_Curse_Swing_4: 222865243
+      WhipPlain_Legendary_Curse_Swing_5: 24804537
+      WhipPlain_Legendary_Curse_Swing_6: 31370367
+      WhipPlain_Legendary_Curse_Swing_7: 252256597
+      WhipPlain_Legendary_Curse_Return_0: 92769665
+      WhipPlain_Legendary_Curse_Return_1: 202551406
+      WhipPlain_Legendary_Curse_Return_2: 107633058
+      WhipPlain_Legendary_Curse_Return_3: 149022333
+      WhipPlain_Legendary_Curse_Return_4: 124920974
+      WhipPlain_Legendary_Curse_Return_5: 65198769
+      WhipPlain_Legendary_Curse_Return_6: 117864833
+      WhipPlain_Legendary_Curse_Return_7: 111355605
+      WhipPlain_Legendary_Curse_Thrust_0: 26215124
+      WhipPlain_Legendary_Curse_Thrust_1: 12781987
+      WhipPlain_Legendary_Curse_Thrust_2: 213477875
+      WhipPlain_Legendary_Curse_Thrust_3: 171704737
+      WhipPlain_Legendary_Curse_Thrust_4: 170489176
+      WhipPlain_Legendary_Curse_Thrust_5: 19529996
+      WhipPlain_Legendary_Curse_Thrust_6: 75475404
+      WhipPlain_Legendary_Curse_Thrust_7: 265742391
+      WhipPlain_Legendary_Curse_Lash_0: 1193463
+      WhipPlain_Legendary_Curse_Lash_1: 52582234
+      WhipPlain_Legendary_Curse_Lash_2: 184373871
+      WhipPlain_Legendary_Curse_Lash_3: 208078546
+      WhipPlain_Legendary_Curse_Lash_4: 75828164
+      WhipPlain_Legendary_Curse_Lash_5: 3196273
+      WhipPlain_Legendary_Curse_Lash_6: 252526964
+      WhipPlain_Legendary_Curse_Lash_7: 164302114
+      WhipPlain_Legendary_Curse_LashBack_0: 123140396
+      WhipPlain_Legendary_Curse_LashBack_1: 156514954
+      WhipPlain_Legendary_Curse_LashBack_2: 193406721
+      WhipPlain_Legendary_Curse_LashBack_3: 222097814
+      WhipPlain_Legendary_Curse_LashBack_4: 150799808
+      WhipPlain_Legendary_Curse_LashBack_5: 15199209
+      WhipPlain_Legendary_Curse_LashBack_6: 143408520
+      WhipPlain_Legendary_Curse_LashBack_7: 22316383
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

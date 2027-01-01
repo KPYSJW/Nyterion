@@ -11,12 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: Dumbbell
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: Dumbbell
-  koreanName: "\uc544\ub839"
-  englishName: "Dumbbell"
-  description_KR: "• 최대 체력 +40 (레벨당 +7)\n• 최대 체력 100당 공격력 +8% (레벨당 +1.5%)"
-  description_EN: "• Max Health +40 (+7 / Lv)\n• Attack +8% per 100 Max Health (+1.5% / Lv)"
+  koreanName: "\uC544\uB839"
+  englishName: Dumbbell
+  description_KR: "\u2022 \uCD5C\uB300 \uCCB4\uB825 +40 (\uB808\uBCA8\uB2F9 +7)\n\u2022
+    \uCD5C\uB300 \uCCB4\uB825 100\uB2F9 \uACF5\uACA9\uB825 +8% (\uB808\uBCA8\uB2F9
+    +1.5%)"
+  description_EN: "\u2022 Max Health +40 (+7 / Lv)\n\u2022 Attack +8% per 100 Max
+    Health (+1.5% / Lv)"
   Image: {fileID: 21300000, guid: e101a003b1c24d3e8f4a5b6c7d8e9f03, type: 3}
   rarity: 3
   level: 1
@@ -32,6 +35,19 @@ MonoBehaviour:
     - rid: 1002
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -53,7 +69,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 9
   references:
     version: 2
     RefIds:

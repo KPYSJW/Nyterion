@@ -15,12 +15,17 @@ MonoBehaviour:
   relicName: OminousDoll
   koreanName: "\uBD88\uAE38\uD55C \uC778\uD615"
   englishName: Ominous Doll
-  description_KR: "[허수아비 활성 중]\n• 공격력 +40% (레벨당 +5%)\n• 방어력 -5\n[허수아비 소멸 시]\n• 반경 2에 60 폭발 피해 (레벨당 +12)"
-  description_EN: "[While Decoy Active]\n• Attack +40% (+5% / Lv)\n• Defense -5\n[On Decoy Expire]\n• Explodes in radius 2 for 60 damage (+12 / Lv)"
+  description_KR: "[\uD5C8\uC218\uC544\uBE44 \uD65C\uC131 \uC911]\n\u2022 \uACF5\uACA9\uB825
+    +40% (\uB808\uBCA8\uB2F9 +5%)\n\u2022 \uBC29\uC5B4\uB825 -5\n[\uD5C8\uC218\uC544\uBE44
+    \uC18C\uBA78 \uC2DC]\n\u2022 \uBC18\uACBD 2\uC5D0 60 \uD3ED\uBC1C \uD53C\uD574
+    (\uB808\uBCA8\uB2F9 +12)"
+  description_EN: "[While Decoy Active]\n\u2022 Attack +40% (+5% / Lv)\n\u2022 Defense
+    -5\n[On Decoy Expire]\n\u2022 Explodes in radius 2 for 60 damage (+12 / Lv)"
   Image: {fileID: 21300000, guid: bdd41ae33ff90df4dbcbe476aab02a28, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: 
     description_EN: 
@@ -30,8 +35,22 @@ MonoBehaviour:
     - rid: 1314306264876711956
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,10 +64,10 @@ MonoBehaviour:
   - offset: {x: 0, y: -1}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 1
   references:
     version: 2
     RefIds:

@@ -155,10 +155,6 @@ namespace Nytherion.UI.RelicBoard
                 {
                     relicGridUI.ShowPlacementPreview(blockData, relicGridUI.CurrentGridPos);
                 }
-                if (relicTooltip != null && relicTooltip.IsFixedWindowPanel)
-                {
-                    relicTooltip.Show(blockData);
-                }
             }
         }
         public void OnBeginDrag(PointerEventData eventData)
@@ -171,14 +167,7 @@ namespace Nytherion.UI.RelicBoard
             isDragging = true;
             if (levelBadge != null) levelBadge.gameObject.SetActive(false);
             if (windowLevelRoot != null) windowLevelRoot.gameObject.SetActive(false);
-            if (relicTooltip != null && relicTooltip.IsFixedWindowPanel)
-            {
-                relicTooltip.SetDragLock(blockData, this);
-            }
-            else
-            {
-                relicTooltip?.Hide();
-            }
+            relicTooltip?.Hide();
             relicTooltip?.SetEffectPreview(blockData, this, true, isPlaced);
             uiAudioManager?.RequestUISound(UISoundType.Pickup);
 
@@ -231,7 +220,6 @@ namespace Nytherion.UI.RelicBoard
         {
             if (!isDragging) return;
             isDragging = false;
-            relicTooltip?.ClearDragLock(this);
             relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
             relicGridUI?.ClearPreview();
@@ -244,7 +232,6 @@ namespace Nytherion.UI.RelicBoard
             if (eventData.button != PointerEventData.InputButton.Left || !isDragging) return;
 
             isDragging = false;
-            relicTooltip?.ClearDragLock(this);
             relicTooltip?.ClearEffectPreview(this);
             canvasGroup.blocksRaycasts = true;
 
@@ -433,7 +420,7 @@ namespace Nytherion.UI.RelicBoard
             }
             else
             {
-                // 칸 기준 중심 (19, 18.4) 도트 = (95, -92) px from top-left
+                // 칸 왼쪽 위 기준 (18.6, 18) 도트
                 windowLevelRoot.anchorMin = windowLevelRoot.anchorMax = new Vector2(0f, 1f);
                 windowLevelRoot.pivot = new Vector2(0.5f, 0.5f);
                 windowLevelRoot.anchoredPosition = new Vector2(

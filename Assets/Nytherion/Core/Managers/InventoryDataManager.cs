@@ -18,7 +18,7 @@ namespace Nytherion.Core.Managers
     /// </summary>
     public class InventoryDataManager : BaseManager, IDataManager, IInventoryDataNotifier
     {
-        public const int SlotsPerPage = 25;
+        public const int SlotsPerPage = 20;
 
         // 마지막 페이지의 빈칸도 아이템을 보관할 수 있도록 페이지 단위로 확보한다.
         private static int GetPageSlotCapacity(int requiredSlots)
@@ -372,6 +372,22 @@ namespace Nytherion.Core.Managers
                 }
             }
             return items;
+        }
+
+        /// <summary> 현재 아이템이 들어 있는 보관함 슬롯 개수를 반환 </summary>
+        public int GetOccupiedSlotCount()
+        {
+            if (!IsInitialized || InventoryModel == null) return 0;
+
+            int occupied = 0;
+            for (int i = 0; i < InventoryModel.MaxSlots; i++)
+            {
+                if (InventoryModel.GetItemAt(i).item != null)
+                {
+                    occupied++;
+                }
+            }
+            return occupied;
         }
 
         /// <summary> 현재 비어 있는 슬롯의 개수를 반환 </summary>

@@ -34,6 +34,7 @@ namespace Nytherion.UI.Controllers
         private Button sortButton;
         private Button dismantleButton;
         private InventoryDismantlePanel dismantlePanel;
+        private InventoryWindowController windowController;
         public bool IsDismantleOpen => dismantlePanel != null && dismantlePanel.IsOpen;
         private InventoryPresenter inventoryPresenter;
         private IObjectResolver container;
@@ -50,6 +51,7 @@ namespace Nytherion.UI.Controllers
             this.sortButton = gameSceneuiRefs.InventorySortButton;
             this.dismantleButton = gameSceneuiRefs.InventoryDismantleButton;
             this.dismantlePanel = gameSceneuiRefs.DismantlePanel;
+            this.windowController = gameSceneuiRefs.InventoryWindowController;
             this.controlledCanvasGroup = gameSceneuiRefs.InventoryCanvasGroup;
         }
 
@@ -117,8 +119,13 @@ namespace Nytherion.UI.Controllers
             if (!inventoryPresenter.IsInitialized) return;
             isInitialized = true;
             if (dismantlePanel != null)
+            {
                 dismantlePanel.Initialize(GetInventoryDataManager(), container.Resolve<CurrencyDataManager>(),
                     equipmentPanel, statsPanel, audioManager);
+                dismantlePanel.OnDismantleStateChanged -= HandleDismantleStateChanged;
+                dismantlePanel.OnDismantleStateChanged += HandleDismantleStateChanged;
+            }
+            windowController?.SetDismantleVisualState(false);
             if (dismantleButton != null) dismantleButton.onClick.AddListener(ToggleDismantle);
             
             if (closeButton != null)
@@ -159,7 +166,8 @@ namespace Nytherion.UI.Controllers
         private void FindUIElements()
         {
             // UI 요소들을 동적으로 찾기
-            if (closeButton == null)
+            // GameScene 새 본 화면에서는 닫기 버튼을 비활성화한 채 참조를 유지하므로 자식 버튼을 대신 잡지 않는다.
+            if (closeButton == null && windowController == null)
                 closeButton = GetComponentInChildren<Button>();
             
             if (inventoryPresenter == null)
@@ -174,6 +182,11 @@ namespace Nytherion.UI.Controllers
         {
             if (GetInventoryDataManager()?.SortItems() == true && TooltipPanel.Instance != null)
                 TooltipPanel.Instance.HideTooltip();
+        }
+
+        private void HandleDismantleStateChanged(bool isOpen)
+        {
+            windowController?.SetDismantleVisualState(isOpen);
         }
 
         private void ToggleDismantle()
@@ -211,7 +224,11 @@ namespace Nytherion.UI.Controllers
 
         protected override void OnPanelStateChanged(bool isOpen)
         {
-            if (!isOpen) dismantlePanel?.Close();
+            if (!isOpen)
+            {
+                dismantlePanel?.Close();
+                windowController?.SetDismantleVisualState(false);
+            }
             OnInventoryToggled?.Invoke(isOpen);
 
             if (isOpen) RefreshUI();
@@ -225,6 +242,7 @@ namespace Nytherion.UI.Controllers
         public void OpenForShop()
         {
             dismantlePanel?.Close();
+            windowController?.SetDismantleVisualState(false);
             if (equipmentPanel != null) equipmentPanel.SetActive(false);
             if (statsPanel != null) statsPanel.SetActive(false);
             Open(false); // 다른 UI(상점)를 닫지 않고 열기
@@ -237,7 +255,11 @@ namespace Nytherion.UI.Controllers
 
         private void OnDestroy()
         {
-            dismantlePanel?.Close();
+            if (dismantlePanel != null)
+            {
+                dismantlePanel.OnDismantleStateChanged -= HandleDismantleStateChanged;
+                dismantlePanel.Close();
+            }
             if (dismantleButton != null) dismantleButton.onClick.RemoveListener(ToggleDismantle);
             if (sortButton != null) sortButton.onClick.RemoveListener(SortInventory);
             if (closeButton != null) closeButton.onClick.RemoveListener(Close);

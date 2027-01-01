@@ -50,7 +50,7 @@ TextureImporter:
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,14 +101,46 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 40
-        width: 96
-        height: 40
+        y: 0
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 6}
+        - {x: -44, y: 10}
+        - {x: -36, y: 12}
+        - {x: -28, y: 11}
+        - {x: -20, y: 15}
+        - {x: -12, y: 19}
+        - {x: -4, y: 22}
+        - {x: 4, y: 22}
+        - {x: 12, y: 21}
+        - {x: 20, y: 19}
+        - {x: 28, y: 20}
+        - {x: 36, y: 18}
+        - {x: 44, y: 22}
+        - {x: 52, y: 11}
+        - {x: 59, y: 2}
+        - {x: 59, y: -7}
+        - {x: 52, y: -15}
+        - {x: 44, y: -19}
+        - {x: 36, y: -19}
+        - {x: 28, y: -20}
+        - {x: 20, y: -22}
+        - {x: 12, y: -22}
+        - {x: 4, y: -20}
+        - {x: -4, y: -21}
+        - {x: -12, y: -20}
+        - {x: -20, y: -19}
+        - {x: -28, y: -17}
+        - {x: -36, y: -11}
+        - {x: -44, y: -10}
+        - {x: -52, y: -9}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: fe2d574c52d24fa44aefd151c06d8251
@@ -121,15 +153,47 @@ TextureImporter:
       name: FrostStream_01
       rect:
         serializedVersion: 2
-        x: 96
-        y: 40
-        width: 96
-        height: 40
+        x: 128
+        y: 0
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 8}
+        - {x: -44, y: 9}
+        - {x: -36, y: 12}
+        - {x: -28, y: 15}
+        - {x: -20, y: 17}
+        - {x: -12, y: 17}
+        - {x: -4, y: 20}
+        - {x: 4, y: 21}
+        - {x: 12, y: 22}
+        - {x: 20, y: 23}
+        - {x: 28, y: 21}
+        - {x: 36, y: 18}
+        - {x: 44, y: 19}
+        - {x: 52, y: 24}
+        - {x: 58, y: 3}
+        - {x: 58, y: -9}
+        - {x: 52, y: -16}
+        - {x: 44, y: -17}
+        - {x: 36, y: -21}
+        - {x: 28, y: -21}
+        - {x: 20, y: -19}
+        - {x: 12, y: -21}
+        - {x: 4, y: -22}
+        - {x: -4, y: -22}
+        - {x: -12, y: -21}
+        - {x: -20, y: -15}
+        - {x: -28, y: -14}
+        - {x: -36, y: -13}
+        - {x: -44, y: -8}
+        - {x: -52, y: -7}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: 8a163bc1e688cb148a707437bc0ed178
@@ -142,15 +206,47 @@ TextureImporter:
       name: FrostStream_02
       rect:
         serializedVersion: 2
-        x: 192
-        y: 40
-        width: 96
-        height: 40
+        x: 256
+        y: 0
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 6}
+        - {x: -44, y: 9}
+        - {x: -36, y: 14}
+        - {x: -28, y: 15}
+        - {x: -20, y: 16}
+        - {x: -12, y: 19}
+        - {x: -4, y: 21}
+        - {x: 4, y: 21}
+        - {x: 12, y: 20}
+        - {x: 20, y: 22}
+        - {x: 28, y: 22}
+        - {x: 36, y: 22}
+        - {x: 44, y: 18}
+        - {x: 52, y: 14}
+        - {x: 61, y: 21}
+        - {x: 61, y: -8}
+        - {x: 52, y: -17}
+        - {x: 44, y: -17}
+        - {x: 36, y: -16}
+        - {x: 28, y: -21}
+        - {x: 20, y: -22}
+        - {x: 12, y: -23}
+        - {x: 4, y: -23}
+        - {x: -4, y: -20}
+        - {x: -12, y: -19}
+        - {x: -20, y: -19}
+        - {x: -28, y: -13}
+        - {x: -36, y: -11}
+        - {x: -44, y: -11}
+        - {x: -52, y: -8}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: 2222b22cbb4a58c4b8ca483da3e47030
@@ -163,15 +259,47 @@ TextureImporter:
       name: FrostStream_03
       rect:
         serializedVersion: 2
-        x: 288
-        y: 40
-        width: 96
-        height: 40
+        x: 384
+        y: 0
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 8}
+        - {x: -44, y: 9}
+        - {x: -36, y: 10}
+        - {x: -28, y: 14}
+        - {x: -20, y: 19}
+        - {x: -12, y: 20}
+        - {x: -4, y: 19}
+        - {x: 4, y: 20}
+        - {x: 12, y: 22}
+        - {x: 20, y: 20}
+        - {x: 28, y: 20}
+        - {x: 36, y: 20}
+        - {x: 44, y: 18}
+        - {x: 52, y: 15}
+        - {x: 58, y: -6}
+        - {x: 58, y: -11}
+        - {x: 52, y: -17}
+        - {x: 44, y: -18}
+        - {x: 36, y: -19}
+        - {x: 28, y: -22}
+        - {x: 20, y: -22}
+        - {x: 12, y: -20}
+        - {x: 4, y: -21}
+        - {x: -4, y: -22}
+        - {x: -12, y: -16}
+        - {x: -20, y: -17}
+        - {x: -28, y: -15}
+        - {x: -36, y: -14}
+        - {x: -44, y: -10}
+        - {x: -52, y: -7}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: 2605fdaf5a72a7f4fac1077cc1452712
@@ -184,15 +312,47 @@ TextureImporter:
       name: FrostStream_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 512
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 7}
+        - {x: -44, y: 8}
+        - {x: -36, y: 13}
+        - {x: -28, y: 14}
+        - {x: -20, y: 14}
+        - {x: -12, y: 18}
+        - {x: -4, y: 23}
+        - {x: 4, y: 23}
+        - {x: 12, y: 19}
+        - {x: 20, y: 21}
+        - {x: 28, y: 21}
+        - {x: 36, y: 18}
+        - {x: 44, y: 17}
+        - {x: 52, y: 16}
+        - {x: 57, y: 11}
+        - {x: 57, y: -2}
+        - {x: 52, y: -14}
+        - {x: 44, y: -19}
+        - {x: 36, y: -20}
+        - {x: 28, y: -19}
+        - {x: 20, y: -21}
+        - {x: 12, y: -21}
+        - {x: 4, y: -19}
+        - {x: -4, y: -21}
+        - {x: -12, y: -20}
+        - {x: -20, y: -19}
+        - {x: -28, y: -14}
+        - {x: -36, y: -12}
+        - {x: -44, y: -12}
+        - {x: -52, y: -8}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: ea017e6e78b750748af3e431ef9d6a96
@@ -205,15 +365,47 @@ TextureImporter:
       name: FrostStream_05
       rect:
         serializedVersion: 2
-        x: 96
+        x: 640
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 6}
+        - {x: -44, y: 11}
+        - {x: -36, y: 13}
+        - {x: -28, y: 14}
+        - {x: -20, y: 18}
+        - {x: -12, y: 18}
+        - {x: -4, y: 17}
+        - {x: 4, y: 20}
+        - {x: 12, y: 23}
+        - {x: 20, y: 22}
+        - {x: 28, y: 19}
+        - {x: 36, y: 19}
+        - {x: 44, y: 18}
+        - {x: 52, y: 13}
+        - {x: 59, y: 9}
+        - {x: 59, y: -7}
+        - {x: 52, y: -15}
+        - {x: 44, y: -17}
+        - {x: 36, y: -20}
+        - {x: 28, y: -20}
+        - {x: 20, y: -19}
+        - {x: 12, y: -22}
+        - {x: 4, y: -23}
+        - {x: -4, y: -23}
+        - {x: -12, y: -19}
+        - {x: -20, y: -17}
+        - {x: -28, y: -16}
+        - {x: -36, y: -11}
+        - {x: -44, y: -9}
+        - {x: -52, y: -7}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: d7e083d9392f0ac4c83e211c80f24a32
@@ -226,15 +418,47 @@ TextureImporter:
       name: FrostStream_06
       rect:
         serializedVersion: 2
-        x: 192
+        x: 768
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 6}
+        - {x: -44, y: 11}
+        - {x: -36, y: 11}
+        - {x: -28, y: 17}
+        - {x: -20, y: 17}
+        - {x: -12, y: 19}
+        - {x: -4, y: 22}
+        - {x: 4, y: 22}
+        - {x: 12, y: 17}
+        - {x: 20, y: 21}
+        - {x: 28, y: 22}
+        - {x: 36, y: 21}
+        - {x: 44, y: 17}
+        - {x: 52, y: 11}
+        - {x: 60, y: 6}
+        - {x: 60, y: -3}
+        - {x: 52, y: -14}
+        - {x: 44, y: -18}
+        - {x: 36, y: -17}
+        - {x: 28, y: -21}
+        - {x: 20, y: -24}
+        - {x: 12, y: -23}
+        - {x: 4, y: -20}
+        - {x: -4, y: -20}
+        - {x: -12, y: -20}
+        - {x: -20, y: -18}
+        - {x: -28, y: -13}
+        - {x: -36, y: -13}
+        - {x: -44, y: -9}
+        - {x: -52, y: -9}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: 3a7e6326623166548bbbca923e50ad99
@@ -247,15 +471,47 @@ TextureImporter:
       name: FrostStream_07
       rect:
         serializedVersion: 2
-        x: 288
+        x: 896
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 56
       alignment: 9
       pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -64, y: 4}
+        - {x: -52, y: 7}
+        - {x: -44, y: 9}
+        - {x: -36, y: 9}
+        - {x: -28, y: 14}
+        - {x: -20, y: 18}
+        - {x: -12, y: 21}
+        - {x: -4, y: 20}
+        - {x: 4, y: 20}
+        - {x: 12, y: 22}
+        - {x: 20, y: 21}
+        - {x: 28, y: 19}
+        - {x: 36, y: 18}
+        - {x: 44, y: 18}
+        - {x: 52, y: 13}
+        - {x: 61, y: 15}
+        - {x: 61, y: -8}
+        - {x: 52, y: -13}
+        - {x: 44, y: -18}
+        - {x: 36, y: -22}
+        - {x: 28, y: -23}
+        - {x: 20, y: -20}
+        - {x: 12, y: -21}
+        - {x: 4, y: -22}
+        - {x: -4, y: -21}
+        - {x: -12, y: -17}
+        - {x: -20, y: -17}
+        - {x: -28, y: -16}
+        - {x: -36, y: -13}
+        - {x: -44, y: -10}
+        - {x: -52, y: -8}
+        - {x: -64, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: cf3ffb2827cfdfe418c26d1c162c5ede

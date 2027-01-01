@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nytherion.Core.Enums;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Utils;
 using Nytherion.Data.ScriptableObjects.Relics;
@@ -11,6 +12,12 @@ using UnityEngine.UI;
 
 namespace Nytherion.UI.RelicBoard
 {
+    public enum RelicFilterTab
+    {
+        Set = 0,
+        Effect = 1,
+    }
+
     [Serializable]
     internal sealed class RelicStorageFilterArt
     {
@@ -26,9 +33,12 @@ namespace Nytherion.UI.RelicBoard
     internal sealed class RelicWindowFilterArt
     {
         public Sprite filterBaseAll;
-        public Sprite filterBaseEdge;
         public Sprite filterRowOn;
         public Sprite filterRowHover;
+        public Sprite filterTabOn;
+        public Sprite filterTabOff;
+        public Sprite filterTabHover;
+        public Sprite[] keywordIcons;
     }
 
     internal sealed class RelicStorageFilter
@@ -52,23 +62,29 @@ namespace Nytherion.UI.RelicBoard
         private readonly RectTransform windowBackdrop;
         private readonly RectTransform windowPanel;
         private readonly RelicWindowFilterArt windowArt;
-        private readonly TextMeshProUGUI windowTitleLabel;
         private readonly RectTransform windowViewport;
         private readonly RectTransform windowContent;
+        private readonly GameObject windowScrollHint;
+        private readonly WindowFilterTab setTab;
+        private readonly WindowFilterTab effectTab;
         private readonly List<WindowOptionRow> windowRows = new List<WindowOptionRow>();
         private int windowScrollRow;
         private int windowTotalRows;
 
         private RelicSetBonusData selectedSet;
+        private RelicKeyword selectedKeyword = RelicKeyword.None;
         private RelicTranscendenceData selectedEffect;
+        private RelicFilterTab activeTab = RelicFilterTab.Set;
+        private RelicFilterTab lastTab = RelicFilterTab.Set;
 
         private static readonly Color Gold = new Color32(255, 220, 148, 255);
-        private static readonly Color32 WindowNormalTextColor = new Color32(0xF0, 0xE4, 0xD0, 0xFF);   // #F0E4D0
-        private static readonly Color32 WindowSelectedTextColor = new Color32(0xFF, 0xE2, 0xA0, 0xFF); // #FFE2A0
+        private static readonly Color32 WindowNormalTextColor = new Color32(0xCF, 0xDB, 0xE2, 0xFF);   // #CFDBE2
+        private static readonly Color32 WindowCaptionTextColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);  // #E6F4F8
+        private static readonly Color32 WindowSelectedTextColor = new Color32(0xB6, 0xFB, 0xFF, 0xFF); // #B6FBFF
         private static readonly Color32 WindowHoverTextColor = new Color32(0xFF, 0xFF, 0xFF, 0xFF);    // #FFFFFF
 
-        private const int WindowColumns = 4;
-        private const int WindowVisibleRows = 4;
+        private const int WindowColumns = RelicWindowLayout.FilterColumns;
+        private const int WindowVisibleRows = RelicWindowLayout.FilterVisibleRows;
         private const float WindowCellWidthDots = RelicWindowLayout.FilterCellWidthDots;
         private const float WindowCellHeightDots = RelicWindowLayout.FilterCellHeightDots;
         private const float WindowColStepDots = RelicWindowLayout.FilterColStepDots;
@@ -77,14 +93,16 @@ namespace Nytherion.UI.RelicBoard
         private const float WindowOptionLabelMaxWidth = RelicWindowLayout.FilterOptionLabelMaxWidthPx;
 
         private static string All => LocalizationText.IsEnglishSelected ? "All" : "전체";
-        private static string WindowTitle => LocalizationText.Get(
-            LocalizationTables.UI, "ui.relic.filter_title", "세트별로 보기", "View by Set");
 
         public bool IsOpen => windowMode
             ? (windowPanel != null && windowPanel.gameObject.activeSelf)
             : (overlay != null && overlay.gameObject.activeSelf);
 
         public RelicSetBonusData SelectedSet => selectedSet;
+        public RelicKeyword SelectedKeyword => selectedKeyword;
+        public RelicFilterTab ActiveTab => activeTab;
+        public int ScrollRow => windowScrollRow;
+        public int MaxScrollRow => Mathf.Max(0, windowTotalRows - WindowVisibleRows);
 
         /// <summary>레거시 씬(test2) 호환 생성자.</summary>
         public RelicStorageFilter(RectTransform pages, TMP_FontAsset font, RelicStorageFilterArt art,
@@ -152,9 +170,11 @@ namespace Nytherion.UI.RelicBoard
                 dismissButton.onClick.AddListener(Close);
             }
 
-            windowTitleLabel = windowPanel.Find("Title")?.GetComponent<TextMeshProUGUI>();
             windowViewport = windowPanel.Find("Viewport") as RectTransform;
             windowContent = windowViewport != null ? windowViewport.Find("Content") as RectTransform : null;
+            windowScrollHint = windowPanel.Find("ScrollHint")?.gameObject;
+            setTab = BindWindowTab(windowPanel.Find("SetTab"), () => SwitchTab(RelicFilterTab.Set));
+            effectTab = BindWindowTab(windowPanel.Find("EffectTab"), () => SwitchTab(RelicFilterTab.Effect));
 
             RelicWindowScrollRelay scrollRelay = windowPanel.GetComponent<RelicWindowScrollRelay>();
             if (scrollRelay == null) scrollRelay = windowPanel.gameObject.AddComponent<RelicWindowScrollRelay>();
@@ -163,19 +183,65 @@ namespace Nytherion.UI.RelicBoard
             Close();
         }
 
-        public bool Matches(RelicSetBonusData set)
+        private static WindowFilterTab BindWindowTab(Transform tabTransform, Action onClick)
         {
-            if (selectedSet != null) return set == selectedSet;
+            if (tabTransform == null) return null;
+            WindowFilterTab tab = tabTransform.GetComponent<WindowFilterTab>();
+            if (tab == null) tab = tabTransform.gameObject.AddComponent<WindowFilterTab>();
+            Button btn = tabTransform.GetComponent<Button>();
+            Image bg = tabTransform.GetComponent<Image>();
+            TextMeshProUGUI label = tabTransform.Find("Label")?.GetComponent<TextMeshProUGUI>();
+            tab.Initialize(btn, bg, label, onClick);
+            return tab;
+        }
+
+        public bool Matches(RelicData relic)
+        {
+            if (relic == null) return false;
+            if (selectedKeyword != RelicKeyword.None) return (relic.keywords & selectedKeyword) != 0;
+            if (selectedSet != null) return relic.synergySetBonusData == selectedSet;
             if (selectedEffect == null) return true;
-            return Contributes(set, selectedEffect);
+            return Contributes(relic.synergySetBonusData, selectedEffect);
         }
 
         public void SelectSetForTest(RelicSetBonusData set)
         {
             selectedSet = set;
+            selectedKeyword = RelicKeyword.None;
             selectedEffect = null;
+            if (set != null)
+            {
+                activeTab = RelicFilterTab.Set;
+                lastTab = RelicFilterTab.Set;
+            }
             Close();
             changed?.Invoke();
+        }
+
+        public void SelectKeywordForTest(RelicKeyword keyword)
+        {
+            selectedKeyword = keyword;
+            selectedSet = null;
+            selectedEffect = null;
+            if (keyword != RelicKeyword.None)
+            {
+                activeTab = RelicFilterTab.Effect;
+                lastTab = RelicFilterTab.Effect;
+            }
+            Close();
+            changed?.Invoke();
+        }
+
+        public void SwitchTab(RelicFilterTab tab)
+        {
+            if (!windowMode) return;
+            activeTab = tab;
+            lastTab = tab;
+            windowScrollRow = 0;
+            if (IsOpen)
+            {
+                RefreshWindowTabContents(preserveScroll: false);
+            }
         }
 
         private static bool Contributes(RelicSetBonusData set, RelicTranscendenceData effect)
@@ -188,7 +254,10 @@ namespace Nytherion.UI.RelicBoard
         {
             if (windowMode)
             {
-                string name = selectedSet != null ? selectedSet.DisplayName : All;
+                string name = selectedKeyword != RelicKeyword.None
+                    ? RelicWindowTextUtility.GetKeywordButtonDisplayName(selectedKeyword)
+                    : (selectedSet != null ? selectedSet.DisplayName : All);
+                bool hasFilter = selectedSet != null || selectedKeyword != RelicKeyword.None;
                 if (windowCaption != null)
                 {
                     windowCaption.enableAutoSizing = false;
@@ -197,7 +266,7 @@ namespace Nytherion.UI.RelicBoard
                     windowCaption.fontSize = RelicWindowTextUtility.SmallFontSize;
                     windowCaption.fontStyle = FontStyles.Normal;
                     windowCaption.text = name;
-                    windowCaption.color = (selectedSet != null || IsOpen) ? WindowSelectedTextColor : WindowNormalTextColor;
+                    windowCaption.color = (hasFilter || IsOpen) ? WindowSelectedTextColor : WindowCaptionTextColor;
                 }
                 windowTriggerVisual?.SetOpen(IsOpen);
                 return;
@@ -215,7 +284,7 @@ namespace Nytherion.UI.RelicBoard
             UpdateCaption();
             if (windowMode && IsOpen)
             {
-                OpenWindowFilter();
+                RefreshWindowTabContents(preserveScroll: true);
             }
         }
 
@@ -288,57 +357,151 @@ namespace Nytherion.UI.RelicBoard
         {
             if (windowBackdrop != null) windowBackdrop.gameObject.SetActive(true);
             if (windowPanel != null) windowPanel.gameObject.SetActive(true);
-            if (windowTitleLabel != null) windowTitleLabel.text = WindowTitle;
 
-            List<RelicSetBonusData> sets = manager != null
-                ? manager.GetAvailableSetBonuses()
-                    .OrderBy(set => set.DisplayName, StringComparer.CurrentCultureIgnoreCase)
-                    .ToList()
-                : new List<RelicSetBonusData>();
-
-            int totalItems = 1 + sets.Count;
-            windowTotalRows = Mathf.CeilToInt(totalItems / (float)WindowColumns);
-            windowScrollRow = 0;
-
-            EnsureWindowRowCount(totalItems);
-            for (int i = 0; i < windowRows.Count; i++)
+            // 현재 선택이 속한 탭을 연다. 전체이면 마지막에 본 탭(초기값: 세트)을 연다.
+            if (selectedKeyword != RelicKeyword.None)
             {
-                bool active = i < totalItems;
-                windowRows[i].gameObject.SetActive(active);
-                if (!active) continue;
+                activeTab = RelicFilterTab.Effect;
+                lastTab = RelicFilterTab.Effect;
+            }
+            else if (selectedSet != null)
+            {
+                activeTab = RelicFilterTab.Set;
+                lastTab = RelicFilterTab.Set;
+            }
+            else
+            {
+                activeTab = lastTab;
+            }
 
-                RelicSetBonusData set = i == 0 ? null : sets[i - 1];
-                string title = set == null ? All : set.DisplayName;
-                Sprite baseSprite = set == null
-                    ? windowArt?.filterBaseAll
-                    : (set.filterBase != null ? set.filterBase : windowArt?.filterBaseAll);
-                Sprite emblem = set != null ? set.WindowEmblem : null;
-                int col = i % WindowColumns;
-                int row = i / WindowColumns;
+            RefreshWindowTabContents(preserveScroll: false);
+            UpdateCaption();
+        }
 
-                RectTransform rowRect = (RectTransform)windowRows[i].transform;
-                rowRect.anchoredPosition = new Vector2(
-                    RelicWindowLayout.Dots(col * WindowColStepDots),
-                    -RelicWindowLayout.Dots(row * WindowRowStepDots));
-                windowRows[i].Bind(
-                    title,
-                    baseSprite,
-                    emblem,
-                    windowArt?.filterRowOn,
-                    windowArt?.filterRowHover,
-                    windowArt?.filterBaseEdge,
-                    selectedSet == set,
-                    () =>
-                    {
-                        selectedSet = set;
-                        selectedEffect = null;
-                        Close();
-                        changed?.Invoke();
-                    });
+        private void RefreshWindowTabContents(bool preserveScroll)
+        {
+            setTab?.Bind(
+                RelicWindowTextUtility.GetFilterTabDisplayName(false),
+                windowArt?.filterTabOn,
+                windowArt?.filterTabOff,
+                windowArt?.filterTabHover,
+                activeTab == RelicFilterTab.Set);
+            effectTab?.Bind(
+                RelicWindowTextUtility.GetFilterTabDisplayName(true),
+                windowArt?.filterTabOn,
+                windowArt?.filterTabOff,
+                windowArt?.filterTabHover,
+                activeTab == RelicFilterTab.Effect);
+
+            bool isAllSelected = selectedSet == null && selectedKeyword == RelicKeyword.None;
+
+            if (activeTab == RelicFilterTab.Effect)
+            {
+                RelicKeyword[] keywords = RelicWindowTextUtility.OrderedFilterKeywords;
+                int totalItems = 1 + keywords.Length;
+                windowTotalRows = Mathf.CeilToInt(totalItems / (float)WindowColumns);
+                windowScrollRow = preserveScroll ? Mathf.Clamp(windowScrollRow, 0, MaxScrollRow) : 0;
+
+                EnsureWindowRowCount(totalItems);
+                for (int i = 0; i < windowRows.Count; i++)
+                {
+                    bool active = i < totalItems;
+                    windowRows[i].gameObject.SetActive(active);
+                    if (!active) continue;
+
+                    RelicKeyword keyword = i == 0 ? RelicKeyword.None : keywords[i - 1];
+                    string title = keyword == RelicKeyword.None
+                        ? All
+                        : RelicWindowTextUtility.GetKeywordDisplayName(keyword);
+                    Sprite baseSprite = keyword == RelicKeyword.None
+                        ? windowArt?.filterBaseAll
+                        : GetKeywordIconSprite(i - 1);
+                    bool selected = keyword == RelicKeyword.None ? isAllSelected : selectedKeyword == keyword;
+
+                    PositionWindowRow(i);
+                    windowRows[i].Bind(
+                        title,
+                        baseSprite,
+                        null,
+                        windowArt?.filterRowOn,
+                        windowArt?.filterRowHover,
+                        selected,
+                        () =>
+                        {
+                            selectedKeyword = keyword;
+                            selectedSet = null;
+                            selectedEffect = null;
+                            Close();
+                            changed?.Invoke();
+                        });
+                }
+            }
+            else
+            {
+                List<RelicSetBonusData> sets = manager != null
+                    ? manager.GetAvailableSetBonuses()
+                        .OrderBy(set => set.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+                        .ToList()
+                    : new List<RelicSetBonusData>();
+
+                int totalItems = 1 + sets.Count;
+                windowTotalRows = Mathf.CeilToInt(totalItems / (float)WindowColumns);
+                windowScrollRow = preserveScroll ? Mathf.Clamp(windowScrollRow, 0, MaxScrollRow) : 0;
+
+                EnsureWindowRowCount(totalItems);
+                for (int i = 0; i < windowRows.Count; i++)
+                {
+                    bool active = i < totalItems;
+                    windowRows[i].gameObject.SetActive(active);
+                    if (!active) continue;
+
+                    RelicSetBonusData set = i == 0 ? null : sets[i - 1];
+                    string title = set == null ? All : set.DisplayName;
+                    Sprite baseSprite = set == null
+                        ? windowArt?.filterBaseAll
+                        : (set.filterBase != null ? set.filterBase : windowArt?.filterBaseAll);
+                    Sprite emblem = set != null ? set.WindowEmblem : null;
+                    bool selected = set == null ? isAllSelected : (selectedSet == set && selectedKeyword == RelicKeyword.None);
+
+                    PositionWindowRow(i);
+                    windowRows[i].Bind(
+                        title,
+                        baseSprite,
+                        emblem,
+                        windowArt?.filterRowOn,
+                        windowArt?.filterRowHover,
+                        selected,
+                        () =>
+                        {
+                            selectedSet = set;
+                            selectedKeyword = RelicKeyword.None;
+                            selectedEffect = null;
+                            Close();
+                            changed?.Invoke();
+                        });
+                }
             }
 
             ApplyWindowScrollPosition();
-            UpdateCaption();
+        }
+
+        private Sprite GetKeywordIconSprite(int index)
+        {
+            if (windowArt?.keywordIcons != null && index >= 0 && index < windowArt.keywordIcons.Length && windowArt.keywordIcons[index] != null)
+            {
+                return windowArt.keywordIcons[index];
+            }
+            return windowArt?.filterBaseAll;
+        }
+
+        private void PositionWindowRow(int index)
+        {
+            int col = index % WindowColumns;
+            int row = index / WindowColumns;
+            RectTransform rowRect = (RectTransform)windowRows[index].transform;
+            rowRect.anchoredPosition = new Vector2(
+                RelicWindowLayout.Dots(col * WindowColStepDots),
+                -RelicWindowLayout.Dots(row * WindowRowStepDots));
         }
 
         private void EnsureWindowRowCount(int required)
@@ -370,22 +533,15 @@ namespace Nytherion.UI.RelicBoard
             btn.transition = Selectable.Transition.None;
             btn.navigation = new Navigation { mode = Navigation.Mode.None };
 
-            // Row highlight behind base: 60x15 at +(11, 3)
-            Image rowBg = CreateWindowChildImage(rt, "RowBg",
-                RelicWindowLayout.FilterRowBgXDots, RelicWindowLayout.FilterRowBgYDots,
-                RelicWindowLayout.FilterRowBgWidthDots, RelicWindowLayout.FilterRowBgHeightDots);
-            // Base: 21x21 at (0, 0)
-            Image baseImg = CreateWindowChildImage(rt, "Base", 0f, 0f,
+            // 줄 강조(53x16) -> 받침(14x14) -> 문양(50px) 순서로 겹친다.
+            Image rowBg = CreateWindowChildImage(rt, "RowBg", 0f, 0f, WindowCellWidthDots, WindowCellHeightDots);
+            Image baseImg = CreateWindowChildImage(rt, "Base",
+                RelicWindowLayout.FilterBaseOffsetDots, RelicWindowLayout.FilterBaseOffsetDots,
                 RelicWindowLayout.FilterBaseDots, RelicWindowLayout.FilterBaseDots);
-            // Emblem: 96x96 px at (+4px, +4px)
-            Image emblemImg = CreateWindowChildImagePx(rt, "Emblem",
-                RelicWindowLayout.FilterEmblemOffsetPx, RelicWindowLayout.FilterEmblemOffsetPx,
-                RelicWindowLayout.FilterEmblemSizePx, RelicWindowLayout.FilterEmblemSizePx);
-            // Edge overlay above base+emblem: 21x21 at (0, 0)
-            Image edgeImg = CreateWindowChildImage(rt, "Edge", 0f, 0f,
-                RelicWindowLayout.FilterBaseDots, RelicWindowLayout.FilterBaseDots);
+            float emblemOffset = RelicWindowLayout.Dots(RelicWindowLayout.FilterBaseOffsetDots) + RelicWindowLayout.EmblemOffsetPx;
+            Image emblemImg = CreateWindowChildImagePx(rt, "Emblem", emblemOffset, emblemOffset,
+                RelicWindowLayout.EmblemSizePx, RelicWindowLayout.EmblemSizePx);
 
-            // Name: left +24, center y +10.5, max width 47 dots
             GameObject textGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             textGo.layer = go.layer;
             RectTransform textRt = textGo.GetComponent<RectTransform>();
@@ -399,7 +555,7 @@ namespace Nytherion.UI.RelicBoard
 
             TextMeshProUGUI label = textGo.GetComponent<TextMeshProUGUI>();
             label.font = font;
-            label.fontSize = RelicWindowTextUtility.LargeFontSize;
+            label.fontSize = RelicWindowTextUtility.SmallFontSize;
             label.fontStyle = FontStyles.Normal;
             label.alignment = TextAlignmentOptions.MidlineLeft;
             label.enableWordWrapping = false;
@@ -407,7 +563,7 @@ namespace Nytherion.UI.RelicBoard
             label.raycastTarget = false;
 
             WindowOptionRow row = go.GetComponent<WindowOptionRow>();
-            row.Initialize(btn, rowBg, baseImg, emblemImg, edgeImg, label);
+            row.Initialize(btn, rowBg, baseImg, emblemImg, label);
             return row;
         }
 
@@ -435,9 +591,9 @@ namespace Nytherion.UI.RelicBoard
             return img;
         }
 
-        private void ScrollWindowRows(int delta)
+        public void ScrollWindowRows(int delta)
         {
-            int maxScroll = Mathf.Max(0, windowTotalRows - WindowVisibleRows);
+            int maxScroll = MaxScrollRow;
             if (maxScroll == 0) return;
             int next = Mathf.Clamp(windowScrollRow + delta, 0, maxScroll);
             if (next == windowScrollRow) return;
@@ -447,8 +603,93 @@ namespace Nytherion.UI.RelicBoard
 
         private void ApplyWindowScrollPosition()
         {
-            if (windowContent == null) return;
-            windowContent.anchoredPosition = new Vector2(0f, RelicWindowLayout.Dots(windowScrollRow * WindowRowStepDots));
+            if (windowContent != null)
+            {
+                windowContent.anchoredPosition = new Vector2(0f, RelicWindowLayout.Dots(windowScrollRow * WindowRowStepDots));
+            }
+            if (windowScrollHint != null)
+            {
+                windowScrollHint.SetActive(windowScrollRow < MaxScrollRow);
+            }
+        }
+
+        private sealed class WindowFilterTab : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+        {
+            private Button button;
+            private Image background;
+            private TextMeshProUGUI label;
+            private Sprite onSprite;
+            private Sprite offSprite;
+            private Sprite hoverSprite;
+            private bool isSelected;
+            private bool isHovered;
+            private Action onClick;
+
+            public void Initialize(Button btn, Image bg, TextMeshProUGUI lbl, Action click)
+            {
+                button = btn;
+                background = bg;
+                label = lbl;
+                onClick = click;
+                if (button != null)
+                {
+                    button.onClick.RemoveListener(HandleClick);
+                    button.onClick.AddListener(HandleClick);
+                }
+            }
+
+            private void OnDisable()
+            {
+                isHovered = false;
+            }
+
+            public void Bind(string title, Sprite on, Sprite off, Sprite hover, bool selected)
+            {
+                onSprite = on;
+                offSprite = off;
+                hoverSprite = hover;
+                isSelected = selected;
+                if (label != null)
+                {
+                    label.text = title;
+                }
+                ApplyState();
+            }
+
+            private void HandleClick() => onClick?.Invoke();
+
+            public void OnPointerEnter(PointerEventData eventData)
+            {
+                isHovered = true;
+                ApplyState();
+            }
+
+            public void OnPointerExit(PointerEventData eventData)
+            {
+                isHovered = false;
+                ApplyState();
+            }
+
+            private void ApplyState()
+            {
+                if (background != null)
+                {
+                    Sprite sprite = isSelected
+                        ? onSprite
+                        : (isHovered && hoverSprite != null ? hoverSprite : offSprite);
+                    if (sprite != null)
+                    {
+                        background.sprite = sprite;
+                        background.type = Image.Type.Simple;
+                        background.preserveAspect = true;
+                        background.color = Color.white;
+                    }
+                }
+                if (label != null)
+                {
+                    label.color = isSelected ? WindowSelectedTextColor : WindowCaptionTextColor;
+                }
+            }
         }
 
         private sealed class WindowOptionRow : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -457,32 +698,28 @@ namespace Nytherion.UI.RelicBoard
             private Image rowBg;
             private Image baseImg;
             private Image emblemImg;
-            private Image edgeImg;
             private TextMeshProUGUI label;
             private Sprite rowOnSprite;
             private Sprite rowHoverSprite;
-            private Sprite edgeSprite;
             private bool isSelected;
             private bool isHovered;
             private Action onClick;
 
-            public void Initialize(Button btn, Image rowBg, Image baseImg, Image emblemImg, Image edgeImg, TextMeshProUGUI label)
+            public void Initialize(Button btn, Image rowBg, Image baseImg, Image emblemImg, TextMeshProUGUI label)
             {
                 button = btn;
                 this.rowBg = rowBg;
                 this.baseImg = baseImg;
                 this.emblemImg = emblemImg;
-                this.edgeImg = edgeImg;
                 this.label = label;
                 button.onClick.RemoveListener(HandleClick);
                 button.onClick.AddListener(HandleClick);
             }
 
-            public void Bind(string title, Sprite baseSprite, Sprite emblem, Sprite rowOn, Sprite rowHover, Sprite edge, bool selected, Action click)
+            public void Bind(string title, Sprite baseSprite, Sprite emblem, Sprite rowOn, Sprite rowHover, bool selected, Action click)
             {
                 rowOnSprite = rowOn;
                 rowHoverSprite = rowHover;
-                edgeSprite = edge;
                 isSelected = selected;
                 isHovered = false;
                 onClick = click;
@@ -495,7 +732,7 @@ namespace Nytherion.UI.RelicBoard
                 emblemImg.color = Color.white;
                 emblemImg.enabled = emblem != null;
 
-                RelicWindowTextUtility.FitStepText(label, title, WindowOptionLabelMaxWidth, true);
+                RelicWindowTextUtility.FitStepText(label, title, WindowOptionLabelMaxWidth, false);
                 ApplyState();
             }
 
@@ -519,22 +756,17 @@ namespace Nytherion.UI.RelicBoard
                 {
                     rowBg.sprite = rowOnSprite;
                     rowBg.enabled = rowOnSprite != null;
-                    edgeImg.sprite = edgeSprite;
-                    edgeImg.enabled = edgeSprite != null;
                     label.color = WindowSelectedTextColor;
                 }
                 else if (isHovered)
                 {
                     rowBg.sprite = rowHoverSprite;
                     rowBg.enabled = rowHoverSprite != null;
-                    edgeImg.sprite = edgeSprite;
-                    edgeImg.enabled = edgeSprite != null;
                     label.color = WindowHoverTextColor;
                 }
                 else
                 {
                     rowBg.enabled = false;
-                    edgeImg.enabled = false;
                     label.color = WindowNormalTextColor;
                 }
             }

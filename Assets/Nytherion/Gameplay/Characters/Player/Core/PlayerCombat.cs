@@ -205,6 +205,10 @@ namespace Nytherion.GamePlay.Characters.Player
             if (currentWeapon != null) currentWeapon.RestoreStaffMotionPose();
             isAttackHeld = true;
             if (currentWeapon != null) currentWeapon.SetAttackHeld(true);
+            if (playerController != null && playerController.IsExternalControlLocked)
+            {
+                return;
+            }
             if (currentWeapon != null) playerController?.NotifyCombatActivity();
             if (ShouldUseGenericCharging())
             {
@@ -240,7 +244,8 @@ namespace Nytherion.GamePlay.Characters.Player
             CancelGenericCharge();
             if (currentWeapon != null)
             {
-                Destroy(currentWeapon.gameObject);
+                if (Application.isPlaying) Destroy(currentWeapon.gameObject);
+                else DestroyImmediate(currentWeapon.gameObject);
                 currentWeapon = null;
             }
 
@@ -362,6 +367,16 @@ namespace Nytherion.GamePlay.Characters.Player
                 {
                     currentWeapon.transform.localRotation = Quaternion.identity;
                 }
+
+                // 새 무기 장착 직후 이전 무기의 weaponPoint 위치·회전·스케일이 한 프레임 남지 않도록 즉시 맞춥니다.
+                if (currentWeapon.OverrideRotation)
+                {
+                    ResetWeaponPointsForOverrideRotation();
+                }
+                else
+                {
+                    RotateWeaponToMouse(immediate: true);
+                }
             }
             
             OnWeaponEquipped?.Invoke(currentWeapon);
@@ -390,6 +405,11 @@ namespace Nytherion.GamePlay.Characters.Player
                 {
                     UpdateGenericChargeProgress(Time.time - genericChargePressStartedAt);
                 }
+                return;
+            }
+
+            if (playerController != null && playerController.IsExternalControlLocked)
+            {
                 return;
             }
 
@@ -509,7 +529,24 @@ namespace Nytherion.GamePlay.Characters.Player
             }
         }
 
-        private void RotateWeaponToMouse()
+        private void ResetWeaponPointsForOverrideRotation()
+        {
+            if (weaponPoint != null)
+            {
+                weaponPoint.localPosition = Vector3.zero;
+                weaponPoint.localRotation = Quaternion.identity;
+                weaponPoint.localScale = Vector3.one;
+            }
+
+            if (meleeWeaponPoint != null)
+            {
+                meleeWeaponPoint.localPosition = Vector3.zero;
+                meleeWeaponPoint.localRotation = Quaternion.identity;
+                meleeWeaponPoint.localScale = Vector3.one;
+            }
+        }
+
+        private void RotateWeaponToMouse(bool immediate = false)
         {
             if (inputManager == null || weaponPoint == null) return;
 
@@ -519,69 +556,70 @@ namespace Nytherion.GamePlay.Characters.Player
             {
                 Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 0f));
                 mouseWorldPos.z = 0f;
-
-                Vector3 playerCenter = transform.position + centerOffset;
-
-                if (currentWeapon != null && currentWeapon.OverrideRotation)
-                {
-                    weaponPoint.localPosition = Vector3.zero;
-                    weaponPoint.localRotation = Quaternion.identity;
-                    weaponPoint.localScale = Vector3.one;
-
-                    if (meleeWeaponPoint != null)
-                    {
-                        meleeWeaponPoint.localPosition = Vector3.zero;
-                        meleeWeaponPoint.localRotation = Quaternion.identity;
-                        meleeWeaponPoint.localScale = Vector3.one;
-                    }
-                    return;
-                }
-
-                if (currentWeapon != null && currentWeapon.UseHandPivotAim)
-                {
-                    UpdateHandPivotAim(mouseWorldPos);
-                    return;
-                }
-
-                Vector2 mouseVector = mouseWorldPos - playerCenter;
-                float targetAngle = currentAngle;
-                if (mouseVector.magnitude >= deadZoneRadius)
-                {
-                    targetAngle = Mathf.Atan2(mouseVector.y, mouseVector.x) * Mathf.Rad2Deg;
-                }
-
-                if (useAngleLimit && playerController != null)
-                {
-                    float centerAngle = playerController.IsFacingRight ? 0f : 180f;
-                    float angleDiff = Mathf.DeltaAngle(centerAngle, targetAngle);
-                    angleDiff = Mathf.Clamp(angleDiff, -aimAngleLimit, aimAngleLimit);
-                    targetAngle = centerAngle + angleDiff;
-                }
-
-                currentAngle = Mathf.LerpAngle(currentAngle, targetAngle, Time.deltaTime * orbitSpeed);
-
-                Vector2 currentDirection = new Vector2(Mathf.Cos(currentAngle * Mathf.Deg2Rad), Mathf.Sin(currentAngle * Mathf.Deg2Rad));
-
-                // 레이저도 장착 오프셋을 유지합니다. 총구를 중심 조준선으로 옮기면 Y 오프셋이 상쇄됩니다.
-                weaponPoint.position = playerCenter + (Vector3)(currentDirection * orbitRadius);
-                weaponPoint.rotation = Quaternion.Euler(0, 0, currentAngle);
-
-                float normalizedAngle = Mathf.DeltaAngle(0, currentAngle);
-                if (Mathf.Abs(normalizedAngle) > 90f)
-                {
-                    weaponPoint.localScale = new Vector3(1f, -1f, 1f);
-                }
-                else
-                {
-                    weaponPoint.localScale = new Vector3(1f, 1f, 1f);
-                }
-
-                if (currentWeapon is CrimsonLotusWeapon laserWeapon)
-                    laserWeapon.UpdateAimAndPose(mouseWorldPos);
+                UpdateAimForWorldPosition(mouseWorldPos, immediate);
             }
         }
 
-        private void UpdateHandPivotAim(Vector3 mouseWorldPos)
+        /// <summary>지정된 월드 조준 좌표 기준으로 weaponPoint의 위치·회전·스케일을 갱신합니다.</summary>
+        public void UpdateAimForWorldPosition(Vector3 mouseWorldPos, bool immediate = false)
+        {
+            if (weaponPoint == null) return;
+            mouseWorldPos.z = 0f;
+
+            Vector3 playerCenter = transform.position + centerOffset;
+
+            if (currentWeapon != null && currentWeapon.OverrideRotation)
+            {
+                ResetWeaponPointsForOverrideRotation();
+                return;
+            }
+
+            if (currentWeapon != null && currentWeapon.UseHandPivotAim)
+            {
+                UpdateHandPivotAim(mouseWorldPos, immediate);
+                return;
+            }
+
+            Vector2 mouseVector = mouseWorldPos - playerCenter;
+            float targetAngle = currentAngle;
+            if (mouseVector.magnitude >= deadZoneRadius)
+            {
+                targetAngle = Mathf.Atan2(mouseVector.y, mouseVector.x) * Mathf.Rad2Deg;
+            }
+
+            if (useAngleLimit && playerController != null)
+            {
+                float centerAngle = playerController.IsFacingRight ? 0f : 180f;
+                float angleDiff = Mathf.DeltaAngle(centerAngle, targetAngle);
+                angleDiff = Mathf.Clamp(angleDiff, -aimAngleLimit, aimAngleLimit);
+                targetAngle = centerAngle + angleDiff;
+            }
+
+            currentAngle = immediate
+                ? targetAngle
+                : Mathf.LerpAngle(currentAngle, targetAngle, Time.deltaTime * orbitSpeed);
+
+            Vector2 currentDirection = new Vector2(Mathf.Cos(currentAngle * Mathf.Deg2Rad), Mathf.Sin(currentAngle * Mathf.Deg2Rad));
+
+            // 레이저도 장착 오프셋을 유지합니다. 총구를 중심 조준선으로 옮기면 Y 오프셋이 상쇄됩니다.
+            weaponPoint.position = playerCenter + (Vector3)(currentDirection * orbitRadius);
+            weaponPoint.rotation = Quaternion.Euler(0, 0, currentAngle);
+
+            float normalizedAngle = Mathf.DeltaAngle(0, currentAngle);
+            if (Mathf.Abs(normalizedAngle) > 90f)
+            {
+                weaponPoint.localScale = new Vector3(1f, -1f, 1f);
+            }
+            else
+            {
+                weaponPoint.localScale = new Vector3(1f, 1f, 1f);
+            }
+
+            if (currentWeapon is CrimsonLotusWeapon laserWeapon)
+                laserWeapon.UpdateAimAndPose(mouseWorldPos);
+        }
+
+        private void UpdateHandPivotAim(Vector3 mouseWorldPos, bool immediate = false)
         {
             float dx = mouseWorldPos.x - transform.position.x;
             float hysteresis = Mathf.Max(0f, currentWeapon.HandPivotFacingHysteresis);
@@ -615,7 +653,9 @@ namespace Nytherion.GamePlay.Characters.Player
                 targetAngle = 180f - currentAngle;
             }
 
-            currentAngle = Mathf.LerpAngle(currentAngle, targetAngle, Time.deltaTime * orbitSpeed);
+            currentAngle = immediate
+                ? targetAngle
+                : Mathf.LerpAngle(currentAngle, targetAngle, Time.deltaTime * orbitSpeed);
             weaponPoint.position = handPosition;
             weaponPoint.rotation = Quaternion.Euler(0f, 0f, currentAngle);
             weaponPoint.localScale = handPivotFacingRight

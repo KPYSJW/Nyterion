@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Enums;
@@ -52,6 +53,7 @@ namespace Nytherion.UI.Inventory
         private TMP_Text bulkStageButtonLabel;
         private TMP_Text emptyHintText;
         public bool IsOpen { get; private set; }
+        public event Action<bool> OnDismantleStateChanged;
 
         public void Initialize(InventoryDataManager inventory, CurrencyDataManager currency,
             GameObject equipmentPanel, GameObject statsPanel, AudioManager audioManager)
@@ -108,6 +110,7 @@ namespace Nytherion.UI.Inventory
             SyncTrackedItems();
             IsOpen = true;
             gameObject.SetActive(true);
+            OnDismantleStateChanged?.Invoke(true);
             Refresh();
             audioManager?.RequestUISound(UISoundType.Open);
             TooltipPanel.Instance?.HideTooltip();
@@ -123,6 +126,7 @@ namespace Nytherion.UI.Inventory
             gameObject.SetActive(false);
             if (equipmentPanel != null) equipmentPanel.SetActive(equipmentWasActive);
             if (statsPanel != null) statsPanel.SetActive(statsWasActive);
+            OnDismantleStateChanged?.Invoke(false);
             audioManager?.RequestUISound(UISoundType.Close);
             TooltipPanel.Instance?.HideTooltip();
         }

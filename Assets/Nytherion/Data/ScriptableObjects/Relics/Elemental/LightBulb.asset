@@ -11,12 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: LightBulb
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: LightBulb
-  koreanName: "\uc804\uad6c"
-  englishName: "Light Bulb"
-  description_KR: "[번개 장비 · 적중 5회마다 4초간]\n• 공격 속도 +25% (레벨당 +4%)\n• 치명타 확률 +10%"
-  description_EN: "[Lightning Gear · 4s Every 5 Hits]\n• Attack Speed +25% (+4% / Lv)\n• Crit Chance +10%"
+  koreanName: "\uC804\uAD6C"
+  englishName: Light Bulb
+  description_KR: "[\uBC88\uAC1C \uC7A5\uBE44 \xB7 \uC801\uC911 5\uD68C\uB9C8\uB2E4
+    4\uCD08\uAC04]\n\u2022 \uACF5\uACA9 \uC18D\uB3C4 +25% (\uB808\uBCA8\uB2F9 +4%)\n\u2022
+    \uCE58\uBA85\uD0C0 \uD655\uB960 +10%"
+  description_EN: "[Lightning Gear \xB7 4s Every 5 Hits]\n\u2022 Attack Speed +25%
+    (+4% / Lv)\n\u2022 Crit Chance +10%"
   Image: {fileID: 21300000, guid: e101a004b1c24d3e8f4a5b6c7d8e9f04, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +68,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: StormArcherSeries
   synergySetBonusData: {fileID: 11400000, guid: 2b58d07a0be049d0ae64c7aad4390f1a, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 6
   references:
     version: 2
     RefIds:

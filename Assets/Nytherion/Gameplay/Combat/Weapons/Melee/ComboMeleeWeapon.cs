@@ -29,6 +29,7 @@ namespace Nytherion.GamePlay.Combat
         private const float FlurryLingerTime = 0.05f;
         private const string SwordWaveRelicId = "AncientBlade";
         private const string ReplacementRelicId = "TatamiRoll";
+        private const string TipDamageRelicId = "IronWeight";
         private const float AfterimageDelay = 0.2f;
         private const float AfterimageFrameTicks = 2f;
         private static readonly Color32[] AfterimageTintPalette =
@@ -73,6 +74,10 @@ namespace Nytherion.GamePlay.Combat
             public Sprite[] frames;
             public Sprite[] epicFrames;
             public Sprite[] legendaryFrames;
+            [Tooltip("쇠추 유물을 장착했을 때 쓰는 일반, 고급, 희귀 등급의 프레임입니다. 비워 두면 기본 프레임을 씁니다.")]
+            public Sprite[] tipRelicFrames;
+            public Sprite[] tipRelicEpicFrames;
+            public Sprite[] tipRelicLegendaryFrames;
             [Tooltip("바닥 충격파입니다. 조준 방향으로 돌리지 않고 별도 렌더러에서 수평으로 그립니다.")]
             public bool ground;
             [Tooltip("그림 안 충격파 중심의 가로 위치(픽셀, 피벗 기준)입니다. 이 거리만큼 조준 방향으로 떨어진 곳에 중심을 둡니다.")]
@@ -94,8 +99,22 @@ namespace Nytherion.GamePlay.Combat
             [Tooltip("일반~전설 순서의 등급별 프레임입니다. 채우면 위의 세 묶음 대신 씁니다.")]
             public BodyFrameSet[] rarityFrames;
 
-            public Sprite[] GetFrames(Rarity rarity)
+            public Sprite[] GetTipRelicFrames(Rarity rarity)
             {
+                if (rarity >= Rarity.Legendary && tipRelicLegendaryFrames != null && tipRelicLegendaryFrames.Length > 0) return tipRelicLegendaryFrames;
+                if (rarity >= Rarity.Epic && tipRelicEpicFrames != null && tipRelicEpicFrames.Length > 0) return tipRelicEpicFrames;
+                return tipRelicFrames != null && tipRelicFrames.Length > 0 ? tipRelicFrames : null;
+            }
+
+            public Sprite[] GetFrames(Rarity rarity) => GetFrames(rarity, false);
+
+            public Sprite[] GetFrames(Rarity rarity, bool useTipRelicFrames)
+            {
+                if (useTipRelicFrames)
+                {
+                    Sprite[] tipFrames = GetTipRelicFrames(rarity);
+                    if (tipFrames != null) return tipFrames;
+                }
                 if (rarityFrames != null && rarityFrames.Length > 0)
                 {
                     int index = Mathf.Clamp((int)rarity, 0, rarityFrames.Length - 1);
@@ -140,6 +159,37 @@ namespace Nytherion.GamePlay.Combat
             public Sprite[] hitEffectFrames;
             [Tooltip("일반~전설 순서의 등급별 타격 이펙트 프레임입니다. 채우면 위의 기본 타격 프레임 대신 씁니다.")]
             public BodyFrameSet[] hitEffectRarityFrames;
+            [Tooltip("끝부분 판정에 쓰는 타원의 중심(픽셀, 손 기준 조준 방향이 +x)")]
+            public Vector2 tipCenter;
+            [Tooltip("끝부분 판정에 쓰는 타원의 가로·세로 반지름(픽셀)입니다. 0이면 끝부분 추가 피해가 없습니다.")]
+            public Vector2 tipRadii;
+            [Tooltip("타원의 중심을 0, 가장자리를 1로 볼 때 끝부분이 시작되는 위치입니다.")]
+            [Range(0f, 1f)] public float tipStart = 0.75f;
+            [Tooltip("끝부분에 맞은 적에게 더하는 피해 비율입니다. 0이면 끝부분 기본 추가 피해가 없습니다.")]
+            [Min(0f)] public float tipDamageBonus = 0f;
+            [Tooltip("끝부분에 맞았을 때 기본 타격 이펙트 대신 보여 줄 이펙트입니다.")]
+            public GameObject tipHitEffectPrefab;
+            [Tooltip("일반~전설 순서의 끝부분 타격 이펙트 프레임입니다.")]
+            public BodyFrameSet[] tipHitEffectRarityFrames;
+
+            /// <summary>손 기준 위치가 색이 바뀌는 끝부분 구간에 있는지 확인합니다.</summary>
+            public bool IsTip(Vector2 fromHand, float aimAngle, float mirror, float size)
+            {
+                if (tipRadii.x <= 0f || tipRadii.y <= 0f || size <= 0f) return false;
+                Vector2 local = Quaternion.Euler(0f, 0f, -aimAngle) * fromHand;
+                local *= PixelsPerUnit / size;
+                local.y *= mirror;
+                float x = (local.x - tipCenter.x) / tipRadii.x;
+                float y = (local.y - tipCenter.y) / tipRadii.y;
+                return x * x + y * y >= tipStart * tipStart;
+            }
+
+            public Sprite[] GetTipHitEffectFrames(Rarity rarity)
+            {
+                if (tipHitEffectRarityFrames == null || tipHitEffectRarityFrames.Length == 0) return null;
+                BodyFrameSet set = tipHitEffectRarityFrames[Mathf.Clamp((int)rarity, 0, tipHitEffectRarityFrames.Length - 1)];
+                return set != null && set.frames != null && set.frames.Length > 0 ? set.frames : null;
+            }
 
             public Sprite[] GetHitEffectFrames(Rarity rarity)
             {
@@ -273,13 +323,19 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("유물 레벨이 1 오를 때마다 검기 피해 비율에 더하는 값입니다. 0.1이면 공격력의 10%씩 늘어납니다.")]
         [SerializeField, Min(0f)] private float waveDamagePerLevel = 0.1f;
 
-        [Header("다다미 묶음 유물")]
+        [Header("동작을 바꾸는 유물")]
         [Tooltip("유물을 장착한 동안 다른 동작으로 바꿀 콤보 번호입니다. 0이 첫 번째이고, -1이면 이 무기에는 적용되지 않습니다.")]
         [SerializeField, Min(-1)] private int replacedStepIndex = -1;
         [Tooltip("원래 콤보 동작 대신 나가는 동작입니다.")]
         [SerializeField] private Step replacementStep;
         [Tooltip("유물 레벨이 1 오를 때마다 타격당 피해 비율에 더하는 값입니다.")]
         [SerializeField, Min(0f)] private float replacementDamagePerLevel = 0.05f;
+
+        [Header("끝부분 피해 유물")]
+        [Tooltip("쇠추 유물 1레벨일 때 끝부분 추가 피해 비율에 더하는 값입니다. 1.0이면 100%p 늘어납니다.")]
+        [SerializeField, Min(0f)] private float tipRelicDamageBonus = 1f;
+        [Tooltip("유물 레벨이 1 오를 때마다 끝부분 추가 피해 비율에 더하는 값입니다. 0.1이면 10%p씩 늘어납니다.")]
+        [SerializeField, Min(0f)] private float tipRelicDamagePerLevel = 0.1f;
 
         [Header("자세")]
         [SerializeField] private Pose idlePose;
@@ -368,6 +424,8 @@ namespace Nytherion.GamePlay.Combat
         private float flurryLinger;
         private float flurryBonus;
         private float replacementBonus;
+        private bool hasTipRelicAtStart;
+        private float tipRelicBonusAtStart;
         private int swordWaveLevelAtStart;
         private bool swordWaveFired;
         private readonly List<StabEffect> stabEffects = new List<StabEffect>();
@@ -425,11 +483,15 @@ namespace Nytherion.GamePlay.Combat
             public bool sourceEnded;
             public int hitWindowCue;
             public readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+            public int chainHitCount;
+            public Vector2 chainPoint;
             public readonly List<AimChange> aimChanges = new List<AimChange>();
             public int nextAimChangeIndex;
             public Vector2 origin;
             public float damageAtStart;
             public float levelDamageBonus;
+            public bool hasTipRelic;
+            public float tipRelicBonus;
             public float afterimageDamageRatio;
             public float sizeAtStart;
             public float swingAngle;
@@ -495,10 +557,15 @@ namespace Nytherion.GamePlay.Combat
         private int SwordWaveLevel => HasValidWaveSteps() && playerManager != null && playerManager.playerRelicManager != null
             ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(SwordWaveRelicId) : 0;
 
-        /// <summary>다다미 묶음 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
-        private int ReplacementRelicLevel => comboSteps != null && replacedStepIndex >= 0 && replacedStepIndex < comboSteps.Length &&
+        /// <summary>동작을 바꾸는 유물(다다미 묶음)의 활성 레벨입니다. 옮겨 감기가 켜져 있거나 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int ReplacementRelicLevel => (chainHop == null || !chainHop.enabled) &&
+            comboSteps != null && replacedStepIndex >= 0 && replacedStepIndex < comboSteps.Length &&
             HasPoses(replacementStep) && playerManager != null && playerManager.playerRelicManager != null
             ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(ReplacementRelicId) : 0;
+
+        /// <summary>끝부분 피해를 강화하는 유물(쇠추)의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
+        private int TipDamageRelicLevel => playerManager != null && playerManager.playerRelicManager != null
+            ? playerManager.playerRelicManager.CombatModifiers.GetActiveLevel(TipDamageRelicId) : 0;
 
         private bool HasValidWaveSteps()
         {
@@ -601,12 +668,16 @@ namespace Nytherion.GamePlay.Combat
             nextStepIndex %= comboSteps.Length;
             int stepIndex = nextStepIndex;
             nextStepIndex++;
-            int replacementLevel = stepIndex == replacedStepIndex ? ReplacementRelicLevel : 0;
-            if (replacementLevel > 0)
+            bool usesChainHop = stepIndex == replacedStepIndex && chainHop != null && chainHop.enabled && HasPoses(replacementStep);
+            int replacementLevel = !usesChainHop && stepIndex == replacedStepIndex ? ReplacementRelicLevel : 0;
+            if ((usesChainHop || replacementLevel > 0) && CanBeginReplacement(direction))
             {
                 BeginStep(replacementStep, direction);
-                replacementBonus = replacementDamagePerLevel * (replacementLevel - 1);
-                SyncScheduledAfterimageModifiers();
+                if (currentStep != null)
+                {
+                    replacementBonus = replacementDamagePerLevel * Mathf.Max(0, replacementLevel - 1);
+                    SyncScheduledAfterimageModifiers();
+                }
                 return;
             }
             BeginStep(comboSteps[stepIndex], direction);
@@ -673,7 +744,7 @@ namespace Nytherion.GamePlay.Combat
             // 휘두르는 도중에 능력치나 조준이 바뀌어도 시작할 때의 값으로 끝까지 진행합니다.
             pace = Mathf.Clamp(referenceCooldown / Mathf.Max(0.02f, EffectiveCooldown), 0.5f, maxPace);
             damageAtStart = weaponData.damage * EffectiveDamageMultiplier;
-            sizeAtStart = GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
+            sizeAtStart = GetAttackSize();
             float scheduledAfterimageRatio = 0f;
             if (!IsCloneWeapon && playerManager != null &&
                 playerManager.TryGetComponent(out AfterimageRelicRuntime afterimageRuntime))
@@ -718,6 +789,12 @@ namespace Nytherion.GamePlay.Combat
             flurryLinger = 0f;
             flurryBonus = 0f;
             replacementBonus = 0f;
+            int tipRelicLevel = TipDamageRelicLevel;
+            hasTipRelicAtStart = tipRelicLevel > 0;
+            tipRelicBonusAtStart = tipRelicLevel > 0
+                ? tipRelicDamageBonus + tipRelicDamagePerLevel * Mathf.Max(0, tipRelicLevel - 1)
+                : 0f;
+            chainHitCount = 0;
             swordWaveLevelAtStart = 0;
             swordWaveFired = false;
             if (scheduledAfterimageRatio > 0f)
@@ -732,6 +809,8 @@ namespace Nytherion.GamePlay.Combat
                 activeAttackAfterimageGeneration = 0;
             }
         }
+
+        private float GetAttackSize() => GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
 
         private float GetRaritySize()
         {
@@ -778,7 +857,7 @@ namespace Nytherion.GamePlay.Combat
 
         private Sprite[] ResolveEffectFrames(EffectCue cue)
         {
-            Sprite[] frames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common);
+            Sprite[] frames = cue.GetFrames(weaponData != null ? weaponData.rarity : Rarity.Common, hasTipRelicAtStart);
             return elementEffects != null ? elementEffects.GetFrames(swingElement, frames) : frames;
         }
 
@@ -804,6 +883,7 @@ namespace Nytherion.GamePlay.Combat
             DrawEffect(Time.deltaTime * pace);
             DrawGroundEffect(Time.deltaTime * pace);
             DrawStabEffects(Time.deltaTime * pace);
+            DrawChainVisuals(Time.deltaTime);
             StepAfterimages(Time.deltaTime);
         }
 
@@ -932,6 +1012,12 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
 
+            if (IsChainHopStep(step))
+            {
+                ProcessChainHop(tick);
+                if (currentStep != step) return;
+            }
+
             if (swordWaveLevelAtStart > 0 && !swordWaveFired && step.hits != null && step.hits.Length > 0)
             {
                 int waveTick = Mathf.Clamp(step.hits[0].tick + Mathf.Max(0, waveDelayTicks), 0, step.poses.Length - 1);
@@ -1016,7 +1102,12 @@ namespace Nytherion.GamePlay.Combat
 
         private bool IsInsideArc(HitCue hit, Vector2 origin, Collider2D target, float aimAngle, float mirror)
         {
-            if (hit.arcAngle >= 359f || target.OverlapPoint(origin)) return true;
+            return hit.arcAngle >= 359f || IsInsideAngle(origin, target, aimAngle + hit.arcCenter * mirror, hit.arcAngle * 0.5f);
+        }
+
+        private static bool IsInsideAngle(Vector2 origin, Collider2D target, float centerAngle, float halfAngle)
+        {
+            if (target.OverlapPoint(origin)) return true;
             Bounds bounds = target.bounds;
             Vector2 toTarget = (Vector2)bounds.center - origin;
             float distance = toTarget.magnitude;
@@ -1024,9 +1115,8 @@ namespace Nytherion.GamePlay.Combat
             if (distance <= radius) return true;
             // 몸이 부채꼴에 걸치기만 해도 맞도록 대상의 두께만큼 각도를 넓힙니다.
             float margin = Mathf.Asin(Mathf.Clamp01(radius / distance)) * Mathf.Rad2Deg;
-            float center = aimAngle + hit.arcCenter * mirror;
             float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
-            return Mathf.Abs(Mathf.DeltaAngle(center, angle)) <= hit.arcAngle * 0.5f + margin;
+            return Mathf.Abs(Mathf.DeltaAngle(centerAngle, angle)) <= halfAngle + margin;
         }
 
         private void TryHit(Collider2D collision, Vector2 wallOrigin, Vector2 hitOrigin, float damage, HitCue hit)
@@ -1039,6 +1129,9 @@ namespace Nytherion.GamePlay.Combat
             if (MeleeHitFilter.IsBehindWall(wallOrigin, hitPoint, collision)) return;
             hitTargets.Add(target);
             Vector2 effectPoint = Vector2.Lerp(hitPoint, collision.bounds.center, 0.5f);
+            float tipBonus = hit.tipDamageBonus + tipRelicBonusAtStart;
+            bool isTip = obstacle == null && (tipBonus > 0f || hasTipRelicAtStart) &&
+                hit.IsTip((Vector2)collision.bounds.center - wallOrigin, swingAngle, swingMirror, sizeAtStart);
 
             if (obstacle != null)
             {
@@ -1046,13 +1139,16 @@ namespace Nytherion.GamePlay.Combat
             }
             else
             {
+                if (isTip) damage *= 1f + tipBonus;
                 DealAttackDamage(target, damage, hitPoint, fullChargeAttackIdAtStart);
                 ApplyStatusEffects(target);
             }
 
             bool useConstantSpinPrefab = IsConstantSpinning && constantSpinHitEffectPrefab != null;
+            bool useTipEffect = isTip && !useConstantSpinPrefab && hit.tipHitEffectPrefab != null;
             GameObject hitEffectPrefab = useConstantSpinPrefab
                 ? constantSpinHitEffectPrefab
+                : useTipEffect ? hit.tipHitEffectPrefab
                 : (hit.hitEffectPrefab != null ? hit.hitEffectPrefab : (weaponData != null ? weaponData.hitEffectPrefab : null));
             if (hitEffectPrefab != null)
             {
@@ -1062,8 +1158,9 @@ namespace Nytherion.GamePlay.Combat
                 Vector2 hitDirection = alignHitEffect
                     ? -(Vector2)(Quaternion.Euler(0f, 0f, swingAngle) * Vector2.right)
                     : hitPoint - hitOrigin;
+                Rarity rarity = weaponData != null ? weaponData.rarity : Rarity.Common;
                 Sprite[] rawHitFrames = !useConstantSpinPrefab
-                    ? hit.GetHitEffectFrames(weaponData != null ? weaponData.rarity : Rarity.Common)
+                    ? (useTipEffect ? hit.GetTipHitEffectFrames(rarity) : hit.GetHitEffectFrames(rarity))
                     : null;
                 Sprite[] hitFrames = rawHitFrames != null
                     ? (elementEffects != null ? elementEffects.GetFrames(swingElement, rawHitFrames) : rawHitFrames)
@@ -1553,9 +1650,12 @@ namespace Nytherion.GamePlay.Combat
             instance.hitTargets.Clear();
             instance.aimChanges.Clear();
             instance.nextAimChangeIndex = 0;
+            instance.chainHitCount = 0;
             instance.origin = HandPosition;
             instance.damageAtStart = damageAtStart;
             instance.levelDamageBonus = isConstantSpin ? constantSpinBonus : 0f;
+            instance.hasTipRelic = hasTipRelicAtStart;
+            instance.tipRelicBonus = tipRelicBonusAtStart;
             instance.afterimageDamageRatio = ratio;
             instance.sizeAtStart = sizeAtStart;
             instance.swingAngle = swingAngle;
@@ -1706,6 +1806,12 @@ namespace Nytherion.GamePlay.Combat
             if (IsVisible && HasChargedAttack && step == chargedAttack.step && tick == chargedAttack.beam.tick)
                 PlayBeam(instance.origin, instance.swingAngle, instance.swingMirror, instance.sizeAtStart, instance.pace, EquipmentTrait.None, true);
 
+            if (IsChainHopStep(step))
+            {
+                ProcessAfterimageChainHop(instance, tick);
+                if (!instance.active || !isActiveAndEnabled) return;
+            }
+
             if (step.hits != null)
             {
                 for (int i = 0; i < step.hits.Length; i++)
@@ -1766,12 +1872,20 @@ namespace Nytherion.GamePlay.Combat
             instance.hitTargets.Add(target);
             Vector2 effectPoint = Vector2.Lerp(hitPoint, collision.bounds.center, 0.5f);
 
+            float tipBonus = hit.tipDamageBonus + instance.tipRelicBonus;
+            bool isTip = (tipBonus > 0f || instance.hasTipRelic) &&
+                hit.IsTip((Vector2)collision.bounds.center - instance.origin,
+                    instance.swingAngle, instance.swingMirror, instance.sizeAtStart);
+            if (isTip) damage *= 1f + tipBonus;
+
             // 치명타·피해 이벤트는 동일하게 처리하되 상태 이상과 최대 충전 공격 ID는 전달하지 않습니다.
             DealAttackDamage(target, damage, hitPoint, 0);
 
             bool useConstantSpinPrefab = instance.isConstantSpin && constantSpinHitEffectPrefab != null;
+            bool useTipEffect = isTip && !useConstantSpinPrefab && hit.tipHitEffectPrefab != null;
             GameObject hitEffectPrefab = useConstantSpinPrefab
                 ? constantSpinHitEffectPrefab
+                : useTipEffect ? hit.tipHitEffectPrefab
                 : (hit.hitEffectPrefab != null ? hit.hitEffectPrefab : (weaponData != null ? weaponData.hitEffectPrefab : null));
             if (hitEffectPrefab != null)
             {
@@ -1780,8 +1894,9 @@ namespace Nytherion.GamePlay.Combat
                 Vector2 hitDirection = alignHitEffect
                     ? -(Vector2)(Quaternion.Euler(0f, 0f, instance.swingAngle) * Vector2.right)
                     : hitPoint - hitOrigin;
+                Rarity rarity = weaponData != null ? weaponData.rarity : Rarity.Common;
                 Sprite[] hitFrames = !useConstantSpinPrefab
-                    ? hit.GetHitEffectFrames(weaponData != null ? weaponData.rarity : Rarity.Common)
+                    ? (useTipEffect ? hit.GetTipHitEffectFrames(rarity) : hit.GetHitEffectFrames(rarity))
                     : null;
                 WeaponVFXHelper.PlayHitEffect(hitEffectPrefab, effectPoint,
                     direction: hitDirection,
@@ -1794,7 +1909,9 @@ namespace Nytherion.GamePlay.Combat
 
         private void StartAfterimageVisual(AfterimageInstance instance, EffectCue cue)
         {
-            Sprite[] visualFrames = GetRarityFrames(cue.rarityFrames);
+            Rarity rarity = weaponData != null ? weaponData.rarity : Rarity.Common;
+            Sprite[] visualFrames = instance.hasTipRelic ? cue.GetTipRelicFrames(rarity) : null;
+            if (visualFrames == null) visualFrames = GetRarityFrames(cue.rarityFrames);
             if (visualFrames == null) visualFrames = cue.frames;
             if (visualFrames == null || visualFrames.Length == 0 || !IsVisible) return;
 
@@ -1916,6 +2033,7 @@ namespace Nytherion.GamePlay.Combat
                 visual.frames = null;
                 if (visual.renderer != null) visual.renderer.enabled = false;
             }
+            StopChainVisuals(afterimagesOnly: true);
             StopAfterimageBeams();
         }
 
@@ -1935,6 +2053,8 @@ namespace Nytherion.GamePlay.Combat
             flurryLinger = 0f;
             swordWaveLevelAtStart = 0;
             swordWaveFired = false;
+            hasTipRelicAtStart = false;
+            tipRelicBonusAtStart = 0f;
             effectFrames = null;
             effectLoops = false;
             groundFrames = null;
@@ -1962,6 +2082,7 @@ namespace Nytherion.GamePlay.Combat
                 if (stab.renderer != null) stab.renderer.enabled = false;
             }
             ClearAfterimages();
+            StopChainVisuals(afterimagesOnly: false);
             ResetChargedAttack();
         }
 
@@ -1976,6 +2097,7 @@ namespace Nytherion.GamePlay.Combat
             if (bodyRenderer != null) DestroyRendererObject(bodyRenderer.gameObject);
             if (effectRenderer != null) DestroyRendererObject(effectRenderer.gameObject);
             if (groundRenderer != null) DestroyRendererObject(groundRenderer.gameObject);
+            DestroyChainVisuals();
             DestroyChargedAttackRenderers();
         }
 

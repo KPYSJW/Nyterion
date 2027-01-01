@@ -11,12 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: Drumstick
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: Drumstick
-  koreanName: "\ub2ed\ub2e4\ub9ac"
-  englishName: "Drumstick"
-  description_KR: "[적 처치 시]\n• 최대 체력 +0.3 영구 증가 (최대 +45, 레벨당 한도 +8)"
-  description_EN: "[On Kill]\n• Max Health +0.3 (max +45, +8 cap / Lv)"
+  koreanName: "\uB2ED\uB2E4\uB9AC"
+  englishName: Drumstick
+  description_KR: "[\uC801 \uCC98\uCE58 \uC2DC]\n\u2022 \uCD5C\uB300 \uCCB4\uB825
+    +0.3 \uC601\uAD6C \uC99D\uAC00 (\uCD5C\uB300 +45, \uB808\uBCA8\uB2F9 \uD55C\uB3C4
+    +8)"
+  description_EN: "[On Kill]\n\u2022 Max Health +0.3 (max +45, +8 cap / Lv)"
   Image: {fileID: 21300000, guid: e202a005b1c24d3e8f4a5b6c7d8e9f05, type: 3}
   rarity: 1
   level: 1
@@ -31,6 +33,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -46,7 +61,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 8
   references:
     version: 2
     RefIds:

@@ -53,6 +53,10 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Tooltip("기존 인벤토리 아이콘 크기에 곱하는 미세 조절 배율입니다. 0.9는 10% 축소하며 슬롯 안쪽 크기까지만 확대합니다.")]
         public float inventoryIconSizeMultiplier = 1f;
 
+        [Min(0f)]
+        [Tooltip("인벤토리 본 화면 보관 칸의 고정 배율입니다. 0은 공통 규칙, 1은 원본 크기 그대로 표시합니다. 0보다 크면 장착 칸에서도 5배 대신 4배로 표시합니다.")]
+        public float windowIconPixelScale;
+
         [Header("Weapon Settings")]
         public float damage;
         public float range;

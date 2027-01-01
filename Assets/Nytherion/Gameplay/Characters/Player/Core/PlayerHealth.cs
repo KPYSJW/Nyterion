@@ -79,8 +79,23 @@ namespace Nytherion.GamePlay.Characters.Player
             new System.Collections.Generic.List<Func<float, Vector2, bool>>();
         private readonly System.Collections.Generic.List<Func<float, Vector2, float>> damageAbsorbers =
             new System.Collections.Generic.List<Func<float, Vector2, float>>();
-        private readonly System.Collections.Generic.List<Func<bool>> deathPreventers =
-            new System.Collections.Generic.List<Func<bool>>();
+        private readonly struct DeathPreventerEntry
+        {
+            public readonly Func<bool> Callback;
+            public readonly int Priority;
+            public readonly int Order;
+
+            public DeathPreventerEntry(Func<bool> callback, int priority, int order)
+            {
+                Callback = callback;
+                Priority = priority;
+                Order = order;
+            }
+        }
+
+        private readonly System.Collections.Generic.List<DeathPreventerEntry> deathPreventers =
+            new System.Collections.Generic.List<DeathPreventerEntry>();
+        private int nextDeathPreventerOrder;
 
         public void GrantTemporaryInvulnerability(float seconds)
         {
@@ -125,13 +140,54 @@ namespace Nytherion.GamePlay.Characters.Player
 
         public void RegisterDeathPreventer(Func<bool> preventer)
         {
-            if (preventer != null && !deathPreventers.Contains(preventer))
-                deathPreventers.Add(preventer);
+            RegisterDeathPreventer(preventer, 0);
+        }
+
+        /// <summary>우선순위(높을수록 먼저 판정)를 지정해 사망 방지기를 등록합니다.</summary>
+        public void RegisterDeathPreventer(Func<bool> preventer, int priority)
+        {
+            if (preventer == null) return;
+            for (int i = 0; i < deathPreventers.Count; i++)
+            {
+                if (deathPreventers[i].Callback == preventer)
+                {
+                    if (deathPreventers[i].Priority == priority) return;
+                    deathPreventers.RemoveAt(i);
+                    break;
+                }
+            }
+
+            DeathPreventerEntry entry = new DeathPreventerEntry(preventer, priority, nextDeathPreventerOrder++);
+            int insertIndex = deathPreventers.Count;
+            for (int i = 0; i < deathPreventers.Count; i++)
+            {
+                if (priority > deathPreventers[i].Priority)
+                {
+                    insertIndex = i;
+                    break;
+                }
+            }
+            deathPreventers.Insert(insertIndex, entry);
         }
 
         public void UnregisterDeathPreventer(Func<bool> preventer)
         {
-            if (preventer != null) deathPreventers.Remove(preventer);
+            if (preventer == null) return;
+            for (int i = deathPreventers.Count - 1; i >= 0; i--)
+            {
+                if (deathPreventers[i].Callback == preventer)
+                {
+                    deathPreventers.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>사망 방지 발동 시 현재 체력을 지정 값으로 복구합니다(0 이하에서도 동작).</summary>
+        public void ReviveWithHealth(float targetHealth)
+        {
+            if (float.IsNaN(targetHealth) || float.IsInfinity(targetHealth) || MaxHealth <= 0f) return;
+            CurrentHealth = Mathf.Clamp(Mathf.Max(1f, targetHealth), 1f, MaxHealth);
+            OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
         }
 
         [Header("Hit Flash")]
@@ -327,7 +383,8 @@ namespace Nytherion.GamePlay.Characters.Player
             {
                 for (int i = 0; i < deathPreventers.Count; i++)
                 {
-                    if (deathPreventers[i] != null && deathPreventers[i]())
+                    Func<bool> callback = deathPreventers[i].Callback;
+                    if (callback != null && callback())
                     {
                         return;
                     }

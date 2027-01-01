@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3562371343273806626}
   - component: {fileID: -1892721244787872312}
   - component: {fileID: 1646272389635862103}
+  - component: {fileID: 7447231002096964800}
   m_Layer: 0
   m_Name: AfterglowProj
   m_TagString: Untagged
@@ -177,6 +178,8 @@ MonoBehaviour:
   damage: 0
   chargePercent: 0
   effectSizeMultiplier: 1
+  fullChargeAttackId: 0
+  guaranteedCritical: 0
   traits: 
   hitEffectPrefab: {fileID: 8931144520979107329, guid: c5d247e72f571b04d8dc22e29a94d90c, type: 3}
   playHitEffectOnWall: 0
@@ -230,5 +233,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97d7ee63260b4857bdf6e28cbd3a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7447231002096964800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514501862146727550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e427bc94e339e91448e53590d680fcd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

@@ -26,6 +26,10 @@ namespace Nytherion.UI.Inventory
         private InventoryUI inventoryUI;
         private QuickSlotManager quickSlotManager;
 
+        [Header("Window Layout")]
+        [SerializeField] private bool useFixedWindowLayout;
+        [SerializeField] private Image hoverHighlightImage;
+
         [Inject]
         public void Construct(
             EquipmentDataManager equipmentDataManager,
@@ -50,7 +54,18 @@ namespace Nytherion.UI.Inventory
         protected override void Awake()
         {
             base.Awake();
-            PixelPerfectSlotFrame.Apply(slotBackgroundImage != null ? slotBackgroundImage : GetComponent<Image>());
+            if (useFixedWindowLayout)
+            {
+                if (hoverHighlightImage != null)
+                {
+                    hoverHighlightImage.enabled = false;
+                    hoverHighlightImage.raycastTarget = false;
+                }
+            }
+            else
+            {
+                PixelPerfectSlotFrame.Apply(slotBackgroundImage != null ? slotBackgroundImage : GetComponent<Image>());
+            }
             input = new ShopAction();
             OnBeginDragEvent += (s, e) => DragDropUIHandler.HandleBeginDragShared(s);
             OnEndDragEvent += (s, e) => DragDropUIHandler.HandleEndDragShared(s, e);
@@ -60,13 +75,23 @@ namespace Nytherion.UI.Inventory
         protected override void UpdateSlotBackground(ItemData item, bool hasItem)
         {
             base.UpdateSlotBackground(item, hasItem);
+            if (useFixedWindowLayout)
+            {
+                Image target = slotBackgroundImage != null ? slotBackgroundImage : GetComponent<Image>();
+                if (target != null)
+                {
+                    target.type = Image.Type.Simple;
+                    target.color = Color.white;
+                }
+                return;
+            }
             // 빈 슬롯과 등급별 슬롯 모두 스프라이트 변경 직후 같은 픽셀 배율을 적용한다.
             PixelPerfectSlotFrame.Apply(slotBackgroundImage != null ? slotBackgroundImage : GetComponent<Image>());
         }
 
         protected override void UpdateVisuals(ItemData item, int count)
         {
-            if (item != null && count > 0 && iconImage != null && iconImage.transform != transform)
+            if (!useFixedWindowLayout && item != null && count > 0 && iconImage != null && iconImage.transform != transform)
                 PixelPerfectItemIcon.Apply(iconImage, transform as RectTransform,
                     item is WeaponData weaponData ? weaponData.inventoryIconScale : 1f, item is WeaponData,
                     item is WeaponData weapon ? weapon.inventoryIconSizeMultiplier : 1f);
@@ -75,11 +100,47 @@ namespace Nytherion.UI.Inventory
 
         protected override void ApplyIconLayout()
         {
+            if (useFixedWindowLayout)
+            {
+                if (iconImage != null && iconImage.enabled && iconImage.sprite != null && iconImage.transform != transform)
+                {
+                    Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(iconImage.sprite).size;
+                    float overrideScale = currentItem is WeaponData weapon ? weapon.windowIconPixelScale : 0f;
+                    FixedScaleItemIcon.Apply(iconImage, transform as RectTransform,
+                        InventoryWindowLayout.GetStorageIconScale(Mathf.Max(artSize.x, artSize.y), overrideScale));
+                }
+                return;
+            }
             // 인벤토리는 원본 방향과 화면의 픽셀 격자를 유지한다.
             if (iconImage != null) iconImage.GetComponent<PixelPerfectItemIcon>()?.Refresh();
         }
-        void OnEnable() => input?.Enable(); 
-        void OnDisable() => input?.Disable();
+        void OnEnable() => input?.Enable();
+        void OnDisable()
+        {
+            input?.Disable();
+            if (useFixedWindowLayout && hoverHighlightImage != null)
+            {
+                hoverHighlightImage.enabled = false;
+            }
+        }
+
+        public override void OnPointerEnter(PointerEventData eventData)
+        {
+            if (useFixedWindowLayout && hoverHighlightImage != null)
+            {
+                hoverHighlightImage.enabled = true;
+            }
+            base.OnPointerEnter(eventData);
+        }
+
+        public override void OnPointerExit(PointerEventData eventData)
+        {
+            if (useFixedWindowLayout && hoverHighlightImage != null)
+            {
+                hoverHighlightImage.enabled = false;
+            }
+            base.OnPointerExit(eventData);
+        }
         private void Start()
         {
             if (inventoryDataManager == null || equipmentDataManager == null || itemUsageManager == null || shopUI == null || quickSlotManager == null)

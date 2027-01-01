@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: EarthCrystal
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: EarthCrystal
-  koreanName: "\ub300\uc9c0\uc758 \uacb0\uc815"
-  englishName: "Earth Crystal"
-  description_KR: "• 최대 체력 +50 (레벨당 +10)\n• 방어력 +20 (레벨당 +4)"
-  description_EN: "• Max Health +50 (+10 / Lv)\n• Defense +20 (+4 / Lv)"
+  koreanName: "\uB300\uC9C0\uC758 \uACB0\uC815"
+  englishName: Earth Crystal
+  description_KR: "\u2022 \uCD5C\uB300 \uCCB4\uB825 +50 (\uB808\uBCA8\uB2F9 +10)\n\u2022
+    \uBC29\uC5B4\uB825 +20 (\uB808\uBCA8\uB2F9 +4)"
+  description_EN: "\u2022 Max Health +50 (+10 / Lv)\n\u2022 Defense +20 (+4 / Lv)"
   Image: {fileID: 21300000, guid: e505a010b1c24d3e8f4a5b6c7d8e9f10, type: 3}
   rarity: 3
   level: 1
@@ -31,6 +32,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -52,7 +66,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 24
   references:
     version: 2
     RefIds:

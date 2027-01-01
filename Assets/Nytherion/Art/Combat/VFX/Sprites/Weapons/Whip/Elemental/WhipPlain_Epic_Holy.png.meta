@@ -1,0 +1,994 @@
+fileFormatVersion: 2
+guid: b59f03026d778be8d8e25c772f67088e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_0
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 339
+        width: 118
+        height: 132
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a306ae142a59df350800000000000000
+      internalID: 131969977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_1
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 339
+        width: 121
+        height: 132
+      alignment: 9
+      pivot: {x: 0.388430, y: 0.439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0bccafbdc50ba10800000000000000
+      internalID: 22200697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 333
+        width: 98
+        height: 138
+      alignment: 9
+      pivot: {x: 0.244898, y: 0.463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f79db27239438bb30800000000000000
+      internalID: 120331353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_3
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 335
+        width: 77
+        height: 136
+      alignment: 9
+      pivot: {x: 0.051948, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0240d589236caba50800000000000000
+      internalID: 115134869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_4
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 340
+        width: 77
+        height: 131
+      alignment: 9
+      pivot: {x: 0.038961, y: 0.496183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e61812f3e4e9a180800000000000000
+      internalID: 138475454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_5
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 208
+        width: 60
+        height: 124
+      alignment: 9
+      pivot: {x: -0.216667, y: 0.548387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9177ccef631a79d80800000000000000
+      internalID: 162737978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 206
+        width: 62
+        height: 126
+      alignment: 9
+      pivot: {x: -0.177419, y: 0.547619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d811f3f8d185149b0800000000000000
+      internalID: 239289120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Swing_7
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 220
+        width: 58
+        height: 112
+      alignment: 9
+      pivot: {x: -0.258621, y: 0.633929}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0411ae0dc063859c0800000000000000
+      internalID: 267050050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_0
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 340
+        width: 118
+        height: 131
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.557252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f7724b45793c01b0800000000000000
+      internalID: 244497534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_1
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 341
+        width: 118
+        height: 130
+      alignment: 9
+      pivot: {x: 0.372881, y: 0.553846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68d5049d956b5b500800000000000000
+      internalID: 153343406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_2
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 336
+        width: 98
+        height: 135
+      alignment: 9
+      pivot: {x: 0.244898, y: 0.533333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd5171cf7b2da9c80800000000000000
+      internalID: 19425644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_3
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 334
+        width: 73
+        height: 137
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.518248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 995d3b748bf11b9a0800000000000000
+      internalID: 137017083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_4
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 338
+        width: 56
+        height: 133
+      alignment: 9
+      pivot: {x: -0.303571, y: 0.511278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6f2ee126b137da30800000000000000
+      internalID: 27723039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_5
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 344
+        width: 55
+        height: 127
+      alignment: 9
+      pivot: {x: -0.309091, y: 0.488189}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cc9bae09941dc6d0800000000000000
+      internalID: 82759151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 207
+        width: 52
+        height: 125
+      alignment: 9
+      pivot: {x: -0.384615, y: 0.496000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caac99eaba1779f60800000000000000
+      internalID: 257826464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Return_7
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 224
+        width: 46
+        height: 108
+      alignment: 9
+      pivot: {x: -0.565217, y: 0.481481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 464b135c8c7c9b7a0800000000000000
+      internalID: 84822339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_0
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 90
+        width: 111
+        height: 15
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.466667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d43f0b156d482ea0800000000000000
+      internalID: 206748870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_1
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 87
+        width: 111
+        height: 18
+      alignment: 9
+      pivot: {x: 0.018018, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602105710a271e830800000000000000
+      internalID: 126233060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_2
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 88
+        width: 97
+        height: 17
+      alignment: 9
+      pivot: {x: -0.144330, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ee18277cd76edd0800000000000000
+      internalID: 169435625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_3
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 88
+        width: 92
+        height: 17
+      alignment: 9
+      pivot: {x: -0.206522, y: 0.647059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de5b5dcf46cd2e050800000000000000
+      internalID: 139601649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_4
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 92
+        width: 74
+        height: 13
+      alignment: 9
+      pivot: {x: -0.459459, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b266e9d7128e1bec0800000000000000
+      internalID: 136168474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_5
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 92
+        width: 72
+        height: 13
+      alignment: 9
+      pivot: {x: -0.458333, y: 0.923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a78f450b6deb57c0800000000000000
+      internalID: 78368081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 75
+        height: 11
+      alignment: 9
+      pivot: {x: -0.440000, y: 1.000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4750b90b8419f640800000000000000
+      internalID: 199176250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Thrust_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 5
+        width: 7
+        height: 7
+      alignment: 9
+      pivot: {x: -13.285714, y: 1.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391a3756a53697d20800000000000000
+      internalID: 220206968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 13
+        width: 171
+        height: 92
+      alignment: 9
+      pivot: {x: 0.415205, y: 0.434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd51741aba817b5e0800000000000000
+      internalID: 42981656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_1
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 107
+        width: 172
+        height: 98
+      alignment: 9
+      pivot: {x: 0.412791, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff71ec83bdce0e190800000000000000
+      internalID: 236046009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_2
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 231
+        width: 149
+        height: 101
+      alignment: 9
+      pivot: {x: 0.328859, y: 0.475248}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3886db8f68d3e8f0800000000000000
+      internalID: 75515814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_3
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 232
+        width: 116
+        height: 100
+      alignment: 9
+      pivot: {x: 0.137931, y: 0.470000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a263a2519e71330800000000000000
+      internalID: 4562063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_4
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 107
+        width: 115
+        height: 98
+      alignment: 9
+      pivot: {x: 0.130435, y: 0.469388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1f9983a55882240800000000000000
+      internalID: 146133253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_5
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 230
+        width: 111
+        height: 102
+      alignment: 9
+      pivot: {x: 0.126126, y: 0.460784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601efefd0295b5bf0800000000000000
+      internalID: 92798837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_6
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 232
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.010000, y: 0.460000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f600937c34e4f470800000000000000
+      internalID: 193253603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_Lash_7
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 230
+        width: 97
+        height: 102
+      alignment: 9
+      pivot: {x: 0.000000, y: 0.470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d075dfaae1996e620800000000000000
+      internalID: 83532079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_0
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 14
+        width: 173
+        height: 91
+      alignment: 9
+      pivot: {x: 0.421965, y: 0.549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5faed105c675840800000000000000
+      internalID: 226492801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_1
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 112
+        width: 178
+        height: 93
+      alignment: 9
+      pivot: {x: 0.432584, y: 0.537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4ae2246d2cb42700800000000000000
+      internalID: 6856753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_2
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 110
+        width: 146
+        height: 95
+      alignment: 9
+      pivot: {x: 0.321918, y: 0.505263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e36ebd47d1c0dff0800000000000000
+      internalID: 9029154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 109
+        width: 109
+        height: 96
+      alignment: 9
+      pivot: {x: 0.110092, y: 0.520833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 929d737ef8b9ebe20800000000000000
+      internalID: 911128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 106
+        width: 93
+        height: 99
+      alignment: 9
+      pivot: {x: -0.075269, y: 0.525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd707ae44fc33550800000000000000
+      internalID: 181053129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_5
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 232
+        width: 89
+        height: 100
+      alignment: 9
+      pivot: {x: -0.089888, y: 0.520000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888704a51800697f0800000000000000
+      internalID: 169876250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_6
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 109
+        width: 90
+        height: 96
+      alignment: 9
+      pivot: {x: -0.100000, y: 0.531250}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0528453a9272ba280800000000000000
+      internalID: 112895103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhipPlain_Epic_Holy_LashBack_7
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 26
+        width: 74
+        height: 79
+      alignment: 9
+      pivot: {x: -0.337838, y: 0.417722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a8c1bcbedb22ad00800000000000000
+      internalID: 102705387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5a26ef391f594ff10800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WhipPlain_Epic_Holy_Swing_0: 131969977
+      WhipPlain_Epic_Holy_Swing_1: 22200697
+      WhipPlain_Epic_Holy_Swing_2: 120331353
+      WhipPlain_Epic_Holy_Swing_3: 115134869
+      WhipPlain_Epic_Holy_Swing_4: 138475454
+      WhipPlain_Epic_Holy_Swing_5: 162737978
+      WhipPlain_Epic_Holy_Swing_6: 239289120
+      WhipPlain_Epic_Holy_Swing_7: 267050050
+      WhipPlain_Epic_Holy_Return_0: 244497534
+      WhipPlain_Epic_Holy_Return_1: 153343406
+      WhipPlain_Epic_Holy_Return_2: 19425644
+      WhipPlain_Epic_Holy_Return_3: 137017083
+      WhipPlain_Epic_Holy_Return_4: 27723039
+      WhipPlain_Epic_Holy_Return_5: 82759151
+      WhipPlain_Epic_Holy_Return_6: 257826464
+      WhipPlain_Epic_Holy_Return_7: 84822339
+      WhipPlain_Epic_Holy_Thrust_0: 206748870
+      WhipPlain_Epic_Holy_Thrust_1: 126233060
+      WhipPlain_Epic_Holy_Thrust_2: 169435625
+      WhipPlain_Epic_Holy_Thrust_3: 139601649
+      WhipPlain_Epic_Holy_Thrust_4: 136168474
+      WhipPlain_Epic_Holy_Thrust_5: 78368081
+      WhipPlain_Epic_Holy_Thrust_6: 199176250
+      WhipPlain_Epic_Holy_Thrust_7: 220206968
+      WhipPlain_Epic_Holy_Lash_0: 42981656
+      WhipPlain_Epic_Holy_Lash_1: 236046009
+      WhipPlain_Epic_Holy_Lash_2: 75515814
+      WhipPlain_Epic_Holy_Lash_3: 4562063
+      WhipPlain_Epic_Holy_Lash_4: 146133253
+      WhipPlain_Epic_Holy_Lash_5: 92798837
+      WhipPlain_Epic_Holy_Lash_6: 193253603
+      WhipPlain_Epic_Holy_Lash_7: 83532079
+      WhipPlain_Epic_Holy_LashBack_0: 226492801
+      WhipPlain_Epic_Holy_LashBack_1: 6856753
+      WhipPlain_Epic_Holy_LashBack_2: 9029154
+      WhipPlain_Epic_Holy_LashBack_3: 911128
+      WhipPlain_Epic_Holy_LashBack_4: 181053129
+      WhipPlain_Epic_Holy_LashBack_5: 169876250
+      WhipPlain_Epic_Holy_LashBack_6: 112895103
+      WhipPlain_Epic_Holy_LashBack_7: 102705387
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

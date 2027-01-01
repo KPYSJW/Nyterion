@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Echo Flower
   koreanName: "\uBCF5\uC81C\uCD08"
-  description_KR: "[루티 강화]\n• 충전 1회당 루티 2기 소환"
-  description_EN: "[Rooti Upgrade]\n• Summons 2 Rootis per charge"
+  englishName: 
+  description_KR: "[\uB8E8\uD2F0 \uAC15\uD654]\n\u2022 \uCDA9\uC804 1\uD68C\uB2F9
+    \uB8E8\uD2F0 2\uAE30 \uC18C\uD658"
+  description_EN: "[Rooti Upgrade]\n\u2022 Summons 2 Rootis per charge"
   Image: {fileID: 21300000, guid: 88913b143f1d1964ea313aa25c90bd49, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules:
   - description_KR: "\uCDA9\uC804 1\uAC1C\uB85C \uB8E8\uD2F0\uB97C \uB3D9\uC2DC\uC5D0
       2\uB9C8\uB9AC \uC18C\uD658\uD569\uB2C8\uB2E4."
@@ -30,8 +33,22 @@ MonoBehaviour:
     - rid: 7227149965484097540
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -45,10 +62,10 @@ MonoBehaviour:
   - offset: {x: 2, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: 
   synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
+  keywords: 1024
   references:
     version: 2
     RefIds:

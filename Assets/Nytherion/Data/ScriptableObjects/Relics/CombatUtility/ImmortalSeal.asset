@@ -11,12 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: ImmortalSeal
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: ImmortalSeal
-  koreanName: "\ubd88\uba78\uc758 \uc778\uc7a5"
-  englishName: "Immortal Seal"
-  description_KR: "[치명상 시 · 쿨타임 60초]\n• 1회 생존 및 2초 무적\n• 최대 체력의 +30% 회복 (레벨당 +5%)"
-  description_EN: "[On Lethal Damage · 60s CD]\n• Survive with 2s invulnerability\n• Restore +30% Max Health (+5% / Lv)"
+  koreanName: "\uBD88\uBA78\uC758 \uC778\uC7A5"
+  englishName: Immortal Seal
+  description_KR: "[\uCE58\uBA85\uC0C1 \uC2DC \xB7 \uCFE8\uD0C0\uC784 60\uCD08]\n\u2022
+    1\uD68C \uC0DD\uC874 \uBC0F 2\uCD08 \uBB34\uC801\n\u2022 \uCD5C\uB300 \uCCB4\uB825\uC758
+    +30% \uD68C\uBCF5 (\uB808\uBCA8\uB2F9 +5%)"
+  description_EN: "[On Lethal Damage \xB7 60s CD]\n\u2022 Survive with 2s invulnerability\n\u2022
+    Restore +30% Max Health (+5% / Lv)"
   Image: {fileID: 21300000, guid: e101a010b1c24d3e8f4a5b6c7d8e9f10, type: 3}
   rarity: 4
   level: 1
@@ -31,6 +34,19 @@ MonoBehaviour:
     - rid: 1001
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -49,7 +65,8 @@ MonoBehaviour:
     levelAmount: 1
   synergySeriesId: GuardianSeries
   synergySetBonusData: {fileID: 11400000, guid: 5f1b7eac9d0a4c2c9eb8a7f312d45601, type: 2}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 24
   references:
     version: 2
     RefIds:

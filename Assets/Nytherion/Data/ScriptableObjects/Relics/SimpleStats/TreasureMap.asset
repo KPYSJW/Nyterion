@@ -14,15 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   relicName: Treasure Map
   koreanName: "\uBCF4\uBB3C\uC9C0\uB3C4"
-  description_KR: "[골드 획득 시]\n• 골드 +5 추가 획득 (레벨당 +2)"
-  description_EN: "[On Gold Gain]\n• Bonus +5 Gold (+2 / Lv)"
+  englishName: 
+  description_KR: "[\uACE8\uB4DC \uD68D\uB4DD \uC2DC]\n\u2022 \uACE8\uB4DC +5 \uCD94\uAC00
+    \uD68D\uB4DD (\uB808\uBCA8\uB2F9 +2)"
+  description_EN: "[On Gold Gain]\n\u2022 Bonus +5 Gold (+2 / Lv)"
   Image: {fileID: 21300000, guid: 091c9ecd8ac1405469a1cb05fb75b7d1, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
+  saveOnly: 0
   effectModules: []
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
   influenceZones:
   - offset: {x: 0, y: 1}
     type: 1
@@ -36,10 +55,10 @@ MonoBehaviour:
   - offset: {x: -2, y: 2}
     type: 2
     levelAmount: 1
-  preserveCustomInfluenceZones: 1
   synergySeriesId: GoldHunterSeries
   synergySetBonusData: {fileID: 11400000, guid: 6c103d9f84564dbca326e8cbecbfb3ad, type: 2}
   unlockMilestoneID: 
+  keywords: 131072
   simpleStatModifiers: []
   references:
     version: 2

@@ -176,6 +176,12 @@ namespace Nytherion.Editor
             {
                 GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<GameSceneUIRefs>(true)).First(item => item.DismantlePanel != null);
+                if (refs.InventoryWindowController != null)
+                {
+                    Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 덮어쓰기를 건너뜁니다.");
+                    File.WriteAllText(Output + "/button-images-result.txt", "SKIP 확정 인벤토리 본 화면 디자인 사용 중");
+                    return;
+                }
                 Require(EditorSceneManager.SaveScene(scene, Output + "/GameScene-before-button-images.unity", true),
                     "버튼 변경 전 씬 복사본 저장");
                 foreach (string name in new[] { "DismantleButton", "ResetButton" })
@@ -213,6 +219,12 @@ namespace Nytherion.Editor
             {
                 GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<GameSceneUIRefs>(true)).First(item => item.DismantlePanel != null);
+                if (refs.InventoryWindowController != null)
+                {
+                    Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 덮어쓰기를 건너뜁니다.");
+                    File.WriteAllText(Output + "/storage-layout-result.txt", "SKIP 확정 인벤토리 본 화면 디자인 사용 중");
+                    return;
+                }
                 Transform panel = refs.DismantlePanel.transform;
                 RectTransform header = (RectTransform)panel.Find("Header");
                 RectTransform scroll = (RectTransform)panel.Find("Scroll");
@@ -276,6 +288,12 @@ namespace Nytherion.Editor
                 {
                     GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                         root.GetComponentsInChildren<GameSceneUIRefs>(true)).First();
+                    if (refs.InventoryWindowController != null)
+                    {
+                        Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 덮어쓰기를 건너뜁니다.");
+                        report.Add("SKIP " + path + " 확정 인벤토리 본 화면 디자인 사용 중");
+                        continue;
+                    }
                     Build(refs);
                     VerifyUI(refs, EditorSceneManager.NewPreviewScene());
                     EditorSceneManager.MarkSceneDirty(scene);
@@ -302,6 +320,11 @@ namespace Nytherion.Editor
             {
                 GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<GameSceneUIRefs>(true)).Single();
+                if (refs.InventoryWindowController != null)
+                {
+                    Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 덮어쓰기를 건너뜁니다.");
+                    return;
+                }
                 Button sort = refs.InventorySortButton;
                 Button dismantle = refs.InventoryDismantleButton;
                 Require(sort != null && dismantle != null, "정렬·분해 버튼 Inspector 참조");
@@ -492,6 +515,12 @@ namespace Nytherion.Editor
                 {
                     GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                         root.GetComponentsInChildren<GameSceneUIRefs>(true)).First(item => item.DismantlePanel != null);
+                    if (refs.InventoryWindowController != null)
+                    {
+                        Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 둥근 배경 덮어쓰기를 건너뜁니다.");
+                        report.Add("SKIP " + path + " 확정 인벤토리 본 화면 디자인 사용 중");
+                        continue;
+                    }
                     Image image = refs.DismantlePanel.transform.Find("Scroll").GetComponent<Image>();
                     Require(image != null, path + " 분해 Scroll 배경");
                     // 기존 미저장 씬도 복사본을 남긴 뒤 배경 변경과 함께 보존한다.
@@ -654,6 +683,12 @@ namespace Nytherion.Editor
             {
                 GameSceneUIRefs refs = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<GameSceneUIRefs>(true)).Single();
+                if (refs.InventoryWindowController != null)
+                {
+                    Debug.LogWarning("[InventoryDismantleSetup] 확정 인벤토리 본 화면 디자인이 적용되어 있어 덮어쓰기를 건너뜁니다.");
+                    File.WriteAllText(Output + "/bulk-result.txt", "SKIP 확정 인벤토리 본 화면 디자인 사용 중");
+                    return;
+                }
                 Require(refs.DismantlePanel != null, "기존 분해 패널 Inspector 참조");
                 Require(EditorSceneManager.SaveScene(scene, Output + "/GameScene-before-bulk-" +
                     DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".unity", true), "미저장 변경 포함 씬 백업");

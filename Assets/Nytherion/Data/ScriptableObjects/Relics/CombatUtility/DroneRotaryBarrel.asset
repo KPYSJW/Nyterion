@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneRotaryBarrel
+  m_EditorClassIdentifier: 
+  relicName: DroneRotaryBarrel
+  koreanName: "\uD68C\uC804 \uCD1D\uC5F4"
+  englishName: Rotary Barrel
+  description_KR: "\uBC1C\uD0A4\uB9AC\uC758 \uB450 \uCD1D\uC774 \uD68C\uC804 \uCD1D\uC5F4\uB85C
+    \uBC14\uB01D\uB2C8\uB2E4. \uACC4\uC18D \uBC1C\uC0AC\uD560\uC218\uB85D \uBE68\uB77C\uC838
+    \uCD5C\uB300 2.5\uBC30 \uC18D\uB3C4\uB85C \uBC1C\uC0AC\uD569\uB2C8\uB2E4.\n\uACC4\uC18D
+    \uC3D8\uBA74 \uCD1D\uC5F4\uC774 \uB2EC\uC544\uC62C\uB77C \uD53C\uD574\uAC00 \uCD5C\uB300
+    30% \uB298\uC9C0\uB9CC, \uACFC\uC5F4\uB418\uBA74 \uC7A0\uC2DC \uC3E0 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.\n\uB808\uBCA8\uC774
+    \uC624\uB974\uBA74 \uD53C\uD574\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  description_EN: 'Replaces Valkyrie''s twin guns with rotary barrels. Continuous
+    fire ramps up attack speed to 2.5x.
+
+    Sustained fire heats the barrels for
+    up to 30% more damage, but overheating briefly halts firing.
+
+    Higher levels
+    increase damage.'
+  Image: {fileID: 21300000, guid: 8d6944ab807924b418a87ff734c140f4, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: "\uBC1C\uD0A4\uB9AC \uC7A5\uCC29 \uC2DC \uB450 \uCD1D\uC774 \uD68C\uC804
+      \uCD1D\uC5F4\uB85C \uBC14\uB00C\uC5B4 \uC5F0\uC0AC\uAC00 \uAC00\uC18D\uB429\uB2C8\uB2E4.
+      \uACC4\uC18D \uC3D8\uBA74 \uCD1D\uC5F4\uC774 \uB2EC\uC544\uC62C\uB77C \uD53C\uD574\uAC00
+      \uCD5C\uB300 30% \uB298\uC9C0\uB9CC, \uACFC\uC5F4\uB418\uBA74 \uC7A0\uC2DC
+      \uC3E0 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    description_EN: While riding Valkyrie, replaces both guns with rotary barrels
+      that ramp up fire rate. Sustained fire heats the barrels for up to 30% more
+      damage, but overheating briefly halts firing.
+    condition:
+      rid: -2
+    effects:
+    - rid: 3880258608842145802
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
+  influenceZones:
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: 1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AirForceSeries
+  synergySetBonusData: {fileID: 11400000, guid: f4c3e8a03be49354089f179e1600505f, type: 2}
+  unlockMilestoneID: 
+  keywords: 32770
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3880258608842145802
+      type: {class: DroneRotaryBarrelRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        gatlingProjectilePrefab: {fileID: 3828344978612421676, guid: f486f252e7934a043874a018ccc42237, type: 3}
+        gatlingMuzzlePrefab: {fileID: 3725633526383327152, guid: dc21602a33a9a6c4daadbac346e635e0, type: 3}
+        casingFrames:
+        - {fileID: -371860121, guid: acce9e7c612f7cf4986115a5bcaa24f1, type: 3}
+        - {fileID: -1396104680, guid: acce9e7c612f7cf4986115a5bcaa24f1, type: 3}
+        - {fileID: -1905892590, guid: acce9e7c612f7cf4986115a5bcaa24f1, type: 3}
+        - {fileID: 2062901406, guid: acce9e7c612f7cf4986115a5bcaa24f1, type: 3}
+        damageMultiplierByLevel:
+        - 0.55
+        - 0.6
+        - 0.65
+        - 0.7
+        - 0.75
+        - 0.8
+        - 0.85
+        maxFireRateMultiplier: 2.5
+        spinUpDuration: 1.2
+        spinDownDuration: 0.6
+        heatUpDuration: 5
+        coolDownDuration: 1.5
+        overheatDuration: 1.8
+        maxHeatDamageMultiplier: 1.3
+        heatSmokeFrames:
+        - {fileID: -2027809807, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1031123363, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -663604380, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1542622495, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 55736755, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -139491255, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 2076485492, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 1653546122, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: 1866480510, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -615629594, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -773687724, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -1589905185, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -411116234, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        - {fileID: -341473871, guid: 3f16268860c49004c94882c8cea905a3, type: 3}
+        heatGaugeHudPrefab: {fileID: 7517894813996930850, guid: 0dd3939560b24e24db92e7243eef460e, type: 3}
+        heatBarPrefab: {fileID: 1784070149306849538, guid: c5e58c0a87868334692bd9549c891ac6, type: 3}

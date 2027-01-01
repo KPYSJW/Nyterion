@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 28
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -101,7 +101,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1306
-        y: 122
+        y: 114
         width: 56
         height: 65
       alignment: 9
@@ -122,7 +122,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 767
-        y: 209
+        y: 201
         width: 74
         height: 89
       alignment: 9
@@ -143,7 +143,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 785
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -164,7 +164,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 785
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -185,7 +185,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 785
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -206,7 +206,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 785
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -227,7 +227,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 842
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -248,7 +248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 842
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -269,7 +269,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 842
-        y: 119
+        y: 111
         width: 55
         height: 68
       alignment: 9
@@ -290,7 +290,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1100
-        y: 120
+        y: 112
         width: 57
         height: 67
       alignment: 9
@@ -310,8 +310,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw1_10
       rect:
         serializedVersion: 2
-        x: 239
-        y: 54
+        x: 25
+        y: 46
         width: 49
         height: 60
       alignment: 9
@@ -331,8 +331,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw1_11
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 59
+        x: 879
+        y: 51
         width: 38
         height: 55
       alignment: 9
@@ -352,8 +352,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw2_0
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 62
+        x: 1263
+        y: 54
         width: 46
         height: 52
       alignment: 9
@@ -374,7 +374,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1074
-        y: 218
+        y: 210
         width: 67
         height: 80
       alignment: 9
@@ -395,7 +395,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1074
-        y: 218
+        y: 210
         width: 67
         height: 80
       alignment: 9
@@ -416,7 +416,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 976
-        y: 217
+        y: 209
         width: 61
         height: 81
       alignment: 9
@@ -437,7 +437,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1159
-        y: 120
+        y: 112
         width: 57
         height: 67
       alignment: 9
@@ -458,7 +458,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1159
-        y: 120
+        y: 112
         width: 57
         height: 67
       alignment: 9
@@ -478,8 +478,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw2_6
       rect:
         serializedVersion: 2
-        x: 290
-        y: 54
+        x: 76
+        y: 46
         width: 49
         height: 60
       alignment: 9
@@ -499,8 +499,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw2_7
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 59
+        x: 919
+        y: 51
         width: 38
         height: 55
       alignment: 9
@@ -520,8 +520,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Claw2_8
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 59
+        x: 919
+        y: 51
         width: 38
         height: 55
       alignment: 9
@@ -541,8 +541,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_0
       rect:
         serializedVersion: 2
-        x: 639
-        y: 12
+        x: 92
+        y: 4
         width: 42
         height: 39
       alignment: 9
@@ -562,8 +562,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_1
       rect:
         serializedVersion: 2
-        x: 683
-        y: 12
+        x: 136
+        y: 4
         width: 42
         height: 39
       alignment: 9
@@ -583,8 +583,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_2
       rect:
         serializedVersion: 2
-        x: 727
-        y: 12
+        x: 180
+        y: 4
         width: 43
         height: 39
       alignment: 9
@@ -604,8 +604,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_3
       rect:
         serializedVersion: 2
-        x: 549
-        y: 11
+        x: 2
+        y: 3
         width: 43
         height: 40
       alignment: 9
@@ -625,8 +625,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_4
       rect:
         serializedVersion: 2
-        x: 594
-        y: 11
+        x: 47
+        y: 3
         width: 43
         height: 40
       alignment: 9
@@ -646,8 +646,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_5
       rect:
         serializedVersion: 2
-        x: 412
-        y: 10
+        x: 1885
+        y: 65
         width: 43
         height: 41
       alignment: 9
@@ -667,8 +667,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_6
       rect:
         serializedVersion: 2
-        x: 457
-        y: 10
+        x: 1930
+        y: 65
         width: 44
         height: 41
       alignment: 9
@@ -688,8 +688,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_7
       rect:
         serializedVersion: 2
-        x: 503
-        y: 10
+        x: 1976
+        y: 65
         width: 44
         height: 41
       alignment: 9
@@ -709,8 +709,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_8
       rect:
         serializedVersion: 2
-        x: 269
-        y: 9
+        x: 1742
+        y: 64
         width: 45
         height: 42
       alignment: 9
@@ -730,8 +730,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_9
       rect:
         serializedVersion: 2
-        x: 316
-        y: 9
+        x: 1789
+        y: 64
         width: 46
         height: 42
       alignment: 9
@@ -751,8 +751,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_10
       rect:
         serializedVersion: 2
-        x: 364
-        y: 9
+        x: 1837
+        y: 64
         width: 46
         height: 42
       alignment: 9
@@ -772,8 +772,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_11
       rect:
         serializedVersion: 2
-        x: 121
-        y: 8
+        x: 1594
+        y: 63
         width: 46
         height: 43
       alignment: 9
@@ -793,8 +793,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_12
       rect:
         serializedVersion: 2
-        x: 169
-        y: 8
+        x: 1642
+        y: 63
         width: 46
         height: 43
       alignment: 9
@@ -814,8 +814,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_13
       rect:
         serializedVersion: 2
-        x: 1928
-        y: 66
+        x: 1360
+        y: 58
         width: 47
         height: 48
       alignment: 9
@@ -835,8 +835,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_14
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 62
+        x: 1311
+        y: 54
         width: 47
         height: 52
       alignment: 9
@@ -856,8 +856,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_15
       rect:
         serializedVersion: 2
-        x: 768
-        y: 56
+        x: 554
+        y: 48
         width: 96
         height: 58
       alignment: 9
@@ -877,8 +877,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_16
       rect:
         serializedVersion: 2
-        x: 341
-        y: 54
+        x: 127
+        y: 46
         width: 95
         height: 60
       alignment: 9
@@ -898,8 +898,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_17
       rect:
         serializedVersion: 2
-        x: 1767
-        y: 126
+        x: 1702
+        y: 118
         width: 103
         height: 61
       alignment: 9
@@ -919,8 +919,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_18
       rect:
         serializedVersion: 2
-        x: 438
-        y: 54
+        x: 224
+        y: 46
         width: 98
         height: 60
       alignment: 9
@@ -940,8 +940,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_19
       rect:
         serializedVersion: 2
-        x: 538
-        y: 54
+        x: 324
+        y: 46
         width: 103
         height: 60
       alignment: 9
@@ -962,7 +962,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1538
-        y: 124
+        y: 116
         width: 103
         height: 63
       alignment: 9
@@ -982,8 +982,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Aura_21
       rect:
         serializedVersion: 2
-        x: 643
-        y: 54
+        x: 429
+        y: 46
         width: 102
         height: 60
       alignment: 9
@@ -1004,7 +1004,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 899
-        y: 119
+        y: 111
         width: 93
         height: 68
       alignment: 9
@@ -1025,7 +1025,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1782
-        y: 227
+        y: 219
         width: 129
         height: 71
       alignment: 9
@@ -1046,7 +1046,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 215
-        y: 118
+        y: 110
         width: 114
         height: 69
       alignment: 9
@@ -1067,7 +1067,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 331
-        y: 118
+        y: 110
         width: 106
         height: 69
       alignment: 9
@@ -1088,7 +1088,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 994
-        y: 119
+        y: 111
         width: 104
         height: 68
       alignment: 9
@@ -1109,7 +1109,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 439
-        y: 118
+        y: 110
         width: 120
         height: 69
       alignment: 9
@@ -1130,7 +1130,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 561
-        y: 118
+        y: 110
         width: 114
         height: 69
       alignment: 9
@@ -1151,7 +1151,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 677
-        y: 118
+        y: 110
         width: 106
         height: 69
       alignment: 9
@@ -1172,7 +1172,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1913
-        y: 227
+        y: 219
         width: 104
         height: 71
       alignment: 9
@@ -1193,7 +1193,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 116
+        y: 108
         width: 120
         height: 71
       alignment: 9
@@ -1213,8 +1213,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Roar_10
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 126
+        x: 1807
+        y: 118
         width: 100
         height: 61
       alignment: 9
@@ -1234,8 +1234,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Roar_11
       rect:
         serializedVersion: 2
-        x: 1507
-        y: 61
+        x: 1059
+        y: 53
         width: 100
         height: 53
       alignment: 9
@@ -1255,8 +1255,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Roar_12
       rect:
         serializedVersion: 2
-        x: 866
-        y: 56
+        x: 652
+        y: 48
         width: 100
         height: 58
       alignment: 9
@@ -1276,8 +1276,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Roar_13
       rect:
         serializedVersion: 2
-        x: 1609
-        y: 61
+        x: 1161
+        y: 53
         width: 100
         height: 53
       alignment: 9
@@ -1297,12 +1297,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_0
       rect:
         serializedVersion: 2
-        x: 1337
-        y: 60
-        width: 68
-        height: 54
+        x: 492
+        y: 13
+        width: 46
+        height: 30
       alignment: 9
-      pivot: {x: 0.441176, y: 0.500000}
+      pivot: {x: 0.456522, y: 0.533333}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1318,12 +1318,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_1
       rect:
         serializedVersion: 2
-        x: 1865
-        y: 64
-        width: 61
-        height: 50
+        x: 540
+        y: 15
+        width: 43
+        height: 28
       alignment: 9
-      pivot: {x: 0.442623, y: 0.500000}
+      pivot: {x: 0.465116, y: 0.535714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1339,12 +1339,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_2
       rect:
         serializedVersion: 2
-        x: 1711
-        y: 61
-        width: 55
-        height: 53
+        x: 585
+        y: 17
+        width: 42
+        height: 26
       alignment: 9
-      pivot: {x: 0.454545, y: 0.584906}
+      pivot: {x: 0.452381, y: 0.576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1360,12 +1360,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_3
       rect:
         serializedVersion: 2
-        x: 1974
-        y: 126
-        width: 48
-        height: 61
+        x: 402
+        y: 11
+        width: 38
+        height: 32
       alignment: 9
-      pivot: {x: 0.458333, y: 0.475410}
+      pivot: {x: 0.447368, y: 0.406250}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1381,12 +1381,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_4
       rect:
         serializedVersion: 2
-        x: 1702
-        y: 125
-        width: 63
-        height: 62
+        x: 225
+        y: 6
+        width: 43
+        height: 37
       alignment: 9
-      pivot: {x: 0.301587, y: 0.500000}
+      pivot: {x: 0.488372, y: 0.513514}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1402,12 +1402,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_5
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 59
-        width: 79
-        height: 55
+        x: 270
+        y: 7
+        width: 42
+        height: 36
       alignment: 9
-      pivot: {x: 0.493671, y: 0.509091}
+      pivot: {x: 0.500000, y: 0.527778}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1423,12 +1423,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_6
       rect:
         serializedVersion: 2
-        x: 968
-        y: 57
-        width: 81
-        height: 57
+        x: 336
+        y: 9
+        width: 42
+        height: 34
       alignment: 9
-      pivot: {x: 0.444444, y: 0.438596}
+      pivot: {x: 0.523810, y: 0.529412}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1444,12 +1444,12 @@ TextureImporter:
       name: TigerPawSpecial_Poison_Pull_7
       rect:
         serializedVersion: 2
-        x: 2
-        y: 53
-        width: 74
-        height: 61
+        x: 442
+        y: 11
+        width: 48
+        height: 32
       alignment: 9
-      pivot: {x: 0.445946, y: 0.508197}
+      pivot: {x: 0.458333, y: 0.531250}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1465,8 +1465,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_0
       rect:
         serializedVersion: 2
-        x: 67
-        y: 6
+        x: 1540
+        y: 61
         width: 52
         height: 45
       alignment: 9
@@ -1486,8 +1486,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_1
       rect:
         serializedVersion: 2
-        x: 2
-        y: 4
+        x: 1475
+        y: 59
         width: 63
         height: 47
       alignment: 9
@@ -1507,8 +1507,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_2
       rect:
         serializedVersion: 2
-        x: 78
-        y: 53
+        x: 1909
+        y: 118
         width: 64
         height: 61
       alignment: 9
@@ -1529,7 +1529,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1364
-        y: 122
+        y: 114
         width: 76
         height: 65
       alignment: 9
@@ -1550,7 +1550,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1457
-        y: 224
+        y: 216
         width: 76
         height: 74
       alignment: 9
@@ -1571,7 +1571,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1674
-        y: 226
+        y: 218
         width: 74
         height: 72
       alignment: 9
@@ -1592,7 +1592,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1387
-        y: 223
+        y: 215
         width: 68
         height: 75
       alignment: 9
@@ -1613,7 +1613,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1643
-        y: 124
+        y: 116
         width: 57
         height: 63
       alignment: 9
@@ -1633,8 +1633,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_8
       rect:
         serializedVersion: 2
-        x: 1051
-        y: 58
+        x: 754
+        y: 50
         width: 50
         height: 56
       alignment: 9
@@ -1654,8 +1654,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_9
       rect:
         serializedVersion: 2
-        x: 1407
-        y: 60
+        x: 959
+        y: 52
         width: 39
         height: 54
       alignment: 9
@@ -1675,8 +1675,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD0_10
       rect:
         serializedVersion: 2
-        x: 772
-        y: 16
+        x: 314
+        y: 8
         width: 20
         height: 35
       alignment: 9
@@ -1696,8 +1696,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_0
       rect:
         serializedVersion: 2
-        x: 217
-        y: 8
+        x: 1690
+        y: 63
         width: 50
         height: 43
       alignment: 9
@@ -1717,8 +1717,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_1
       rect:
         serializedVersion: 2
-        x: 1977
-        y: 66
+        x: 1409
+        y: 58
         width: 64
         height: 48
       alignment: 9
@@ -1738,8 +1738,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_2
       rect:
         serializedVersion: 2
-        x: 144
-        y: 53
+        x: 1975
+        y: 118
         width: 70
         height: 61
       alignment: 9
@@ -1760,7 +1760,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1442
-        y: 122
+        y: 114
         width: 75
         height: 65
       alignment: 9
@@ -1781,7 +1781,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1535
-        y: 224
+        y: 216
         width: 74
         height: 74
       alignment: 9
@@ -1802,7 +1802,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1242
-        y: 221
+        y: 213
         width: 71
         height: 77
       alignment: 9
@@ -1823,7 +1823,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1315
-        y: 222
+        y: 214
         width: 70
         height: 76
       alignment: 9
@@ -1844,7 +1844,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1218
-        y: 120
+        y: 112
         width: 59
         height: 67
       alignment: 9
@@ -1864,8 +1864,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_8
       rect:
         serializedVersion: 2
-        x: 1103
-        y: 58
+        x: 806
+        y: 50
         width: 47
         height: 56
       alignment: 9
@@ -1885,8 +1885,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_9
       rect:
         serializedVersion: 2
-        x: 1448
-        y: 60
+        x: 1000
+        y: 52
         width: 38
         height: 54
       alignment: 9
@@ -1906,8 +1906,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveD2_10
       rect:
         serializedVersion: 2
-        x: 794
-        y: 17
+        x: 380
+        y: 9
         width: 20
         height: 34
       alignment: 9
@@ -1928,7 +1928,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1519
-        y: 123
+        y: 115
         width: 17
         height: 64
       alignment: 9
@@ -1949,7 +1949,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1279
-        y: 121
+        y: 113
         width: 25
         height: 66
       alignment: 9
@@ -1970,7 +1970,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1643
-        y: 225
+        y: 217
         width: 29
         height: 73
       alignment: 9
@@ -1991,7 +1991,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1143
-        y: 219
+        y: 211
         width: 31
         height: 79
       alignment: 9
@@ -2012,7 +2012,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 906
-        y: 213
+        y: 205
         width: 33
         height: 85
       alignment: 9
@@ -2033,7 +2033,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 562
-        y: 203
+        y: 195
         width: 34
         height: 95
       alignment: 9
@@ -2054,7 +2054,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 498
-        y: 201
+        y: 193
         width: 29
         height: 97
       alignment: 9
@@ -2075,7 +2075,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 180
-        y: 197
+        y: 189
         width: 30
         height: 101
       alignment: 9
@@ -2096,7 +2096,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 212
-        y: 197
+        y: 189
         width: 31
         height: 101
       alignment: 9
@@ -2117,7 +2117,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 843
-        y: 209
+        y: 201
         width: 27
         height: 89
       alignment: 9
@@ -2138,7 +2138,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 189
+        y: 181
         width: 27
         height: 109
       alignment: 9
@@ -2158,8 +2158,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveB1_0
       rect:
         serializedVersion: 2
-        x: 747
-        y: 55
+        x: 533
+        y: 47
         width: 19
         height: 59
       alignment: 9
@@ -2180,7 +2180,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 161
-        y: 117
+        y: 109
         width: 25
         height: 70
       alignment: 9
@@ -2201,7 +2201,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1750
-        y: 226
+        y: 218
         width: 30
         height: 72
       alignment: 9
@@ -2222,7 +2222,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1176
-        y: 219
+        y: 211
         width: 30
         height: 79
       alignment: 9
@@ -2243,7 +2243,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 872
-        y: 211
+        y: 203
         width: 32
         height: 87
       alignment: 9
@@ -2264,7 +2264,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 435
-        y: 200
+        y: 192
         width: 33
         height: 98
       alignment: 9
@@ -2285,7 +2285,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 635
-        y: 204
+        y: 196
         width: 33
         height: 94
       alignment: 9
@@ -2306,7 +2306,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 470
-        y: 200
+        y: 192
         width: 26
         height: 98
       alignment: 9
@@ -2327,7 +2327,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 279
-        y: 198
+        y: 190
         width: 27
         height: 100
       alignment: 9
@@ -2348,7 +2348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 31
-        y: 189
+        y: 181
         width: 27
         height: 109
       alignment: 9
@@ -2369,7 +2369,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 122
-        y: 191
+        y: 183
         width: 26
         height: 107
       alignment: 9
@@ -2389,8 +2389,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveB2_0
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 58
+        x: 855
+        y: 50
         width: 22
         height: 56
       alignment: 9
@@ -2411,7 +2411,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 188
-        y: 117
+        y: 109
         width: 25
         height: 70
       alignment: 9
@@ -2432,7 +2432,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 124
-        y: 116
+        y: 108
         width: 35
         height: 71
       alignment: 9
@@ -2453,7 +2453,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1208
-        y: 220
+        y: 212
         width: 32
         height: 78
       alignment: 9
@@ -2474,7 +2474,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 941
-        y: 213
+        y: 205
         width: 33
         height: 85
       alignment: 9
@@ -2495,7 +2495,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 730
-        y: 207
+        y: 199
         width: 35
         height: 91
       alignment: 9
@@ -2516,7 +2516,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 697
-        y: 205
+        y: 197
         width: 31
         height: 93
       alignment: 9
@@ -2537,7 +2537,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 529
-        y: 202
+        y: 194
         width: 31
         height: 96
       alignment: 9
@@ -2558,7 +2558,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 90
-        y: 190
+        y: 182
         width: 30
         height: 108
       alignment: 9
@@ -2579,7 +2579,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 60
-        y: 189
+        y: 181
         width: 28
         height: 109
       alignment: 9
@@ -2600,7 +2600,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 191
+        y: 183
         width: 28
         height: 107
       alignment: 9
@@ -2620,8 +2620,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveB3_0
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 60
+        x: 1040
+        y: 52
         width: 17
         height: 54
       alignment: 9
@@ -2641,8 +2641,8 @@ TextureImporter:
       name: TigerPawSpecial_Poison_WaveB3_1
       rect:
         serializedVersion: 2
-        x: 216
-        y: 53
+        x: 2
+        y: 45
         width: 21
         height: 61
       alignment: 9
@@ -2663,7 +2663,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1611
-        y: 224
+        y: 216
         width: 30
         height: 74
       alignment: 9
@@ -2684,7 +2684,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1039
-        y: 217
+        y: 209
         width: 33
         height: 81
       alignment: 9
@@ -2705,7 +2705,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 598
-        y: 203
+        y: 195
         width: 35
         height: 95
       alignment: 9
@@ -2726,7 +2726,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 336
-        y: 199
+        y: 191
         width: 31
         height: 99
       alignment: 9
@@ -2747,7 +2747,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 670
-        y: 204
+        y: 196
         width: 25
         height: 94
       alignment: 9
@@ -2768,7 +2768,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 308
-        y: 198
+        y: 190
         width: 26
         height: 100
       alignment: 9
@@ -2789,7 +2789,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 369
-        y: 199
+        y: 191
         width: 32
         height: 99
       alignment: 9
@@ -2810,7 +2810,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 245
-        y: 197
+        y: 189
         width: 32
         height: 101
       alignment: 9
@@ -2831,7 +2831,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 403
-        y: 199
+        y: 191
         width: 30
         height: 99
       alignment: 9

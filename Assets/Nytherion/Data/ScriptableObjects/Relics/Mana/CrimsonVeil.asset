@@ -11,22 +11,40 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
   m_Name: CrimsonVeil
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   relicName: CrimsonVeil
-  koreanName: "\ud54f\ube5b \uc7a5\ub9c9"
-  englishName: "Crimson Veil"
-  description_KR: "[체력 피격 시]\n• 마나 +12 회복 (레벨당 +2)"
-  description_EN: "[On Health Damage]\n• Restore +12 Mana (+2 / Lv)"
+  koreanName: "\uD54F\uBE5B \uC7A5\uB9C9"
+  englishName: Crimson Veil
+  description_KR: "[\uCCB4\uB825 \uD53C\uACA9 \uC2DC]\n\u2022 \uB9C8\uB098 +12 \uD68C\uBCF5
+    (\uB808\uBCA8\uB2F9 +2)"
+  description_EN: "[On Health Damage]\n\u2022 Restore +12 Mana (+2 / Lv)"
   Image: {fileID: 21300000, guid: bf7aed653da0487fac39d602764411d5, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - condition:
+  - description_KR: 
+    description_EN: 
+    condition:
       rid: -2
     effects:
     - rid: 1001
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
   shape:
   - {x: 0, y: 0}
   preserveCustomInfluenceZones: 0
@@ -43,9 +61,10 @@ MonoBehaviour:
   - offset: {x: -1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId:
+  synergySeriesId: 
   synergySetBonusData: {fileID: 0}
-  unlockMilestoneID:
+  unlockMilestoneID: 
+  keywords: 256
   references:
     version: 2
     RefIds:

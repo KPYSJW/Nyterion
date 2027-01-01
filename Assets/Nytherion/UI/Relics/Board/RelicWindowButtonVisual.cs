@@ -16,8 +16,8 @@ namespace Nytherion.UI.RelicBoard
         [SerializeField] private Sprite hoverSprite;
         [SerializeField] private Sprite disabledSprite;
         [SerializeField] private Sprite openSprite;
-        [SerializeField] private Color normalTextColor = new Color32(0xF0, 0xE4, 0xD0, 0xFF);
-        [SerializeField] private Color disabledTextColor = new Color32(0x6A, 0x61, 0x56, 0xFF);
+        [SerializeField] private Color normalTextColor = new Color32(0xE6, 0xF4, 0xF8, 0xFF);
+        [SerializeField] private Color disabledTextColor = new Color32(0x66, 0x70, 0x7F, 0xFF);
         [SerializeField] private bool overrideTextColor;
 
         private bool hovered;
