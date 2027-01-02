@@ -177,6 +177,10 @@ public class GameSceneLifetimeScope : LifetimeScope
                     .AsSelf();
         }
 
+        builder.RegisterComponentInHierarchy<RelicGachaUI>()
+                .AsImplementedInterfaces()
+                .AsSelf();
+
         if (globalUIManagerPrefab != null)
         {
             builder.RegisterComponentInNewPrefab(globalUIManagerPrefab, Lifetime.Singleton).AsSelf();

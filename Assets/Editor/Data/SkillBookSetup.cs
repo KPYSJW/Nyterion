@@ -70,24 +70,21 @@ namespace Nytherion.Editor
 
         // 확정 디자인 좌표 (기준 해상도 1920x1080, SkillPanel 중심 기준, 위가 +)
         private static readonly Vector2 BookPanelSize = new Vector2(1470f, 1026f);
-        private static readonly Vector2 EquipTitlePos = new Vector2(-342f, 370f);
-        private static readonly Vector2 StorageTitlePos = new Vector2(342f, 370f);
-        private static readonly Vector2 TitleSize = new Vector2(300f, 48f);
         private static readonly Vector2 EquipSlotSize = new Vector2(174f, 174f);
-        private static readonly Vector2 EquipSlotQPos = new Vector2(-342f, 162f);
-        private static readonly Vector2 EquipSlotEPos = new Vector2(-522f, -150f);
-        private static readonly Vector2 EquipSlotRPos = new Vector2(-162f, -150f);
+        private static readonly Vector2 EquipSlotQPos = new Vector2(-342f, 210f);
+        private static readonly Vector2 EquipSlotEPos = new Vector2(-522f, -102f);
+        private static readonly Vector2 EquipSlotRPos = new Vector2(-162f, -102f);
         private static readonly Vector2 KeyBadgeOffset = new Vector2(0f, -96f);
         private static readonly Vector2 KeyBadgeSize = new Vector2(78f, 78f);
-        private static readonly Vector2 StorageGridPos = new Vector2(342f, 18f);
+        private static readonly Vector2 StorageGridPos = new Vector2(342f, 78f);
         private static readonly Vector2 StorageGridSize = new Vector2(534f, 534f);
         private static readonly Vector2 StorageDropAreaPos = new Vector2(342f, 30f);
         private static readonly Vector2 StorageDropAreaSize = new Vector2(594f, 786f);
-        private static readonly Vector2 PrevButtonPos = new Vector2(210f, -306f);
-        private static readonly Vector2 NextButtonPos = new Vector2(474f, -306f);
-        private static readonly Vector2 PageTextPos = new Vector2(342f, -307f);
+        private static readonly Vector2 PrevButtonPos = new Vector2(114f, -246f);
+        private static readonly Vector2 NextButtonPos = new Vector2(378f, -246f);
+        private static readonly Vector2 PageTextPos = new Vector2(246f, -247f);
         private static readonly Vector2 PageTextSize = new Vector2(150f, 48f);
-        private static readonly Vector2 SortButtonPos = new Vector2(570f, 372f);
+        private static readonly Vector2 SortButtonPos = new Vector2(570f, -246f);
         private static readonly Vector2 SmallButtonSize = new Vector2(78f, 78f);
 
         private static readonly Color32 KeyTextColor = new Color32(255, 240, 180, 255);   // #FFF0B4
@@ -786,11 +783,9 @@ namespace Nytherion.Editor
             dropImage.color = new Color(1f, 1f, 1f, 0f);
             dropImage.raycastTarget = true;
 
-            // 3. 제목 "장착" / "보관함" (36px Bold 흰색, 가운데 정렬, 300x48, (-342,370) / (342,370))
-            TMP_Text equipTitle = EnsureTitleText(panelTransform, "EquipTitle", boldFont, EquipTitlePos,
-                "ui.skill.equipped", "장착", "Equipped");
-            TMP_Text storageTitle = EnsureTitleText(panelTransform, "StorageTitle", boldFont, StorageTitlePos,
-                "ui.skill.storage", "보관함", "Storage");
+            // 3. 기존 제목 "장착" / "보관함" 제거 (다른 참조가 없으므로 씬에서 삭제, 번역 키는 유지)
+            RemoveOrHideTitleObject(panelTransform, "EquipTitle");
+            RemoveOrHideTitleObject(panelTransform, "StorageTitle");
 
             // 4. 장착 칸 Q / E / R (기존 slotIndex↔키 대응 유지, 위치만 이동)
             for (int i = 0; i < refs.equipSlots.Length; i++)
@@ -865,8 +860,6 @@ namespace Nytherion.Editor
             var keepSet = new HashSet<Transform>
             {
                 dropRect,
-                equipTitle.transform,
-                storageTitle.transform,
                 contentRect,
             };
             foreach (SkillSlotUI slot in refs.equipSlots)
@@ -889,8 +882,6 @@ namespace Nytherion.Editor
 
             // Sibling 순서 보장: StorageDropArea가 맨 뒤(인덱스 0)여서 칸·버튼 입력을 막지 않음
             dropRect.SetSiblingIndex(0);
-            equipTitle.transform.SetAsLastSibling();
-            storageTitle.transform.SetAsLastSibling();
             foreach (SkillSlotUI slot in refs.equipSlots)
             {
                 if (slot != null) slot.transform.SetAsLastSibling();
@@ -943,49 +934,11 @@ namespace Nytherion.Editor
             }
         }
 
-        private static TMP_Text EnsureTitleText(
-            Transform parent,
-            string name,
-            TMP_FontAsset boldFont,
-            Vector2 pos,
-            string locKey,
-            string kr,
-            string en)
+        private static void RemoveOrHideTitleObject(Transform parent, string name)
         {
             Transform existing = parent.Find(name);
-            GameObject go;
-            if (existing != null && existing.GetComponent<TMP_Text>() != null)
-            {
-                go = existing.gameObject;
-            }
-            else
-            {
-                go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-                go.layer = parent.gameObject.layer;
-                go.transform.SetParent(parent, false);
-            }
-
-            go.SetActive(true);
-            RectTransform rect = (RectTransform)go.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = pos;
-            rect.sizeDelta = TitleSize;
-            rect.localScale = Vector3.one;
-
-            TMP_Text text = go.GetComponent<TMP_Text>();
-            text.font = boldFont;
-            text.fontSize = 36f;
-            text.fontStyle = FontStyles.Normal;
-            text.color = Color.white;
-            text.alignment = TextAlignmentOptions.Center;
-            text.enableWordWrapping = false;
-            text.overflowMode = TextOverflowModes.Overflow;
-            text.raycastTarget = false;
-            text.text = kr;
-
-            LocalizedTMPText localized = go.GetComponent<LocalizedTMPText>() ?? go.AddComponent<LocalizedTMPText>();
-            localized.Configure(LocalizationTables.UI, locKey, kr, en);
-            return text;
+            if (existing == null) return;
+            Object.DestroyImmediate(existing.gameObject);
         }
 
         private static void ConfigureBookButton(
@@ -1206,14 +1159,12 @@ namespace Nytherion.Editor
             if (panel.GetComponent<Image>().sprite != sprites["Skill_Book.png"])
                 issues.Add("SkillPanel sprite != Skill_Book");
 
-            TMP_Text equipTitle = panel.Find("EquipTitle")?.GetComponent<TMP_Text>();
-            TMP_Text storageTitle = panel.Find("StorageTitle")?.GetComponent<TMP_Text>();
-            CheckRect("EquipTitle", equipTitle?.rectTransform, EquipTitlePos, TitleSize);
-            CheckRect("StorageTitle", storageTitle?.rectTransform, StorageTitlePos, TitleSize);
-            if (equipTitle == null || !Mathf.Approximately(equipTitle.fontSize, 36f) || equipTitle.GetComponent<LocalizedTMPText>() == null)
-                issues.Add("EquipTitle 폰트/번역 누락");
-            if (storageTitle == null || !Mathf.Approximately(storageTitle.fontSize, 36f) || storageTitle.GetComponent<LocalizedTMPText>() == null)
-                issues.Add("StorageTitle 폰트/번역 누락");
+            Transform equipTitle = panel.Find("EquipTitle");
+            Transform storageTitle = panel.Find("StorageTitle");
+            if (equipTitle != null && equipTitle.gameObject.activeSelf)
+                issues.Add("EquipTitle이 아직 활성화되어 있음");
+            if (storageTitle != null && storageTitle.gameObject.activeSelf)
+                issues.Add("StorageTitle이 아직 활성화되어 있음");
 
             CheckRect("StorageDropArea", (RectTransform)refs.storageDropArea?.transform, StorageDropAreaPos, StorageDropAreaSize);
             if (refs.storageDropArea.transform.GetSiblingIndex() != 0)
@@ -1319,7 +1270,7 @@ namespace Nytherion.Editor
                 issues.Add($"SkillStorageSlot size={spRect.sizeDelta} != (120,120)");
 
             record(issues.Count == 0, "LayoutAndPrefab", issues.Count == 0
-                ? "디스크 재로드 씬 기준 SkillPanel·제목·장착칸(자식 포함)·단축키(36px)·보관함·버튼·쪽번호·StorageDropArea·SkillTooltip 모두 일치"
+                ? "디스크 재로드 씬 기준 SkillPanel·제목제거·장착칸(자식 포함)·단축키(36px)·보관함·버튼·쪽번호·StorageDropArea·SkillTooltip 모두 일치"
                 : string.Join("; ", issues));
             record(keyMapOk, "EquipKeyMapping", string.Join(", ", keySummary));
         }

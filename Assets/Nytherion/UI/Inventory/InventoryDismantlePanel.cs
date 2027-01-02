@@ -19,8 +19,8 @@ namespace Nytherion.UI.Inventory
     public class InventoryDismantlePanel : MonoBehaviour, IDropHandler, IScrollHandler
     {
         [Header("분해 보상")]
-        [Tooltip("장비 기본 가치 대비 지급할 골드 비율입니다. 0.7은 70%입니다.")]
-        [SerializeField, Min(0f)] private float valueRatio = 0.7f;
+        [Tooltip("장비 기본 가치 대비 지급할 골드 비율입니다. 0.15는 15%입니다.")]
+        [SerializeField, Min(0f)] private float valueRatio = InventoryDataManager.EquipmentRefundRatio;
         [Header("UI 참조")]
         [SerializeField] private Transform slotParent;
         [SerializeField] private DismantleSlotUI slotTemplate;
@@ -34,7 +34,10 @@ namespace Nytherion.UI.Inventory
         [SerializeField] private Button previousPageButton;
         [SerializeField] private Button nextPageButton;
         [SerializeField] private TMP_Text pageText;
-        [SerializeField, Min(1)] private int slotsPerPage = 25;
+        [SerializeField, Min(1)] private int slotsPerPage = 15;
+        [Header("확정 분해창(B안)")]
+        [SerializeField] private bool useWindowDismantleLayout;
+        [SerializeField] private TMP_Text dismantleActionLabel;
 
         private readonly List<DismantleSlotUI> slots = new List<DismantleSlotUI>();
         private readonly HashSet<int> trackedStagedSlotIndices = new HashSet<int>();
@@ -53,6 +56,9 @@ namespace Nytherion.UI.Inventory
         private TMP_Text bulkStageButtonLabel;
         private TMP_Text emptyHintText;
         public bool IsOpen { get; private set; }
+        public int SlotsPerPage => slotsPerPage;
+        public int CurrentPage => currentPage;
+        public IReadOnlyList<DismantleSlotUI> Slots => slots;
         public event Action<bool> OnDismantleStateChanged;
 
         public void Initialize(InventoryDataManager inventory, CurrencyDataManager currency,
@@ -197,18 +203,28 @@ namespace Nytherion.UI.Inventory
         private void RefreshBulkStageButton()
         {
             if (bulkStageButton == null) return;
-            bulkStageButton.interactable = false;
-            if (inventory == null || maxRarityDropdown == null) return;
-            Rarity maxRarity = (Rarity)maxRarityDropdown.value;
-            for (int i = 0; i < inventory.MaxSlotCount; i++)
+            bool canStage = false;
+            if (inventory != null && maxRarityDropdown != null)
             {
-                var slot = inventory.GetSlot(i);
-                if (slot.count == 1 && slot.item is EquipmentData equipment &&
-                    equipment.rarity >= Rarity.Common && equipment.rarity <= maxRarity)
+                Rarity maxRarity = (Rarity)maxRarityDropdown.value;
+                for (int i = 0; i < inventory.MaxSlotCount; i++)
                 {
-                    bulkStageButton.interactable = true;
-                    return;
+                    var slot = inventory.GetSlot(i);
+                    if (slot.count == 1 && slot.item is EquipmentData equipment &&
+                        equipment.rarity >= Rarity.Common && equipment.rarity <= maxRarity)
+                    {
+                        canStage = true;
+                        break;
+                    }
                 }
+            }
+
+            bulkStageButton.interactable = canStage;
+            if (useWindowDismantleLayout && bulkStageButtonLabel != null)
+            {
+                bulkStageButtonLabel.color = canStage
+                    ? InventoryWindowLayout.PrimaryTextColor
+                    : InventoryWindowLayout.DisabledButtonTextColor;
             }
         }
 
@@ -229,6 +245,91 @@ namespace Nytherion.UI.Inventory
 
             int startIndex = currentPage * perPage;
             int visibleCount = Mathf.Clamp(items.Count - startIndex, 0, perPage);
+
+            if (useWindowDismantleLayout)
+            {
+                RefreshWindowSlots(items, startIndex, visibleCount, perPage);
+            }
+            else
+            {
+                RefreshLegacySlots(items, startIndex, visibleCount);
+            }
+
+            long gold = inventory.GetDismantleGold(valueRatio);
+            bool hasItems = items.Count > 0;
+            bool canDismantle = hasItems && currency != null && currency.IsInitialized &&
+                gold <= int.MaxValue - (long)currency.GetGold();
+            dismantleButton.interactable = canDismantle;
+            resetButton.interactable = hasItems;
+
+            if (useWindowDismantleLayout)
+            {
+                UpdateWindowDismantleButton(hasItems, canDismantle, gold);
+            }
+            else if (expectedGoldText != null)
+            {
+                expectedGoldText.text = LocalizationText.Get(
+                    LocalizationTables.UI,
+                    "ui.dismantle.expected_gold",
+                    "예상 획득 골드: {0:N0} G",
+                    "Expected Gold: {0:N0} G",
+                    gold);
+            }
+
+            if (emptyHint != null) emptyHint.SetActive(!hasItems);
+            UpdatePagination(pageCount);
+            RefreshBulkStageButton();
+        }
+
+        private void RefreshWindowSlots(
+            List<(int slotIndex, EquipmentData item)> items,
+            int startIndex,
+            int visibleCount,
+            int perPage)
+        {
+            while (slots.Count > perPage)
+            {
+                var extra = slots[slots.Count - 1];
+                slots.RemoveAt(slots.Count - 1);
+                extra.gameObject.SetActive(false);
+#if UNITY_EDITOR
+                if (!Application.isPlaying) { DestroyImmediate(extra.gameObject); continue; }
+#endif
+                Destroy(extra.gameObject);
+            }
+
+            while (slots.Count < perPage)
+            {
+                DismantleSlotUI slot = Instantiate(slotTemplate, slotParent);
+                slot.name = $"DismantleSlot_{slots.Count:00}";
+                slot.BindUIAudio(audioManager);
+                slot.gameObject.SetActive(true);
+                slots.Add(slot);
+            }
+
+            bool isEmpty = items.Count == 0;
+            for (int i = 0; i < perPage; i++)
+            {
+                DismantleSlotUI slot = slots[i];
+                // 비어 있을 때는 가운데 줄 5칸(5..9)을 숨겨 빈 안내 문구 자리를 비운다.
+                bool slotVisible = !isEmpty || i < 5 || i >= 10;
+                slot.SetSlotVisible(slotVisible);
+                if (i < visibleCount)
+                {
+                    slot.SetItem(items[startIndex + i].item, 1);
+                }
+                else
+                {
+                    slot.ClearSlot();
+                }
+            }
+        }
+
+        private void RefreshLegacySlots(
+            List<(int slotIndex, EquipmentData item)> items,
+            int startIndex,
+            int visibleCount)
+        {
             while (slots.Count > visibleCount)
             {
                 var slot = slots[slots.Count - 1];
@@ -250,19 +351,85 @@ namespace Nytherion.UI.Inventory
                 }
                 slots[i].SetItem(items[startIndex + i].item, 1);
             }
-            long gold = inventory.GetDismantleGold(valueRatio);
-            expectedGoldText.text = LocalizationText.Get(
-                LocalizationTables.UI,
-                "ui.dismantle.expected_gold",
-                "예상 획득 골드: {0:N0} G",
-                "Expected Gold: {0:N0} G",
-                gold);
-            dismantleButton.interactable = items.Count > 0 && currency != null && currency.IsInitialized &&
-                gold <= int.MaxValue - (long)currency.GetGold();
-            resetButton.interactable = items.Count > 0;
-            if (emptyHint != null) emptyHint.SetActive(items.Count == 0);
-            UpdatePagination(pageCount);
-            RefreshBulkStageButton();
+        }
+
+        private void UpdateWindowDismantleButton(bool hasItems, bool canDismantle, long gold)
+        {
+            CacheLocalizedLabels();
+            TMP_Text actionLabel = dismantleActionLabel != null ? dismantleActionLabel : dismantleButtonLabel;
+            float buttonWidthPx = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleSalvageSizeDots.x); // 265
+            float leftMarginPx = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleSalvageLabelLeftDots - InventoryWindowLayout.DismantleSalvagePosDots.x); // 25
+            float rightMarginPx = InventoryWindowLayout.Dots((InventoryWindowLayout.DismantleSalvagePosDots.x + InventoryWindowLayout.DismantleSalvageSizeDots.x) - InventoryWindowLayout.DismantleSalvageGoldRightDots); // 25
+            float centerYPx = -InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleBottomCenterYDots - InventoryWindowLayout.DismantleSalvagePosDots.y); // -37.5
+            float innerWidthPx = buttonWidthPx - leftMarginPx - rightMarginPx; // 215 (43 dots)
+
+            if (hasItems)
+            {
+                if (expectedGoldText != null)
+                {
+                    expectedGoldText.gameObject.SetActive(true);
+                    expectedGoldText.text = $"{gold:N0} G";
+                    expectedGoldText.color = canDismantle
+                        ? InventoryWindowLayout.GoldTextColor
+                        : InventoryWindowLayout.DisabledButtonTextColor;
+                    expectedGoldText.alignment = TextAlignmentOptions.Right;
+                    expectedGoldText.fontSize = InventoryWindowLayout.SmallFontSize;
+                    RectTransform goldRt = expectedGoldText.rectTransform;
+                    goldRt.anchorMin = goldRt.anchorMax = new Vector2(0f, 1f);
+                    goldRt.pivot = new Vector2(1f, 0.5f);
+                    goldRt.anchoredPosition = new Vector2(buttonWidthPx - rightMarginPx, centerYPx);
+                    goldRt.sizeDelta = new Vector2(innerWidthPx, 36f);
+                }
+
+                if (actionLabel != null)
+                {
+                    actionLabel.color = canDismantle
+                        ? InventoryWindowLayout.SalvageTextColor
+                        : InventoryWindowLayout.DisabledButtonTextColor;
+                    actionLabel.alignment = TextAlignmentOptions.Left;
+                    actionLabel.fontSize = InventoryWindowLayout.SmallFontSize;
+                    RectTransform labelRt = actionLabel.rectTransform;
+                    labelRt.anchorMin = labelRt.anchorMax = new Vector2(0f, 1f);
+                    labelRt.pivot = new Vector2(0f, 0.5f);
+                    labelRt.anchoredPosition = new Vector2(leftMarginPx, centerYPx);
+                    labelRt.sizeDelta = new Vector2(innerWidthPx, 36f);
+
+                    // 영어 "Dismantle" + 큰 골드처럼 두 문구가 43도트(215px)를 넘으면 겹치지 않게 함께 축소한다.
+                    if (expectedGoldText != null)
+                    {
+                        float labelW = actionLabel.GetPreferredValues(actionLabel.text).x;
+                        float goldW = expectedGoldText.GetPreferredValues(expectedGoldText.text).x;
+                        const float minGapPx = 8f;
+                        if (labelW + goldW + minGapPx > innerWidthPx && (labelW + goldW) > 0.01f)
+                        {
+                            float ratio = (innerWidthPx - minGapPx) / (labelW + goldW);
+                            float fittedSize = Mathf.Max(14f, Mathf.Floor(InventoryWindowLayout.SmallFontSize * ratio));
+                            actionLabel.fontSize = fittedSize;
+                            expectedGoldText.fontSize = fittedSize;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (expectedGoldText != null)
+                {
+                    expectedGoldText.gameObject.SetActive(false);
+                }
+
+                if (actionLabel != null)
+                {
+                    actionLabel.color = InventoryWindowLayout.DisabledButtonTextColor;
+                    actionLabel.alignment = TextAlignmentOptions.Center;
+                    actionLabel.fontSize = InventoryWindowLayout.SmallFontSize;
+                    RectTransform labelRt = actionLabel.rectTransform;
+                    labelRt.anchorMin = labelRt.anchorMax = new Vector2(0f, 1f);
+                    labelRt.pivot = new Vector2(0.5f, 0.5f);
+                    float centerXPx = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleSalvageCenterXDots - InventoryWindowLayout.DismantleSalvagePosDots.x);
+                    labelRt.anchoredPosition = new Vector2(centerXPx, centerYPx);
+                    labelRt.sizeDelta = new Vector2(innerWidthPx, 36f);
+                }
+            }
         }
 
         private int FindFirstAddedIndex(List<(int slotIndex, EquipmentData item)> items)
@@ -290,7 +457,12 @@ namespace Nytherion.UI.Inventory
         {
             if (previousPageButton != null) previousPageButton.interactable = currentPage > 0;
             if (nextPageButton != null) nextPageButton.interactable = currentPage + 1 < pageCount;
-            if (pageText != null) pageText.text = $"{currentPage + 1}/{pageCount}";
+            if (pageText != null)
+            {
+                pageText.text = useWindowDismantleLayout
+                    ? $"{currentPage + 1} / {pageCount}"
+                    : $"{currentPage + 1}/{pageCount}";
+            }
         }
 
         private void CacheLocalizedLabels()
@@ -300,8 +472,30 @@ namespace Nytherion.UI.Inventory
                 Transform header = transform.Find("Header");
                 if (header != null) headerText = header.GetComponent<TMP_Text>();
             }
-            if (dismantleButtonLabel == null && dismantleButton != null)
-                dismantleButtonLabel = dismantleButton.GetComponentInChildren<TMP_Text>(true);
+            if (dismantleActionLabel != null)
+            {
+                dismantleButtonLabel = dismantleActionLabel;
+            }
+            else if (dismantleButtonLabel == null && dismantleButton != null)
+            {
+                Transform labelChild = dismantleButton.transform.Find("Label");
+                if (labelChild != null)
+                {
+                    dismantleButtonLabel = labelChild.GetComponent<TMP_Text>();
+                }
+                else
+                {
+                    TMP_Text[] texts = dismantleButton.GetComponentsInChildren<TMP_Text>(true);
+                    for (int i = 0; i < texts.Length; i++)
+                    {
+                        if (texts[i] != expectedGoldText)
+                        {
+                            dismantleButtonLabel = texts[i];
+                            break;
+                        }
+                    }
+                }
+            }
             if (resetButtonLabel == null && resetButton != null)
                 resetButtonLabel = resetButton.GetComponentInChildren<TMP_Text>(true);
             if (bulkStageButtonLabel == null && bulkStageButton != null)
@@ -318,16 +512,24 @@ namespace Nytherion.UI.Inventory
                 headerText.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.title", "분해", "Dismantle");
             if (dismantleButtonLabel != null)
                 dismantleButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.action", "분해", "Dismantle");
-            if (resetButtonLabel != null)
+            if (resetButtonLabel != null && !useWindowDismantleLayout)
                 resetButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.reset", "초기화", "Reset");
             if (bulkStageButtonLabel != null)
                 bulkStageButtonLabel.text = LocalizationText.Get(LocalizationTables.UI, "ui.dismantle.bulk_stage", "일괄 등록", "Bulk Add");
             if (emptyHintText != null)
-                emptyHintText.text = LocalizationText.Get(
-                    LocalizationTables.UI,
-                    "ui.dismantle.empty_hint",
-                    "분해할 장비를\n드래그하거나\n우클릭하세요.",
-                    "Drag or right-click\nequipment to dismantle.");
+            {
+                emptyHintText.text = useWindowDismantleLayout
+                    ? LocalizationText.Get(
+                        LocalizationTables.UI,
+                        "ui.dismantle.empty_hint",
+                        "분해할 장비를 끌어다 놓거나\n오른쪽 클릭하세요",
+                        "Drag or right-click\nequipment to dismantle.")
+                    : LocalizationText.Get(
+                        LocalizationTables.UI,
+                        "ui.dismantle.empty_hint",
+                        "분해할 장비를\n드래그하거나\n우클릭하세요.",
+                        "Drag or right-click\nequipment to dismantle.");
+            }
 
             RefreshRarityDropdownOptions();
         }
@@ -357,6 +559,24 @@ namespace Nytherion.UI.Inventory
             }
             maxRarityDropdown.SetValueWithoutNotify(Mathf.Clamp(currentValue, 0, labels.Length - 1));
             maxRarityDropdown.RefreshShownValue();
+
+            if (useWindowDismantleLayout && maxRarityDropdown.captionText != null)
+            {
+                maxRarityDropdown.captionText.color = InventoryWindowLayout.PrimaryTextColor;
+                FitDropdownCaption(maxRarityDropdown.captionText);
+            }
+        }
+
+        private static void FitDropdownCaption(TMP_Text caption)
+        {
+            // 드롭다운 글자 영역(오른쪽 화살표 제외 약 54도트 = 270px)에 맞춰 영어 긴 문구도 넘치지 않게 한다.
+            const float maxCaptionWidthPx = 270f;
+            caption.fontSize = InventoryWindowLayout.SmallFontSize;
+            float pref = caption.GetPreferredValues(caption.text).x;
+            if (pref > maxCaptionWidthPx && pref > 0.01f)
+            {
+                caption.fontSize = Mathf.Max(16f, Mathf.Floor(InventoryWindowLayout.SmallFontSize * (maxCaptionWidthPx / pref)));
+            }
         }
 
         private void OnLanguageChanged()

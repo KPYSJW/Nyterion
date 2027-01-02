@@ -21,18 +21,20 @@ namespace Nytherion.Editor
         private const string RootObjectName = "KeyGuideHUD";
         private const string TargetCanvasName = "QuickSlotCanvas";
 
+        public static readonly float[] EntryPositionsX = { -135f, -45f, 45f, 135f };
+
         private static readonly (string childName, string assetPath, float posX)[] Entries =
         {
-            ("Inventory", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Inventory.png", -90f),
-            ("Relic", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Relic.png", -30f),
-            ("Skill", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Skill.png", 30f),
-            ("Progression", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Progression.png", 90f),
+            ("Inventory", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Inventory.png", EntryPositionsX[0]),
+            ("Relic", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Relic.png", EntryPositionsX[1]),
+            ("Skill", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Skill.png", EntryPositionsX[2]),
+            ("Progression", "Assets/Nytherion/Art/UI/HUD/KeyGuide/KeyGuide_Progression.png", EntryPositionsX[3]),
         };
 
-        private static readonly Vector2 IconSize = new Vector2(48f, 54f);
-        private static readonly Vector2 RootSize = new Vector2(228f, 54f);
-        private static readonly Vector2 RootAnchor = new Vector2(0.5f, 0f);
-        private static readonly Vector2 RootPosition = new Vector2(0f, 16f);
+        public static readonly Vector2 IconSize = new Vector2(72f, 81f);
+        public static readonly Vector2 RootSize = new Vector2(342f, 81f);
+        public static readonly Vector2 RootAnchor = new Vector2(0.5f, 0f);
+        public static readonly Vector2 RootPosition = new Vector2(0f, 16f);
 
         static KeyGuideHUDSetup() => EditorApplication.update += Update;
 

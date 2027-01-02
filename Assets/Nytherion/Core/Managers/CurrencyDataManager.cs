@@ -56,19 +56,64 @@ namespace Nytherion.Core.Managers
 
         public bool AddCurrency(CurrencyType currencyType, int amount)
         {
-            return AddCurrencyInternal(currencyType, amount, true);
+            return AddCurrencyInternal(currencyType, amount, true, false, true, isLoadingFromSave);
         }
 
         /// <summary>
-        /// 세트·초월 효과가 이미 계산한 추가 통화를 지급한다.
+        /// 세트·초월 효과가 이미 계산한 추가 통화나 분해·판매 환급 통화를 지급한다.
         /// 기존 유물의 골드 획득 보정을 다시 적용하지 않아 보너스 재귀를 방지한다.
         /// </summary>
-        public bool AddUnmodifiedCurrency(CurrencyType currencyType, int amount)
+        public bool AddUnmodifiedCurrency(CurrencyType currencyType, int amount, bool excludeGoldGainBonuses = false, bool requestSave = true)
         {
-            return AddCurrencyInternal(currencyType, amount, false);
+            return AddCurrencyInternal(currencyType, amount, false, excludeGoldGainBonuses, requestSave, isLoadingFromSave);
         }
 
-        private bool AddCurrencyInternal(CurrencyType currencyType, int amount, bool applyRelicBonuses)
+        /// <summary>
+        /// 원자적 거래 롤백 시 차감한 재화를 저장·보너스·알림 부작용 없이 복구한다.
+        /// </summary>
+        public bool RefundCurrencyWithoutSave(CurrencyType currencyType, int amount)
+        {
+            return AddCurrencyInternal(currencyType, amount, false, true, false, true);
+        }
+
+        /// <summary>
+        /// 원자적 거래 롤백 시 재화를 지정된 이전 값으로 저장·보너스·비무음 알림 없이 복원한다.
+        /// </summary>
+        public bool RestoreCurrencyWithoutSave(CurrencyType currencyType, int targetAmount)
+        {
+            if (!IsInitialized || targetAmount < 0) return false;
+
+            int oldAmount = GetCurrency(currencyType);
+            if (oldAmount == targetAmount) return true;
+
+            currencies[currencyType] = targetAmount;
+
+            try
+            {
+                NotifyDataChanged(new CurrencyChangeData
+                {
+                    currencyType = currencyType,
+                    oldAmount = oldAmount,
+                    newAmount = targetAmount,
+                    changeAmount = targetAmount - oldAmount,
+                    isSilent = true,
+                    excludeGoldGainBonuses = true
+                });
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"[CurrencyDataManager] 롤백 복원 알림 중 예외 무시: {error.Message}");
+            }
+            return true;
+        }
+
+        private bool AddCurrencyInternal(
+            CurrencyType currencyType,
+            int amount,
+            bool applyRelicBonuses,
+            bool excludeGoldGainBonuses,
+            bool requestSave,
+            bool silentNotification)
         {
             if (!IsInitialized || amount <= 0) return false;
 
@@ -133,17 +178,18 @@ namespace Nytherion.Core.Managers
                 oldAmount = oldAmount,
                 newAmount = newAmount,
                 changeAmount = amount,
-                isSilent = isLoadingFromSave
+                isSilent = silentNotification,
+                excludeGoldGainBonuses = excludeGoldGainBonuses
             });
 
-            if (saveLoadManager != null && !isLoadingFromSave)
+            if (requestSave && saveLoadManager != null && !isLoadingFromSave)
             {
                 saveLoadManager.RequestDeferredSave();
             }
             return true;
         }
 
-        public bool SpendCurrency(CurrencyType currencyType, int amount)
+        public bool SpendCurrency(CurrencyType currencyType, int amount, bool saveImmediately = true)
         {
             if (!IsInitialized || amount <= 0) return false;
 
@@ -167,7 +213,7 @@ namespace Nytherion.Core.Managers
                 isSilent = isLoadingFromSave
             });
 
-            if (saveLoadManager != null && !isLoadingFromSave)
+            if (saveImmediately && saveLoadManager != null && !isLoadingFromSave)
             {
                 saveLoadManager.SaveGame();
             }

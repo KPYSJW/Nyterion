@@ -14,10 +14,17 @@ namespace Nytherion.GamePlay.Skills
         [SerializeField] private Transform beamVisual;
         [SerializeField] private Animator beamAnimator;
 
+        private const float ReferenceHalfWidth = 0.75f;
+        private const float DefaultEndDuration = 0.25f;
+        private static readonly int AppearStateHash = Animator.StringToHash("Appear");
+        private static readonly int EndStateHash = Animator.StringToHash("End");
+
         internal SkillAudio Sounds { private get; set; }
         private ProjectileGateSkillData data;
         private Transform owner;
         private float expiresAt;
+        private float endExpiresAt;
+        private bool isEnding;
         private BoxCollider2D gateCollider;
         private float halfWidth;
         private float outputHalfWidth;
@@ -25,12 +32,14 @@ namespace Nytherion.GamePlay.Skills
 
         public int LaserOutputCount => data != null ? Mathf.Clamp(data.outputCount, 2, 32) : 0;
         public float LaserSizeMultiplier => data != null ? Mathf.Clamp(data.sizeMultiplier, 0.05f, 0.99f) : 1f;
+        public bool IsEnding => isEnding;
+        public float OutputHalfWidth => outputHalfWidth;
 
         public bool TryIntersectLaser(Transform caster, Vector3 start, Vector2 direction,
             float maxLength, out float distance)
         {
             distance = 0f;
-            if (data == null || owner == null || caster != owner || !isActiveAndEnabled || Time.time >= expiresAt)
+            if (data == null || owner == null || caster != owner || !isActiveAndEnabled || isEnding || Time.time >= expiresAt)
                 return false;
             float denominator = Vector2.Dot(direction, transform.up);
             if (Mathf.Abs(denominator) < 0.0001f) return false;
@@ -55,6 +64,8 @@ namespace Nytherion.GamePlay.Skills
         {
             data = settings;
             owner = caster;
+            isEnding = false;
+            endExpiresAt = 0f;
             direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             // 로컬 X축이 선 BC, 로컬 Y축이 플레이어에서 A를 향하는 방향입니다.
             Vector3 center = caster.position + (Vector3)direction * Mathf.Max(0.1f, data.forwardDistance);
@@ -63,6 +74,7 @@ namespace Nytherion.GamePlay.Skills
             transform.localScale = Vector3.one;
             halfWidth = Mathf.Max(0.1f, data.halfWidth);
             gateCollider = GetComponent<BoxCollider2D>();
+            gateCollider.enabled = true;
             gateCollider.isTrigger = true;
             gateCollider.size = new Vector2(halfWidth * 2f, Mathf.Max(0.01f, data.detectionThickness));
             gateCollider.offset = Vector2.zero;
@@ -71,13 +83,14 @@ namespace Nytherion.GamePlay.Skills
             // 양 끝 구조물의 실제 스프라이트 너비와 이펙트 여백을 발사 구간에서 제외합니다.
             float endpointInset = Mathf.Max(GetEndpointInset(leftEndpoint), GetEndpointInset(rightEndpoint));
             outputHalfWidth = Mathf.Max(0f, halfWidth - endpointInset - Mathf.Max(0f, data.outputEndpointPadding));
-            SpriteRenderer beam = beamVisual.GetComponent<SpriteRenderer>();
-            float spriteWidth = beam.sprite.bounds.size.x;
-            beamVisual.localScale = new Vector3(halfWidth * 2f / spriteWidth, 1f, 1f);
+            beamVisual.localScale = new Vector3(halfWidth / ReferenceHalfWidth, 1f, 1f);
             expiresAt = Time.time + Mathf.Max(0.01f, data.lifetime);
             gameObject.SetActive(true);
             beamAnimator.Rebind();
-            beamAnimator.Play(0, 0, 0f);
+            if (beamAnimator.HasState(0, AppearStateHash))
+                beamAnimator.Play(AppearStateHash, 0, 0f);
+            else
+                beamAnimator.Play(0, 0, 0f);
             beamAnimator.Update(0f);
             Physics2D.SyncTransforms();
         }
@@ -98,12 +111,43 @@ namespace Nytherion.GamePlay.Skills
 
         private void Update()
         {
-            if (data == null || owner == null || Time.time >= expiresAt) gameObject.SetActive(false);
+            if (data == null || owner == null)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
+            if (!isEnding)
+            {
+                if (Time.time >= expiresAt)
+                    BeginEnding();
+                return;
+            }
+
+            if (Time.time >= endExpiresAt)
+                gameObject.SetActive(false);
+        }
+
+        private void BeginEnding()
+        {
+            isEnding = true;
+            if (gateCollider != null) gateCollider.enabled = false;
+            float endDuration = data != null && data.beamEndAnimation != null
+                ? data.beamEndAnimation.length
+                : DefaultEndDuration;
+            if (endDuration <= 0f || beamAnimator == null || !beamAnimator.HasState(0, EndStateHash))
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+            endExpiresAt = Time.time + endDuration;
+            beamAnimator.Play(EndStateHash, 0, 0f);
+            beamAnimator.Update(0f);
         }
 
         public bool TryConvert(CollisionObject source)
         {
-            if (data == null || !isActiveAndEnabled || Time.time >= expiresAt || source == null ||
+            if (data == null || !isActiveAndEnabled || isEnding || Time.time >= expiresAt || source == null ||
                 !source.gameObject.activeInHierarchy || source.HasPassedProjectileGate ||
                 source.ProjectileOwner == null || source.ProjectileOwner != owner ||
                 !source.TryGetComponent(out Rigidbody2D sourceBody) || sourceBody.velocity.sqrMagnitude < 0.0001f)
@@ -171,7 +215,11 @@ namespace Nytherion.GamePlay.Skills
             Vector3 localPoint = transform.InverseTransformPoint(point);
             point = transform.TransformPoint(new Vector3(Mathf.Clamp(localPoint.x, -halfWidth, halfWidth), 0f, 0f));
             SpriteRenderer beam = beamVisual.GetComponent<SpriteRenderer>();
-            effect.Play(prefab, point, incomingDirection, data.entryEffectScale, beam);
+            // 투사체가 대각으로 들어와도 물결은 마법진과 나란히 세우고 앞뒤 부호만 들어온 쪽으로 맞춥니다.
+            Vector2 facing = Vector2.Dot(incomingDirection, transform.up) >= 0f
+                ? -(Vector2)transform.up
+                : (Vector2)transform.up;
+            effect.PlayFacing(prefab, point, facing, data.entryEffectScale, beam);
         }
 
         private void PlayOutputEffect(Vector3 point, Vector2 outputDirection)
@@ -197,6 +245,8 @@ namespace Nytherion.GamePlay.Skills
 
         private void OnDisable()
         {
+            isEnding = false;
+            endExpiresAt = 0f;
             foreach (ProjectileGateEntryEffect effect in effects)
                 if (effect != null) effect.gameObject.SetActive(false);
         }

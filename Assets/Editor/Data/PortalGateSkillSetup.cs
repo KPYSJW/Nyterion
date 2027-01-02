@@ -66,8 +66,9 @@ namespace Nytherion.Editor
                     AssetDatabase.CreateAsset(data, DataPath);
                 }
                 data.animationFrames = frames;
-                data.icon = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>()
-                    .FirstOrDefault(sprite => sprite.name == "PortalGateIcon") ?? frames[0];
+                if (data.icon == null)
+                    data.icon = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>()
+                        .FirstOrDefault(sprite => sprite.name == "PortalGateIcon") ?? frames[0];
                 GameObject portal = AssetDatabase.LoadAssetAtPath<GameObject>(PortalPath);
                 if (portal == null) portal = CreatePortalPrefab(frames[0]);
                 data.portalPrefab = portal.GetComponent<PortalGateEndpoint>();

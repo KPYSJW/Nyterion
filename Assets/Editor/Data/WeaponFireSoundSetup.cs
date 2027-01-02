@@ -17,7 +17,7 @@ namespace Nytherion.Editor
         public const string AudioFolder = "Assets/Nytherion/Audio/Weapons/";
         public const string DataFolder = "Assets/Nytherion/Data/ScriptableObjects/Weapons/";
         public static readonly string[] Names = {
-            "Afterglow", "ArcSeraph", "Blazeshade", "EvilEye", "ForestThorn",
+            "Afterglow", "WhiteWing", "Blazeshade", "EvilEye", "ForestThorn",
             "Frenzy", "Isolation", "Icicle", "CrimsonLotus", "Obliteration", "Pyrofall",
             "Ignition", "Radiance", "ShamanStaff", "SpiritsGuidance", "Stormbringer",
             "Corrosion"
@@ -65,7 +65,7 @@ namespace Nytherion.Editor
             var report = new List<string>();
             foreach (string name in Names)
             {
-                if (name == "ArcSeraph" || name == "Frenzy" || name == "ForestThorn") continue;
+                if (name == "WhiteWing" || name == "Frenzy" || name == "ForestThorn") continue;
                 AudioClip clip = ImportClip(AudioFolder + name + "_Fire.wav");
                 WeaponData data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataFolder + name + ".asset");
                 if (clip == null || data == null || data.fireSound != clip)

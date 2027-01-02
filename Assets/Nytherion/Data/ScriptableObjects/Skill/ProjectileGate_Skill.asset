@@ -22,8 +22,12 @@ MonoBehaviour:
   coolDown: 16
   manaCost: 28
   damage: 0
+  baseDamageGrowthPerLevel: 0
   range: 3
   icon: {fileID: 21300000, guid: 1b542cb1259e4decaa593f586c332740, type: 3}
+  equipIcon: {fileID: 21300000, guid: 03b627c48325c9a49a5da519daa6691d, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: bea5fcce7e907ae4db6da06b476b0957, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 5355363650030601184, guid: 5c9b5d3bbef8ae74f8ee8ab5a403e5b7, type: 3}
   castSound: {fileID: 8300000, guid: 75bbf4af906a4a58aea4d40ad16a184a, type: 3}
   castSoundVolume: 0.56
@@ -44,11 +48,12 @@ MonoBehaviour:
   outputProjectileMaterial: {fileID: 2100000, guid: 2e2bfd7d02d574d45b7c07958065f38e, type: 2}
   laserSpreadHalfAngle: 30
   gatePrefab: {fileID: 4342005718276173818, guid: 0bd17b8d84d56c74097c25d83ecf2e2a, type: 3}
-  beamAnimation: {fileID: 7400000, guid: d7d0d6e13eb56824081538f3df261dbb, type: 2}
+  beamAppearAnimation: {fileID: 7400000, guid: ab5bd424bafa8fc44b33c870319dd02a, type: 2}
+  beamAnimation: {fileID: 7400000, guid: ca7a0598737ac01408557b47f2d2079e, type: 2}
+  beamEndAnimation: {fileID: 7400000, guid: 53c089f539f55b0409eb5d198e1a9783, type: 2}
   endpointScale: 1
   entryEffectPrefabs:
-  - {fileID: 2090634594308330271, guid: 856bd041e4872544d8f176a6bd764edf, type: 3}
-  - {fileID: 7631894110983863673, guid: 5b9c3f60b0a209e4e852b5659ab5920e, type: 3}
+  - {fileID: 6742731169167842378, guid: e4029291e1fa7cd43a9f7433f4964a8e, type: 3}
   entryEffectScale: 1
-  outputEffectPrefab: {fileID: 1718162675017637555, guid: cf78f694a1affa745aced8142d66c44c, type: 3}
+  outputEffectPrefab: {fileID: 3220807700216441208, guid: 5ab8bd918b06c364ebfc83a232d45bb4, type: 3}
   outputEffectScale: 1

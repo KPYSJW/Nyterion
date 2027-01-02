@@ -137,13 +137,61 @@ MonoBehaviour:
   - {fileID: 944166840, guid: 60838953101e4c844958c4187340fa6e, type: 3}
   - {fileID: -1427618769, guid: 60838953101e4c844958c4187340fa6e, type: 3}
   - {fileID: -71429372, guid: 60838953101e4c844958c4187340fa6e, type: 3}
-  animationSheet: {fileID: 2800000, guid: db80f6b5addb4ef0817c6623cfc542a5, type: 3}
-  emissionPerSecond: 24
+  animationSheet: {fileID: 2800000, guid: 34980aa0ad7b8844c81092d476552397, type: 3}
+  emissionPerSecond: 13
   maxParticles: 48
-  minRiseSpeed: 1.2
-  maxRiseSpeed: 1.5
-  minLifetime: 0.2
-  maxLifetime: 0.3
+  minRiseSpeed: 0.8
+  maxRiseSpeed: 1.3
+  horizontalDrift: 0.08
+  minLifetime: 0.6
+  maxLifetime: 0.9
+  sizeOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  disableSizeOverLifetime: 1
+  disableFadeOverLifetime: 1
+  scaleEmissionByBodyWidth: 1
+  minBodyWidthEmissionScale: 1
+  maxBodyWidthEmissionScale: 2.5
+  secondaryAnimationSheet: {fileID: 2800000, guid: b820fb1437c54b5488c3caf87b94bceb, type: 3}
+  secondaryEmissionPerSecond: 3
+  secondaryMaxParticles: 48
+  secondaryMinRiseSpeed: 0.6
+  secondaryMaxRiseSpeed: 0.9
+  secondaryHorizontalDrift: 0.08
+  secondaryMinLifetime: 0.45
+  secondaryMaxLifetime: 0.6
+  secondaryCenterBiasedX: 1
 --- !u!1 &4627736977925385856
 GameObject:
   m_ObjectHideFlags: 0

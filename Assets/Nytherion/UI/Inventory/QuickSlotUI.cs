@@ -38,7 +38,7 @@ namespace Nytherion.UI.Inventory
         {
             CurrentSkill = skill;
             if (iconImage == null) return;
-            iconImage.sprite = skill != null ? skill.icon : null;
+            iconImage.sprite = skill != null ? skill.QuickSlotIcon : null;
             iconImage.enabled = iconImage.sprite != null;
             iconImage.color = Color.white;
             iconImage.preserveAspect = true;
@@ -67,13 +67,32 @@ namespace Nytherion.UI.Inventory
         protected override void ApplyIconLayout()
         {
             if (iconImage == null || iconImage.transform == transform) return;
+            if (iconImage.material != null && iconImage.material.shader != null &&
+                iconImage.material.shader.name == "Nytherion/UI/PixelArtSharpBilinear")
+            {
+                iconImage.material = null;
+            }
+
             RectTransform rect = iconImage.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
             RectTransform slotRect = transform as RectTransform;
             Vector2 slotSize = slotRect != null ? slotRect.rect.size : Vector2.one * 96f;
             rect.anchoredPosition = Vector2.Scale(skillIconArea.center - Vector2.one * 0.5f, slotSize);
-            Vector2 iconSize = Vector2.Scale(skillIconArea.size, slotSize);
+            Vector2 areaSize = skillBackgroundSize.x > 0f && skillBackgroundSize.y > 0f
+                ? skillBackgroundSize
+                : Vector2.Scale(skillIconArea.size, slotSize);
+            Vector2 iconSize = areaSize;
+            if (iconImage.sprite != null)
+            {
+                float spriteW = Mathf.Max(1f, iconImage.sprite.rect.width);
+                float spriteH = Mathf.Max(1f, iconImage.sprite.rect.height);
+                int integerScale = Mathf.FloorToInt(Mathf.Min(areaSize.x / spriteW, areaSize.y / spriteH) + 0.001f);
+                if (integerScale >= 1)
+                {
+                    iconSize = new Vector2(spriteW * integerScale, spriteH * integerScale);
+                }
+            }
             if (rect.sizeDelta != iconSize)
                 rect.sizeDelta = iconSize;
             rect.localScale = Vector3.one;

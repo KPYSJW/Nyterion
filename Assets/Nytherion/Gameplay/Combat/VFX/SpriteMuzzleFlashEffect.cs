@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nytherion.Core.Managers;
 using UnityEngine;
 
@@ -23,6 +24,12 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("발사 순간의 회전·정렬 순서를 유지하고, 발키리 방향이 바뀌면 새 총구로 순간이동하지 않고 소유자 이동만 따라갑니다.")]
         [SerializeField] private bool lockPoseAndSortingOnPlay;
 
+        [Tooltip("켜면 총구 대신 소속 무기 본체(ownerWeapon)의 위치·회전·배율을 기준으로 배치합니다.")]
+        [SerializeField] private bool followWeaponOrigin;
+
+        [Tooltip("켜면 같은 발사 지점에서 재생 중인 이전 이펙트를 먼저 풀에 반환해 겹치지 않게 합니다.")]
+        [SerializeField] private bool replaceActiveOnSameMuzzle;
+
         [Header("표시 순서")]
         [SerializeField] private int sortingOrderOffset = 2;
         [SerializeField] private int minimumSortingOrder = -32768;
@@ -31,6 +38,15 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] private string[] alternateStateNames;
 
         private static int globalAlternateCounter;
+        private static readonly Dictionary<Transform, SpriteMuzzleFlashEffect> activeEffectsByMuzzle =
+            new Dictionary<Transform, SpriteMuzzleFlashEffect>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            globalAlternateCounter = 0;
+            activeEffectsByMuzzle.Clear();
+        }
 
         public float Duration => animationClip != null ? animationClip.length : 0f;
 
@@ -60,11 +76,39 @@ namespace Nytherion.GamePlay.Combat
         private bool detachedFromMuzzle;
 
         public bool LockPoseAndSortingOnPlay => lockPoseAndSortingOnPlay;
+        public bool FollowWeaponOrigin => followWeaponOrigin;
+        public bool ReplaceActiveOnSameMuzzle => replaceActiveOnSameMuzzle;
 
         public void Play(ObjectPoolManager effectPool, Transform firePoint, Vector3 prefabOffset = default)
         {
             if (effectAnimator == null) effectAnimator = GetComponent<Animator>();
             if (effectRenderer == null) effectRenderer = GetComponent<SpriteRenderer>();
+
+            if (muzzle != null && muzzle != firePoint &&
+                activeEffectsByMuzzle.TryGetValue(muzzle, out SpriteMuzzleFlashEffect selfReg) &&
+                selfReg == this)
+            {
+                activeEffectsByMuzzle.Remove(muzzle);
+            }
+
+            if (replaceActiveOnSameMuzzle && firePoint != null)
+            {
+                if (activeEffectsByMuzzle.TryGetValue(firePoint, out SpriteMuzzleFlashEffect previous))
+                {
+                    if (previous != this)
+                    {
+                        if (previous != null && previous.playing && previous.muzzle == firePoint)
+                        {
+                            previous.ReturnEffect();
+                        }
+                        else
+                        {
+                            activeEffectsByMuzzle.Remove(firePoint);
+                        }
+                    }
+                }
+            }
+
             pool = effectPool;
             muzzle = firePoint;
             hasMuzzle = muzzle != null;
@@ -77,6 +121,8 @@ namespace Nytherion.GamePlay.Combat
             weaponRenderer = weapon != null ? weapon.GetComponent<SpriteRenderer>() : null;
             if (weaponRenderer == null && weapon != null && inheritMuzzleTransform)
                 weaponRenderer = weapon.GetComponentInChildren<SpriteRenderer>();
+            if (weaponRenderer == null && weapon is Weapons.WhiteWingWeapon whiteWing && whiteWing.VisualRenderer != null)
+                weaponRenderer = whiteWing.VisualRenderer;
             if (weaponRenderer == null && ownerEscortDrone != null)
                 weaponRenderer = ownerEscortDrone.BodyRenderer;
             if (weaponRenderer == null && hasMuzzle)
@@ -95,6 +141,10 @@ namespace Nytherion.GamePlay.Combat
             elapsed = 0f;
             spawnFrame = Time.frameCount;
             playing = true;
+            if (replaceActiveOnSameMuzzle && muzzle != null)
+            {
+                activeEffectsByMuzzle[muzzle] = this;
+            }
             effectRenderer.enabled = true;
             effectRenderer.color = Color.white;
             // 자동 진행을 끄고 직접 갱신해 풀 재사용 때 항상 첫 프레임부터 표시합니다.
@@ -225,18 +275,19 @@ namespace Nytherion.GamePlay.Combat
                 return;
             }
 
-            if (muzzle != null)
+            Transform anchor = followWeaponOrigin && ownerWeapon != null ? ownerWeapon.transform : muzzle;
+            if (anchor != null)
             {
                 if (inheritMuzzleTransform)
                 {
-                    transform.position = muzzle.TransformPoint(positionOffset);
-                    transform.rotation = muzzle.rotation;
-                    transform.localScale = Vector3.Scale(effectScale, muzzle.lossyScale);
+                    transform.position = anchor.TransformPoint(positionOffset);
+                    transform.rotation = anchor.rotation;
+                    transform.localScale = Vector3.Scale(effectScale, anchor.lossyScale);
                 }
                 else
                 {
-                    transform.position = muzzle.position + muzzle.rotation * positionOffset;
-                    transform.rotation = muzzle.rotation;
+                    transform.position = anchor.position + anchor.rotation * positionOffset;
+                    transform.rotation = anchor.rotation;
                 }
             }
             if (ownerWeapon is ValkyrieWeapon valkyrie && valkyrie.ShouldDrawMuzzleBehindBack() && valkyrie.BackRenderer != null)
@@ -273,6 +324,13 @@ namespace Nytherion.GamePlay.Combat
 
         private void ClearState()
         {
+            if (muzzle != null &&
+                activeEffectsByMuzzle.TryGetValue(muzzle, out SpriteMuzzleFlashEffect registered) &&
+                registered == this)
+            {
+                activeEffectsByMuzzle.Remove(muzzle);
+            }
+
             playing = false;
             pool = null;
             muzzle = null;
@@ -292,5 +350,7 @@ namespace Nytherion.GamePlay.Combat
         }
 
         private void OnDisable() => ClearState();
+
+        private void OnDestroy() => ClearState();
     }
 }

@@ -900,8 +900,11 @@ namespace Nytherion.Editor
             if (asset is CrimsonLotusWeaponData lotusData)
             {
                 category = "유지레이저(홍련)";
-                float cycle = Mathf.Max(0.01f, lotusData.fireDuration) + safeCd;
                 int ticks = Mathf.Max(1, lotusData.damageTickCount);
+                float actualFireDuration = Mathf.Min(
+                    Mathf.Max(0.01f, lotusData.fireDuration),
+                    Mathf.Max(0, ticks - 1) * Mathf.Max(0.01f, lotusData.tickInterval));
+                float cycle = actualFireDuration + safeCd;
                 return new TempoMetrics
                 {
                     hitsPerSec = ticks / cycle,

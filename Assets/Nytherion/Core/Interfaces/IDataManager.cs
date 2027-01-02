@@ -66,6 +66,7 @@ namespace Nytherion.Core.Interfaces
         public int newAmount;
         public int changeAmount;
         public bool isSilent; // 로딩 등 진척도 처리를 건너뛰어야 할 경우 true
+        public bool excludeGoldGainBonuses; // 분해·판매 등 골드 획득 세트·초월·피버 보너스 제외 시 true
     }
 
     [System.Serializable]

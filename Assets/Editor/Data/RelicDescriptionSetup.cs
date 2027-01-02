@@ -46,6 +46,7 @@ namespace Nytherion.Editor
                 ["Echo Flower"] = ("충전 1개로 루티 2마리 소환", "Summons two Rooti with one charge."),
                 ["Bounce Berry"] = ("루티 씨앗이 주변 적에게 최대 3회 도탄", "Rooti seeds bounce to nearby enemies up to 3 times."),
                 ["TargetMaker"] = ("불그늘·단절·연쇄 점화의 공격 중심을 조준 지점으로 변경", "Centers Blazeshade, Isolation and Chain Ignition attacks on the aimed position."),
+                ["Brazier"] = ("1초마다 주변 적에게 피해 5 (레벨당 +1).", "Deals 5 damage to nearby enemies every second (+1 per level)."),
                 ["WindStone"] = ("적중 시 20% 확률로 풍석 발사\n0.25초마다 적중 피해의 50% (레벨당 +10%p)", "On hit: 20% chance to fire a Wind Stone.\nDeals 50% of hit damage every 0.25s (+10pp per level)."),
                 ["PowerDevice"] = ("광란을 풀차징한 뒤 다음 공격 버튼을 누르는 동안 계속 연사합니다.", "After fully charging Frenzy, hold the next attack press to fire continuously."),
                 ["Zenith"] = ("낙화 추가 화염구가 화면 내 적을 자동 조준", "Pyrofall's extra fireballs automatically target enemies in view."),

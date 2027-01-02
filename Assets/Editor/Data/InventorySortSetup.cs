@@ -234,7 +234,7 @@ namespace Nytherion.Editor
 
         private static ItemData[] FillCases(InventoryDataManager manager, List<ItemData> assets)
         {
-            var template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
+            var template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset");
             Require(template != null, "검증 무기 원본");
             ItemData Make(string name, Rarity rarity)
             {

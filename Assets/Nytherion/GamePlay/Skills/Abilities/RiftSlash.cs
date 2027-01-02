@@ -10,6 +10,9 @@ namespace Nytherion.GamePlay.Skills
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class RiftSlash : MonoBehaviour
     {
+        private const int FrontSlashFrameCount = 4;
+        private const int FieldSortingOrder = -2;
+
         private readonly List<Collider2D> hits = new List<Collider2D>(32);
         private readonly HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
         private readonly List<RiftHitEffect> hitEffects = new List<RiftHitEffect>();
@@ -26,6 +29,7 @@ namespace Nytherion.GamePlay.Skills
         private float fieldDamage;
         private float effectSize;
         private bool isField;
+        private bool isClosing;
         private int appliedFieldTicks;
 
         public void Begin(RiftSkillData skill, Transform caster, Vector3 target, Quaternion rotation,
@@ -39,10 +43,12 @@ namespace Nytherion.GamePlay.Skills
             slashWindowSampled = false;
             currentSlashFrame = 0;
             isField = false;
+            isClosing = false;
             appliedFieldTicks = 0;
             hits.Clear();
             damagedTargets.Clear();
-            transform.SetPositionAndRotation(target, rotation);
+            // 세 시트 모두 지속 균열 방향(틈이 세로, +X가 조준 방향)이므로 시전 순간부터 90도 회전을 적용합니다.
+            transform.SetPositionAndRotation(target, rotation * Quaternion.Euler(0f, 0f, 90f));
             transform.localScale = Vector3.one * Mathf.Max(0.01f, data.visualScale * sizeMultiplier);
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (!hasSortingOrder)
@@ -70,10 +76,11 @@ namespace Nytherion.GamePlay.Skills
 
         private void Advance(float elapsed)
         {
-            currentSlashFrame = Mathf.Clamp(Mathf.FloorToInt(elapsed * Mathf.Max(1f, data.framesPerSecond)), 0, 6);
+            int lastSlashFrame = data.LastFrameIndex;
+            currentSlashFrame = Mathf.Clamp(Mathf.FloorToInt(elapsed * Mathf.Max(1f, data.framesPerSecond)), 0, lastSlashFrame);
             if (!isField && elapsed >= data.DamageDelay && elapsed < data.DamageWindowEnd)
             {
-                // 2~4번째 프레임 동안 새로 닿는 적을 검사하고, 시전당 한 번만 타격합니다.
+                // 타격 구간 동안 새로 닿는 적을 검사하고, 시전당 한 번만 타격합니다.
                 slashWindowSampled = true;
                 Rect hitRect = data.GetHitRect(currentSlashFrame);
                 ApplyDamage(hitRect.center, hitRect.size, damage);
@@ -81,9 +88,9 @@ namespace Nytherion.GamePlay.Skills
             }
             else if (!isField && !slashWindowSampled && elapsed >= data.DamageWindowEnd)
             {
-                // 구간 전체가 저프레임으로 생략된 경우 각 실화상 영역을 한 번씩 검사합니다.
+                // 구간 전체가 저프레임으로 생략된 경우 타격 구간 각 프레임을 한 번씩 검사합니다.
                 slashWindowSampled = true;
-                for (int frame = Mathf.Clamp(data.damageFrame, 0, 6); frame <= data.LastDamageFrame; frame++)
+                for (int frame = Mathf.Clamp(data.damageFrame, 0, lastSlashFrame); frame <= data.LastDamageFrame; frame++)
                 {
                     Rect hitRect = data.GetHitRect(frame);
                     ApplyDamage(hitRect.center, hitRect.size, damage);
@@ -92,6 +99,7 @@ namespace Nytherion.GamePlay.Skills
             }
             if (elapsed < data.Duration)
             {
+                spriteRenderer.sortingOrder = currentSlashFrame < FrontSlashFrameCount ? slashSortingOrder : FieldSortingOrder;
                 spriteRenderer.sprite = data.frames[currentSlashFrame];
                 return;
             }
@@ -101,23 +109,34 @@ namespace Nytherion.GamePlay.Skills
             {
                 isField = true;
                 // 바닥(-10) 위, 적 몸체(0)와 그림자(-1) 아래에 지속 균열을 그립니다.
-                spriteRenderer.sortingOrder = -2;
-                // 첫 검기의 +Y는 플레이어에서 지정점으로 향하므로, 지속 균열의 세로축을 90도 회전합니다.
-                transform.rotation *= Quaternion.Euler(0f, 0f, 90f);
+                spriteRenderer.sortingOrder = FieldSortingOrder;
                 transform.localScale = Vector3.one * Mathf.Max(0.01f, data.fieldVisualScale * effectSize);
             }
             float fieldElapsed = elapsed - data.Duration;
             float lifetime = Mathf.Max(0.01f, data.fieldDuration);
             float interval = Mathf.Max(0.01f, data.fieldTickInterval);
-            // 생성 즉시 중복 피해를 주지 않고 첫 간격 후부터 판정합니다. 종료 시각 이후의 틱은 적용하지 않습니다.
-            int dueTicks = Mathf.FloorToInt((Mathf.Min(fieldElapsed, lifetime) + 0.00001f) / interval);
-            while (appliedFieldTicks < dueTicks)
+            // 생성 즉시 중복 피해를 주지 않고 첫 간격 후부터 판정합니다. 종료 시각 이후와 닫힘 중에는 피해를 주지 않습니다.
+            if (!isClosing)
             {
-                appliedFieldTicks++;
-                ApplyDamage(Vector2.zero, data.fieldHitSize, fieldDamage);
-                if (data == null) return;
+                int dueTicks = Mathf.FloorToInt((Mathf.Min(fieldElapsed, lifetime) + 0.00001f) / interval);
+                while (appliedFieldTicks < dueTicks)
+                {
+                    appliedFieldTicks++;
+                    ApplyDamage(Vector2.zero, data.fieldHitSize, fieldDamage);
+                    if (data == null) return;
+                }
             }
-            if (fieldElapsed >= lifetime) { gameObject.SetActive(false); return; }
+            if (fieldElapsed >= lifetime)
+            {
+                if (!data.HasValidCloseFrames) { gameObject.SetActive(false); return; }
+                isClosing = true;
+                float closeElapsed = fieldElapsed - lifetime;
+                int closeFrame = Mathf.FloorToInt(closeElapsed * Mathf.Max(1f, data.closeFramesPerSecond));
+                if (closeFrame >= data.closeFrames.Length) { gameObject.SetActive(false); return; }
+                spriteRenderer.sortingOrder = FieldSortingOrder;
+                spriteRenderer.sprite = data.closeFrames[closeFrame];
+                return;
+            }
             int fieldFrame = Mathf.FloorToInt(fieldElapsed * Mathf.Max(1f, data.fieldFramesPerSecond)) % data.fieldFrames.Length;
             spriteRenderer.sprite = data.fieldFrames[fieldFrame];
         }
@@ -150,7 +169,7 @@ namespace Nytherion.GamePlay.Skills
 
         private void PlayFieldHit(Component target)
         {
-            if (data.hitEffectPrefab == null || data.hitFrames == null || data.hitFrames.Length != 8) return;
+            if (data.hitEffectPrefab == null || !data.HasValidHitFrames) return;
             EnemyBase enemy = target as EnemyBase;
             SpriteRenderer body = enemy != null ? enemy.BodyRenderer : target.GetComponentInChildren<SpriteRenderer>();
             if (body == null || body.sprite == null || !body.enabled) return;
@@ -193,6 +212,7 @@ namespace Nytherion.GamePlay.Skills
         {
             data = null;
             isField = false;
+            isClosing = false;
             appliedFieldTicks = 0;
             owner = null;
             hits.Clear();

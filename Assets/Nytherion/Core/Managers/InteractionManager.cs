@@ -6,6 +6,7 @@ using VContainer;
 using VContainer.Unity;
 using System;
 using Nytherion.Core.Enums;
+using Nytherion.Core.Utils;
 using Nytherion.GamePlay.Characters.NPC;
 using Nytherion.GamePlay.Relics;
 using Nytherion.GamePlay.Skills;
@@ -24,6 +25,7 @@ namespace Nytherion.Core.Managers
         private EventManager eventManager;
         private ShopUI shopUI;
         private RelicUIController relicUIController;
+        private RelicGachaUI relicGachaUI;
 
         private static readonly Collider2D[] interactionBuffer = new Collider2D[10];
 
@@ -33,12 +35,14 @@ namespace Nytherion.Core.Managers
             EventManager eventManager,
             ShopUI shopUI,
             RelicUIController relicUIController,
+            RelicGachaUI relicGachaUI,
             PlayerController playerController)
         {
             this.inputManager = inputManager;
             this.eventManager = eventManager;
             this.shopUI = shopUI;
             this.relicUIController = relicUIController;
+            this.relicGachaUI = relicGachaUI;
             playerTransform = playerController.transform;
 
         }
@@ -70,6 +74,11 @@ namespace Nytherion.Core.Managers
                 relicUIController.Close();
                 return;
             }
+            if (relicGachaUI != null && relicGachaUI.IsOpen)
+            {
+                relicGachaUI.Close();
+                return;
+            }
             if (Time.timeScale <= 0f || UIPanelBase.IsAnyPanelOpen ||
                 RelicPickupDetector.HasSelectedRelic(playerTransform)) return;
 
@@ -81,7 +90,12 @@ namespace Nytherion.Core.Managers
             IInteractable target = GetCurrentTarget();
             if (target == null) return null;
             if (target is PortalGateEndpoint || target is VillagePortal) return null;
-            if (target is GachaChest) return "무료 상자 열기";
+            if (target is GachaChest chest)
+            {
+                return chest.IsBossReward
+                    ? "무료 상자 열기"
+                    : LocalizationText.Get(LocalizationTables.UI, "ui.relic_gacha.interact", "유물 뽑기", "Relic Draw");
+            }
             switch (target.Type)
             {
                 case InteractableType.ShopDealer: return "상점 열기";

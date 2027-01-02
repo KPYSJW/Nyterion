@@ -26,21 +26,59 @@ MonoBehaviour:
   baseDamageGrowthPerLevel: 0.18
   range: 4
   icon: {fileID: 21300000, guid: 64723e6225b2c194e8fda2b0635e9f0e, type: 3}
+  equipIcon: {fileID: 21300000, guid: 84a8f4aaf71aebb468db1f79f3d377bd, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: f84aa8c01eb30df499a18c9bbab75a01, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 7010546102535087563, guid: 64d688983a822bd4f9ee784a460d4b25, type: 3}
   castSound: {fileID: 8300000, guid: 87ddaacf422d459aa456dc5b84912ce0, type: 3}
   castSoundVolume: 0.65
   impactSound: {fileID: 8300000, guid: 9cbe9276918f437fb888bb8acbb25fbe, type: 3}
   impactSoundVolume: 0.64
   unlockMilestoneID: 
-  spawnForwardOffset: 0.55
+  spawnForwardOffset: 1.05
   jumpDistance: 1
   jumpDuration: 0.45
   jumpHeight: 0.55
   jumpAnimation: {fileID: 7400000, guid: accb907878a305441971e7644f9e5131, type: 2}
+  emergeDuration: 0.55
+  riseStartTime: 0.15
+  riseFramesPerSecond: 20
+  hatchFramesPerSecond: 20
+  burnoutFramesPerSecond: 20
+  burnoutBackOffset: 0.3
+  floorLineOffset: 0.21
+  riseFrames:
+  - {fileID: 2002997142, guid: 92dea4a0038512e479a99dadaa9e8b43, type: 3}
+  - {fileID: -1985277602, guid: 92dea4a0038512e479a99dadaa9e8b43, type: 3}
+  - {fileID: 1523155937, guid: 92dea4a0038512e479a99dadaa9e8b43, type: 3}
+  - {fileID: 1322747480, guid: 92dea4a0038512e479a99dadaa9e8b43, type: 3}
+  hatchFrames:
+  - {fileID: 1157466006, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: -578343394, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1238331366, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 595825136, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: -1147525704, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1703336973, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1274764990, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: -231423489, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1719518720, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: -1082451852, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: -604946353, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 2084918418, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 2043783867, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1022292254, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  - {fileID: 1812719097, guid: 34ae54cb5d6f9004fb8bbe4a22cae1d0, type: 3}
+  burnoutFrames:
+  - {fileID: -1433621148, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
+  - {fileID: 62175605, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
+  - {fileID: 619066376, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
+  - {fileID: 1651905049, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
+  - {fileID: 980618191, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
+  - {fileID: -1014032741, guid: cfc0df6161eb95343ab2ed0a01667d61, type: 3}
   moveSpeed: 6
   lifetime: 10
   followDistance: 0.8
-  collisionRadius: 0.22
+  collisionRadius: 0.33
   invertFacing: 0
   enemyLayers:
     serializedVersion: 2

@@ -89,6 +89,9 @@ namespace Nytherion.UI.Inventory
             PixelPerfectSlotFrame.Apply(slotBackgroundImage != null ? slotBackgroundImage : GetComponent<Image>());
         }
 
+        protected override Sprite ResolveSlotIconSprite(ItemData item) =>
+            item is WeaponData weapon ? weapon.StorageIcon : base.ResolveSlotIconSprite(item);
+
         protected override void UpdateVisuals(ItemData item, int count)
         {
             if (!useFixedWindowLayout && item != null && count > 0 && iconImage != null && iconImage.transform != transform)
@@ -104,10 +107,14 @@ namespace Nytherion.UI.Inventory
             {
                 if (iconImage != null && iconImage.enabled && iconImage.sprite != null && iconImage.transform != transform)
                 {
-                    Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(iconImage.sprite).size;
-                    float overrideScale = currentItem is WeaponData weapon ? weapon.windowIconPixelScale : 0f;
-                    FixedScaleItemIcon.Apply(iconImage, transform as RectTransform,
-                        InventoryWindowLayout.GetStorageIconScale(Mathf.Max(artSize.x, artSize.y), overrideScale));
+                    WeaponData weapon = currentItem as WeaponData;
+                    // 배율은 원래 아이콘의 보이는 긴 쪽으로 계산한 뒤 보관함 전용 그림에 적용해 무기 몸통 크기를 유지한다.
+                    Sprite scaleSource = weapon != null && weapon.icon != null ? weapon.icon : iconImage.sprite;
+                    Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(scaleSource).size;
+                    float scale = InventoryWindowLayout.GetStorageIconScale(weapon, Mathf.Max(artSize.x, artSize.y));
+                    // 비무기 아이템은 120px 칸 안 여백(100px)을 넘지 않게 제한한다.
+                    float maxVisiblePx = weapon != null ? 0f : InventoryWindowLayout.StorageInnerBoxPx;
+                    FixedScaleItemIcon.Apply(iconImage, transform as RectTransform, scale, maxVisiblePx);
                 }
                 return;
             }

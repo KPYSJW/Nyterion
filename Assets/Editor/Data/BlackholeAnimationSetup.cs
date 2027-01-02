@@ -94,7 +94,7 @@ namespace Nytherion.Editor
                 PrefabUtility.SaveAsPrefabAsset(root, FieldPath);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
-            data.icon = icon;
+            if (data.icon == null) data.icon = icon;
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssetIfDirty(data);
             Directory.CreateDirectory(Output);

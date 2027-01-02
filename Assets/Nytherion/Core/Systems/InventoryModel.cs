@@ -162,7 +162,9 @@ namespace Nytherion.Core.Systems
         }
 
         /// <summary> 장비 지급 수량 전체를 수용할 때만 추가한다. 알림은 호출자가 확정 후 보낸다. </summary>
-        internal bool TryAddEquipmentInstancesWithoutNotify(IReadOnlyList<EquipmentData> equipment)
+        internal bool TryAddEquipmentInstancesWithoutNotify(
+            IReadOnlyList<EquipmentData> equipment,
+            List<int> addedSlotIndices = null)
         {
             if (equipment == null || equipment.Count == 0) return false;
 
@@ -173,13 +175,29 @@ namespace Nytherion.Core.Systems
             for (int i = 0; i < equipment.Count; i++)
                 if (equipment[i] == null) return false;
 
+            addedSlotIndices?.Clear();
             int nextSlot = 0;
             foreach (EquipmentData item in equipment)
             {
                 while (slots[nextSlot].item != null || IsDismantleReserved(nextSlot)) nextSlot++;
+                addedSlotIndices?.Add(nextSlot);
                 slots[nextSlot++] = (item, 1);
             }
             return true;
+        }
+
+        /// <summary> 원자적 거래 롤백 시 방금 추가한 슬롯들을 알림 없이 비운다. </summary>
+        internal void ClearSlotsWithoutNotify(IReadOnlyList<int> slotIndices)
+        {
+            if (slotIndices == null) return;
+            for (int i = 0; i < slotIndices.Count; i++)
+            {
+                int idx = slotIndices[i];
+                if (idx >= 0 && idx < slots.Length)
+                {
+                    slots[idx] = (null, 0);
+                }
+            }
         }
 
         /// <summary> 선택 당시 장비가 그대로 있을 때만 교환한다. 장착 데이터 확정 전에는 알리지 않는다. </summary>

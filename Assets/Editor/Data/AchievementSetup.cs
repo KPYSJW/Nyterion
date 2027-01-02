@@ -968,10 +968,10 @@ namespace Nytherion.Editor
         {
             var entries = new (string name, Sprite sprite, float x)[]
             {
-                ("Inventory", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Inventory.png"), -90f),
-                ("Relic", relicSprite, -30f),
-                ("Skill", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Skill.png"), 30f),
-                ("Progression", progressionSprite, 90f),
+                ("Inventory", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Inventory.png"), KeyGuideHUDSetup.EntryPositionsX[0]),
+                ("Relic", relicSprite, KeyGuideHUDSetup.EntryPositionsX[1]),
+                ("Skill", AssetDatabase.LoadAssetAtPath<Sprite>(KeyGuideArtRoot + "KeyGuide_Skill.png"), KeyGuideHUDSetup.EntryPositionsX[2]),
+                ("Progression", progressionSprite, KeyGuideHUDSetup.EntryPositionsX[3]),
             };
 
             var root = new GameObject("KeyGuideHUD", typeof(RectTransform));
@@ -979,9 +979,9 @@ namespace Nytherion.Editor
             try
             {
                 RectTransform rootRect = root.GetComponent<RectTransform>();
-                rootRect.anchorMin = rootRect.anchorMax = rootRect.pivot = new Vector2(0.5f, 0f);
-                rootRect.anchoredPosition = new Vector2(0f, 16f);
-                rootRect.sizeDelta = new Vector2(228f, 54f);
+                rootRect.anchorMin = rootRect.anchorMax = rootRect.pivot = KeyGuideHUDSetup.RootAnchor;
+                rootRect.anchoredPosition = KeyGuideHUDSetup.RootPosition;
+                rootRect.sizeDelta = KeyGuideHUDSetup.RootSize;
 
                 for (int i = 0; i < entries.Length; i++)
                 {
@@ -990,7 +990,7 @@ namespace Nytherion.Editor
                     RectTransform rect = child.GetComponent<RectTransform>();
                     rect.SetParent(root.transform, false);
                     rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-                    rect.sizeDelta = new Vector2(48f, 54f);
+                    rect.sizeDelta = KeyGuideHUDSetup.IconSize;
                     rect.anchoredPosition = new Vector2(entries[i].x, 0f);
 
                     Image image = child.GetComponent<Image>();
@@ -1937,12 +1937,13 @@ namespace Nytherion.Editor
             // 6. KeyGuideHUD 프리팹 검증
             GameObject keyGuidePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(KeyGuidePrefabPath);
             Require(keyGuidePrefab != null, "KeyGuideHUD 프리팹 로드", results);
+            Vector2 expectedIconSize = KeyGuideHUDSetup.IconSize;
             var expectedKeys = new (string name, float x)[]
             {
-                ("Inventory", -90f),
-                ("Relic", -30f),
-                ("Skill", 30f),
-                ("Progression", 90f),
+                ("Inventory", KeyGuideHUDSetup.EntryPositionsX[0]),
+                ("Relic", KeyGuideHUDSetup.EntryPositionsX[1]),
+                ("Skill", KeyGuideHUDSetup.EntryPositionsX[2]),
+                ("Progression", KeyGuideHUDSetup.EntryPositionsX[3]),
             };
             foreach (var e in expectedKeys)
             {
@@ -1951,9 +1952,9 @@ namespace Nytherion.Editor
                 Image img = child != null ? child.GetComponent<Image>() : null;
                 Require(rect != null && img != null && img.sprite != null &&
                     !img.raycastTarget &&
-                    rect.sizeDelta == new Vector2(48f, 54f) &&
+                    rect.sizeDelta == expectedIconSize &&
                     Mathf.Approximately(rect.anchoredPosition.x, e.x),
-                    $"KeyGuideHUD 아이콘 확인: {e.name} (x={e.x}, 48x54, raycastTarget=false)", results);
+                    $"KeyGuideHUD 아이콘 확인: {e.name} (x={e.x}, {expectedIconSize.x}x{expectedIconSize.y}, raycastTarget=false)", results);
             }
         }
 

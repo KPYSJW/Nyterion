@@ -377,9 +377,8 @@ namespace Nytherion.GamePlay.Combat
         protected virtual GameObject GetFireEffectPrefab()
         {
             if (weaponData == null) return null;
-            // 공용 차징 공격도 전용 발사 프리팹을 사용하며 일반 공격은 기존 연출을 유지합니다.
-            return IsFiringGenericChargedAttack && weaponData.chargedFireEffectPrefab != null
-                ? weaponData.chargedFireEffectPrefab : weaponData.fireEffectPrefab;
+            // 공용 차징 공격도 등급별·전용 발사 프리팹을 우선 사용하며 일반 공격은 기존 연출을 유지합니다.
+            return weaponData.GetFireEffectPrefab(IsFiringGenericChargedAttack);
         }
 
         public void ResetGenericChargeMultiplier()

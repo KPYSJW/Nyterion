@@ -1,53 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nytherion.Core.Data;
+using Nytherion.Core.Enums;
+using Nytherion.Core.Systems;
 using Nytherion.Core.Utils;
 using Nytherion.Data.ScriptableObjects.Items;
 using Nytherion.Data.ScriptableObjects.Shop;
-using Nytherion.Core.Systems;
-using Nytherion.Core.Enums;
 using Nytherion.Data.ScriptableObjects.Weapons;
-using System.Collections.Generic;
-using System.Linq;
+using Nytherion.GamePlay.Relics;
 using UnityEngine;
 using VContainer;
 
 namespace Nytherion.Core.Managers
 {
+    public enum ShopDrawFailureReason
+    {
+        None,
+        InsufficientInventorySpace,
+        InsufficientGold,
+        InsufficientToken,
+        Busy,
+        Other
+    }
+
+    public readonly struct ShopDrawResult
+    {
+        public readonly bool Success;
+        public readonly ShopDrawFailureReason FailureReason;
+        public readonly IReadOnlyList<EquipmentData> DrawnEquipment;
+        public readonly int SpentAmount;
+        public readonly CurrencyType SpentCurrency;
+        public readonly bool CouponApplied;
+
+        public ShopDrawResult(
+            bool success,
+            ShopDrawFailureReason failureReason,
+            IReadOnlyList<EquipmentData> drawnEquipment,
+            int spentAmount,
+            CurrencyType spentCurrency,
+            bool couponApplied)
+        {
+            Success = success;
+            FailureReason = failureReason;
+            DrawnEquipment = drawnEquipment;
+            SpentAmount = spentAmount;
+            SpentCurrency = spentCurrency;
+            CouponApplied = couponApplied;
+        }
+
+        public static ShopDrawResult Failed(ShopDrawFailureReason reason)
+        {
+            return new ShopDrawResult(false, reason, Array.Empty<EquipmentData>(), 0, CurrencyType.Gold, false);
+        }
+
+        public static ShopDrawResult Succeeded(
+            IReadOnlyList<EquipmentData> drawnEquipment,
+            int spentAmount,
+            CurrencyType spentCurrency,
+            bool couponApplied)
+        {
+            return new ShopDrawResult(true, ShopDrawFailureReason.None, drawnEquipment, spentAmount, spentCurrency, couponApplied);
+        }
+    }
+
     public class ShopManager : BaseManager
     {
+        public const int DrawCount = 5;
+        public const float CouponDiscountRatio = 0.15f;
+        public const int RerollCostIncrement = 50;
+        public const string CouponRelicId = "CouponPiece";
+
+        private static readonly int[] ChapterBaseRerollCosts = { 300, 400, 500, 600 };
+
         public bool IsShopOpen { get; private set; }
         [Header("Shop Settings")]
         [SerializeField] private List<ShopData> allShopDataAssets;
 
-        private Dictionary<string, List<ShopItemData>> runtimeShopInventories = new();
+        private readonly Dictionary<string, List<ShopItemData>> runtimeShopInventories = new();
         private bool hasLoadedSaveData = false;
+        private bool isDrawing = false;
 
         private CurrencyDataManager currencyDataManager;
         private SaveLoadManager saveLoadManager;
         private StageManager stageManager;
+        private InventoryDataManager inventoryDataManager;
+        private RelicManager relicManager;
+        private IProgressionManager progressionManager;
         private int rerollCount = 0;
 
-        private static readonly int[] ChapterBaseRerollCosts = { 80, 160, 300, 500 };
+        /// <summary>테스트에서 지급 커밋 직전 실패를 주입하기 위한 내부 훅.</summary>
+        internal Action BeforeCommitForTest;
 
-        public int CurrentRerollCost
-        {
-            get
-            {
-                int currentChapter = stageManager != null && stageManager.CurrentStage != null ? stageManager.CurrentStage.chapterNumber : 1;
-                int chapterIndex = Mathf.Clamp(currentChapter - 1, 0, ChapterBaseRerollCosts.Length - 1);
-                int baseCost = ChapterBaseRerollCosts[chapterIndex];
-                int increment = baseCost / 2;
-                return baseCost + (rerollCount * increment);
-            }
-        }
+        public int CurrentChapter => stageManager != null && stageManager.CurrentStage != null
+            ? stageManager.CurrentStage.chapterNumber
+            : 1;
+
+        public int CurrentRerollCost => GetGoldDrawCost(CurrentChapter, rerollCount, HasActiveCouponRelic());
+        public int CurrentBaseRerollCost => GetGoldDrawCost(CurrentChapter, rerollCount, false);
         public int RerollCount => rerollCount;
+        public int AdvancedRerollTokenCost => 1;
+        public bool IsDrawing => isDrawing;
 
-        public event System.Action OnStockChanged;
+        public event Action OnStockChanged;
 
         [Inject]
-        public void Construct(CurrencyDataManager currencyDataManager, SaveLoadManager saveLoadManager, StageManager stageManager)
+        public void Construct(
+            CurrencyDataManager currencyDataManager,
+            SaveLoadManager saveLoadManager,
+            StageManager stageManager,
+            InventoryDataManager inventoryDataManager,
+            RelicManager relicManager,
+            IProgressionManager progressionManager)
         {
             this.currencyDataManager = currencyDataManager;
             this.saveLoadManager = saveLoadManager;
+            this.inventoryDataManager = inventoryDataManager;
+            this.relicManager = relicManager;
+            this.progressionManager = progressionManager;
 
             if (this.stageManager != null)
             {
@@ -60,6 +130,39 @@ namespace Nytherion.Core.Managers
             }
         }
 
+        public static int GetGoldDrawCost(int chapterNumber, int drawRerollCount, bool hasCoupon)
+        {
+            int chapterIndex = Mathf.Clamp(chapterNumber - 1, 0, ChapterBaseRerollCosts.Length - 1);
+            int baseCost = ChapterBaseRerollCosts[chapterIndex] + Mathf.Max(0, drawRerollCount) * RerollCostIncrement;
+            return hasCoupon ? Mathf.RoundToInt(baseCost * (1f - CouponDiscountRatio)) : baseCost;
+        }
+
+        public bool HasActiveCouponRelic()
+        {
+            RelicManager activeRelicManager = relicManager != null
+                ? relicManager
+                : DataLifetimeScope.Instance?.GetDataManager<RelicManager>();
+
+            if (activeRelicManager == null)
+            {
+                return false;
+            }
+
+            foreach (KeyValuePair<string, Vector2Int> pair in activeRelicManager.GetPlacedBlocks())
+            {
+                RelicBlock block = activeRelicManager.GetBlockAt(pair.Value.y, pair.Value.x);
+                if (block != null &&
+                    block.RelicId == CouponRelicId &&
+                    block.SourceData != null &&
+                    !block.SourceData.isDisabled)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         protected override void OnInitializeInternal()
         {
             InitializeShopInventories();
@@ -67,33 +170,10 @@ namespace Nytherion.Core.Managers
 
         private void InitializeShopInventories(bool forceInit = false)
         {
-            if (allShopDataAssets == null || allShopDataAssets.Count == 0)
-            {
-                return;
-            }
-
-            // 강제 초기화이거나 저장 데이터가 로드되지 않았을 때만 초기화
+            // 무료 진열을 제거해 시작·불러오기 시 공짜 장비를 생성하지 않는다.
             if (forceInit || !hasLoadedSaveData)
             {
                 runtimeShopInventories.Clear();
-
-                try
-                {
-                    foreach (ShopData shopDataAsset in allShopDataAssets)
-                    {
-                        if (shopDataAsset == null)
-                        {
-                            continue;
-                        }
-
-                        // 최초 로딩 시 무료(isFree=true)로 5개 장비 무작위 리롤 생성하여 진열
-                        RerollShop(shopDataAsset.shopName, true);
-                    }
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogError($"[ShopManager] Error initializing shop inventories: {e.Message}");
-                }
             }
         }
 
@@ -103,9 +183,7 @@ namespace Nytherion.Core.Managers
             OnStockChanged?.Invoke();
         }
 
-        public int AdvancedRerollTokenCost => 1;
-
-        private Dictionary<Rarity, int> GetRarityWeightsForChapter(int chapter)
+        internal Dictionary<Rarity, int> GetRarityWeightsForChapter(int chapter)
         {
             switch (chapter)
             {
@@ -139,53 +217,9 @@ namespace Nytherion.Core.Managers
             }
         }
 
-        public bool RerollShop(string shopName, bool isFree = false)
+        internal static Dictionary<Rarity, int> GetAdvancedRarityWeights()
         {
-            int currentChapter = stageManager != null && stageManager.CurrentStage != null ? stageManager.CurrentStage.chapterNumber : 1;
-            Dictionary<Rarity, int> normalWeights = GetRarityWeightsForChapter(currentChapter);
-
-            if (!isFree)
-            {
-                if (currencyDataManager == null)
-                {
-                    Debug.LogError("[ShopManager] CurrencyDataManager가 주입되지 않았습니다.");
-                    return false;
-                }
-
-                int cost = CurrentRerollCost;
-                if (currencyDataManager.GetCurrency(CurrencyType.Gold) < cost)
-                {
-                    Debug.LogWarning($"[ShopManager] 골드 부족. 현재 골드: {currencyDataManager.GetCurrency(CurrencyType.Gold)}, 필요 골드: {cost}");
-                    return false;
-                }
-
-                currencyDataManager.SpendCurrency(CurrencyType.Gold, cost);
-                rerollCount++;
-            }
-
-            return RerollShopWithWeights(shopName, normalWeights, isFree);
-        }
-
-        public bool RerollShopAdvanced(string shopName, int tokenCost = 1)
-        {
-            if (string.IsNullOrEmpty(shopName)) return false;
-
-            if (currencyDataManager == null)
-            {
-                Debug.LogError("[ShopManager] CurrencyDataManager가 주입되지 않았습니다.");
-                return false;
-            }
-
-            if (currencyDataManager.GetCurrency(CurrencyType.Token) < tokenCost)
-            {
-                Debug.LogWarning($"[ShopManager] 가챠 토큰 부족. 현재 토큰: {currencyDataManager.GetCurrency(CurrencyType.Token)}, 필요 토큰: {tokenCost}");
-                return false;
-            }
-
-            currencyDataManager.SpendCurrency(CurrencyType.Token, tokenCost);
-
-            // 고급 리롤 등급 확률 가중치 설정 (Common 0%, Uncommon 20%, Rare 45%, Epic 25%, Legendary 10%)
-            Dictionary<Rarity, int> advancedWeights = new Dictionary<Rarity, int>
+            return new Dictionary<Rarity, int>
             {
                 { Rarity.Common, 0 },
                 { Rarity.Uncommon, 20 },
@@ -193,15 +227,136 @@ namespace Nytherion.Core.Managers
                 { Rarity.Epic, 25 },
                 { Rarity.Legendary, 10 }
             };
-
-            return RerollShopWithWeights(shopName, advancedWeights, false);
         }
 
-        private bool RerollShopWithWeights(string shopName, Dictionary<Rarity, int> rarityWeights, bool isFree)
+        public ShopDrawResult DrawEquipment(bool isAdvanced)
         {
-            if (string.IsNullOrEmpty(shopName)) return false;
+            if (isDrawing)
+            {
+                return ShopDrawResult.Failed(ShopDrawFailureReason.Busy);
+            }
 
-            // 장비 아이템 데이터베이스 가져오기
+            isDrawing = true;
+            List<EquipmentData> drawnEquipment = null;
+            List<int> addedSlotIndices = null;
+            bool currencySpent = false;
+            int spentAmount = 0;
+            CurrencyType spentCurrency = isAdvanced ? CurrencyType.Token : CurrencyType.Gold;
+            int previousRerollCount = rerollCount;
+
+            try
+            {
+                if (inventoryDataManager == null || !inventoryDataManager.IsInitialized ||
+                    currencyDataManager == null || !currencyDataManager.IsInitialized)
+                {
+                    Debug.LogError("[ShopManager] 뽑기에 필요한 인벤토리 또는 재화 매니저가 초기화되지 않았습니다.");
+                    return ShopDrawResult.Failed(ShopDrawFailureReason.Other);
+                }
+
+                // 1. 빈칸 5개 확인
+                if (inventoryDataManager.GetEmptySlotCount() < DrawCount)
+                {
+                    return ShopDrawResult.Failed(ShopDrawFailureReason.InsufficientInventorySpace);
+                }
+
+                // 2. 재화 확인 (쿠폰 할인 적용은 한곳에서만 계산)
+                bool hasCoupon = HasActiveCouponRelic();
+                if (isAdvanced)
+                {
+                    spentAmount = AdvancedRerollTokenCost;
+                    if (!currencyDataManager.HasCurrency(CurrencyType.Token, spentAmount))
+                    {
+                        return ShopDrawResult.Failed(ShopDrawFailureReason.InsufficientToken);
+                    }
+                }
+                else
+                {
+                    spentAmount = GetGoldDrawCost(CurrentChapter, rerollCount, hasCoupon);
+                    if (!currencyDataManager.HasCurrency(CurrencyType.Gold, spentAmount))
+                    {
+                        return ShopDrawResult.Failed(ShopDrawFailureReason.InsufficientGold);
+                    }
+                }
+
+                // 3. 장비 5개 생성
+                Dictionary<Rarity, int> weights = isAdvanced
+                    ? GetAdvancedRarityWeights()
+                    : GetRarityWeightsForChapter(CurrentChapter);
+
+                drawnEquipment = RollEquipmentWithWeights(weights, DrawCount);
+                if (drawnEquipment == null || drawnEquipment.Count != DrawCount)
+                {
+                    DestroyEquipmentClones(drawnEquipment);
+                    return ShopDrawResult.Failed(ShopDrawFailureReason.Other);
+                }
+
+                // 4. 재화 차감(저장 보류) + 장비 5개 일괄 추가(저장 보류)
+                if (!currencyDataManager.SpendCurrency(spentCurrency, spentAmount, saveImmediately: false))
+                {
+                    DestroyEquipmentClones(drawnEquipment);
+                    return ShopDrawResult.Failed(isAdvanced
+                        ? ShopDrawFailureReason.InsufficientToken
+                        : ShopDrawFailureReason.InsufficientGold);
+                }
+                currencySpent = true;
+
+                if (!inventoryDataManager.AddEquipmentInstances(drawnEquipment, out addedSlotIndices, saveImmediately: false))
+                {
+                    currencyDataManager.RefundCurrencyWithoutSave(spentCurrency, spentAmount);
+                    currencySpent = false;
+                    DestroyEquipmentClones(drawnEquipment);
+                    return ShopDrawResult.Failed(ShopDrawFailureReason.InsufficientInventorySpace);
+                }
+
+                // 테스트 실패 주입 지점 (추가·차감 직후 예외 발생 시 완전 롤백 검증용)
+                BeforeCommitForTest?.Invoke();
+
+                if (!isAdvanced)
+                {
+                    rerollCount++;
+                }
+
+                // 쿠폰 조각 장착 상태로 뽑기 성공 시(골드·고급 모두) 받은 장비 수만큼 업적 집계
+                if (hasCoupon)
+                {
+                    progressionManager?.ProcessAction(ProgressionType.BuyShopItem, drawnEquipment.Count);
+                }
+
+                OnStockChanged?.Invoke();
+
+                // 5. 마지막에 저장 한 번
+                saveLoadManager?.SaveGame();
+
+                return ShopDrawResult.Succeeded(drawnEquipment, spentAmount, spentCurrency, !isAdvanced && hasCoupon);
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"[ShopManager] 장비 뽑기 처리 중 오류로 롤백합니다: {error.Message}");
+                rerollCount = previousRerollCount;
+
+                if (addedSlotIndices != null && addedSlotIndices.Count > 0)
+                {
+                    inventoryDataManager?.RollbackAddedEquipmentSlots(addedSlotIndices);
+                }
+
+                if (currencySpent && spentAmount > 0)
+                {
+                    currencyDataManager?.RefundCurrencyWithoutSave(spentCurrency, spentAmount);
+                }
+
+                DestroyEquipmentClones(drawnEquipment);
+                return ShopDrawResult.Failed(ShopDrawFailureReason.Other);
+            }
+            finally
+            {
+                isDrawing = false;
+            }
+        }
+
+        internal List<EquipmentData> RollEquipmentWithWeights(Dictionary<Rarity, int> rarityWeights, int count = DrawCount)
+        {
+            if (rarityWeights == null || count <= 0) return null;
+
             List<EquipmentData> equipmentPool = ItemDatabase.GetAllItems()
                 .OfType<EquipmentData>()
                 .Where(equipment => !(equipment is WeaponData weapon) || weapon.IsRuntimeAvailable)
@@ -210,10 +365,8 @@ namespace Nytherion.Core.Managers
             if (equipmentPool.Count == 0)
             {
                 Debug.LogError("[ShopManager] ItemDatabase에 사용 가능한 장비(EquipmentData)가 없습니다.");
-                return false;
+                return null;
             }
-
-            List<ShopItemData> newItems = new List<ShopItemData>();
 
             int totalWeight = 0;
             foreach (KeyValuePair<Rarity, int> pair in rarityWeights)
@@ -221,92 +374,111 @@ namespace Nytherion.Core.Managers
                 totalWeight += pair.Value;
             }
 
-            // 상품 진열 시 중복 장비를 방지하기 위한 해시셋
+            if (totalWeight <= 0)
+            {
+                Debug.LogError("[ShopManager] 등급 가중치 합계가 0 이하입니다.");
+                return null;
+            }
+
+            List<EquipmentData> rolled = new List<EquipmentData>(count);
             HashSet<int> selectedIndices = new HashSet<int>();
 
-            for (int i = 0; i < 5; i++)
+            try
             {
-                // 등급 추첨
-                int randomVal = Random.Range(0, totalWeight);
-                Rarity chosenRarity = Rarity.Common;
-                int currentSum = 0;
-                foreach (KeyValuePair<Rarity, int> pair in rarityWeights)
+                for (int i = 0; i < count; i++)
                 {
-                    currentSum += pair.Value;
-                    if (randomVal < currentSum)
+                    int randomVal = UnityEngine.Random.Range(0, totalWeight);
+                    Rarity chosenRarity = Rarity.Common;
+                    int currentSum = 0;
+                    foreach (KeyValuePair<Rarity, int> pair in rarityWeights)
                     {
-                        chosenRarity = pair.Key;
-                        break;
-                    }
-                }
-
-                // 추첨된 등급에 등장할 수 있는 장비만 후보로 추려 최소 등급 제약을 지킵니다.
-                List<int> eligibleIndices = new List<int>(equipmentPool.Count);
-                List<int> unselectedEligibleIndices = new List<int>(equipmentPool.Count);
-                for (int idx = 0; idx < equipmentPool.Count; idx++)
-                {
-                    if (equipmentPool[idx] is WeaponData weapon && !weapon.SupportsRarity(chosenRarity))
-                    {
-                        continue;
+                        currentSum += pair.Value;
+                        if (randomVal < currentSum)
+                        {
+                            chosenRarity = pair.Key;
+                            break;
+                        }
                     }
 
-                    eligibleIndices.Add(idx);
-                    if (!selectedIndices.Contains(idx))
+                    // 추첨된 등급에 등장할 수 있는 장비만 후보로 추려 최소 등급 제약을 지킵니다.
+                    List<int> eligibleIndices = new List<int>(equipmentPool.Count);
+                    List<int> unselectedEligibleIndices = new List<int>(equipmentPool.Count);
+                    for (int idx = 0; idx < equipmentPool.Count; idx++)
                     {
-                        unselectedEligibleIndices.Add(idx);
+                        if (equipmentPool[idx] is WeaponData weapon && !weapon.SupportsRarity(chosenRarity))
+                        {
+                            continue;
+                        }
+
+                        eligibleIndices.Add(idx);
+                        if (!selectedIndices.Contains(idx))
+                        {
+                            unselectedEligibleIndices.Add(idx);
+                        }
                     }
+
+                    int poolIndex;
+                    if (unselectedEligibleIndices.Count > 0)
+                    {
+                        poolIndex = unselectedEligibleIndices[UnityEngine.Random.Range(0, unselectedEligibleIndices.Count)];
+                    }
+                    else if (eligibleIndices.Count > 0)
+                    {
+                        poolIndex = eligibleIndices[UnityEngine.Random.Range(0, eligibleIndices.Count)];
+                    }
+                    else
+                    {
+                        poolIndex = UnityEngine.Random.Range(0, equipmentPool.Count);
+                    }
+
+                    selectedIndices.Add(poolIndex);
+                    EquipmentData originalEquipment = equipmentPool[poolIndex];
+
+                    EquipmentData clonedEquipment = Instantiate(originalEquipment);
+                    clonedEquipment.instanceId = Guid.NewGuid().ToString();
+                    clonedEquipment.ApplyRarityStats(chosenRarity);
+                    rolled.Add(clonedEquipment);
                 }
 
-                int poolIndex;
-                if (unselectedEligibleIndices.Count > 0)
-                {
-                    poolIndex = unselectedEligibleIndices[Random.Range(0, unselectedEligibleIndices.Count)];
-                }
-                else if (eligibleIndices.Count > 0)
-                {
-                    poolIndex = eligibleIndices[Random.Range(0, eligibleIndices.Count)];
-                }
-                else
-                {
-                    // 모든 장비의 최소 등급이 추첨 등급보다 높을 때만 전체 풀에서 보정합니다.
-                    poolIndex = Random.Range(0, equipmentPool.Count);
-                }
+                return rolled;
+            }
+            catch
+            {
+                DestroyEquipmentClones(rolled);
+                throw;
+            }
+        }
 
-                selectedIndices.Add(poolIndex);
-                EquipmentData originalEquipment = equipmentPool[poolIndex];
+        private static void DestroyEquipmentClones(List<EquipmentData> clones)
+        {
+            if (clones == null) return;
+            for (int i = 0; i < clones.Count; i++)
+            {
+                if (clones[i] == null) continue;
+                if (Application.isPlaying) Destroy(clones[i]);
+                else DestroyImmediate(clones[i]);
+            }
+            clones.Clear();
+        }
 
-                // 장비 인스턴스 복제 및 등급별 스탯과 가격 보정 적용
-                EquipmentData clonedEquipment = Instantiate(originalEquipment);
-                clonedEquipment.instanceId = System.Guid.NewGuid().ToString();
-                clonedEquipment.ApplyRarityStats(chosenRarity);
-
-                ShopItemData shopItem = new ShopItemData
-                {
-                    shopItemId = System.Guid.NewGuid().ToString(),
-                    item = clonedEquipment,
-                    price = clonedEquipment.baseValue,
-                    stock = 1,
-                    isUnlimited = false
-                };
-
-                newItems.Add(shopItem);
+        public bool RerollShop(string shopName, bool isFree = false)
+        {
+            if (isFree)
+            {
+                return false;
             }
 
-            runtimeShopInventories[shopName] = newItems;
+            return DrawEquipment(false).Success;
+        }
 
-            OnStockChanged?.Invoke();
-
-            if (saveLoadManager != null && !isFree)
-            {
-                saveLoadManager.SaveGame();
-            }
-
-            return true;
+        public bool RerollShopAdvanced(string shopName, int tokenCost = 1)
+        {
+            return DrawEquipment(true).Success;
         }
 
         public List<ShopItemData> GetShopItems(string shopName)
         {
-            if (runtimeShopInventories.TryGetValue(shopName, out var items))
+            if (!string.IsNullOrEmpty(shopName) && runtimeShopInventories.TryGetValue(shopName, out var items))
             {
                 return items;
             }
@@ -315,125 +487,28 @@ namespace Nytherion.Core.Managers
 
         public void RecordPurchase(string shopName, string shopItemId, int amountToBuy = 1)
         {
+            if (string.IsNullOrEmpty(shopName)) return;
             if (runtimeShopInventories.TryGetValue(shopName, out var items))
             {
                 var shopItem = items.FirstOrDefault(i => i.shopItemId == shopItemId);
-                if (shopItem == null)
-                {
-                    return;
-                }
-
-                if (shopItem.isUnlimited)
-                {
-                    return;
-                }
+                if (shopItem == null || shopItem.isUnlimited) return;
 
                 if (shopItem.stock > 0)
                 {
                     shopItem.stock--;
-
                     OnStockChanged?.Invoke();
-
-                    if (saveLoadManager != null)
-                    {
-                        saveLoadManager.SaveGame();
-                    }
-                }
-                else
-                {
-                    Debug.LogWarning($"[ShopManager] '{shopItem.item.itemName}' 재고가 이미 0입니다. 구매 불가.");
+                    saveLoadManager?.SaveGame();
                 }
             }
-        }
-
-        private List<ShopStockState> GetShopStockForSave()
-        {
-            var stockStates = new List<ShopStockState>();
-            foreach (var shopInventoryPair in runtimeShopInventories)
-            {
-                foreach (var item in shopInventoryPair.Value)
-                {
-                    stockStates.Add(new ShopStockState
-                    {
-                        shopName = shopInventoryPair.Key,
-                        shopItemId = item.shopItemId,
-                        itemId = item.item.ID,
-                        rarity = (item.item is EquipmentData eq) ? eq.rarity : Rarity.Common,
-                        price = item.price,
-                        remainingStock = item.stock,
-                        isUnlimited = item.isUnlimited
-                    });
-                }
-            }
-            return stockStates;
-        }
-
-        private void LoadShopStockFromSave(List<ShopStockState> savedStocks)
-        {
-            if (savedStocks == null || savedStocks.Count == 0)
-            {
-                Debug.Log("[ShopManager] LoadShopStockFromSave: savedStocks가 비어있음");
-                return;
-            }
-
-            runtimeShopInventories.Clear();
-
-            foreach (var savedItem in savedStocks)
-            {
-                if (string.IsNullOrEmpty(savedItem.shopName) || string.IsNullOrEmpty(savedItem.itemId))
-                {
-                    continue;
-                }
-
-                ItemData itemAsset = ItemDatabase.GetItemByID(savedItem.itemId);
-                if (itemAsset == null)
-                {
-                    Debug.LogWarning($"[ShopManager] 로드 실패: ItemDatabase에 아이템({savedItem.itemId})이 없습니다.");
-                    continue;
-                }
-
-                if (itemAsset is WeaponData weapon && !weapon.IsRuntimeAvailable)
-                {
-                    continue;
-                }
-
-                ItemData itemInstance = itemAsset;
-
-                if (itemAsset is EquipmentData equipmentAsset)
-                {
-                    EquipmentData clonedEquipment = Instantiate(equipmentAsset);
-                    clonedEquipment.instanceId = System.Guid.NewGuid().ToString();
-                    clonedEquipment.ApplyRarityStats(savedItem.rarity);
-                    itemInstance = clonedEquipment;
-                }
-
-                ShopItemData restoredItem = new ShopItemData
-                {
-                    shopItemId = savedItem.shopItemId,
-                    item = itemInstance,
-                    price = savedItem.price,
-                    stock = savedItem.remainingStock,
-                    isUnlimited = savedItem.isUnlimited
-                };
-
-                if (!runtimeShopInventories.ContainsKey(savedItem.shopName))
-                {
-                    runtimeShopInventories[savedItem.shopName] = new List<ShopItemData>();
-                }
-                runtimeShopInventories[savedItem.shopName].Add(restoredItem);
-            }
-
-            OnStockChanged?.Invoke();
         }
 
         public override void PopulateSaveData(SaveData saveData)
         {
             saveData.shopRerollCount = rerollCount;
-            var stockData = GetShopStockForSave();
 
             SaveLoadHelper.SafePopulateCollection(
                 saveData,
-                stockData,
+                new List<ShopStockState>(),
                 (data, stocks) => data.shopStockData = stocks,
                 nameof(ShopManager)
             );
@@ -443,21 +518,11 @@ namespace Nytherion.Core.Managers
         {
             if (saveData != null)
             {
-                rerollCount = saveData.shopRerollCount;
+                rerollCount = Mathf.Max(0, saveData.shopRerollCount);
             }
 
-            InitializeShopInventories(true);
-
-            if (saveData?.shopStockData != null && saveData.shopStockData.Count > 0)
-            {
-                SaveLoadHelper.SafeLoadCollection(
-                    saveData,
-                    data => data?.shopStockData,
-                    LoadShopStockFromSave,
-                    nameof(ShopManager)
-                );
-            }
-
+            runtimeShopInventories.Clear();
+            // 옛 저장의 shopStockData는 오류 없이 읽고 버리며 아무것도 지급하지 않는다.
             hasLoadedSaveData = true;
         }
 
@@ -491,7 +556,7 @@ namespace Nytherion.Core.Managers
             int totalShops = runtimeShopInventories.Count;
             int totalItems = runtimeShopInventories.Values.Sum(items => items.Count);
 
-            return $"{base.GetStatusInfo()}, Shops: {totalShops}, Total Items: {totalItems}";
+            return $"{base.GetStatusInfo()}, Shops: {totalShops}, Total Items: {totalItems}, RerollCount: {rerollCount}";
         }
 
         protected override void OnDestroy()

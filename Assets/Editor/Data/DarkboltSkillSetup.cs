@@ -53,7 +53,7 @@ namespace Nytherion.Editor
                 data.collisionLayers = LayerMask.GetMask("Enemy", "Wall", "Obstacle");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            data.icon = projectileFrames[0];
+            if (data.icon == null) data.icon = projectileFrames[0];
             data.projectileFrames = projectileFrames;
             data.hitFrames = hitFrames;
             data.castFrames = castFrames;

@@ -24,6 +24,7 @@ MonoBehaviour:
   unlockMilestoneID: 
   baseValue: 1600
   equipmentType: 0
+  _rarity: 0
   traits: 
   statModifiers: []
   useDiagonalIcon: 0
@@ -31,6 +32,9 @@ MonoBehaviour:
   iconSlotScale: 1
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  storageIconPixelScale: 2
+  useMidpointStorageIconScale: 0
   damage: 4.5
   range: 12
   cooldown: 0.18
@@ -38,8 +42,10 @@ MonoBehaviour:
   minimumRarity: 4
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 9a3b51b9ad55aaa43925d93c197281ea, type: 3}
+  storageIcon: {fileID: 21300000, guid: 0c1dbe00c0bba3f40b11277eb29395f0, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals: []
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
@@ -96,3 +102,11 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 5229187174173684162, guid: e848338c39e5c8f4dbb29bb24467fc69, type: 3}
   weaponPrefab: {fileID: 6080314343413428863, guid: 7bb8d2e07765ca545a0080e1875acabd, type: 3}
   isArchivable: 1
+  rarityCooldownMultipliers: []
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

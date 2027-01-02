@@ -31,7 +31,7 @@ namespace Nytherion.Editor
         private const string ArtDir = "Assets/Nytherion/Art/UI/Inventory/";
         private const string RewardsPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/RelicDismantleRewards.asset";
         private const string RelicDbPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/RelicDatabase.asset";
-        private const string WeaponTemplatePath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset";
+        private const string WeaponTemplatePath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset";
         private const string GameScenePath = "Assets/Scenes/GameScene.unity";
         private const string Test2ScenePath = "Assets/Scenes/test2.unity";
 
@@ -779,7 +779,7 @@ namespace Nytherion.Editor
                 Require(pageText.text == "2/2" && prev.interactable && !next.interactable &&
                     slotParent.GetComponentsInChildren<DismantleSlotUI>(false).Length == 1,
                     "장비 분해 1페이지+1 추가 시 2페이지 이동 실패");
-                Require(expectedGoldText.text.Contains(inventory.GetDismantleGold(0.7f).ToString("N0")),
+                Require(expectedGoldText.text.Contains(inventory.GetDismantleGold(InventoryDataManager.EquipmentRefundRatio).ToString("N0")),
                     "장비 분해 2페이지 표시 중 전체 예상 골드 불일치");
 
                 // 휠 위=이전, 휠 아래=다음 및 경계 클램프
@@ -825,7 +825,7 @@ namespace Nytherion.Editor
                 Require(seen.Count == 60 && seen.SequenceEqual(expectedOrder), "장비 3페이지 순회 시 모든 아이템 1회 표시 검증 실패");
 
                 // 3페이지(10개만 표시) 상태에서 전체 골드 확인 후 전체 분해
-                long totalGold = inventory.GetDismantleGold(0.7f);
+                long totalGold = inventory.GetDismantleGold(InventoryDataManager.EquipmentRefundRatio);
                 Require(expectedGoldText.text.Contains(totalGold.ToString("N0")), "장비 3페이지에서 전체 예상 골드 불일치");
                 int goldBefore = currency.GetGold();
                 dismantleBtn.onClick.Invoke();

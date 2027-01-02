@@ -69,7 +69,7 @@ namespace Nytherion.Editor
             TextureImporter iconImporter = (TextureImporter)AssetImporter.GetAtPath(iconPath);
             Configure(iconImporter, SpriteImportMode.Single);
             iconImporter.SaveAndReimport();
-            data.icon = Require<Sprite>(iconPath);
+            if (data.icon == null) data.icon = Require<Sprite>(iconPath);
             if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
             {
                 Scene preview = EditorSceneManager.NewPreviewScene();

@@ -23,8 +23,12 @@ MonoBehaviour:
   coolDown: 2.5
   manaCost: 12
   damage: 24
+  baseDamageGrowthPerLevel: 0
   range: 12
   icon: {fileID: 21300000, guid: 80124fe5a17d46d1932f907b4dd65941, type: 3}
+  equipIcon: {fileID: 21300000, guid: 7cb90b465b22be24baf8d8275d3126ed, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 70825ed58feff4341bde5a7ee65af604, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 6400087458926368648, guid: e017d2ea52d5f4640baa4cd10107ecbb, type: 3}
   castSound: {fileID: 8300000, guid: 863ff177ac834957aa2fa2e704b22a2c, type: 3}
   castSoundVolume: 0.59

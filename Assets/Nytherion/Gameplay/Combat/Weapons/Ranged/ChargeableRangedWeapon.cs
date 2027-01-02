@@ -265,8 +265,8 @@ namespace Nytherion.GamePlay.Combat.Weapons
 
         protected override GameObject GetFireEffectPrefab()
         {
-            if (isFiringChargedAttack && weaponData != null && weaponData.chargedFireEffectPrefab != null)
-                return weaponData.chargedFireEffectPrefab;
+            if (isFiringChargedAttack && weaponData != null)
+                return weaponData.GetFireEffectPrefab(true);
             return base.GetFireEffectPrefab();
         }
 
@@ -344,7 +344,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
             }
         }
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             isPressing = false;
             isCharging = false;

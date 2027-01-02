@@ -1,16 +1,20 @@
+using System;
 using System.Collections.Generic;
 using Nytherion.Core.Interfaces;
 using Nytherion.Data.ScriptableObjects.Skill;
 using Nytherion.GamePlay.Characters.Enemy;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Nytherion.GamePlay.Skills
 {
-    /// <summary>표적을 유지하며 돌진하고, 적·벽 접촉 또는 수명 만료 시 한 번 폭발합니다.</summary>
+    /// <summary>바닥 철문으로 등장해 표적을 유지하며 돌진하고, 적·벽 접촉 또는 수명 만료 시 한 번 폭발합니다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public sealed class PyroTankController : MonoBehaviour
     {
+        public const int HatchSortingOrder = -2;
+
         [SerializeField] private SpriteRenderer tankRenderer;
         [SerializeField] private Animator tankAnimator;
         [SerializeField] private GameObject explosionVisual;
@@ -24,9 +28,13 @@ namespace Nytherion.GamePlay.Skills
         private readonly List<RaycastHit2D> castHits = new List<RaycastHit2D>(16);
         private readonly HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
         private readonly List<IDamageable> damageTargets = new List<IDamageable>();
+        private readonly List<PyroTankDetachedEffect> localDetachedEffects = new List<PyroTankDetachedEffect>();
+
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
         internal SkillAudio Sounds { private get; set; }
+        internal Func<string, PyroTankDetachedEffect> RentDetachedEffect { private get; set; }
+
         private PyroTankSkillData data;
         private Collider2D targetCollider;
         private Transform target;
@@ -34,15 +42,25 @@ namespace Nytherion.GamePlay.Skills
         private ContactFilter2D enemyFilter;
         private float expiresAt;
         private bool hasExploded;
-        private bool isJumping;
-        private Vector2 jumpDirection;
-        private Vector2 jumpStartPosition;
-        private float jumpStartedAt;
-        private float jumpProgress;
+        private bool isEmerging;
+        private bool emergeEnteredIdle;
+        private float emergeStartedAt;
         private float effectSizeMultiplier = 1f;
         private float skillDamageMultiplier = 1f;
         private Vector3 baseScale;
         private bool hasBaseScale;
+        private PyroTankDetachedEffect activeHatchEffect;
+        private PyroTankDetachedEffect activeBurnoutEffect;
+
+        public bool IsEmerging => isEmerging;
+        public bool HasExploded => hasExploded;
+        public PyroTankDetachedEffect ActiveHatchEffect => activeHatchEffect;
+        public PyroTankDetachedEffect ActiveBurnoutEffect => activeBurnoutEffect;
+        public SpriteRenderer TankRenderer => tankRenderer;
+        public GameObject ExplosionVisual => explosionVisual;
+        public Animator ExplosionAnimator => explosionAnimator;
+
+        private float FloorOffset => data != null && data.floorLineOffset > 0f ? data.floorLineOffset : 0.21f;
 
         private void Awake()
         {
@@ -76,6 +94,10 @@ namespace Nytherion.GamePlay.Skills
             data = skill;
             owner = caster;
             hasExploded = false;
+            isEmerging = false;
+            emergeEnteredIdle = false;
+            activeHatchEffect = null;
+            activeBurnoutEffect = null;
             target = null;
             targetCollider = null;
             expiresAt = Time.time + Mathf.Max(0.01f, data.lifetime);
@@ -86,66 +108,178 @@ namespace Nytherion.GamePlay.Skills
             bodyCollider.radius = Mathf.Max(0.01f, data.collisionRadius);
             bodyCollider.offset = Vector2.zero;
             bodyCollider.enabled = true;
-            tankRenderer.enabled = true;
             tankRenderer.flipX = data.invertFacing;
-            tankAnimator.enabled = true;
+            if (launchDirection.sqrMagnitude > 0.0001f)
+            {
+                SetFacing(launchDirection.x);
+            }
             explosionVisual.SetActive(false);
             ResetJumpVisual();
             enemyFilter = new ContactFilter2D { useTriggers = true };
             enemyFilter.SetLayerMask(data.enemyLayers);
             gameObject.SetActive(true);
             body.simulated = true;
-            tankAnimator.Rebind();
-            tankAnimator.SetBool(IsMoving, false);
-            tankAnimator.Play("Idle", 0, 0f);
-            if (launchDirection.sqrMagnitude > 0.0001f && data.jumpDuration > 0f && data.jumpAnimation != null &&
-                jumpVisual != null && jumpRenderer != null && jumpAnimator != null)
+
+            bool hasEmergeAssets = (data.hatchFrames != null && data.hatchFrames.Length > 0) ||
+                                   (data.riseFrames != null && data.riseFrames.Length > 0);
+            if (data.emergeDuration > 0f && hasEmergeAssets)
             {
-                isJumping = true;
-                jumpDirection = launchDirection.normalized;
-                jumpStartPosition = body.position;
-                jumpStartedAt = Time.time;
-                SetFacing(jumpDirection.x);
+                isEmerging = true;
+                emergeStartedAt = Time.time;
                 tankAnimator.enabled = false;
                 tankRenderer.enabled = false;
-                jumpRenderer.flipX = tankRenderer.flipX;
-                jumpVisual.gameObject.SetActive(true);
-                jumpAnimator.Rebind();
-                jumpAnimator.speed = 0f;
-                UpdateJumpVisual();
+                SpawnHatchEffect(position);
+            }
+            else
+            {
+                tankRenderer.enabled = true;
+                tankAnimator.enabled = true;
+                tankAnimator.Rebind();
+                tankAnimator.SetBool(IsMoving, false);
+                tankAnimator.Play("Idle", 0, 0f);
+            }
+        }
+
+        private void SpawnHatchEffect(Vector3 tankPosition)
+        {
+            if (data == null || data.hatchFrames == null || data.hatchFrames.Length == 0) return;
+            PyroTankDetachedEffect fx = AcquireDetachedEffect("PyroTank_Hatch");
+            if (fx == null) return;
+            Vector3 floorPos = new Vector3(
+                tankPosition.x,
+                tankPosition.y - FloorOffset * effectSizeMultiplier,
+                tankPosition.z);
+            fx.Play(
+                data.hatchFrames,
+                data.hatchFramesPerSecond,
+                floorPos,
+                baseScale * effectSizeMultiplier,
+                flipX: false,
+                tankRenderer.sortingLayerID,
+                HatchSortingOrder,
+                tankRenderer.sharedMaterial);
+            activeHatchEffect = fx;
+        }
+
+        private void SpawnBurnoutEffect()
+        {
+            if (data == null || data.burnoutFrames == null || data.burnoutFrames.Length == 0) return;
+            PyroTankDetachedEffect fx = AcquireDetachedEffect("PyroTank_Burnout");
+            if (fx == null) return;
+            bool facingRight = data.invertFacing ? tankRenderer.flipX : !tankRenderer.flipX;
+            float facingSign = facingRight ? 1f : -1f;
+            Vector3 burnoutPos = new Vector3(
+                body.position.x - facingSign * Mathf.Max(0f, data.burnoutBackOffset) * effectSizeMultiplier,
+                body.position.y - FloorOffset * effectSizeMultiplier,
+                transform.position.z);
+            fx.Play(
+                data.burnoutFrames,
+                data.burnoutFramesPerSecond,
+                burnoutPos,
+                baseScale * effectSizeMultiplier,
+                tankRenderer.flipX,
+                tankRenderer.sortingLayerID,
+                tankRenderer.sortingOrder - 1,
+                tankRenderer.sharedMaterial);
+            activeBurnoutEffect = fx;
+        }
+
+        private PyroTankDetachedEffect AcquireDetachedEffect(string effectName)
+        {
+            if (RentDetachedEffect != null)
+            {
+                return RentDetachedEffect(effectName);
+            }
+
+            PyroTankDetachedEffect reused = localDetachedEffects.Find(e => e != null && !e.gameObject.activeSelf);
+            if (reused == null)
+            {
+                GameObject go = new GameObject(effectName);
+                if (gameObject.scene.IsValid())
+                {
+                    SceneManager.MoveGameObjectToScene(go, gameObject.scene);
+                }
+                reused = go.AddComponent<PyroTankDetachedEffect>();
+                localDetachedEffects.Add(reused);
+            }
+            return reused;
+        }
+
+        internal void CleanupLocalDetachedEffects(bool destroy)
+        {
+            for (int i = 0; i < localDetachedEffects.Count; i++)
+            {
+                PyroTankDetachedEffect fx = localDetachedEffects[i];
+                if (fx == null) continue;
+                if (destroy)
+                {
+                    Destroy(fx.gameObject);
+                }
+                else
+                {
+                    fx.StopAndDeactivate();
+                }
+            }
+            if (destroy) localDetachedEffects.Clear();
+        }
+
+        public void AdvanceEmerge(float elapsed)
+        {
+            if (!isEmerging || data == null || hasExploded) return;
+
+            float riseStart = Mathf.Max(0f, data.riseStartTime);
+            float riseFps = Mathf.Max(1f, data.riseFramesPerSecond);
+            int riseCount = data.riseFrames != null ? data.riseFrames.Length : 0;
+            float riseEnd = riseStart + (riseCount > 0 ? riseCount / riseFps : 0f);
+            float emergeEnd = Mathf.Max(riseEnd, data.emergeDuration);
+
+            if (elapsed < riseStart)
+            {
+                tankRenderer.enabled = false;
+                tankAnimator.enabled = false;
+                return;
+            }
+
+            if (riseCount > 0 && elapsed < riseEnd)
+            {
+                tankAnimator.enabled = false;
+                tankRenderer.enabled = true;
+                int index = Mathf.Clamp(Mathf.FloorToInt((elapsed - riseStart) * riseFps + 0.0001f), 0, riseCount - 1);
+                tankRenderer.sprite = data.riseFrames[index];
+                return;
+            }
+
+            if (!emergeEnteredIdle)
+            {
+                emergeEnteredIdle = true;
+                tankRenderer.enabled = true;
+                tankAnimator.enabled = true;
+                tankAnimator.Rebind();
+                tankAnimator.SetBool(IsMoving, false);
+                tankAnimator.Play("Idle", 0, 0f);
+            }
+
+            if (elapsed < emergeEnd)
+            {
+                return;
+            }
+
+            isEmerging = false;
+            SpawnBurnoutEffect();
+            if (CheckDetonationOverlap())
+            {
+                Explode();
             }
         }
 
         private void Update()
         {
-            if (data == null) return;
-            if (hasExploded)
-            {
-                return;
-            }
+            if (data == null || hasExploded) return;
             if (Time.time >= expiresAt) { Explode(); return; }
-        }
-
-        private void LateUpdate()
-        {
-            if (isJumping && !hasExploded) UpdateJumpVisual();
-        }
-
-        private void UpdateJumpVisual()
-        {
-            jumpAnimator.Play("Jump", 0, jumpProgress);
-            jumpAnimator.Update(0f);
-            float heightRatio;
-            if (jumpProgress < 0.25f)
-                heightRatio = Mathf.Sin(jumpProgress / 0.25f * Mathf.PI * 0.5f);
-            else if (jumpProgress < 0.5f)
-                heightRatio = 1f;
-            else if (jumpProgress < 0.75f)
-                heightRatio = Mathf.Cos((jumpProgress - 0.5f) / 0.25f * Mathf.PI * 0.5f);
-            else
-                heightRatio = 0f;
-            float height = heightRatio * Mathf.Max(0f, data.jumpHeight);
-            jumpVisual.localPosition = Vector3.up * (height / Mathf.Max(0.01f, Mathf.Abs(transform.lossyScale.y)));
+            if (isEmerging)
+            {
+                AdvanceEmerge(Time.time - emergeStartedAt);
+            }
         }
 
         private void FixedUpdate()
@@ -157,19 +291,16 @@ namespace Nytherion.GamePlay.Skills
                 return;
             }
 
-            ContactFilter2D contactFilter = new ContactFilter2D { useTriggers = true };
-            overlaps.Clear();
-            bodyCollider.OverlapCollider(contactFilter, overlaps);
-            foreach (Collider2D hit in overlaps)
+            if (isEmerging)
             {
-                if (!IsDetonationContact(hit)) continue;
-                Explode();
+                body.velocity = Vector2.zero;
+                AdvanceEmerge(Time.time - emergeStartedAt);
                 return;
             }
 
-            if (isJumping)
+            if (CheckDetonationOverlap())
             {
-                MoveJump();
+                Explode();
                 return;
             }
 
@@ -185,6 +316,18 @@ namespace Nytherion.GamePlay.Skills
             }
 
             MoveTowards(target.position, 0f);
+        }
+
+        private bool CheckDetonationOverlap()
+        {
+            ContactFilter2D contactFilter = new ContactFilter2D { useTriggers = true };
+            overlaps.Clear();
+            bodyCollider.OverlapCollider(contactFilter, overlaps);
+            foreach (Collider2D hit in overlaps)
+            {
+                if (IsDetonationContact(hit)) return true;
+            }
+            return false;
         }
 
         private void StopMoving()
@@ -233,24 +376,6 @@ namespace Nytherion.GamePlay.Skills
             return false;
         }
 
-        private void MoveJump()
-        {
-            jumpProgress = Mathf.Clamp01((Time.time - jumpStartedAt) / Mathf.Max(0.01f, data.jumpDuration));
-            float travelProgress = Mathf.Clamp01(jumpProgress / 0.75f);
-            Vector2 destination = jumpStartPosition + jumpDirection * Mathf.Max(0f, data.jumpDistance) * travelProgress;
-            Vector2 offset = destination - body.position;
-            if (offset.sqrMagnitude > 0.000001f && TryExplodeAlongPath(offset.normalized, offset.magnitude)) return;
-            body.velocity = offset / Time.fixedDeltaTime;
-            if (jumpProgress < 1f) return;
-            body.position = destination;
-            body.velocity = Vector2.zero;
-            ResetJumpVisual();
-            tankRenderer.enabled = true;
-            tankAnimator.enabled = true;
-            tankAnimator.SetBool(IsMoving, false);
-            tankAnimator.Play("Idle", 0, 0f);
-        }
-
         private void SetFacing(float horizontalDirection)
         {
             if (Mathf.Abs(horizontalDirection) > 0.01f)
@@ -259,11 +384,6 @@ namespace Nytherion.GamePlay.Skills
 
         private void ResetJumpVisual()
         {
-            isJumping = false;
-            jumpDirection = Vector2.zero;
-            jumpStartPosition = Vector2.zero;
-            jumpStartedAt = 0f;
-            jumpProgress = 0f;
             if (jumpVisual == null) return;
             jumpVisual.localPosition = Vector3.zero;
             jumpVisual.gameObject.SetActive(false);
@@ -321,22 +441,24 @@ namespace Nytherion.GamePlay.Skills
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (data != null && !hasExploded && IsDetonationContact(other)) Explode();
+            if (data != null && !hasExploded && !isEmerging && IsDetonationContact(other)) Explode();
         }
 
         private void OnTriggerStay2D(Collider2D other)
         {
-            if (data != null && !hasExploded && IsDetonationContact(other)) Explode();
+            if (data != null && !hasExploded && !isEmerging && IsDetonationContact(other)) Explode();
         }
 
-        private void Explode()
+        public void Explode()
         {
             if (hasExploded || data == null) return;
             hasExploded = true;
+            isEmerging = false;
             if (Sounds != null) Sounds.PlayImpact();
             ResetJumpVisual();
             body.velocity = Vector2.zero;
-            transform.position = new Vector3(body.position.x, body.position.y - 0.2f, transform.position.z);
+            // 폭발 피벗이 바닥선에 있으므로 전차 기준점에서 바닥선 오프셋(배율 반영)만큼 내려 맞춥니다.
+            transform.position = new Vector3(body.position.x, body.position.y - FloorOffset * effectSizeMultiplier, transform.position.z);
             bodyCollider.enabled = false;
             body.simulated = false;
             tankAnimator.enabled = false;
@@ -361,11 +483,14 @@ namespace Nytherion.GamePlay.Skills
 
         public void OnExplosionEnd()
         {
-            explosionVisual.SetActive(false);
+            if (explosionVisual != null) explosionVisual.SetActive(false);
+            gameObject.SetActive(false);
         }
 
         private void OnDisable()
         {
+            isEmerging = false;
+            emergeEnteredIdle = false;
             if (body != null)
             {
                 body.velocity = Vector2.zero;
@@ -381,6 +506,11 @@ namespace Nytherion.GamePlay.Skills
             castHits.Clear();
             damagedTargets.Clear();
             damageTargets.Clear();
+        }
+
+        private void OnDestroy()
+        {
+            CleanupLocalDetachedEffects(destroy: true);
         }
     }
 }

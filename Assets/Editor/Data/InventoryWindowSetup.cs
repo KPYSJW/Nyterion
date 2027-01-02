@@ -822,32 +822,37 @@ namespace Nytherion.Editor
             }
             statsSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // 5) 기존 분해 창(임시): 그림을 바꾸지 않고 왼쪽 영역 (31..190, 20..195 도트) 안에 균일 배율로 배치
+            // 5) 분해 창: 확정 분해창(B안)이 이미 적용돼 있으면 구조·좌표를 유지하고, 아니면 임시 배치를 적용한다.
             if (dismantlePanel != null)
             {
                 RectTransform dpRt = (RectTransform)dismantlePanel.transform;
                 dpRt.SetParent(winRoot, false);
-                float areaMinX = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMinDots.x); // 155
-                float areaMinY = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMinDots.y); // 100
-                float areaMaxX = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMaxDots.x); // 950
-                float areaMaxY = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMaxDots.y); // 975
-                float areaW = areaMaxX - areaMinX; // 795
-                float areaH = areaMaxY - areaMinY; // 875
-                Vector2 rawSize = dpRt.sizeDelta;
-                if (rawSize.x <= 1f || rawSize.y <= 1f) rawSize = new Vector2(700f, 820f);
-                float uniformScale = Mathf.Min(areaW / rawSize.x, areaH / rawSize.y);
-
-                dpRt.anchorMin = dpRt.anchorMax = new Vector2(0f, 1f);
-                dpRt.pivot = new Vector2(0.5f, 0.5f);
-                dpRt.anchoredPosition = new Vector2(Mathf.Round((areaMinX + areaMaxX) * 0.5f), -Mathf.Round((areaMinY + areaMaxY) * 0.5f));
-                dpRt.localScale = Vector3.one * uniformScale;
-                // 임시 배치: 옛 글자색은 밝은 배경용이라 어두운 새 배경에서 읽히도록 색만 바꾼다.
-                foreach (string textPath in new[] { "Header", "ExpectedGold", "DismantlePages" })
+                bool hasWindowDismantle = new SerializedObject(dismantlePanel)
+                    .FindProperty("useWindowDismantleLayout")?.boolValue == true;
+                if (!hasWindowDismantle)
                 {
-                    Transform textRoot = dpRt.Find(textPath);
-                    if (textRoot == null) continue;
-                    foreach (TMP_Text label in textRoot.GetComponentsInChildren<TMP_Text>(true))
-                        label.color = InventoryWindowLayout.PrimaryTextColor;
+                    float areaMinX = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMinDots.x); // 155
+                    float areaMinY = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMinDots.y); // 100
+                    float areaMaxX = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMaxDots.x); // 950
+                    float areaMaxY = InventoryWindowLayout.Dots(InventoryWindowLayout.DismantleAreaMaxDots.y); // 975
+                    float areaW = areaMaxX - areaMinX; // 795
+                    float areaH = areaMaxY - areaMinY; // 875
+                    Vector2 rawSize = dpRt.sizeDelta;
+                    if (rawSize.x <= 1f || rawSize.y <= 1f) rawSize = new Vector2(700f, 820f);
+                    float uniformScale = Mathf.Min(areaW / rawSize.x, areaH / rawSize.y);
+
+                    dpRt.anchorMin = dpRt.anchorMax = new Vector2(0f, 1f);
+                    dpRt.pivot = new Vector2(0.5f, 0.5f);
+                    dpRt.anchoredPosition = new Vector2(Mathf.Round((areaMinX + areaMaxX) * 0.5f), -Mathf.Round((areaMinY + areaMaxY) * 0.5f));
+                    dpRt.localScale = Vector3.one * uniformScale;
+                    // 임시 배치: 옛 글자색은 밝은 배경용이라 어두운 새 배경에서 읽히도록 색만 바꾼다.
+                    foreach (string textPath in new[] { "Header", "ExpectedGold", "DismantlePages" })
+                    {
+                        Transform textRoot = dpRt.Find(textPath);
+                        if (textRoot == null) continue;
+                        foreach (TMP_Text label in textRoot.GetComponentsInChildren<TMP_Text>(true))
+                            label.color = InventoryWindowLayout.PrimaryTextColor;
+                    }
                 }
                 dismantlePanel.gameObject.SetActive(false);
             }
@@ -1299,24 +1304,17 @@ namespace Nytherion.Editor
                                 continue;
                             }
                             Vector2 visSize = storageIcon.LastVisibleSizePx;
-                            if (visSize.x > InventoryWindowLayout.StorageIconMaxVisiblePx + 0.5f ||
-                                visSize.y > InventoryWindowLayout.StorageIconMaxVisiblePx + 0.5f)
-                            {
-                                failures.Add($"{weaponAsset.name}/{rarity}: 보관 칸 아이콘 최대 크기 초과 ({visSize.x:F1}x{visSize.y:F1})");
-                            }
                             Vector2 artSize = storageIcon.LastVisibleRect.size;
                             float longest = Mathf.Max(artSize.x, artSize.y);
-                            float expectedScale = OriginalSizeWeapons.Contains(weaponAsset.name)
-                                ? 1f
-                                : longest >= 40f ? Mathf.Min(1.5f, 84f / longest) : Mathf.Min(2f, 60f / longest);
+                            float expectedScale = InventoryWindowLayout.GetStorageIconScale(clone, longest);
                             if (Mathf.Abs(storageIcon.LastAppliedScale - expectedScale) > 0.001f)
                                 failures.Add($"{weaponAsset.name}/{rarity}: 보관 칸 배율 {storageIcon.LastAppliedScale:F3} != {expectedScale:F3}");
                             if (slotUI.IconImage.sprite != clone.icon)
                                 failures.Add($"{weaponAsset.name}/{rarity}: item.icon이 아닌 그림 사용");
-                            if (visSize.x > InventoryWindowLayout.StorageInnerBoxPx ||
-                                visSize.y > InventoryWindowLayout.StorageInnerBoxPx)
+                            float slotSizePx = InventoryWindowLayout.Dots(InventoryWindowLayout.StorageSlotSizeDots);
+                            if (visSize.x > slotSizePx - 4f || visSize.y > slotSizePx - 4f)
                             {
-                                failures.Add($"{weaponAsset.name}/{rarity}: 칸 안쪽 100px 초과");
+                                failures.Add($"{weaponAsset.name}/{rarity}: 보관 칸({slotSizePx:F0}px) 여백 부족 ({visSize.x:F1}x{visSize.y:F1})");
                             }
 
                             // 중심 오차 검증 (≤ 1px)

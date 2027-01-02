@@ -54,7 +54,7 @@ namespace Nytherion.Editor
         {
             "Afterglow",
             "Outlaw",
-            "ArcSeraph"
+            "WhiteWing"
         };
 
         private sealed class ModifierSpec

@@ -58,6 +58,15 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Header("Skill Icon")]
         public Sprite icon;
 
+        [Tooltip("장착칸(팔각 슬롯) 전용 아이콘입니다. 비어 있으면 기본 스킬 아이콘을 사용합니다.")]
+        public Sprite equipIcon;
+        public bool HasEquipIcon => equipIcon != null;
+        public Sprite EquipIcon => equipIcon != null ? equipIcon : icon;
+
+        [Tooltip("퀵슬롯 전용 아이콘입니다. 비어 있으면 기본 스킬 아이콘을 사용합니다.")]
+        public Sprite quickSlotIcon;
+        public Sprite QuickSlotIcon => quickSlotIcon != null ? quickSlotIcon : icon;
+
         [Tooltip("지속 버프 표시용 아이콘입니다. 비어 있으면 스킬 아이콘을 사용합니다.")]
         public Sprite buffIcon;
         public Sprite BuffIcon => buffIcon != null ? buffIcon : icon;

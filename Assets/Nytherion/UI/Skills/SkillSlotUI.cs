@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using System;
 using Nytherion.Data.ScriptableObjects.Skill;
 using Nytherion.UI.Components;
+using Nytherion.UI.Inventory;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Enums;
 
@@ -14,6 +15,12 @@ namespace Nytherion.UI.Skill
     /// </summary>
     public class SkillSlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
+        public const float StorageIconMaxVisiblePx = 78f;
+        public const float StorageIconMaxScale = 3f;
+        public const float EquipIconSizePx = 96f;
+        public const float FullStorageIconSizePx = 96f;
+        public const float FullEquipIconSizePx = 126f;
+
         [Tooltip("슬롯이 장착 슬롯인지, 보관함 슬롯인지 구분")]
         public SkillSlotType slotType;
         [Tooltip("슬롯의 고유 인덱스 번호")]
@@ -39,9 +46,11 @@ namespace Nytherion.UI.Skill
         private Transform iconOriginalParent;
         private Canvas dragCanvas;
         private bool isDragging;
+        public bool IsDragging => isDragging;
         private int iconOriginalSiblingIndex;
         private Vector2 iconOriginalAnchorMin;
         private Vector2 iconOriginalAnchorMax;
+        private Vector2 iconOriginalPivot;
         private Vector2 iconOriginalSizeDelta;
         private Vector3 iconOriginalAnchoredPosition;
         private Vector3 iconOriginalScale;
@@ -70,26 +79,55 @@ namespace Nytherion.UI.Skill
             skillIcon.type = Image.Type.Simple;
             skillIcon.preserveAspect = true;
             skillIcon.raycastTarget = false;
-            if (!isDragging)
-            {
-                RectTransform iconRect = skillIcon.rectTransform;
-                iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-                iconRect.sizeDelta = Vector2.one * 96f;
-                iconRect.anchoredPosition = Vector2.zero;
-                iconRect.localScale = Vector3.one;
-            }
 
-            // 스킬 데이터가 있으면 아이콘 표시
+            // 스킬 데이터가 있으면 칸 종류(장착칸/보관칸)에 맞는 아이콘 표시
             if (skill != null)
             {
-                skillIcon.sprite = skill.icon;
-                skillIcon.enabled = true;
+                skillIcon.sprite = slotType == SkillSlotType.Equipped ? skill.EquipIcon : skill.icon;
+                skillIcon.enabled = skillIcon.sprite != null;
             }
             else
             {
                 skillIcon.sprite = null;
                 skillIcon.enabled = false;
             }
+
+            if (!isDragging)
+            {
+                ApplyIconLayout();
+            }
+        }
+
+        private void ApplyIconLayout()
+        {
+            if (skillIcon == null) return;
+
+            bool useFullIcon = currentSkill != null && currentSkill.HasEquipIcon;
+            if (!useFullIcon && slotType == SkillSlotType.Storage && skillIcon.enabled && skillIcon.sprite != null)
+            {
+                // 장착칸 전용 아이콘이 없는 기존 스킬은 보관함 최대 78px, 배율 최대 3배 규칙을 유지한다.
+                FixedScaleItemIcon.Apply(skillIcon, transform as RectTransform, StorageIconMaxScale, StorageIconMaxVisiblePx);
+                return;
+            }
+
+            FixedScaleItemIcon fixedLayout = skillIcon.GetComponent<FixedScaleItemIcon>();
+            if (fixedLayout != null) fixedLayout.enabled = false;
+            if (skillIcon.material != null && skillIcon.material.shader != null &&
+                skillIcon.material.shader.name == "Nytherion/UI/PixelArtSharpBilinear")
+            {
+                skillIcon.material = null;
+            }
+
+            float targetSize = useFullIcon
+                ? (slotType == SkillSlotType.Equipped ? FullEquipIconSizePx : FullStorageIconSizePx)
+                : EquipIconSizePx;
+
+            RectTransform iconRect = skillIcon.rectTransform;
+            iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0.5f, 0.5f);
+            iconRect.sizeDelta = Vector2.one * targetSize;
+            iconRect.anchoredPosition = Vector2.zero;
+            iconRect.localScale = Vector3.one;
+            iconRect.localRotation = Quaternion.identity;
         }
 
         // --- 마우스 호버 이벤트 (툴팁 표시/숨김) ---
@@ -152,6 +190,7 @@ namespace Nytherion.UI.Skill
             iconOriginalSiblingIndex = iconRect.GetSiblingIndex();
             iconOriginalAnchorMin = iconRect.anchorMin;
             iconOriginalAnchorMax = iconRect.anchorMax;
+            iconOriginalPivot = iconRect.pivot;
             iconOriginalSizeDelta = iconRect.sizeDelta;
             iconOriginalAnchoredPosition = iconRect.anchoredPosition3D;
             iconOriginalScale = iconRect.localScale;
@@ -161,9 +200,16 @@ namespace Nytherion.UI.Skill
             uiAudioManager?.RequestUISound(UISoundType.Pickup);
 
             // 슬롯에 맞춰 늘어나는 앵커를 고정해 Canvas 크기로 아이콘이 확대되지 않도록 한다.
+            // 보관함은 96px(기존 78px), 장착칸은 126px(기존 96px)의 현재 표시 크기를 그대로 유지한다.
+            float fallbackDragSize = currentSkill != null && currentSkill.HasEquipIcon
+                ? (slotType == SkillSlotType.Equipped ? FullEquipIconSizePx : FullStorageIconSizePx)
+                : EquipIconSizePx;
+            Vector2 dragSize = iconOriginalSizeDelta.x > 0f && iconOriginalSizeDelta.y > 0f
+                ? iconOriginalSizeDelta
+                : Vector2.one * fallbackDragSize;
             iconRect.SetParent(dragCanvas.transform, false);
-            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-            iconRect.sizeDelta = Vector2.one * 96f;
+            iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0.5f, 0.5f);
+            iconRect.sizeDelta = dragSize;
             iconRect.localScale = Vector3.one;
             iconRect.localRotation = Quaternion.identity;
             iconRect.SetAsLastSibling();
@@ -214,11 +260,23 @@ namespace Nytherion.UI.Skill
                 iconRect.SetSiblingIndex(iconOriginalSiblingIndex);
                 iconRect.anchorMin = iconOriginalAnchorMin;
                 iconRect.anchorMax = iconOriginalAnchorMax;
+                iconRect.pivot = iconOriginalPivot;
                 iconRect.sizeDelta = iconOriginalSizeDelta;
                 iconRect.anchoredPosition3D = iconOriginalAnchoredPosition;
                 iconRect.localScale = iconOriginalScale;
                 iconRect.localRotation = iconOriginalRotation;
                 skillIcon.raycastTarget = iconOriginalRaycastTarget;
+                if (currentSkill != null)
+                {
+                    skillIcon.sprite = slotType == SkillSlotType.Equipped ? currentSkill.EquipIcon : currentSkill.icon;
+                    skillIcon.enabled = skillIcon.sprite != null;
+                }
+                else
+                {
+                    skillIcon.sprite = null;
+                    skillIcon.enabled = false;
+                }
+                ApplyIconLayout();
             }
 
             iconOriginalParent = null;

@@ -12,7 +12,7 @@ namespace Nytherion.Editor
     public static class FiveWeaponMuzzleSetup
     {
         public const string Output = "output/weapon-muzzle-links";
-        public static readonly string[] Names = { "ArcSeraph", "EvilEye", "Isolation", "Icicle", "Corrosion" };
+        public static readonly string[] Names = { "WhiteWing", "EvilEye", "Isolation", "Icicle", "Corrosion" };
         static readonly int[] ExpectedCounts = { 5, 6, 6, 4, 5 };
 
         static FiveWeaponMuzzleSetup() => EditorApplication.update += Update;

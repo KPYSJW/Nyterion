@@ -214,8 +214,11 @@ namespace Nytherion.Core.Managers
             }
         }
 
+        internal System.Action OnSaveGameCalledForTest;
+
         public void SaveGame()
         {
+            OnSaveGameCalledForTest?.Invoke();
             SaveGameInternal(false);
         }
 

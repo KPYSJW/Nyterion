@@ -26,7 +26,7 @@ namespace Nytherion.GamePlay.Skills
             data = skill;
             body = target;
             if (visual == null) visual = GetComponent<SpriteRenderer>();
-            if (body == null || body.sprite == null || data.hitFrames == null || data.hitFrames.Length != 8)
+            if (body == null || body.sprite == null || !data.HasValidHitFrames)
             { gameObject.SetActive(false); return; }
             offset = Random.value < data.hitCenterChance ? Vector2.zero : Random.insideUnitCircle * data.hitOffsetRatio;
             elapsed = 0f;
@@ -39,8 +39,8 @@ namespace Nytherion.GamePlay.Skills
             visual.flipY = false;
             visual.color = Color.white;
             visual.sprite = data.hitFrames[0];
-            transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
-            baseScale = Mathf.Max(0.01f, data.hitVisualScale * sizeMultiplier * Random.Range(0.9f, 1.1f));
+            transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0, 4) * 90f);
+            baseScale = Mathf.Max(0.01f, data.hitVisualScale * sizeMultiplier);
             transform.localScale = Vector3.one * baseScale;
             gameObject.SetActive(true);
             UpdatePosition();
@@ -60,10 +60,10 @@ namespace Nytherion.GamePlay.Skills
             if (body != null && body.enabled && body.gameObject.activeInHierarchy && body.sprite != null) CaptureBody();
             else body = null; // 사망·풀 반환 후에는 마지막 적 위치에 남아 재생을 마칩니다.
             if (started && Time.frameCount != spawnFrame) elapsed += Time.deltaTime;
-            if (elapsed * Mathf.Max(1f, data.hitFramesPerSecond) >= data.hitFrames.Length)
+            if (!data.HasValidHitFrames || elapsed * Mathf.Max(1f, data.hitFramesPerSecond) >= data.hitFrames.Length)
             { gameObject.SetActive(false); return; }
             UpdatePosition();
-            visual.sprite = data.hitFrames[Mathf.Min(7, Mathf.FloorToInt(elapsed * Mathf.Max(1f, data.hitFramesPerSecond)))];
+            visual.sprite = data.hitFrames[Mathf.Min(data.hitFrames.Length - 1, Mathf.FloorToInt(elapsed * Mathf.Max(1f, data.hitFramesPerSecond)))];
         }
 
         private void UpdatePosition()

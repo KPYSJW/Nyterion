@@ -93,7 +93,7 @@ namespace Nytherion.Editor
             data.summonFrames = summon;
             data.crashFrames = crash;
             data.shieldSprite = maintained[0];
-            data.icon = maintained[0];
+            if (data.icon == null) data.icon = maintained[0];
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             if (prefab == null)
             {

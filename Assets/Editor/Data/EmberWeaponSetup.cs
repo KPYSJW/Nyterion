@@ -140,7 +140,7 @@ namespace Nytherion.Editor
             data.useDiagonalIcon = false;
             data.iconSlotScale = 1f;
             data.sortingOrderOffset = 5;
-            data.firePointOffset = new Vector3(19f / 32f, 3f / 32f, 0f);
+            data.firePointOffset = new Vector3(0.56f, 0.05f, 0f);
             data.projectilePrefab = projectile;
             data.hitEffectPrefab = hit;
             data.extraProjectileMode = ExtraProjectileMode.Spread;

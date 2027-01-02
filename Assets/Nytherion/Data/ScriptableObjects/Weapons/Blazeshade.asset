@@ -25,6 +25,7 @@ MonoBehaviour:
   unlockMilestoneID: 
   baseValue: 180
   equipmentType: 0
+  _rarity: 0
   traits: 03000000
   statModifiers: []
   useDiagonalIcon: 1
@@ -32,27 +33,41 @@ MonoBehaviour:
   iconSlotScale: 1.8
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 0
   damage: 15
   range: 2.75
   cooldown: 0.85
   weaponType: 0
+  minimumRarity: 0
+  isDisabled: 1
   weaponSprite: {fileID: 21300000, guid: 9d8c622a1c6fff24c9e8ec7fb6a0d3cf, type: 3}
+  storageIcon: {fileID: 21300000, guid: f3d9b3b056ed2ee4eb59f1f355480e8b, type: 3}
+  rarityWeaponSprites: []
+  rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 9d8c622a1c6fff24c9e8ec7fb6a0d3cf, type: 3}
     icon: {fileID: 21300000, guid: c3905c942f0994a4fb7b28dc1788beaa, type: 3}
+    storageIcon: {fileID: 21300000, guid: f3d9b3b056ed2ee4eb59f1f355480e8b, type: 3}
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: 0a4286dbb78d63d46b3b99b4429ed245, type: 3}
     icon: {fileID: 21300000, guid: f7446c9e8e20b0c47bd1a8581355d855, type: 3}
+    storageIcon: {fileID: 21300000, guid: 1764612f9dd62a64db5c9dadf5bbf763, type: 3}
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: 7d711e06b49ce824390591253212a6b4, type: 3}
     icon: {fileID: 21300000, guid: 2aa9e08f7aa39fb4ba6b3f1fc2cc282e, type: 3}
+    storageIcon: {fileID: 21300000, guid: 84b8de39652f4644ab1e85c3bc3fc500, type: 3}
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: c5769871a12333e4299f758aac2f439b, type: 3}
     icon: {fileID: 21300000, guid: 6726385a0ff02de45b43fa736af4bd4a, type: 3}
+    storageIcon: {fileID: 21300000, guid: 70b76eae63b850b448aba0b8a0022dcb, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: a4bc980e310135943b57a39d163fe576, type: 3}
     icon: {fileID: 21300000, guid: ce4216996654adc40bfe4d930bacd118, type: 3}
+    storageIcon: {fileID: 21300000, guid: d8dda3ff94bb05a4b9bdf610d1bfde6c, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 50
   visualPositionOffset: {x: -0.03, y: 0.28, z: 0}
@@ -60,9 +75,14 @@ MonoBehaviour:
   sortingOrderOffset: -1
   useFixedFacingPose: 0
   useStaffRecoil: 0
+  staffMotionType: 0
+  staffMotionStrength: 1
+  staffMotionDuration: 0
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 6331041348785912272, guid: 6904314b7055b274582b6a31e9eaa845, type: 3}
   chargedFireEffectPrefab: {fileID: 0}
+  rarityFireEffectPrefabs: []
+  rarityChargedFireEffectPrefabs: []
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 522264ecfccd44442bf527aa65746b8a, type: 3}
@@ -72,6 +92,9 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   chargedProjectilePrefab: {fileID: 0}
   projectileAnimationVariants: []
+  rarityProjectileAnimationVariants: []
+  rarityProjectileAnimators: []
+  rarityChargedProjectileAnimators: []
   projectileStartEffectVariants: []
   projectileSpeed: 0
   projectileRotationOffset: 0
@@ -102,3 +125,11 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 7264013050638333259, guid: ec2252bb4c7569e4f897d3bb11f852b0, type: 3}
   weaponPrefab: {fileID: 551700000000000104, guid: b2b1404db8bc42119757c7e378dd1b08, type: 3}
   isArchivable: 0
+  rarityCooldownMultipliers: []
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

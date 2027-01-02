@@ -423,47 +423,122 @@ namespace Nytherion.Core.Managers
         }
         public void AddNewRelicToStorage(RelicData data, bool refundDuplicateAsGold = true)
         {
-            if (data == null || !data.IsRuntimeAvailable) return;
+            AddNewRelicToStorageWithResult(data, refundDuplicateAsGold, requestSave: true, out _, out _, out _);
+        }
+
+        public bool AddNewRelicToStorageWithResult(
+            RelicData data,
+            bool refundDuplicateAsGold,
+            bool requestSave,
+            out bool isNew,
+            out int refundedGold,
+            out RelicBlock addedBlock)
+        {
+            isNew = false;
+            refundedGold = 0;
+            addedBlock = null;
+            if (data == null || !data.IsRuntimeAvailable) return false;
 
             if (HasRelicOwned(data.relicName))
             {
                 if (refundDuplicateAsGold)
                 {
-                    RefundDuplicateRelicAsGold(data);
+                    refundedGold = RefundDuplicateRelicAsGold(data, requestSave);
                 }
-                return;
+                return true;
             }
 
             var instanceData = Instantiate(data);
             var newBlock = new RelicBlock(instanceData);
             storageBlocks.Add(newBlock);
 
+            isNew = true;
+            addedBlock = newBlock;
             OnRelicStateChanged?.Invoke();
+            return true;
         }
 
-        private void RefundDuplicateRelicAsGold(RelicData data)
+        public List<RelicBlock> SnapshotStorageBlocks()
+        {
+            return storageBlocks != null ? new List<RelicBlock>(storageBlocks) : new List<RelicBlock>();
+        }
+
+        public void RestoreStorageBlocksSnapshot(IReadOnlyList<RelicBlock> snapshot)
+        {
+            if (storageBlocks == null || snapshot == null) return;
+
+            var kept = new HashSet<RelicBlock>(snapshot);
+            bool changed = storageBlocks.Count != snapshot.Count;
+
+            for (int i = storageBlocks.Count - 1; i >= 0; i--)
+            {
+                RelicBlock block = storageBlocks[i];
+                if (block != null && !kept.Contains(block))
+                {
+                    changed = true;
+                    if (block.SourceData != null)
+                    {
+                        if (Application.isPlaying) Destroy(block.SourceData);
+                        else DestroyImmediate(block.SourceData);
+                    }
+                }
+            }
+
+            if (!changed)
+            {
+                for (int i = 0; i < snapshot.Count; i++)
+                {
+                    if (!ReferenceEquals(storageBlocks[i], snapshot[i])) { changed = true; break; }
+                }
+            }
+
+            if (!changed) return;
+
+            storageBlocks.Clear();
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                storageBlocks.Add(snapshot[i]);
+            }
+
+            try
+            {
+                OnRelicStateChanged?.Invoke();
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"[RelicManager] 롤백 복원 알림 중 예외 무시: {error.Message}");
+            }
+        }
+
+        private int RefundDuplicateRelicAsGold(RelicData data, bool requestSave = true)
         {
             if (dismantleRewards == null)
             {
                 Debug.LogWarning($"[RelicManager] 중복 유물({data.relicName}) 골드 환급 실패: dismantleRewards가 할당되지 않았습니다.");
-                return;
+                return 0;
             }
 
             int gold = dismantleRewards.GetGold(data.rarity);
-            if (gold <= 0) return;
+            if (gold <= 0) return 0;
 
             if (currencyDataManager == null || !currencyDataManager.IsInitialized)
             {
                 Debug.LogWarning($"[RelicManager] 중복 유물({data.relicName}) 골드 환급 실패: CurrencyDataManager가 없거나 초기화되지 않았습니다.");
-                return;
+                return 0;
             }
 
             // 골드 상한을 넘지 않는 범위에서만 보정 없는 골드로 지급한다.
             int currentGold = currencyDataManager.GetCurrency(CurrencyType.Gold);
             int grantableGold = (int)Math.Min(gold, (long)int.MaxValue - currentGold);
-            if (grantableGold <= 0) return;
+            if (grantableGold <= 0) return 0;
 
-            currencyDataManager.AddUnmodifiedCurrency(CurrencyType.Gold, grantableGold);
+            return currencyDataManager.AddUnmodifiedCurrency(
+                CurrencyType.Gold,
+                grantableGold,
+                excludeGoldGainBonuses: false,
+                requestSave: requestSave)
+                ? grantableGold
+                : 0;
         }
 
         public void AddAllRelicsToStorage()

@@ -86,7 +86,7 @@ namespace Nytherion.Editor
             data.smokeFrames = smoke;
             data.sourceOutlines = BakeOutlines();
             data.shieldFrames = shield;
-            data.icon = Require<Sprite>("Assets/Nytherion/Art/Skills/Icons/ShieldBash_Icon.png");
+            if (data.icon == null) data.icon = Require<Sprite>("Assets/Nytherion/Art/Skills/Icons/ShieldBash_Icon.png");
             data.skillPrefab = EnsurePrefab(data);
             Save(data);
             SkillDatabaseSO database = Require<SkillDatabaseSO>(Root + "Skill/SkillDatabaseSO.asset");

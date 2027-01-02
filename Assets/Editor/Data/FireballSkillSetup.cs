@@ -88,7 +88,7 @@ namespace Nytherion.Editor
                 data.collisionLayers = LayerMask.GetMask("Enemy", "Wall", "Obstacle");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            data.icon = icon;
+            if (data.icon == null) data.icon = icon;
             data.projectileFrames = projectileFrames;
             data.hitFrames = hitFrames;
             if (AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Cast.png") != null &&

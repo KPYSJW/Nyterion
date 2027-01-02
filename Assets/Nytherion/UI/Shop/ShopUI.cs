@@ -44,8 +44,9 @@ namespace Nytherion.UI.Controllers
         [Tooltip("전설 등급 공개 폭발 연출 스프라이트 프레임")]
         [SerializeField] private Sprite[] revealLegendaryFrames;
 
+        private ShopOrbPresentationView orbPresentationView;
         private ShopData currentShopData;
-        private const float SELL_PRICE_RATIO = 0.7f;
+        private const float SELL_PRICE_RATIO = InventoryDataManager.EquipmentRefundRatio;
         private const float RerollInputCooldown = 0.3f;
         private const float RevealSkipGuardDuration = 0.35f;
         private const float PostRevealRerollGuardDuration = 0.45f;
@@ -166,6 +167,7 @@ namespace Nytherion.UI.Controllers
             this.shopRerollCostText = gameSceneuiRefs.ShopRerollCostText;
             this.shopAdvancedRerollButton = gameSceneuiRefs.ShopAdvancedRerollButton;
             this.shopAdvancedRerollCostText = gameSceneuiRefs.ShopAdvancedRerollCostText;
+            this.orbPresentationView = gameSceneuiRefs.ShopOrbPresentationView;
         }
 
         private InventoryDataManager GetInventoryDataManager()
@@ -277,6 +279,16 @@ namespace Nytherion.UI.Controllers
                 shopAdvancedRerollButton.onClick.AddListener(HandleAdvancedReroll);
             }
 
+            if (orbPresentationView != null)
+            {
+                orbPresentationView.OnDrawRequested -= HandleOrbDrawRequested;
+                orbPresentationView.OnDrawRequested += HandleOrbDrawRequested;
+                orbPresentationView.OnCloseRequested -= Close;
+                orbPresentationView.OnCloseRequested += Close;
+                orbPresentationView.OnSoundRequested -= PlayUISound;
+                orbPresentationView.OnSoundRequested += PlayUISound;
+            }
+
             // SellSlotUI 이벤트 구독 처리
             //if (sellSlotUI != null)
             //{
@@ -347,12 +359,25 @@ namespace Nytherion.UI.Controllers
                 shopMgr.SetShopState(true);
                 shopMgr.OnStockChanged += RefreshShopUI;
             }
-            RefreshShopUI();
+            if (orbPresentationView != null)
+            {
+                orbPresentationView.ResetToIdle();
+                SyncOrbEconomySnapshot();
+            }
+            else
+            {
+                RefreshShopUI();
+            }
         }
 
         public override void Close()
         {
             CancelReveal();
+            if (orbPresentationView != null)
+            {
+                orbPresentationView.Cleanup();
+            }
+            TooltipPanel.Instance?.HideTooltip();
             if (purchaseFeedbackText != null) purchaseFeedbackText.gameObject.SetActive(false);
             base.Close();
             ShopManager shopMgr = GetShopManager();
@@ -361,8 +386,53 @@ namespace Nytherion.UI.Controllers
                 shopMgr.SetShopState(false);
                 shopMgr.OnStockChanged -= RefreshShopUI;
             }
+        }
 
-            //if (sellSlotUI != null) sellSlotUI.ClearSlot();
+        private void SyncOrbEconomySnapshot()
+        {
+            if (orbPresentationView == null) return;
+            CurrencyDataManager currencyMgr = GetCurrencyDataManager();
+            ShopManager shopMgr = GetShopManager();
+            InventoryDataManager invMgr = GetInventoryDataManager();
+
+            int gold = currencyMgr != null ? currencyMgr.GetCurrency(CurrencyType.Gold) : 0;
+            int tokens = currencyMgr != null ? currencyMgr.GetCurrency(CurrencyType.Token) : 0;
+            int goldCost = shopMgr != null ? shopMgr.CurrentRerollCost : 300;
+            int tokenCost = shopMgr != null ? shopMgr.AdvancedRerollTokenCost : 1;
+            bool enoughSpace = invMgr == null || !invMgr.IsInitialized || invMgr.GetEmptySlotCount() >= ShopManager.DrawCount;
+            orbPresentationView.SetEconomySnapshot(gold, tokens, goldCost, tokenCost, enoughSpace);
+        }
+
+        private void HandleOrbDrawRequested(bool isAdvanced)
+        {
+            if (!IsOpen || orbPresentationView == null) return;
+            ShopManager shopMgr = GetShopManager();
+            if (shopMgr == null) return;
+
+            ShopDrawResult result = shopMgr.DrawEquipment(isAdvanced);
+            SyncOrbEconomySnapshot();
+
+            if (result.Success)
+            {
+                PlayUISound(UISoundType.ShopTransaction);
+                orbPresentationView.StartDrawPresentation(result.DrawnEquipment, isAdvanced);
+            }
+            else
+            {
+                PlayUISound(UISoundType.Error);
+                switch (result.FailureReason)
+                {
+                    case ShopDrawFailureReason.InsufficientInventorySpace:
+                        orbPresentationView.ShowFeedback(ShopOrbPresentationView.GetBagFullMessage());
+                        break;
+                    case ShopDrawFailureReason.InsufficientGold:
+                        orbPresentationView.ShowFeedback(ShopOrbPresentationView.GetInsufficientGoldMessage());
+                        break;
+                    case ShopDrawFailureReason.InsufficientToken:
+                        orbPresentationView.ShowFeedback(ShopOrbPresentationView.GetInsufficientTokenMessage());
+                        break;
+                }
+            }
         }
 
         public void BuyItem(ShopSlotUI slot)
@@ -504,7 +574,7 @@ namespace Nytherion.UI.Controllers
                 int unitSellPrice = Mathf.RoundToInt(item.baseValue * SELL_PRICE_RATIO);
                 int totalPrice = unitSellPrice * amount;
 
-                currencyMgr.AddCurrency(CurrencyType.Gold, totalPrice);
+                currencyMgr.AddUnmodifiedCurrency(CurrencyType.Gold, totalPrice, excludeGoldGainBonuses: true);
                 PlayUISound(UISoundType.ShopTransaction);
             }
             else
@@ -587,11 +657,19 @@ namespace Nytherion.UI.Controllers
         private void OnCurrencyDataChanged(CurrencyChangeData changeData)
         {
             UpdateCurrencyUI(changeData.currencyType, changeData.newAmount);
+            SyncOrbEconomySnapshot();
         }
 
         private void OnDestroy()
         {
             CancelReveal();
+            if (orbPresentationView != null)
+            {
+                orbPresentationView.OnDrawRequested -= HandleOrbDrawRequested;
+                orbPresentationView.OnCloseRequested -= Close;
+                orbPresentationView.OnSoundRequested -= PlayUISound;
+                orbPresentationView.Cleanup();
+            }
             LocalizationText.LanguageChanged -= OnLanguageChanged;
 
             if (currencyDataManager != null)
@@ -599,10 +677,20 @@ namespace Nytherion.UI.Controllers
                 currencyDataManager.OnDataChanged -= OnCurrencyDataChanged;
             }
 
+            if (eventManager != null)
+            {
+                eventManager.OnInteraction -= HandleInteraction;
+            }
         }
 
         private void OnLanguageChanged()
         {
+            if (orbPresentationView != null)
+            {
+                orbPresentationView.RefreshLocalizedTexts();
+                SyncOrbEconomySnapshot();
+                return;
+            }
             if (currentShopData == null)
             {
                 return;
@@ -612,6 +700,11 @@ namespace Nytherion.UI.Controllers
         }
         private void RefreshShopUI()
         {
+            if (orbPresentationView != null)
+            {
+                SyncOrbEconomySnapshot();
+                return;
+            }
             if (isRevealing) return;
             PopulateShop();
             UpdateRerollUI();
@@ -1148,6 +1241,8 @@ namespace Nytherion.UI.Controllers
         private void OnDisable()
         {
             CancelReveal();
+            orbPresentationView?.Cleanup();
+            TooltipPanel.Instance?.HideTooltip();
         }
     }
 }

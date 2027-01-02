@@ -491,7 +491,7 @@ namespace Nytherion.Editor
             });
 
             // 5. 콤보 동작 4개 구성
-            // 평소에는 아크 세라프처럼 몸 바로 앞에 겹쳐 끼고 조준을 따라갑니다.
+            // 평소에는 백익처럼 몸 바로 앞에 겹쳐 끼고 조준을 따라갑니다.
             ComboMeleeWeapon.Pose idlePose = new ComboMeleeWeapon.Pose
             {
                 angle = 0f,

@@ -22,11 +22,17 @@ MonoBehaviour:
   coolDown: 18
   manaCost: 22
   damage: 0
+  baseDamageGrowthPerLevel: 0
   range: 0
   icon: {fileID: 21300000, guid: 4bf671ae281a08b459c178d972d547d4, type: 3}
+  equipIcon: {fileID: 21300000, guid: f8dd9bf9b46f00d41a340405ce956206, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 7f4fc53ad9c352a469776b00880d658a, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 9094317611191063252, guid: f3b902fec08347b4f8aed38d91c5a5b2, type: 3}
   castSound: {fileID: 8300000, guid: 9c4df53d0d1a4885a3218ef747414f5b, type: 3}
   castSoundVolume: 0.6
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
   unlockMilestoneID: 
   buffDuration: 6
   statModifiers:
@@ -34,3 +40,7 @@ MonoBehaviour:
     value: 1
     valuePerLevel: 0.2
     isPercentage: 0
+  activationFrames: []
+  activationFramesPerSecond: 16
+  activationScale: 0.75
+  activationFeetOffset: {x: 0, y: 0}

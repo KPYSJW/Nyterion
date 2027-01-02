@@ -26,13 +26,19 @@ namespace Nytherion.Editor
         public const string Output = "output/shadow-bind";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         public const string DataPath = Root + "Skill/ShadowBind_Skill.asset";
-        public const string SheetPath = "Assets/Nytherion/Art/Skills/ShadowBind/ShadowBind_Sheet.png";
-        public const string GroundPath = "Assets/Nytherion/Art/Skills/ShadowBind/ShadowBind_Ground.png";
-        // 4프레임 안쪽 픽셀 중심 X=23.5와 37.5 사이를 7:7로 나누는 기준점입니다.
-        public const float BindCenterX = 30.5f;
+        public const string ArtDir = "Assets/Nytherion/Art/Skills/ShadowBind/";
+        public const string AppearBackPath = ArtDir + "ShadowBind_Appear_Back.png";
+        public const string AppearFrontPath = ArtDir + "ShadowBind_Appear_Front.png";
+        public const string HoldBackPath = ArtDir + "ShadowBind_Hold_Back.png";
+        public const string HoldFrontPath = ArtDir + "ShadowBind_Hold_Front.png";
+        public const string ReleaseBackPath = ArtDir + "ShadowBind_Release_Back.png";
+        public const string ReleaseFrontPath = ArtDir + "ShadowBind_Release_Front.png";
         private const string SkillPath = "Assets/Prefabs/Gameplay/Skills/ShadowBindSkill.prefab";
         private const string VisualPath = "Assets/Prefabs/Gameplay/Skills/ShadowBindVFX.prefab";
         private const string RelicPath = Root + "Relics/SkillRelics/Relic_ShadowBind.asset";
+
+        public static readonly Vector2 DefaultNativeVisualSize = new Vector2(1.15f, 0.98f);
+        public static readonly Vector2 PivotNormalized = new Vector2(0.5f, 7f / 64f);
 
         static ShadowBindSkillSetup() => EditorApplication.update += ProcessRequest;
 
@@ -40,63 +46,47 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode) return;
-            bool placement = File.Exists(Output + "/placement.request");
-            bool center = File.Exists(Output + "/center.request");
-            if (!center && !placement && !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + (center ? "/center.request" : placement ? "/placement.request" : "/setup.request"));
+            if (!File.Exists(Output + "/setup.request")) return;
+            File.Delete(Output + "/setup.request");
             try
             {
                 Apply();
-                if (placement || center)
-                {
-                    ShadowBindSkillData data = Require<ShadowBindSkillData>(DataPath);
-                    data.visualOffset = center ? new Vector2(0f, data.visualOffset.y) : new Vector2(0.1f, -0.1f);
-                    Save(data);
-                    ShadowBindSkillVerification.Verify(data);
-                }
             }
             catch (Exception error)
             {
+                Directory.CreateDirectory(Output);
                 File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
                 Debug.LogException(error);
             }
         }
 
+        /// <summary>에셋·프레임·프리팹 연결 누락 여부만 검사하며, 조절 가능한 수치(fps·크기·오프셋)는 검사하지 않습니다.</summary>
+        public static bool NeedsSetup(ShadowBindSkillData data)
+        {
+            return data == null || !data.HasValidFrames || data.effectPrefab == null || data.skillPrefab == null;
+        }
+
         [MenuItem("Tools/Nytherion/스킬/어둠의 속박 생성 및 검증")]
         public static void Apply()
         {
+            ApplyInternal(applyDefaultTunableValues: true);
+        }
+
+        public static void ApplyInternal(bool applyDefaultTunableValues)
+        {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            Texture2D sheet = Require<Texture2D>(SheetPath);
-            if (sheet.width != 320 || sheet.height != 112)
-                throw new InvalidOperationException("속박 시트는 64×56 크기의 5열 2행이어야 합니다.");
-            WeaponFireEffectAssets.SliceGrid(sheet, new Vector2Int(64, 56), 32f);
-            TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(SheetPath);
-            TextureImporterSettings settings = new TextureImporterSettings();
-            importer.ReadTextureSettings(settings);
-            settings.spriteMeshType = SpriteMeshType.FullRect;
-            importer.SetTextureSettings(settings);
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            var factories = new SpriteDataProviderFactories();
-            factories.Init();
-            var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
-            provider.InitSpriteEditorDataProvider();
-            SpriteRect[] rects = provider.GetSpriteRects();
-            foreach (SpriteRect rect in rects)
-            {
-                // 4프레임 몸체의 실제 바닥(아래에서 4픽셀)을 모든 프레임의 지면 기준으로 유지합니다.
-                rect.alignment = SpriteAlignment.Custom;
-                rect.pivot = new Vector2(BindCenterX / 64f, 4f / 56f);
-            }
-            provider.SetSpriteRects(rects);
-            provider.Apply();
-            importer.SaveAndReimport();
-            Sprite[] frames = WeaponFireEffectAssets.LoadFrames(Require<Texture2D>(SheetPath));
-            if (frames.Length != 10) throw new InvalidOperationException("속박 프레임 10장이 필요합니다.");
+
+            Sprite[] appearBack = SliceRowSheet(AppearBackPath, "ShadowBind_Appear_Back", 5);
+            Sprite[] appearFront = SliceRowSheet(AppearFrontPath, "ShadowBind_Appear_Front", 5);
+            Sprite[] holdBack = SliceRowSheet(HoldBackPath, "ShadowBind_Hold_Back", 8);
+            Sprite[] holdFront = SliceRowSheet(HoldFrontPath, "ShadowBind_Hold_Front", 8);
+            Sprite[] releaseBack = SliceRowSheet(ReleaseBackPath, "ShadowBind_Release_Back", 6);
+            Sprite[] releaseFront = SliceRowSheet(ReleaseFrontPath, "ShadowBind_Release_Front", 6);
 
             ShadowBindSkillData data = AssetDatabase.LoadAssetAtPath<ShadowBindSkillData>(DataPath);
-            if (data == null)
+            bool created = data == null;
+            if (created)
             {
                 data = ScriptableObject.CreateInstance<ShadowBindSkillData>();
                 data.skillID = "skill_shadow_bind";
@@ -104,21 +94,42 @@ namespace Nytherion.Editor
                 data.skillName = "어둠의 속박";
                 data.description = "주변의 어둠 상태인 적들을 속박합니다.";
                 data.skillLevel = 1;
-                data.coolDown = 10f;
+                data.coolDown = 12f;
                 data.manaCost = 20;
                 data.damage = 0f;
                 data.range = 6f;
-                data.bindDuration = 2f;
+                data.bindDuration = 2.5f;
+                data.bindDurationPerLevel = 0.2f;
                 data.targetLayers = LayerMask.GetMask("Enemy");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            data.frames = frames;
-            data.nativeVisualSize = GetNativeVisualSize(frames[3]);
-            data.groundSprite = ConfigureGround();
-            data.icon = frames[3];
+
+            data.appearBackFrames = appearBack;
+            data.appearFrontFrames = appearFront;
+            data.holdBackFrames = holdBack;
+            data.holdFrontFrames = holdFront;
+            data.releaseBackFrames = releaseBack;
+            data.releaseFrontFrames = releaseFront;
+
+            if (created || applyDefaultTunableValues)
+            {
+                data.appearFps = 20f;
+                data.holdFps = 10f;
+                data.releaseFps = 12.5f;
+                data.nativeVisualSize = DefaultNativeVisualSize;
+                data.visualScale = 1f;
+                data.visualOffset = Vector2.zero;
+            }
+
+            if (data.icon == null)
+            {
+                data.icon = holdFront[0];
+            }
+
             data.effectPrefab = EnsurePrefab(VisualPath, data, false).GetComponent<ShadowBindVFX>();
             data.skillPrefab = EnsurePrefab(SkillPath, data, true);
             Save(data);
+
             SkillDatabaseSO database = Require<SkillDatabaseSO>(Root + "Skill/SkillDatabaseSO.asset");
             if (!database.allSkills.Contains(data)) { database.allSkills.Add(data); Save(database); }
             AddToPool(Require<GachaPoolSO>(Root + "Gacha/GachaPool/Skill/SkillGachaPool.asset"), data, 1);
@@ -131,22 +142,85 @@ namespace Nytherion.Editor
                 relic.koreanName = "어둠의 속박 마법 책";
                 relic.englishName = "Shadow Bind Magic Book";
                 RelicDescriptionSetup.GetSkillDescriptions(data, out relic.description_KR, out relic.description_EN);
-                relic.Image = frames[3];
+                relic.Image = data.icon;
                 relic.rarity = Rarity.Common;
                 relic.effectModules = new List<RelicEffectModule>
                 {
                     new RelicEffectModule { effects = new List<RelicEffectBase> { new GrantSkillEffect { skillData = data } } }
                 };
                 AssetDatabase.CreateAsset(relic, RelicPath);
+                Save(relic);
             }
-            RelicDescriptionSetup.GetSkillDescriptions(data, out relic.description_KR, out relic.description_EN);
-            Save(relic);
             RelicDatabaseSO relicDatabase = Require<RelicDatabaseSO>(Root + "Relics/RelicDatabase.asset");
             if (!relicDatabase.allRelics.Contains(relic)) { relicDatabase.allRelics.Add(relic); Save(relicDatabase); }
             AddToPool(Require<GachaPoolSO>(Root + "Gacha/GachaPool/Relic/Common_Relic.asset"), relic, 100);
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillName(data.skillID), data.skillName, "Shadow Bind");
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillDescription(data.skillID), data.description, "Bind nearby enemies affected by Darkness.");
+
             ShadowBindSkillVerification.Verify(data);
+        }
+
+        private static Sprite[] SliceRowSheet(string assetPath, string baseName, int count)
+        {
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+            Texture2D tex = Require<Texture2D>(assetPath);
+            if (tex.width != count * 64 || tex.height != 64)
+            {
+                throw new InvalidOperationException($"시트 크기 불일치({assetPath}): {tex.width}x{tex.height} != {count * 64}x64");
+            }
+
+            var importer = (TextureImporter)AssetImporter.GetAtPath(assetPath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = 32f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
+
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            ISpriteEditorDataProvider provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            provider.InitSpriteEditorDataProvider();
+            SpriteRect[] existing = provider.GetSpriteRects();
+
+            var rects = new SpriteRect[count];
+            for (int i = 0; i < count; i++)
+            {
+                string name = $"{baseName}_{i:D2}";
+                SpriteRect prev = existing.FirstOrDefault(r => r.name == name);
+                rects[i] = new SpriteRect
+                {
+                    name = name,
+                    rect = new Rect(i * 64, 0, 64, 64),
+                    alignment = SpriteAlignment.Custom,
+                    pivot = PivotNormalized,
+                    spriteID = prev != null ? prev.spriteID : GUID.Generate()
+                };
+            }
+
+            provider.SetSpriteRects(rects);
+            provider.GetDataProvider<ISpriteNameFileIdDataProvider>().SetNameFileIdPairs(
+                rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
+            provider.Apply();
+            importer.SaveAndReimport();
+
+            Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(assetPath)
+                .OfType<Sprite>()
+                .OrderBy(s => s.name, StringComparer.Ordinal)
+                .ToArray();
+            if (sprites.Length != count)
+            {
+                throw new InvalidOperationException($"스프라이트 분할 실패({assetPath}): {sprites.Length} != {count}");
+            }
+            return sprites;
         }
 
         private static GameObject EnsurePrefab(string path, ShadowBindSkillData data, bool skill)
@@ -162,13 +236,19 @@ namespace Nytherion.Editor
                     GameObject contents = PrefabUtility.LoadPrefabContents(path);
                     try
                     {
-                        ConfigureGroundRenderer(contents, data);
+                        SpriteRenderer frontRenderer = contents.GetComponent<SpriteRenderer>();
+                        if (frontRenderer != null && data.appearFrontFrames != null && data.appearFrontFrames.Length > 0)
+                        {
+                            frontRenderer.sprite = data.appearFrontFrames[0];
+                        }
+                        ConfigureBackRenderer(contents, data);
                         PrefabUtility.SaveAsPrefabAsset(contents, path);
                     }
                     finally { PrefabUtility.UnloadPrefabContents(contents); }
                 }
                 return existing;
             }
+
             Scene preview = EditorSceneManager.NewPreviewScene();
             try
             {
@@ -179,9 +259,9 @@ namespace Nytherion.Editor
                 {
                     root.AddComponent<ShadowBindVFX>();
                     SpriteRenderer renderer = root.GetComponent<SpriteRenderer>();
-                    renderer.sprite = data.frames[0];
+                    renderer.sprite = data.appearFrontFrames[0];
                     renderer.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
-                    ConfigureGroundRenderer(root, data);
+                    ConfigureBackRenderer(root, data);
                     root.SetActive(false);
                 }
                 return PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -189,55 +269,7 @@ namespace Nytherion.Editor
             finally { EditorSceneManager.ClosePreviewScene(preview); }
         }
 
-        private static Vector2 GetNativeVisualSize(Sprite frame)
-        {
-            Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            try
-            {
-                texture.LoadImage(File.ReadAllBytes(SheetPath));
-                Rect rect = frame.rect;
-                Color[] pixels = texture.GetPixels((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
-                int minX = (int)rect.width, minY = (int)rect.height, maxX = -1, maxY = -1;
-                for (int y = 0; y < (int)rect.height; y++)
-                    for (int x = 0; x < (int)rect.width; x++)
-                        if (pixels[y * (int)rect.width + x].a > 0f)
-                        {
-                            minX = Mathf.Min(minX, x); minY = Mathf.Min(minY, y);
-                            maxX = Mathf.Max(maxX, x); maxY = Mathf.Max(maxY, y);
-                        }
-                if (maxX < minX || maxY < minY) throw new InvalidOperationException("속박 유지 프레임이 비어 있습니다.");
-                return new Vector2(maxX - minX + 1, maxY - minY + 1) / frame.pixelsPerUnit;
-            }
-            finally { Object.DestroyImmediate(texture); }
-        }
-
-        private static Sprite ConfigureGround()
-        {
-            Texture2D texture = Require<Texture2D>(GroundPath);
-            if (texture.width != 64 || texture.height != 64)
-                throw new InvalidOperationException("속박 바닥 이미지는 64×64여야 합니다.");
-            TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(GroundPath);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 32f;
-            importer.filterMode = FilterMode.Point;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.mipmapEnabled = false;
-            importer.alphaIsTransparency = true;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            TextureImporterSettings settings = new TextureImporterSettings();
-            importer.ReadTextureSettings(settings);
-            settings.spriteMeshType = SpriteMeshType.FullRect;
-            settings.spriteAlignment = (int)SpriteAlignment.Custom;
-            // 시트의 바닥과 같은 지면을 사용하도록 단일 이미지의 투명 하단 12픽셀을 제외합니다.
-            settings.spritePivot = new Vector2(BindCenterX / 64f, 12f / 64f);
-            importer.SetTextureSettings(settings);
-            importer.SaveAndReimport();
-            return Require<Sprite>(GroundPath);
-        }
-
-        private static void ConfigureGroundRenderer(GameObject root, ShadowBindSkillData data)
+        private static void ConfigureBackRenderer(GameObject root, ShadowBindSkillData data)
         {
             Transform ground = root.transform.Find("Ground");
             if (ground == null)
@@ -247,7 +279,9 @@ namespace Nytherion.Editor
             }
             SpriteRenderer renderer = ground.GetComponent<SpriteRenderer>();
             if (renderer == null) renderer = ground.gameObject.AddComponent<SpriteRenderer>();
-            renderer.sprite = data.groundSprite;
+            renderer.sprite = data.appearBackFrames != null && data.appearBackFrames.Length > 0
+                ? data.appearBackFrames[0]
+                : data.groundSprite;
             renderer.sharedMaterial = root.GetComponent<SpriteRenderer>().sharedMaterial;
             renderer.enabled = false;
             SerializedObject serialized = new SerializedObject(root.GetComponent<ShadowBindVFX>());

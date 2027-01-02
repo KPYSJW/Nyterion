@@ -1,4 +1,7 @@
+using System.Collections.Generic;
+using Nytherion.Core.Managers;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Nytherion.GamePlay.Combat
 {
@@ -96,11 +99,15 @@ namespace Nytherion.GamePlay.Combat
         }
     }
 
-    /// <summary>PixelTrail이 남긴 조각들을 움직이고 지웁니다.</summary>
-    internal sealed class PixelTrailPieces : MonoBehaviour
+    /// <summary>투사체가 남긴 도트/스프라이트 꼬리 조각을 월드에서 풀링·재생하고 지웁니다.</summary>
+    public sealed class PixelTrailPieces : MonoBehaviour
     {
-        private const int Capacity = 96;
+        private const int DefaultCapacity = 96;
+        private const int SharedSpriteCapacity = 192;
         private const float Pixel = 1f / 32f;
+
+        private static readonly HashSet<PixelTrailPieces> ActiveHosts = new HashSet<PixelTrailPieces>();
+        private static PixelTrailPieces sharedSpriteHost;
         private static Sprite square;
 
         private struct Piece
@@ -109,68 +116,232 @@ namespace Nytherion.GamePlay.Combat
             public Vector3 Position;
             public Vector3 Velocity;
             public Color32[] Colors;
+            public Sprite[] Frames;
             public float Age;
             public float Lifetime;
+            public float Gravity;
+            public float Scale;
+            public float RotationDegrees;
             public int Size;
+            public bool IsSpritePiece;
         }
 
-        private readonly Piece[] pieces = new Piece[Capacity];
+        private Piece[] pieces = new Piece[DefaultCapacity];
         private int nextIndex;
 
-        public static PixelTrailPieces Create() =>
-            new GameObject("PixelTrail").AddComponent<PixelTrailPieces>();
+        public int ActiveCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < pieces.Length; i++)
+                {
+                    if (pieces[i].Renderer != null && pieces[i].Renderer.enabled) count++;
+                }
+                return count;
+            }
+        }
+
+        public int Capacity => pieces.Length;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            ActiveHosts.Clear();
+            sharedSpriteHost = null;
+        }
+
+        public static PixelTrailPieces Create(int capacity = DefaultCapacity, string hostName = "PixelTrail")
+        {
+            var host = new GameObject(hostName).AddComponent<PixelTrailPieces>();
+            host.EnsureCapacity(capacity);
+            return host;
+        }
+
+        public static PixelTrailPieces GetSharedSpriteHost(Scene targetScene = default)
+        {
+            if (sharedSpriteHost == null || (targetScene.IsValid() && sharedSpriteHost.gameObject.scene != targetScene))
+            {
+                sharedSpriteHost = Create(SharedSpriteCapacity, "SpriteTrailPiecesPool");
+                if (targetScene.IsValid() && sharedSpriteHost.gameObject.scene != targetScene)
+                {
+                    SceneManager.MoveGameObjectToScene(sharedSpriteHost.gameObject, targetScene);
+                }
+            }
+            return sharedSpriteHost;
+        }
+
+        public static void ClearAllActive()
+        {
+            foreach (PixelTrailPieces host in ActiveHosts)
+            {
+                if (host != null) host.Clear();
+            }
+        }
+
+        private void EnsureCapacity(int capacity)
+        {
+            int target = Mathf.Max(1, capacity);
+            if (pieces.Length != target)
+            {
+                pieces = new Piece[target];
+                nextIndex = 0;
+            }
+        }
+
+        private void OnEnable()
+        {
+            ActiveHosts.Add(this);
+            SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+            SceneTransitionManager.OnRoomTransitioned += HandleRoomTransitioned;
+        }
+
+        private void OnDisable()
+        {
+            ActiveHosts.Remove(this);
+            SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+            SceneTransitionManager.OnRoomTransitioned -= HandleRoomTransitioned;
+        }
+
+        private void OnDestroy()
+        {
+            ActiveHosts.Remove(this);
+            if (sharedSpriteHost == this) sharedSpriteHost = null;
+        }
+
+        private void HandleActiveSceneChanged(Scene previous, Scene next) => Clear();
+        private void HandleRoomTransitioned() => Clear();
+
+        public void Clear()
+        {
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                if (pieces[i].Renderer != null)
+                {
+                    pieces[i].Renderer.enabled = false;
+                }
+            }
+        }
 
         public void Add(Vector3 position, Vector3 velocity, int size, float lifetime, Color32[] colors, SpriteRenderer source)
         {
             // 가득 차면 가장 오래된 조각부터 다시 씁니다.
             ref Piece piece = ref pieces[nextIndex];
-            nextIndex = (nextIndex + 1) % Capacity;
-            if (piece.Renderer == null)
-            {
-                var child = new GameObject("Piece");
-                child.transform.SetParent(transform, false);
-                piece.Renderer = child.AddComponent<SpriteRenderer>();
-                piece.Renderer.sprite = GetSquare();
-            }
+            nextIndex = (nextIndex + 1) % pieces.Length;
+            EnsurePieceRenderer(ref piece);
 
+            piece.IsSpritePiece = false;
+            piece.Frames = null;
             piece.Position = position;
             piece.Velocity = velocity;
             piece.Size = size;
+            piece.Gravity = 0f;
+            piece.Scale = 1f;
+            piece.RotationDegrees = 0f;
             piece.Lifetime = Mathf.Max(0.01f, lifetime);
             piece.Colors = colors;
             piece.Age = 0f;
+            piece.Renderer.sprite = GetSquare();
             piece.Renderer.sharedMaterial = source.sharedMaterial;
             piece.Renderer.sortingLayerID = source.sortingLayerID;
             piece.Renderer.sortingOrder = source.sortingOrder - 1;
+            piece.Renderer.transform.rotation = Quaternion.identity;
             piece.Renderer.enabled = true;
             Draw(ref piece);
         }
 
-        private void Update()
+        public void AddSprite(
+            Vector3 position,
+            Vector3 velocity,
+            float gravity,
+            float scale,
+            float rotationDegrees,
+            float lifetime,
+            Sprite[] frames,
+            SpriteRenderer source)
         {
+            if (frames == null || frames.Length == 0 || source == null) return;
+
+            ref Piece piece = ref pieces[nextIndex];
+            nextIndex = (nextIndex + 1) % pieces.Length;
+            EnsurePieceRenderer(ref piece);
+
+            piece.IsSpritePiece = true;
+            piece.Frames = frames;
+            piece.Colors = null;
+            piece.Position = position;
+            piece.Velocity = velocity;
+            piece.Gravity = gravity;
+            piece.Scale = scale;
+            piece.RotationDegrees = rotationDegrees;
+            piece.Size = 1;
+            piece.Lifetime = Mathf.Max(0.01f, lifetime);
+            piece.Age = 0f;
+            piece.Renderer.sharedMaterial = source.sharedMaterial;
+            piece.Renderer.sortingLayerID = source.sortingLayerID;
+            piece.Renderer.sortingOrder = source.sortingOrder - 1;
+            piece.Renderer.color = Color.white;
+            piece.Renderer.enabled = true;
+            Draw(ref piece);
+        }
+
+        private void EnsurePieceRenderer(ref Piece piece)
+        {
+            if (piece.Renderer != null) return;
+            var child = new GameObject("Piece");
+            child.transform.SetParent(transform, false);
+            piece.Renderer = child.AddComponent<SpriteRenderer>();
+        }
+
+        private void Update() => Tick(Time.deltaTime);
+
+        public void Tick(float deltaTime)
+        {
+            if (deltaTime <= 0f) return;
             for (int i = 0; i < pieces.Length; i++)
             {
                 ref Piece piece = ref pieces[i];
                 if (piece.Renderer == null || !piece.Renderer.enabled) continue;
-                piece.Age += Time.deltaTime;
+                piece.Age += deltaTime;
                 if (piece.Age >= piece.Lifetime)
                 {
                     piece.Renderer.enabled = false;
                     continue;
                 }
-                piece.Position += piece.Velocity * Time.deltaTime;
-                piece.Velocity *= Mathf.Exp(-6f * Time.deltaTime);
+
+                if (piece.IsSpritePiece)
+                {
+                    piece.Position += piece.Velocity * deltaTime + new Vector3(0f, -0.5f * piece.Gravity * deltaTime * deltaTime, 0f);
+                    piece.Velocity.y -= piece.Gravity * deltaTime;
+                }
+                else
+                {
+                    piece.Position += piece.Velocity * deltaTime;
+                    piece.Velocity *= Mathf.Exp(-6f * deltaTime);
+                }
                 Draw(ref piece);
             }
         }
 
         private static void Draw(ref Piece piece)
         {
-            float t = piece.Age / piece.Lifetime;
+            float t = Mathf.Clamp01(piece.Age / piece.Lifetime);
+            Transform target = piece.Renderer.transform;
+
+            if (piece.IsSpritePiece)
+            {
+                int frameIndex = Mathf.Min(piece.Frames.Length - 1, Mathf.FloorToInt(t * piece.Frames.Length));
+                piece.Renderer.sprite = piece.Frames[frameIndex];
+                piece.Renderer.color = Color.white;
+                target.position = piece.Position;
+                target.rotation = Quaternion.Euler(0f, 0f, piece.RotationDegrees);
+                target.localScale = Vector3.one * piece.Scale;
+                return;
+            }
+
             // 투명해지지 않고 한 도트씩 작아지며, 위치도 도트 칸에 맞춥니다.
             int size = Mathf.Max(1, Mathf.CeilToInt(piece.Size * (1f - t)));
             int color = Mathf.Min(piece.Colors.Length - 1, (int)(t * piece.Colors.Length));
-            Transform target = piece.Renderer.transform;
             target.position = new Vector3(
                 Mathf.Round(piece.Position.x / Pixel) * Pixel,
                 Mathf.Round(piece.Position.y / Pixel) * Pixel, piece.Position.z);

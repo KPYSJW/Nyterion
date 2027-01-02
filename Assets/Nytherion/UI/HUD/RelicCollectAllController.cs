@@ -24,8 +24,6 @@ namespace Nytherion.UI.Components
         private int displayedCount = -1;
         private GameObject interactionPrompt;
         private TextMeshProUGUI interactionText;
-        private GameObject singleDrawPrompt;
-        private GameObject tenDrawPrompt;
         private RectTransform portalPrompt;
         private TextMeshProUGUI portalText;
 
@@ -64,15 +62,9 @@ namespace Nytherion.UI.Components
             if (action != null && interactionText.text != action) interactionText.text = action;
             UpdatePortalPrompt(canInteract && !hasSelectedRelic ? interactionManager.GetPortalTarget() : null);
 
-            bool canDraw = canInteract && GachaChest.FindAvailableChest(player) != null;
-            singleDrawPrompt.SetActive(canDraw);
-            tenDrawPrompt.SetActive(canDraw);
-
             int row = 0;
             PlacePrompt(interactionPrompt, ref row);
             PlacePrompt(prompt, ref row);
-            PlacePrompt(singleDrawPrompt, ref row);
-            PlacePrompt(tenDrawPrompt, ref row);
         }
 
         private void UpdatePortalPrompt(Transform target)
@@ -136,8 +128,6 @@ namespace Nytherion.UI.Components
 
             prompt = CreatePromptRow("CollectAllPrompt", keyIcon, "", out countText);
             interactionPrompt = CreatePromptRow("InteractionPrompt", uiRefs.InteractionKeyIcon, "", out interactionText);
-            singleDrawPrompt = CreatePromptRow("SingleDrawPrompt", uiRefs.GachaSingleKeyIcon, "1회 뽑기", out _);
-            tenDrawPrompt = CreatePromptRow("TenDrawPrompt", uiRefs.GachaTenKeyIcon, "10회 뽑기", out _);
 
             GameObject portalIcon = CreatePromptRow("PortalPrompt", uiRefs.InteractionKeyIcon, "", out portalText);
             portalPrompt = (RectTransform)portalIcon.transform;

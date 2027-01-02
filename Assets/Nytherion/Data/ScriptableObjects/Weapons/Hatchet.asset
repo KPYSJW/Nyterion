@@ -35,35 +35,45 @@ MonoBehaviour:
   iconSlotScale: 1.7
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 0
   damage: 12
-  range: 2.5
+  range: 1.625
   cooldown: 0.4
   weaponType: 0
   minimumRarity: 0
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 4aeab59ab1ceebff28dca9c4ac11ff34, type: 3}
+  storageIcon: {fileID: 21300000, guid: 5039619274a179f4c90b0b23da42e259, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 4aeab59ab1ceebff28dca9c4ac11ff34, type: 3}
     icon: {fileID: 21300000, guid: 58734dfde5fa69519c977702bc00a734, type: 3}
+    storageIcon: {fileID: 21300000, guid: 5039619274a179f4c90b0b23da42e259, type: 3}
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: db622b8620099d382990cecfc413668d, type: 3}
     icon: {fileID: 21300000, guid: 988f15a74bef8d52fa0404e75ded7291, type: 3}
+    storageIcon: {fileID: 21300000, guid: 1460216fb6f995049846ff4b35b6a372, type: 3}
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: 3b93b959741ebfcefa964845a7c692a9, type: 3}
     icon: {fileID: 21300000, guid: e20216b0a14d743b14271751e32b5289, type: 3}
+    storageIcon: {fileID: 21300000, guid: b570e5812dce7c74a817f5378fc3c480, type: 3}
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: ed3737e26021c822bd425fe9851eca96, type: 3}
     icon: {fileID: 21300000, guid: 31960244bdd8d4cb99f07ab3a49abd4e, type: 3}
+    storageIcon: {fileID: 21300000, guid: 8e1311db50a89d14f9180291025b2a08, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: 778bb414f65fce5e2331fec8fa4cf621, type: 3}
     icon: {fileID: 21300000, guid: 40d5d8261dec72d46091119d812b6b47, type: 3}
+    storageIcon: {fileID: 21300000, guid: f38472fc69eb1af4a830372aeb0a9b6e, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0, y: 0, z: 0}
-  visualScale: 1
+  visualScale: 0.5
   sortingOrderOffset: 5
   useFixedFacingPose: 0
   useStaffRecoil: 0
@@ -127,3 +137,4 @@ MonoBehaviour:
   appliedOriginalBaseValue: 0
   appliedOriginalWeaponSprite: {fileID: 0}
   appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

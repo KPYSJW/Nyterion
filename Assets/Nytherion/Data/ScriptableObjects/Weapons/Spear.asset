@@ -34,6 +34,9 @@ MonoBehaviour:
   iconSlotScale: 1.7
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 0
   damage: 12
   range: 3.9
   cooldown: 0.52
@@ -41,24 +44,31 @@ MonoBehaviour:
   minimumRarity: 0
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
+  storageIcon: {fileID: 21300000, guid: 85a7a4504b39a3d418d1c5e27e8d49bc, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 2a143c586f496e91acfeb0c3a1705fc5, type: 3}
     icon: {fileID: 21300000, guid: 1ee72312c01522f2ddc5d4a4d8cf6d86, type: 3}
+    storageIcon: {fileID: 21300000, guid: 85a7a4504b39a3d418d1c5e27e8d49bc, type: 3}
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: 1b7926aaca31035066aadf46ca47e82e, type: 3}
     icon: {fileID: 21300000, guid: 32c5bbe1ddca9e4bd4e4228392256d7d, type: 3}
+    storageIcon: {fileID: 21300000, guid: 100f16435b29aa1418c790cb4b99a100, type: 3}
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: 2a269bafaa6c673778f4d4d01940dd65, type: 3}
     icon: {fileID: 21300000, guid: 8c5726b230f4612b294dfc7565652406, type: 3}
+    storageIcon: {fileID: 21300000, guid: 74ea7bcbc852991459c1d393df44324d, type: 3}
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: c8f47c155306f0e4d50c78715b3baa2b, type: 3}
     icon: {fileID: 21300000, guid: e2ff59f6119e44647d479bd2184abb5d, type: 3}
+    storageIcon: {fileID: 21300000, guid: 2e32627fa8c343047988d7bf812a2d01, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: c5bf8e92f479d8c581e06ce16e57b413, type: 3}
     icon: {fileID: 21300000, guid: 80986228148fa112f9f671961605a2c2, type: 3}
+    storageIcon: {fileID: 21300000, guid: 6702c782025a2344e81f15015a8e5e88, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0, y: 0, z: 0}
@@ -126,3 +136,4 @@ MonoBehaviour:
   appliedOriginalBaseValue: 0
   appliedOriginalWeaponSprite: {fileID: 0}
   appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

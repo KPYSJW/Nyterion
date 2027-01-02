@@ -19,6 +19,7 @@ namespace Nytherion.Core.Managers
     public class InventoryDataManager : BaseManager, IDataManager, IInventoryDataNotifier
     {
         public const int SlotsPerPage = 20;
+        public const float EquipmentRefundRatio = 0.15f;
 
         // 마지막 페이지의 빈칸도 아이템을 보관할 수 있도록 페이지 단위로 확보한다.
         private static int GetPageSlotCapacity(int requiredSlots)
@@ -318,8 +319,8 @@ namespace Nytherion.Core.Managers
             if (reward > int.MaxValue - (long)currencyManager.GetGold()) return false;
 
             InventoryModel.CompleteDismantleWithoutNotify();
-            // 예상 금액과 실제 지급액을 일치시키고 골드 획득 유물 보정을 중복 적용하지 않는다.
-            if (reward > 0) currencyManager.AddUnmodifiedCurrency(CurrencyType.Gold, (int)reward);
+            // 예상 금액과 실제 지급액을 일치시키고 골드 획득 유물·세트·초월 보정을 적용하지 않는다.
+            if (reward > 0) currencyManager.AddUnmodifiedCurrency(CurrencyType.Gold, (int)reward, excludeGoldGainBonuses: true);
             HandleInventoryModelUpdate();
             saveLoadManager?.SaveGame();
             return true;
@@ -526,6 +527,84 @@ namespace Nytherion.Core.Managers
                 if (saveLoadManager != null) saveLoadManager.SaveGame();
             }
             return result;
+        }
+
+        /// <summary>
+        /// 생성된 장비 인스턴스 여러 개를 한꺼번에 추가하고 필요 시 마지막에 한 번만 저장한다.
+        /// 전부 추가하거나 전부 실패한다.
+        /// </summary>
+        public bool AddEquipmentInstances(
+            IReadOnlyList<EquipmentData> equipmentInstances,
+            out List<int> addedSlotIndices,
+            bool saveImmediately = true,
+            bool notify = true)
+        {
+            addedSlotIndices = new List<int>();
+            if (!IsInitialized || equipmentInstances == null || equipmentInstances.Count == 0)
+            {
+                return false;
+            }
+
+            if (GetEmptySlotCount() < equipmentInstances.Count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < equipmentInstances.Count; i++)
+            {
+                EquipmentData equipmentInstance = equipmentInstances[i];
+                if (equipmentInstance == null) return false;
+                if (equipmentInstance is WeaponData weapon && !weapon.IsRuntimeAvailable) return false;
+                if (equipmentInstance is WeaponData weaponData && !weaponData.HasAppliedRarityStats)
+                {
+                    weaponData.ApplyRarityStats(weaponData.ClampRarity(weaponData.rarity));
+                }
+                if (string.IsNullOrEmpty(equipmentInstance.instanceId))
+                {
+                    equipmentInstance.instanceId = System.Guid.NewGuid().ToString();
+                }
+            }
+
+            if (!InventoryModel.TryAddEquipmentInstancesWithoutNotify(equipmentInstances, addedSlotIndices))
+            {
+                addedSlotIndices.Clear();
+                return false;
+            }
+
+            if (notify)
+            {
+                NotifyDataChanged(new InventoryChangeData
+                {
+                    slotIndex = -1,
+                    itemId = string.Empty,
+                    newCount = equipmentInstances.Count,
+                    changeType = InventoryChangeType.ItemAdded
+                });
+            }
+
+            if (saveImmediately && saveLoadManager != null)
+            {
+                saveLoadManager.SaveGame();
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 원자적 거래 도중 실패 시 방금 추가한 슬롯들을 되돌린다.
+        /// </summary>
+        internal void RollbackAddedEquipmentSlots(IReadOnlyList<int> slotIndices, bool notify = true)
+        {
+            if (!IsInitialized || InventoryModel == null || slotIndices == null || slotIndices.Count == 0)
+            {
+                return;
+            }
+
+            InventoryModel.ClearSlotsWithoutNotify(slotIndices);
+            if (notify)
+            {
+                HandleInventoryModelUpdate();
+            }
         }
 
         /// <summary> 인벤토리와 장착 데이터가 모두 확정된 뒤 한 번 알리고 저장한다. </summary>

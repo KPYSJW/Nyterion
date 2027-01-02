@@ -33,7 +33,7 @@ RectTransform:
   m_Father: {fileID: 5883897988984655415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -148,7 +148,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 48, y: 16}
+  m_SizeDelta: {x: 62.5, y: 15.625}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3457027639552196742
 MonoBehaviour:
@@ -191,7 +191,7 @@ MonoBehaviour:
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 2999029731269097430}
-  m_FillRect: {fileID: 4231348250846151878}
+  m_FillRect: {fileID: 0}
   m_HandleRect: {fileID: 6897564625673274989}
   m_Direction: 0
   m_MinValue: 0
@@ -611,6 +611,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chargeSlider: {fileID: 3457027639552196742}
   fullChargeFillSprite: {fileID: 21300000, guid: 4b8e7dbe973e1b6448c6f0058b950d41, type: 3}
+  fullChargeFlashSprite: {fileID: 21300000, guid: a95b019e113f5974a93ca2c5149809a7, type: 3}
+  fullChargeFlashDuration: 0.1
 --- !u!114 &-1890013820121428733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -647,6 +649,18 @@ MonoBehaviour:
   enemySpacing: 0.9
   separationWeight: 0.8
   chainedPushMultiplier: 0.75
+--- !u!210 &2100000000000101
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5097942217742227509}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_SortAtRoot: 1
 --- !u!114 &7310452986120457331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -847,7 +861,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.38}
   m_SizeDelta: {x: 905.75, y: 443.99997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &4929204275186077988
@@ -1148,15 +1162,3 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!210 &2100000000000101
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5097942217742227509}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 2
-  m_SortAtRoot: 1

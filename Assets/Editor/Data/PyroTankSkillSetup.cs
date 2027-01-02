@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Nytherion.Core.Enums;
 using Nytherion.Data.ScriptableObjects.Gacha;
@@ -27,10 +28,43 @@ namespace Nytherion.Editor
         public const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Relic_PyroTank.asset";
         public const string ArtRoot = "Assets/Nytherion/Art/Skills/PyroTank";
         public const string AnimationRoot = ArtRoot + "/Animations";
+        private const string ApplyRequestPath = "output/pyrotank-redraw/apply.request";
+
+        private static readonly Vector2 BodyPivot = new Vector2(0.5f, 0.21f);
+        private static readonly Vector2 HatchPivot = new Vector2(0.5f, 12f / 28f);
+        private static readonly Vector2 BurnoutPivot = new Vector2(36f / 48f, 2f / 28f);
+        private static readonly Vector2 ExplosionPivot = new Vector2(0.5f, 29f / 112f);
 
         static PyroTankSkillSetup()
         {
             EditorApplication.delayCall += SetupIfMissing;
+            EditorApplication.update += PollRequests;
+        }
+
+        private static void PollRequests()
+        {
+            if (Application.isBatchMode || EditorApplication.isCompiling ||
+                EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                return;
+            }
+
+            if (File.Exists(ApplyRequestPath))
+            {
+                File.Delete(ApplyRequestPath);
+                try
+                {
+                    CreateAssets();
+                    Directory.CreateDirectory("output/pyrotank-redraw");
+                    File.WriteAllText("output/pyrotank-redraw/apply.txt", "PASS\n");
+                }
+                catch (Exception ex)
+                {
+                    Directory.CreateDirectory("output/pyrotank-redraw");
+                    File.WriteAllText("output/pyrotank-redraw/apply.txt", "FAIL\n" + ex);
+                    Debug.LogException(ex);
+                }
+            }
         }
 
         private static void SetupIfMissing()
@@ -51,12 +85,18 @@ namespace Nytherion.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             EnsureFolder(AnimationRoot);
             EnsureFolder("Assets/Prefabs/Gameplay/Skills");
-            Sprite[] idle = ConfigureSheet("PyroTank_Idle", 32, new Vector2(0.5f, 0.14f));
-            Sprite[] walk = ConfigureSheet("PyroTank_Walk", 32, new Vector2(0.5f, 0.14f));
-            Sprite[] explosion = ConfigureSheet("PyroTankExplosionEffect", 64, new Vector2(0.5f, 0.07f));
-            AnimationClip idleClip = CreateClip("PyroTank_Idle", idle, 8f, true);
-            AnimationClip walkClip = CreateClip("PyroTank_Walk", walk, 12f, true);
-            AnimationClip explosionClip = CreateClip("PyroTank_Explosion", explosion, 12f, false);
+
+            Sprite[] idle = ConfigureSheet("PyroTank_Idle", 32, 32, BodyPivot);
+            Sprite[] walk = ConfigureSheet("PyroTank_Walk", 32, 32, BodyPivot);
+            Sprite[] rise = ConfigureSheet("PyroTank_Rise", 32, 32, BodyPivot);
+            Sprite[] hatch = ConfigureSheet("PyroTank_Hatch", 56, 28, HatchPivot);
+            Sprite[] burnout = ConfigureSheet("PyroTank_Burnout", 48, 28, BurnoutPivot);
+            Sprite[] explosion = ConfigureSheet("PyroTankExplosionEffect", 112, 112, ExplosionPivot);
+
+            AnimationClip idleClip = CreateOrUpdateClip("PyroTank_Idle", idle, 16f, loop: true);
+            AnimationClip walkClip = CreateOrUpdateClip("PyroTank_Walk", walk, 16f, loop: true);
+            AnimationClip explosionClip = CreateOrUpdateClip("PyroTank_Explosion", explosion, 20f, loop: false, endEventFunction: "OnExplosionEnd");
+
             RuntimeAnimatorController tankController = CreateTankAnimator(idleClip, walkClip);
             RuntimeAnimatorController explosionController = CreateExplosionAnimator(explosionClip);
 
@@ -69,26 +109,50 @@ namespace Nytherion.Editor
                 data.skillName = "폭열 전차";
                 data.description = "적에게 돌진해 폭발하는 전차 소환";
                 data.skillLevel = 1;
-                data.coolDown = 8f;
-                data.damage = 25f;
+                data.coolDown = 14f;
+                data.manaCost = 28;
+                data.damage = 70f;
                 data.range = 4f;
+                data.explosionRadius = 1f;
+                data.moveSpeed = 6f;
+                data.lifetime = 10f;
                 data.enemyLayers = LayerMask.GetMask("Enemy");
                 data.obstacleLayers = LayerMask.GetMask("Wall", "Obstacle");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            // 재실행 시 Inspector에서 조정한 밸런스와 기존 GUID를 보존합니다.
-            data.icon = idle[0];
+
+            // 재실행 시 기존 스킬 아이콘·밸런스·GUID를 보존합니다.
+            if (data.icon == null) data.icon = idle[0];
+            data.spawnForwardOffset = 1.05f;
+            data.collisionRadius = 0.33f;
+            data.emergeDuration = 0.55f;
+            data.riseStartTime = 0.15f;
+            data.riseFramesPerSecond = 20f;
+            data.hatchFramesPerSecond = 20f;
+            data.burnoutFramesPerSecond = 20f;
+            data.burnoutBackOffset = 0.3f;
+            data.floorLineOffset = 0.21f;
+            data.riseFrames = rise;
+            data.hatchFrames = hatch;
+            // 번아웃 시트는 3~8번 장(0-based 2..7)만 한 번 재생합니다.
+            data.burnoutFrames = burnout.Length >= 8 ? burnout.Skip(2).Take(6).ToArray() : burnout;
             data.explosionAnimation = explosionClip;
+
             GameObject tankPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(TankPrefabPath);
-            if (tankPrefab == null) tankPrefab = CreateTankPrefab(idle[0], explosion[0], tankController, explosionController);
-            UpdateTankCollider();
+            if (tankPrefab == null)
+            {
+                tankPrefab = CreateTankPrefab(idle[0], explosion[0], tankController, explosionController);
+            }
+            else
+            {
+                UpdateTankPrefab(idle[0], explosion[0], tankController, explosionController);
+            }
+
             data.tankPrefab = tankPrefab.GetComponent<PyroTankController>();
             GameObject skillPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(SkillPrefabPath);
             if (skillPrefab == null) skillPrefab = CreateSkillPrefab(data);
             data.skillPrefab = skillPrefab;
             Save(data);
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(ArtRoot + "/Sprites/PyroTank_Jump.png") != null)
-                UpdateJumpAssets();
 
             SkillDatabaseSO database = Require<SkillDatabaseSO>("Assets/Nytherion/Data/ScriptableObjects/Skill/SkillDatabaseSO.asset");
             if (database.allSkills == null) database.allSkills = new List<SkillData>();
@@ -114,10 +178,10 @@ namespace Nytherion.Editor
             if (relicDatabase.allRelics == null) relicDatabase.allRelics = new List<RelicData>();
             if (!relicDatabase.allRelics.Contains(relic)) { relicDatabase.allRelics.Add(relic); Save(relicDatabase); }
             AddToPool(Require<GachaPoolSO>("Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Relic/Common_Relic.asset"), relic, 100);
-            Debug.Log("[PyroTankSkillSetup] 폭열 전차 스킬, Idle·Walk·폭발 애니메이션 및 획득 경로 연결 완료.", data);
+            Debug.Log("[PyroTankSkillSetup] 폭열 전차 리드로우 에셋·애니메이션·프리팹 연결 완료.", data);
         }
 
-        private static Sprite[] ConfigureSheet(string name, int frameSize, Vector2 pivot)
+        private static Sprite[] ConfigureSheet(string name, int frameWidth, int frameHeight, Vector2 pivot)
         {
             string path = ArtRoot + "/Sprites/" + name + ".png";
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -134,29 +198,33 @@ namespace Nytherion.Editor
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
             importer.SaveAndReimport();
+
             Texture2D texture = Require<Texture2D>(path);
-            if (texture.height != frameSize || texture.width % frameSize != 0)
-                throw new InvalidOperationException("스프라이트는 정사각형 프레임을 가로 한 줄로 배치해 주세요: " + path);
+            if (texture.height != frameHeight || texture.width % frameWidth != 0)
+                throw new InvalidOperationException($"스프라이트 크기가 명세({frameWidth}x{frameHeight})와 다릅니다: {path} ({texture.width}x{texture.height})");
+
             SpriteDataProviderFactories factory = new SpriteDataProviderFactories();
             factory.Init();
             ISpriteEditorDataProvider provider = factory.GetSpriteEditorDataProviderFromObject(importer);
             provider.InitSpriteEditorDataProvider();
             ISpriteNameFileIdDataProvider names = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
             List<SpriteNameFileIdPair> previous = names.GetNameFileIdPairs().ToList();
-            SpriteRect[] previousRects = provider.GetSpriteRects();
-            SpriteRect[] rects = Enumerable.Range(0, texture.width / frameSize).Select(index =>
+
+            int count = texture.width / frameWidth;
+            SpriteRect[] rects = Enumerable.Range(0, count).Select(index =>
             {
                 string frameName = name + "_" + index.ToString("00");
                 SpriteNameFileIdPair pair = previous.FirstOrDefault(item => item.name == frameName);
-                SpriteRect old = previousRects.FirstOrDefault(item => item.name == frameName);
                 return new SpriteRect
                 {
-                    name = frameName, rect = new Rect(index * frameSize, 0, frameSize, frameSize),
-                    alignment = old != null ? old.alignment : SpriteAlignment.Custom,
-                    pivot = old != null ? old.pivot : pivot,
+                    name = frameName,
+                    rect = new Rect(index * frameWidth, 0, frameWidth, frameHeight),
+                    alignment = SpriteAlignment.Custom,
+                    pivot = pivot,
                     spriteID = pair != null ? pair.GetFileGUID() : GUID.Generate()
                 };
             }).ToArray();
+
             provider.SetSpriteRects(rects);
             names.SetNameFileIdPairs(rects.Select(rect => new SpriteNameFileIdPair(rect.name, rect.spriteID)));
             provider.Apply();
@@ -164,100 +232,49 @@ namespace Nytherion.Editor
             return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(sprite => sprite.rect.x).ToArray();
         }
 
-        [MenuItem("Tools/Nytherion/Pyro Tank/Update Jump Animation")]
-        public static void UpdateJumpAssets()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            EnsureFolder(AnimationRoot);
-            Sprite[] frames = ConfigureSheet("PyroTank_Jump", 32, new Vector2(0.5f, 0.14f));
-            AnimationClip clip = CreateJumpClip(frames);
-            string controllerPath = AnimationRoot + "/PyroTankJump.controller";
-            RuntimeAnimatorController controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(controllerPath);
-            if (controller == null)
-            {
-                AnimatorController created = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-                AnimatorStateMachine machine = created.layers[0].stateMachine;
-                AnimatorState state = machine.AddState("Jump");
-                state.motion = clip;
-                machine.defaultState = state;
-                Save(created);
-                controller = created;
-            }
-            GameObject root = PrefabUtility.LoadPrefabContents(TankPrefabPath);
-            try
-            {
-                Transform visual = root.transform.Find("JumpVisual");
-                if (visual == null)
-                {
-                    GameObject child = new GameObject("JumpVisual");
-                    child.transform.SetParent(root.transform, false);
-                    visual = child.transform;
-                    child.AddComponent<SpriteRenderer>();
-                    child.AddComponent<Animator>();
-                }
-                SpriteRenderer renderer = visual.GetComponent<SpriteRenderer>();
-                renderer.sprite = frames[0];
-                SpriteRenderer tankRenderer = root.GetComponent<SpriteRenderer>();
-                renderer.sharedMaterial = tankRenderer.sharedMaterial;
-                renderer.sortingLayerID = tankRenderer.sortingLayerID;
-                renderer.sortingOrder = tankRenderer.sortingOrder;
-                Animator animator = visual.GetComponent<Animator>();
-                animator.runtimeAnimatorController = controller;
-                visual.localPosition = Vector3.zero;
-                visual.gameObject.SetActive(false);
-                SerializedObject serialized = new SerializedObject(root.GetComponent<PyroTankController>());
-                serialized.FindProperty("jumpVisual").objectReferenceValue = visual;
-                serialized.FindProperty("jumpRenderer").objectReferenceValue = renderer;
-                serialized.FindProperty("jumpAnimator").objectReferenceValue = animator;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                PrefabUtility.SaveAsPrefabAsset(root, TankPrefabPath);
-            }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-            PyroTankSkillData data = Require<PyroTankSkillData>(DataPath);
-            if (data.jumpAnimation == null) data.jumpAnimation = clip;
-            Save(data);
-            Debug.Log("[PyroTankSkillSetup] 점프 등장 애니메이션과 프리팹 참조 연결 완료.", data);
-        }
-
-        private static AnimationClip CreateJumpClip(Sprite[] frames)
-        {
-            if (frames.Length != 4) throw new InvalidOperationException("점프 시트에는 상승·최고점·하강·착지 4프레임이 필요합니다.");
-            string path = AnimationRoot + "/PyroTank_Jump.anim";
-            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
-            bool isNew = clip == null;
-            if (isNew) clip = new AnimationClip { name = "PyroTank_Jump" };
-            clip.frameRate = 10f;
-            // 네 프레임의 길이를 같게 하고 착지 프레임이 중복돼 길어지는 것을 막습니다.
-            ObjectReferenceKeyframe[] keys = frames.Select((frame, index) =>
-                new ObjectReferenceKeyframe { time = index / clip.frameRate, value = frame }).ToArray();
-            AnimationUtility.SetObjectReferenceCurve(clip,
-                new EditorCurveBinding { path = "", type = typeof(SpriteRenderer), propertyName = "m_Sprite" }, keys);
-            AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
-            settings.startTime = 0f;
-            settings.stopTime = frames.Length / clip.frameRate;
-            settings.loopTime = false;
-            AnimationUtility.SetAnimationClipSettings(clip, settings);
-            if (isNew) AssetDatabase.CreateAsset(clip, path);
-            else Save(clip);
-            return clip;
-        }
-
-        private static AnimationClip CreateClip(string name, Sprite[] frames, float fps, bool loop)
+        private static AnimationClip CreateOrUpdateClip(string name, Sprite[] frames, float fps, bool loop, string endEventFunction = null)
         {
             string path = AnimationRoot + "/" + name + ".anim";
-            AnimationClip existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
-            if (existing != null) return existing;
-            AnimationClip clip = new AnimationClip { name = name, frameRate = fps };
-            // 마지막 프레임의 재생 시간까지 포함해 루프와 폭발 종료 길이를 정확히 맞춥니다.
-            ObjectReferenceKeyframe[] keys = new ObjectReferenceKeyframe[frames.Length + 1];
-            for (int i = 0; i < keys.Length; i++)
-                keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = frames[Mathf.Min(i, frames.Length - 1)] };
+            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            bool isNew = clip == null;
+            if (isNew) clip = new AnimationClip { name = name };
+
+            clip.frameRate = fps;
+            ObjectReferenceKeyframe[] keys = new ObjectReferenceKeyframe[frames.Length];
+            for (int i = 0; i < frames.Length; i++)
+            {
+                keys[i] = new ObjectReferenceKeyframe
+                {
+                    time = i / fps,
+                    value = frames[i]
+                };
+            }
+
             AnimationUtility.SetObjectReferenceCurve(clip,
                 new EditorCurveBinding { path = "", type = typeof(SpriteRenderer), propertyName = "m_Sprite" }, keys);
+
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.startTime = 0f;
+            settings.stopTime = frames.Length / fps;
             settings.loopTime = loop;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
-            AssetDatabase.CreateAsset(clip, path);
+
+            if (!string.IsNullOrEmpty(endEventFunction))
+            {
+                AnimationEvent endEvent = new AnimationEvent
+                {
+                    time = frames.Length / fps,
+                    functionName = endEventFunction
+                };
+                AnimationUtility.SetAnimationEvents(clip, new[] { endEvent });
+            }
+            else
+            {
+                AnimationUtility.SetAnimationEvents(clip, Array.Empty<AnimationEvent>());
+            }
+
+            if (isNew) AssetDatabase.CreateAsset(clip, path);
+            else Save(clip);
             return clip;
         }
 
@@ -310,7 +327,7 @@ namespace Nytherion.Editor
             {
                 GameObject root = new GameObject("PyroTank");
                 SceneManager.MoveGameObjectToScene(root, preview);
-                root.transform.localScale = new Vector3(2f, 2f, 1f);
+                root.transform.localScale = Vector3.one;
                 SpriteRenderer renderer = root.AddComponent<SpriteRenderer>();
                 renderer.sprite = idle;
                 renderer.sortingOrder = 10;
@@ -324,10 +341,10 @@ namespace Nytherion.Editor
                 CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
                 collider.isTrigger = true;
                 collider.offset = Vector2.zero;
-                collider.radius = 0.22f;
+                collider.radius = 0.33f;
                 GameObject visual = new GameObject("ExplosionVisual");
                 visual.transform.SetParent(root.transform, false);
-                visual.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
+                visual.transform.localScale = Vector3.one;
                 SpriteRenderer explosionRenderer = visual.AddComponent<SpriteRenderer>();
                 explosionRenderer.sprite = explosion;
                 explosionRenderer.sortingOrder = 11;
@@ -347,6 +364,48 @@ namespace Nytherion.Editor
             finally { EditorSceneManager.ClosePreviewScene(preview); }
         }
 
+        private static void UpdateTankPrefab(Sprite idle, Sprite explosion,
+            RuntimeAnimatorController tankController, RuntimeAnimatorController explosionController)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(TankPrefabPath);
+            try
+            {
+                root.transform.localScale = Vector3.one;
+                SpriteRenderer renderer = root.GetComponent<SpriteRenderer>();
+                if (renderer != null) renderer.sprite = idle;
+                Animator animator = root.GetComponent<Animator>();
+                if (animator != null) animator.runtimeAnimatorController = tankController;
+                CircleCollider2D collider = root.GetComponent<CircleCollider2D>();
+                if (collider != null)
+                {
+                    collider.offset = Vector2.zero;
+                    collider.radius = 0.33f;
+                }
+
+                Transform explosionTransform = root.transform.Find("ExplosionVisual");
+                if (explosionTransform != null)
+                {
+                    explosionTransform.localPosition = Vector3.zero;
+                    explosionTransform.localScale = Vector3.one;
+                    SpriteRenderer expRenderer = explosionTransform.GetComponent<SpriteRenderer>();
+                    if (expRenderer != null) expRenderer.sprite = explosion;
+                    Animator expAnimator = explosionTransform.GetComponent<Animator>();
+                    if (expAnimator != null) expAnimator.runtimeAnimatorController = explosionController;
+                    explosionTransform.gameObject.SetActive(false);
+                }
+
+                Transform jumpTransform = root.transform.Find("JumpVisual");
+                if (jumpTransform != null)
+                {
+                    jumpTransform.localPosition = Vector3.zero;
+                    jumpTransform.gameObject.SetActive(false);
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(root, TankPrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         private static GameObject CreateSkillPrefab(PyroTankSkillData data)
         {
             Scene preview = EditorSceneManager.NewPreviewScene();
@@ -364,12 +423,15 @@ namespace Nytherion.Editor
         public static void UpdateTankCollider()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            GameObject prefab = Require<GameObject>(TankPrefabPath);
-            if (prefab.GetComponent<CircleCollider2D>().offset == Vector2.zero) return;
             GameObject root = PrefabUtility.LoadPrefabContents(TankPrefabPath);
             try
             {
-                root.GetComponent<CircleCollider2D>().offset = Vector2.zero;
+                CircleCollider2D collider = root.GetComponent<CircleCollider2D>();
+                if (collider != null)
+                {
+                    collider.offset = Vector2.zero;
+                    collider.radius = 0.33f;
+                }
                 PrefabUtility.SaveAsPrefabAsset(root, TankPrefabPath);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -378,9 +440,9 @@ namespace Nytherion.Editor
         private static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path)) return;
-            string parent = System.IO.Path.GetDirectoryName(path).Replace('\\', '/');
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
             EnsureFolder(parent);
-            AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(path));
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
         }
 
         private static T Require<T>(string path) where T : Object

@@ -363,6 +363,8 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField, Min(1f)] private float maxPace = 3f;
         [Tooltip("일반, 고급, 희귀, 영웅, 전설 순서의 기본 범위 배율입니다. 이펙트와 판정에만 적용합니다.")]
         [SerializeField] private float[] raritySizeMultipliers = { 1f, 1.08f, 1.16f, 1.25f, 1.35f };
+        [Tooltip("무기 전체의 이펙트와 판정에 일관되게 곱하는 기본 크기 배율입니다.")]
+        [SerializeField, Min(0.1f)] private float baseAttackSizeMultiplier = 1f;
         [Tooltip("효과 범위 증가로 커질 수 있는 최대 배율입니다. 등급별 기본 범위에 곱합니다.")]
         [SerializeField, Min(1f)] private float maxSizeMultiplier = 2f;
 
@@ -810,7 +812,8 @@ namespace Nytherion.GamePlay.Combat
             }
         }
 
-        private float GetAttackSize() => GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
+        private float GetAttackSize() =>
+            Mathf.Max(0.1f, baseAttackSizeMultiplier) * GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
 
         private float GetRaritySize()
         {

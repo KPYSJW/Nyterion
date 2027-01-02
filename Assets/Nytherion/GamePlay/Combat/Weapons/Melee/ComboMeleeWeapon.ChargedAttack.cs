@@ -216,7 +216,7 @@ namespace Nytherion.GamePlay.Combat
             chargeAuraRenderer.sortingOrder = (ownerRenderer != null
                 ? Mathf.Min(weaponRenderer.sortingOrder, ownerRenderer.sortingOrder)
                 : weaponRenderer.sortingOrder) - 2;
-            float size = GetRaritySize() * Mathf.Clamp(EffectSizeMultiplier, 0.25f, maxSizeMultiplier);
+            float size = GetAttackSize();
             Transform aimPoint = transform.parent;
             float aim = aimPoint != null ? aimPoint.eulerAngles.z : swingAngle;
             float mirror = aimPoint != null ? (aimPoint.localScale.y < 0f ? -1f : 1f) : swingMirror;

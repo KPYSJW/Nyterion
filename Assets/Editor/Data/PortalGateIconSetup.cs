@@ -70,7 +70,7 @@ namespace Nytherion.Editor
                 if (id != frame.Value) throw new InvalidOperationException("기존 애니메이션 프레임 참조가 변경됐습니다: " + frame.Key);
             }
             SkillData data = AssetDatabase.LoadAssetAtPath<SkillData>(PortalGateSkillSetup.DataPath);
-            data.icon = sprites.Single(sprite => sprite.name == IconName);
+            if (data.icon == null) data.icon = sprites.Single(sprite => sprite.name == IconName);
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssetIfDirty(data);
             File.WriteAllText(Output + "/icon-result.txt",

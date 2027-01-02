@@ -124,16 +124,19 @@ namespace Nytherion.UI.Inventory
             ? (IsEmpty ? defaultSlotSprite : GetRaritySlotSprite(CurrentItem))
             : base.CurrentSlotBackgroundSprite;
 
-        // 장착 그림은 크게 보이지만 끌 때는 보관 칸과 같은 크기로 표시한다.
+        // 장착 그림은 크게 보이지만 끌 때는 보관 칸과 같은 그림·크기로 표시한다.
         public override Vector2? DragIconSize
         {
             get
             {
                 if (!useFixedWindowLayout || iconImage == null || iconImage.sprite == null) return null;
-                Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(iconImage.sprite).size;
-                float overrideScale = CurrentItem is WeaponData weapon ? weapon.windowIconPixelScale : 0f;
-                return iconImage.sprite.rect.size *
-                    InventoryWindowLayout.GetStorageIconScale(Mathf.Max(artSize.x, artSize.y), overrideScale);
+                WeaponData weapon = CurrentItem as WeaponData;
+                Sprite scaleSource = weapon != null && weapon.icon != null ? weapon.icon : iconImage.sprite;
+                Sprite dragSprite = weapon != null ? weapon.StorageIcon : iconImage.sprite;
+                if (dragSprite == null) dragSprite = iconImage.sprite;
+                Vector2 artSize = FixedScaleItemIcon.GetVisibleRect(scaleSource).size;
+                return dragSprite.rect.size *
+                    InventoryWindowLayout.GetStorageIconScale(weapon, Mathf.Max(artSize.x, artSize.y));
             }
         }
 

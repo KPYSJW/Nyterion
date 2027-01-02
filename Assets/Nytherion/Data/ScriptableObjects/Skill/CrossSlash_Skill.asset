@@ -11,28 +11,31 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9c55f58ac9a4a54a5c97e9c0ac40ef9, type: 3}
   m_Name: CrossSlash_Skill
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   skillID: skill_cross_slash
   isDisabled: 0
   skillType: 36
-  skillName: "교차 베기"
-  description: "조준한 적을 교차로 두 번 벱니다."
+  skillName: "\uAD50\uCC28 \uBCA0\uAE30"
+  description: "\uC870\uC900\uD55C \uC801\uC744 \uAD50\uCC28\uB85C \uB450 \uBC88
+    \uBCB1\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
   coolDown: 6
   manaCost: 18
   damage: 28
+  baseDamageGrowthPerLevel: 0
   range: 0
   icon: {fileID: 21300000, guid: 48bd3ddda3e84bcdbe9116c6f49cdea9, type: 3}
+  equipIcon: {fileID: 21300000, guid: b1f0021b7b760714b93de9cd3523823d, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 56bae3485acf76c41b96dac570741ada, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 173267292811277316, guid: 8be12a641f1f4327a751d82ca225ec0e, type: 3}
+  castSound: {fileID: 0}
+  castSoundVolume: 0.7
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
+  unlockMilestoneID: 
   damagePerLevel: 5
-  framesPerSecond: 16
-  attackWidth: 1.875
-  impactWidth: 2
-  secondHitDelayFrames: 2
-  impactOffset: 0.15
-  impactOffsetY: -0.15
   attackFrames:
   - {fileID: 2583956431266554152, guid: 4faa15fc9c90432591eacfb6b7059078, type: 3}
   - {fileID: 1395050022462660763, guid: 4faa15fc9c90432591eacfb6b7059078, type: 3}
@@ -54,3 +57,9 @@ MonoBehaviour:
   - {fileID: 4460397909304124715, guid: 1c54181a7d1e45258d43ab32c5c5163d, type: 3}
   - {fileID: 5430715143182885586, guid: 1c54181a7d1e45258d43ab32c5c5163d, type: 3}
   - {fileID: 1991072796014584356, guid: 1c54181a7d1e45258d43ab32c5c5163d, type: 3}
+  framesPerSecond: 16
+  attackWidth: 1.875
+  impactWidth: 2
+  secondHitDelayFrames: 2
+  impactOffset: 0.15
+  impactOffsetY: -0.15

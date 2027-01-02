@@ -18,6 +18,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public Rarity rarity;
         public Sprite weaponSprite;
         public Sprite icon;
+        public Sprite storageIcon;
     }
 
     public enum StaffMotionType
@@ -57,6 +58,13 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [Tooltip("인벤토리 본 화면 보관 칸의 고정 배율입니다. 0은 공통 규칙, 1은 원본 크기 그대로 표시합니다. 0보다 크면 장착 칸에서도 5배 대신 4배로 표시합니다.")]
         public float windowIconPixelScale;
 
+        [Min(0f)]
+        [Tooltip("보관 칸·툴팁·끌기 아이콘의 고정 배율 예외입니다. 0은 공통 규칙(및 windowIconPixelScale)을 따릅니다. 장착 칸 배율에는 영향을 주지 않습니다.")]
+        public float storageIconPixelScale;
+
+        [Tooltip("켜면 보관 칸·툴팁·끌기 아이콘 배율에 (1 + Clamp(92 / 긴 쪽, 1.4, 2.0)) / 2 규칙을 등급별로 적용합니다. 장착 칸 배율에는 영향을 주지 않습니다.")]
+        public bool useMidpointStorageIconScale;
+
         [Header("Weapon Settings")]
         public float damage;
         public float range;
@@ -83,12 +91,19 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
         [Header("Visual Settings")]
         public Sprite weaponSprite;
+        [Tooltip("보관함·분해·툴팁·끌기 전용 무기 아이콘입니다. 비어 있으면 기본 아이콘을 사용합니다.")]
+        public Sprite storageIcon;
         [Tooltip("등급별 무기 이미지입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 이미지를 사용합니다.")]
         public Sprite[] rarityWeaponSprites;
         [Tooltip("등급별 아이콘입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 아이콘을 사용합니다.")]
         public Sprite[] rarityIcons;
+        [Tooltip("등급별 보관함 전용 아이콘입니다. Common부터 Legendary 순서이며, 비어 있는 등급은 기본 보관함 아이콘을 사용합니다.")]
+        public Sprite[] rarityStorageIcons;
         [Tooltip("등급별 무기 스프라이트와 아이콘입니다. 해당 등급 항목이 있으면 등급 적용 시 외형과 아이콘을 교체합니다.")]
         public WeaponTierVisual[] tierVisuals;
+
+        /// <summary>보관함·분해·툴팁·끌기 아이콘에 사용할 스프라이트입니다. 비어 있으면 기본 아이콘을 반환합니다.</summary>
+        public Sprite StorageIcon => storageIcon != null ? storageIcon : icon;
         public Vector3 firePointOffset;
         [Tooltip("무기 이미지의 자체 회전 오프셋 (기본 이미지가 45도 상단을 향하면 -45)")]
         public float spriteRotationOffset = 0f;
@@ -125,6 +140,12 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
         [Tooltip("차징 공격 전용 발사 이펙트입니다. 비어 있으면 일반 발사 이펙트를 사용합니다.")]
         public GameObject chargedFireEffectPrefab;
+
+        [Tooltip("등급별 일반 발사 이펙트 프리팹입니다. Common부터 Legendary 순서이며, 비어 있으면 기본 발사 이펙트를 사용합니다.")]
+        public GameObject[] rarityFireEffectPrefabs;
+
+        [Tooltip("등급별 차징 발사 이펙트 프리팹입니다. Common부터 Legendary 순서이며, 비어 있으면 차징 기본 이펙트나 일반 발사 이펙트를 사용합니다.")]
+        public GameObject[] rarityChargedFireEffectPrefabs;
 
         [Tooltip("차징(충전) 중 지속적으로 발생할 이펙트 프리팹 (예: 차징 기 축적 이펙트 등)")]
         public GameObject chargeEffectPrefab;
@@ -217,6 +238,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [System.NonSerialized] private int originalBaseValue;
         [System.NonSerialized] private Sprite originalWeaponSprite;
         [System.NonSerialized] private Sprite originalIcon;
+        [System.NonSerialized] private Sprite originalStorageIcon;
         [System.NonSerialized] private bool isStatsCached = false;
 
         // 등급이 이미 적용된 런타임 인스턴스를 Instantiate로 복제해도 원본 수치를 유지합니다.
@@ -226,6 +248,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         [SerializeField, HideInInspector] private int appliedOriginalBaseValue;
         [SerializeField, HideInInspector] private Sprite appliedOriginalWeaponSprite;
         [SerializeField, HideInInspector] private Sprite appliedOriginalIcon;
+        [SerializeField, HideInInspector] private Sprite appliedOriginalStorageIcon;
 
         public bool HasAppliedRarityStats => hasAppliedRarityStats;
 
@@ -245,6 +268,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
                 originalBaseValue = appliedOriginalBaseValue;
                 originalWeaponSprite = appliedOriginalWeaponSprite;
                 originalIcon = appliedOriginalIcon;
+                originalStorageIcon = appliedOriginalStorageIcon;
             }
             else
             {
@@ -253,6 +277,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
                 originalBaseValue = baseValue;
                 originalWeaponSprite = weaponSprite;
                 originalIcon = icon;
+                originalStorageIcon = storageIcon;
             }
             isStatsCached = true;
         }
@@ -343,6 +368,33 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             return animators != null && index >= 0 && index < animators.Length ? animators[index] : null;
         }
 
+        /// <summary>현재 등급과 공격 종류에 맞는 발사 이펙트 프리팹을 반환합니다. 지정 항목이 비어 있으면 기본 프리팹으로 대체합니다.</summary>
+        public GameObject GetFireEffectPrefab(bool charged)
+        {
+            int index = (int)rarity;
+            if (charged)
+            {
+                if (rarityChargedFireEffectPrefabs != null && index >= 0 && index < rarityChargedFireEffectPrefabs.Length &&
+                    rarityChargedFireEffectPrefabs[index] != null)
+                {
+                    return rarityChargedFireEffectPrefabs[index];
+                }
+
+                if (chargedFireEffectPrefab != null)
+                {
+                    return chargedFireEffectPrefab;
+                }
+            }
+
+            if (rarityFireEffectPrefabs != null && index >= 0 && index < rarityFireEffectPrefabs.Length &&
+                rarityFireEffectPrefabs[index] != null)
+            {
+                return rarityFireEffectPrefabs[index];
+            }
+
+            return fireEffectPrefab;
+        }
+
         /// <summary>현재 등급의 투사체 피격 이펙트를 반환합니다. 지정하지 않은 무기나 등급은 null입니다.</summary>
         public virtual GameObject GetRarityProjectileHitEffect() => null;
 
@@ -386,6 +438,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
                 appliedOriginalBaseValue = originalBaseValue;
                 appliedOriginalWeaponSprite = originalWeaponSprite;
                 appliedOriginalIcon = originalIcon;
+                appliedOriginalStorageIcon = originalStorageIcon;
                 hasAppliedRarityStats = true;
             }
 
@@ -424,14 +477,17 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
 
             Sprite resolvedWeaponSprite = GetRaritySprite(rarityWeaponSprites, targetRarity, originalWeaponSprite);
             Sprite resolvedIcon = GetRaritySprite(rarityIcons, targetRarity, originalIcon);
+            Sprite resolvedStorageIcon = GetRaritySprite(rarityStorageIcons, targetRarity, originalStorageIcon);
             if (TryGetTierVisual(targetRarity, out WeaponTierVisual tierVisual))
             {
                 if (tierVisual.weaponSprite != null) resolvedWeaponSprite = tierVisual.weaponSprite;
                 if (tierVisual.icon != null) resolvedIcon = tierVisual.icon;
+                if (tierVisual.storageIcon != null) resolvedStorageIcon = tierVisual.storageIcon;
             }
 
             weaponSprite = resolvedWeaponSprite;
             icon = resolvedIcon;
+            storageIcon = resolvedStorageIcon;
 
             int rawPrice = UnityEngine.Random.Range(minPrice, maxPrice + 1);
             baseValue = Mathf.RoundToInt(rawPrice / 10f) * 10;

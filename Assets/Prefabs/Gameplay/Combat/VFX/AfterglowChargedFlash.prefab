@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.51, y: 0.51, z: 0.51}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -50,7 +50,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -96,7 +96,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 170e14d40b424439bb57a00e970ee8da, type: 3}
+  m_Sprite: {fileID: -1056570141, guid: ec6d6e79d0770b045b28387c0efd7456, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -117,12 +117,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c97913295b3f4e4195e4aeb1d2598e2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   animationClip: {fileID: 7400000, guid: aea4433226754e8ca6f5f799d788848f, type: 2}
-  muzzleOffset: {x: -0.068, y: 0, z: 0}
+  muzzleOffset: {x: 0, y: 0, z: 0}
   inheritMuzzleTransform: 0
   usePrefabPositionOffset: 0
   preserveVerticalOrientation: 0
+  lockPoseAndSortingOnPlay: 0
   sortingOrderOffset: 2
   minimumSortingOrder: -32768
+  alternateStateNames: []

@@ -6,11 +6,18 @@ using UnityEngine;
 
 namespace Nytherion.GamePlay.Skills
 {
-    /// <summary>1~4프레임 등장, 4프레임 유지, 해제 시 5~10프레임을 재생합니다.</summary>
+    /// <summary>등장 5장(20fps) → 유지 8장 반복(10fps) → 해제 6장(12.5fps)을 앞(+1)·뒤(-1) 동시 프레임으로 재생합니다.</summary>
     [DefaultExecutionOrder(1100)]
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class ShadowBindVFX : MonoBehaviour
     {
+        private enum Phase
+        {
+            Appear,
+            Hold,
+            Release
+        }
+
         [SerializeField] private SpriteRenderer groundVisual;
         private ShadowBindSkillData data;
         private ShadowBindEffect binding;
@@ -18,8 +25,12 @@ namespace Nytherion.GamePlay.Skills
         private SpriteRenderer body;
         private SpriteRenderer visual;
         private ObjectPoolManager pool;
-        private bool releasing;
+
+        private Phase phase;
+        private float appearElapsed;
+        private float holdElapsed;
         private float releaseElapsed;
+
         private Vector3 lastPosition;
         private int bodySortingLayer;
         private int bodySortingOrder;
@@ -32,15 +43,20 @@ namespace Nytherion.GamePlay.Skills
             target = enemy;
             body = enemy != null ? enemy.BodyRenderer : null;
             pool = effectPool;
-            releasing = false;
+
+            phase = Phase.Appear;
+            appearElapsed = 0f;
+            holdElapsed = 0f;
             releaseElapsed = 0f;
             bodyScale = 1f;
+
             visual = GetComponent<SpriteRenderer>();
             if (data == null || !data.HasValidFrames || body == null || body.sprite == null)
             {
                 ReturnEffect();
                 return;
             }
+
             lastPosition = enemy.transform.position;
             gameObject.SetActive(true);
             visual.color = Color.white;
@@ -50,8 +66,8 @@ namespace Nytherion.GamePlay.Skills
 
         public void Release()
         {
-            if (releasing || data == null) return;
-            releasing = true;
+            if (phase == Phase.Release || data == null) return;
+            phase = Phase.Release;
             releaseElapsed = 0f;
             UpdateVisual();
         }
@@ -61,17 +77,37 @@ namespace Nytherion.GamePlay.Skills
         private void Advance(float deltaTime)
         {
             if (data == null) return;
-            if (releasing)
+            float dt = Mathf.Max(0f, deltaTime);
+
+            if (phase == Phase.Release)
             {
-                releaseElapsed += Mathf.Max(0f, deltaTime);
-                if (releaseElapsed >= 6f / Mathf.Max(1f, data.framesPerSecond))
+                releaseElapsed += dt;
+                if (releaseElapsed >= data.ReleaseDuration)
                 {
                     ReturnEffect();
                     return;
                 }
             }
             else if (binding == null || binding.IsRemoved || target == null || target.isDead || !target.gameObject.activeInHierarchy)
+            {
                 Release();
+                return;
+            }
+            else if (phase == Phase.Appear)
+            {
+                appearElapsed += dt;
+                if (binding.IsBinding)
+                {
+                    phase = Phase.Hold;
+                    holdElapsed = 0f;
+                }
+            }
+            else
+            {
+                // 유지 반복 시간은 VFX가 독립 누적해 갱신 시에도 끊김 없이 이어집니다.
+                holdElapsed += dt;
+            }
+
             UpdateVisual();
         }
 
@@ -81,32 +117,59 @@ namespace Nytherion.GamePlay.Skills
             {
                 Bounds bounds = HolyVisibleSpriteBounds.GetWorldBounds(body);
                 lastPosition = new Vector3(bounds.center.x, bounds.min.y, body.transform.position.z);
-                // 가로·세로 중 더 큰 배율로 몸체를 감싸며 메인·바닥 이미지 비율은 유지합니다.
-                bodyScale = Mathf.Max(bounds.size.x / Mathf.Max(0.01f, data.nativeVisualSize.x),
+                bodyScale = Mathf.Max(
+                    bounds.size.x / Mathf.Max(0.01f, data.nativeVisualSize.x),
                     bounds.size.y / Mathf.Max(0.01f, data.nativeVisualSize.y));
                 bodySortingLayer = body.sortingLayerID;
                 bodySortingOrder = body.sortingOrder;
             }
-            else { target = null; body = null; }
+            else
+            {
+                target = null;
+                body = null;
+            }
+
             transform.SetPositionAndRotation(lastPosition + (Vector3)data.visualOffset, Quaternion.identity);
             Vector3 parentScale = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
             float scale = Mathf.Max(0.01f, bodyScale * data.visualScale);
             transform.localScale = new Vector3(scale / SafeScale(parentScale.x), scale / SafeScale(parentScale.y), 1f);
-            int index = releasing
-                ? 4 + Mathf.Min(5, Mathf.FloorToInt(releaseElapsed * Mathf.Max(1f, data.framesPerSecond)))
-                : binding != null && binding.IsBinding ? 3
-                : Mathf.Min(3, Mathf.FloorToInt((binding != null ? binding.Elapsed : 0f) * Mathf.Max(1f, data.framesPerSecond)));
-            visual.sprite = data.frames[index];
-            bool inFront = index >= 1 && index <= 6;
+
+            Sprite frontSprite;
+            Sprite backSprite;
+            if (phase == Phase.Release)
+            {
+                int count = data.releaseFrontFrames.Length;
+                int index = Mathf.Min(count - 1, Mathf.FloorToInt(releaseElapsed * Mathf.Max(1f, data.releaseFps)));
+                frontSprite = data.releaseFrontFrames[index];
+                backSprite = data.releaseBackFrames[index];
+            }
+            else if (phase == Phase.Hold)
+            {
+                int count = data.holdFrontFrames.Length;
+                int index = Mathf.FloorToInt(holdElapsed * Mathf.Max(1f, data.holdFps)) % count;
+                frontSprite = data.holdFrontFrames[index];
+                backSprite = data.holdBackFrames[index];
+            }
+            else
+            {
+                int count = data.appearFrontFrames.Length;
+                float effectiveAppear = binding != null ? Mathf.Max(appearElapsed, binding.Elapsed) : appearElapsed;
+                int index = Mathf.Min(count - 1, Mathf.FloorToInt(effectiveAppear * Mathf.Max(1f, data.appearFps)));
+                frontSprite = data.appearFrontFrames[index];
+                backSprite = data.appearBackFrames[index];
+            }
+
+            visual.sprite = frontSprite;
             visual.sortingLayerID = bodySortingLayer;
-            visual.sortingOrder = bodySortingOrder + (inFront ? 1 : -1);
+            visual.sortingOrder = bodySortingOrder + 1;
             visual.enabled = true;
+
             if (groundVisual != null)
             {
-                groundVisual.sprite = data.groundSprite;
+                groundVisual.sprite = backSprite;
                 groundVisual.sortingLayerID = bodySortingLayer;
                 groundVisual.sortingOrder = bodySortingOrder - 1;
-                groundVisual.enabled = inFront && data.groundSprite != null;
+                groundVisual.enabled = backSprite != null;
             }
         }
 
@@ -118,12 +181,19 @@ namespace Nytherion.GamePlay.Skills
             pool = null;
             if (effectPool != null && effectPool.TryGetPoolTag(gameObject, out string tag))
                 effectPool.ReturnToPool(tag, gameObject);
-            else Destroy(gameObject);
+            else if (Application.isPlaying)
+                Destroy(gameObject);
+            else
+                DestroyImmediate(gameObject);
         }
 
         private void OnDisable()
         {
             if (groundVisual != null) groundVisual.enabled = false;
+            phase = Phase.Appear;
+            appearElapsed = 0f;
+            holdElapsed = 0f;
+            releaseElapsed = 0f;
             data = null;
             binding = null;
             target = null;

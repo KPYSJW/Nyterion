@@ -25,7 +25,7 @@ namespace Nytherion.UI.Shop
         private int sellPrice;
         private int maxAmount = 1;
         public event System.Action<ItemData, int> OnItemSold;
-        public const float SELL_PRICE_RATIO = 0.7f;
+        public const float SELL_PRICE_RATIO = InventoryDataManager.EquipmentRefundRatio;
         private InventoryDataManager inventoryDataManager;
 
         [Inject]

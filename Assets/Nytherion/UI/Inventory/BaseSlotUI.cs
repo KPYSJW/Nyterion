@@ -103,6 +103,9 @@ namespace Nytherion.UI.Inventory
                 DragItemIcon.Instance.Hide();
         }
 
+        /// <summary>슬롯에 표시할 아이콘 스프라이트를 반환합니다. 보관함·분해 슬롯은 보관함 전용 아이콘을 사용합니다.</summary>
+        protected virtual Sprite ResolveSlotIconSprite(ItemData item) => item != null ? item.icon : null;
+
         protected virtual void UpdateVisuals(ItemData item, int count)
         {
             if (iconImage == null) return;
@@ -113,8 +116,7 @@ namespace Nytherion.UI.Inventory
 
             if (hasItem)
             {
-                // 드래그 이미지와 툴팁이 사용하는 아이템 아이콘으로 슬롯 표시를 통일합니다.
-                iconImage.sprite = item.icon;
+                iconImage.sprite = ResolveSlotIconSprite(item);
                 ApplyIconLayout();
                 
                 // 알파값을 항상 1로 복구하여 투명화 버그 방지

@@ -60,7 +60,7 @@ namespace Nytherion.Editor
                 AssetDatabase.CreateAsset(data, DataPath);
             }
 
-            data.icon = data.projectileFrames[0];
+            if (data.icon == null) data.icon = data.projectileFrames[0];
             if (data.castFrames == null || data.castFrames.Length == 0) data.castFrames = castFrames;
 
             GameObject projectile = AssetDatabase.LoadAssetAtPath<GameObject>(ProjectilePath);

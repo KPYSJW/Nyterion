@@ -11,28 +11,54 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cf639c9a5e3400eb922a3a22c879642, type: 3}
   m_Name: RapierFlurry_Skill
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   skillID: skill_rapier_flurry
   isDisabled: 0
   skillType: 34
-  skillName: "연속 찌르기"
-  description: "전방 부채꼴 범위의 적을 연속으로 찌릅니다."
+  skillName: "\uC5F0\uC18D \uCC0C\uB974\uAE30"
+  description: "\uC804\uBC29 \uBD80\uCC44\uAF34 \uBC94\uC704\uC758 \uC801\uC744 \uC5F0\uC18D\uC73C\uB85C
+    \uCC0C\uB985\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
   coolDown: 6
   manaCost: 18
   damage: 16
+  baseDamageGrowthPerLevel: 0
   range: 2.5
   icon: {fileID: 21300000, guid: cde06e1e431b4b469fa4ce3967e56484, type: 3}
+  equipIcon: {fileID: 21300000, guid: bb755376d4384a641b8b805717c7b5b7, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 1f1618fca039ac14e86d8cf8581ccf7a, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 173267292811277316, guid: ce2e79e0158f4c46beaf58498c620af3, type: 3}
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 4104
+  castSound: {fileID: 0}
+  castSoundVolume: 0.7
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
+  unlockMilestoneID: 
+  frames:
+  - {fileID: 100000000, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000001, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000002, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000003, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000004, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000005, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000006, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000007, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000008, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000009, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000010, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000011, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000012, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000013, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000014, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  - {fileID: 100000015, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
+  framesPerSecond: 20
   forwardOffset: 0.35
   sectorAngle: 40
   damagePerLevel: 3
-  framesPerSecond: 20
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4104
   enhancedLevel: 5
   enhancedFrames:
   - {fileID: 100000000, guid: 9698e81185d54d10b4c5f158242b0762, type: 3}
@@ -51,25 +77,13 @@ MonoBehaviour:
   - {fileID: 100000013, guid: 9698e81185d54d10b4c5f158242b0762, type: 3}
   - {fileID: 100000014, guid: 9698e81185d54d10b4c5f158242b0762, type: 3}
   - {fileID: 100000015, guid: 9698e81185d54d10b4c5f158242b0762, type: 3}
-  frames:
-  - {fileID: 100000000, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000001, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000002, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000003, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000004, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000005, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000006, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000007, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000008, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000009, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000010, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000011, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000012, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000013, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000014, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  - {fileID: 100000015, guid: d5f08c3ed68242588c1c3c421cdd9e4a, type: 3}
-  impactFramesPerSecond: 40
-  impactWidth: 0.95
+  basicImpactFrames:
+  - {fileID: 100000000, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
+  - {fileID: 100000001, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
+  - {fileID: 100000002, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
+  - {fileID: 100000003, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
+  basicImpactFramesPerSecond: 24
+  basicImpactWidth: 0.6
   impactFrames:
   - {fileID: 100000000, guid: c627ba3462a14e63a1118db755da4d72, type: 3}
   - {fileID: 100000001, guid: c627ba3462a14e63a1118db755da4d72, type: 3}
@@ -81,10 +95,5 @@ MonoBehaviour:
   - {fileID: 100000007, guid: c627ba3462a14e63a1118db755da4d72, type: 3}
   - {fileID: 100000008, guid: c627ba3462a14e63a1118db755da4d72, type: 3}
   - {fileID: 100000009, guid: c627ba3462a14e63a1118db755da4d72, type: 3}
-  basicImpactFramesPerSecond: 24
-  basicImpactWidth: 0.6
-  basicImpactFrames:
-  - {fileID: 100000000, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
-  - {fileID: 100000001, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
-  - {fileID: 100000002, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
-  - {fileID: 100000003, guid: 6fffaf0845b943969b3fd662678d834b, type: 3}
+  impactFramesPerSecond: 40
+  impactWidth: 0.95

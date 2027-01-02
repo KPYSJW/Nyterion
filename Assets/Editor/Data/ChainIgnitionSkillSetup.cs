@@ -115,8 +115,8 @@ namespace Nytherion.Editor
                 data.targetLayers = LayerMask.GetMask("Enemy");
                 AssetDatabase.CreateAsset(data, DataPath);
             }
-            // 재실행할 때 사용자가 조정한 밸런스 값은 보존합니다.
-            data.icon = icon;
+            // 재실행할 때 사용자가 조정한 밸런스 값과 아이콘은 보존합니다.
+            if (data.icon == null) data.icon = icon;
             data.explosionFrames = frames;
             GameObject wavePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(WavePrefabPath);
             if (wavePrefab == null) wavePrefab = CreateWavePrefab(frames[0]);

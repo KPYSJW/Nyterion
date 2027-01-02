@@ -37,7 +37,7 @@ namespace Nytherion.Editor
         private const string WeaponIconFolder = "Assets/Nytherion/Art/Combat/Weapons/Icons/Valkyrie";
         private const string VfxSpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Valkyrie";
         private const string AnimationFolder = "Assets/Nytherion/Art/Combat/VFX/Animations/Weapons/Valkyrie";
-        private const string DefaultFireSoundPath = "Assets/Nytherion/Audio/Weapons/ArcSeraph_Fire.wav";
+        private const string DefaultFireSoundPath = "Assets/Nytherion/Audio/Weapons/WhiteWing_Fire.wav";
         private const string DatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
         private const string LegendaryPoolPath = "Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Weapon/Legendary_Weapon.asset";
         private const string WeaponGachaTablePath = "Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Weapon/WeaopnGachaTable.asset";
@@ -960,11 +960,13 @@ namespace Nytherion.Editor
                     Object.DestroyImmediate(tempCommonPool);
                 }
 
-                // 2. ShopManager: 200회 리롤(1000개 상품)에서 전설 미만 드론 0건, 전설 가중치 0일 때 드론 0건
+                // 2. ShopManager: 200회 추첨(1000개 상품)에서 전설 미만 드론 0건, 전설 가중치 0일 때 드론 0건
                 GameObject shopObj = new GameObject("ValkyrieVerifyShop");
                 SceneManager.MoveGameObjectToScene(shopObj, preview);
                 ShopManager shop = shopObj.AddComponent<ShopManager>();
-                MethodInfo rerollMethod = typeof(ShopManager).GetMethod("RerollShopWithWeights", privateInstance);
+                MethodInfo rollMethod = typeof(ShopManager).GetMethod("RollEquipmentWithWeights", privateInstance);
+                if (rollMethod == null)
+                    throw new InvalidOperationException("ShopManager.RollEquipmentWithWeights 메서드를 찾지 못했습니다.");
 
                 Dictionary<Rarity, int> mixedWeights = new Dictionary<Rarity, int>
                 {
@@ -979,17 +981,17 @@ namespace Nytherion.Editor
                 int droneLegendaryRolled = 0;
                 for (int r = 0; r < 200; r++)
                 {
-                    rerollMethod.Invoke(shop, new object[] { "VerifyShop", mixedWeights, true });
-                    var items = shop.GetShopItems("VerifyShop");
+                    var items = (List<EquipmentData>)rollMethod.Invoke(shop, new object[] { mixedWeights, ShopManager.DrawCount });
                     foreach (var entry in items)
                     {
                         totalRolled++;
-                        if (entry.item is WeaponData w && w.ID == valkyrieData.ID)
+                        if (entry is WeaponData w && w.ID == valkyrieData.ID)
                         {
                             if (w.rarity < Rarity.Legendary)
                                 throw new InvalidOperationException($"상점에서 전설 미만 드론 생성됨: {w.rarity}");
                             droneLegendaryRolled++;
                         }
+                        if (entry != null) Object.DestroyImmediate(entry);
                     }
                 }
 
@@ -1003,12 +1005,12 @@ namespace Nytherion.Editor
                 };
                 for (int r = 0; r < 50; r++)
                 {
-                    rerollMethod.Invoke(shop, new object[] { "VerifyShopNoLeg", nonLegendaryWeights, true });
-                    var items = shop.GetShopItems("VerifyShopNoLeg");
+                    var items = (List<EquipmentData>)rollMethod.Invoke(shop, new object[] { nonLegendaryWeights, ShopManager.DrawCount });
                     foreach (var entry in items)
                     {
-                        if (entry.item is WeaponData w && w.ID == valkyrieData.ID)
+                        if (entry is WeaponData w && w.ID == valkyrieData.ID)
                             throw new InvalidOperationException("전설 가중치 0 상점에서 드론이 등장했습니다.");
+                        if (entry != null) Object.DestroyImmediate(entry);
                     }
                 }
                 results.Add($"PASS 상점/가챠 최소 등급: 상점 {totalRolled}건 추첨 중 전설 미만 드론 0건(전설 드론 {droneLegendaryRolled}건), 비전설 풀 드론 0건, 저등급 가챠 풀 차단 및 ApplyRarityStats 보정 확인");

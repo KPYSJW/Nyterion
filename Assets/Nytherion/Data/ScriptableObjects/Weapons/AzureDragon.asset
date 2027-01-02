@@ -33,6 +33,8 @@ MonoBehaviour:
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
   windowIconPixelScale: 0
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 0
   damage: 18
   range: 4.41
   cooldown: 1.2
@@ -40,12 +42,15 @@ MonoBehaviour:
   minimumRarity: 4
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 0aef9312024c74a49883f54648edd355, type: 3}
+  storageIcon: {fileID: 21300000, guid: a00b8b63bba77834d8dd1fef5290d2f9, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: 0aef9312024c74a49883f54648edd355, type: 3}
     icon: {fileID: 21300000, guid: 4c742350b9d22524d8689a839af5e581, type: 3}
+    storageIcon: {fileID: 21300000, guid: a00b8b63bba77834d8dd1fef5290d2f9, type: 3}
   firePointOffset: {x: 0.4, y: -0.09375, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: -0.28, y: -0.08, z: 0}
@@ -108,3 +113,4 @@ MonoBehaviour:
   appliedOriginalBaseValue: 0
   appliedOriginalWeaponSprite: {fileID: 0}
   appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

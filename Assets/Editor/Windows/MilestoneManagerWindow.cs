@@ -399,48 +399,8 @@ namespace Nytherion.Editor
     {
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
         {
-            bool databaseChanged = false;
-            MilestoneDatabaseSO database = null;
-
-            foreach (string str in importedAssets)
-            {
-                if (str.EndsWith(".asset"))
-                {
-                    MilestoneData milestone = AssetDatabase.LoadAssetAtPath<MilestoneData>(str);
-                    if (milestone != null)
-                    {
-                        if (database == null) database = GetDatabase();
-                        if (database != null)
-                        {
-                            if (database.allMilestones == null) database.allMilestones = new List<MilestoneData>();
-                            if (!database.allMilestones.Contains(milestone))
-                            {
-                                database.allMilestones.Add(milestone);
-                                databaseChanged = true;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (databaseChanged && database != null)
-            {
-                database.allMilestones.RemoveAll(m => m == null);
-                database.allMilestones = database.allMilestones.OrderBy(m => m.milestoneID).ToList();
-                EditorUtility.SetDirty(database);
-                AssetDatabase.SaveAssets();
-                Debug.Log("[MilestoneManager] Milestone database automatically updated.");
-            }
-        }
-
-        private static MilestoneDatabaseSO GetDatabase()
-        {
-            string[] guids = AssetDatabase.FindAssets("t:MilestoneDatabaseSO");
-            if (guids.Length > 0)
-            {
-                return AssetDatabase.LoadAssetAtPath<MilestoneDatabaseSO>(AssetDatabase.GUIDToAssetPath(guids[0]));
-            }
-            return null;
+            // MilestoneDatabase.asset은 확정된 업적 14개와 고정 순서를 유지해야 하므로
+            // MilestoneData 에셋 임포트/수정 시 자동 추가·재정렬하지 않는다.
         }
     }
 }

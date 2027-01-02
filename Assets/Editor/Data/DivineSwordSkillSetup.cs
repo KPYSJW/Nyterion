@@ -53,7 +53,7 @@ namespace Nytherion.Editor
                 if (iconOnly)
                 {
                     DivineSwordSkillData data = Require<DivineSwordSkillData>(DataPath);
-                    data.icon = ConfigureIcon();
+                    if (data.icon == null) data.icon = ConfigureIcon();
                     Save(data);
                     File.WriteAllText(Output + "/icon.txt", "PASS: 신성검 스킬 아이콘 64×64 원본 이미지 연결 완료.");
                 }
@@ -176,7 +176,7 @@ namespace Nytherion.Editor
             data.haloFrames = ConfigureCastSheet(Halo, new Vector2Int(44, 50), 4, 8, new Vector2(0.5f, 35f / 50f));
             data.buffIcon = data.haloFrames[0];
             data.description = "일정 시간 동안 화면 안의 적에게 주기적으로 성검을 떨어뜨립니다.";
-            data.icon = ConfigureIcon();
+            if (data.icon == null) data.icon = ConfigureIcon();
             data.skillPrefab = EnsurePrefab(data);
             Save(data);
             SkillDatabaseSO database = Require<SkillDatabaseSO>(Root + "Skill/SkillDatabaseSO.asset");
@@ -324,7 +324,8 @@ namespace Nytherion.Editor
         private static Sprite ConfigureIcon()
         {
             Texture2D texture = Require<Texture2D>(Icon);
-            if (texture.width != 64 || texture.height != 64) throw new InvalidOperationException("성검 아이콘은 64×64여야 합니다.");
+            if ((texture.width != 32 || texture.height != 32) && (texture.width != 64 || texture.height != 64))
+                throw new InvalidOperationException("성검 아이콘은 32×32 또는 64×64여야 합니다.");
             TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(Icon);
             ConfigureImporter(importer);
             importer.spriteImportMode = SpriteImportMode.Single;

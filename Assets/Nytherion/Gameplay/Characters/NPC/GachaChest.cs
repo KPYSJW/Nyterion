@@ -9,16 +9,19 @@ using VContainer.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using Nytherion.Core.Data;
+using Nytherion.UI.Controllers;
 
 namespace Nytherion.GamePlay.Characters.NPC
 {
     public class GachaChest : MonoBehaviour, IConditionalInteractable
     {
         private bool isBossReward;
+        private bool isInitialized;
         private DungeonMapSaveData rewardSave;
         private System.Action saveReward;
         private readonly List<DroppedRelic> rewardDrops = new List<DroppedRelic>();
         public InteractableType Type => InteractableType.None;
+        public bool IsBossReward => isBossReward;
 
         public void ConfigureBossReward(DungeonMapSaveData map, System.Action save)
         {
@@ -26,21 +29,53 @@ namespace Nytherion.GamePlay.Characters.NPC
             rewardSave = map;
             rewardSave.pendingBossRewardRelics ??= new List<string>();
             saveReward = save;
-            gameObject.layer = LayerMask.NameToLayer("Interactable");
+            EnsureInteractableSetup();
+        }
+
+        private void EnsureInteractableSetup()
+        {
+            int interactableLayer = LayerMask.NameToLayer("Interactable");
+            if (interactableLayer >= 0)
+            {
+                gameObject.layer = interactableLayer;
+            }
             var trigger = GetComponent<CircleCollider2D>();
             if (trigger == null) trigger = gameObject.AddComponent<CircleCollider2D>();
             trigger.isTrigger = true;
             trigger.radius = 0.6f;
         }
 
-        public bool CanInteract(Transform interactor) => interactor != null && isActiveAndEnabled && isBossReward && rewardSave != null &&
-            !rewardSave.bossRewardChestOpened && !isAnimating && interactor == playerTransform &&
-            Time.timeScale > 0f && !UIPanelBase.IsAnyPanelOpen &&
-            ((Vector2)(interactor.position - transform.position)).sqrMagnitude <= interactionDistance * interactionDistance;
+        public bool CanInteract(Transform interactor)
+        {
+            if (interactor == null || !isActiveAndEnabled || isAnimating || interactor != playerTransform ||
+                Time.timeScale <= 0f || UIPanelBase.IsAnyPanelOpen)
+            {
+                return false;
+            }
+
+            if (((Vector2)(interactor.position - transform.position)).sqrMagnitude > interactionDistance * interactionDistance)
+            {
+                return false;
+            }
+
+            if (isBossReward)
+            {
+                return rewardSave != null && !rewardSave.bossRewardChestOpened;
+            }
+
+            return isInitialized && relicGachaUI != null && !relicGachaUI.IsOpen;
+        }
 
         public void Interact()
         {
-            if (CanInteract(playerTransform)) TryPerformGacha(1);
+            if (!CanInteract(playerTransform)) return;
+            if (isBossReward)
+            {
+                TryPerformGacha(1);
+                return;
+            }
+
+            relicGachaUI.Open();
         }
 
         // Covers the full landing circle, upward flight arc and the dropped icon's margin in world units.
@@ -153,6 +188,7 @@ namespace Nytherion.GamePlay.Characters.NPC
 
         private GachaManager gachaManager;
         private AudioManager uiAudioManager;
+        private RelicGachaUI relicGachaUI;
 
         [Inject]
         public void BindUIAudio(AudioManager audioManager) => uiAudioManager = audioManager;
@@ -187,16 +223,17 @@ namespace Nytherion.GamePlay.Characters.NPC
         private void Start()
         {
             // VContainer 의존성 해결 보완 (Inject 누락 대비)
-            if (gachaManager == null || relicManager == null || currencyDataManager == null || objectPoolManager == null || playerTransform == null || uiAudioManager == null)
+            if (gachaManager == null || relicManager == null || currencyDataManager == null || objectPoolManager == null || playerTransform == null || uiAudioManager == null || relicGachaUI == null)
             {
                 LifetimeScope lifetimeScope = LifetimeScope.Find<GameSceneLifetimeScope>();
-                if (lifetimeScope != null)
+                if (lifetimeScope != null && lifetimeScope.Container != null)
                 {
                     if (uiAudioManager == null) lifetimeScope.Container.TryResolve<AudioManager>(out uiAudioManager);
                     if (gachaManager == null) lifetimeScope.Container.TryResolve<GachaManager>(out gachaManager);
                     if (relicManager == null) lifetimeScope.Container.TryResolve<RelicManager>(out relicManager);
                     if (currencyDataManager == null) lifetimeScope.Container.TryResolve<CurrencyDataManager>(out currencyDataManager);
                     if (objectPoolManager == null) lifetimeScope.Container.TryResolve<ObjectPoolManager>(out objectPoolManager);
+                    if (relicGachaUI == null) lifetimeScope.Container.TryResolve<RelicGachaUI>(out relicGachaUI);
                     if (playerTransform == null)
                     {
                         PlayerController playerController;
@@ -212,6 +249,14 @@ namespace Nytherion.GamePlay.Characters.NPC
             {
                 animator = GetComponent<Animator>();
             }
+
+            if (!isBossReward)
+            {
+                EnsureInteractableSetup();
+            }
+
+            isInitialized = true;
+
             if (isBossReward && rewardSave.bossRewardChestOpened && gachaManager != null)
             {
                 if (animator != null && animator.HasState(0, Animator.StringToHash("Base Layer.Open")))
@@ -225,31 +270,6 @@ namespace Nytherion.GamePlay.Characters.NPC
                     if (relic != null) pendingDrawnItems.Add(relic);
                 }
                 SpawnPendingRelics();
-            }
-        }
-
-        private void Update()
-        {
-            if (isBossReward) return;
-            if (playerTransform == null) return;
-
-            // 플레이어와의 거리를 체크하여 범위 내에 있는지 판단
-            float distance = Vector2.Distance(transform.position, playerTransform.position);
-            bool inRange = distance <= interactionDistance;
-
-            isPlayerInRange = inRange;
-
-            // 범위 내에 있고 애니메이션 진행 중이 아닐 때 키보드 입력 감지
-            if (isPlayerInRange && !isAnimating && GetInputTarget(playerTransform) == this)
-            {
-                if (Input.GetKeyDown(KeyCode.X))
-                {
-                    TryPerformGacha(1);
-                }
-                else if (Input.GetKeyDown(KeyCode.C))
-                {
-                    TryPerformGacha(10);
-                }
             }
         }
 

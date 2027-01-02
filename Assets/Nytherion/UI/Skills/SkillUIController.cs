@@ -23,6 +23,8 @@ namespace Nytherion.UI.Skill
         public const int StorageRows = 4;
         public const int StorageSlotsPerPage = StorageColumns * StorageRows;
         private const float DisabledButtonAlpha = 0.45f;
+        private const float ScrollStepThreshold = 1f;
+        private const float ScrollAccumulationResetSeconds = 0.25f;
 
         protected override bool UsesBookOpenSound => true;
         [Header("Toggle Settings")]
@@ -49,6 +51,10 @@ namespace Nytherion.UI.Skill
         private Button storageSortButton;
         private int storagePage;
         private int storagePageCount = 1;
+        private float storageScrollAccumulator;
+        private float lastStorageScrollTime = float.NegativeInfinity;
+        private SkillStorageScrollRelay storageAreaScrollRelay;
+        private SkillStorageScrollRelay storageContentScrollRelay;
 
 
         private InputManager inputManager;
@@ -170,6 +176,7 @@ namespace Nytherion.UI.Skill
 
             // 특정 영역에 드롭 시 보관함으로 이동시키는 이벤트 구독
             if (storageDropArea != null) storageDropArea.OnDropToStorage += HandleDropToStorageBackground;
+            BindStorageScrollRelays();
 
             // 단축키 입력을 통한 UI 토글 이벤트 구독
             if (inputManager != null) inputManager.onToggleSkillUI += ToggleUI;
@@ -198,6 +205,8 @@ namespace Nytherion.UI.Skill
                 foreach (var slot in storageSlots) UnbindSlot(slot);
             }
             if (storageDropArea != null) storageDropArea.OnDropToStorage -= HandleDropToStorageBackground;
+            if (storageAreaScrollRelay != null) storageAreaScrollRelay.Bind(null);
+            if (storageContentScrollRelay != null) storageContentScrollRelay.Bind(null);
         }
 
         private void UnbindSlot(SkillSlotUI slot)
@@ -239,12 +248,14 @@ namespace Nytherion.UI.Skill
         public override void Open(bool closeOthers = true)
         {
             base.Open(closeOthers);
+            ResetStorageScrollAccumulator();
             // UI가 열릴 때 최신 데이터로 동기화
             SyncUIFromData();
         }
 
         public override void Close()
         {
+            ResetStorageScrollAccumulator();
             // CanvasGroup으로 창을 숨길 때도 드래그 아이콘을 슬롯으로 복귀시킨다.
             if (equipSlots != null)
             {
@@ -340,6 +351,93 @@ namespace Nytherion.UI.Skill
 
         private void ShowPreviousStoragePage() => ChangeStoragePage(-1);
         private void ShowNextStoragePage() => ChangeStoragePage(1);
+
+        private void BindStorageScrollRelays()
+        {
+            if (storageDropArea != null)
+            {
+                if (!storageDropArea.TryGetComponent(out storageAreaScrollRelay))
+                {
+                    storageAreaScrollRelay = storageDropArea.gameObject.AddComponent<SkillStorageScrollRelay>();
+                }
+                storageAreaScrollRelay.Bind(HandleStorageScrollDelta);
+            }
+
+            if (storageContent != null && (storageDropArea == null || storageContent.gameObject != storageDropArea.gameObject))
+            {
+                if (!storageContent.TryGetComponent(out storageContentScrollRelay))
+                {
+                    storageContentScrollRelay = storageContent.gameObject.AddComponent<SkillStorageScrollRelay>();
+                }
+                storageContentScrollRelay.Bind(HandleStorageScrollDelta);
+            }
+        }
+
+        private void ResetStorageScrollAccumulator()
+        {
+            storageScrollAccumulator = 0f;
+            lastStorageScrollTime = float.NegativeInfinity;
+        }
+
+        private bool IsAnySlotDragging()
+        {
+            if (equipSlots != null)
+            {
+                for (int i = 0; i < equipSlots.Length; i++)
+                {
+                    if (equipSlots[i] != null && equipSlots[i].IsDragging) return true;
+                }
+            }
+
+            if (storageSlots != null)
+            {
+                for (int i = 0; i < storageSlots.Length; i++)
+                {
+                    if (storageSlots[i] != null && storageSlots[i].IsDragging) return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 보관함 영역(칸 위 포함)에서 마우스 휠 입력을 누적해 한 칸에 한 쪽만 넘긴다.
+        /// 고해상도 휠(4K~8K 폴링레이트)의 작은 입력을 누적하고 방향 전환·시간 경과·끌기 시 초기화한다.
+        /// </summary>
+        public void HandleStorageScrollDelta(float scrollDeltaY)
+        {
+            if (!IsOpen || Mathf.Approximately(scrollDeltaY, 0f))
+            {
+                return;
+            }
+
+            if (IsAnySlotDragging())
+            {
+                ResetStorageScrollAccumulator();
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            if (now - lastStorageScrollTime > ScrollAccumulationResetSeconds ||
+                (!Mathf.Approximately(storageScrollAccumulator, 0f) &&
+                 Mathf.Sign(scrollDeltaY) != Mathf.Sign(storageScrollAccumulator)))
+            {
+                storageScrollAccumulator = 0f;
+            }
+
+            lastStorageScrollTime = now;
+            storageScrollAccumulator += scrollDeltaY;
+
+            if (Mathf.Abs(storageScrollAccumulator) < ScrollStepThreshold - 0.0001f)
+            {
+                return;
+            }
+
+            // 휠 위(+y) = 이전 페이지(-1), 휠 아래(-y) = 다음 페이지(+1)
+            int direction = storageScrollAccumulator > 0f ? -1 : 1;
+            storageScrollAccumulator = 0f;
+            ChangeStoragePage(direction);
+        }
 
         public void SortStorage()
         {

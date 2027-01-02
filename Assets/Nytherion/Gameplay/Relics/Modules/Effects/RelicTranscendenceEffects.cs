@@ -561,7 +561,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         private void HandleCurrencyChanged(CurrencyChangeData data)
         {
-            if (isGrantingBonus || Time.time > goldWindowEnd || data.isSilent ||
+            if (isGrantingBonus || Time.time > goldWindowEnd || data.isSilent || data.excludeGoldGainBonuses ||
                 data.currencyType != CurrencyType.Gold || data.changeAmount <= 0 ||
                 currencyDataManager == null)
             {

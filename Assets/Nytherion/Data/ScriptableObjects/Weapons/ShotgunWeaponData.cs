@@ -10,6 +10,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
         public Rarity rarity;
         public Sprite weaponSprite;
         public Sprite icon;
+        public Sprite storageIcon;
         public Vector3 firePointOffset;
         [Min(0.1f)] public float rangeMultiplier;
         [Min(0.1f)] public float coneAngleMultiplier;
@@ -109,6 +110,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             float coneAngleMultiplier = GetDefaultConeAngleMultiplier(rarity);
             Sprite resolvedWeaponSprite = originalWeaponSprite;
             Sprite resolvedIcon = originalIcon;
+            Sprite resolvedStorageIcon = storageIcon;
             Vector3 resolvedFirePointOffset = originalFirePointOffset;
             GameObject resolvedFireEffectPrefab = originalFireEffectPrefab;
 
@@ -118,6 +120,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
                 if (tier.coneAngleMultiplier > 0f) coneAngleMultiplier = tier.coneAngleMultiplier;
                 if (tier.weaponSprite != null) resolvedWeaponSprite = tier.weaponSprite;
                 if (tier.icon != null) resolvedIcon = tier.icon;
+                if (tier.storageIcon != null) resolvedStorageIcon = tier.storageIcon;
                 if (tier.firePointOffset != Vector3.zero) resolvedFirePointOffset = tier.firePointOffset;
                 if (tier.fireEffectPrefab != null) resolvedFireEffectPrefab = tier.fireEffectPrefab;
             }
@@ -126,6 +129,7 @@ namespace Nytherion.Data.ScriptableObjects.Weapons
             coneHalfAngle = Mathf.Clamp(originalConeHalfAngle * coneAngleMultiplier, 5f, 90f);
             weaponSprite = resolvedWeaponSprite;
             icon = resolvedIcon;
+            storageIcon = resolvedStorageIcon;
             firePointOffset = resolvedFirePointOffset;
             fireEffectPrefab = resolvedFireEffectPrefab;
         }

@@ -211,6 +211,29 @@ namespace Nytherion.UI.Skill
             {
                 skillIcon.sprite = currentSkill.icon;
                 skillIcon.gameObject.SetActive(currentSkill.icon != null);
+                if (skillIcon.material != null && skillIcon.material.shader != null &&
+                    skillIcon.material.shader.name == "Nytherion/UI/PixelArtSharpBilinear")
+                {
+                    skillIcon.material = null;
+                }
+                if (currentSkill.icon != null && iconFrameRect != null)
+                {
+                    const float innerSize = 96f;
+                    float spriteW = Mathf.Max(1f, currentSkill.icon.rect.width);
+                    float spriteH = Mathf.Max(1f, currentSkill.icon.rect.height);
+                    int integerScale = Mathf.FloorToInt(Mathf.Min(innerSize / spriteW, innerSize / spriteH));
+                    Vector2 iconSize = integerScale >= 1
+                        ? new Vector2(spriteW * integerScale, spriteH * integerScale)
+                        : new Vector2(innerSize, innerSize);
+                    RectTransform iconRect = skillIcon.rectTransform;
+                    Vector2 framePos = iconFrameRect.anchoredPosition;
+                    Vector2 frameSize = iconFrameRect.sizeDelta;
+                    iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0f, 1f);
+                    iconRect.sizeDelta = iconSize;
+                    iconRect.anchoredPosition = new Vector2(
+                        framePos.x + (frameSize.x - iconSize.x) * 0.5f,
+                        framePos.y - (frameSize.y - iconSize.y) * 0.5f);
+                }
             }
 
             for (int i = 0; i < levelIcons.Length; i++)

@@ -844,7 +844,7 @@ namespace Nytherion.Editor
                 InventoryDataManager inventory = root.AddComponent<InventoryDataManager>();
                 CurrencyDataManager currency = root.AddComponent<CurrencyDataManager>();
                 inventory.Initialize(); currency.Initialize();
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset");
                 for (int i = 0; i < 24; i++)
                 {
                     WeaponData item = Object.Instantiate(template);
@@ -879,24 +879,24 @@ namespace Nytherion.Editor
                 EquipmentData first = (EquipmentData)inventory.GetSlot(0).item;
                 EquipmentData second = (EquipmentData)inventory.GetSlot(1).item;
                 Require(inventory.StageForDismantle(0, first) && inventory.StageForDismantle(1, second), "일괄 이동");
-                long expected = Mathf.RoundToInt(first.baseValue * 0.7f) + Mathf.RoundToInt(second.baseValue * 0.7f);
-                Require(inventory.GetDismantleGold(0.7f) == expected, "70% 합계");
+                long expected = Mathf.RoundToInt(first.baseValue * InventoryDataManager.EquipmentRefundRatio) + Mathf.RoundToInt(second.baseValue * InventoryDataManager.EquipmentRefundRatio);
+                Require(inventory.GetDismantleGold(InventoryDataManager.EquipmentRefundRatio) == expected, "15% 합계");
                 int before = currency.GetGold();
-                Require(inventory.DismantleEquipment(currency, 0.7f), "분해 확정");
+                Require(inventory.DismantleEquipment(currency, InventoryDataManager.EquipmentRefundRatio), "분해 확정");
                 Require(currency.GetGold() == before + expected && inventory.GetDismantleItems().Count == 0, "지급/대기 비우기");
-                Require(!inventory.DismantleEquipment(currency, 0.7f) && currency.GetGold() == before + expected, "중복 지급 방지");
+                Require(!inventory.DismantleEquipment(currency, InventoryDataManager.EquipmentRefundRatio) && currency.GetGold() == before + expected, "중복 지급 방지");
                 inventory.PopulateSaveData(saved);
                 Require(saved.inventoryData.Count == 22, "확정 장비 저장 제외");
-                report.Add("PASS 70% 예상 합계와 실제 골드 일치, 일괄 분해, 중복 지급 방지, 확정 장비 저장 제외");
+                report.Add("PASS 15% 예상 합계와 실제 골드 일치, 일괄 분해, 중복 지급 방지, 확정 장비 저장 제외");
                 EquipmentData zero = (EquipmentData)inventory.GetSlot(2).item;
                 zero.baseValue = 0;
-                Require(inventory.StageForDismantle(2, zero) && inventory.DismantleEquipment(currency, 0.7f), "0골드 장비 분해");
+                Require(inventory.StageForDismantle(2, zero) && inventory.DismantleEquipment(currency, InventoryDataManager.EquipmentRefundRatio), "0골드 장비 분해");
                 Require(currency.GetGold() == before + expected, "0골드 지급 유지");
                 EquipmentData overflow = (EquipmentData)inventory.GetSlot(3).item;
                 Require(inventory.StageForDismantle(3, overflow), "실패 검증 장비 이동");
                 currency.SetCurrency(CurrencyType.Gold, int.MaxValue);
-                Require(!inventory.DismantleEquipment(currency, 0.7f) && inventory.GetDismantleItems().Count == 1, "재화 초과 시 장비 유지");
-                Require(!inventory.DismantleEquipment(null, 0.7f), "지급 매니저 누락 시 장비 유지");
+                Require(!inventory.DismantleEquipment(currency, InventoryDataManager.EquipmentRefundRatio) && inventory.GetDismantleItems().Count == 1, "재화 초과 시 장비 유지");
+                Require(!inventory.DismantleEquipment(null, InventoryDataManager.EquipmentRefundRatio), "지급 매니저 누락 시 장비 유지");
                 inventory.ResetDismantle();
                 report.Add("PASS 가치 0 장비 분해, 재화 초과/매니저 누락 시 장비 보존");
             }
@@ -1001,7 +1001,7 @@ namespace Nytherion.Editor
                 ui.Initialize(); ui.Initialize(); ui.Open(false);
                 foreach (var slot in sourceSlots) { slot.Construct(null, null, inventory, null, null); slot.BindInventoryUI(ui); }
                 refs.EquipmentPanel.SetActive(true); refs.StatsPanel.SetActive(true);
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset");
                 for (int i = 0; i < 2; i++)
                 {
                     WeaponData item = Object.Instantiate(template); item.instanceId = Guid.NewGuid().ToString();
@@ -1040,7 +1040,7 @@ namespace Nytherion.Editor
                 Require(bulkButton.interactable && inventory.GetSlot(0).item == assets[0] && inventory.GetSlot(1).item == assets[1],
                     "초기화 후 일괄 등록 대상 복구");
                 sourceSlots[0].OnPointerClick(new PointerEventData(null) { button = PointerEventData.InputButton.Right });
-                long expected = inventory.GetDismantleGold(0.7f);
+                long expected = inventory.GetDismantleGold(InventoryDataManager.EquipmentRefundRatio);
                 int gold = currency.GetGold();
                 Find("DismantleButton").GetComponent<Button>().onClick.Invoke();
                 Require(currency.GetGold() == gold + expected && inventory.GetSlot(0).item == null, "분해 버튼 지급");
@@ -1084,7 +1084,7 @@ namespace Nytherion.Editor
                 inventory.Initialize(); currency.Initialize();
                 controller.Initialize(inventory, currency, null, null, null);
                 controller.Toggle();
-                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/ArcSeraph.asset");
+                WeaponData template = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset");
                 foreach (Rarity rarity in new[] { Rarity.Rare, Rarity.Epic, Rarity.Legendary })
                 {
                     WeaponData item = Object.Instantiate(template); item.ApplyRarityStats(rarity); assets.Add(item);

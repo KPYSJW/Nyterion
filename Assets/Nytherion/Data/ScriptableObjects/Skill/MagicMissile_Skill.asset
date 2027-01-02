@@ -23,8 +23,12 @@ MonoBehaviour:
   coolDown: 2.5
   manaCost: 12
   damage: 24
+  baseDamageGrowthPerLevel: 0
   range: 12
   icon: {fileID: 21300000, guid: b41d38ebcebe4c4994bdf0e4b2c7c0a8, type: 3}
+  equipIcon: {fileID: 21300000, guid: a3505779c3beb414ea4e36eee32b75c9, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 42bca51390227f446941bf95039a6478, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 3333067456433721311, guid: 1b3e13f05e4ec394399663790e755ed3, type: 3}
   castSound: {fileID: 8300000, guid: 1957971d0fcf479589c68a33b36385f7, type: 3}
   castSoundVolume: 0.65
@@ -33,10 +37,18 @@ MonoBehaviour:
   unlockMilestoneID: 
   projectilePrefab: {fileID: 1511047174178608816, guid: acd717136a6472549b1c2ecd3da9e5f7, type: 3}
   projectileFrames:
-  - {fileID: 404757077, guid: 3393842af065fa74e92a0a60958778a1, type: 3}
-  - {fileID: 723148100, guid: 3393842af065fa74e92a0a60958778a1, type: 3}
-  - {fileID: 1138931142, guid: 3393842af065fa74e92a0a60958778a1, type: 3}
-  - {fileID: 850246737, guid: 3393842af065fa74e92a0a60958778a1, type: 3}
+  - {fileID: 982328801, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: -566503709, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 26102949, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: -1769797723, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 325696662, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: -140605567, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 650015370, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 1755209332, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: -845112059, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: -1306019217, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 1594489827, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
+  - {fileID: 1710718492, guid: 4d5f2f5eaf534384ca640132bef98b30, type: 3}
   hitFrames:
   - {fileID: -1305944502, guid: 9e6f08a11ec402441b23f4f8f826f2ac, type: 3}
   - {fileID: 1109488431, guid: 9e6f08a11ec402441b23f4f8f826f2ac, type: 3}
@@ -55,14 +67,14 @@ MonoBehaviour:
   castFps: 14
   castVisualScale: 0.3
   castOffset: 0.3
-  projectileVisualScale: 0.6
+  projectileVisualScale: 1
   hitVisualScale: 0.5
   hitVerticalScale: 1
   speed: 8
   projectileLifetime: 1
   projectileSpreadAngle: 60
   collisionRadius: 0.25
-  projectileFps: 12
+  projectileFps: 16
   hitFps: 14
   damagePerLevel: 4.5
   collisionLayers:

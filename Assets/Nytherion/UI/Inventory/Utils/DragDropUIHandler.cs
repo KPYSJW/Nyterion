@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using Nytherion.Data.ScriptableObjects.Weapons;
 
 namespace Nytherion.UI.Inventory.Utils
 {
@@ -12,14 +13,20 @@ namespace Nytherion.UI.Inventory.Utils
             dropHandled = false;
             if (slotBeingDragged == null || slotBeingDragged.IsEmpty) return;
 
-            if (DragItemIcon.Instance != null && slotBeingDragged.CurrentItem != null && slotBeingDragged.CurrentItem.icon != null)
+            Sprite dragSprite = slotBeingDragged.CurrentItem is WeaponData dragWeapon
+                ? dragWeapon.StorageIcon
+                : slotBeingDragged.CurrentItem?.icon;
+
+            if (DragItemIcon.Instance != null && slotBeingDragged.CurrentItem != null && dragSprite != null)
             {
-                DragItemIcon.Instance.SetIcon(slotBeingDragged.CurrentItem.icon);
+                DragItemIcon.Instance.SetIcon(dragSprite);
 
                 // 드래그 아이콘의 크기를 원본 슬롯 내부의 실제 아이콘(Image) 크기에 정확히 맞춤
                 if (slotBeingDragged.IconImage != null)
                 {
                     DragItemIcon.Instance.SetSlotIcon(slotBeingDragged.IconImage);
+                    // 장착 칸 등 원래 아이콘을 쓰는 슬롯에서 끌 때도 끌기 아이콘은 보관함 전용 그림으로 표시한다.
+                    DragItemIcon.Instance.iconImage.sprite = dragSprite;
                     Vector2? dragIconSize = slotBeingDragged.DragIconSize;
                     if (dragIconSize.HasValue)
                         DragItemIcon.Instance.iconImage.rectTransform.sizeDelta = dragIconSize.Value;

@@ -87,9 +87,12 @@ namespace Nytherion.Core.Managers
             BeginTransition(LoadDungeonRoutine(dungeon, beginGeneration), true);
         }
 
+        public static event Action OnRoomTransitioned;
+
         public void TransitionRoom(Action movePlayer)
         {
             if (IsTransitioning || movePlayer == null) return;
+            OnRoomTransitioned?.Invoke();
             BeginTransition(null, false, movePlayer);
         }
 

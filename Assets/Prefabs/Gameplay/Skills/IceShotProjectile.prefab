@@ -74,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10
-  m_Sprite: {fileID: -1757581349, guid: f91beae4cf938c84ca375e032db61219, type: 3}
+  m_Sprite: {fileID: -1672716814, guid: b658b5b0bd5b6ba48a6b48a9855db7c1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -97,3 +97,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f9ba53fe3509524b9e576cf6101ed8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  trailTexture: {fileID: 2800000, guid: 0f4bd7835e9a49a89842dc77ade15c31, type: 3}
+  trailParticlesPerUnit: 2.5
+  trailLifetime: 0.32
+  trailSize: 0.9
+  trailSpread: 0.08
+  trailDriftSpeed: 0.18
+  trailLocalOffset: {x: -0.3, y: 0}
+  trailColor: {r: 0.8, g: 0.95, b: 1, a: 1}

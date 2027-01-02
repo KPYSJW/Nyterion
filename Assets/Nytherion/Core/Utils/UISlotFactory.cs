@@ -136,10 +136,14 @@ namespace Nytherion.Core.Utils
 
             if (DragItemIcon.Instance != null)
             {
-                DragItemIcon.Instance.SetIcon(slot.CurrentItem.icon);
+                Sprite dragSprite = slot.CurrentItem is Nytherion.Data.ScriptableObjects.Weapons.WeaponData dragWeapon
+                    ? dragWeapon.StorageIcon
+                    : slot.CurrentItem.icon;
+                DragItemIcon.Instance.SetIcon(dragSprite);
                 if (slot.IconImage != null)
                 {
                     DragItemIcon.Instance.SetSlotIcon(slot.IconImage);
+                    if (dragSprite != null) DragItemIcon.Instance.iconImage.sprite = dragSprite;
                 }
                 DragItemIcon.Instance.Show();
                 DragItemIcon.Instance.transform.position = Input.mousePosition;

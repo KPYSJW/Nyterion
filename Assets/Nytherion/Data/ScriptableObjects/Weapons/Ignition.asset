@@ -23,6 +23,7 @@ MonoBehaviour:
   unlockMilestoneID: 
   baseValue: 150
   equipmentType: 0
+  _rarity: 0
   traits: 03000000
   statModifiers: []
   useDiagonalIcon: 1
@@ -30,6 +31,9 @@ MonoBehaviour:
   iconSlotScale: 1.8
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
+  windowIconPixelScale: 0
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 0
   damage: 6
   range: 5
   cooldown: 0.3
@@ -37,24 +41,31 @@ MonoBehaviour:
   minimumRarity: 0
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: b10664b33d40548479c889881bcd263f, type: 3}
+  storageIcon: {fileID: 21300000, guid: 48db3982902765b499f5f8c07ad0cfe8, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: b10664b33d40548479c889881bcd263f, type: 3}
     icon: {fileID: 21300000, guid: c31593beab9379c448e7aa80e473edba, type: 3}
+    storageIcon: {fileID: 21300000, guid: 48db3982902765b499f5f8c07ad0cfe8, type: 3}
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: a6723764561fa0d4b9d616717006d504, type: 3}
     icon: {fileID: 21300000, guid: 5d03b521985070047ae33051856fc078, type: 3}
+    storageIcon: {fileID: 21300000, guid: 129aacf7a4b0f9140bf857a84aca2e0c, type: 3}
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: ac704a692b575b04ab43a52c269b120d, type: 3}
     icon: {fileID: 21300000, guid: 62633e38ba54156419021ca68a55b502, type: 3}
+    storageIcon: {fileID: 21300000, guid: 29f4a0568b3d469418201de6565aada2, type: 3}
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: 09df09be1bbc2ce47ae81168f5c802b1, type: 3}
     icon: {fileID: 21300000, guid: 55eccadcdfe54cc499ef92413653f03e, type: 3}
+    storageIcon: {fileID: 21300000, guid: 9ef1b3ab3d2fa554ca665c36d04f196c, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: bd4365e65d9d0e04dadfa5941e5d2e4a, type: 3}
     icon: {fileID: 21300000, guid: e632380dec3e0aa4385753ed1aede0da, type: 3}
+    storageIcon: {fileID: 21300000, guid: e493d476944093e4391abcbc63017363, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0.35, y: -0.12, z: 0}
@@ -68,6 +79,18 @@ MonoBehaviour:
   weaponEffectPrefab: {fileID: 1638640853019598765, guid: dd4a8661b5e3dac43b8d7395a450fcf2, type: 3}
   fireEffectPrefab: {fileID: 6716736704492513234, guid: 85429d9760b62c94d9b2fd120966ffff, type: 3}
   chargedFireEffectPrefab: {fileID: 7196232112675365220, guid: cff4d5b7568b4098bbc3dbe840484deb, type: 3}
+  rarityFireEffectPrefabs:
+  - {fileID: 4682702997334857044, guid: 77795909c7ba0e64c99609af91efecdb, type: 3}
+  - {fileID: 2680059167455102887, guid: ba38d9d7195b5dd4e8e300895e7dcb26, type: 3}
+  - {fileID: 5227906171705768355, guid: dcf3c6aaf0a7b7a40ab51cfcdedc3182, type: 3}
+  - {fileID: 8627017295413463580, guid: d50d14d06b34e3b4d9cbe52acc5b3a7a, type: 3}
+  - {fileID: 2173893388756793802, guid: 01d61f6fef2e49045a61c42d9b5c13d2, type: 3}
+  rarityChargedFireEffectPrefabs:
+  - {fileID: 8683874734830188471, guid: e19a009e2bc1c4a4ba3d8f436099ef11, type: 3}
+  - {fileID: 655894718125241588, guid: be8d62f489159f74f9e5c84316daf25f, type: 3}
+  - {fileID: 8913401567960605999, guid: f5191158f605a044fa2e2a36a13ed6ae, type: 3}
+  - {fileID: 6685386121550672700, guid: d24ca2bc08eaf524f81c650f232655bd, type: 3}
+  - {fileID: 355436921525355735, guid: 3f3e4588c1414b649a141b5af35df8b0, type: 3}
   chargeEffectPrefab: {fileID: 6645847367225884104, guid: c93fd7f421fa4d9eb970854e71570836, type: 3}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: 1827d1b972eb149489bd16f723aa7dfe, type: 3}
@@ -120,3 +143,11 @@ MonoBehaviour:
   hitEffectPrefab: {fileID: 1970385439399660263, guid: 302af0c89de78644282b609dc6b5fed5, type: 3}
   weaponPrefab: {fileID: 1472925551449637739, guid: 4f8e25e862823d44bb7a3ccd6f73f7c1, type: 3}
   isArchivable: 1
+  rarityCooldownMultipliers: []
+  hasAppliedRarityStats: 0
+  appliedOriginalDamage: 0
+  appliedOriginalCooldown: 0
+  appliedOriginalBaseValue: 0
+  appliedOriginalWeaponSprite: {fileID: 0}
+  appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

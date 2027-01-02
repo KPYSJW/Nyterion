@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -121,12 +121,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 112
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -142,12 +142,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 224
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,12 +163,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 336
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 448
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 672
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: PyroTankExplosionEffect_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 784
         y: 0
-        width: 64
-        height: 64
+        width: 112
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.07}
+      pivot: {x: 0.5, y: 0.25892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,6 +260,111 @@ TextureImporter:
       bones: []
       spriteID: 9d94903d5304f8645896977b9441b142
       internalID: 11753784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PyroTankExplosionEffect_08
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e7f0f9bec7e5049b03de8f2e4b7712
+      internalID: 887830920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PyroTankExplosionEffect_09
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed1f1576c2fed9e4780a979be14f1539
+      internalID: 1420760383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PyroTankExplosionEffect_10
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38b08e6ca5301ea4dad5527d6077074e
+      internalID: -625547806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PyroTankExplosionEffect_11
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1847c514b6796654bb316c4b7e3a720f
+      internalID: 699743990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PyroTankExplosionEffect_12
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26e59901da0b6fe4690af7f3a2b12ca4
+      internalID: 1229471731
       vertices: []
       indices: 
       edges: []
@@ -283,6 +388,11 @@ TextureImporter:
       PyroTankExplosionEffect_05: -904453811
       PyroTankExplosionEffect_06: -564521425
       PyroTankExplosionEffect_07: 11753784
+      PyroTankExplosionEffect_08: 887830920
+      PyroTankExplosionEffect_09: 1420760383
+      PyroTankExplosionEffect_10: -625547806
+      PyroTankExplosionEffect_11: 699743990
+      PyroTankExplosionEffect_12: 1229471731
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

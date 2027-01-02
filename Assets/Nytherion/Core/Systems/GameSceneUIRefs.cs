@@ -1,4 +1,5 @@
 using Nytherion.UI.RelicBoard;
+using Nytherion.UI.Relics.Gacha;
 using Nytherion.UI.Inventory;
 using Nytherion.UI.Map;
 using Nytherion.UI.Progression;
@@ -91,6 +92,8 @@ public class GameSceneUIRefs : MonoBehaviour
     public GameObject ShopUIPrefab => shopUIPrefab;
     [SerializeField] private CanvasGroup shopCanvasGroup;
     public CanvasGroup ShopCanvasGroup => shopCanvasGroup;
+    [SerializeField] private ShopOrbPresentationView shopOrbPresentationView;
+    public ShopOrbPresentationView ShopOrbPresentationView => shopOrbPresentationView;
     [SerializeField] private ShopSlotUI[] shopSlots;
     public ShopSlotUI[] ShopSlots => shopSlots;
     [SerializeField] private Button shopCloseButton;
@@ -150,6 +153,12 @@ public class GameSceneUIRefs : MonoBehaviour
     public GameObject RelicSetEffectStatusEntryPrefab => relicEffectStatusEntryPrefab;
     [SerializeField] private GameObject relicTranscendenceEffectStatusEntryPrefab;
     public GameObject RelicTranscendenceEffectStatusEntryPrefab => relicTranscendenceEffectStatusEntryPrefab;
+
+    [Header("Relic Gacha UI")]
+    [SerializeField] private CanvasGroup relicGachaCanvasGroup;
+    public CanvasGroup RelicGachaCanvasGroup => relicGachaCanvasGroup;
+    [SerializeField] private RelicGachaPresentationView relicGachaPresentationView;
+    public RelicGachaPresentationView RelicGachaPresentationView => relicGachaPresentationView;
 
     [Header("Dungeon UI")]
     [SerializeField] private WorldmapController worldmapController;

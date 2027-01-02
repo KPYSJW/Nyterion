@@ -27,6 +27,8 @@ MonoBehaviour:
   baseDamageGrowthPerLevel: 0
   range: 0
   icon: {fileID: 21300000, guid: af4721d78f014a9788027272efc5f453, type: 3}
+  equipIcon: {fileID: 21300000, guid: 0b67165ce91abea4c9330902c63c32c9, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 032d7c12d9ed9044896fb7000aaca84c, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 8766273169366288658, guid: dca37c8b5e1bc9f4e9e0ccf7381a862d, type: 3}
   castSound: {fileID: 8300000, guid: 4e8ef602d2df466a9373e82c4fd3a1b3, type: 3}
@@ -122,6 +124,6 @@ MonoBehaviour:
   spawnFps: 12
   loopFps: 14.285714
   endFps: 12
-  hitFps: 14
+  hitFps: 18
   visualScale: 1.5
-  hitVisualScale: 0.8
+  hitVisualScale: 1

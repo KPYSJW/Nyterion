@@ -2721,7 +2721,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             DespawnAllGuidedMissilesWithoutExplosion();
             DespawnAllEscortDrones();
             ResetRotaryHeatState(clearSmoke: true);
-            heatGaugeHudInstance?.SetVisible(false);
+            if (heatGaugeHudInstance != null) heatGaugeHudInstance.SetVisible(false);
             heatBarInstance?.HideImmediate();
             laserInstance?.CancelImmediate();
             shieldVfxInstance?.HideImmediate();

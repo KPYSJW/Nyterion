@@ -42,7 +42,9 @@ namespace Nytherion.Data.ScriptableObjects.Skill
 
         [Header("연출")]
         public ProjectileGateController gatePrefab;
+        public AnimationClip beamAppearAnimation;
         public AnimationClip beamAnimation;
+        public AnimationClip beamEndAnimation;
         [Min(0.01f)] public float endpointScale = 1f;
         [Tooltip("일반 투사체가 진입할 때 무작위로 한 개를 재생합니다.")]
         public ProjectileGateEntryEffect[] entryEffectPrefabs;

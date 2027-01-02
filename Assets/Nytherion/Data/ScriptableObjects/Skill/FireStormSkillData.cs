@@ -29,7 +29,7 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Min(1f)] public float spawnFps = 12f;
         [Min(1f)] public float loopFps = 1000f / 70f;
         [Min(1f)] public float endFps = 12f;
-        [Min(1f)] public float hitFps = 14f;
+        [Min(1f)] public float hitFps = 18f;
         [Min(0.01f)] public float visualScale = 1.5f;
         [Min(0.01f)] public float hitVisualScale = 1f;
 

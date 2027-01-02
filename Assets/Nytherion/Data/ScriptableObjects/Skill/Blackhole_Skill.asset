@@ -26,9 +26,14 @@ MonoBehaviour:
   baseDamageGrowthPerLevel: 0.18
   range: 2
   icon: {fileID: 21300000, guid: 62c9ca19e17347ff896e4175614dbb69, type: 3}
+  equipIcon: {fileID: 21300000, guid: ee1243e5fa99a244286c664e6b80c52b, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 914d7abfd6cf1554a9dd4b1eac302259, type: 3}
+  buffIcon: {fileID: 0}
   skillPrefab: {fileID: 1905671610036031688, guid: a0468e62e7915fe40bacc62f0d32380a, type: 3}
   castSound: {fileID: 8300000, guid: e6f81059cb4d4cf0b7b6563c466f6375, type: 3}
   castSoundVolume: 0.79
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
   unlockMilestoneID: 
   pullForce: 20
   duration: 4

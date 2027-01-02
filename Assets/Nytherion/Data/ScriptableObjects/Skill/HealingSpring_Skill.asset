@@ -11,28 +11,37 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d44898830693483b908a566e24acb928, type: 3}
   m_Name: HealingSpring_Skill
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   skillID: skill_healing_spring
   isDisabled: 0
   skillType: 33
-  skillName: "치유의 샘"
-  description: "샘 위에 서 있으면 주기적으로 체력을 회복합니다."
+  skillName: "\uCE58\uC720\uC758 \uC0D8"
+  description: "\uC0D8 \uC704\uC5D0 \uC11C \uC788\uC73C\uBA74 \uC8FC\uAE30\uC801\uC73C\uB85C
+    \uCCB4\uB825\uC744 \uD68C\uBCF5\uD569\uB2C8\uB2E4."
   skillLevel: 1
   exp: 0
   coolDown: 22
   manaCost: 26
   damage: 0
+  baseDamageGrowthPerLevel: 0
   range: 0.875
   icon: {fileID: 21300000, guid: abc0c335cd5a4e7cbe1bfe453365d950, type: 3}
+  equipIcon: {fileID: 21300000, guid: a7593268e91bb6c40aca41654f84bfdf, type: 3}
+  quickSlotIcon: {fileID: 21300000, guid: 9865aabf7f21bfa4eb27cae4860c8ea3, type: 3}
   buffIcon: {fileID: 0}
   skillPrefab: {fileID: 173267292811277316, guid: 45992778de804ee68a66f0b23acb8fbd, type: 3}
+  castSound: {fileID: 0}
+  castSoundVolume: 0.7
+  impactSound: {fileID: 0}
+  impactSoundVolume: 0.5
+  unlockMilestoneID: 
   duration: 8
   spawnOffsetYPixels: 4
   healingPaddingPixels: 3
   extraBottomPaddingPixels: 3
   playerCheckRadius: 0.2
-  baseHealingPerSecond: 3.5
-  healingPerLevel: 0.75
+  baseHealingPerSecond: 3
+  healingPerLevel: 0
   frames:
   - {fileID: 100000001, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}
   - {fileID: 100000002, guid: 6a2a8a72db884af388cf4cb76ee32d03, type: 3}

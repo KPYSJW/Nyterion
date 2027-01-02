@@ -54,6 +54,9 @@ namespace Nytherion.UI.HUD
 
         public void SetVisible(bool visible)
         {
+            // 플레이 종료 등으로 이미 파괴된 오브젝트에 대한 호출을 안전하게 무시한다.
+            if (this == null) return;
+
             if (!visible)
             {
                 isFlashing = false;

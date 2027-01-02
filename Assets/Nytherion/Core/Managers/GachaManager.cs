@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Nytherion.Data.ScriptableObjects.Gacha;
@@ -6,6 +7,7 @@ using Nytherion.Data.ScriptableObjects.Relics;
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Data;
 using Nytherion.Core.Enums;
+using Nytherion.GamePlay.Relics;
 using VContainer;
 using VContainer.Unity;
 
@@ -15,6 +17,59 @@ namespace Nytherion.Core.Managers
     {
         Weapon,
         Relic
+    }
+
+    public enum RelicDrawFailureReason
+    {
+        None,
+        InsufficientToken,
+        EmptyPool,
+        Busy,
+        Other
+    }
+
+    public readonly struct RelicDrawEntry
+    {
+        public readonly RelicData Relic;
+        public readonly bool IsNew;
+        public readonly int RefundGold;
+
+        public RelicDrawEntry(RelicData relic, bool isNew, int refundGold)
+        {
+            Relic = relic;
+            IsNew = isNew;
+            RefundGold = refundGold;
+        }
+    }
+
+    public readonly struct RelicDrawResult
+    {
+        public readonly bool Success;
+        public readonly RelicDrawFailureReason FailureReason;
+        public readonly IReadOnlyList<RelicDrawEntry> Entries;
+        public readonly int SpentTokens;
+
+        public RelicDrawResult(
+            bool success,
+            RelicDrawFailureReason failureReason,
+            IReadOnlyList<RelicDrawEntry> entries,
+            int spentTokens)
+        {
+            Success = success;
+            FailureReason = failureReason;
+            Entries = entries;
+            SpentTokens = spentTokens;
+        }
+
+        public static RelicDrawResult Failed(RelicDrawFailureReason reason)
+        {
+            return new RelicDrawResult(false, reason, Array.Empty<RelicDrawEntry>(), 0);
+        }
+
+        public static RelicDrawResult Succeeded(IReadOnlyList<RelicDrawEntry> entries, int spentTokens)
+        {
+            return new RelicDrawResult(true, RelicDrawFailureReason.None, entries, spentTokens);
+        }
     }
 
     /// <summary>
@@ -32,18 +87,28 @@ namespace Nytherion.Core.Managers
         private InventoryDataManager inventoryDataManager;
         private RelicManager relicManager;
         private IProgressionManager progressionManager;
+        private SaveLoadManager saveLoadManager;
+        private bool isDrawing;
+
+        /// <summary>테스트에서 지급 커밋 직전 실패를 주입하기 위한 내부 훅.</summary>
+        internal Action BeforeCommitForTest;
+
+        public bool IsDrawing => isDrawing;
+        public GachaTableSO RelicGachaTable => relicGachaTable;
 
         [Inject]
         public void Construct(
             CurrencyDataManager currencyDataManager,
             InventoryDataManager inventoryDataManager,
             RelicManager relicManager,
-            IProgressionManager progressionManager)
+            IProgressionManager progressionManager,
+            SaveLoadManager saveLoadManager = null)
         {
             this.currencyDataManager = currencyDataManager;
             this.inventoryDataManager = inventoryDataManager;
             this.relicManager = relicManager;
             this.progressionManager = progressionManager;
+            this.saveLoadManager = saveLoadManager;
         }
 
         public override void Initialize()
@@ -162,6 +227,116 @@ namespace Nytherion.Core.Managers
             return drawnItems;
         }
 
+        /// <summary>
+        /// 유물 n개를 한 번에 추첨해 즉시 보관함 지급(중복 시 골드 환급) 후 마지막에 한 번 저장한다.
+        /// 추첨 실패 또는 지급 중 예외 발생 시 토큰·추가 유물·환급 골드를 모두 되돌리고 저장하지 않는다.
+        /// </summary>
+        public RelicDrawResult DrawRelics(int count)
+        {
+            if (isDrawing)
+            {
+                return RelicDrawResult.Failed(RelicDrawFailureReason.Busy);
+            }
+
+            if (count <= 0)
+            {
+                return RelicDrawResult.Failed(RelicDrawFailureReason.Other);
+            }
+
+            isDrawing = true;
+            bool stateModified = false;
+            int initialTokens = 0;
+            int initialGold = 0;
+            List<RelicBlock> initialStorageSnapshot = null;
+
+            try
+            {
+                if (currencyDataManager == null || !currencyDataManager.IsInitialized ||
+                    relicManager == null || !relicManager.IsInitialized ||
+                    relicGachaTable == null)
+                {
+                    Debug.LogError("[GachaManager] 유물 뽑기에 필요한 매니저 또는 테이블이 초기화되지 않았습니다.");
+                    return RelicDrawResult.Failed(RelicDrawFailureReason.Other);
+                }
+
+                // 1. 토큰 보유량 확인
+                if (!currencyDataManager.HasCurrency(CurrencyType.Token, count))
+                {
+                    return RelicDrawResult.Failed(RelicDrawFailureReason.InsufficientToken);
+                }
+
+                // 2. 토큰을 쓰기 전에 n개를 모두 추첨 (하나라도 비면 아무것도 바꾸지 않고 실패)
+                var rolledRelics = new List<RelicData>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    ScriptableObject item = relicGachaTable.DrawItem(
+                        candidate => candidate is RelicData && IsRuntimeAvailable(candidate));
+                    if (!(item is RelicData relic))
+                    {
+                        return RelicDrawResult.Failed(RelicDrawFailureReason.EmptyPool);
+                    }
+                    rolledRelics.Add(relic);
+                }
+
+                // 지급 직전 전체 상태 스냅샷 (알림 리스너 예외 포함 모든 중단 지점에서 완전 복구)
+                initialTokens = currencyDataManager.GetCurrency(CurrencyType.Token);
+                initialGold = currencyDataManager.GetCurrency(CurrencyType.Gold);
+                initialStorageSnapshot = relicManager.SnapshotStorageBlocks();
+
+                // 3. 토큰 차감 (저장 보류)
+                stateModified = true;
+                if (!currencyDataManager.SpendCurrency(CurrencyType.Token, count, saveImmediately: false))
+                {
+                    stateModified = false;
+                    return RelicDrawResult.Failed(RelicDrawFailureReason.InsufficientToken);
+                }
+
+                // 4. n개 순차 지급 및 중복 환급 (저장 보류)
+                var entries = new List<RelicDrawEntry>(count);
+                for (int i = 0; i < rolledRelics.Count; i++)
+                {
+                    RelicData relic = rolledRelics[i];
+                    if (!relicManager.AddNewRelicToStorageWithResult(
+                        relic,
+                        refundDuplicateAsGold: true,
+                        requestSave: false,
+                        out bool isNew,
+                        out int refundGold,
+                        out _))
+                    {
+                        throw new InvalidOperationException($"유물 지급 실패: {relic?.relicName}");
+                    }
+
+                    entries.Add(new RelicDrawEntry(relic, isNew, refundGold));
+                }
+
+                // 테스트 실패 주입 지점 (지급 직후 예외 발생 시 완전 롤백 검증용)
+                BeforeCommitForTest?.Invoke();
+
+                // 5. 마지막에 저장 한 번
+                saveLoadManager?.SaveGame();
+
+                return RelicDrawResult.Succeeded(entries, count);
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"[GachaManager] 유물 뽑기 처리 중 오류로 롤백합니다: {error.Message}");
+
+                if (stateModified)
+                {
+                    relicManager?.RestoreStorageBlocksSnapshot(initialStorageSnapshot);
+                    currencyDataManager?.RestoreCurrencyWithoutSave(CurrencyType.Gold, initialGold);
+                    currencyDataManager?.RestoreCurrencyWithoutSave(CurrencyType.Token, initialTokens);
+                }
+
+                return RelicDrawResult.Failed(RelicDrawFailureReason.Other);
+            }
+            finally
+            {
+                isDrawing = false;
+            }
+        }
+
         public List<ScriptableObject> DrawFreeBossRelics(int count)
         {
             var result = new List<ScriptableObject>();
@@ -213,7 +388,7 @@ namespace Nytherion.Core.Managers
 
             if (item is RelicData relic)
             {
-                return progressionManager != null && progressionManager.IsRelicUnlocked(relic);
+                return relic.IsRuntimeAvailable && progressionManager != null && progressionManager.IsRelicUnlocked(relic);
             }
 
             return item != null;

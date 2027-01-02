@@ -34,6 +34,8 @@ MonoBehaviour:
   inventoryIconScale: 1
   inventoryIconSizeMultiplier: 1
   windowIconPixelScale: 1
+  storageIconPixelScale: 0
+  useMidpointStorageIconScale: 1
   damage: 7
   range: 6
   cooldown: 0.3
@@ -41,24 +43,31 @@ MonoBehaviour:
   minimumRarity: 0
   isDisabled: 0
   weaponSprite: {fileID: 21300000, guid: 45c7fa4b40736ea0f5760a5bf6418fad, type: 3}
+  storageIcon: {fileID: 21300000, guid: 1359b1f4bf1bc1445be82cc586b49704, type: 3}
   rarityWeaponSprites: []
   rarityIcons: []
+  rarityStorageIcons: []
   tierVisuals:
   - rarity: 0
     weaponSprite: {fileID: 21300000, guid: 45c7fa4b40736ea0f5760a5bf6418fad, type: 3}
     icon: {fileID: 21300000, guid: dce46da9064bf37fdfee3c904f6e890e, type: 3}
+    storageIcon: {fileID: 21300000, guid: 1359b1f4bf1bc1445be82cc586b49704, type: 3}
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: afa35ce4f5a383ad6ab29a04b68b0a8e, type: 3}
     icon: {fileID: 21300000, guid: a0c69361889db4a1aa9b7646c6dc1e48, type: 3}
+    storageIcon: {fileID: 21300000, guid: 7170a7d87d7cb26468870bb9153c7468, type: 3}
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: eacfb27928861bbdc7dfdb486e35d780, type: 3}
     icon: {fileID: 21300000, guid: d487cf5adbe37dbafb64014cc904ca5a, type: 3}
+    storageIcon: {fileID: 21300000, guid: bcbda884a2662f14bb40b4595e416da1, type: 3}
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: c41dd37b3f240bb8df8ea5de7408273d, type: 3}
     icon: {fileID: 21300000, guid: ebb41a023be3672cd63d18b21dc24f17, type: 3}
+    storageIcon: {fileID: 21300000, guid: 4b2436afaab36694ab95c5755ed90f7e, type: 3}
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: d9b753e029acb95afb0dfa06d76c6e05, type: 3}
     icon: {fileID: 21300000, guid: 5045a1866b0edc2ab1449e28fb361d9b, type: 3}
+    storageIcon: {fileID: 21300000, guid: 0608859f897f1094a8a1182b5bee9dd0, type: 3}
   firePointOffset: {x: 0, y: 0, z: 0}
   spriteRotationOffset: 0
   visualPositionOffset: {x: 0, y: 0, z: 0}
@@ -126,3 +135,4 @@ MonoBehaviour:
   appliedOriginalBaseValue: 0
   appliedOriginalWeaponSprite: {fileID: 0}
   appliedOriginalIcon: {fileID: 0}
+  appliedOriginalStorageIcon: {fileID: 0}

@@ -17,13 +17,25 @@ namespace Nytherion.GamePlay.Combat
         public class TierFrames
         {
             [Tooltip("회전 8장")] public Sprite[] spin;
-            [Tooltip("잔상 8열 x 4행(가까움, 중간, 멂, 명중 흰빛)")] public Sprite[] trail;
+            [Tooltip("잔상 8열 x 4행(4행은 명중·차징 완료 흰빛)")] public Sprite[] trail;
+            [Tooltip("차징 밝기 회전 8열 x 4행(1~4단계)")] public Sprite[] glow;
+            [Tooltip("비행 꼬리 12장(시작 3 + 반복 6 + 마무리 3)")] public Sprite[] tail;
         }
 
         private const int SpinFrameCount = 8;
+        private const int SwingFramesPerKind = 5;
+        private const int WhiteRow = 3;
+        private const float SwingPreReleaseTime = 0.03f;
+        private const float SwingFrameDuration = 0.035f;
+        private const float SwingPostDuration = 0.14f;
         private const float FastInterval = 0.4f;
         private const float ReturnSpeed = 5f;
         private const float ChargeSpinRate = 30f;
+        private const float ChargeGlowStart = 0.15f;
+        private const float ChargeGlowStep = 0.283f;
+        private const float FullChargeFlashDuration = 0.06f;
+        private const float FullChargeFlashScale = 1.3f;
+        private const float FullChargePulseInterval = 0.12f;
 
         // 몸 중심 기준 손 위치입니다. x는 조준 방향, y는 조준의 위쪽입니다. 0번은 위로, 1번은 옆으로 뿌리기입니다.
         private static readonly Vector2 IdleHand = new Vector2(0.17f, -0.13f);
@@ -35,7 +47,7 @@ namespace Nytherion.GamePlay.Combat
 
         [Header("표창 그림 (Common부터 Legendary 순서)")]
         [SerializeField] private TierFrames[] tierFrames;
-        [Tooltip("휘두르는 자국 3장 x 2종(위로, 옆으로)")]
+        [Tooltip("휘두르는 자국 5장 x 2종(위로, 옆으로)")]
         [SerializeField] private Sprite[] swingFrames;
         [SerializeField] private SpriteRenderer swingRenderer;
 
@@ -59,6 +71,9 @@ namespace Nytherion.GamePlay.Combat
         private bool handEmpty;
         private int throwKind;
         private int releasedKind;
+        private float chargeFullAt = float.NegativeInfinity;
+        private float pendingChargePercent;
+        private float activeFlashScale = 1f;
 
         public override bool UseHandPivotAim => true;
         public override Vector2 HandPivotOffset => Vector2.zero;
@@ -102,9 +117,26 @@ namespace Nytherion.GamePlay.Combat
             isThrowPending = false;
             handEmpty = false;
             releasedAt = float.NegativeInfinity;
+            chargeFullAt = float.NegativeInfinity;
+            pendingChargePercent = 0f;
             hand = IdleHand;
             throwKind = 0;
+            ApplyHeldFlashScale(1f);
             if (swingRenderer != null) swingRenderer.sprite = null;
+        }
+
+        public override void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
+        {
+            float previousCharge = pendingChargePercent;
+            pendingChargePercent = Mathf.Clamp01(chargePercent);
+            try
+            {
+                base.AttackWithGenericCharge(direction, targetPosition, chargePercent);
+            }
+            finally
+            {
+                pendingChargePercent = previousCharge;
+            }
         }
 
         public override void Attack(Vector2 direction, Vector3 targetPosition = default)
@@ -138,7 +170,7 @@ namespace Nytherion.GamePlay.Combat
 
         public override void AttackEnd() { }
 
-        // 일반 던지기는 휘두르는 자국만 보여 주고, 차징은 기존 발사 연출을 유지합니다.
+        // 일반 던지기는 휘두르는 자국만 보여 주고, 차징은 전용 발사 연출을 유지합니다.
         protected override bool ShouldSpawnFireEffect() => IsFiringGenericChargedAttack;
 
         private void Update()
@@ -154,6 +186,8 @@ namespace Nytherion.GamePlay.Combat
             releasedAt = Time.time;
             hand = ReleaseHand[releasedKind];
             handEmpty = true;
+            chargeFullAt = float.NegativeInfinity;
+            ApplyHeldFlashScale(1f);
             PlaceFirePoint(false);
             FireProjectiles(pendingDirection, 1, aimPoint: pendingTarget);
         }
@@ -168,7 +202,27 @@ namespace Nytherion.GamePlay.Combat
                 bool mirrored = transform.parent != null && transform.parent.localScale.y < 0f;
                 side = ReleaseHand[releasedKind].y * (mirrored ? -1f : 1f);
             }
-            visual.Launch(frames.spin, frames.trail, direction, side, weaponData != null ? weaponData.visualScale : 1f);
+
+            Sprite[] launchSheet = frames.spin;
+            int launchStart = 0;
+            if (IsFiringGenericChargedAttack && frames.glow != null && frames.glow.Length >= SpinFrameCount * 4)
+            {
+                float c = Mathf.Max(pendingChargePercent, chargePercent);
+                if (c >= 1f)
+                {
+                    launchSheet = frames.glow;
+                    launchStart = 3 * SpinFrameCount;
+                }
+                else if (c >= ChargeGlowStart)
+                {
+                    int row = Mathf.Min(2, Mathf.FloorToInt((c - ChargeGlowStart) / ChargeGlowStep));
+                    launchSheet = frames.glow;
+                    launchStart = row * SpinFrameCount;
+                }
+            }
+
+            visual.Launch(launchSheet, launchStart, frames.trail, frames.tail, direction, side,
+                weaponData != null ? weaponData.visualScale : 1f);
         }
 
         private void LateUpdate()
@@ -177,19 +231,27 @@ namespace Nytherion.GamePlay.Combat
             bool charging = ownerCombat != null && ownerCombat.currentWeapon == this && ownerCombat.IsGenericCharging;
             int spin = 0;
             bool behind = false;
-            if (isThrowPending) spin = UpdateWindup();
+            if (isThrowPending)
+            {
+                chargeFullAt = float.NegativeInfinity;
+                spin = UpdateWindup();
+            }
             else if (charging)
             {
                 handEmpty = false;
                 hand = Vector2.MoveTowards(hand, BackHand[1], ReturnSpeed * Time.deltaTime);
                 spin = Mathf.FloorToInt(Time.time * ChargeSpinRate);
             }
-            else behind = UpdateRecovery();
+            else
+            {
+                chargeFullAt = float.NegativeInfinity;
+                behind = UpdateRecovery();
+            }
 
             transform.localPosition = new Vector3(hand.x, hand.y, 0f);
             transform.localRotation = Quaternion.identity;
             PlaceFirePoint(charging);
-            ShowHeldShuriken(spin);
+            ShowHeldShuriken(spin, charging);
             UpdateSwing();
             if (behind) MoveBehindOwner();
         }
@@ -246,16 +308,86 @@ namespace Nytherion.GamePlay.Combat
                 : parent.TransformPoint(FrontFirePoint);
         }
 
-        private void ShowHeldShuriken(int spinFrame)
+        private void ShowHeldShuriken(int spinFrame, bool charging)
         {
             if (weaponRenderer == null) return;
-            Sprite[] spin = CurrentFrames?.spin;
+            TierFrames frames = CurrentFrames;
+            Sprite[] spin = frames?.spin;
             if (handEmpty || spin == null || spin.Length == 0)
             {
+                ApplyHeldFlashScale(1f);
                 weaponRenderer.sprite = handEmpty ? null : weaponData != null ? weaponData.weaponSprite : weaponRenderer.sprite;
                 return;
             }
-            weaponRenderer.sprite = spin[(int)Mathf.Repeat(spinFrame, Mathf.Min(SpinFrameCount, spin.Length))];
+
+            int frameIdx = (int)Mathf.Repeat(spinFrame, Mathf.Min(SpinFrameCount, spin.Length));
+            if (!charging || ownerCombat == null)
+            {
+                ApplyHeldFlashScale(1f);
+                weaponRenderer.sprite = spin[frameIdx];
+                return;
+            }
+
+            float c = ownerCombat.GenericChargePercent;
+            if (c < ChargeGlowStart)
+            {
+                chargeFullAt = float.NegativeInfinity;
+                ApplyHeldFlashScale(1f);
+                weaponRenderer.sprite = spin[frameIdx];
+                return;
+            }
+
+            if (c < 1f)
+            {
+                chargeFullAt = float.NegativeInfinity;
+                ApplyHeldFlashScale(1f);
+                if (frames.glow != null && frames.glow.Length >= SpinFrameCount * 3)
+                {
+                    int row = Mathf.Min(2, Mathf.FloorToInt((c - ChargeGlowStart) / ChargeGlowStep));
+                    weaponRenderer.sprite = frames.glow[row * SpinFrameCount + frameIdx];
+                }
+                else
+                {
+                    weaponRenderer.sprite = spin[frameIdx];
+                }
+                return;
+            }
+
+            // 가득 찬 순간 0.06초 동안 Trail 4행 첫 장을 1.3배로 번쩍인 뒤, 4행과 3행을 0.12초마다 번갈아 표시합니다.
+            if (float.IsNegativeInfinity(chargeFullAt)) chargeFullAt = Time.time;
+            float fullElapsed = Time.time - chargeFullAt;
+            if (fullElapsed < FullChargeFlashDuration &&
+                frames.trail != null && frames.trail.Length > WhiteRow * SpinFrameCount)
+            {
+                ApplyHeldFlashScale(FullChargeFlashScale);
+                weaponRenderer.sprite = frames.trail[WhiteRow * SpinFrameCount];
+                return;
+            }
+
+            ApplyHeldFlashScale(1f);
+            if (frames.glow != null && frames.glow.Length >= SpinFrameCount * 4)
+            {
+                int pulseRow = Mathf.FloorToInt((fullElapsed - FullChargeFlashDuration) / FullChargePulseInterval) % 2 == 0 ? 3 : 2;
+                weaponRenderer.sprite = frames.glow[pulseRow * SpinFrameCount + frameIdx];
+            }
+            else
+            {
+                weaponRenderer.sprite = spin[frameIdx];
+            }
+        }
+
+        private void ApplyHeldFlashScale(float scale)
+        {
+            if (Mathf.Approximately(activeFlashScale, scale)) return;
+            float ratio = scale / activeFlashScale;
+            activeFlashScale = scale;
+            transform.localScale *= ratio;
+            // firePoint에 붙은 차징 이펙트와 SwingArc는 0.6배 원래 크기를 유지하도록 역보정합니다.
+            float inv = 1f / scale;
+            if (firePoint != null && firePoint.parent == transform)
+                firePoint.localScale = new Vector3(inv, inv, 1f);
+            if (swingRenderer != null && swingRenderer.transform.parent == transform)
+                swingRenderer.transform.localScale = new Vector3(inv, inv, 1f);
         }
 
         private void UpdateSwing()
@@ -264,19 +396,20 @@ namespace Nytherion.GamePlay.Combat
             int frame = -1;
             int kind = releasedKind;
             float since = Time.time - releasedAt;
-            if (isThrowPending)
+            if (isThrowPending && releaseDelay - (Time.time - throwStartedAt) <= SwingPreReleaseTime)
             {
-                if (releaseDelay - (Time.time - throwStartedAt) <= 0.03f)
-                {
-                    frame = 0;
-                    kind = throwKind;
-                }
+                frame = 0;
+                kind = throwKind;
             }
-            else if (since < 0.035f) frame = 1;
-            else if (since < 0.075f) frame = 2;
+            else if (since >= 0f && since < SwingPostDuration)
+            {
+                frame = 1 + Mathf.Min(SwingFramesPerKind - 2, Mathf.FloorToInt(since / SwingFrameDuration));
+            }
 
-            int index = kind * 3 + frame;
-            swingRenderer.sprite = frame >= 0 && swingFrames != null && index < swingFrames.Length ? swingFrames[index] : null;
+            int index = kind * SwingFramesPerKind + frame;
+            swingRenderer.sprite = frame >= 0 && swingFrames != null && index >= 0 && index < swingFrames.Length
+                ? swingFrames[index]
+                : null;
             // 자국은 손이 아니라 몸 중심을 기준으로 그립니다.
             if (transform.parent != null) swingRenderer.transform.position = transform.parent.position;
         }

@@ -559,6 +559,8 @@ namespace Nytherion.GamePlay.Combat
             }
             if (projectile.TryGetComponent(out SpiritsGuidanceTrail trail))
                 trail.SetVariant(variantIndex);
+            if (projectile.TryGetComponent(out SpiritsGuidanceLeafTrail leafTrail))
+                leafTrail.SetVariant(variantIndex, weaponData.rarity);
         }
 
         /// <summary>발사된 투사체에 무기 등급 또는 속성 외형과 피격 이펙트를 적용합니다.</summary>
