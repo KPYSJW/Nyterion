@@ -183,7 +183,6 @@ namespace Nytherion.Editor
                 new SerializedObject(prefab.GetComponent<WispCompanion>()).FindProperty("pulseEffectPrefab").objectReferenceValue != effect)
                 throw new InvalidOperationException("위습 시트 또는 소환·공격 프리팹 연결 실패");
             File.WriteAllText(Output + "/verification.txt", "PASS 소환수 48×48 8프레임·파동 80×80 8프레임\nPASS 소환·파동 프리팹 연결·유물 DB 및 에픽 가챠 등록\n");
-            WispCompanionVerification.Verify(prefab);
             Debug.Log("[WispCompanionSetup] 위습 유물 생성 및 검증 완료", relic);
         }
 

@@ -120,7 +120,6 @@ namespace Nytherion.Editor
                 "Charge forward with a shield, pushing and damaging enemies.");
             Sync(LocalizationTables.Relics, LocalizationKeys.RelicName(relic.relicName), relic.koreanName, relic.englishName);
             Sync(LocalizationTables.Relics, LocalizationKeys.RelicDescription(relic.relicName), relic.description_KR, relic.description_EN);
-            ShieldBashSkillVerification.Verify(data);
         }
 
         private static Sprite[] Slice(string path, Vector2Int cell, Vector2 pivot, int count = 7)

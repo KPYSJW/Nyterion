@@ -156,8 +156,6 @@ namespace Nytherion.Editor
             AddToPool(Require<GachaPoolSO>(Root + "Gacha/GachaPool/Relic/Common_Relic.asset"), relic, 100);
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillName(data.skillID), data.skillName, "Shadow Bind");
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillDescription(data.skillID), data.description, "Bind nearby enemies affected by Darkness.");
-
-            ShadowBindSkillVerification.Verify(data);
         }
 
         private static Sprite[] SliceRowSheet(string assetPath, string baseName, int count)

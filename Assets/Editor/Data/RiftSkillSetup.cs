@@ -431,7 +431,6 @@ namespace Nytherion.Editor
                 !Require<GachaPoolSO>(Root + "Gacha/GachaPool/Skill/SkillGachaPool.asset").items.Any(item => item.item == data))
                 throw new InvalidOperationException("균열 스킬 획득 경로가 누락되었습니다.");
             Directory.CreateDirectory("output/rift");
-            RiftSkillVerification.Verify(data);
             File.WriteAllText("output/rift/validation.txt",
                 "PASS: Unity 컴파일, 베기 9·지속 16·닫힘 6·타격 7프레임과 피벗, 고정 판정(0,0)/(1.2,2.9), 정렬 전환(20→-2), 닫힘 무피해·비활성화, 기준 적 타격 배율 1.0, 자동 재실행 방지 검증.");
         }

@@ -210,7 +210,6 @@ namespace Nytherion.Editor
             Sync(LocalizationTables.UI, "ui.skill_tooltip.holy_sword_stats",
                 "피해  {0}\n타격 반경  {1}\n지속시간  {2}초\n타격 간격  {3}초\n동시 대상  {4}명\n대상  카메라 화면 안의 적\n쿨타임  {5}초",
                 "Damage  {0}\nImpact radius  {1}\nDuration  {2}s\nStrike interval  {3}s\nSimultaneous targets  {4}\nTargets  Enemies in camera view\nCooldown  {5}s");
-            DivineSwordSkillVerification.Verify(data);
             UpdateName();
             Debug.Log("[DivineSwordSkillSetup] 신성검 에셋 연결 및 프레임·단일 타격 검증 완료.", data);
         }

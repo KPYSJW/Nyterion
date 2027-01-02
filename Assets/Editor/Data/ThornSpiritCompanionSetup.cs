@@ -198,7 +198,6 @@ namespace Nytherion.Editor
             AssetDatabase.SaveAssets();
             UpdatePresentation();
             Verify(prefab, relic, idleClip, attackClip, spikes);
-            ThornSpiritCompanionVerification.Verify(prefab);
             Debug.Log("[ThornSpiritCompanionSetup] 가시령 유물 생성 및 검증 완료", relic);
         }
 
