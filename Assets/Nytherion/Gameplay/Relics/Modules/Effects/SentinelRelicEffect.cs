@@ -10,6 +10,8 @@ namespace Nytherion.Gameplay.Relics.Modules
     public sealed class SentinelRelicEffect : FollowerAttackRelicEffectBase
     {
         internal override FollowerAttackPattern Pattern => FollowerAttackPattern.Straight;
+        // 감시자는 정령사 세트에 속하지 않습니다.
+        protected override bool ReceivesSetBonus => false;
         protected override string CompanionObjectName => "Sentinel Companion";
     }
 }

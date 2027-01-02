@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: -374730850, guid: d80ee4fbc6e70c34b842160ca4aeb888, type: 3}
+  m_Sprite: {fileID: 4784165604414687987, guid: 6bc0bd992d22f184abd90d6c8cc087cb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -121,5 +121,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   poolTag: FollowerGlaciaHitVFX
   animationStates: []
-  useUprightTravelDirection: 0
+  useUprightTravelDirection: 1
   additionalContactInsetPixels: 0
+  disableRandomTransform: 1

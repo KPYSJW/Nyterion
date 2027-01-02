@@ -519,8 +519,52 @@ namespace Nytherion.UI.Test
             "DronePlasmaMagazine",
             "DroneRotaryBarrel",
             "DroneGuidedMissile",
-            "DroneEmergencyButton"
+            "DroneEmergencyButton",
+            "DroneController"
         };
+
+        private static readonly string[] SproutRelicIds = { "Relic of Turret" };
+
+        private static readonly string[] PlantRelicIds =
+        {
+            "Relic of Turret",
+            "NepenthesPot",
+            "SunflowerPot",
+            "Echo Flower",
+            "Ginseng"
+        };
+
+        public void AddPlantRelics() => AddPlantRelics(PlantRelicIds);
+
+        /// <summary>루티 스킬을 대신하는 새싹 화분만 지급합니다.</summary>
+        public void AddSproutRelic() => AddPlantRelics(SproutRelicIds);
+
+        private void AddPlantRelics(string[] relicIds)
+        {
+            if (relicManager == null) TryManualInject();
+            if (relicManager == null || !relicManager.IsInitialized)
+            {
+                UpdateStatusText("RelicManager가 준비되지 않았습니다.");
+                return;
+            }
+
+            int addedCount = 0;
+            int ownedCount = 0;
+            for (int i = 0; i < relicIds.Length; i++)
+            {
+                RelicData relic = relicManager.FindRelicDataByName(relicIds[i]);
+                if (relic == null) continue;
+                if (relicManager.HasRelicOwned(relic.relicName))
+                {
+                    ownedCount++;
+                    continue;
+                }
+                relicManager.AddNewRelicToStorage(relic, refundDuplicateAsGold: false);
+                addedCount++;
+            }
+
+            UpdateStatusText($"식물 유물 획득: 신규 {addedCount}종, 기존 보유 {ownedCount}종");
+        }
 
         public void AddDroneRelics()
         {
@@ -652,47 +696,6 @@ namespace Nytherion.UI.Test
             return rarity.ToString();
         }
 
-        /// <summary>
-        /// 루티 포탑 스킬을 기존 획득 경로로 보관함에 지급합니다.
-        /// </summary>
-        public void AcquireRootiTurretSkill()
-        {
-            if (skillDataManager == null)
-            {
-                TryManualInject();
-            }
-
-            if (skillDataManager == null || skillDataManager.skillDatabase == null)
-            {
-                UpdateStatusText("스킬 매니저 또는 데이터베이스가 준비되지 않았습니다.");
-                return;
-            }
-
-            SkillData skill = skillDataManager.skillDatabase.GetSkillById("skill_turret");
-            if (skill == null)
-            {
-                UpdateStatusText("데이터베이스에서 루티 포탑 스킬을 찾을 수 없습니다.");
-                return;
-            }
-
-            // 반복 클릭으로 레벨이나 경험치가 변경되지 않도록 중복 지급을 막습니다.
-            if (skillDataManager.skillStates.ContainsKey(skill.skillID))
-            {
-                UpdateStatusText("루티 포탑 스킬을 이미 보유하고 있습니다.");
-                return;
-            }
-
-            if (skillDataManager.storageSkills == null ||
-                System.Array.IndexOf(skillDataManager.storageSkills, null) < 0)
-            {
-                UpdateStatusText("스킬 보관함이 가득 찼습니다. 빈 슬롯을 확보해 주세요.");
-                return;
-            }
-
-            skillDataManager.AcquireSkill(skill);
-            UpdateStatusText("루티 포탑 획득 완료! 스킬 UI에서 장착해 주세요.");
-        }
-
         public void AcquireFireballSkill()
         {
             if (skillDataManager == null) TryManualInject();
@@ -748,7 +751,8 @@ namespace Nytherion.UI.Test
             var skillIds = new HashSet<string>();
             foreach (SkillData skill in allSkills)
             {
-                if (skill == null || string.IsNullOrEmpty(skill.skillID) || !skillIds.Add(skill.skillID))
+                if (skill == null || !skill.IsRuntimeAvailable ||
+                    string.IsNullOrEmpty(skill.skillID) || !skillIds.Add(skill.skillID))
                 {
                     continue;
                 }
@@ -936,7 +940,10 @@ namespace Nytherion.UI.Test
                 "AddAllEquipmentAllRaritiesButton", "모든 장비 (전등급)", AddAllEquipmentAllRarities);
 
             CreateRuntimeButton(templateButton, parentTransform,
-                "AcquireRootiTurretSkillButton", "루티 포탑 획득", AcquireRootiTurretSkill);
+                "AcquireSproutRelicButton", "새싹 화분 획득", AddSproutRelic);
+
+            CreateRuntimeButton(templateButton, parentTransform,
+                "AcquirePlantRelicsButton", "식물 유물 5종 획득", AddPlantRelics);
 
             CreateRuntimeButton(templateButton, parentTransform,
                 "AcquireFireballSkillButton", "파이어볼 스킬 획득", AcquireFireballSkill);

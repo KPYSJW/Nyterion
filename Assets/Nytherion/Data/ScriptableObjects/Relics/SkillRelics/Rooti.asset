@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Rooti
   m_EditorClassIdentifier: 
   relicName: Relic of Turret
-  koreanName: "\uB8E8\uD2F0 \uB9C8\uBC95 \uCC45"
-  englishName: Rooti Magic Book
-  description_KR: "\uC801\uC744 \uC790\uB3D9\uC73C\uB85C \uACF5\uACA9\uD558\uB294
-    \uB8E8\uD2F0 \uC18C\uD658 \uC2A4\uD0AC\uC744 \uC5BB\uB294\uB2E4."
-  description_EN: Grants a skill that summons Rooti to automatically attack enemies.
-  Image: {fileID: 21300000, guid: a6b1cb3012f48fe4cb829e0be7ae53b9, type: 3}
+  koreanName: "\uC0C8\uC2F9 \uD654\uBD84"
+  englishName: Sprout Pot
+  description_KR: "[\uC18C\uD658]\n\u2022 8\uCD08\uB9C8\uB2E4 \uAC00\uAE4C\uC6B4
+    \uC801 \uCABD\uC73C\uB85C \uC0C8\uC2F9 \uC528\uC557\uC744 \uB358\uC838 10\uCD08
+    \uB3D9\uC548 \uC720\uC9C0\uD55C\uB2E4."
+  description_EN: "[Summon]\n\u2022 Throws a Sprout seed toward the nearest enemy
+    every 8s (lasts 10s)."
+  Image: {fileID: 21300000, guid: 90c5f966940a59446870031c9db0354d, type: 3}
   rarity: 2
   level: 1
   isDisabled: 0
@@ -29,7 +31,7 @@ MonoBehaviour:
     condition:
       rid: -2
     effects:
-    - rid: 2313383513706201111
+    - rid: 6598991769937379331
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
   magicBolt:
@@ -67,13 +69,13 @@ MonoBehaviour:
   synergySeriesId: SummonedCreatureSeries
   synergySetBonusData: {fileID: 11400000, guid: c8dd4f60b0b84dbda16774328e1a99ff, type: 2}
   unlockMilestoneID: 
-  keywords: 1088
+  keywords: 1024
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2313383513706201111
-      type: {class: GrantSkillEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+    - rid: 6598991769937379331
+      type: {class: PlantRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        skillData: {fileID: 11400000, guid: e9aaa7e648c16ab499e35f403ff54095, type: 2}
+        plantData: {fileID: 11400000, guid: 4ddcddcaae01e6143a8521cf482d5607, type: 2}

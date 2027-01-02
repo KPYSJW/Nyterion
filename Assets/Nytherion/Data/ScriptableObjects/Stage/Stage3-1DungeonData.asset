@@ -67,6 +67,21 @@ MonoBehaviour:
   maxInteriorRemovedFraction: 0.3
   numberOfShopRooms: 1
   numberOfItemRooms: 0
+  numberOfCrystalRooms: 0
+  statueTrialSettings: {fileID: 11400000, guid: ed24d2c0bb7d40949a940eae4b014c25, type: 2}
+  crystalSprite: {fileID: 0}
+  crystalMaxHealth: 100
+  crystalStartCountdown: 3
+  crystalDefenseDuration: 30
+  crystalSpawnInterval: 5
+  crystalFinalSpawnLeadTime: 5
+  crystalFirstWaveCount: 2
+  crystalLastWaveCount: 6
+  crystalPlayerEngageDistance: 2.5
+  crystalBreakPlayerDamageFraction: 0.2
+  crystalRewardCurrency: 0
+  crystalBaseReward: 30
+  crystalBonusReward: 20
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: 6b39e600151605927b240173e5fb4f4d, type: 3}
   StartRoomPrefab: {fileID: 2311304213159145408, guid: c771a98c94c4d22a8877207fdcf67151, type: 3}
   ItemRoomPrefab: {fileID: 2311304213159145408, guid: ecf4718509ffaf846be5b10b50f93dca, type: 3}
@@ -207,6 +222,7 @@ MonoBehaviour:
   dungeonMonsters:
   - {fileID: 11400000, guid: 8d2ffa098586ae54989f18b79fe99b2f, type: 2}
   - {fileID: 11400000, guid: 62ef7ee19f643ed42bc45ef05fdef031, type: 2}
+  eliteSpawnChance: 0.1
   minMonstersPerRoom: 6
   maxMonstersPerRoom: 7
   wallThickness: 10

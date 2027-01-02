@@ -208,6 +208,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Tooltip("탄창 마지막 발 추가 피해 비율 (1.0 = +100%)")]
         [Min(0f)] public float lastShotDamageBonus = 0f;
 
+        [Tooltip("무법자 모든 탄 공격 피해 증가 비율 (0.20 = +20%)")]
+        [Min(0f)] public float allShotsDamageBonus = 0f;
+
         [NonSerialized] private OutlawRelicRuntime runtime;
 
         public override void ApplyEffect(PlayerManager playerManager, int level)
@@ -220,7 +223,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                 reloadAttackSpeedBonus,
                 reloadAttackSpeedDuration,
                 lastShotGuaranteedCrit,
-                lastShotDamageBonus);
+                lastShotDamageBonus,
+                allShotsDamageBonus);
         }
 
         public override void RemoveEffect(PlayerManager playerManager, int level)

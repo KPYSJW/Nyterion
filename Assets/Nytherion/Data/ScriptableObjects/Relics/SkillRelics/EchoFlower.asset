@@ -15,22 +15,22 @@ MonoBehaviour:
   relicName: Echo Flower
   koreanName: "\uBCF5\uC81C\uCD08"
   englishName: 
-  description_KR: "[\uB8E8\uD2F0 \uAC15\uD654]\n\u2022 \uCDA9\uC804 1\uD68C\uB2F9
-    \uB8E8\uD2F0 2\uAE30 \uC18C\uD658"
-  description_EN: "[Rooti Upgrade]\n\u2022 Summons 2 Rootis per charge"
+  description_KR: "[\uC2DD\uBB3C \uAC15\uD654]\n\u2022 \uC2DD\uBB3C\uB9C8\uB2E4 \uC528\uC557\uC744
+    \uB450 \uBC88\uC9F8 \uB358\uC9C8 \uB54C\uB9C8\uB2E4 1\uAC1C \uB354 \uB358\uC9D0"
+  description_EN: "[Plant Upgrade]\n\u2022 Every 2nd throw of each plant throws 1
+    extra seed"
   Image: {fileID: 21300000, guid: 88913b143f1d1964ea313aa25c90bd49, type: 3}
   rarity: 0
   level: 1
   isDisabled: 0
   saveOnly: 0
   effectModules:
-  - description_KR: "\uCDA9\uC804 1\uAC1C\uB85C \uB8E8\uD2F0\uB97C \uB3D9\uC2DC\uC5D0
-      2\uB9C8\uB9AC \uC18C\uD658\uD569\uB2C8\uB2E4."
+  - description_KR: 
     description_EN: 
     condition:
       rid: -2
     effects:
-    - rid: 7227149965484097540
+    - rid: 6598991769937379337
   grantsProjectileHoming: 0
   grantsProjectilePiercing: 0
   magicBolt:
@@ -71,11 +71,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7227149965484097540
-      type: {class: RootiUpgradeRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+    - rid: 6598991769937379337
+      type: {class: PlantUpgradeRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        upgradeType: 3
-        attackSpeedBonus: 0.25
+        upgradeType: 1
         additionalCount: 1
-        maxBounces: 3
-        bounceRadius: 5
+        throwsPerBonus: 2
+        bonusSeedSpacing: 0.6

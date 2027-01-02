@@ -20,7 +20,7 @@ namespace Nytherion.Editor
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
 
-        [MenuItem("Tools/Nytherion/Relics/망령의 초상화 설정")]
+        [MenuItem("Tools/Nytherion/Relics/푸른 장미 설정")]
         public static void Apply()
         {
             const string path = Root + "Relics/CombatUtility/CursedPortrait.asset";
@@ -31,8 +31,8 @@ namespace Nytherion.Editor
                 relic.relicName = "CursedPortrait";
                 AssetDatabase.CreateAsset(relic, path);
             }
-            relic.koreanName = "망령의 초상화";
-            relic.englishName = "Cursed Portrait";
+            relic.koreanName = "푸른 장미";
+            relic.englishName = "Blue Rose";
             relic.Image = ManaRelicSetup.ImportSprite("CursedPortrait");
             relic.rarity = Rarity.Rare;
             relic.description_KR = "최대 체력 -15%. 적을 직접 타격하면 마나 2 회복(레벨당 +0.5). 지속 피해와 연쇄 피해는 발동하지 않습니다.";

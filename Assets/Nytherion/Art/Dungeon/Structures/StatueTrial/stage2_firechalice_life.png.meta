@@ -1,0 +1,2204 @@
+fileFormatVersion: 2
+guid: 484f45d98f8f26346aa5bf5b30c440d0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stage2_firechalice_life_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aec363dc82ebb520800000000000000
+      internalID: 2719015894518058665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_01
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f545a9ad802160080800000000000000
+      internalID: -9221663357757926305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_02
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b02366a66caba0b0800000000000000
+      internalID: -5716285745138556746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_03
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80cb51bc533674520800000000000000
+      internalID: 2686224785441405960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2ab6ddde843d0a0800000000000000
+      internalID: -6858057621095865696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280db92f5cb56a850800000000000000
+      internalID: 6387894027208609922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb890711a2fecf9f0800000000000000
+      internalID: -433208500174153537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2e3719911dbd030800000000000000
+      internalID: 3520637441464853222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_08
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4793535644b2032f0800000000000000
+      internalID: -995247944893122188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_09
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226b0c4906ecf9030800000000000000
+      internalID: 3503745949325375010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_10
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 074a109d40b650b60800000000000000
+      internalID: 7711687605506647152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_11
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb252364f7654abf0800000000000000
+      internalID: -314030969370553668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec0f246d4e6e9ca0800000000000000
+      internalID: -6008243574193320731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_13
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a2b37068c397cf0800000000000000
+      internalID: -254105357625120146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_14
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bcebfaefe24bf40800000000000000
+      internalID: 5743267096209312567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35d7b7b1db3a6c30800000000000000
+      internalID: 4353357761723487550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed385e6b01cfe3b60800000000000000
+      internalID: 7727891159332520926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_17
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8c81597b373bc00800000000000000
+      internalID: 915202381603981480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_18
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786b90008af85c660800000000000000
+      internalID: 7405483113998562951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_19
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277907aef1e03ed70800000000000000
+      internalID: 9071109604694333298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_20
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6341a412a41a7dd0800000000000000
+      internalID: -2487653157805407378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_21
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b1a840917acf4c0800000000000000
+      internalID: -4252340222252410021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_22
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0d4e3985b29d450800000000000000
+      internalID: 6113965628570521809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_23
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1967240ba149e3a0800000000000000
+      internalID: -6635700373188810469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87b6652b9bc20110800000000000000
+      internalID: 1225765915806054283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_25
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d49e474e43844e60800000000000000
+      internalID: 7945620014815417560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_26
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8135cd412c87d2150800000000000000
+      internalID: 5849464265993114392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0e201fa91f8e620800000000000000
+      internalID: 2803756415808889013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_28
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3116a46fe912be0800000000000000
+      internalID: -1503746019918015568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_29
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed96a8443210ae090800000000000000
+      internalID: -8004584136712230434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_30
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742e5d0b93a0858d0800000000000000
+      internalID: -2857522720670358969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_31
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a539ef1f7ae91ad60800000000000000
+      internalID: 7899769665541280602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_32
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d78173e87a261e90800000000000000
+      internalID: -7055405067528992809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_33
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22464d67d3a8deb0800000000000000
+      internalID: -4694822465887124950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_34
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aab9c5005ffa0620800000000000000
+      internalID: 2741284042367941281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_35
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6602feeedbf808b0800000000000000
+      internalID: -5185618036006975893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd8db9193e345500800000000000000
+      internalID: 384000283199245817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_37
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1fc70bfc163acc0800000000000000
+      internalID: -3701006924121312834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_38
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1144ac78c72f92760800000000000000
+      internalID: 7433739276619760657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_39
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8391bb6ed779c6e50800000000000000
+      internalID: 6803979704047704376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_40
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c73e02720819d30800000000000000
+      internalID: 4436468013480508449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_41
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f74630ba65cf9b0800000000000000
+      internalID: -5045062190065484032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_42
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76021c785bf82ca0800000000000000
+      internalID: -6041302542660270467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_43
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcda8fc6c44525d40800000000000000
+      internalID: 5571608376233209293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_44
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4f467d8e12d45c0800000000000000
+      internalID: -4229687191101180693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_45
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0549b788705fb17a0800000000000000
+      internalID: -6405256632301022128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_46
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28fb7e9ce4b50a30800000000000000
+      internalID: 4180946757447579690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_47
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f815c6fd39cad80800000000000000
+      internalID: -8238047030563205301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e5012a032e2e0e0800000000000000
+      internalID: -2241980965971796368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_49
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdfe0e8f28fb73d0800000000000000
+      internalID: -3207697426440847937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_50
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6125a2e457cfbd70800000000000000
+      internalID: 9061180142686380395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_51
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9e22dfbb64e57e0800000000000000
+      internalID: -1774903429917644375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_52
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c9b98d37fb84ea0800000000000000
+      internalID: -5888246008510702502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_53
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ea160abe78b4b40800000000000000
+      internalID: 5425579622175714934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_54
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbf0ecdebb3618b0800000000000000
+      internalID: -5181888630307619904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_55
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b97d6f5145c3b90800000000000000
+      internalID: -7260836045915710606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_56
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba496c7136aa5650800000000000000
+      internalID: 6222468566636645050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_57
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76ad2344d396bde0800000000000000
+      internalID: -1317703301089876354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_58
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00cf8ff0996301910800000000000000
+      internalID: 1806003481601440768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_59
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79375385f82002be0800000000000000
+      internalID: -1504199460858268777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091d53c978b5360e0800000000000000
+      internalID: -2277876348519853680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_61
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed551c1992d673bd0800000000000000
+      internalID: -2650529830377794082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_62
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f10bd4c33aff4d60800000000000000
+      internalID: 7876789373547250168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_63
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f8d5c1716d22c90800000000000000
+      internalID: -7195953859836145813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_64
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2878f3d197ed92be0800000000000000
+      internalID: -1501424388988237950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_65
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ece5a6c2c6ace450800000000000000
+      internalID: 6119449349176290532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_66
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6362ac89786b0990800000000000000
+      internalID: -7418721089902976148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_67
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7fe49a8d5972990800000000000000
+      internalID: -7410789904028862503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_68
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248809b2a637f00d0800000000000000
+      internalID: -3454415489335261118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_69
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3300366ca4e9c33f0800000000000000
+      internalID: -919686179897278413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_70
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884b6e6686c7f3b60800000000000000
+      internalID: 7728032273435899016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_71
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257d802d4d1451d70800000000000000
+      internalID: 9013182611564582738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847d8203ec7ff2710800000000000000
+      internalID: 1670826451721049928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_73
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2405ecd653cc1e50800000000000000
+      internalID: 6781509916753724463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_74
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d73ca79c548acb0800000000000000
+      internalID: -4852551866841334473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_75
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b61bddbf3fcb5f0800000000000000
+      internalID: -739447975713871079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_76
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374e104e954777510800000000000000
+      internalID: 1546832926451295347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_77
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76f8b590ce762a80800000000000000
+      internalID: -8491960681749744003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_78
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7dd2bdc9f37f380800000000000000
+      internalID: -8937604992568797206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_79
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fd3b258780b31b0800000000000000
+      internalID: -5675933592493760716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_80
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8d8fd35e8a498d0800000000000000
+      internalID: -2840459762423244598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_81
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911ac5ebc63c5c0d0800000000000000
+      internalID: -3403099071590915815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_82
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840e3b406b5130d00800000000000000
+      internalID: 937617018930323528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_83
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c2e9f44fc71ee10800000000000000
+      internalID: 2225197079647366246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484526bbe63866250800000000000000
+      internalID: 5937577670348002436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_85
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d83ff1bb016e5640800000000000000
+      internalID: 5070596933324585171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_86
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5465e12601d0b0480800000000000000
+      internalID: -8932031071942453691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_87
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a288d39f11830d10800000000000000
+      internalID: 2090656624654451361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_88
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a9b01db914ab1e0800000000000000
+      internalID: -2181358932024649151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_89
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726026115d1472e30800000000000000
+      internalID: 4478620737818723879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_90
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27ed50b09595e370800000000000000
+      internalID: 8351245532695226157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_91
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593128b62e3a49680800000000000000
+      internalID: -8749187983212407915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_92
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbed7aeccea09e7b0800000000000000
+      internalID: -5194608682999488833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_93
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc544480707f4ea90800000000000000
+      internalID: -7285426687603096115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_firechalice_life_94
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbcb5c2aed9b8270800000000000000
+      internalID: 8253864371178687485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      stage2_firechalice_life_00: 2719015894518058665
+      stage2_firechalice_life_01: -9221663357757926305
+      stage2_firechalice_life_02: -5716285745138556746
+      stage2_firechalice_life_03: 2686224785441405960
+      stage2_firechalice_life_04: -6858057621095865696
+      stage2_firechalice_life_05: 6387894027208609922
+      stage2_firechalice_life_06: -433208500174153537
+      stage2_firechalice_life_07: 3520637441464853222
+      stage2_firechalice_life_08: -995247944893122188
+      stage2_firechalice_life_09: 3503745949325375010
+      stage2_firechalice_life_10: 7711687605506647152
+      stage2_firechalice_life_11: -314030969370553668
+      stage2_firechalice_life_12: -6008243574193320731
+      stage2_firechalice_life_13: -254105357625120146
+      stage2_firechalice_life_14: 5743267096209312567
+      stage2_firechalice_life_15: 4353357761723487550
+      stage2_firechalice_life_16: 7727891159332520926
+      stage2_firechalice_life_17: 915202381603981480
+      stage2_firechalice_life_18: 7405483113998562951
+      stage2_firechalice_life_19: 9071109604694333298
+      stage2_firechalice_life_20: -2487653157805407378
+      stage2_firechalice_life_21: -4252340222252410021
+      stage2_firechalice_life_22: 6113965628570521809
+      stage2_firechalice_life_23: -6635700373188810469
+      stage2_firechalice_life_24: 1225765915806054283
+      stage2_firechalice_life_25: 7945620014815417560
+      stage2_firechalice_life_26: 5849464265993114392
+      stage2_firechalice_life_27: 2803756415808889013
+      stage2_firechalice_life_28: -1503746019918015568
+      stage2_firechalice_life_29: -8004584136712230434
+      stage2_firechalice_life_30: -2857522720670358969
+      stage2_firechalice_life_31: 7899769665541280602
+      stage2_firechalice_life_32: -7055405067528992809
+      stage2_firechalice_life_33: -4694822465887124950
+      stage2_firechalice_life_34: 2741284042367941281
+      stage2_firechalice_life_35: -5185618036006975893
+      stage2_firechalice_life_36: 384000283199245817
+      stage2_firechalice_life_37: -3701006924121312834
+      stage2_firechalice_life_38: 7433739276619760657
+      stage2_firechalice_life_39: 6803979704047704376
+      stage2_firechalice_life_40: 4436468013480508449
+      stage2_firechalice_life_41: -5045062190065484032
+      stage2_firechalice_life_42: -6041302542660270467
+      stage2_firechalice_life_43: 5571608376233209293
+      stage2_firechalice_life_44: -4229687191101180693
+      stage2_firechalice_life_45: -6405256632301022128
+      stage2_firechalice_life_46: 4180946757447579690
+      stage2_firechalice_life_47: -8238047030563205301
+      stage2_firechalice_life_48: -2241980965971796368
+      stage2_firechalice_life_49: -3207697426440847937
+      stage2_firechalice_life_50: 9061180142686380395
+      stage2_firechalice_life_51: -1774903429917644375
+      stage2_firechalice_life_52: -5888246008510702502
+      stage2_firechalice_life_53: 5425579622175714934
+      stage2_firechalice_life_54: -5181888630307619904
+      stage2_firechalice_life_55: -7260836045915710606
+      stage2_firechalice_life_56: 6222468566636645050
+      stage2_firechalice_life_57: -1317703301089876354
+      stage2_firechalice_life_58: 1806003481601440768
+      stage2_firechalice_life_59: -1504199460858268777
+      stage2_firechalice_life_60: -2277876348519853680
+      stage2_firechalice_life_61: -2650529830377794082
+      stage2_firechalice_life_62: 7876789373547250168
+      stage2_firechalice_life_63: -7195953859836145813
+      stage2_firechalice_life_64: -1501424388988237950
+      stage2_firechalice_life_65: 6119449349176290532
+      stage2_firechalice_life_66: -7418721089902976148
+      stage2_firechalice_life_67: -7410789904028862503
+      stage2_firechalice_life_68: -3454415489335261118
+      stage2_firechalice_life_69: -919686179897278413
+      stage2_firechalice_life_70: 7728032273435899016
+      stage2_firechalice_life_71: 9013182611564582738
+      stage2_firechalice_life_72: 1670826451721049928
+      stage2_firechalice_life_73: 6781509916753724463
+      stage2_firechalice_life_74: -4852551866841334473
+      stage2_firechalice_life_75: -739447975713871079
+      stage2_firechalice_life_76: 1546832926451295347
+      stage2_firechalice_life_77: -8491960681749744003
+      stage2_firechalice_life_78: -8937604992568797206
+      stage2_firechalice_life_79: -5675933592493760716
+      stage2_firechalice_life_80: -2840459762423244598
+      stage2_firechalice_life_81: -3403099071590915815
+      stage2_firechalice_life_82: 937617018930323528
+      stage2_firechalice_life_83: 2225197079647366246
+      stage2_firechalice_life_84: 5937577670348002436
+      stage2_firechalice_life_85: 5070596933324585171
+      stage2_firechalice_life_86: -8932031071942453691
+      stage2_firechalice_life_87: 2090656624654451361
+      stage2_firechalice_life_88: -2181358932024649151
+      stage2_firechalice_life_89: 4478620737818723879
+      stage2_firechalice_life_90: 8351245532695226157
+      stage2_firechalice_life_91: -8749187983212407915
+      stage2_firechalice_life_92: -5194608682999488833
+      stage2_firechalice_life_93: -7285426687603096115
+      stage2_firechalice_life_94: 8253864371178687485
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

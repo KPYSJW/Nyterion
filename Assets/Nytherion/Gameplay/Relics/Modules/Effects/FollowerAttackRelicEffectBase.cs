@@ -20,6 +20,8 @@ namespace Nytherion.Gameplay.Relics.Modules
         [Header("동반체")]
         [Tooltip("플레이어에게 고정되어 따라다닐 동반체 스프라이트")]
         public Sprite companionSprite;
+        [Tooltip("움직이는 동반체의 반복 프레임입니다. 비어 있으면 위의 스프라이트 한 장을 표시합니다.")]
+        public Sprite[] companionFrames;
         [Tooltip("플레이어 기준 동반체의 고정 위치")]
         public Vector3 localOffset = new Vector3(0.35f, 0.3f, 0f);
         [Tooltip("동반체의 크기")]
@@ -71,6 +73,8 @@ namespace Nytherion.Gameplay.Relics.Modules
         private float nextSearchTime;
         private readonly List<Collider2D> candidates = new List<Collider2D>(32);
         internal abstract FollowerAttackPattern Pattern { get; }
+        /// <summary>정령사 세트의 피해·발사 수 보너스를 받는지 여부입니다.</summary>
+        protected virtual bool ReceivesSetBonus => true;
 
         protected virtual string CompanionObjectName => "Follower Attack Companion";
 
@@ -124,13 +128,13 @@ namespace Nytherion.Gameplay.Relics.Modules
 
             SpriteRenderer companionRenderer = companionObject.AddComponent<SpriteRenderer>();
             companionRenderer.sprite = companionSprite;
-            if (projectilePrefab != null && projectilePrefab.TryGetComponent(out SpriteRenderer projectileSprite) &&
-                projectileSprite.sharedMaterial != null && projectileSprite.sharedMaterial.HasProperty("_FollowerPalette"))
-                companionRenderer.sharedMaterial = projectileSprite.sharedMaterial;
+            bool isAnimated = companionFrames != null && companionFrames.Length > 0;
+            if (isAnimated) companionRenderer.sprite = companionFrames[0];
 
             companionVisual = companionObject.AddComponent<FloatingFollowerVisual>();
             companionVisual.FaceAttackDirection = this is SentinelRelicEffect;
             companionVisual.TickAttack = TickAttack;
+            if (isAnimated) companionVisual.SetFrames(companionFrames, Mathf.Max(1.5f, attackInterval));
             companionVisual.Initialize(
                 playerController,
                 playerRenderer,
@@ -190,7 +194,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 // 다중 발사도 동반체에서는 한 번만 연출합니다.
                 companionVisual.PlayCast(visual.CastFrames, normalizedDirection);
             }
-            FollowerAttackSetBonusRuntime setBonus = cachedPlayerManager != null
+            FollowerAttackSetBonusRuntime setBonus = ReceivesSetBonus && cachedPlayerManager != null
                 ? cachedPlayerManager.GetComponent<FollowerAttackSetBonusRuntime>()
                 : null;
             int baseCount = Pattern == FollowerAttackPattern.Fan ? 3 : 1;
@@ -396,14 +400,31 @@ namespace Nytherion.Gameplay.Relics.Modules
         private SpriteRenderer castRenderer;
         private Sprite[] castFrames;
         private float castStartTime;
+        private const float BodyFramesPerSecond = 10f;
+        // 발사 연출의 기준점을 정령 몸 가장자리 바로 바깥에 둡니다.
+        private const float AnimatedCastDistance = 0.4f;
+        private Sprite[] bodyFrames;
+        private float bodyFrameOffset;
+        private float attackFacingDuration;
+        private float attackFacingUntil;
 
         internal bool FaceAttackDirection { get; set; }
 
         internal void FaceTarget(float horizontalOffset)
         {
             // 원본은 왼쪽을 바라봅니다. 수직 사격과 대기 중에는 마지막 방향을 유지합니다.
-            if (FaceAttackDirection && Mathf.Abs(horizontalOffset) > 0.0001f)
+            if ((FaceAttackDirection || bodyFrames != null) && Mathf.Abs(horizontalOffset) > 0.0001f)
                 spriteRenderer.flipX = horizontalOffset > 0f;
+            if (bodyFrames != null) attackFacingUntil = Time.time + attackFacingDuration;
+        }
+
+        /// <summary>반복 프레임을 재생합니다. 발사 후 지정 시간 동안은 표적 쪽을 계속 바라봅니다.</summary>
+        internal void SetFrames(Sprite[] frames, float facingDuration)
+        {
+            bodyFrames = frames;
+            // 여러 정령이 같은 박자로 움직이지 않도록 시작 장면을 어긋나게 합니다.
+            bodyFrameOffset = UnityEngine.Random.value * frames.Length;
+            attackFacingDuration = facingDuration;
         }
 
         public void PlayCast(Sprite[] frames, Vector2 direction)
@@ -421,14 +442,24 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
 
             castRenderer.transform.right = direction;
+            castFrames = frames;
+            castStartTime = Time.time;
+            castRenderer.sprite = frames[0];
+            if (bodyFrames != null)
+            {
+                // 본체 배율과 무관하게 원본 크기로 표시합니다.
+                float inverseScale = 1f / Mathf.Max(0.0001f, Mathf.Abs(transform.localScale.x));
+                castRenderer.transform.localScale = Vector3.one * inverseScale;
+                castRenderer.transform.localPosition =
+                    castRenderer.transform.localRotation * (Vector3.right * (AnimatedCastDistance * inverseScale));
+                return;
+            }
+
             // 투사체 생성 위치와 별개로 발사 연출을 동반체 가장자리에서 띄웁니다.
             const float castGapPixels = 8f;
             Sprite sprite = spriteRenderer.sprite;
             float offset = sprite != null ? (sprite.rect.width * 0.5f + castGapPixels) / sprite.pixelsPerUnit : 0f;
             castRenderer.transform.localPosition = castRenderer.transform.localRotation * (Vector3.right * offset);
-            castFrames = frames;
-            castStartTime = Time.time;
-            castRenderer.sprite = frames[0];
         }
 
         public void Initialize(
@@ -470,6 +501,11 @@ namespace Nytherion.Gameplay.Relics.Modules
         private void LateUpdate()
         {
             UpdatePosition();
+            if (bodyFrames != null)
+            {
+                Sprite frame = bodyFrames[Mathf.FloorToInt(Time.time * BodyFramesPerSecond + bodyFrameOffset) % bodyFrames.Length];
+                if (spriteRenderer.sprite != frame) spriteRenderer.sprite = frame;
+            }
             TickAttack?.Invoke();
             if (castFrames == null)
                 return;
@@ -505,7 +541,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 orbitCenterY + (Mathf.Sin(orbitAngle) * currentOrbitRadius * orbitVerticalRatio) + floatingOffset,
                 orbitCenterZ);
 
-            if (FaceAttackDirection) return;
+            if (FaceAttackDirection || Time.time < attackFacingUntil) return;
 
             bool isFacingRight = playerSpriteRenderer != null
                 ? !playerSpriteRenderer.flipX

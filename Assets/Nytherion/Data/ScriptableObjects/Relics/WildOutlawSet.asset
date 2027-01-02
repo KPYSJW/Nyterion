@@ -19,9 +19,9 @@ MonoBehaviour:
   filterBase: {fileID: 21300000, guid: 081e9eb0cd949d14dbfe4dd425c057c1, type: 3}
   badgeBackgroundColor: {r: 0.3, g: 0.13, b: 0.25, a: 0.96}
   badgeTextColor: {r: 0.98, g: 0.96, b: 0.99, a: 1}
-  description_KR: "\uBB34\uBC95\uC790\uC758 \uC7AC\uC7A5\uC804\uACFC \uD0C4\uCC3D
-    \uC6B4\uC6A9\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
-  description_EN: Enhances Outlaw's reloading and magazine combat.
+  description_KR: "\uBB34\uBC95\uC790\uC758 \uC7AC\uC7A5\uC804\uACFC \uACF5\uACA9
+    \uB2A5\uB825\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Enhances Outlaw's reloading and attack power.
   synergySeriesId: WildOutlawSeries
   bonusModules:
   - description_KR: "\uBB34\uBC95\uC790 \uC7AC\uC7A5\uC804 \uC2DC\uAC04 -20%"
@@ -38,10 +38,10 @@ MonoBehaviour:
     effects:
     - rid: 3880258564197711896
   - description_KR: "\uBB34\uBC95\uC790 \uC7AC\uC7A5\uC804 \uC2DC\uAC04 -20%, \uC7AC\uC7A5\uC804
-      \uC644\uB8CC \uC2DC 3\uCD08\uAC04 \uACF5\uACA9 \uC18D\uB3C4 +20%, \uB9C8\uC9C0\uB9C9
-      \uD0C4 \uD655\uC815 \uCE58\uBA85\uD0C0 \uBC0F \uD53C\uD574 +100%"
+      \uC644\uB8CC \uC2DC 3\uCD08\uAC04 \uACF5\uACA9 \uC18D\uB3C4 +20%, \uBB34\uBC95\uC790
+      \uACF5\uACA9 \uD53C\uD574 +20%"
     description_EN: Outlaw reload time -20%, +20% attack speed for 3s on reload completion,
-      last round guaranteed crit and +100% damage
+      Outlaw attack damage +20%
     condition:
       rid: 3880258564197711897
     effects:
@@ -64,6 +64,7 @@ MonoBehaviour:
         reloadAttackSpeedDuration: 0
         lastShotGuaranteedCrit: 0
         lastShotDamageBonus: 0
+        allShotsDamageBonus: 0
     - rid: 3880258564197711895
       type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
@@ -78,6 +79,7 @@ MonoBehaviour:
         reloadAttackSpeedDuration: 3
         lastShotGuaranteedCrit: 0
         lastShotDamageBonus: 0
+        allShotsDamageBonus: 0
     - rid: 3880258564197711897
       type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
@@ -90,5 +92,6 @@ MonoBehaviour:
         reloadDurationReductionRatio: 0.2
         reloadAttackSpeedBonus: 0.2
         reloadAttackSpeedDuration: 3
-        lastShotGuaranteedCrit: 1
-        lastShotDamageBonus: 1
+        lastShotGuaranteedCrit: 0
+        lastShotDamageBonus: 0
+        allShotsDamageBonus: 0.2

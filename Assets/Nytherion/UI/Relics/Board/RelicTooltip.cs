@@ -35,6 +35,30 @@ namespace Nytherion.UI.RelicBoard
     public bool IsDraggingEffectPreview { get; private set; }
     private Component effectPreviewOwner;
     private Component currentHoverOwner;
+    private bool isStandaloneClone;
+
+    /// <summary>
+    /// 유물 뽑기 등 별도 화면 전용 복제 툴팁으로 설정한다.
+    /// 전역 싱글턴(Instance)을 덮어쓰거나 파괴되지 않도록 표시하고,
+    /// 유물창 전용 세트/초월 툴팁 참조와 마우스 레이캐스트 차단을 비운다.
+    /// </summary>
+    public void ConfigureAsStandaloneClone()
+    {
+        isStandaloneClone = true;
+        setEffectTooltip = null;
+        transcendenceEffectTooltip = null;
+
+        foreach (CanvasGroup cg in GetComponentsInChildren<CanvasGroup>(true))
+        {
+            cg.blocksRaycasts = false;
+            cg.interactable = false;
+        }
+
+        foreach (Graphic graphic in GetComponentsInChildren<Graphic>(true))
+        {
+            graphic.raycastTarget = false;
+        }
+    }
 
     public bool IsFixedWindowPanel => useFixedWindowPanel;
     public RelicBlock CurrentBlock => currentBlock;
@@ -199,8 +223,15 @@ namespace Nytherion.UI.RelicBoard
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (!isStandaloneClone)
+        {
+            if (Instance == null) Instance = this;
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
 
         if (useFixedWindowPanel)
         {

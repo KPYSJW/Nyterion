@@ -66,8 +66,8 @@ MonoBehaviour:
   - offset: {x: 1, y: 0}
     type: 2
     levelAmount: 1
-  synergySeriesId: ElementalCompanionSeries
-  synergySetBonusData: {fileID: 11400000, guid: c4b4cf54910f4d20a0ace10a1a4fa75e, type: 2}
+  synergySeriesId: 
+  synergySetBonusData: {fileID: 0}
   unlockMilestoneID: 
   keywords: 1024
   references:
@@ -79,6 +79,7 @@ MonoBehaviour:
       type: {class: SentinelRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
         companionSprite: {fileID: 21300000, guid: daffafd6edf9be14b84d6519c9e85831, type: 3}
+        companionFrames: []
         localOffset: {x: 0.35, y: 0.3, z: 0}
         companionScale: {x: 0.32, y: 0.32, z: 0.32}
         floatingHeight: 0.08

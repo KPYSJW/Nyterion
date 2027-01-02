@@ -13,14 +13,11 @@ namespace Nytherion.Gameplay.Relics.Modules
     [Serializable, RelicDisplayName("잔상 세트 효과")]
     public sealed class AfterimageSetBonusEffect : RelicEffectBase
     {
-        [Tooltip("근접 무기 장착 시 공격력 증가 비율 (0.08 = +8%, 0.12 = +12%, 0.15 = +15%)")]
+        [Tooltip("근접 무기 장착 시 공격력 증가 비율 (0.08 = +8%, 0.12 = +12%, 0.18 = +18%)")]
         [Min(0f)] public float attackDamageBonus = 0.08f;
 
-        [Tooltip("잔상이 발동하는 근접 공격 간격 (0이면 미발동, 4세트 = 3, 6세트 = 2)")]
-        [Min(0)] public int afterimageInterval = 0;
-
-        [Tooltip("잔상 판정의 원래 피해 대비 비율 (4세트 = 0.40, 6세트 = 0.50)")]
-        [Min(0f)] public float afterimageDamageRatio = 0f;
+        [Tooltip("근접 무기 장착 시 공격 속도 증가 비율 (0 = +0%, 0.08 = +8%, 0.12 = +12%)")]
+        [Min(0f)] public float attackSpeedBonus = 0f;
 
         [NonSerialized] private AfterimageRelicRuntime runtime;
 
@@ -28,7 +25,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             if (playerManager == null) return;
             runtime = AfterimageRelicRuntime.GetOrCreate(playerManager);
-            runtime.ApplySetBonus(this, attackDamageBonus, afterimageInterval, afterimageDamageRatio);
+            runtime.ApplySetBonus(this, attackDamageBonus, attackSpeedBonus);
         }
 
         public override void RemoveEffect(PlayerManager playerManager, int level)
@@ -36,6 +33,46 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (runtime != null)
             {
                 runtime.RemoveSetBonus(this);
+            }
+            runtime = null;
+        }
+    }
+
+    /// <summary>
+    /// 필름(Film): 근접 공격 3회마다 잔상이 같은 범위에 원래 피해의 일정 비율을 입힙니다.
+    /// </summary>
+    [Serializable, RelicDisplayName("필름 잔상 효과")]
+    public sealed class AfterimageFilmRelicEffect : RelicEffectBase
+    {
+        [Tooltip("잔상이 발동하는 근접 공격 간격 (기본 3)")]
+        [Min(1)] public int attackInterval = 3;
+
+        [Tooltip("1레벨 잔상 피해 비율 (0.40 = 40%)")]
+        [Min(0f)] public float baseDamageRatio = 0.40f;
+
+        [Tooltip("레벨당 추가 잔상 피해 비율 (0.05 = +5%p)")]
+        [Min(0f)] public float damageRatioPerLevel = 0.05f;
+
+        [NonSerialized] private AfterimageRelicRuntime runtime;
+
+        public float EvaluateDamageRatio(int level)
+        {
+            int levelSteps = Mathf.Max(0, level - 1);
+            return Mathf.Max(0f, baseDamageRatio + damageRatioPerLevel * levelSteps);
+        }
+
+        public override void ApplyEffect(PlayerManager playerManager, int level)
+        {
+            if (playerManager == null) return;
+            runtime = AfterimageRelicRuntime.GetOrCreate(playerManager);
+            runtime.ApplyAfterimageFilm(this, Mathf.Max(1, attackInterval), EvaluateDamageRatio(level));
+        }
+
+        public override void RemoveEffect(PlayerManager playerManager, int level)
+        {
+            if (runtime != null)
+            {
+                runtime.RemoveAfterimageFilm(this);
             }
             runtime = null;
         }

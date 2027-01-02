@@ -19,7 +19,7 @@ MonoBehaviour:
     \uD3ED\uBC1C \uD654\uC5FC\uD0C4\uC744 \uC3D8\uB294 \uC18C\uD658\uBB3C \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing explosive
     fireballs"
-  Image: {fileID: 21300000, guid: d81cc6ef79c8b794a861cd2a26d50dc9, type: 3}
+  Image: {fileID: 21300000, guid: f544cbd3b8372ca4aaa646d2d92dd573, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -77,12 +77,19 @@ MonoBehaviour:
     - rid: 7025403621137746612
       type: {class: IgnisRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: d81cc6ef79c8b794a861cd2a26d50dc9, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: -7517010789213866908, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        companionFrames:
+        - {fileID: -7517010789213866908, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        - {fileID: -9166468704739495676, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        - {fileID: 7270527386033410194, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        - {fileID: 729815339981227403, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        - {fileID: 4883244564264052498, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        - {fileID: 8462384075914545229, guid: 79cadc1616cf1fd4a90adfd38b0845c5, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

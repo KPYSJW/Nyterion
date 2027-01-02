@@ -176,6 +176,23 @@ namespace Nytherion.Editor
                 panelCg.interactable = false;
                 panelCg.blocksRaycasts = false;
 
+                // 장비 상점 ShopCanvas와 동일하게 정렬 순서 520 및 Raycaster 적용
+                Canvas panelCanvas = panelGo.GetComponent<Canvas>();
+                if (panelCanvas == null)
+                {
+                    panelCanvas = panelGo.AddComponent<Canvas>();
+                }
+                panelCanvas.overrideSorting = true;
+                panelCanvas.sortingOrder = 520;
+                panelCanvas.additionalShaderChannels =
+                    AdditionalCanvasShaderChannels.TexCoord1 |
+                    AdditionalCanvasShaderChannels.Normal |
+                    AdditionalCanvasShaderChannels.Tangent;
+                if (panelGo.GetComponent<GraphicRaycaster>() == null)
+                {
+                    panelGo.AddComponent<GraphicRaycaster>();
+                }
+
                 RelicGachaUI gachaUi = panelGo.GetComponent<RelicGachaUI>() ?? panelGo.AddComponent<RelicGachaUI>();
                 var uiSo = new SerializedObject(gachaUi);
                 uiSo.FindProperty("controlledCanvasGroup").objectReferenceValue = panelCg;
@@ -223,6 +240,7 @@ namespace Nytherion.Editor
                 ("ui.relic_gacha.open_all", "전체 열기", "Open All"),
                 ("ui.relic_gacha.duplicate_refund", "중복 +{0}", "Dup +{0}"),
                 ("ui.relic_gacha.not_enough_token", "토큰이 부족합니다.", "Not enough tokens."),
+                ("ui.relic_gacha.return_hint", "빈 곳을 클릭하면 처음으로", "Click empty space to go back"),
             };
 
             StringTable koTable = collection.GetTable("ko") as StringTable ?? collection.GetTable("ko-KR") as StringTable;
@@ -261,8 +279,12 @@ namespace Nytherion.Editor
 
             RelicGachaPresentationView view = rootGo.GetComponent<RelicGachaPresentationView>();
 
-            // 1. Backdrop (10, 12, 18, 45)
-            Image backdrop = CreateStretchImage("Backdrop", rootRect, new Color32(10, 12, 18, 45), true);
+            // 1. Backdrop (#0b0e16, 알파 0.94, 결과 화면 빈 곳 클릭 복귀용 Button)
+            Image backdrop = CreateStretchImage("Backdrop", rootRect, new Color(11f / 255f, 14f / 255f, 22f / 255f, 0.94f), true);
+            Button backdropBtn = backdrop.gameObject.AddComponent<Button>();
+            backdropBtn.targetGraphic = backdrop;
+            backdropBtn.transition = Selectable.Transition.None;
+            backdropBtn.navigation = new Navigation { mode = Navigation.Mode.None };
 
             // 2. AnimDimmer
             Image animDimmer = CreateStretchImage("AnimDimmer", rootRect, Color.clear, false);
@@ -516,6 +538,7 @@ namespace Nytherion.Editor
             var so = new SerializedObject(view);
             so.FindProperty("shakeRoot").objectReferenceValue = shakeRoot;
             so.FindProperty("backdropImage").objectReferenceValue = backdrop;
+            so.FindProperty("backdropButton").objectReferenceValue = backdropBtn;
             so.FindProperty("animDimmerImage").objectReferenceValue = animDimmer;
             so.FindProperty("whiteFlashImage").objectReferenceValue = whiteFlash;
             so.FindProperty("skipCatcherButton").objectReferenceValue = skipBtn;

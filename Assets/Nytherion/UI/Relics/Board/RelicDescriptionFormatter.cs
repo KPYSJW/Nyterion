@@ -109,8 +109,8 @@ namespace Nytherion.UI.RelicBoard
                 @"\b(?:Extra Projectiles?|Projectiles?|Clone Shot|Blade Wave|Ricochets?|Pierces?|Splits?|Windstone)\b"),
             new KeywordRule(
                 RelicKeyword.Summon,
-                @"소환물|소환|루티",
-                @"\b(?:Summons?|Spawns?|Rootis?)\b"),
+                @"소환물|소환|새싹|네펜데스|해바라기|식물",
+                @"\b(?:Summons?|Spawns?|Sprouts?|Nepenthes|Sunflowers?|Plants?)\b"),
             new KeywordRule(
                 RelicKeyword.Charge,
                 @"차징 공격|차징 시간|풀차징",

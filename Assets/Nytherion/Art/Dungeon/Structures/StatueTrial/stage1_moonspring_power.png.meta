@@ -1,0 +1,2204 @@
+fileFormatVersion: 2
+guid: a172a166fa90c294ab59144ebdd9bff9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stage1_moonspring_power_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d7d3fb9dc5bb370800000000000000
+      internalID: 8339361225292741921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_01
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3075ea900ff96a770800000000000000
+      internalID: 8621754389950781187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_02
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546788452b7693130800000000000000
+      internalID: 3546980197151045189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_03
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08871ea1a42165f50800000000000000
+      internalID: 6869698391088134272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798e7f82811353ef0800000000000000
+      internalID: -129143034473879401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e458635134d2c3240800000000000000
+      internalID: 4772739471247836494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d89bf0f1c3f99250800000000000000
+      internalID: 5952056396844079315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cf42bef1d14ed60800000000000000
+      internalID: 7918486067750435953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_08
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64662214f61d90210800000000000000
+      internalID: 1299800243237447238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_09
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93a544a6f2ab5690800000000000000
+      internalID: -7612311564938009700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_10
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53990cf1a3a0e570800000000000000
+      internalID: 8493968813334303583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_11
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd88135403dc6150800000000000000
+      internalID: 5867296430084361672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 101214825fedb4f40800000000000000
+      internalID: 5713905696773316865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_13
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb2f1efd25edbc90800000000000000
+      internalID: -7152308647494734925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_14
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0124749fc97240540800000000000000
+      internalID: 4973143443674448400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa02d6fc49e645400800000000000000
+      internalID: 311995859609657514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbefd943728141ac0800000000000000
+      internalID: -3885454021848334661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_17
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f845dc18075c99db0800000000000000
+      internalID: -4784576042099714929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_18
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817bc46f6973e6320800000000000000
+      internalID: 2553039160282494744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_19
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8f303df492c32f0800000000000000
+      internalID: -991872395108943712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_20
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f829d726f990f9550800000000000000
+      internalID: 6169660594677715599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_21
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ab169decd915830800000000000000
+      internalID: 4058198250973411913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_22
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc8a5110b36970c0800000000000000
+      internalID: -4577517938388857657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_23
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d991a2ad7fc1b4d0800000000000000
+      internalID: -3120484928284681773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da59b8be55dcf46e0800000000000000
+      internalID: -1851035152918276691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_25
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d366fab69f9e360800000000000000
+      internalID: 7199559720227978566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_26
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb280b5d0b40e4b60800000000000000
+      internalID: 7732122767787590332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f00f440fab70fc40800000000000000
+      internalID: 5544067132914860279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_28
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c311c0e5f20922ed0800000000000000
+      internalID: -2440229514965675716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_29
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5c282d1cbe8ed10800000000000000
+      internalID: 2155231639389783482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_30
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381b97d22e37e2fb0800000000000000
+      internalID: -4670668348273872509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_31
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef824997a4e5305e0800000000000000
+      internalID: -1944606940133578498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_32
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e66339ecefa15d0800000000000000
+      internalID: -3090878031049888130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_33
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61485626ec831c70800000000000000
+      internalID: 8940644605374251370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_34
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4927d423e144ce500800000000000000
+      internalID: 426790961176998548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_35
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d1c11874b4e0680800000000000000
+      internalID: -8787003052472394406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fd62be975f37af0800000000000000
+      internalID: -399706037920800898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_37
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8499bf7f88d1394d0800000000000000
+      internalID: -3129124841979143864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_38
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb0002234bcbd6f0800000000000000
+      internalID: -658709431285969955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_39
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65914089d091051b0800000000000000
+      internalID: -5670004384683779754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_40
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ea8b6e429596620800000000000000
+      internalID: 2767841461020438169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_41
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad59a5bce7e6f14a0800000000000000
+      internalID: -6620451436354693670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_42
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf37c2c90e4a03bd0800000000000000
+      internalID: -2652438895921433604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_43
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e47a32488baf340800000000000000
+      internalID: 4898430422392196612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_44
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c779666b425a8a0800000000000000
+      internalID: -6294584538356548558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_45
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10317100c4eeec660800000000000000
+      internalID: 7408120447257481985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_46
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04293b4cc3fe260b0800000000000000
+      internalID: -5736759931039411648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_47
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ecc026b3e98526d0800000000000000
+      internalID: -3015852764348494619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911f2023639ce7c60800000000000000
+      internalID: 7817907237766230297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_49
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4074096ed1ce22d20800000000000000
+      internalID: 3252421494081341188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_50
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c35309bf20b16e0800000000000000
+      internalID: -1865894341135483895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_51
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0e3c5c65f344530800000000000000
+      internalID: 3838262424344191162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_52
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896de5f4e185fbc00800000000000000
+      internalID: 918549736210749080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_53
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79df828a08d057b20800000000000000
+      internalID: 3131423962134281623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_54
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f091dafa2d6cc00800000000000000
+      internalID: 920654825809055526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_55
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac090ecede42def0800000000000000
+      internalID: -84918724120212312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_56
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e56c86e5dac5ca10800000000000000
+      internalID: 1929171035442931172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_57
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc932d96b4342b520800000000000000
+      internalID: 2716307516434823631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_58
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d78ce8c292b12690800000000000000
+      internalID: -7628619950282995756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_59
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99da5180be9100010800000000000000
+      internalID: 1152950001850494361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9244ccb7fd9177e50800000000000000
+      internalID: 6806937809439179817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_61
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe7e95ab53e42950800000000000000
+      internalID: 6423508951297326846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_62
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e201ab25bd320e0800000000000000
+      internalID: -2295750236673397182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_63
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e788915f8eb1310800000000000000
+      internalID: 1376950250484825702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_64
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41847ee35166a0980800000000000000
+      internalID: -8571926699310626796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_65
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e758d7cf4a4dca0800000000000000
+      internalID: -5992983799778673045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_66
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2542529b18701aa0800000000000000
+      internalID: -6192317427820116691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_67
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d701d97ef79e0a0800000000000000
+      internalID: -6851804725318222569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_68
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22e6c1f8a0a63a70800000000000000
+      internalID: 8806402768840876587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_69
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7899da19065c2930800000000000000
+      internalID: 4119762356242323582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_70
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e7850df28e5ca50800000000000000
+      internalID: 6540889325882080842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_71
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a83e2b41d9327270800000000000000
+      internalID: 8246717438741067938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f733ebd12535ef0800000000000000
+      internalID: -120662477310296198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_73
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d6642db7e320090800000000000000
+      internalID: -8069818880764777116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_74
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd813ad4d0c975420800000000000000
+      internalID: 2618733289290275035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_75
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484904f9a9c2151a0800000000000000
+      internalID: -6822622917881195388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_76
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab20c2d36250a49b0800000000000000
+      internalID: -5095254366623104326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_77
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80488e5e3b8c56150800000000000000
+      internalID: 5865314764701860872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_78
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0799c6dc856c98170800000000000000
+      internalID: 8181288282801084784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_79
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e4a4bcc4d974b10800000000000000
+      internalID: 1965712715524230815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_80
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d1a9e0322af9230800000000000000
+      internalID: 3647812494645927288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_81
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550f24aa59ce8b200800000000000000
+      internalID: 196166711341412437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_82
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1adbde4b52a3b9890800000000000000
+      internalID: -7450297224930673247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_83
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dcfc93d950a6e80800000000000000
+      internalID: -8184723199954530925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ee29f9075bf11f0800000000000000
+      internalID: -1071938690972717561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_85
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385d2057d080f31c0800000000000000
+      internalID: -4521886646965971581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_86
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3fb9ec7b3a6cbc40800000000000000
+      internalID: 5529411246235434815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_87
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c70fc6b896c9dd0800000000000000
+      internalID: -2477989647411544964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_88
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a72f65a79e71aa0800000000000000
+      internalID: -6190222451143443861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_89
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4a7a109f2d48670800000000000000
+      internalID: 8540182760317756657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_90
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ba78b40b8c49d10800000000000000
+      internalID: 2131549183160068905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_91
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a45a571aabdb580800000000000000
+      internalID: -8809680093440554391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_92
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6542633421fe9a710800000000000000
+      internalID: 1705156795652514902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_93
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383e0641294a05760800000000000000
+      internalID: 7444631131357504387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_power_94
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31108aa66952afa20800000000000000
+      internalID: 3096829021735354643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      stage1_moonspring_power_00: 8339361225292741921
+      stage1_moonspring_power_01: 8621754389950781187
+      stage1_moonspring_power_02: 3546980197151045189
+      stage1_moonspring_power_03: 6869698391088134272
+      stage1_moonspring_power_04: -129143034473879401
+      stage1_moonspring_power_05: 4772739471247836494
+      stage1_moonspring_power_06: 5952056396844079315
+      stage1_moonspring_power_07: 7918486067750435953
+      stage1_moonspring_power_08: 1299800243237447238
+      stage1_moonspring_power_09: -7612311564938009700
+      stage1_moonspring_power_10: 8493968813334303583
+      stage1_moonspring_power_11: 5867296430084361672
+      stage1_moonspring_power_12: 5713905696773316865
+      stage1_moonspring_power_13: -7152308647494734925
+      stage1_moonspring_power_14: 4973143443674448400
+      stage1_moonspring_power_15: 311995859609657514
+      stage1_moonspring_power_16: -3885454021848334661
+      stage1_moonspring_power_17: -4784576042099714929
+      stage1_moonspring_power_18: 2553039160282494744
+      stage1_moonspring_power_19: -991872395108943712
+      stage1_moonspring_power_20: 6169660594677715599
+      stage1_moonspring_power_21: 4058198250973411913
+      stage1_moonspring_power_22: -4577517938388857657
+      stage1_moonspring_power_23: -3120484928284681773
+      stage1_moonspring_power_24: -1851035152918276691
+      stage1_moonspring_power_25: 7199559720227978566
+      stage1_moonspring_power_26: 7732122767787590332
+      stage1_moonspring_power_27: 5544067132914860279
+      stage1_moonspring_power_28: -2440229514965675716
+      stage1_moonspring_power_29: 2155231639389783482
+      stage1_moonspring_power_30: -4670668348273872509
+      stage1_moonspring_power_31: -1944606940133578498
+      stage1_moonspring_power_32: -3090878031049888130
+      stage1_moonspring_power_33: 8940644605374251370
+      stage1_moonspring_power_34: 426790961176998548
+      stage1_moonspring_power_35: -8787003052472394406
+      stage1_moonspring_power_36: -399706037920800898
+      stage1_moonspring_power_37: -3129124841979143864
+      stage1_moonspring_power_38: -658709431285969955
+      stage1_moonspring_power_39: -5670004384683779754
+      stage1_moonspring_power_40: 2767841461020438169
+      stage1_moonspring_power_41: -6620451436354693670
+      stage1_moonspring_power_42: -2652438895921433604
+      stage1_moonspring_power_43: 4898430422392196612
+      stage1_moonspring_power_44: -6294584538356548558
+      stage1_moonspring_power_45: 7408120447257481985
+      stage1_moonspring_power_46: -5736759931039411648
+      stage1_moonspring_power_47: -3015852764348494619
+      stage1_moonspring_power_48: 7817907237766230297
+      stage1_moonspring_power_49: 3252421494081341188
+      stage1_moonspring_power_50: -1865894341135483895
+      stage1_moonspring_power_51: 3838262424344191162
+      stage1_moonspring_power_52: 918549736210749080
+      stage1_moonspring_power_53: 3131423962134281623
+      stage1_moonspring_power_54: 920654825809055526
+      stage1_moonspring_power_55: -84918724120212312
+      stage1_moonspring_power_56: 1929171035442931172
+      stage1_moonspring_power_57: 2716307516434823631
+      stage1_moonspring_power_58: -7628619950282995756
+      stage1_moonspring_power_59: 1152950001850494361
+      stage1_moonspring_power_60: 6806937809439179817
+      stage1_moonspring_power_61: 6423508951297326846
+      stage1_moonspring_power_62: -2295750236673397182
+      stage1_moonspring_power_63: 1376950250484825702
+      stage1_moonspring_power_64: -8571926699310626796
+      stage1_moonspring_power_65: -5992983799778673045
+      stage1_moonspring_power_66: -6192317427820116691
+      stage1_moonspring_power_67: -6851804725318222569
+      stage1_moonspring_power_68: 8806402768840876587
+      stage1_moonspring_power_69: 4119762356242323582
+      stage1_moonspring_power_70: 6540889325882080842
+      stage1_moonspring_power_71: 8246717438741067938
+      stage1_moonspring_power_72: -120662477310296198
+      stage1_moonspring_power_73: -8069818880764777116
+      stage1_moonspring_power_74: 2618733289290275035
+      stage1_moonspring_power_75: -6822622917881195388
+      stage1_moonspring_power_76: -5095254366623104326
+      stage1_moonspring_power_77: 5865314764701860872
+      stage1_moonspring_power_78: 8181288282801084784
+      stage1_moonspring_power_79: 1965712715524230815
+      stage1_moonspring_power_80: 3647812494645927288
+      stage1_moonspring_power_81: 196166711341412437
+      stage1_moonspring_power_82: -7450297224930673247
+      stage1_moonspring_power_83: -8184723199954530925
+      stage1_moonspring_power_84: -1071938690972717561
+      stage1_moonspring_power_85: -4521886646965971581
+      stage1_moonspring_power_86: 5529411246235434815
+      stage1_moonspring_power_87: -2477989647411544964
+      stage1_moonspring_power_88: -6190222451143443861
+      stage1_moonspring_power_89: 8540182760317756657
+      stage1_moonspring_power_90: 2131549183160068905
+      stage1_moonspring_power_91: -8809680093440554391
+      stage1_moonspring_power_92: 1705156795652514902
+      stage1_moonspring_power_93: 7444631131357504387
+      stage1_moonspring_power_94: 3096829021735354643
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

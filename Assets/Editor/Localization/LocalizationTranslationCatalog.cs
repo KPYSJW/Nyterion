@@ -53,6 +53,7 @@ namespace Nytherion.Editor.Localization
                 ["ui.relic_gacha.open_all"] = new TranslationEntry("ui.relic_gacha.open_all", "전체 열기", "Open All"),
                 ["ui.relic_gacha.duplicate_refund"] = new TranslationEntry("ui.relic_gacha.duplicate_refund", "중복 +{0}", "Dup +{0}"),
                 ["ui.relic_gacha.not_enough_token"] = new TranslationEntry("ui.relic_gacha.not_enough_token", "토큰이 부족합니다.", "Not enough tokens."),
+                ["ui.relic_gacha.return_hint"] = new TranslationEntry("ui.relic_gacha.return_hint", "빈 곳을 클릭하면 처음으로", "Click empty space to go back"),
                 ["ui.dismantle.title"] = new TranslationEntry("ui.dismantle.title", "분해", "Dismantle"),
                 ["ui.dismantle.relic_title"] = new TranslationEntry("ui.dismantle.relic_title", "유물 분해", "Relic Dismantle"),
                 ["ui.dismantle.action"] = new TranslationEntry("ui.dismantle.action", "분해", "Dismantle"),

@@ -120,29 +120,7 @@ namespace Nytherion.Editor
                 EditorSceneManager.ClosePreviewScene(preview);
             }
 
-            RelicSetBonusData wind = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(Root + "MobileWarriorSet.asset");
-            foreach (RelicEffectModule module in wind.bonusModules)
-            {
-                ChainSynergyCondition condition = module.condition as ChainSynergyCondition;
-                if (condition == null || condition.requiredChainLength < 4) continue;
-                DashWindProjectileEffect effect = module.effects.OfType<DashWindProjectileEffect>().FirstOrDefault();
-                if (effect == null) { effect = new DashWindProjectileEffect(); module.effects.Add(effect); }
-                effect.projectilePrefab = prefab;
-                effect.chargesPerDash = 1;
-                effect.damageRatio = condition.requiredChainLength >= 6 ? 1f : 0.75f;
-                // 기존 단계 능력치 설명은 보존하고 추가 효과를 표시합니다.
-                const string korean = " 대시 시 돌풍 투사체를 발사합니다.";
-                module.description_KR = module.description_KR.Replace(" 대시 후 공격 시 돌풍 투사체를 발사합니다.", "");
-                const string english = " Dashing fires a wind projectile.";
-                module.description_EN = module.description_EN.Replace(" An attack after dashing fires a wind projectile.", "");
-                if (!module.description_KR.Contains(korean.Trim())) module.description_KR += korean;
-                if (!module.description_EN.Contains(english.Trim())) module.description_EN += english;
-            }
-            wind.description_KR = "기동력을 높이고 대시 시 돌풍 투사체를 발사합니다.";
-            wind.description_EN = "Improve mobility and fire a wind projectile when dashing.";
-            EditorUtility.SetDirty(wind);
-            AssetDatabase.SaveAssetIfDirty(wind);
-
+            // 돌풍 세트(MobileWarriorSet)는 기동력·대시 버프 전용으로 단순화되어 돌풍 투사체를 추가하지 않습니다.
             RelicTranscendenceData storm = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(Root + "LightningPursuitTranscendence.asset");
             DashChainLightningEffect stormEffect = storm.effectModules.SelectMany(module => module.effects).OfType<DashChainLightningEffect>().Single();
             stormEffect.projectilePrefab = prefab;
@@ -161,7 +139,6 @@ namespace Nytherion.Editor
             AssetDatabase.SaveAssetIfDirty(storm);
             Sync(LocalizationKeys.RelicTranscendenceName(storm.name), storm.effectName_KR, storm.effectName_EN);
             Sync(LocalizationKeys.RelicTranscendenceDescription(storm.name), storm.description_KR, storm.description_EN);
-            Sync(LocalizationKeys.RelicSetDescription(wind.synergySeriesId), wind.description_KR, wind.description_EN);
             ConnectLightningVFX();
         }
 
@@ -200,7 +177,11 @@ namespace Nytherion.Editor
             RelicSetBonusData archer = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(Root + "StormArcherSet.asset");
             CriticalChainLightningEffect[] effects = archer.bonusModules.SelectMany(module => module.effects)
                 .OfType<CriticalChainLightningEffect>().ToArray();
-            Require(effects.Length == 2, "폭풍사수 4·6세트 치명타 번개 모듈");
+            if (effects.Length == 0)
+            {
+                Debug.Log("[ChainStormSetup] 폭풍사수 세트에 치명타 번개 모듈이 없어 VFX 연결을 건너뜁니다.");
+                return;
+            }
             ChainLightningVFX prefab = GetWeaponLightningVFX();
             foreach (CriticalChainLightningEffect effect in effects) effect.lightningEffectPrefab = prefab;
             EditorUtility.SetDirty(archer);

@@ -268,45 +268,12 @@ namespace Nytherion.GamePlay.Skills
             TurretSkillData data,
             int floorMask)
         {
-            float maximumDistance = Mathf.Max(0.1f, data.searchRadius);
-            float minimumDistance = Mathf.Clamp(data.minimumDeploymentDistance, 0f, maximumDistance);
-            Vector3 aimOffset = aimPosition - playerPosition;
-            aimOffset.z = 0f;
-            if (aimOffset.sqrMagnitude < 0.0001f) return playerPosition;
-
-            Vector3 aimDirection = aimOffset.normalized;
-            float targetDistance = Mathf.Clamp(aimOffset.magnitude, minimumDistance, maximumDistance);
-
-            // NavMeshPlus가 굽는 바닥은 캐릭터의 Z와 다를 수 있으므로 먼저 실제 NavMesh 깊이를 구한다.
-            if (!NavMesh.SamplePosition(playerPosition, out NavMeshHit casterFloorHit,
-                Mathf.Max(1f, maximumDistance), floorMask))
-            {
-                return playerPosition;
-            }
-
-            for (int i = 0; i < 12; i++)
-            {
-                // 목표 지점부터 시전자 쪽으로 같은 조준선상의 바닥만 탐색한다.
-                float distance = Mathf.Lerp(targetDistance, minimumDistance, i / 11f);
-                Vector3 candidate = playerPosition + aimDirection * distance;
-                Vector3 floorCandidate = candidate;
-                floorCandidate.z = casterFloorHit.position.z;
-                if (!NavMesh.SamplePosition(floorCandidate, out NavMeshHit hit, 0.2f, floorMask)) continue;
-
-                Vector3 landingPosition = hit.position;
-                landingPosition.z = playerPosition.z;
-                // 벽 가장자리에서 조준선 옆이나 뒤의 바닥으로 위치가 보정되는 것을 막는다.
-                if (Vector2.Distance(candidate, landingPosition) > 0.01f) continue;
-                float landingDistance = Vector2.Distance(playerPosition, landingPosition);
-                if (Vector3.Dot(landingPosition - playerPosition, aimDirection) > 0f &&
-                    landingDistance >= minimumDistance - 0.001f && landingDistance <= maximumDistance + 0.001f)
-                {
-                    return landingPosition;
-                }
-            }
-
-            // 조준 방향에 배치 가능한 바닥이 없으면 시전자 자리에서 착지한다.
-            return playerPosition;
+            return PlantPlacementUtility.FindAimedLandingPosition(
+                playerPosition,
+                aimPosition,
+                data.minimumDeploymentDistance,
+                data.searchRadius,
+                floorMask);
         }
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
   description_KR: "[\uACF5\uACA9 \uC2DC \xB7 \uC18C\uD658]\n\u2022 3\uCD08\uAC04
     \uC5F0\uC1C4 \uBC88\uAC1C\uB97C \uC3D8\uB294 \uC18C\uD658\uBB3C \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing chain lightning"
-  Image: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
+  Image: {fileID: 21300000, guid: dd252bd41c95ec446bb96e012388275a, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -76,12 +76,19 @@ MonoBehaviour:
     - rid: 7025403621137746615
       type: {class: FulmenRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: fa131d733fa44f12b21898ca2168c29f, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: 1285205361451921111, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        companionFrames:
+        - {fileID: 1285205361451921111, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        - {fileID: -544376089431241428, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        - {fileID: 6487010972523479881, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        - {fileID: 3694235031412785619, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        - {fileID: 2357863354203394152, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        - {fileID: -1067464971361987989, guid: 006c90e81887d0b47afc659b43a3c426, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

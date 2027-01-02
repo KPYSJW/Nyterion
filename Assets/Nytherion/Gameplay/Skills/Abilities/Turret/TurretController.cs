@@ -127,35 +127,8 @@ namespace Nytherion.GamePlay.Skills
         /// </summary>
         protected virtual void PerformAttack()
         {
-            // 공격 반경(attackRange) 내에 있는 모든 2D 콜라이더 탐색
-            int hitCount = Physics2D.OverlapCircleNonAlloc(transform.position, attackRange, turretBuffer);
-            
-            IDamageable closestEnemy = null;
-            float minDistanceSqr = float.MaxValue;
-            Transform targetTransform = null;
-
-            // 탐색된 콜라이더 중 가장 가까운 "Enemy" 태그를 가진 적 선별
-            for (int i = 0; i < hitCount; i++)
-            {
-                Collider2D hit = turretBuffer[i];
-                if (hit.CompareTag("Enemy"))
-                {
-                    IDamageable damageable = hit.GetComponent<IDamageable>();
-                    if (damageable != null)
-                    {
-                        float distanceSqr = (transform.position - hit.transform.position).sqrMagnitude;
-                        if (distanceSqr < minDistanceSqr)
-                        {
-                            minDistanceSqr = distanceSqr;
-                            closestEnemy = damageable;
-                            targetTransform = hit.transform;
-                        }
-                    }
-                }
-            }
-
-            // 유효한 타겟이 존재한다면 투사체 발사
-            if (closestEnemy != null && targetTransform != null)
+            Transform targetTransform = PlantPlacementUtility.FindClosestEnemy(transform.position, attackRange, turretBuffer);
+            if (targetTransform != null)
             {
                 LaunchProjectileAtTarget(targetTransform);
             }

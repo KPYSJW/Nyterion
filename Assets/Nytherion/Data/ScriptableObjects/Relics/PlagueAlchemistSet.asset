@@ -19,23 +19,23 @@ MonoBehaviour:
   filterBase: {fileID: 21300000, guid: a12f3c635c088dd49965c5f266632ccb, type: 3}
   badgeBackgroundColor: {r: 0.16, g: 0.38, b: 0.12, a: 0.96}
   badgeTextColor: {r: 0.9, g: 1, b: 0.82, a: 1}
-  description_KR: "\uC911\uB3C5 \uD53C\uD574\uC640 \uC9C0\uC18D \uC2DC\uAC04\uC744
-    \uB298\uB9AC\uACE0, \uC911\uB3C5\uB41C \uC801 \uCC98\uCE58 \uC2DC \uC8FC\uBCC0\uC5D0
-    \uB3C5\uC744 \uC804\uC5FC\uC2DC\uD0A4\uACE0 \uD3ED\uBC1C \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
-  description_EN: Increase Poison damage and duration, and spread Poison and deal
-    explosion damage around poisoned enemies on death.
+  description_KR: "\uB3C5 \uC9C0\uC18D \uC2DC\uAC04\uACFC \uD53C\uD574\uB97C \uB298\uB9AC\uACE0,
+    \uC911\uB3C5\uB41C \uC801 \uCC98\uCE58 \uC2DC \uC8FC\uBCC0\uC5D0 \uB3C5\uC744
+    \uC804\uC5FC\uC2DC\uD0B5\uB2C8\uB2E4."
+  description_EN: Increases Poison duration and damage, and spreads Poison to nearby
+    enemies when a poisoned enemy dies.
   synergySeriesId: PlagueAlchemistSeries
   bonusModules:
   - description_KR: "\uB3C5 \uC9C0\uC18D \uC2DC\uAC04 +15%, \uB3C5 \uC9C0\uC18D \uD53C\uD574
       +10%"
-    description_EN: Poison duration +15% and poison damage +10%
+    description_EN: Poison duration +15% and poison damage +10%.
     condition:
       rid: 2001
     effects:
     - rid: 2002
   - description_KR: "\uB3C5 \uC9C0\uC18D \uC2DC\uAC04 +25%, \uB3C5 \uC9C0\uC18D \uD53C\uD574
       +18%. \uC911\uB3C5\uB41C \uC801 \uCC98\uCE58 \uC2DC \uC8FC\uBCC0 \uCD5C\uB300
-      3\uBA85\uC758 \uC801\uC5D0\uAC8C 65% \uC704\uB825\uC758 \uB3C5 \uC804\uC5FC"
+      3\uBA85\uC5D0\uAC8C 65% \uC704\uB825\uC758 \uB3C5 \uC804\uC5FC"
     description_EN: Poison duration +25% and poison damage +18%. Killing a poisoned
       enemy spreads poison at 65% power to up to 3 nearby enemies.
     condition:
@@ -43,11 +43,10 @@ MonoBehaviour:
     effects:
     - rid: 4002
   - description_KR: "\uB3C5 \uC9C0\uC18D \uC2DC\uAC04 +35%, \uB3C5 \uC9C0\uC18D \uD53C\uD574
-      +25%. \uCC98\uCE58 \uC2DC \uC8FC\uBCC0 \uCD5C\uB300 5\uBA85\uC5D0\uAC8C 80%
-      \uC704\uB825\uC758 \uB3C5 \uC804\uC5FC \uBC0F \uB3C5 \uC911\uCCA9 \uD53C\uD574\uC758
-      150% \uD3ED\uBC1C"
-    description_EN: Poison duration +35% and poison damage +25%. Kills spread poison
-      at 80% power to up to 5 enemies and explode for 150% of stacked poison damage.
+      +25%. \uC911\uB3C5\uB41C \uC801 \uCC98\uCE58 \uC2DC \uC8FC\uBCC0 \uCD5C\uB300
+      5\uBA85\uC5D0\uAC8C 80% \uC704\uB825\uC758 \uB3C5 \uC804\uC5FC"
+    description_EN: Poison duration +35% and poison damage +25%. Killing a poisoned
+      enemy spreads poison at 80% power to up to 5 nearby enemies.
     condition:
       rid: 6001
     effects:
@@ -114,6 +113,6 @@ MonoBehaviour:
         spreadDamageMultiplier: 0.8
         spreadDuration: 6
         maxSpreadStacks: 3
-        explodeOnPoisonedEnemyDeath: 1
+        explodeOnPoisonedEnemyDeath: 0
         explosionRadius: 4
         explosionDamageMultiplier: 1.5

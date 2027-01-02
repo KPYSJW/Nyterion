@@ -19,41 +19,31 @@ MonoBehaviour:
   filterBase: {fileID: 21300000, guid: e711973d6a5b1cd4ab17eb4c7d56cdcb, type: 3}
   badgeBackgroundColor: {r: 0.08, g: 0.24, b: 0.52, a: 0.96}
   badgeTextColor: {r: 0.88, g: 0.95, b: 1, a: 1}
-  description_KR: "\uC6D0\uAC70\uB9AC \uACF5\uACA9 \uC18D\uB3C4\uB97C \uB192\uC774\uACE0
-    \uCE58\uBA85\uD0C0 \uBC88\uAC1C\uC640 \uBC88\uAC1C \uD53C\uACA9 \uC801\uC758
-    \uB3CC\uD48D\uC774 \uAC01\uAC01 \uD655\uB960\uC801\uC73C\uB85C \uBC1C\uB3D9\uD569\uB2C8\uB2E4."
-  description_EN: Increase ranged attack speed; critical hits can trigger lightning,
-    and struck enemies can release wind projectiles.
+  description_KR: "\uACF5\uACA9 \uC18D\uB3C4\uC640 \uCE58\uBA85\uD0C0 \uB2A5\uB825\uC744
+    \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Increases attack speed and critical strike stats.
   synergySeriesId: StormArcherSeries
   bonusModules:
-  - description_KR: "\uC6D0\uAC70\uB9AC \uACF5\uACA9 \uC18D\uB3C4\uB97C \uB192\uC785\uB2C8\uB2E4."
-    description_EN: Increase ranged attack speed.
+  - description_KR: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    description_EN: Attack Speed +8%
     condition:
       rid: 2001
     effects:
     - rid: 2002
-  - description_KR: "\uC6D0\uAC70\uB9AC \uACF5\uACA9 \uC18D\uB3C4\uB97C \uB192\uC774\uACE0
-      \uCE58\uBA85\uD0C0 \uBC88\uAC1C\uC640 \uBC88\uAC1C \uD53C\uACA9 \uC801\uC758
-      \uB3CC\uD48D\uC774 \uAC01\uAC01 \uD655\uB960\uC801\uC73C\uB85C \uBC1C\uB3D9\uD569\uB2C8\uB2E4."
-    description_EN: Increase ranged attack speed; critical hits can trigger lightning,
-      and struck enemies can release wind projectiles.
+  - description_KR: "\uACF5\uACA9 \uC18D\uB3C4 +12%, \uCE58\uBA85\uD0C0 \uD655\uB960
+      +6%p"
+    description_EN: Attack Speed +12%, Critical Chance +6%p
     condition:
       rid: 4001
     effects:
     - rid: 4002
-    - rid: 4003
-  - description_KR: "\uC6D0\uAC70\uB9AC \uACF5\uACA9 \uC18D\uB3C4\uB97C \uB192\uC774\uACE0
-      \uCE58\uBA85\uD0C0 \uBC88\uAC1C\uC640 \uB3CC\uD48D\uC774 \uD655\uB960\uC801\uC73C\uB85C
-      \uBC1C\uB3D9\uD558\uBA70 \uC8FC\uAE30\uC801\uC73C\uB85C \uCD94\uAC00 \uD22C\uC0AC\uCCB4\uB97C
-      \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-    description_EN: Increase ranged attack speed, grant chances for critical lightning
-      and wind projectiles, and periodically fire an extra projectile.
+  - description_KR: "\uACF5\uACA9 \uC18D\uB3C4 +15%, \uCE58\uBA85\uD0C0 \uD655\uB960
+      +10%p, \uCE58\uBA85\uD0C0 \uD53C\uD574 +20%p"
+    description_EN: Attack Speed +15%, Critical Chance +10%p, Critical Damage +20%p
     condition:
       rid: 6001
     effects:
     - rid: 6002
-    - rid: 6003
-    - rid: 6004
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: d61a1e7a4f5a4514aa12a683bf9cc027, type: 2}
   references:
@@ -87,18 +77,10 @@ MonoBehaviour:
           value: 0.12
           valuePerLevel: 0
           isPercentage: 1
-    - rid: 4003
-      type: {class: CriticalChainLightningEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
-      data:
-        triggerChance: 0.25
-        windSpawnChance: 0.25
-        projectilePrefab: {fileID: 4542487117723958544, guid: b9966f24225e6f640b2cd9e2463f6ad1, type: 3}
-        projectileDamageRatio: 0.75
-        damageRatio: 0.25
-        searchRadius: 5
-        maxTargets: 3
-        lightningDuration: 3
-        lightningEffectPrefab: {fileID: 6856125335028078497, guid: 49e4afd1439a0e148a3ec68f9931dc41, type: 3}
+        - stat: 13
+          value: 0.06
+          valuePerLevel: 0
+          isPercentage: 0
     - rid: 6001
       type: {class: ChainSynergyCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
@@ -113,22 +95,11 @@ MonoBehaviour:
           value: 0.15
           valuePerLevel: 0
           isPercentage: 1
-    - rid: 6003
-      type: {class: CriticalChainLightningEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
-      data:
-        triggerChance: 0.25
-        windSpawnChance: 0.25
-        projectilePrefab: {fileID: 4542487117723958544, guid: b9966f24225e6f640b2cd9e2463f6ad1, type: 3}
-        projectileDamageRatio: 0.75
-        damageRatio: 0.3
-        searchRadius: 5.5
-        maxTargets: 4
-        lightningDuration: 4
-        lightningEffectPrefab: {fileID: 6856125335028078497, guid: 49e4afd1439a0e148a3ec68f9931dc41, type: 3}
-    - rid: 6004
-      type: {class: PeriodicRangedAttackProjectileEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
-      data:
-        attackInterval: 5
-        additionalProjectileCount: 1
-        damageMultiplier: 0.75
-        spreadAngle: 12
+        - stat: 13
+          value: 0.1
+          valuePerLevel: 0
+          isPercentage: 0
+        - stat: 14
+          value: 0.2
+          valuePerLevel: 0
+          isPercentage: 0

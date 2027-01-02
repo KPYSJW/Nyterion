@@ -40,7 +40,7 @@ namespace Nytherion.Gameplay.Relics.Modules
     }
 
     /// <summary>
-    /// "잔상" 세트 효과와 "메트로놈" 유물의 근접 공격 횟수·보너스를 플레이어 단위로 집계·관리합니다.
+    /// "잔상" 세트 효과와 "메트로놈"·"필름" 유물의 근접 공격 횟수·보너스를 플레이어 단위로 집계·관리합니다.
     /// 모든 효과는 근접 무기를 장착했을 때만 적용되며, 무기 교체·사망·비활성화 시 상태를 정리합니다.
     /// </summary>
     [DisallowMultipleComponent]
@@ -49,14 +49,24 @@ namespace Nytherion.Gameplay.Relics.Modules
         private readonly struct SetBonusEntry
         {
             public readonly float AttackDamageBonus;
-            public readonly int AfterimageInterval;
-            public readonly float AfterimageDamageRatio;
+            public readonly float AttackSpeedBonus;
 
-            public SetBonusEntry(float attackDamageBonus, int afterimageInterval, float afterimageDamageRatio)
+            public SetBonusEntry(float attackDamageBonus, float attackSpeedBonus)
             {
                 AttackDamageBonus = attackDamageBonus;
-                AfterimageInterval = afterimageInterval;
-                AfterimageDamageRatio = afterimageDamageRatio;
+                AttackSpeedBonus = attackSpeedBonus;
+            }
+        }
+
+        private readonly struct AfterimageFilmEntry
+        {
+            public readonly int AttackInterval;
+            public readonly float DamageRatio;
+
+            public AfterimageFilmEntry(int attackInterval, float damageRatio)
+            {
+                AttackInterval = attackInterval;
+                DamageRatio = damageRatio;
             }
         }
 
@@ -80,10 +90,12 @@ namespace Nytherion.Gameplay.Relics.Modules
         private bool subscribedPlayerDied;
 
         private readonly Dictionary<object, SetBonusEntry> setBonusEntries = new Dictionary<object, SetBonusEntry>();
+        private readonly Dictionary<object, AfterimageFilmEntry> afterimageFilmEntries = new Dictionary<object, AfterimageFilmEntry>();
         private readonly Dictionary<object, MetronomeEntry> metronomeEntries = new Dictionary<object, MetronomeEntry>();
 
         // 집계 캐시
         private float setAttackDamageBonus;
+        private float setAttackSpeedBonus;
         private int afterimageInterval;
         private float afterimageDamageRatio;
         private int metronomeInterval;
@@ -94,11 +106,14 @@ namespace Nytherion.Gameplay.Relics.Modules
         private int meleeAttackCount;
         private WeaponBase trackedWeapon;
 
-        // 근접 장착 시에만 유지하는 세트 공격력 % 스탯 수정자
+        // 근접 장착 시에만 유지하는 세트 공격력·공격 속도 % 스탯 수정자
         private StatModifier activeSetAttackDamageModifier;
         private float activeSetAttackDamageValue;
+        private StatModifier activeSetAttackSpeedModifier;
+        private float activeSetAttackSpeedValue;
 
         public float SetAttackDamageBonus => setAttackDamageBonus;
+        public float SetAttackSpeedBonus => setAttackSpeedBonus;
         public int AfterimageInterval => afterimageInterval;
         public float AfterimageDamageRatio => afterimageDamageRatio;
         public int MetronomeInterval => metronomeInterval;
@@ -107,7 +122,9 @@ namespace Nytherion.Gameplay.Relics.Modules
         public int MeleeAttackCount => meleeAttackCount;
         public bool IsSetAttackDamageApplied => activeSetAttackDamageModifier != null;
         public float AppliedSetAttackDamageValue => activeSetAttackDamageModifier != null ? activeSetAttackDamageValue : 0f;
-        public bool HasAnyActiveEffect => setBonusEntries.Count > 0 || metronomeEntries.Count > 0;
+        public bool IsSetAttackSpeedApplied => activeSetAttackSpeedModifier != null;
+        public float AppliedSetAttackSpeedValue => activeSetAttackSpeedModifier != null ? activeSetAttackSpeedValue : 0f;
+        public bool HasAnyActiveEffect => setBonusEntries.Count > 0 || afterimageFilmEntries.Count > 0 || metronomeEntries.Count > 0;
         public bool HasSubscribedEvents => subscribedPlayerCombat != null || subscribedPlayerDied;
 
         public static AfterimageRelicRuntime GetOrCreate(PlayerManager owner)
@@ -193,13 +210,12 @@ namespace Nytherion.Gameplay.Relics.Modules
         // 효과 등록 / 해제
         // ============================================================
 
-        public void ApplySetBonus(object source, float attackDamageBonus, int interval, float damageRatio)
+        public void ApplySetBonus(object source, float attackDamageBonus, float attackSpeedBonus = 0f)
         {
             if (source == null) return;
             setBonusEntries[source] = new SetBonusEntry(
                 Mathf.Max(0f, attackDamageBonus),
-                Mathf.Max(0, interval),
-                Mathf.Max(0f, damageRatio));
+                Mathf.Max(0f, attackSpeedBonus));
             RecalculateAggregates();
             SyncSubscriptions();
             SyncSetAttackDamageModifier();
@@ -217,6 +233,30 @@ namespace Nytherion.Gameplay.Relics.Modules
                 }
                 SyncSubscriptions();
                 SyncSetAttackDamageModifier();
+            }
+        }
+
+        public void ApplyAfterimageFilm(object source, int interval, float damageRatio)
+        {
+            if (source == null) return;
+            afterimageFilmEntries[source] = new AfterimageFilmEntry(
+                Mathf.Max(1, interval),
+                Mathf.Max(0f, damageRatio));
+            RecalculateAggregates();
+            SyncSubscriptions();
+        }
+
+        public void RemoveAfterimageFilm(object source)
+        {
+            if (source == null) return;
+            if (afterimageFilmEntries.Remove(source))
+            {
+                RecalculateAggregates();
+                if (!HasAnyActiveEffect)
+                {
+                    ResetAttackCount();
+                }
+                SyncSubscriptions();
             }
         }
 
@@ -248,8 +288,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         private void RecalculateAggregates()
         {
             setAttackDamageBonus = 0f;
-            afterimageInterval = 0;
-            afterimageDamageRatio = 0f;
+            setAttackSpeedBonus = 0f;
             foreach (KeyValuePair<object, SetBonusEntry> pair in setBonusEntries)
             {
                 SetBonusEntry entry = pair.Value;
@@ -257,14 +296,25 @@ namespace Nytherion.Gameplay.Relics.Modules
                 {
                     setAttackDamageBonus = entry.AttackDamageBonus;
                 }
-                if (entry.AfterimageInterval > 0 &&
-                    (afterimageInterval == 0 || entry.AfterimageInterval < afterimageInterval))
+                if (entry.AttackSpeedBonus > setAttackSpeedBonus)
                 {
-                    afterimageInterval = entry.AfterimageInterval;
+                    setAttackSpeedBonus = entry.AttackSpeedBonus;
                 }
-                if (entry.AfterimageDamageRatio > afterimageDamageRatio)
+            }
+
+            afterimageInterval = 0;
+            afterimageDamageRatio = 0f;
+            foreach (KeyValuePair<object, AfterimageFilmEntry> pair in afterimageFilmEntries)
+            {
+                AfterimageFilmEntry entry = pair.Value;
+                if (entry.AttackInterval > 0 &&
+                    (afterimageInterval == 0 || entry.AttackInterval < afterimageInterval))
                 {
-                    afterimageDamageRatio = entry.AfterimageDamageRatio;
+                    afterimageInterval = entry.AttackInterval;
+                }
+                if (entry.DamageRatio > afterimageDamageRatio)
+                {
+                    afterimageDamageRatio = entry.DamageRatio;
                 }
             }
 
@@ -342,37 +392,58 @@ namespace Nytherion.Gameplay.Relics.Modules
         {
             RefreshOwnerReferences();
 
-            bool shouldApply = isActiveAndEnabled &&
-                               setAttackDamageBonus > 0f &&
-                               playerManager != null &&
-                               IsMeleeWeaponEquipped();
+            bool meleeEquipped = isActiveAndEnabled &&
+                                 playerManager != null &&
+                                 IsMeleeWeaponEquipped();
 
-            if (!shouldApply)
+            bool shouldApplyDamage = meleeEquipped && setAttackDamageBonus > 0f;
+            if (!shouldApplyDamage)
             {
-                ClearSetAttackDamageModifier();
-                return;
+                ClearSetAttackDamageModifierOnly();
+            }
+            else if (activeSetAttackDamageModifier == null ||
+                     !Mathf.Approximately(activeSetAttackDamageValue, setAttackDamageBonus))
+            {
+                ClearSetAttackDamageModifierOnly();
+                activeSetAttackDamageModifier = new StatModifier
+                {
+                    stat = StatType.RangedDamage,
+                    value = setAttackDamageBonus,
+                    valuePerLevel = 0f,
+                    isPercentage = true
+                };
+                activeSetAttackDamageValue = setAttackDamageBonus;
+                playerManager.AddTemporaryStatModifier(activeSetAttackDamageModifier);
             }
 
-            if (activeSetAttackDamageModifier != null &&
-                Mathf.Approximately(activeSetAttackDamageValue, setAttackDamageBonus))
+            bool shouldApplySpeed = meleeEquipped && setAttackSpeedBonus > 0f;
+            if (!shouldApplySpeed)
             {
-                return;
+                ClearSetAttackSpeedModifierOnly();
             }
-
-            ClearSetAttackDamageModifier();
-
-            activeSetAttackDamageModifier = new StatModifier
+            else if (activeSetAttackSpeedModifier == null ||
+                     !Mathf.Approximately(activeSetAttackSpeedValue, setAttackSpeedBonus))
             {
-                stat = StatType.RangedDamage,
-                value = setAttackDamageBonus,
-                valuePerLevel = 0f,
-                isPercentage = true
-            };
-            activeSetAttackDamageValue = setAttackDamageBonus;
-            playerManager.AddTemporaryStatModifier(activeSetAttackDamageModifier);
+                ClearSetAttackSpeedModifierOnly();
+                activeSetAttackSpeedModifier = new StatModifier
+                {
+                    stat = StatType.RangedSpeed,
+                    value = setAttackSpeedBonus,
+                    valuePerLevel = 0f,
+                    isPercentage = true
+                };
+                activeSetAttackSpeedValue = setAttackSpeedBonus;
+                playerManager.AddTemporaryStatModifier(activeSetAttackSpeedModifier);
+            }
         }
 
         private void ClearSetAttackDamageModifier()
+        {
+            ClearSetAttackDamageModifierOnly();
+            ClearSetAttackSpeedModifierOnly();
+        }
+
+        private void ClearSetAttackDamageModifierOnly()
         {
             if (activeSetAttackDamageModifier != null)
             {
@@ -382,6 +453,19 @@ namespace Nytherion.Gameplay.Relics.Modules
                 }
                 activeSetAttackDamageModifier = null;
                 activeSetAttackDamageValue = 0f;
+            }
+        }
+
+        private void ClearSetAttackSpeedModifierOnly()
+        {
+            if (activeSetAttackSpeedModifier != null)
+            {
+                if (playerManager != null)
+                {
+                    playerManager.RemoveTemporaryStatModifier(activeSetAttackSpeedModifier);
+                }
+                activeSetAttackSpeedModifier = null;
+                activeSetAttackSpeedValue = 0f;
             }
         }
 

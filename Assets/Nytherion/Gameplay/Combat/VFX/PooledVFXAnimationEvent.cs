@@ -14,12 +14,15 @@ namespace Nytherion.GamePlay.Combat
         [SerializeField] private bool useUprightTravelDirection;
         [Tooltip("윤곽 접촉점을 대상 안쪽으로 더 이동할 픽셀 수입니다. 대상 스프라이트의 픽셀 크기를 기준으로 합니다.")]
         [SerializeField, Min(0f)] private float additionalContactInsetPixels;
+        [Tooltip("타격 이펙트의 무작위 회전과 크기 변화를 끕니다. 방향 정렬을 쓰지 않으면 항상 똑바로 섭니다.")]
+        [SerializeField] private bool disableRandomTransform;
         private Animator effectAnimator;
         private Transform contactTarget;
         private Vector3 localContactPoint;
         private static readonly List<Vector2> ContactOutline = new List<Vector2>();
 
         public bool UseUprightTravelDirection => useUprightTravelDirection;
+        public bool DisableRandomTransform => disableRandomTransform;
 
         public Vector2 GetVisibleContactPoint(Collider2D target, Vector2 fallback, Vector2 direction, out Transform anchor)
         {

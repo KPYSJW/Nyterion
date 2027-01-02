@@ -57,7 +57,7 @@ namespace Nytherion.Editor
                 globe.grantsProjectilePiercing = true;
                 EditorUtility.SetDirty(globe);
                 AssetDatabase.SaveAssetIfDirty(globe);
-                results.Add("풍요의 주머니: 투사체 +1, 원거리 피해 +5% / 황금 성배: 투사체 +2, 원거리 속도 +10% / 지구본: 적 관통");
+                results.Add("완두콩: 투사체 +1, 원거리 피해 +5% / 황금 성배: 투사체 +2, 원거리 속도 +10% / 지구본: 적 관통");
             }
 
             foreach (string path in new[]

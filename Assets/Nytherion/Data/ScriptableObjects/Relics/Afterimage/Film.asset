@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: Film
+  m_EditorClassIdentifier: 
+  relicName: Film
+  koreanName: "\uD544\uB984"
+  englishName: Film
+  description_KR: "[\uADFC\uC811 \uBB34\uAE30 \uC7A5\uCC29 \uC2DC]\n\u2022 \uADFC\uC811
+    \uACF5\uACA9 3\uD68C\uB9C8\uB2E4 \uC794\uC0C1\uC774 \uAC19\uC740 \uBC94\uC704\uC5D0
+    40% \uD53C\uD574 (\uB808\uBCA8\uB2F9 +5%p)"
+  description_EN: "[Melee Weapon Equipped]\n\u2022 Every 3rd melee attack spawns
+    an afterimage dealing 40% damage in the same area (+5%p / Lv)"
+  Image: {fileID: 21300000, guid: fe94c488a5757d64abe8cd2b3931a3c7, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: 6598991769937379334
+    effects:
+    - rid: 6598991769937379335
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 0
+  influenceZones:
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 2
+    levelAmount: 1
+  - offset: {x: -1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AfterimageSeries
+  synergySetBonusData: {fileID: 11400000, guid: a4a9a97c605fa6c45ae04b37deba19db, type: 2}
+  unlockMilestoneID: 
+  keywords: 32768
+  references:
+    version: 2
+    RefIds:
+    - rid: 6598991769937379334
+      type: {class: MeleeWeaponCondition, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data: 
+    - rid: 6598991769937379335
+      type: {class: AfterimageFilmRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        attackInterval: 3
+        baseDamageRatio: 0.4
+        damageRatioPerLevel: 0.05

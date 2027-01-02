@@ -44,6 +44,7 @@ namespace Nytherion.Editor
             if (data.HasValidAnimation)
             {
                 EditorGUI.BeginChangeCheck();
+                previewWave = EditorGUILayout.Popup("미리보기 파동", previewWave, WaveLabels);
                 previewFrame = EditorGUILayout.IntSlider("확인할 이미지 프레임", Mathf.Clamp(previewFrame, 0, data.explosionFrames.Length - 1),
                     0, data.explosionFrames.Length - 1);
                 previewZoom = EditorGUILayout.Slider("미리보기 확대", previewZoom, 0.25f, 2f);
@@ -60,7 +61,7 @@ namespace Nytherion.Editor
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("explosionVisualOffset"), new GUIContent("이미지 위치 보정"));
                 if (serializedObject.ApplyModifiedProperties()) RepaintPreview();
             }
-            else EditorGUILayout.HelpBox("폭발 이미지 프레임을 연결하면 미리보기가 표시됩니다.", MessageType.Warning);
+            else EditorGUILayout.HelpBox("폭발 이미지 프레임을 연결하고, 파동별 배열의 장수와 빈(null) 프레임이 없는지 확인해 주세요.", MessageType.Warning);
 
             EditorGUI.BeginChangeCheck();
             showScenePreview = EditorGUILayout.Toggle("씬 뷰에서도 범위 보기", showScenePreview);
@@ -91,7 +92,8 @@ namespace Nytherion.Editor
             GUI.BeginClip(rect);
             Vector2 floor = new Vector2(rect.width * 0.5f, rect.height * 0.65f);
             float pixelsPerUnit = Mathf.Min(rect.width, rect.height) * 0.3f * previewZoom;
-            Sprite sprite = data.explosionFrames[previewFrame];
+            Sprite[] waveFrames = data.GetWaveFrames(previewWave);
+            Sprite sprite = waveFrames[Mathf.Clamp(previewFrame, 0, waveFrames.Length - 1)];
             Rect spriteRect = GetSpriteWorldRect(sprite, Vector2.zero, data);
             Rect imageRect = new Rect(floor.x + spriteRect.xMin * pixelsPerUnit, floor.y - spriteRect.yMax * pixelsPerUnit,
                 spriteRect.width * pixelsPerUnit, spriteRect.height * pixelsPerUnit);
@@ -160,7 +162,8 @@ namespace Nytherion.Editor
                 Vector3 floor = center + Vector3.right * data.GetRingRadius(wave);
                 if (sceneView.in2DMode && Event.current.type == EventType.Repaint)
                 {
-                    Sprite sprite = data.explosionFrames[previewFrame];
+                    Sprite[] waveFrames = data.GetWaveFrames(wave);
+                    Sprite sprite = waveFrames[Mathf.Clamp(previewFrame, 0, waveFrames.Length - 1)];
                     Rect worldRect = GetSpriteWorldRect(sprite, floor, data);
                     Vector2 topLeft = HandleUtility.WorldToGUIPoint(new Vector3(worldRect.xMin, worldRect.yMax, center.z));
                     Vector2 bottomRight = HandleUtility.WorldToGUIPoint(new Vector3(worldRect.xMax, worldRect.yMin, center.z));

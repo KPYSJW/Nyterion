@@ -3,6 +3,7 @@ using Nytherion.Core.Enums;
 using Nytherion.Core.Interfaces;
 using Nytherion.Core.Managers;
 using Nytherion.Core.Utils;
+using Nytherion.UI.RelicBoard;
 using Nytherion.UI.Relics.Gacha;
 using UnityEngine;
 using VContainer;
@@ -22,6 +23,7 @@ namespace Nytherion.UI.Controllers
         private CurrencyDataManager currencyDataManager;
         private EventManager eventManager;
         private RelicGachaPresentationView presentationView;
+        private RelicTooltip gachaTooltip;
 
         [Inject]
         public void Construct(
@@ -63,9 +65,12 @@ namespace Nytherion.UI.Controllers
 
             if (presentationView != null)
             {
-                if (gameSceneUIRefs != null && gameSceneUIRefs.RelicTooltip != null)
+                // 복제 시 Awake가 ConfigureAsStandaloneClone 이전에 실행되지 않도록 먼저 비활성화한다.
+                presentationView.gameObject.SetActive(false);
+                EnsureGachaTooltip();
+                if (gachaTooltip != null)
                 {
-                    presentationView.BindTooltip(gameSceneUIRefs.RelicTooltip);
+                    presentationView.BindTooltip(gachaTooltip);
                 }
                 presentationView.OnDrawRequested -= HandleDrawRequested;
                 presentationView.OnDrawRequested += HandleDrawRequested;
@@ -73,7 +78,6 @@ namespace Nytherion.UI.Controllers
                 presentationView.OnCloseRequested += Close;
                 presentationView.OnSoundRequested -= PlayUISound;
                 presentationView.OnSoundRequested += PlayUISound;
-                presentationView.gameObject.SetActive(false);
             }
 
             if (currencyDataManager != null)
@@ -114,8 +118,46 @@ namespace Nytherion.UI.Controllers
                 presentationView.gameObject.SetActive(false);
             }
 
-            gameSceneUIRefs?.RelicTooltip?.Hide();
+            gachaTooltip?.Hide();
             base.Close();
+        }
+
+        /// <summary>
+        /// 원본 유물 툴팁(DescArea)을 씬에서 옮기지 않고 한 번만 복제해 뽑기 화면 최상단에 둔다.
+        /// </summary>
+        private void EnsureGachaTooltip()
+        {
+            if (gachaTooltip != null || presentationView == null || gameSceneUIRefs == null || gameSceneUIRefs.RelicTooltip == null)
+            {
+                return;
+            }
+
+            Transform existing = presentationView.transform.Find("RelicGachaTooltip");
+            if (existing != null)
+            {
+                gachaTooltip = existing.GetComponent<RelicTooltip>();
+                if (gachaTooltip != null)
+                {
+                    gachaTooltip.ConfigureAsStandaloneClone();
+                    existing.SetAsLastSibling();
+                    return;
+                }
+            }
+
+            gachaTooltip = Instantiate(gameSceneUIRefs.RelicTooltip, presentationView.transform, false);
+            gachaTooltip.name = "RelicGachaTooltip";
+            gachaTooltip.ConfigureAsStandaloneClone();
+
+            RectTransform tooltipRect = gachaTooltip.transform as RectTransform;
+            if (tooltipRect != null)
+            {
+                tooltipRect.anchorMin = Vector2.zero;
+                tooltipRect.anchorMax = Vector2.one;
+                tooltipRect.offsetMin = Vector2.zero;
+                tooltipRect.offsetMax = Vector2.zero;
+                tooltipRect.localScale = Vector3.one;
+                tooltipRect.SetAsLastSibling();
+            }
         }
 
         private void HandleDrawRequested(int count)

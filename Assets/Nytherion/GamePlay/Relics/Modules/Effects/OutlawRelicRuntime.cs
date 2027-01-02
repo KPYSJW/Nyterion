@@ -25,19 +25,22 @@ namespace Nytherion.Gameplay.Relics.Modules
             public readonly float ReloadAttackSpeedDuration;
             public readonly bool LastShotGuaranteedCrit;
             public readonly float LastShotDamageBonus;
+            public readonly float AllShotsDamageBonus;
 
             public SetBonusEntry(
                 float reloadDurationReduction,
                 float reloadAttackSpeedBonus,
                 float reloadAttackSpeedDuration,
                 bool lastShotGuaranteedCrit,
-                float lastShotDamageBonus)
+                float lastShotDamageBonus,
+                float allShotsDamageBonus)
             {
                 ReloadDurationReduction = reloadDurationReduction;
                 ReloadAttackSpeedBonus = reloadAttackSpeedBonus;
                 ReloadAttackSpeedDuration = reloadAttackSpeedDuration;
                 LastShotGuaranteedCrit = lastShotGuaranteedCrit;
                 LastShotDamageBonus = lastShotDamageBonus;
+                AllShotsDamageBonus = allShotsDamageBonus;
             }
         }
 
@@ -66,6 +69,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         private float reloadAttackSpeedDuration;
         private bool lastShotGuaranteedCrit;
         private float lastShotDamageBonus;
+        private float allShotsDamageBonus;
 
         // 4세트 재장전 완료 공속 버프 상태
         private StatModifier activeReloadAttackSpeedModifier;
@@ -87,6 +91,7 @@ namespace Nytherion.Gameplay.Relics.Modules
         public float ReloadAttackSpeedDuration => reloadAttackSpeedDuration;
         public bool LastShotGuaranteedCrit => lastShotGuaranteedCrit;
         public float LastShotDamageBonus => lastShotDamageBonus;
+        public float AllShotsDamageBonus => allShotsDamageBonus;
         public bool IsReloadAttackSpeedBuffActive => activeReloadAttackSpeedModifier != null && reloadAttackSpeedRemaining > 0f;
         public float ReloadAttackSpeedRemaining => IsReloadAttackSpeedBuffActive ? reloadAttackSpeedRemaining : 0f;
         public bool IsPonchoReductionApplied => appliedPonchoHealth != null && appliedPonchoMultiplier > 0f;
@@ -275,7 +280,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             float attackSpeedBonus,
             float attackSpeedDuration,
             bool guaranteedCritLastShot,
-            float lastShotBonus)
+            float lastShotBonus,
+            float allShotsBonus = 0f)
         {
             if (source == null) return;
             setBonusEntries[source] = new SetBonusEntry(
@@ -283,7 +289,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                 Mathf.Max(0f, attackSpeedBonus),
                 Mathf.Max(0f, attackSpeedDuration),
                 guaranteedCritLastShot,
-                Mathf.Max(0f, lastShotBonus));
+                Mathf.Max(0f, lastShotBonus),
+                Mathf.Max(0f, allShotsBonus));
             RecalculateAggregates();
             if (reloadAttackSpeedBonus <= 0f || reloadAttackSpeedDuration <= 0f)
             {
@@ -344,6 +351,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             reloadAttackSpeedDuration = 0f;
             lastShotGuaranteedCrit = false;
             lastShotDamageBonus = 0f;
+            allShotsDamageBonus = 0f;
             foreach (KeyValuePair<object, SetBonusEntry> pair in setBonusEntries)
             {
                 SetBonusEntry entry = pair.Value;
@@ -357,6 +365,8 @@ namespace Nytherion.Gameplay.Relics.Modules
                     lastShotGuaranteedCrit = true;
                 if (entry.LastShotDamageBonus > lastShotDamageBonus)
                     lastShotDamageBonus = entry.LastShotDamageBonus;
+                if (entry.AllShotsDamageBonus > allShotsDamageBonus)
+                    allShotsDamageBonus = entry.AllShotsDamageBonus;
             }
         }
 
@@ -366,7 +376,7 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         public float EvaluateShotDamageMultiplier(bool isFirstShot, bool isLastShot)
         {
-            float bonus = 0f;
+            float bonus = allShotsDamageBonus;
             if (isFirstShot) bonus += totalFirstShotDamageBonus;
             if (isLastShot) bonus += lastShotDamageBonus;
             return 1f + bonus;

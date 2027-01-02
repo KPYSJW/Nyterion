@@ -29,9 +29,9 @@ namespace Nytherion.Editor
         private const string ThermalShockPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/ThermalShockTranscendence.asset";
 
         private const string Tier7DescriptionKr =
-            "공격에 냉기를 부여하고 확률적으로 냉기를 소모해 추가 피해를 주며, 소모할 때 서리 파편을 발사합니다.";
+            "공격에 냉기를 5초간 부여하고, 냉기 상태의 적을 공격하면 70% 확률로 냉기를 소모해 공격력의 80% 추가 피해를 줍니다.";
         private const string Tier7DescriptionEn =
-            "Attacks apply Ice and can consume it to deal additional damage, firing frost shards when consumed.";
+            "Attacks apply Ice for 5s and have a 70% chance to consume Ice on chilled enemies for 80% additional damage.";
 
         private const BindingFlags NonPublicInstance = BindingFlags.NonPublic | BindingFlags.Instance;
 
@@ -47,12 +47,6 @@ namespace Nytherion.Editor
             if (frostSet == null)
             {
                 throw new InvalidOperationException("FrostWardenSet.asset을 찾지 못했습니다.");
-            }
-
-            RelicTranscendenceData iceSplinterData = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(IceSplinterPath);
-            if (iceSplinterData == null)
-            {
-                throw new InvalidOperationException("IceSplinterTranscendence.asset을 찾지 못했습니다.");
             }
 
             if (frostSet.bonusModules == null || frostSet.bonusModules.Count < 2)
@@ -74,17 +68,7 @@ namespace Nytherion.Editor
                 throw new InvalidOperationException("만년서리 5세트의 FrostSetBonusEffect를 찾지 못했습니다.");
             }
 
-            IceSplinterEffect sourceSplinter = iceSplinterData.effectModules?
-                .Where(module => module != null && module.effects != null)
-                .SelectMany(module => module.effects)
-                .OfType<IceSplinterEffect>()
-                .FirstOrDefault();
-            if (sourceSplinter == null)
-            {
-                throw new InvalidOperationException("IceSplinterTranscendence.asset의 IceSplinterEffect를 찾지 못했습니다.");
-            }
-
-            // 기존 3·5단계 모듈과 rid는 그대로 두고, 7단계 모듈만 새 인스턴스로 구성합니다.
+            // 기존 3·5단계 모듈과 rid는 그대로 두고, 7단계 모듈만 새 수치(확률 70%, 추가 피해 80%, 파편 없음)로 구성합니다.
             RelicEffectModule tier7Module = new RelicEffectModule
             {
                 description_KR = Tier7DescriptionKr,
@@ -100,21 +84,14 @@ namespace Nytherion.Editor
                     new FrostSetBonusEffect
                     {
                         chillDuration = tier5FrostEffect.chillDuration,
-                        shatterChance = tier5FrostEffect.shatterChance,
-                        enableShatter = tier5FrostEffect.enableShatter,
-                        shatterDamageRatio = tier5FrostEffect.shatterDamageRatio,
+                        shatterChance = 0.7f,
+                        enableShatter = true,
+                        shatterDamageRatio = 0.8f,
                         shatterRadius = tier5FrostEffect.shatterRadius,
                         maxShatterTargets = tier5FrostEffect.maxShatterTargets,
                         shatterEffectPrefab = tier5FrostEffect.shatterEffectPrefab,
                         shardTexture = tier5FrostEffect.shardTexture,
                         shardHitEffect = tier5FrostEffect.shardHitEffect
-                    },
-                    new IceSplinterEffect
-                    {
-                        projectileTexture = sourceSplinter.projectileTexture,
-                        shardDamageRatio = 0.35f,
-                        maxShardTargets = 2,
-                        searchRadius = 7f
                     }
                 }
             };

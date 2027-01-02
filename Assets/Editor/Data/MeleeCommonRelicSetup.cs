@@ -168,8 +168,8 @@ namespace Nytherion.Editor
             new RelicSpec(
                 "WyvernEmblem",
                 "Wyvern Emblem",
-                "비룡의 문양",
-                "Wyvern Emblem",
+                "쌍절곤",
+                "Nunchaku",
                 Rarity.Rare,
                 "[근접 무기 장착 시]\n• 공격 속도 +15% (레벨당 +3%)",
                 "[Melee Weapon Equipped]\n• Attack Speed +15% (+3% / Lv)",

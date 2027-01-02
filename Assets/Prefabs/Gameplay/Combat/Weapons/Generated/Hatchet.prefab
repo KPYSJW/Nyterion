@@ -101,17 +101,68 @@ MonoBehaviour:
   weaponData: {fileID: 0}
   damageMultiplier: 1
   animator: {fileID: 974060567025610035}
-  elementEffects: {fileID: 11400000, guid: 7a2e5f08ccd2fef6fa6fbdea53729ea8, type: 2}
+  chainHop:
+    enabled: 0
+    startTick: 2
+    maxTargets: 2
+    returnTick: 7
+    damageRatio: 1.3
+    firstRange: 88
+    firstHalfAngle: 60
+    hopRange: 64
+    maxReach: 88
+    baseFrames:
+      ringFront: []
+      ringBack: []
+      links: []
+    epicFrames:
+      ringFront: []
+      ringBack: []
+      links: []
+    legendaryFrames:
+      ringFront: []
+      ringBack: []
+      links: []
+  chargedAttack:
+    step:
+      name: 
+      poses: []
+      effects: []
+      hits: []
+      sounds: []
+      bodyFrames: []
+      rewindFrames: []
+      bodyGrowTicks: 0
+      bodyShrinkTicks: 0
+      bodyFollowsPose: 0
+      raritySideScale: []
+    minCharge: 0.99
+    gatherFrames: []
+    glowFrames: []
+    shake: 1.6
+    pull: 0
+    auraFrames: []
+    beam:
+      tick: 0
+      muzzle: 36
+      headStart: 72
+      headSpeed: 60.8
+      headLength: 40
+      holdTicks: 11
+      headFrames: []
+      startFrames: []
+      bodyFrames: []
   comboSteps:
   - name: "\uCC0D\uAE30"
     poses:
-    - angle: 78.0
+    - angle: 78
       reach: 1.2
       flip: 0
       grip: 18
-      secondAngle: 78.0
+      secondAngle: 78
       secondReach: 1.2
       secondFlip: 0
+      side: 0
     - angle: 106.5
       reach: -0.5
       flip: 0
@@ -119,20 +170,23 @@ MonoBehaviour:
       secondAngle: 106.5
       secondReach: -0.5
       secondFlip: 0
-    - angle: 135.0
+      side: 0
+    - angle: 135
       reach: -2.2
       flip: 0
       grip: 18
-      secondAngle: 135.0
+      secondAngle: 135
       secondReach: -2.2
       secondFlip: 0
-    - angle: 148.0
-      reach: -3.0
+      side: 0
+    - angle: 148
+      reach: -3
       flip: 0
       grip: 18
-      secondAngle: 148.0
-      secondReach: -3.0
+      secondAngle: 148
+      secondReach: -3
       secondFlip: 0
+      side: 0
     - angle: -24
       reach: 9
       flip: 0
@@ -140,6 +194,7 @@ MonoBehaviour:
       secondAngle: -24
       secondReach: 9
       secondFlip: 0
+      side: 0
     - angle: -37
       reach: 8
       flip: 0
@@ -147,6 +202,7 @@ MonoBehaviour:
       secondAngle: -37
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -42
       reach: 8
       flip: 0
@@ -154,6 +210,7 @@ MonoBehaviour:
       secondAngle: -42
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -44
       reach: 8
       flip: 0
@@ -161,6 +218,7 @@ MonoBehaviour:
       secondAngle: -44
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -44
       reach: 8
       flip: 0
@@ -168,6 +226,7 @@ MonoBehaviour:
       secondAngle: -44
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -43
       reach: 8
       flip: 0
@@ -175,6 +234,7 @@ MonoBehaviour:
       secondAngle: -43
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -41
       reach: 8
       flip: 0
@@ -182,6 +242,7 @@ MonoBehaviour:
       secondAngle: -41
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -38
       reach: 8
       flip: 0
@@ -189,38 +250,76 @@ MonoBehaviour:
       secondAngle: -38
       secondReach: 8
       secondFlip: 0
+      side: 0
     effects:
     - tick: 4
       offset: {x: 0, y: 0}
       angle: 0
       frames:
-      - {fileID: 305320518, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320519, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320520, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320521, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
+      - {fileID: 1237133498, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
+      - {fileID: -1341137191, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
+      - {fileID: -1840207190, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
+      - {fileID: 232688438, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
+      - {fileID: -725698268, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
+      - {fileID: -1758376707, guid: da48b3c521f8a9946ba576e2be096a09, type: 3}
       epicFrames:
-      - {fileID: 125032660, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032661, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032662, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032663, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
+      - {fileID: 1323423471, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
+      - {fileID: 18381707, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
+      - {fileID: 476930850, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
+      - {fileID: 1114790958, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
+      - {fileID: 734527980, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
+      - {fileID: 1137585729, guid: 6ab14c180f8e88e4b85496f37f318ecf, type: 3}
       legendaryFrames:
-      - {fileID: 214256497, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256498, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256499, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256500, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
+      - {fileID: -1098691865, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      - {fileID: 818903145, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      - {fileID: -87517575, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      - {fileID: 961020291, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      - {fileID: 808997835, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      - {fileID: -281406829, guid: bee3ee6bf68f411448216fd683603e2f, type: 3}
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
+      ground: 0
+      groundCenter: 0
+      groundPull: 0
+      keepPlaying: 0
+      behindOwner: 0
+      aboveWeapon: 0
+      orderOffset: 0
+      travelStart: 0
+      travelSpeed: 0
+      rarityFrames: []
     hits:
     - tick: 4
       activeTicks: 2
       damageRatio: 1
       shape: 0
       range: 45
+      forwardOffset: 0
       arcCenter: 5
       arcAngle: 190
       lineWidth: 16
       lineStart: -8
+      followsBeam: 0
+      reverseHitEffect: 0
+      hitEffectPrefab: {fileID: 0}
+      hitEffectFrames: []
+      hitEffectRarityFrames: []
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 3
       set: 0
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
   - name: "\uAC78\uC5B4 \uC62C\uB9AC\uAE30"
     poses:
     - angle: -53.8
@@ -230,13 +329,15 @@ MonoBehaviour:
       secondAngle: -53.8
       secondReach: 4.6
       secondFlip: 1
-    - angle: -84.0
+      side: 0
+    - angle: -84
       reach: 1.5
       flip: 1
       grip: 18
-      secondAngle: -84.0
+      secondAngle: -84
       secondReach: 1.5
       secondFlip: 1
+      side: 0
     - angle: -114.2
       reach: -1.6
       flip: 1
@@ -244,13 +345,15 @@ MonoBehaviour:
       secondAngle: -114.2
       secondReach: -1.6
       secondFlip: 1
-    - angle: -128.0
-      reach: -3.0
+      side: 0
+    - angle: -128
+      reach: -3
       flip: 1
       grip: 18
-      secondAngle: -128.0
-      secondReach: -3.0
+      secondAngle: -128
+      secondReach: -3
       secondFlip: 1
+      side: 0
     - angle: 30
       reach: 9
       flip: 1
@@ -258,6 +361,7 @@ MonoBehaviour:
       secondAngle: 30
       secondReach: 9
       secondFlip: 1
+      side: 0
     - angle: 43
       reach: 8
       flip: 1
@@ -265,6 +369,7 @@ MonoBehaviour:
       secondAngle: 43
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 48
       reach: 8
       flip: 1
@@ -272,6 +377,7 @@ MonoBehaviour:
       secondAngle: 48
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 50
       reach: 8
       flip: 1
@@ -279,6 +385,7 @@ MonoBehaviour:
       secondAngle: 50
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 50
       reach: 8
       flip: 1
@@ -286,6 +393,7 @@ MonoBehaviour:
       secondAngle: 50
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 49
       reach: 8
       flip: 1
@@ -293,6 +401,7 @@ MonoBehaviour:
       secondAngle: 49
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 47
       reach: 8
       flip: 1
@@ -300,6 +409,7 @@ MonoBehaviour:
       secondAngle: 47
       secondReach: 8
       secondFlip: 1
+      side: 0
     - angle: 45
       reach: 8
       flip: 1
@@ -307,38 +417,76 @@ MonoBehaviour:
       secondAngle: 45
       secondReach: 8
       secondFlip: 1
+      side: 0
     effects:
     - tick: 4
       offset: {x: 0, y: 0}
       angle: 0
       frames:
-      - {fileID: 305320522, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320523, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320524, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320525, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
+      - {fileID: -1968760997, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
+      - {fileID: -819522823, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
+      - {fileID: -1695711727, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
+      - {fileID: -1144032589, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
+      - {fileID: -1267767464, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
+      - {fileID: -2099220769, guid: c3ae587c59c1cc949a02ce8127d763b7, type: 3}
       epicFrames:
-      - {fileID: 125032664, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032665, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032666, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032667, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
+      - {fileID: 604336458, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
+      - {fileID: 868800775, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
+      - {fileID: -581931883, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
+      - {fileID: -297381135, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
+      - {fileID: -1252472134, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
+      - {fileID: 921478502, guid: 1689c1e28c4cf294bbd9524c795d0307, type: 3}
       legendaryFrames:
-      - {fileID: 214256501, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256502, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256503, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256504, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
+      - {fileID: 949314533, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      - {fileID: 474440105, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      - {fileID: -2027043688, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      - {fileID: 382755669, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      - {fileID: -1178843740, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      - {fileID: -1016889895, guid: 76a27982c2d32fb4dbe3d788ec857eb8, type: 3}
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
+      ground: 0
+      groundCenter: 0
+      groundPull: 0
+      keepPlaying: 0
+      behindOwner: 0
+      aboveWeapon: 0
+      orderOffset: 0
+      travelStart: 0
+      travelSpeed: 0
+      rarityFrames: []
     hits:
     - tick: 4
       activeTicks: 2
       damageRatio: 1
       shape: 0
       range: 45
+      forwardOffset: 0
       arcCenter: -5
       arcAngle: 190
       lineWidth: 16
       lineStart: -8
+      followsBeam: 0
+      reverseHitEffect: 0
+      hitEffectPrefab: {fileID: 0}
+      hitEffectFrames: []
+      hitEffectRarityFrames: []
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 3
       set: 0
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
   - name: "\uD06C\uAC8C \uD328\uAE30"
     poses:
     - angle: 54.3
@@ -348,6 +496,7 @@ MonoBehaviour:
       secondAngle: 54.3
       secondReach: 3.6
       secondFlip: 0
+      side: 0
     - angle: 65.9
       reach: 2.6
       flip: 0
@@ -355,6 +504,7 @@ MonoBehaviour:
       secondAngle: 65.9
       secondReach: 2.6
       secondFlip: 0
+      side: 0
     - angle: 82.7
       reach: 1.1
       flip: 0
@@ -362,6 +512,7 @@ MonoBehaviour:
       secondAngle: 82.7
       secondReach: 1.1
       secondFlip: 0
+      side: 0
     - angle: 102.5
       reach: -0.6
       flip: 0
@@ -369,6 +520,7 @@ MonoBehaviour:
       secondAngle: 102.5
       secondReach: -0.6
       secondFlip: 0
+      side: 0
     - angle: 123.5
       reach: -2.4
       flip: 0
@@ -376,6 +528,7 @@ MonoBehaviour:
       secondAngle: 123.5
       secondReach: -2.4
       secondFlip: 0
+      side: 0
     - angle: 143.3
       reach: -4.1
       flip: 0
@@ -383,6 +536,7 @@ MonoBehaviour:
       secondAngle: 143.3
       secondReach: -4.1
       secondFlip: 0
+      side: 0
     - angle: 160.1
       reach: -5.6
       flip: 0
@@ -390,6 +544,7 @@ MonoBehaviour:
       secondAngle: 160.1
       secondReach: -5.6
       secondFlip: 0
+      side: 0
     - angle: 171.7
       reach: -6.6
       flip: 0
@@ -397,13 +552,15 @@ MonoBehaviour:
       secondAngle: 171.7
       secondReach: -6.6
       secondFlip: 0
-    - angle: 176.0
-      reach: -7.0
+      side: 0
+    - angle: 176
+      reach: -7
       flip: 0
       grip: 18
-      secondAngle: 176.0
-      secondReach: -7.0
+      secondAngle: 176
+      secondReach: -7
       secondFlip: 0
+      side: 0
     - angle: 2
       reach: 13
       flip: 0
@@ -411,6 +568,7 @@ MonoBehaviour:
       secondAngle: 2
       secondReach: 13
       secondFlip: 0
+      side: 0
     - angle: -27
       reach: 13
       flip: 0
@@ -418,6 +576,7 @@ MonoBehaviour:
       secondAngle: -27
       secondReach: 13
       secondFlip: 0
+      side: 0
     - angle: -39
       reach: 11
       flip: 0
@@ -425,6 +584,7 @@ MonoBehaviour:
       secondAngle: -39
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -44
       reach: 11
       flip: 0
@@ -432,6 +592,7 @@ MonoBehaviour:
       secondAngle: -44
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -46
       reach: 11
       flip: 0
@@ -439,6 +600,7 @@ MonoBehaviour:
       secondAngle: -46
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -46
       reach: 11
       flip: 0
@@ -446,6 +608,7 @@ MonoBehaviour:
       secondAngle: -46
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -46
       reach: 11
       flip: 0
@@ -453,6 +616,7 @@ MonoBehaviour:
       secondAngle: -46
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -45
       reach: 11
       flip: 0
@@ -460,6 +624,7 @@ MonoBehaviour:
       secondAngle: -45
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -43
       reach: 11
       flip: 0
@@ -467,6 +632,7 @@ MonoBehaviour:
       secondAngle: -43
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -40
       reach: 11
       flip: 0
@@ -474,6 +640,7 @@ MonoBehaviour:
       secondAngle: -40
       secondReach: 11
       secondFlip: 0
+      side: 0
     - angle: -36
       reach: 11
       flip: 0
@@ -481,61 +648,98 @@ MonoBehaviour:
       secondAngle: -36
       secondReach: 11
       secondFlip: 0
+      side: 0
     effects:
     - tick: 9
       offset: {x: 0, y: 0}
       angle: 0
       frames:
-      - {fileID: 305320526, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320527, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320528, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320529, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320530, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320531, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
+      - {fileID: 1163700206, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: -746700056, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: -2027004156, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: -1129015745, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: -666693264, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: -1219832941, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
+      - {fileID: 1767376687, guid: 12b54017878ba88488329c1e44ed742c, type: 3}
       epicFrames:
-      - {fileID: 125032668, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032669, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032670, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032671, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032672, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032673, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
+      - {fileID: 1529720511, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: 53813955, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: 1754432682, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: -1399233716, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: -2920789, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: 1877027001, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
+      - {fileID: 1821986389, guid: 51c9495f40c7eb840a613a451f98de38, type: 3}
       legendaryFrames:
-      - {fileID: 214256505, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256506, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256507, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256508, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256509, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256510, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
+      - {fileID: 362920950, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: -1321623237, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: 74789010, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: -1153833301, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: -1587490343, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: -68982567, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      - {fileID: -423349954, guid: fea93e7e8e5277647a25b7730d2e852c, type: 3}
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
+      ground: 0
+      groundCenter: 0
+      groundPull: 0
+      keepPlaying: 0
+      behindOwner: 0
+      aboveWeapon: 0
+      orderOffset: 0
+      travelStart: 0
+      travelSpeed: 0
+      rarityFrames: []
     hits:
     - tick: 9
       activeTicks: 3
       damageRatio: 2
       shape: 0
       range: 55
+      forwardOffset: 0
       arcCenter: 10
       arcAngle: 200
       lineWidth: 16
       lineStart: -8
+      followsBeam: 0
+      reverseHitEffect: 0
+      hitEffectPrefab: {fileID: 0}
+      hitEffectFrames: []
+      hitEffectRarityFrames: []
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 7
       set: 1
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
   dashStep:
     name: "\uB300\uC2DC \uD68C\uC804 \uBCA0\uAE30"
     poses:
-    - angle: 85.0
-      reach: 0.0
+    - angle: 85
+      reach: 0
       flip: 0
       grip: 18
-      secondAngle: 85.0
-      secondReach: 0.0
+      secondAngle: 85
+      secondReach: 0
       secondFlip: 0
-    - angle: 105.0
-      reach: -2.0
+      side: 0
+    - angle: 105
+      reach: -2
       flip: 0
       grip: 18
-      secondAngle: 105.0
-      secondReach: -2.0
+      secondAngle: 105
+      secondReach: -2
       secondFlip: 0
+      side: 0
     - angle: -5
       reach: 8
       flip: 0
@@ -543,6 +747,7 @@ MonoBehaviour:
       secondAngle: -5
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -125
       reach: 8
       flip: 0
@@ -550,6 +755,7 @@ MonoBehaviour:
       secondAngle: -125
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -225
       reach: 8
       flip: 0
@@ -557,6 +763,7 @@ MonoBehaviour:
       secondAngle: -225
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -264
       reach: 8
       flip: 0
@@ -564,6 +771,7 @@ MonoBehaviour:
       secondAngle: -264
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -276
       reach: 8
       flip: 0
@@ -571,6 +779,7 @@ MonoBehaviour:
       secondAngle: -276
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -282
       reach: 8
       flip: 0
@@ -578,6 +787,7 @@ MonoBehaviour:
       secondAngle: -282
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -285
       reach: 8
       flip: 0
@@ -585,6 +795,7 @@ MonoBehaviour:
       secondAngle: -285
       secondReach: 8
       secondFlip: 0
+      side: 0
     - angle: -286
       reach: 8
       flip: 0
@@ -592,43 +803,135 @@ MonoBehaviour:
       secondAngle: -286
       secondReach: 8
       secondFlip: 0
+      side: 0
     effects:
     - tick: 2
       offset: {x: 0, y: 0}
       angle: 0
       frames:
-      - {fileID: 305320532, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320533, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320534, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320535, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
-      - {fileID: 305320536, guid: c3cf146eca8e8c10bccde5747313d574, type: 3}
+      - {fileID: 1843172201, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
+      - {fileID: 590479085, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
+      - {fileID: -1454694219, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
+      - {fileID: -1900124408, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
+      - {fileID: 2048852976, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
+      - {fileID: 428622065, guid: 15572870e0235bb408e390b6ba314dd4, type: 3}
       epicFrames:
-      - {fileID: 125032674, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032675, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032676, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032677, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
-      - {fileID: 125032678, guid: 17df7d437d0b366e992dcb723b2c1a27, type: 3}
+      - {fileID: 154380764, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
+      - {fileID: 233804425, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
+      - {fileID: -1679134087, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
+      - {fileID: 1094139895, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
+      - {fileID: 2024219845, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
+      - {fileID: 825202743, guid: 336798837d1299746bfa80dfe0e7de00, type: 3}
       legendaryFrames:
-      - {fileID: 214256511, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256512, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256513, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256514, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
-      - {fileID: 214256515, guid: 6cf6a712a1dc27a7ddb5559f85205560, type: 3}
+      - {fileID: 791944186, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      - {fileID: -104879749, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      - {fileID: 44135952, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      - {fileID: 463521937, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      - {fileID: -1186725197, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      - {fileID: -1407056655, guid: 177d7921bf4494741b58ceb1fadfc456, type: 3}
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
+      ground: 0
+      groundCenter: 0
+      groundPull: 0
+      keepPlaying: 0
+      behindOwner: 0
+      aboveWeapon: 0
+      orderOffset: 0
+      travelStart: 0
+      travelSpeed: 0
+      rarityFrames: []
     hits:
     - tick: 2
       activeTicks: 3
       damageRatio: 1.4
       shape: 0
       range: 47
+      forwardOffset: 0
       arcCenter: 0
       arcAngle: 360
       lineWidth: 16
       lineStart: -8
+      followsBeam: 0
+      reverseHitEffect: 0
+      hitEffectPrefab: {fileID: 0}
+      hitEffectFrames: []
+      hitEffectRarityFrames: []
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 1
       set: 1
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
   comboResetTime: 0.6
   dashAttackWindow: 0.35
+  lockedStepIndex: -1
+  lockedStepSpeed: 0.7
+  lockedStepSize: 1.1
+  lockedStepSizePerLevel: 0.05
+  lockedStepDamageBonus: 0.6
+  lockedStepDamagePerLevel: 0.4
+  flurrySteps: []
+  flurryTicksPerStab: 3
+  flurryReleaseTime: 0.18
+  flurryDamagePerLevel: 0.05
+  flurryHidesWeapon: 1
+  flurryVolume: 0.6
+  flurryHitEffectScale: 0.7
+  constantSpinStep:
+    name: 
+    poses: []
+    effects: []
+    hits: []
+    sounds: []
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
+  constantSpinReleaseTime: 0.3
+  constantSpinDamagePerLevel: 0.05
+  constantSpinTurnsPerSecond: 4
+  constantSpinEffectFps: 50
+  constantSpinEffectAlpha: 0.75
+  constantSpinHidesWeapon: 1
+  constantSpinEffectBehindOwner: 0
+  constantSpinVolume: 0.4
+  constantSpinHitEffectScale: 0.7
+  constantSpinHitEffectPrefab: {fileID: 0}
+  waveStepIndices: 
+  wavePrefab: {fileID: 0}
+  waveDelayTicks: 1
+  waveStartDistance: 24
+  waveDamageRatio: 0.7
+  waveDamagePerLevel: 0.1
+  replacedStepIndex: -1
+  replacementStep:
+    name: 
+    poses: []
+    effects: []
+    hits: []
+    sounds: []
+    bodyFrames: []
+    rewindFrames: []
+    bodyGrowTicks: 0
+    bodyShrinkTicks: 0
+    bodyFollowsPose: 0
+    raritySideScale: []
+  replacementDamagePerLevel: 0.05
+  tipRelicDamageBonus: 1
+  tipRelicDamagePerLevel: 0.1
   idlePose:
     angle: 65
     reach: 2
@@ -637,16 +940,12 @@ MonoBehaviour:
     secondAngle: 65
     secondReach: 2
     secondFlip: 0
+    side: 0
   handOffset: {x: 0, y: -2}
   recoverTime: 0.12
   hasSecondBlade: 0
-  lockedStepIndex: -1
-  waveStepIndices: []
-  wavePrefab: {fileID: 0}
-  waveDelayTicks: 1
-  waveStartDistance: 24
-  waveDamageRatio: 0.7
-  waveDamagePerLevel: 0.1
+  scaleWithRange: 0
+  idleFloat: 0
   swingSounds:
   - clips:
     - {fileID: 8300000, guid: d0c15752355ed8fd694b961da9d31edc, type: 3}
@@ -662,8 +961,15 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 9403e0ef54f5f201de4b78aab5b70629, type: 3}
     - {fileID: 8300000, guid: 9e2f780fee29f33e6789ab6310f70383, type: 3}
     volume: 0.5
+  elementEffects: {fileID: 11400000, guid: 7a2e5f08ccd2fef6fa6fbdea53729ea8, type: 2}
   referenceCooldown: 0.4
   maxPace: 3
+  raritySizeMultipliers:
+  - 1
+  - 1.08
+  - 1.16
+  - 1.25
+  - 1.35
   baseAttackSizeMultiplier: 0.65
   maxSizeMultiplier: 2
 --- !u!95 &974060567025610035

@@ -49,9 +49,13 @@ namespace Nytherion.GamePlay.Combat
             // 최대 차징(chargePercent=1) 시 1.0 ~ 1.4
             float minScale = Mathf.Lerp(0.6f, 1.0f, chargePercent);
             float maxScale = Mathf.Lerp(1.0f, 1.4f, chargePercent);
-            float randomScale = fixedScale ?? Random.Range(minScale, maxScale);
+            bool keepTransform = effectPrefab.TryGetComponent<PooledVFXAnimationEvent>(out var effectSettings) &&
+                effectSettings.DisableRandomTransform;
+            float randomScale = fixedScale ?? (keepTransform ? 1f : Random.Range(minScale, maxScale));
             
-            Quaternion targetRotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
+            Quaternion targetRotation = keepTransform
+                ? Quaternion.identity
+                : Quaternion.Euler(0, 0, Random.Range(0f, 360f));
             if (alignToDirection && direction.HasValue && ((Vector2)direction.Value).sqrMagnitude > 0.000001f)
             {
                 Vector3 facing = direction.Value;

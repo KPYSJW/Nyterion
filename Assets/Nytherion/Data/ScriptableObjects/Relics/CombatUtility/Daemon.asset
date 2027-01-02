@@ -20,7 +20,7 @@ MonoBehaviour:
     \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing homing
     dark bolts"
-  Image: {fileID: 21300000, guid: 3fd7d29f3cbb41f19173dbc92263c766, type: 3}
+  Image: {fileID: 21300000, guid: c9e8b453b6a5a3e4db76514106dd2f1f, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -78,12 +78,19 @@ MonoBehaviour:
     - rid: 7025403621137746616
       type: {class: DaemonRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: 3fd7d29f3cbb41f19173dbc92263c766, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: -3136508981714226879, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        companionFrames:
+        - {fileID: -3136508981714226879, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        - {fileID: 620245199937414845, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        - {fileID: -1643991314707586175, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        - {fileID: -2578312296194895972, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        - {fileID: 6545489979613319197, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        - {fileID: -2454899571684857220, guid: 0d53641b1da205a46a33ac164f82b7ab, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

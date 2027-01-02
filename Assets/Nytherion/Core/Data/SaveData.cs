@@ -149,6 +149,7 @@ namespace Nytherion.Core.Data
         public bool failed;
         public bool rewardGranted;
         public float countdown;
+        public float remainingTime;
         public List<CrystalDefenseEnemySaveData> pending = new();
         public List<CrystalDefenseEnemySaveData> enemies = new();
     }

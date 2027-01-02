@@ -20,29 +20,29 @@ MonoBehaviour:
   badgeBackgroundColor: {r: 0.12, g: 0.38, b: 0.42, a: 0.96}
   badgeTextColor: {r: 0.86, g: 1, b: 0.96, a: 1}
   description_KR: "\uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C\uB97C \uC644\uD654\uD558\uACE0
-    \uB3C4\uD0C4 \uD22C\uC0AC\uCCB4\uB97C \uAC15\uD654\uD569\uB2C8\uB2E4."
-  description_EN: Reduce ricochet damage loss and enhance bouncing projectiles.
+    \uB3C4\uD0C4 \uD22C\uC0AC\uCCB4\uC758 \uC18D\uB3C4\uC640 \uD53C\uD574\uB97C \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Reduces ricochet damage loss and enhances bouncing projectile speed
+    and damage.
   synergySeriesId: TrickshotEngineerSeries
   bonusModules:
   - description_KR: "\uCCAB \uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C 25%, \uC774\uD6C4
       \uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C 10%"
-    description_EN: First ricochet loses 25% damage; later ricochets lose 10%
+    description_EN: First ricochet loses 25% damage; later ricochets lose 10%.
     condition:
       rid: 3001
     effects:
     - rid: 3002
   - description_KR: "\uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C \uC5C6\uC74C. \uB3C4\uD0C4\uD560
-      \uB54C\uB9C8\uB2E4 \uC18D\uB3C4 10% \uC99D\uAC00"
-    description_EN: Ricochets no longer lose damage and gain 10% speed per bounce.
+      \uB54C\uB9C8\uB2E4 \uC18D\uB3C4 +10%"
+    description_EN: Ricochets no longer lose damage and gain +10% speed per bounce.
     condition:
       rid: 5001
     effects:
     - rid: 5002
-  - description_KR: "\uB3C4\uD0C4\uD560 \uB54C\uB9C8\uB2E4 \uC18D\uB3C4\uC640 \uD53C\uD574
-      10% \uC99D\uAC00. \uCDA9\uB3CC \uC2DC \uD53C\uD574 35%\uC758 \uCD94\uAC00 \uD0C4\uD658
-      2\uBC1C \uBC1C\uC0AC(\uB3C4\uD0C4 \uBD88\uAC00)"
-    description_EN: Ricochets gain 10% speed and damage per bounce. Collisions fire
-      2 extra shots at 35% damage; extra shots cannot ricochet.
+  - description_KR: "\uB3C4\uD0C4 \uD53C\uD574 \uAC10\uC18C \uC5C6\uC74C. \uB3C4\uD0C4\uD560
+      \uB54C\uB9C8\uB2E4 \uC18D\uB3C4\uC640 \uD53C\uD574 +15%"
+    description_EN: Ricochets no longer lose damage and gain +15% speed and damage
+      per bounce.
     condition:
       rid: 7001
     effects:
@@ -93,7 +93,7 @@ MonoBehaviour:
       data:
         firstBounceDamageMultiplier: 1
         laterBounceDamageMultiplier: 1
-        bounceSpeedMultiplier: 1.1
-        bounceDamageIncreaseMultiplier: 1.1
-        extraProjectileCount: 2
-        extraProjectileDamageRatio: 0.35
+        bounceSpeedMultiplier: 1.15
+        bounceDamageIncreaseMultiplier: 1.15
+        extraProjectileCount: 0
+        extraProjectileDamageRatio: 0

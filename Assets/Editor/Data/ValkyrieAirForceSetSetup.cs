@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Nytherion.Core.Utils;
 using Nytherion.Data.ScriptableObjects.Relics;
 using Nytherion.GamePlay.Combat;
+using Nytherion.GamePlay.Relics;
 using Nytherion.Gameplay.Relics.Modules;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -24,6 +25,10 @@ namespace Nytherion.Editor
         public const string SetAssetPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/AirForceSet.asset";
 
         private const string RelicFolder = "Assets/Nytherion/Data/ScriptableObjects/Relics/CombatUtility/";
+        private const string RelicSpriteFolder = "Assets/Nytherion/Art/Relics/Sprites/CombatUtility/";
+        private const string DatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Relics/RelicDatabase.asset";
+        private const string DroneControllerAssetPath = RelicFolder + "DroneController.asset";
+        private const string DroneControllerIconPath = RelicSpriteFolder + "DroneController.png";
         private const string UiFolder = "Assets/Nytherion/Art/UI/Relics/";
         private const string SetIconPath = UiFolder + "AirForceIcon.png";
         private const string EmblemPath = UiFolder + "Window/Relic_Emblem_AirForce.png";
@@ -42,7 +47,7 @@ namespace Nytherion.Editor
 
         private static readonly string[] RelicNames =
         {
-            "DroneBombBay", "DroneBurstFeeder", "DroneEmergencyButton", "DroneFocusCrystal",
+            "DroneBombBay", "DroneBurstFeeder", "DroneController", "DroneEmergencyButton", "DroneFocusCrystal",
             "DroneGuidedMissile", "DronePlasmaMagazine", "DroneRotaryBarrel", "DroneShieldCore", "DroneThruster"
         };
 
@@ -84,12 +89,12 @@ namespace Nytherion.Editor
             set.filterBase = ImportUiSprite(FilterBasePath, 100f);
             set.badgeBackgroundColor = new Color32(38, 58, 96, 245);
             set.badgeTextColor = Color.white;
-            set.description_KR = "발키리의 기동력을 높이고 호위 드론을 부릅니다.";
-            set.description_EN = "Boosts Valkyrie's mobility and calls in escort drones.";
+            set.description_KR = "발키리 탑승 중 이동 속도와 공격력을 강화합니다.";
+            set.description_EN = "Boosts move speed and attack damage while riding Valkyrie.";
             set.synergySeriesId = SeriesId;
             set.linkedTranscendenceEffects ??= new List<RelicTranscendenceData>();
 
-            RelicEffectModule Tier(int count, int drones, string kr, string en) => new RelicEffectModule
+            RelicEffectModule Tier(int count, float attackBonus, string kr, string en) => new RelicEffectModule
             {
                 description_KR = kr,
                 description_EN = en,
@@ -104,25 +109,22 @@ namespace Nytherion.Editor
                     new AirForceSetBonusEffect
                     {
                         mountedMoveSpeedBonus = 0.08f,
-                        escortDroneCount = drones,
-                        escortDronePrefab = escort,
-                        escortProjectilePrefab = bullet,
-                        escortPlasmaProjectilePrefab = plasmaBullet,
-                        escortMuzzlePrefab = muzzle,
-                        escortPlasmaMuzzlePrefab = plasmaMuzzle
+                        mountedAttackDamageBonus = attackBonus
                     }
                 }
             };
             set.bonusModules = new List<RelicEffectModule>
             {
-                Tier(2, 0, "발키리 탑승 중 이동 속도 +8%", "+8% move speed while riding Valkyrie"),
-                Tier(4, 1, "발키리 탑승 중 이동 속도 +8%, 함께 공격하는 호위 드론 1대",
-                    "+8% move speed while riding Valkyrie, 1 escort drone that attacks with you"),
-                Tier(6, 2, "발키리 탑승 중 이동 속도 +8%, 함께 공격하는 호위 드론 2대",
-                    "+8% move speed while riding Valkyrie, 2 escort drones that attack with you")
+                Tier(2, 0f, "발키리 탑승 중 이동 속도 +8%", "+8% move speed while riding Valkyrie"),
+                Tier(4, 0.12f, "발키리 탑승 중 이동 속도 +8%, 공격력 +12%",
+                    "+8% move speed and +12% attack damage while riding Valkyrie"),
+                Tier(6, 0.20f, "발키리 탑승 중 이동 속도 +8%, 공격력 +20%",
+                    "+8% move speed and +20% attack damage while riding Valkyrie")
             };
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssetIfDirty(set);
+
+            CreateOrUpdateDroneControllerRelic(set, escort, bullet, plasmaBullet, muzzle, plasmaMuzzle);
 
             foreach (string relicName in RelicNames)
             {
@@ -136,19 +138,113 @@ namespace Nytherion.Editor
 
             RegisterLocalization(set);
             AssetDatabase.SaveAssets();
+            RelicGachaSync.SyncRelicsToGachaPools(false);
+        }
+
+        private static void CreateOrUpdateDroneControllerRelic(
+            RelicSetBonusData set,
+            GameObject escort,
+            GameObject bullet,
+            GameObject plasmaBullet,
+            GameObject muzzle,
+            GameObject plasmaMuzzle)
+        {
+            Sprite icon = ImportUiSprite(DroneControllerIconPath, 32f);
+            RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(DroneControllerAssetPath);
+            if (relic == null)
+            {
+                relic = ScriptableObject.CreateInstance<RelicData>();
+                AssetDatabase.CreateAsset(relic, DroneControllerAssetPath);
+            }
+
+            relic.relicName = "DroneController";
+            relic.koreanName = "조종기";
+            relic.englishName = "Drone Controller";
+            relic.description_KR = "[발키리 탑승 중]\n• 함께 공격하는 호위 드론 1대 소환, 4레벨부터 2대\n• 드론은 발키리 한 발의 30% 피해 (레벨당 +3%p)";
+            relic.description_EN = "[While Riding Valkyrie]\n• Summons 1 escort drone that attacks with you, 2 drones from Lv 4\n• Drones deal 30% of Valkyrie's shot damage (+3%p / Lv)";
+            relic.Image = icon;
+            relic.rarity = Nytherion.Core.Enums.Rarity.Epic;
+            relic.level = 1;
+            relic.isDisabled = false;
+            relic.saveOnly = false;
+            relic.shape = new List<Vector2Int> { Vector2Int.zero };
+            relic.preserveCustomInfluenceZones = true;
+            relic.influenceZones = new List<InfluenceZone>
+            {
+                new InfluenceZone { offset = new Vector2Int(1, 0), type = InfluenceType.LevelUp, levelAmount = 2 },
+                new InfluenceZone { offset = new Vector2Int(0, 1), type = InfluenceType.LevelUp, levelAmount = 1 },
+                new InfluenceZone { offset = new Vector2Int(-1, 0), type = InfluenceType.LevelUp, levelAmount = 1 },
+                new InfluenceZone { offset = new Vector2Int(0, -1), type = InfluenceType.LevelDown, levelAmount = 1 },
+                new InfluenceZone { offset = new Vector2Int(1, -1), type = InfluenceType.LevelDown, levelAmount = 1 }
+            };
+            relic.synergySeriesId = SeriesId;
+            relic.synergySetBonusData = set;
+            relic.unlockMilestoneID = string.Empty;
+            relic.keywords = Nytherion.Core.Enums.RelicKeyword.Summon | Nytherion.Core.Enums.RelicKeyword.WeaponSpecific;
+            relic.effectModules = new List<RelicEffectModule>
+            {
+                new RelicEffectModule
+                {
+                    description_KR = string.Empty,
+                    description_EN = string.Empty,
+                    condition = null,
+                    effects = new List<RelicEffectBase>
+                    {
+                        new DroneControllerRelicEffect
+                        {
+                            baseEscortCount = 1,
+                            twoDroneUnlockLevel = 4,
+                            upgradedEscortCount = 2,
+                            baseDamageRatio = 0.30f,
+                            damageRatioPerLevel = 0.03f,
+                            escortDronePrefab = escort,
+                            escortProjectilePrefab = bullet,
+                            escortPlasmaProjectilePrefab = plasmaBullet,
+                            escortMuzzlePrefab = muzzle,
+                            escortPlasmaMuzzlePrefab = plasmaMuzzle
+                        }
+                    }
+                }
+            };
+            EditorUtility.SetDirty(relic);
+            AssetDatabase.SaveAssetIfDirty(relic);
+
+            RelicDatabaseSO database = AssetDatabase.LoadAssetAtPath<RelicDatabaseSO>(DatabasePath);
+            if (database != null)
+            {
+                database.allRelics ??= new List<RelicData>();
+                if (!database.allRelics.Contains(relic))
+                {
+                    database.allRelics.Add(relic);
+                    EditorUtility.SetDirty(database);
+                }
+            }
         }
 
         private static Sprite ImportUiSprite(string path, float pixelsPerUnit)
         {
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("세트 아이콘 임포터 누락: " + path);
-            if (!Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit) || importer.filterMode != FilterMode.Point ||
-                importer.textureCompression != TextureImporterCompression.Uncompressed || importer.mipmapEnabled)
+            if (importer == null)
             {
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            }
+            if (importer == null) throw new InvalidOperationException("세트 아이콘 임포터 누락: " + path);
+            if (importer.textureType != TextureImporterType.Sprite ||
+                importer.spriteImportMode != SpriteImportMode.Single ||
+                !Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit) ||
+                importer.filterMode != FilterMode.Point ||
+                importer.textureCompression != TextureImporterCompression.Uncompressed ||
+                importer.mipmapEnabled ||
+                !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
                 importer.spritePixelsPerUnit = pixelsPerUnit;
                 importer.filterMode = FilterMode.Point;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
                 importer.SaveAndReimport();
             }
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);

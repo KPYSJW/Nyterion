@@ -352,8 +352,8 @@ namespace Nytherion.Editor
                 },
                 new RelicEffectModule
                 {
-                    description_KR = "무법자 재장전 시간 -20%, 재장전 완료 시 3초간 공격 속도 +20%, 마지막 탄 확정 치명타 및 피해 +100%",
-                    description_EN = "Outlaw reload time -20%, +20% attack speed for 3s on reload completion, last round guaranteed crit and +100% damage",
+                    description_KR = "무법자 재장전 시간 -20%, 재장전 완료 시 3초간 공격 속도 +20%, 무법자 공격 피해 +20%",
+                    description_EN = "Outlaw reload time -20%, +20% attack speed for 3s on reload completion, Outlaw attack damage +20%",
                     condition = new ChainSynergyCondition
                     {
                         targetSeriesId = SeriesId,
@@ -367,8 +367,9 @@ namespace Nytherion.Editor
                             reloadDurationReductionRatio = 0.20f,
                             reloadAttackSpeedBonus = 0.20f,
                             reloadAttackSpeedDuration = 3f,
-                            lastShotGuaranteedCrit = true,
-                            lastShotDamageBonus = 1.0f
+                            lastShotGuaranteedCrit = false,
+                            lastShotDamageBonus = 0f,
+                            allShotsDamageBonus = 0.20f
                         }
                     }
                 }

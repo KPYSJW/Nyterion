@@ -211,13 +211,21 @@ namespace Nytherion.Gameplay.Relics.Modules
         private bool airForceSetActive;
         private bool airForceSetPendingRemove;
         private float airForceMoveSpeedBonus;
-        private int airForceEscortCount;
+        private float airForceAttackDamageBonus;
+        private StatModifier appliedAirForceMoveSpeedMod;
+        private StatModifier appliedAirForceAttackDamageMod;
+
+        // === B10. 조종기 (DroneController) ===
+        private object droneControllerSource;
+        private bool droneControllerActive;
+        private bool droneControllerPendingRemove;
+        private int droneControllerEscortCount;
+        private float droneControllerDamageRatio = ValkyrieEscortDrone.BaseDamageRatio;
         private GameObject escortDronePrefab;
         private GameObject escortProjectilePrefab;
         private GameObject escortPlasmaProjectilePrefab;
         private GameObject escortMuzzlePrefab;
         private GameObject escortPlasmaMuzzlePrefab;
-        private StatModifier appliedAirForceMoveSpeedMod;
         private readonly List<ValkyrieEscortDrone> activeEscortDrones = new List<ValkyrieEscortDrone>(2);
         private bool escortsSnapPending;
         private Vector3 lastEscortPlayerPos;
@@ -237,7 +245,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             }
         }
 
-        private bool IsAirForceEffective => airForceSetActive && (IsMounted || IsAirForcePreservedForEmergency);
+        private bool IsAirForceMoveSpeedEffective => airForceSetActive && (IsMounted || IsAirForcePreservedForEmergency);
+        private bool IsAirForceAttackDamageEffective => airForceSetActive && IsMounted;
+        private bool IsEscortDroneEffective => droneControllerActive && (IsMounted || IsAirForcePreservedForEmergency);
 
         public void NotifyEmergencyStateChanged()
         {
@@ -321,7 +331,10 @@ namespace Nytherion.Gameplay.Relics.Modules
 
         public bool IsAirForceSetActive => airForceSetActive;
         public float AirForceMoveSpeedBonus => airForceSetActive ? airForceMoveSpeedBonus : 0f;
-        public int TargetEscortDroneCount => IsAirForceEffective ? airForceEscortCount : 0;
+        public float AirForceAttackDamageBonus => airForceSetActive ? airForceAttackDamageBonus : 0f;
+        public bool IsDroneControllerActive => droneControllerActive;
+        public float DroneControllerDamageRatio => droneControllerActive ? droneControllerDamageRatio : 0f;
+        public int TargetEscortDroneCount => IsEscortDroneEffective ? droneControllerEscortCount : 0;
         public int ActiveEscortDroneCount => activeEscortDrones.Count;
         public IReadOnlyList<ValkyrieEscortDrone> ActiveEscortDrones => activeEscortDrones;
 
@@ -1906,26 +1919,15 @@ namespace Nytherion.Gameplay.Relics.Modules
         public void ApplyAirForceSetBonus(
             object source,
             float moveSpeedBonus,
-            int escortCount,
-            GameObject dronePrefab,
-            GameObject projectilePrefab,
-            GameObject plasmaProjectilePrefab,
-            GameObject muzzlePrefab,
-            GameObject plasmaMuzzlePrefab)
+            float attackDamageBonus = 0f)
         {
             airForceSetSource = source;
             airForceSetActive = true;
             airForceSetPendingRemove = false;
             airForceMoveSpeedBonus = Mathf.Max(0f, moveSpeedBonus);
-            airForceEscortCount = Mathf.Clamp(escortCount, 0, 2);
-            escortDronePrefab = dronePrefab;
-            escortProjectilePrefab = projectilePrefab;
-            escortPlasmaProjectilePrefab = plasmaProjectilePrefab;
-            escortMuzzlePrefab = muzzlePrefab;
-            escortPlasmaMuzzlePrefab = plasmaMuzzlePrefab;
+            airForceAttackDamageBonus = Mathf.Max(0f, attackDamageBonus);
 
             RefreshAirForceModifiers();
-            SyncEscortDrones();
         }
 
         public void RequestRemoveAirForceSetBonus(object source)
@@ -1940,13 +1942,55 @@ namespace Nytherion.Gameplay.Relics.Modules
             airForceSetActive = false;
             airForceSetPendingRemove = false;
             airForceMoveSpeedBonus = 0f;
-            airForceEscortCount = 0;
+            airForceAttackDamageBonus = 0f;
+            RefreshAirForceModifiers();
+        }
+
+        // ============================================================
+        // B10. 조종기 (DroneController)
+        // ============================================================
+        public void ApplyDroneController(
+            object source,
+            int escortCount,
+            float damageRatio,
+            GameObject dronePrefab,
+            GameObject projectilePrefab,
+            GameObject plasmaProjectilePrefab,
+            GameObject muzzlePrefab,
+            GameObject plasmaMuzzlePrefab)
+        {
+            droneControllerSource = source;
+            droneControllerActive = true;
+            droneControllerPendingRemove = false;
+            droneControllerEscortCount = Mathf.Clamp(escortCount, 0, 2);
+            droneControllerDamageRatio = Mathf.Max(0f, damageRatio);
+            escortDronePrefab = dronePrefab;
+            escortProjectilePrefab = projectilePrefab;
+            escortPlasmaProjectilePrefab = plasmaProjectilePrefab;
+            escortMuzzlePrefab = muzzlePrefab;
+            escortPlasmaMuzzlePrefab = plasmaMuzzlePrefab;
+
+            SyncEscortDrones();
+        }
+
+        public void RequestRemoveDroneController(object source)
+        {
+            if (droneControllerSource != source) return;
+            droneControllerPendingRemove = true;
+        }
+
+        private void CompleteRemoveDroneController()
+        {
+            droneControllerSource = null;
+            droneControllerActive = false;
+            droneControllerPendingRemove = false;
+            droneControllerEscortCount = 0;
+            droneControllerDamageRatio = ValkyrieEscortDrone.BaseDamageRatio;
             escortDronePrefab = null;
             escortProjectilePrefab = null;
             escortPlasmaProjectilePrefab = null;
             escortMuzzlePrefab = null;
             escortPlasmaMuzzlePrefab = null;
-            RefreshAirForceModifiers();
             DespawnAllEscortDrones();
         }
 
@@ -1964,27 +2008,46 @@ namespace Nytherion.Gameplay.Relics.Modules
                 playerManager.RemoveTemporaryStatModifier(appliedAirForceMoveSpeedMod);
                 appliedAirForceMoveSpeedMod = null;
             }
+            if (appliedAirForceAttackDamageMod != null)
+            {
+                playerManager.RemoveTemporaryStatModifier(appliedAirForceAttackDamageMod);
+                appliedAirForceAttackDamageMod = null;
+            }
 
-            if (!IsAirForceEffective || !isActiveAndEnabled || airForceMoveSpeedBonus <= 0f)
+            if (!isActiveAndEnabled)
             {
                 return;
             }
 
-            appliedAirForceMoveSpeedMod = new StatModifier
+            if (IsAirForceMoveSpeedEffective && airForceMoveSpeedBonus > 0f)
             {
-                stat = StatType.MoveSpeed,
-                value = airForceMoveSpeedBonus,
-                isPercentage = true
-            };
-            playerManager.AddTemporaryStatModifier(appliedAirForceMoveSpeedMod);
+                appliedAirForceMoveSpeedMod = new StatModifier
+                {
+                    stat = StatType.MoveSpeed,
+                    value = airForceMoveSpeedBonus,
+                    isPercentage = true
+                };
+                playerManager.AddTemporaryStatModifier(appliedAirForceMoveSpeedMod);
+            }
+
+            if (IsAirForceAttackDamageEffective && airForceAttackDamageBonus > 0f)
+            {
+                appliedAirForceAttackDamageMod = new StatModifier
+                {
+                    stat = StatType.RangedDamage,
+                    value = airForceAttackDamageBonus,
+                    isPercentage = true
+                };
+                playerManager.AddTemporaryStatModifier(appliedAirForceAttackDamageMod);
+            }
         }
 
         private void SyncEscortDrones()
         {
             // 해제 예약 중에는 그대로 두어 유물 재계산(Remove→Apply)으로 드론이 다시 생성되지 않게 합니다.
-            int desired = (isActiveAndEnabled && IsAirForceEffective &&
+            int desired = (isActiveAndEnabled && IsEscortDroneEffective &&
                 (playerHealth == null || playerHealth.CurrentHealth > 0f) && escortDronePrefab != null)
-                ? airForceEscortCount
+                ? droneControllerEscortCount
                 : 0;
 
             for (int i = activeEscortDrones.Count - 1; i >= desired; i--)
@@ -2011,7 +2074,8 @@ namespace Nytherion.Gameplay.Relics.Modules
             while (activeEscortDrones.Count < desired)
             {
                 int slotIdx = activeEscortDrones.Count;
-                GameObject obj = Instantiate(escortDronePrefab);
+                GameObject obj = Instantiate(escortDronePrefab, transform);
+                obj.transform.SetParent(null, false);
                 obj.name = $"{escortDronePrefab.name}_{slotIdx}";
                 if (obj.scene != gameObject.scene)
                 {
@@ -2125,7 +2189,7 @@ namespace Nytherion.Gameplay.Relics.Modules
                 : (referenceValkyrieData != null
                     ? Mathf.Max(0f, referenceValkyrieData.damage * playerManager.GetWeaponDamageMultiplier(referenceValkyrieData))
                     : GetPlayerAttackPower(playerManager));
-            float shotDamage = baseShotDamage * ValkyrieEscortDrone.BaseDamageRatio;
+            float shotDamage = baseShotDamage * droneControllerDamageRatio;
             if (rotaryBarrelActive) shotDamage *= rotaryDamageMultiplier;
             if (plasmaMagazineActive) shotDamage *= plasmaDirectDamageMultiplier;
 
@@ -2219,6 +2283,7 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (rotaryBarrelPendingRemove) CompleteRemoveRotaryBarrel();
             if (guidedMissilePendingRemove) CompleteRemoveGuidedMissile();
             if (airForceSetPendingRemove) CompleteRemoveAirForceSetBonus();
+            if (droneControllerPendingRemove) CompleteRemoveDroneController();
         }
 
         public void StepSimulation(float deltaTime, bool forceCombatForBombSpawn = false, Vector2? overrideLaserAim = null)
@@ -2685,6 +2750,9 @@ namespace Nytherion.Gameplay.Relics.Modules
             if (airForceSetActive && !airForceSetPendingRemove)
             {
                 RefreshAirForceModifiers();
+            }
+            if (droneControllerActive && !droneControllerPendingRemove)
+            {
                 escortsSnapPending = true;
                 SyncEscortDrones();
             }
@@ -2743,6 +2811,11 @@ namespace Nytherion.Gameplay.Relics.Modules
                 {
                     playerManager.RemoveTemporaryStatModifier(appliedAirForceMoveSpeedMod);
                     appliedAirForceMoveSpeedMod = null;
+                }
+                if (appliedAirForceAttackDamageMod != null)
+                {
+                    playerManager.RemoveTemporaryStatModifier(appliedAirForceAttackDamageMod);
+                    appliedAirForceAttackDamageMod = null;
                 }
             }
             appliedThrusterModifiers.Clear();

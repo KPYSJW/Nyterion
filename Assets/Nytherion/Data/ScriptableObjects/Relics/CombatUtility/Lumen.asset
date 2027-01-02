@@ -20,7 +20,7 @@ MonoBehaviour:
     \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing piercing
     light bolts"
-  Image: {fileID: 21300000, guid: 056dd8f6fdef2e940b55263b57cda441, type: 3}
+  Image: {fileID: 21300000, guid: e11d362a0c36b574ebe186adaeca7594, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -78,12 +78,19 @@ MonoBehaviour:
     - rid: 7025403621137746614
       type: {class: LumenRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: 056dd8f6fdef2e940b55263b57cda441, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: -1138980179590370813, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        companionFrames:
+        - {fileID: -1138980179590370813, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        - {fileID: 8260216892055928431, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        - {fileID: -2025486987816747883, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        - {fileID: -1389988795941864712, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        - {fileID: 1757834571264720057, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        - {fileID: 1766494528119202285, guid: 401e2a6a084b2fa42b18e622375775f2, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

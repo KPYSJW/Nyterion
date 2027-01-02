@@ -20,7 +20,7 @@ MonoBehaviour:
     \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing returning
     curse bolts"
-  Image: {fileID: 21300000, guid: fe5a018112ff41049ad54bed1db32298, type: 3}
+  Image: {fileID: 21300000, guid: d5f8a5ea7af81a6408f31268815556d0, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -78,12 +78,19 @@ MonoBehaviour:
     - rid: 7025403621137746615
       type: {class: MalleusRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: fe5a018112ff41049ad54bed1db32298, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: 1109795686617790502, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        companionFrames:
+        - {fileID: 1109795686617790502, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        - {fileID: -9179932602897181177, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        - {fileID: 7671022922176724469, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        - {fileID: -8013936808135753438, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        - {fileID: -7217273862565830665, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        - {fileID: -6372923795230524502, guid: 167474555f69ac84bace66ec7ab968f0, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

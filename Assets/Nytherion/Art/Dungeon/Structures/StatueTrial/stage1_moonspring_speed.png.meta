@@ -1,0 +1,2204 @@
+fileFormatVersion: 2
+guid: bdd65e39b7e61f84f983ef424f90dc22
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a11e6dc91ec2c10800000000000000
+      internalID: 2030245595773475455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_01
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f81b590a2f643e0800000000000000
+      internalID: -2069700207210033395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_02
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379ea9efb420272f0800000000000000
+      internalID: -976715643768608397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_03
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23740c5646c7ebc00800000000000000
+      internalID: 918308144675833650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97054a0bb896c0250800000000000000
+      internalID: 5912216459515547769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b6355383826af90800000000000000
+      internalID: -6942817553667101940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e973f4f07a1025200800000000000000
+      internalID: 167197953194145694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb999d0f3d0a0ba70800000000000000
+      internalID: 8840742900667619774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_08
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1071fc63e8ec4e20800000000000000
+      internalID: 3336297487457677340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_09
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a883d8ca7327b0a0800000000000000
+      internalID: -6865980096640743262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_10
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1036a0b05dab830800000000000000
+      internalID: 4087813855187763676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_11
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 644
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b098a15dc5119f0800000000000000
+      internalID: -499516013318436007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811eec083a9c742a0800000000000000
+      internalID: -6753207412140875496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_13
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4958f60d3013542c0800000000000000
+      internalID: -4448095164506864236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_14
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005e1ea2046a259e0800000000000000
+      internalID: -1634060920254503680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2c9c95ad6f53080800000000000000
+      internalID: -9208182445419412752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b1db2f0a607cf10800000000000000
+      internalID: 2289806223878200178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_17
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57272ae2d656b35f0800000000000000
+      internalID: -775914991183039883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_18
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ccbf29f25e9d950800000000000000
+      internalID: 6474457931813997702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_19
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5507f83b8aa6d9e0800000000000000
+      internalID: -1596901502923373221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_20
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553f7fb14972eb630800000000000000
+      internalID: 3944633840701010773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_21
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80789b93f5a3dffb0800000000000000
+      internalID: -4612466262692755704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_22
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ac5161a0a748db0800000000000000
+      internalID: -4790569919876576666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_23
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 552
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00576193128b00a0800000000000000
+      internalID: -6914289782341808117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6ce9d40e5c87010800000000000000
+      internalID: 1186916068977723125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_25
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cacc10822ba5fd10800000000000000
+      internalID: 2158819761060629191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_26
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6cc5e79564e4280800000000000000
+      internalID: -9057224450409445675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de80bb6d9a1cd2580800000000000000
+      internalID: -8850204757516941075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_28
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a380f194b5a8a300800000000000000
+      internalID: 263642773162328996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_29
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f0b3d7c992e8e00800000000000000
+      internalID: 1048821515316563832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_30
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c554c0a366a9414d0800000000000000
+      internalID: -3164734874283391652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_31
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242bc0b26d93b29a0800000000000000
+      internalID: -6256843665293135294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_32
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd167861e12eb8170800000000000000
+      internalID: 8181881766903505372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_33
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079a2e8c386837e90800000000000000
+      internalID: -7029126692826076816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_34
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b7a85037f420730800000000000000
+      internalID: 3963817977472252747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_35
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 460
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b953e8ace6241d00800000000000000
+      internalID: 942421019914885558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f9d09a90e06d240800000000000000
+      internalID: 4816052286173060989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_37
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e61e47eac669400800000000000000
+      internalID: 330571119199350412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_38
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6f4ba88274cd2c0800000000000000
+      internalID: -4405568096023808329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_39
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7e3624235f0e700800000000000000
+      internalID: 567723149259696083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_40
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3b1fa5dcc7dfc20800000000000000
+      internalID: 3241884528212554710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_41
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9498721f5bb4420800000000000000
+      internalID: 2615384055973759478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_42
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49de421d2fa84260800000000000000
+      internalID: 7082103022155651407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_43
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9084a56d4d0d445c0800000000000000
+      internalID: -4232028137273538551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_44
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174e4c530383e2b30800000000000000
+      internalID: 4264407676878120049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_45
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd5494651d5e7920800000000000000
+      internalID: 2989929549083729353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_46
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53bb102a0e0d77e0800000000000000
+      internalID: -1766240042208218276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_47
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 368
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b786ca19fefdc2f0800000000000000
+      internalID: -950823600455776333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91afb7f7444690e40800000000000000
+      internalID: 5623135855108160025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_49
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e91209da71b3b3b0800000000000000
+      internalID: -5497855578904323611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_50
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b07a6648e7b1960800000000000000
+      internalID: 7573786305476627202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_51
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad712a57f17e97780800000000000000
+      internalID: -8684656284103731238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_52
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8520b8ec46052da70800000000000000
+      internalID: 8850224611628614232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_53
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf347e7ee2380450800000000000000
+      internalID: 6055145698904784842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_54
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c5f428d9497c810800000000000000
+      internalID: 1785559181492706403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_55
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842643eee72e44750800000000000000
+      internalID: 6288400014506222152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_56
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3634b97650f73ae0800000000000000
+      internalID: -1569521690915621316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_57
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2dad3dab0c1b3e0800000000000000
+      internalID: -2039637247571340577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_58
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8125fde594c6a17a0800000000000000
+      internalID: -6405688457601002984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_59
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 276
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e118e464624e5e70800000000000000
+      internalID: 9105788495546814945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b9d9020d0c85030800000000000000
+      internalID: 3483746311904009073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_61
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab4d798725cc6840800000000000000
+      internalID: 5218762841816648618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_62
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff9263a64da5ebe0800000000000000
+      internalID: -1448561186229280779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_63
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435a588f3dcec0a50800000000000000
+      internalID: 6488821558285804852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_64
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033aa24dbd0914f80800000000000000
+      internalID: -8124052978967862480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_65
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964b83341f0cf4640800000000000000
+      internalID: 5066480248262538345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_66
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6962ad1cb91a1e30800000000000000
+      internalID: 4474917475487738222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_67
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39b5d63c7465b950800000000000000
+      internalID: 6464183324818913594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_68
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edafff6041dfb1d00800000000000000
+      internalID: 944626809322863326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_69
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace71d2d0ce1dd5c0800000000000000
+      internalID: -4189158264865194294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_70
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f105fcc73fd66d0800000000000000
+      internalID: -2995470459751882952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_71
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 184
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbb7a19544ee2cd0800000000000000
+      internalID: -2580874548989150257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99686b5d562668f50800000000000000
+      internalID: 6883297269999109785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_73
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac33ddbfd12a1b00800000000000000
+      internalID: 799989128657845417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_74
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 074738b43bbc50c00800000000000000
+      internalID: 866322474265179248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_75
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7dd5b3b20d9d8620800000000000000
+      internalID: 2778049180087999867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_76
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d7aff52c5330050800000000000000
+      internalID: 5765511056914546061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_77
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cb8e919f665afb0800000000000000
+      internalID: -4637187021240484737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_78
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00aabaa33a5f5a940800000000000000
+      internalID: 5306917817338800640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_79
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0efb6a186dfb8c0800000000000000
+      internalID: -3981227693235511066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_80
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d152c34fa5330af20800000000000000
+      internalID: 3431799381793973533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_81
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fab8e42101e77eb0800000000000000
+      internalID: -4722058289244226824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_82
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b634458ce49286d10800000000000000
+      internalID: 2118989043022971755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_83
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 92
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85de6b4c5eb0b290800000000000000
+      internalID: -7876586444659174006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7dcb182719f4670800000000000000
+      internalID: 8525192540624574382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_85
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b61b63225cfca9c0800000000000000
+      internalID: -3914476546380065096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_86
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39da64db9e497c80800000000000000
+      internalID: -8324536005026981572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_87
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1b930ecd72adbc0800000000000000
+      internalID: -3757647109479091808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_88
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9355f0bb9a4b23c90800000000000000
+      internalID: -7191487013876443847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_89
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfde6293511c631a0800000000000000
+      internalID: -6830059487963451907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_90
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628ef5eb1bdaf1860800000000000000
+      internalID: 7502906483137308710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_91
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f22a1bcccd73110800000000000000
+      internalID: 1240702994075496242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_92
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d81f8b6ad805fd00800000000000000
+      internalID: 1005719825987606736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_93
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 101106062e730a160800000000000000
+      internalID: 7034684063371759873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage1_moonspring_speed_94
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 88
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10869565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc5874ce6126b280800000000000000
+      internalID: -9027991643391238915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      stage1_moonspring_speed_00: 2030245595773475455
+      stage1_moonspring_speed_01: -2069700207210033395
+      stage1_moonspring_speed_02: -976715643768608397
+      stage1_moonspring_speed_03: 918308144675833650
+      stage1_moonspring_speed_04: 5912216459515547769
+      stage1_moonspring_speed_05: -6942817553667101940
+      stage1_moonspring_speed_06: 167197953194145694
+      stage1_moonspring_speed_07: 8840742900667619774
+      stage1_moonspring_speed_08: 3336297487457677340
+      stage1_moonspring_speed_09: -6865980096640743262
+      stage1_moonspring_speed_10: 4087813855187763676
+      stage1_moonspring_speed_11: -499516013318436007
+      stage1_moonspring_speed_12: -6753207412140875496
+      stage1_moonspring_speed_13: -4448095164506864236
+      stage1_moonspring_speed_14: -1634060920254503680
+      stage1_moonspring_speed_15: -9208182445419412752
+      stage1_moonspring_speed_16: 2289806223878200178
+      stage1_moonspring_speed_17: -775914991183039883
+      stage1_moonspring_speed_18: 6474457931813997702
+      stage1_moonspring_speed_19: -1596901502923373221
+      stage1_moonspring_speed_20: 3944633840701010773
+      stage1_moonspring_speed_21: -4612466262692755704
+      stage1_moonspring_speed_22: -4790569919876576666
+      stage1_moonspring_speed_23: -6914289782341808117
+      stage1_moonspring_speed_24: 1186916068977723125
+      stage1_moonspring_speed_25: 2158819761060629191
+      stage1_moonspring_speed_26: -9057224450409445675
+      stage1_moonspring_speed_27: -8850204757516941075
+      stage1_moonspring_speed_28: 263642773162328996
+      stage1_moonspring_speed_29: 1048821515316563832
+      stage1_moonspring_speed_30: -3164734874283391652
+      stage1_moonspring_speed_31: -6256843665293135294
+      stage1_moonspring_speed_32: 8181881766903505372
+      stage1_moonspring_speed_33: -7029126692826076816
+      stage1_moonspring_speed_34: 3963817977472252747
+      stage1_moonspring_speed_35: 942421019914885558
+      stage1_moonspring_speed_36: 4816052286173060989
+      stage1_moonspring_speed_37: 330571119199350412
+      stage1_moonspring_speed_38: -4405568096023808329
+      stage1_moonspring_speed_39: 567723149259696083
+      stage1_moonspring_speed_40: 3241884528212554710
+      stage1_moonspring_speed_41: 2615384055973759478
+      stage1_moonspring_speed_42: 7082103022155651407
+      stage1_moonspring_speed_43: -4232028137273538551
+      stage1_moonspring_speed_44: 4264407676878120049
+      stage1_moonspring_speed_45: 2989929549083729353
+      stage1_moonspring_speed_46: -1766240042208218276
+      stage1_moonspring_speed_47: -950823600455776333
+      stage1_moonspring_speed_48: 5623135855108160025
+      stage1_moonspring_speed_49: -5497855578904323611
+      stage1_moonspring_speed_50: 7573786305476627202
+      stage1_moonspring_speed_51: -8684656284103731238
+      stage1_moonspring_speed_52: 8850224611628614232
+      stage1_moonspring_speed_53: 6055145698904784842
+      stage1_moonspring_speed_54: 1785559181492706403
+      stage1_moonspring_speed_55: 6288400014506222152
+      stage1_moonspring_speed_56: -1569521690915621316
+      stage1_moonspring_speed_57: -2039637247571340577
+      stage1_moonspring_speed_58: -6405688457601002984
+      stage1_moonspring_speed_59: 9105788495546814945
+      stage1_moonspring_speed_60: 3483746311904009073
+      stage1_moonspring_speed_61: 5218762841816648618
+      stage1_moonspring_speed_62: -1448561186229280779
+      stage1_moonspring_speed_63: 6488821558285804852
+      stage1_moonspring_speed_64: -8124052978967862480
+      stage1_moonspring_speed_65: 5066480248262538345
+      stage1_moonspring_speed_66: 4474917475487738222
+      stage1_moonspring_speed_67: 6464183324818913594
+      stage1_moonspring_speed_68: 944626809322863326
+      stage1_moonspring_speed_69: -4189158264865194294
+      stage1_moonspring_speed_70: -2995470459751882952
+      stage1_moonspring_speed_71: -2580874548989150257
+      stage1_moonspring_speed_72: 6883297269999109785
+      stage1_moonspring_speed_73: 799989128657845417
+      stage1_moonspring_speed_74: 866322474265179248
+      stage1_moonspring_speed_75: 2778049180087999867
+      stage1_moonspring_speed_76: 5765511056914546061
+      stage1_moonspring_speed_77: -4637187021240484737
+      stage1_moonspring_speed_78: 5306917817338800640
+      stage1_moonspring_speed_79: -3981227693235511066
+      stage1_moonspring_speed_80: 3431799381793973533
+      stage1_moonspring_speed_81: -4722058289244226824
+      stage1_moonspring_speed_82: 2118989043022971755
+      stage1_moonspring_speed_83: -7876586444659174006
+      stage1_moonspring_speed_84: 8525192540624574382
+      stage1_moonspring_speed_85: -3914476546380065096
+      stage1_moonspring_speed_86: -8324536005026981572
+      stage1_moonspring_speed_87: -3757647109479091808
+      stage1_moonspring_speed_88: -7191487013876443847
+      stage1_moonspring_speed_89: -6830059487963451907
+      stage1_moonspring_speed_90: 7502906483137308710
+      stage1_moonspring_speed_91: 1240702994075496242
+      stage1_moonspring_speed_92: 1005719825987606736
+      stage1_moonspring_speed_93: 7034684063371759873
+      stage1_moonspring_speed_94: -9027991643391238915
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

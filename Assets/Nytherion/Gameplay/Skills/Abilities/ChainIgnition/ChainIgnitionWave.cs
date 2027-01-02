@@ -12,15 +12,22 @@ namespace Nytherion.GamePlay.Skills
     {
         [SerializeField] private SpriteRenderer[] explosionRenderers;
 
+        private const int HitRangeSegments = 64;
+        private const int FuseSegmentCount = ChainIgnitionSkillData.WaveCount - 1;
+        private const int FuseStepsPerSegment = 4;
+        private const int MaxFuseCount = FuseSegmentCount * ChainIgnitionSkillData.DirectionCount * FuseStepsPerSegment;
+        private const float FuseLeadTime = 0.02f;
+        private static readonly float[] FuseStepRatios = { 0.2f, 0.4f, 0.6f, 0.8f };
+
         private readonly bool[] damagedWaves = new bool[ChainIgnitionSkillData.WaveCount];
         private readonly bool[] playedSoundWaves = new bool[ChainIgnitionSkillData.WaveCount];
         private readonly bool[] activeDirections = new bool[ChainIgnitionSkillData.DirectionCount];
         private readonly float[] directionAngles = new float[ChainIgnitionSkillData.DirectionCount];
         private readonly List<int> tiedDirections = new List<int>(ChainIgnitionSkillData.DirectionCount);
-        private const int HitRangeSegments = 64;
         private readonly LineRenderer[] hitRangeRenderers = new LineRenderer[ChainIgnitionSkillData.WaveCount * ChainIgnitionSkillData.DirectionCount];
         private readonly Vector3[] hitRangePoints = new Vector3[HitRangeSegments];
         private readonly Vector3[] explosionGroundPositions = new Vector3[ChainIgnitionSkillData.WaveCount * ChainIgnitionSkillData.DirectionCount];
+        private readonly SpriteRenderer[] fuseRenderers = new SpriteRenderer[MaxFuseCount];
         private readonly HashSet<IDamageable> waveTargets = new HashSet<IDamageable>();
         private readonly List<Collider2D> overlapResults = new List<Collider2D>(32);
         private ChainIgnitionSkillData data;
@@ -31,6 +38,9 @@ namespace Nytherion.GamePlay.Skills
         private float castExplosionRadius;
         private Vector2 castExplosionRadii;
         private int castWaveCount;
+        private bool isSingleExplosion;
+        private bool hasActiveFuses;
+        private bool fuseRenderersInitialized;
 
         private void Awake()
         {
@@ -38,6 +48,49 @@ namespace Nytherion.GamePlay.Skills
             explosionAudio.playOnAwake = false;
             explosionAudio.loop = false;
             explosionAudio.spatialBlend = 0f;
+            ConfigureExplosionSortPoints();
+            EnsureFuseRenderers();
+        }
+
+        private void ConfigureExplosionSortPoints()
+        {
+            if (explosionRenderers == null) return;
+            for (int i = 0; i < explosionRenderers.Length; i++)
+            {
+                SpriteRenderer renderer = explosionRenderers[i];
+                if (renderer != null) renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+            }
+        }
+
+        private void EnsureFuseRenderers()
+        {
+            if (fuseRenderersInitialized) return;
+            SpriteRenderer template = explosionRenderers != null && explosionRenderers.Length > 0 ? explosionRenderers[0] : null;
+            if (template == null) return;
+
+            for (int i = 0; i < MaxFuseCount; i++)
+            {
+                int segment = i / (ChainIgnitionSkillData.DirectionCount * FuseStepsPerSegment);
+                int remainder = i % (ChainIgnitionSkillData.DirectionCount * FuseStepsPerSegment);
+                int direction = remainder / FuseStepsPerSegment;
+                int step = remainder % FuseStepsPerSegment;
+
+                GameObject obj = new GameObject($"Fuse_{segment + 1}_{direction + 1}_{step + 1}");
+                obj.transform.SetParent(transform, false);
+                obj.transform.localPosition = Vector3.zero;
+                obj.transform.localRotation = Quaternion.identity;
+                obj.transform.localScale = Vector3.one;
+
+                SpriteRenderer renderer = obj.AddComponent<SpriteRenderer>();
+                renderer.sharedMaterial = template.sharedMaterial;
+                renderer.sortingLayerID = template.sortingLayerID;
+                renderer.sortingOrder = template.sortingOrder;
+                renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                renderer.enabled = false;
+                fuseRenderers[i] = renderer;
+            }
+
+            fuseRenderersInitialized = true;
         }
 
         public void Begin(ChainIgnitionSkillData skill, Vector3 center, Vector2 aimDirection,
@@ -53,7 +106,9 @@ namespace Nytherion.GamePlay.Skills
             }
 
             data = skill;
+            isSingleExplosion = singleExplosion;
             castWaveCount = singleExplosion ? 1 : ChainIgnitionSkillData.WaveCount;
+            hasActiveFuses = !singleExplosion && data.HasValidFuseAnimation;
             castDamage = Mathf.Max(0f, damage);
             sizeMultiplier = Mathf.Max(0.01f, sizeMultiplier);
             rangeMultiplier = Mathf.Max(0.01f, rangeMultiplier);
@@ -71,10 +126,19 @@ namespace Nytherion.GamePlay.Skills
             targetFilter = new ContactFilter2D { useTriggers = true };
             targetFilter.SetLayerMask(data.targetLayers);
             startTime = Time.time;
+
+            ConfigureExplosionSortPoints();
+            EnsureFuseRenderers();
+
+            float visualScale = Mathf.Max(0.01f, data.visualScale * sizeMultiplier);
+            Vector3 visualScaleVector = Vector3.one * visualScale;
+            Vector3 visualOffset = (Vector3)data.explosionVisualOffset * visualScale;
+
             for (int wave = 0; wave < ChainIgnitionSkillData.WaveCount; wave++)
             {
                 damagedWaves[wave] = false;
                 playedSoundWaves[wave] = false;
+                Sprite[] waveFrames = data.GetWaveFrames(wave, singleExplosion);
                 for (int direction = 0; direction < ChainIgnitionSkillData.DirectionCount; direction++)
                 {
                     float angle = direction * Mathf.PI * 2f / ChainIgnitionSkillData.DirectionCount;
@@ -82,10 +146,11 @@ namespace Nytherion.GamePlay.Skills
                     SpriteRenderer renderer = explosionRenderers[index];
                     explosionGroundPositions[index] = singleExplosion ? Vector3.zero :
                         new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * data.GetRingRadius(wave) * rangeMultiplier;
-                    float visualScale = Mathf.Max(0.01f, data.visualScale * sizeMultiplier);
-                    renderer.transform.localPosition = explosionGroundPositions[index] + (Vector3)data.explosionVisualOffset * visualScale;
-                    renderer.transform.localScale = Vector3.one * visualScale;
-                    renderer.sprite = data.explosionFrames[0];
+                    renderer.transform.localPosition = explosionGroundPositions[index] + visualOffset;
+                    renderer.transform.localRotation = Quaternion.identity;
+                    renderer.transform.localScale = visualScaleVector;
+                    renderer.flipX = (direction & 1) == 1;
+                    renderer.sprite = waveFrames[0];
                     renderer.enabled = false;
                     if (hitRangeRenderers[index] != null)
                     {
@@ -94,6 +159,37 @@ namespace Nytherion.GamePlay.Skills
                     }
                 }
             }
+
+            if (fuseRenderersInitialized)
+            {
+                Sprite firstFuseSprite = hasActiveFuses ? data.fuseFrames[0] : null;
+                for (int segment = 0; segment < FuseSegmentCount; segment++)
+                {
+                    float startRadius = data.GetRingRadius(segment);
+                    float endRadius = data.GetRingRadius(segment + 1);
+                    for (int direction = 0; direction < ChainIgnitionSkillData.DirectionCount; direction++)
+                    {
+                        float angle = direction * Mathf.PI * 2f / ChainIgnitionSkillData.DirectionCount;
+                        float cos = Mathf.Cos(angle);
+                        float sin = Mathf.Sin(angle);
+                        bool flipX = (direction & 1) == 1;
+                        for (int step = 0; step < FuseStepsPerSegment; step++)
+                        {
+                            int fuseIndex = (segment * ChainIgnitionSkillData.DirectionCount + direction) * FuseStepsPerSegment + step;
+                            SpriteRenderer fuseRenderer = fuseRenderers[fuseIndex];
+                            if (fuseRenderer == null) continue;
+                            float radius = Mathf.Lerp(startRadius, endRadius, FuseStepRatios[step]) * rangeMultiplier;
+                            fuseRenderer.transform.localPosition = new Vector3(cos * radius, sin * radius, 0f);
+                            fuseRenderer.transform.localRotation = Quaternion.identity;
+                            fuseRenderer.transform.localScale = visualScaleVector;
+                            fuseRenderer.flipX = flipX;
+                            fuseRenderer.sprite = firstFuseSprite;
+                            fuseRenderer.enabled = false;
+                        }
+                    }
+                }
+            }
+
             gameObject.SetActive(true);
             Update();
         }
@@ -125,9 +221,13 @@ namespace Nytherion.GamePlay.Skills
         {
             if (data == null) return;
             float elapsed = Time.time - startTime;
+            float waveInterval = data.WaveInterval;
+            float animationDuration = data.AnimationDuration;
+            float fps = Mathf.Max(1f, data.framesPerSecond);
+
             for (int wave = 0; wave < castWaveCount; wave++)
             {
-                float waveElapsed = elapsed - wave * data.WaveInterval;
+                float waveElapsed = elapsed - wave * waveInterval;
                 if (!playedSoundWaves[wave] && waveElapsed >= 0f)
                 {
                     playedSoundWaves[wave] = true;
@@ -137,15 +237,16 @@ namespace Nytherion.GamePlay.Skills
                         explosionAudio.PlayOneShot(data.explosionSound, Mathf.Clamp01(data.explosionSoundVolume));
                     }
                 }
-                bool visible = waveElapsed >= 0f && waveElapsed < data.AnimationDuration;
-                int frame = Mathf.Clamp(Mathf.FloorToInt(waveElapsed * Mathf.Max(1f, data.framesPerSecond)),
-                    0, data.explosionFrames.Length - 1);
+                Sprite[] waveFrames = data.GetWaveFrames(wave, isSingleExplosion);
+                bool visible = waveElapsed >= 0f && waveElapsed < animationDuration;
+                int frame = Mathf.Clamp(Mathf.FloorToInt(waveElapsed * fps), 0, waveFrames.Length - 1);
                 for (int direction = 0; direction < ChainIgnitionSkillData.DirectionCount; direction++)
                 {
-                    SpriteRenderer renderer = explosionRenderers[wave * ChainIgnitionSkillData.DirectionCount + direction];
+                    int index = wave * ChainIgnitionSkillData.DirectionCount + direction;
+                    SpriteRenderer renderer = explosionRenderers[index];
                     renderer.enabled = visible && activeDirections[direction];
-                    if (renderer.enabled) renderer.sprite = data.explosionFrames[frame];
-                    UpdateHitRange(wave * ChainIgnitionSkillData.DirectionCount + direction, renderer);
+                    if (renderer.enabled) renderer.sprite = waveFrames[frame];
+                    UpdateHitRange(index, renderer);
                 }
 
                 // 프레임이 건너뛰어져도 각 파동의 피해를 정확히 한 번 처리합니다.
@@ -155,9 +256,43 @@ namespace Nytherion.GamePlay.Skills
                     DealWaveDamage(wave);
                 }
             }
+
+            float totalVisualDuration = (castWaveCount - 1) * waveInterval + animationDuration;
+            if (hasActiveFuses && fuseRenderersInitialized)
+            {
+                Sprite[] fuseFrames = data.fuseFrames;
+                float fuseFps = Mathf.Max(1f, data.fuseFramesPerSecond);
+                float fuseDuration = fuseFrames.Length / fuseFps;
+
+                for (int segment = 0; segment < FuseSegmentCount; segment++)
+                {
+                    float segmentStart = segment * waveInterval;
+                    for (int step = 0; step < FuseStepsPerSegment; step++)
+                    {
+                        float fuseStart = segmentStart + waveInterval * FuseStepRatios[step] - FuseLeadTime;
+                        float fuseElapsed = elapsed - fuseStart;
+                        int fuseFrame = fuseElapsed >= 0f ? Mathf.FloorToInt(fuseElapsed * fuseFps) : -1;
+                        bool fuseVisible = fuseFrame >= 0 && fuseFrame < fuseFrames.Length;
+                        Sprite fuseSprite = fuseVisible ? fuseFrames[fuseFrame] : null;
+
+                        for (int direction = 0; direction < ChainIgnitionSkillData.DirectionCount; direction++)
+                        {
+                            int fuseIndex = (segment * ChainIgnitionSkillData.DirectionCount + direction) * FuseStepsPerSegment + step;
+                            SpriteRenderer fuseRenderer = fuseRenderers[fuseIndex];
+                            if (fuseRenderer == null) continue;
+                            bool show = fuseVisible && activeDirections[direction];
+                            fuseRenderer.enabled = show;
+                            if (show) fuseRenderer.sprite = fuseSprite;
+                        }
+                    }
+                }
+
+                float lastFuseEnd = (FuseSegmentCount - 1) * waveInterval + waveInterval * FuseStepRatios[FuseStepsPerSegment - 1] - FuseLeadTime + fuseDuration;
+                if (lastFuseEnd > totalVisualDuration) totalVisualDuration = lastFuseEnd;
+            }
+
             // 마지막 효과음의 잔향이 끝난 뒤 반환하여 애니메이션 종료 시 소리가 잘리지 않게 합니다.
-            if (elapsed >= (castWaveCount - 1) * data.WaveInterval + data.AnimationDuration &&
-                !explosionAudio.isPlaying)
+            if (elapsed >= totalVisualDuration && !explosionAudio.isPlaying)
                 gameObject.SetActive(false);
         }
 
@@ -237,13 +372,17 @@ namespace Nytherion.GamePlay.Skills
         {
             if (explosionAudio != null) explosionAudio.Stop();
             data = null;
+            isSingleExplosion = false;
+            hasActiveFuses = false;
             waveTargets.Clear();
             overlapResults.Clear();
-            foreach (LineRenderer outline in hitRangeRenderers)
-                if (outline != null) outline.enabled = false;
+            for (int i = 0; i < hitRangeRenderers.Length; i++)
+                if (hitRangeRenderers[i] != null) hitRangeRenderers[i].enabled = false;
+            for (int i = 0; i < fuseRenderers.Length; i++)
+                if (fuseRenderers[i] != null) fuseRenderers[i].enabled = false;
             if (explosionRenderers == null) return;
-            foreach (SpriteRenderer renderer in explosionRenderers)
-                if (renderer != null) renderer.enabled = false;
+            for (int i = 0; i < explosionRenderers.Length; i++)
+                if (explosionRenderers[i] != null) explosionRenderers[i].enabled = false;
         }
     }
 }

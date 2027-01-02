@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1ca0915ead80246955d6fa69924dea, type: 3}
+  m_Name: DroneController
+  m_EditorClassIdentifier: 
+  relicName: DroneController
+  koreanName: "\uC870\uC885\uAE30"
+  englishName: Drone Controller
+  description_KR: "[\uBC1C\uD0A4\uB9AC \uD0D1\uC2B9 \uC911]\n\u2022 \uD568\uAED8
+    \uACF5\uACA9\uD558\uB294 \uD638\uC704 \uB4DC\uB860 1\uB300 \uC18C\uD658, 4\uB808\uBCA8\uBD80\uD130
+    2\uB300\n\u2022 \uB4DC\uB860\uC740 \uBC1C\uD0A4\uB9AC \uD55C \uBC1C\uC758 30%
+    \uD53C\uD574 (\uB808\uBCA8\uB2F9 +3%p)"
+  description_EN: "[While Riding Valkyrie]\n\u2022 Summons 1 escort drone that attacks
+    with you, 2 drones from Lv 4\n\u2022 Drones deal 30% of Valkyrie's shot damage
+    (+3%p / Lv)"
+  Image: {fileID: 21300000, guid: 2a9fd5758e30a474192740f62936a0e2, type: 3}
+  rarity: 3
+  level: 1
+  isDisabled: 0
+  saveOnly: 0
+  effectModules:
+  - description_KR: 
+    description_EN: 
+    condition:
+      rid: -2
+    effects:
+    - rid: 6598991769937379336
+  grantsProjectileHoming: 0
+  grantsProjectilePiercing: 0
+  magicBolt:
+    pierces: 0
+    bounces: 0
+    bounceDamageLoss: 0
+    homing: 0
+    manaDiscount: 0
+    manaPerHit: 0
+    manaPerCastCap: 0
+    doubleCast: 0
+    doubleCastManaRatio: 0
+    doubleCastManaRatioReductionPerLevel: 0
+    doubleCastMinManaRatio: 0
+    doubleCastDelay: 0
+  shape:
+  - {x: 0, y: 0}
+  preserveCustomInfluenceZones: 1
+  influenceZones:
+  - offset: {x: 1, y: 0}
+    type: 1
+    levelAmount: 2
+  - offset: {x: 0, y: 1}
+    type: 1
+    levelAmount: 1
+  - offset: {x: -1, y: 0}
+    type: 1
+    levelAmount: 1
+  - offset: {x: 0, y: -1}
+    type: 2
+    levelAmount: 1
+  - offset: {x: 1, y: -1}
+    type: 2
+    levelAmount: 1
+  synergySeriesId: AirForceSeries
+  synergySetBonusData: {fileID: 11400000, guid: f4c3e8a03be49354089f179e1600505f, type: 2}
+  unlockMilestoneID: 
+  keywords: 33792
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6598991769937379336
+      type: {class: DroneControllerRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
+      data:
+        baseEscortCount: 1
+        twoDroneUnlockLevel: 4
+        upgradedEscortCount: 2
+        baseDamageRatio: 0.3
+        damageRatioPerLevel: 0.03
+        escortDronePrefab: {fileID: 4098510704473620370, guid: b913b5f86dd5be14fb1d6538f4699e78, type: 3}
+        escortProjectilePrefab: {fileID: 7931700060586083797, guid: baab91d7ca5ce8647bd6bf90925ac5c7, type: 3}
+        escortPlasmaProjectilePrefab: {fileID: 1492427351976221122, guid: 399c2065fc869354581d91ca9400de7d, type: 3}
+        escortMuzzlePrefab: {fileID: 2200445560209019633, guid: 98397d63d8fc56a4f982ad5bfd64674b, type: 3}
+        escortPlasmaMuzzlePrefab: {fileID: 1227089051520403035, guid: 0151881637998d147b2883090c0cbe86, type: 3}

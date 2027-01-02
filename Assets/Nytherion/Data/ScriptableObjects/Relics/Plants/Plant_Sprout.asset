@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f32d1453f23a674db40f9ad8b6e206c, type: 3}
+  m_Name: Plant_Sprout
+  m_EditorClassIdentifier: 
+  plantId: plant_sprout
+  turretPrefab: {fileID: 5352447790193688730, guid: 6c8466ecdb456114d88564a4d362c063, type: 3}
+  seedFrames:
+  - {fileID: -1715799303485098224, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: -595820176501418454, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: 8098208073235691628, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: 5574441859581436421, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: 1966706781667270500, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: 8083742423915577914, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: 1083972798197300952, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  - {fileID: -8079897806310741069, guid: 4edbb952e7b00bd43853a431f5ce5756, type: 3}
+  seedFps: 16
+  throwInterval: 8
+  duration: 10
+  throwFlightDuration: 0.45
+  throwFlightHeight: 0.8
+  minThrowDistance: 0.6
+  maxThrowDistance: 3
+  floorAreaName: Floor
+  growFrames:
+  - {fileID: 6041880788783372550, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: -8083965752186027055, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: -2881034482052096552, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: 4975681592019223000, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: -7311481571598791953, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: 3443417400903589027, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  - {fileID: 7778007684999105307, guid: ff5e45cc62a9f774ca02931e6a14a2cd, type: 3}
+  growFps: 14
+  firstAttackDelayReduction: 0.3
+  directionMode: 0
+  idleFps: 7.6923075
+  attackFps: 10
+  attackFireFrameIndex: 2
+  facingDeadZoneX: 0.15
+  directionSets:
+  - idleFrames:
+    - {fileID: -8066229116645030025, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    - {fileID: -324250335375490527, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    - {fileID: -2950259714482755534, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    - {fileID: -1287336350636314419, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    - {fileID: -7353566060422009621, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    - {fileID: 1638139826850945019, guid: 18cdd867feb02064c8ef5ef3bdc4b9c2, type: 3}
+    attackFrames:
+    - {fileID: 7904192905894058849, guid: aa28e88e7dd86a84482ab8fe5913f1fe, type: 3}
+    - {fileID: -6341364271471723156, guid: aa28e88e7dd86a84482ab8fe5913f1fe, type: 3}
+    - {fileID: 1997734108181215996, guid: aa28e88e7dd86a84482ab8fe5913f1fe, type: 3}
+    - {fileID: -3953764198181755988, guid: aa28e88e7dd86a84482ab8fe5913f1fe, type: 3}
+    - {fileID: 5232543007529547072, guid: aa28e88e7dd86a84482ab8fe5913f1fe, type: 3}
+    fireOffset: {x: 0.19, y: -0.05}
+    renderAttackBehindPlant: 0
+  baseDamage: 12
+  damageGrowthPerLevel: 0.16
+  attackInterval: 1
+  attackRange: 4
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 2560
+  traitType: 1
+  traitValue: 0.2
+  attackBehavior:
+    rid: 6598991769937379328
+  references:
+    version: 2
+    RefIds:
+    - rid: 6598991769937379328
+      type: {class: PlantProjectileAttackBehavior, ns: Nytherion.GamePlay.Skills, asm: Assembly-CSharp}
+      data:
+        projectilePrefab: {fileID: 9015685104379156820, guid: caa2cc2a0ba7dcf45a0e70715a5c8246, type: 3}
+        projectilePoolTag: RootiSeedProjectile
+        projectileFrames:
+        - {fileID: -3161185038090590029, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: 5943863109210088532, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: -2002764191504950116, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: 1206615649696246677, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: -3879232032988201443, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: -3919290134679407317, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: 2793948929550667248, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        - {fileID: 2113093492889827264, guid: de2c2f568556dde4f8634dcd61bf860b, type: 3}
+        projectileFps: 16.666666
+        projectileSpeed: 5
+        projectileScale: 1
+        applyEffectSizeMultiplier: 1
+        alignHitEffectToTravelDirection: 1

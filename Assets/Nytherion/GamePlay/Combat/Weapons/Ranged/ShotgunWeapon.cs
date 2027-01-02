@@ -20,6 +20,7 @@ namespace Nytherion.GamePlay.Combat
         private Collider2D[] overlapBuffer;
         private WeaponCrossbowRecoil recoil;
         private float chargeRangeMultiplier = 1f;
+        private bool isFullChargeShot;
 
         protected override void Awake()
         {
@@ -47,8 +48,11 @@ namespace Nytherion.GamePlay.Combat
         public override void AttackWithGenericCharge(Vector2 direction, Vector3 targetPosition, float chargePercent)
         {
             float previousMultiplier = chargeRangeMultiplier;
+            bool previousFullCharge = isFullChargeShot;
+            float clampedCharge = Mathf.Clamp01(chargePercent);
             float fullChargeMultiplier = weaponData != null ? Mathf.Max(1f, weaponData.fullChargeRangeMultiplier) : 1f;
-            chargeRangeMultiplier = Mathf.Lerp(1f, fullChargeMultiplier, Mathf.Clamp01(chargePercent));
+            chargeRangeMultiplier = Mathf.Lerp(1f, fullChargeMultiplier, clampedCharge);
+            isFullChargeShot = clampedCharge >= 0.99f;
             try
             {
                 base.AttackWithGenericCharge(direction, targetPosition, chargePercent);
@@ -56,6 +60,7 @@ namespace Nytherion.GamePlay.Combat
             finally
             {
                 chargeRangeMultiplier = previousMultiplier;
+                isFullChargeShot = previousFullCharge;
             }
         }
 
@@ -176,15 +181,33 @@ namespace Nytherion.GamePlay.Combat
 
                 if (!damagedTargets.Add(target)) continue;
 
+                Vector2 hitDirection = boundsCenter - origin;
+                if (hitDirection.sqrMagnitude <= 0.0001f)
+                {
+                    hitDirection = aimDirection;
+                }
+                else
+                {
+                    hitDirection.Normalize();
+                }
+
                 Vector3 hitPosition = boundsCenter;
                 if (hitOffsetRadius > 0f)
                 {
                     hitPosition += (Vector3)(UnityEngine.Random.insideUnitCircle * hitOffsetRadius);
                 }
 
+                float hitFixedScale = isFullChargeShot ? 1.35f : 1f;
+
                 DealAttackDamage(target, damage, hitPosition);
                 ApplyStatusEffects(target);
-                WeaponVFXHelper.PlayHitEffect(weaponData.hitEffectPrefab, hitPosition, hitChargePercent);
+                WeaponVFXHelper.PlayHitEffect(
+                    weaponData.hitEffectPrefab,
+                    hitPosition,
+                    hitChargePercent,
+                    direction: hitDirection,
+                    alignToDirection: true,
+                    fixedScale: hitFixedScale);
             }
 
             Array.Clear(overlapBuffer, 0, hitCount);

@@ -63,6 +63,8 @@ MonoBehaviour:
   weaponEffectPrefab: {fileID: 0}
   fireEffectPrefab: {fileID: 54921829039632751, guid: 769368b407b42da43954e249177a6c3e, type: 3}
   chargedFireEffectPrefab: {fileID: 0}
+  rarityFireEffectPrefabs: []
+  rarityChargedFireEffectPrefabs: []
   chargeEffectPrefab: {fileID: 0}
   chargeEffectRotationSpeed: 0
   fireSound: {fileID: 8300000, guid: a8360f33f5145a34cbaf20741efa70b4, type: 3}
@@ -115,7 +117,7 @@ MonoBehaviour:
   appliedOriginalStorageIcon: {fileID: 0}
   coneHalfAngle: 28
   closeRangeRadius: 0.45
-  blastVisualLength: 2.78
+  blastVisualLength: 2.21875
   blastPullback: 0.18
   hitEffectOffsetRadius: 0.15
   obstructionLayers:
@@ -130,7 +132,7 @@ MonoBehaviour:
     rangeMultiplier: 1
     coneAngleMultiplier: 1
     fireEffectPrefab: {fileID: 54921829039632751, guid: 769368b407b42da43954e249177a6c3e, type: 3}
-    blastVisualLength: 2.84375
+    blastVisualLength: 2.21875
   - rarity: 1
     weaponSprite: {fileID: 21300000, guid: cae90eb0656664a438b2fc510059f594, type: 3}
     icon: {fileID: 21300000, guid: 9c81feacec5b0cf4ea239d8881b5ff92, type: 3}
@@ -139,7 +141,7 @@ MonoBehaviour:
     rangeMultiplier: 1.1
     coneAngleMultiplier: 1.04
     fireEffectPrefab: {fileID: 702890141264262123, guid: ded8d81303bd1a741b9d960f5d1573cb, type: 3}
-    blastVisualLength: 2.84375
+    blastVisualLength: 2.40625
   - rarity: 2
     weaponSprite: {fileID: 21300000, guid: 00bab43a878950542b3b9536cfa6ac7b, type: 3}
     icon: {fileID: 21300000, guid: f66e413a3d2746248920b404c14cb099, type: 3}
@@ -148,7 +150,7 @@ MonoBehaviour:
     rangeMultiplier: 1.225
     coneAngleMultiplier: 1.08
     fireEffectPrefab: {fileID: 2435319514569894728, guid: f8c6c1028b24b3e4ba23492c6f1ed494, type: 3}
-    blastVisualLength: 2.84375
+    blastVisualLength: 2.65625
   - rarity: 3
     weaponSprite: {fileID: 21300000, guid: b88d4daa15bcf0e46a27f8e192aaa02f, type: 3}
     icon: {fileID: 21300000, guid: a5ba7f13abbc6da4b901fd1d1f182cd6, type: 3}
@@ -157,7 +159,7 @@ MonoBehaviour:
     rangeMultiplier: 1.4
     coneAngleMultiplier: 1.14
     fireEffectPrefab: {fileID: 2398363091781144891, guid: c429de9ed5de8454e934a774fdc5179c, type: 3}
-    blastVisualLength: 3.125
+    blastVisualLength: 3
   - rarity: 4
     weaponSprite: {fileID: 21300000, guid: c82be9a5f9ce8d3409304f5b928645ef, type: 3}
     icon: {fileID: 21300000, guid: bcfb32447aeaa4449af3c9ab387daccf, type: 3}
@@ -166,7 +168,7 @@ MonoBehaviour:
     rangeMultiplier: 1.6
     coneAngleMultiplier: 1.2
     fireEffectPrefab: {fileID: 6588268388612193005, guid: 464767fd64ea7c6448b92f923fe09178, type: 3}
-    blastVisualLength: 3.34375
+    blastVisualLength: 3.40625
   hasAppliedShotgunRarityStats: 0
   appliedOriginalRange: 0
   appliedOriginalConeHalfAngle: 0

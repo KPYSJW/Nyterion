@@ -20,7 +20,7 @@ MonoBehaviour:
     \uC0DD\uC131"
   description_EN: "[On Attack \xB7 Summon]\n\u2022 Spawns a 3s orb firing ice shards
     in a cone"
-  Image: {fileID: 21300000, guid: 49794a683d65be545a8404671ad32c6d, type: 3}
+  Image: {fileID: 21300000, guid: 66c580d9962ca2741b66651c70b015d9, type: 3}
   rarity: 3
   level: 1
   isDisabled: 0
@@ -78,12 +78,19 @@ MonoBehaviour:
     - rid: 7025403621137746611
       type: {class: GlaciaRelicEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
       data:
-        companionSprite: {fileID: 21300000, guid: 49794a683d65be545a8404671ad32c6d, type: 3}
-        localOffset: {x: 0.35, y: 0.3, z: 0}
-        companionScale: {x: 0.32, y: 0.32, z: 0.32}
+        companionSprite: {fileID: -7549240183949759740, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        companionFrames:
+        - {fileID: -7549240183949759740, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        - {fileID: -7406068842875221286, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        - {fileID: 8677455375540258716, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        - {fileID: -8650656256093425478, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        - {fileID: -7128966486449326577, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        - {fileID: -1975957102789179894, guid: b16096d818f38df4cbcf75a50cdeef36, type: 3}
+        localOffset: {x: 0.35, y: 0.5, z: 0}
+        companionScale: {x: 0.6, y: 0.6, z: 0.6}
         floatingHeight: 0.08
         floatingSpeed: 2
-        orbitRadius: 0.45
+        orbitRadius: 0.8
         orbitSpeed: 0.45
         orbitRadiusVariance: 0.12
         orbitVerticalRatio: 0.6

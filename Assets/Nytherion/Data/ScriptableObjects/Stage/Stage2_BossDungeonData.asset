@@ -16,9 +16,12 @@ MonoBehaviour:
   stage4MapOutlineMaterial: {fileID: 0}
   stage4PassagePrefab: {fileID: 0}
   stage4RoomGap: 24
+  tileVisualSubdivisions: 1
   floorTile: {fileID: 0}
   floorTileVariants:
   - {fileID: 11400000, guid: 843db1ef20ccd8249a6160b14f51d5c0, type: 2}
+  floorSurfaceStyle: {fileID: 0}
+  stage3FloorStyle: {fileID: 0}
   wallRuleTile: {fileID: 11400000, guid: 7c79597a5c7a485488e9c5dd270f6b3b, type: 2}
   portalTile: {fileID: 0}
   portalVisualPrefab: {fileID: 5617744718106360532, guid: 6060277c26a055b48103b29a658009ad, type: 3}
@@ -62,6 +65,21 @@ MonoBehaviour:
   maxInteriorRemovedFraction: 0.35
   numberOfShopRooms: 1
   numberOfItemRooms: 0
+  numberOfCrystalRooms: 0
+  statueTrialSettings: {fileID: 11400000, guid: e50e1425237a3944cb87e779ae43cc1e, type: 2}
+  crystalSprite: {fileID: 0}
+  crystalMaxHealth: 100
+  crystalStartCountdown: 3
+  crystalDefenseDuration: 30
+  crystalSpawnInterval: 5
+  crystalFinalSpawnLeadTime: 5
+  crystalFirstWaveCount: 2
+  crystalLastWaveCount: 6
+  crystalPlayerEngageDistance: 2.5
+  crystalBreakPlayerDamageFraction: 0.2
+  crystalRewardCurrency: 0
+  crystalBaseReward: 30
+  crystalBonusReward: 20
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: c5d6dea887f642c29227fc341ec295cf, type: 3}
   StartRoomPrefab: {fileID: 2311304213159145408, guid: 13ec0cadc91c40b88528c06ca1ca73cb, type: 3}
   ItemRoomPrefab: {fileID: 2311304213159145408, guid: ecf4718509ffaf846be5b10b50f93dca, type: 3}
@@ -461,6 +479,7 @@ MonoBehaviour:
     - ironbound_barrel
     - DG_Crate_2
     - DG_Crate_3
+  destructibleObstacleScale: 1
   minDestructibleObstaclesPerRoom: 0
   maxDestructibleObstaclesPerRoom: 7
   minimapRoomColors:
@@ -480,6 +499,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fd9334462d8239478745a8def9a7866, type: 2}
   - {fileID: 11400000, guid: b15c6291357c5e04897e4debe06019c3, type: 2}
   - {fileID: 11400000, guid: ae33d2ea76557c045a810c109a02803e, type: 2}
+  eliteSpawnChance: 0.1
   minMonstersPerRoom: 7
   maxMonstersPerRoom: 8
   wallThickness: 10

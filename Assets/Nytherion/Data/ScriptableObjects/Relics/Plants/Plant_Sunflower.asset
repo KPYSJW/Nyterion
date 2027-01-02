@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f32d1453f23a674db40f9ad8b6e206c, type: 3}
+  m_Name: Plant_Sunflower
+  m_EditorClassIdentifier: 
+  plantId: plant_sunflower
+  turretPrefab: {fileID: 5352447790193688730, guid: 6c8466ecdb456114d88564a4d362c063, type: 3}
+  seedFrames:
+  - {fileID: 2715502794231912214, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 3212159170563887425, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 3502270365891829955, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 1526583139792532035, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 4962966753586241783, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: -8431696910280636420, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 3345887109800208393, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  - {fileID: 5067495980156759515, guid: 95f5936c3fa5f694380c86999cceae34, type: 3}
+  seedFps: 16
+  throwInterval: 8
+  duration: 10
+  throwFlightDuration: 0.45
+  throwFlightHeight: 0.8
+  minThrowDistance: 0.6
+  maxThrowDistance: 3
+  floorAreaName: Floor
+  growFrames:
+  - {fileID: -2407919124529450715, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: 4524319353320464130, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: 7253265385873307020, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: -2902138909341748367, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: -3218488297715104415, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: 9059350660599882125, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  - {fileID: 1826964956187819800, guid: 033dc7808fda0db41b1c5b200219b97b, type: 3}
+  growFps: 14
+  firstAttackDelayReduction: 0.3
+  directionMode: 1
+  idleFps: 7.6923075
+  attackFps: 11.111111
+  attackFireFrameIndex: 2
+  facingDeadZoneX: 0.15
+  directionSets:
+  - idleFrames:
+    - {fileID: -7522512287246763797, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    - {fileID: 8912747635213354822, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    - {fileID: -686504114188383301, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    - {fileID: 7570434415295779911, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    - {fileID: -6359536353873829726, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    - {fileID: 651759220085925574, guid: 8b831190d79181c428fb172399ea28d0, type: 3}
+    attackFrames:
+    - {fileID: -3504737061870813905, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    - {fileID: 576594208885461215, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    - {fileID: -6586388245811955379, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    - {fileID: -9076500967361296425, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    - {fileID: -7495233979044128566, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    - {fileID: 3278018990030636608, guid: 089fc4cf3c488da4eb630190b1e6b861, type: 3}
+    fireOffset: {x: 0.03, y: 0.2}
+    renderAttackBehindPlant: 0
+  - idleFrames:
+    - {fileID: 8467479408289450445, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    - {fileID: -8496299367506900800, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    - {fileID: 8610164921412224083, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    - {fileID: -1955495268284817414, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    - {fileID: 1254002213157849289, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    - {fileID: 4545221431030602747, guid: c22cdf7c7b94935428301275a48bde42, type: 3}
+    attackFrames:
+    - {fileID: -354968630050730837, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    - {fileID: -1085011968267061881, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    - {fileID: -5483583680600820064, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    - {fileID: -1771671902198717939, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    - {fileID: 7008020747378989758, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    - {fileID: 5161467301034308591, guid: b2c9371768d347e408f2a4f368fc5379, type: 3}
+    fireOffset: {x: 0.16, y: 0.19}
+    renderAttackBehindPlant: 0
+  - idleFrames:
+    - {fileID: -5763341653118986969, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    - {fileID: -4627773076001047416, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    - {fileID: -2334723594134652537, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    - {fileID: 5878760996662093711, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    - {fileID: -3816060991486871369, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    - {fileID: 6099415476249521596, guid: 6d9cbba05a9efd344a74c7dc9be2cdd8, type: 3}
+    attackFrames:
+    - {fileID: -1263793772617160723, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    - {fileID: 5503480427856636119, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    - {fileID: -7390122831504267161, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    - {fileID: -9075419127654341142, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    - {fileID: -24269015992812926, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    - {fileID: 1754221962483512281, guid: bba954bf0993189478e609ca63cdb73e, type: 3}
+    fireOffset: {x: 0.02, y: 0.2}
+    renderAttackBehindPlant: 1
+  baseDamage: 20
+  damageGrowthPerLevel: 0.16
+  attackInterval: 2
+  attackRange: 4
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 2560
+  traitType: 3
+  traitValue: 0.3
+  attackBehavior:
+    rid: 6598991769937379330
+  references:
+    version: 2
+    RefIds:
+    - rid: 6598991769937379330
+      type: {class: PlantBeamAttackBehavior, ns: Nytherion.GamePlay.Skills, asm: Assembly-CSharp}
+      data:
+        beamPrefab: {fileID: 2714444239436015034, guid: 612be69f5cfadd24599a202c13a6008a, type: 3}
+        beamPoolTag: SunflowerBeamVFX
+        beamFrames:
+        - {fileID: -5359828234697712664, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: 2488206185890810298, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: 2107861899367182291, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: -3044018994067246456, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: -6823099855843794119, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: 5446193618833407488, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        - {fileID: 6467817356162491542, guid: ef96a33404fefc548ad5c0c92fc9d03b, type: 3}
+        beamFps: 16.666666
+        beamBaseWidth: 0.5
+        applyWidthSizeMultiplier: 1
+        hitPrefab: {fileID: 696179474013392810, guid: e542439fe3285544ab8915ac215ac447, type: 3}
+        hitPoolTag: SunflowerHitVFX
+        hitFrames:
+        - {fileID: -8125036219519912569, guid: 9ca1da55f27ce4242a20a888b44af169, type: 3}
+        - {fileID: -1666301002926721881, guid: 9ca1da55f27ce4242a20a888b44af169, type: 3}
+        - {fileID: -7240533775519017429, guid: 9ca1da55f27ce4242a20a888b44af169, type: 3}
+        - {fileID: 8070122090747500484, guid: 9ca1da55f27ce4242a20a888b44af169, type: 3}
+        - {fileID: 5510184787493277106, guid: 9ca1da55f27ce4242a20a888b44af169, type: 3}
+        hitFps: 16.666666
+        maxHitDelay: 0.13

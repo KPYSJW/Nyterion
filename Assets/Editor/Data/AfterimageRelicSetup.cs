@@ -156,6 +156,31 @@ namespace Nytherion.Editor
                         description_KR = string.Empty,
                         description_EN = string.Empty
                     }
+                }),
+            new NewRelicSpec(
+                "Film",
+                "필름",
+                "Film",
+                Rarity.Epic,
+                "[근접 무기 장착 시]\n• 근접 공격 3회마다 잔상이 같은 범위에 40% 피해 (레벨당 +5%p)",
+                "[Melee Weapon Equipped]\n• Every 3rd melee attack spawns an afterimage dealing 40% damage in the same area (+5%p / Lv)",
+                () => new List<RelicEffectModule>
+                {
+                    new RelicEffectModule
+                    {
+                        condition = new MeleeWeaponCondition(),
+                        effects = new List<RelicEffectBase>
+                        {
+                            new AfterimageFilmRelicEffect
+                            {
+                                attackInterval = 3,
+                                baseDamageRatio = 0.40f,
+                                damageRatioPerLevel = 0.05f
+                            }
+                        },
+                        description_KR = string.Empty,
+                        description_EN = string.Empty
+                    }
                 })
         };
 
@@ -210,8 +235,8 @@ namespace Nytherion.Editor
             setData.statusIcon = setIcon;
             setData.badgeBackgroundColor = SetBadgeBackgroundColor;
             setData.badgeTextColor = SetBadgeTextColor;
-            setData.description_KR = "근접 공격 시 공격력을 강화하고 잔상을 남깁니다.";
-            setData.description_EN = "Boosts melee attack damage and leaves damaging afterimages.";
+            setData.description_KR = "근접 무기 장착 시 공격력과 공격 속도를 강화합니다.";
+            setData.description_EN = "Boosts attack damage and attack speed while a melee weapon is equipped.";
             setData.synergySeriesId = SeriesId;
             if (setData.linkedTranscendenceEffects == null)
             {
@@ -234,15 +259,14 @@ namespace Nytherion.Editor
                         new AfterimageSetBonusEffect
                         {
                             attackDamageBonus = 0.08f,
-                            afterimageInterval = 0,
-                            afterimageDamageRatio = 0f
+                            attackSpeedBonus = 0f
                         }
                     }
                 },
                 new RelicEffectModule
                 {
-                    description_KR = "[근접 무기 장착 시] 공격력 +12%, 근접 공격 3회마다 잔상이 40% 피해",
-                    description_EN = "[Melee Weapon Equipped] Attack Damage +12%, every 3rd melee attack spawns a 40% damage afterimage",
+                    description_KR = "[근접 무기 장착 시] 공격력 +12%, 공격 속도 +8%",
+                    description_EN = "[Melee Weapon Equipped] Attack Damage +12%, Attack Speed +8%",
                     condition = new ChainSynergyCondition
                     {
                         targetSeriesId = SeriesId,
@@ -254,15 +278,14 @@ namespace Nytherion.Editor
                         new AfterimageSetBonusEffect
                         {
                             attackDamageBonus = 0.12f,
-                            afterimageInterval = 3,
-                            afterimageDamageRatio = 0.40f
+                            attackSpeedBonus = 0.08f
                         }
                     }
                 },
                 new RelicEffectModule
                 {
-                    description_KR = "[근접 무기 장착 시] 공격력 +15%, 근접 공격 2회마다 잔상이 50% 피해",
-                    description_EN = "[Melee Weapon Equipped] Attack Damage +15%, every 2nd melee attack spawns a 50% damage afterimage",
+                    description_KR = "[근접 무기 장착 시] 공격력 +18%, 공격 속도 +12%",
+                    description_EN = "[Melee Weapon Equipped] Attack Damage +18%, Attack Speed +12%",
                     condition = new ChainSynergyCondition
                     {
                         targetSeriesId = SeriesId,
@@ -273,9 +296,8 @@ namespace Nytherion.Editor
                     {
                         new AfterimageSetBonusEffect
                         {
-                            attackDamageBonus = 0.15f,
-                            afterimageInterval = 2,
-                            afterimageDamageRatio = 0.50f
+                            attackDamageBonus = 0.18f,
+                            attackSpeedBonus = 0.12f
                         }
                     }
                 }

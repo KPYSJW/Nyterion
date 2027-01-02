@@ -35,15 +35,25 @@ namespace Nytherion.Data.ScriptableObjects.Skill
 
         [Header("폭발 바닥과 이미지 정렬")]
         [Tooltip("폭발의 바닥 중심에서 이미지 기준점까지의 스프라이트 좌표 보정입니다. Y를 올리면 불꽃 이미지만 올라가며 Visual Scale과 크기 증가 유물에 함께 비례합니다.")]
-        public Vector2 explosionVisualOffset = new Vector2(0f, 0.35f);
+        public Vector2 explosionVisualOffset = Vector2.zero;
 
         [Header("폭발 애니메이션")]
+        [Tooltip("첫째 파동에 사용하는 프레임입니다. 둘째·셋째 파동 배열이 비어 있으면 이 배열로 대체합니다.")]
         public Sprite[] explosionFrames;
-        [Min(1f)] public float framesPerSecond = 12f;
-        [Min(0.01f)] public float visualScale = 1.6f;
+        [Tooltip("둘째 파동과 타겟 메이커 단일 폭발에 사용하는 프레임입니다. 비어 있으면 explosionFrames를 사용합니다.")]
+        public Sprite[] secondWaveFrames;
+        [Tooltip("셋째 파동에 사용하는 프레임입니다. 비어 있으면 explosionFrames를 사용합니다.")]
+        public Sprite[] thirdWaveFrames;
+        [Min(1f)] public float framesPerSecond = 24f;
+        [Min(0.01f)] public float visualScale = 1f;
         [Tooltip("피해를 적용하는 애니메이션 프레임입니다. 0부터 시작합니다.")]
-        [Min(0)] public int damageFrame = 1;
+        [Min(0)] public int damageFrame = 2;
         public ChainIgnitionWave wavePrefab;
+
+        [Header("번지는 불씨 애니메이션")]
+        [Tooltip("파동 사이 바닥을 타고 번지는 불씨 프레임입니다. 비어 있으면 불씨를 표시하지 않습니다.")]
+        public Sprite[] fuseFrames;
+        [Min(1f)] public float fuseFramesPerSecond = 18f;
 
         [Header("폭발 효과음")]
         [Tooltip("각 원의 선택된 방향들이 동시에 폭발할 때 한 번씩 재생합니다.")]
@@ -80,9 +90,37 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         }
 
         public float AnimationDuration => (explosionFrames?.Length ?? 0) / Mathf.Max(1f, framesPerSecond);
+        public float FuseAnimationDuration => (fuseFrames?.Length ?? 0) / Mathf.Max(1f, fuseFramesPerSecond);
         public float WaveInterval => Mathf.Max(AnimationDuration, Mathf.Max(0.01f, waveInterval));
         public float DamageDelay => Mathf.Clamp(damageFrame, 0, (explosionFrames?.Length ?? 1) - 1) /
                                     Mathf.Max(1f, framesPerSecond);
+
+        public Sprite[] GetWaveFrames(int waveIndex, bool singleExplosion = false)
+        {
+            if (singleExplosion)
+            {
+                return secondWaveFrames != null && secondWaveFrames.Length > 0
+                    ? secondWaveFrames
+                    : explosionFrames;
+            }
+
+            if (waveIndex == 1 && secondWaveFrames != null && secondWaveFrames.Length > 0)
+                return secondWaveFrames;
+            if (waveIndex == 2 && thirdWaveFrames != null && thirdWaveFrames.Length > 0)
+                return thirdWaveFrames;
+            return explosionFrames;
+        }
+
+        public bool HasValidFuseAnimation
+        {
+            get
+            {
+                if (fuseFrames == null || fuseFrames.Length == 0) return false;
+                for (int i = 0; i < fuseFrames.Length; i++)
+                    if (fuseFrames[i] == null) return false;
+                return true;
+            }
+        }
 
         public float GetRingRadius(int waveIndex)
         {
@@ -96,10 +134,30 @@ namespace Nytherion.Data.ScriptableObjects.Skill
             get
             {
                 if (explosionFrames == null || explosionFrames.Length == 0) return false;
-                foreach (Sprite frame in explosionFrames)
-                    if (frame == null) return false;
+                int expectedLength = explosionFrames.Length;
+                for (int i = 0; i < expectedLength; i++)
+                    if (explosionFrames[i] == null) return false;
+
+                if (!IsValidOptionalWaveFrames(secondWaveFrames, expectedLength)) return false;
+                if (!IsValidOptionalWaveFrames(thirdWaveFrames, expectedLength)) return false;
+
+                if (fuseFrames != null && fuseFrames.Length > 0)
+                {
+                    for (int i = 0; i < fuseFrames.Length; i++)
+                        if (fuseFrames[i] == null) return false;
+                }
+
                 return true;
             }
+        }
+
+        private static bool IsValidOptionalWaveFrames(Sprite[] frames, int expectedLength)
+        {
+            if (frames == null || frames.Length == 0) return true;
+            if (frames.Length != expectedLength) return false;
+            for (int i = 0; i < frames.Length; i++)
+                if (frames[i] == null) return false;
+            return true;
         }
     }
 }

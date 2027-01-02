@@ -19,40 +19,39 @@ MonoBehaviour:
   filterBase: {fileID: 21300000, guid: d64e164c17237494a87e2fbcf5020bcc, type: 3}
   badgeBackgroundColor: {r: 0.08, g: 0.42, b: 0.38, a: 0.96}
   badgeTextColor: {r: 0.86, g: 1, b: 0.94, a: 1}
-  description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
-    \uB3CC\uD48D \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-  description_EN: Improve mobility and fire a wind projectile when dashing.
+  description_KR: "\uC774\uB3D9 \uC18D\uB3C4\uC640 \uB300\uC2DC \uAE30\uB3D9\uB825\uC744
+    \uB192\uC774\uACE0, \uB300\uC2DC \uD6C4 \uACF5\uACA9 \uB2A5\uB825\uC744 \uAC15\uD654\uD569\uB2C8\uB2E4."
+  description_EN: Improves movement speed and dash mobility, and empowers attacks
+    after dashing.
   synergySeriesId: MobileWarriorSeries
   bonusModules:
-  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4\uB97C \uB192\uC774\uACE0 \uB300\uC2DC
-      \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04\uC744 \uC904\uC785\uB2C8\uB2E4."
-    description_EN: Increase movement speed and reduce dash cooldown.
+  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4 +6%, \uB300\uC2DC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30\uC2DC\uAC04 -8%"
+    description_EN: Move Speed +6%, Dash Cooldown -8%
     condition:
       rid: 2001
     effects:
     - rid: 2002
-  - description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
-      \uACF5\uACA9\uC744 \uAC15\uD654\uD558\uBA70 \uB3CC\uD48D \uD22C\uC0AC\uCCB4\uB97C
-      \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-    description_EN: Improve mobility, empower attacks after dashing, and fire a wind
-      projectile when dashing.
+  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4 +10%, \uB300\uC2DC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30\uC2DC\uAC04 -12%. \uB300\uC2DC \uD6C4 3\uCD08\uAC04 \uACF5\uACA9\uB825
+      +12%"
+    description_EN: Move Speed +10%, Dash Cooldown -12%. Attack Damage +12% for 3s
+      after dashing.
     condition:
       rid: 4001
     effects:
     - rid: 4002
     - rid: 4003
-    - rid: 1314306106538328064
-  - description_KR: "\uAE30\uB3D9\uB825\uC744 \uB192\uC774\uACE0 \uB300\uC2DC \uC2DC
-      \uACF5\uACA9\uACFC \uCE58\uBA85\uD0C0\uB97C \uAC15\uD654\uD558\uBA70 \uB3CC\uD48D
-      \uD22C\uC0AC\uCCB4\uB97C \uBC1C\uC0AC\uD569\uB2C8\uB2E4."
-    description_EN: Improve mobility, empower attacks and critical chance after dashing,
-      and fire a wind projectile when dashing.
+  - description_KR: "\uC774\uB3D9 \uC18D\uB3C4 +12%, \uB300\uC2DC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30\uC2DC\uAC04 -15%. \uB300\uC2DC \uD6C4 3\uCD08\uAC04 \uACF5\uACA9\uB825
+      +15%, \uCE58\uBA85\uD0C0 \uD655\uB960 +5%p"
+    description_EN: Move Speed +12%, Dash Cooldown -15%. Attack Damage +15% and Critical
+      Chance +5%p for 3s after dashing.
     condition:
       rid: 6001
     effects:
     - rid: 6002
     - rid: 6003
-    - rid: 1314306106538328065
   linkedTranscendenceEffects:
   - {fileID: 11400000, guid: a71d5f6c85b449f1b76e2c432a95d038, type: 2}
   - {fileID: 11400000, guid: d61a1e7a4f5a4514aa12a683bf9cc027, type: 2}
@@ -135,17 +134,3 @@ MonoBehaviour:
           value: 0.05
           valuePerLevel: 0
           isPercentage: 0
-    - rid: 1314306106538328064
-      type: {class: DashWindProjectileEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
-      data:
-        projectilePrefab: {fileID: 4542487117723958544, guid: b9966f24225e6f640b2cd9e2463f6ad1, type: 3}
-        damageRatio: 0.75
-        chargesPerDash: 1
-        targetSearchRadius: 8
-    - rid: 1314306106538328065
-      type: {class: DashWindProjectileEffect, ns: Nytherion.Gameplay.Relics.Modules, asm: Assembly-CSharp}
-      data:
-        projectilePrefab: {fileID: 4542487117723958544, guid: b9966f24225e6f640b2cd9e2463f6ad1, type: 3}
-        damageRatio: 1
-        chargesPerDash: 1
-        targetSearchRadius: 8

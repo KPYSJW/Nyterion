@@ -11,35 +11,128 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b8ae95d5ec346cbb75a2d1f2aa67cb0, type: 3}
   m_Name: StatueTrialSettings
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   spawnChance: 0.15
   maxPerFloor: 2
   maxPerRun: 3
   sprite: {fileID: 21300000, guid: 2d40e3d31e064e8f95cb62de3dd62e23, type: 3}
   animator: {fileID: 9100000, guid: d7153e247a6b42cfa47b54c31410a92b, type: 2}
   font: {fileID: 11400000, guid: 92907547b5fbc1d449d6afa3bfa76274, type: 2}
+  uiTheme:
+    boldFont: {fileID: 11400000, guid: 371109cc0d872b045991ee8ce62ca99a, type: 2}
+    regularFont: {fileID: 11400000, guid: 92907547b5fbc1d449d6afa3bfa76274, type: 2}
+    offSeatTextColor: {r: 0.46666667, g: 0.5019608, b: 0.6039216, a: 1}
+    seatOffSprite: {fileID: 21300000, guid: b0122ad81c13f7141b2bd71e554407c0, type: 3}
+    linkOffSprite: {fileID: 21300000, guid: e1b5fadbe43a29f45a97cdb009dc9cb5, type: 3}
+    enemyIcon: {fileID: 21300000, guid: 2ba83223013cbd740a0929907377ec5d, type: 3}
+    timeIcon: {fileID: 21300000, guid: 8e4408ba16be5614ca4654e60538ab3c, type: 3}
+    buttonGoNormal: {fileID: 21300000, guid: f5092628ecf7b2d40912f947a7efa08f, type: 3}
+    buttonGoSelected: {fileID: 21300000, guid: 4a5f01cdc5ff32142bd31df8decc2b77, type: 3}
+    buttonTakeNormal: {fileID: 21300000, guid: 4b30a1bd17ccde54c929b559962e8907, type: 3}
+    buttonTakeSelected: {fileID: 21300000, guid: 04dc34eab43619d4cafba48cab6cbfb9, type: 3}
+    hudFrameSprite: {fileID: 21300000, guid: d88d1b55848b20f46bc6dd81338d5bbe, type: 3}
+    hudBarLowSprite: {fileID: 21300000, guid: 7faa2ae0589aa5148aff644262cfb6ee, type: 3}
   countdown: 2
+  stageTimeLimits:
+  - 30
+  - 40
+  - 40
   monsterCounts: 040000000600000005000000
   eliteCounts: 000000000000000001000000
   rewards:
-  - title: 힘의 석상
+  - title: "\uD798\uC758 \uC11D\uC0C1"
     stat: 4
     color: {r: 1, g: 0.65, b: 0.5, a: 1}
     bonuses:
     - 0.03
     - 0.06
     - 0.1
-  - title: 생명의 석상
+    idleAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    panelSprite: {fileID: 21300000, guid: afad10f63b055164c84bf739b4205e00, type: 3}
+    seatDoneSprite: {fileID: 21300000, guid: 7fdbeb3bfc18cee429b46a39b3131a7c, type: 3}
+    seatNowSprite: {fileID: 21300000, guid: c7e75ee933d4caf47a46f10a5a54da48, type: 3}
+    linkActiveSprite: {fileID: 21300000, guid: 229d7403786d3cb4798dbbbc709ab6ae, type: 3}
+    hudBarSprite: {fileID: 21300000, guid: 988ed2b19330c0342b70bc6f220351c0, type: 3}
+  - title: "\uC0DD\uBA85\uC758 \uC11D\uC0C1"
     stat: 0
     color: {r: 0.5, g: 1, b: 0.65, a: 1}
     bonuses:
     - 0.05
     - 0.1
     - 0.15
-  - title: 신속의 석상
+    idleAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    panelSprite: {fileID: 21300000, guid: 79811b22156a55e498505b659eec2e65, type: 3}
+    seatDoneSprite: {fileID: 21300000, guid: 4a07a7bbf4cc40345abc850b678e65ec, type: 3}
+    seatNowSprite: {fileID: 21300000, guid: 6470cde3e42b0f643a50f749d6622492, type: 3}
+    linkActiveSprite: {fileID: 21300000, guid: 27879dbc3454b6b42ab4d03b65c4df29, type: 3}
+    hudBarSprite: {fileID: 21300000, guid: 9c4b49bfb1641e742956c545795b347a, type: 3}
+  - title: "\uC2E0\uC18D\uC758 \uC11D\uC0C1"
     stat: 6
     color: {r: 0.55, g: 0.8, b: 1, a: 1}
     bonuses:
     - 0.03
     - 0.05
     - 0.08
+    idleAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    clearedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    failedAnimation:
+      frames: []
+      frameDurations: []
+      loop: 1
+    panelSprite: {fileID: 21300000, guid: 510f3dc764887da4fae3e49cf2c7c97b, type: 3}
+    seatDoneSprite: {fileID: 21300000, guid: 34ddc59f79004574987ceff479a45fe2, type: 3}
+    seatNowSprite: {fileID: 21300000, guid: 23a0dc4d0d052094dba66355a9126569, type: 3}
+    linkActiveSprite: {fileID: 21300000, guid: 443b13b001e1cdd45af4939a026bde20, type: 3}
+    hudBarSprite: {fileID: 21300000, guid: c7d6a694787f2474997c30bb8d08ef22, type: 3}

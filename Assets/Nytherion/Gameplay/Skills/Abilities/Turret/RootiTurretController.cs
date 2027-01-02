@@ -123,20 +123,7 @@ namespace Nytherion.GamePlay.Skills
         {
             if (deploymentState != DeploymentState.Ready) return;
 
-            int hitCount = Physics2D.OverlapCircleNonAlloc(transform.position, attackRange, EnemyBuffer);
-            Transform closestTarget = null;
-            float closestDistanceSqr = Mathf.Infinity;
-            for (int i = 0; i < hitCount; i++)
-            {
-                Collider2D hit = EnemyBuffer[i];
-                if (hit == null || !hit.CompareTag("Enemy") || hit.GetComponent<IDamageable>() == null) continue;
-                float distanceSqr = (hit.transform.position - transform.position).sqrMagnitude;
-                if (distanceSqr < closestDistanceSqr)
-                {
-                    closestDistanceSqr = distanceSqr;
-                    closestTarget = hit.transform;
-                }
-            }
+            Transform closestTarget = PlantPlacementUtility.FindClosestEnemy(transform.position, attackRange, EnemyBuffer);
             if (closestTarget == null) return;
 
             pendingTarget = closestTarget;

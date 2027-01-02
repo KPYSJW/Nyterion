@@ -17,10 +17,11 @@ MonoBehaviour:
   stage4PassagePrefab: {fileID: 0}
   stage4RoomGap: 24
   tileVisualSubdivisions: 2
-  stage3FloorStyle: {fileID: 11400000, guid: 64903bfd360399c711306d059305d5f9, type: 2}
   floorTile: {fileID: 0}
   floorTileVariants:
   - {fileID: 11400000, guid: 7a882393e89f48440b79f958a1781b05, type: 2}
+  floorSurfaceStyle: {fileID: 0}
+  stage3FloorStyle: {fileID: 11400000, guid: 64903bfd360399c711306d059305d5f9, type: 2}
   wallRuleTile: {fileID: 11400000, guid: cee66275afd57cf4ab73532b1bb548d9, type: 2}
   portalTile: {fileID: 0}
   portalVisualPrefab: {fileID: 5617744718106360532, guid: 0911d5d7303d55916109020afce95b2e, type: 3}
@@ -61,10 +62,26 @@ MonoBehaviour:
   enableRoomInteriorTerrain: 1
   roomInteriorTerrainChance: 0.6
   minimumInteriorPassageWidth: 4
+  minInteriorFeatures: 0
   maxInteriorFeatures: 4
   maxInteriorRemovedFraction: 0.3
   numberOfShopRooms: 1
   numberOfItemRooms: 0
+  numberOfCrystalRooms: 0
+  statueTrialSettings: {fileID: 11400000, guid: ed24d2c0bb7d40949a940eae4b014c25, type: 2}
+  crystalSprite: {fileID: 0}
+  crystalMaxHealth: 100
+  crystalStartCountdown: 3
+  crystalDefenseDuration: 30
+  crystalSpawnInterval: 5
+  crystalFinalSpawnLeadTime: 5
+  crystalFirstWaveCount: 2
+  crystalLastWaveCount: 6
+  crystalPlayerEngageDistance: 2.5
+  crystalBreakPlayerDamageFraction: 0.2
+  crystalRewardCurrency: 0
+  crystalBaseReward: 30
+  crystalBonusReward: 20
   ShopRoomPrefab: {fileID: 2311304213159145408, guid: 6b39e600151605927b240173e5fb4f4d, type: 3}
   StartRoomPrefab: {fileID: 2311304213159145408, guid: c771a98c94c4d22a8877207fdcf67151, type: 3}
   ItemRoomPrefab: {fileID: 2311304213159145408, guid: ecf4718509ffaf846be5b10b50f93dca, type: 3}
@@ -171,7 +188,6 @@ MonoBehaviour:
     - Stage3_Fixed_Tall_R05_C03
   minIndestructibleObstaclesPerRoom: 8
   maxIndestructibleObstaclesPerRoom: 14
-  destructibleObstacleScale: 0.5
   destructibleObstacles:
   - prefab: {fileID: 5617744718106360532, guid: 97cc01a1d2b6499ab1dc3fda1715c64a, type: 3}
     size: {x: 1, y: 1}
@@ -189,6 +205,7 @@ MonoBehaviour:
     - dry_thorn_bundle
     - DG_Crate_1
     - DG_Crate_3
+  destructibleObstacleScale: 0.5
   minDestructibleObstaclesPerRoom: 0
   maxDestructibleObstaclesPerRoom: 7
   minimapRoomColors:
@@ -208,6 +225,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 28a802580e3f0854b8fb89fc89cde388, type: 2}
   - {fileID: 11400000, guid: 68dda18dc079fde45b3de60dfda0525b, type: 2}
   - {fileID: 11400000, guid: 546840959873e39468030ec4b7fec337, type: 2}
+  eliteSpawnChance: 0.1
   minMonstersPerRoom: 7
   maxMonstersPerRoom: 8
   wallThickness: 10

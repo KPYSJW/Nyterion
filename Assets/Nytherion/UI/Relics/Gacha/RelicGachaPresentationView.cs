@@ -51,6 +51,7 @@ namespace Nytherion.UI.Relics.Gacha
         public const float LowPopDuration = 0.35f; // 7장 @ 0.05s
         public const float LowNameShow = 0.50f;
         public const float LowCompleteTime = 0.90f;
+        public const float ReturnToIdleGuardSeconds = 0.35f;
 
         public static readonly Vector2Int SingleSlotCenterDot = new Vector2Int(120, 61);
         public static readonly Vector2Int[] TenSlotCenterDots =
@@ -102,6 +103,7 @@ namespace Nytherion.UI.Relics.Gacha
         [Header("Root & Overlays")]
         [SerializeField] private RectTransform shakeRoot;
         [SerializeField] private Image backdropImage;
+        [SerializeField] private Button backdropButton;
         [SerializeField] private Image animDimmerImage;
         [SerializeField] private Image whiteFlashImage;
         [SerializeField] private Button skipCatcherButton;
@@ -264,6 +266,9 @@ namespace Nytherion.UI.Relics.Gacha
         private int highestTier; // 0=Blue, 1=Purple, 2=Gold
         private bool openAllActive;
         private int skipConsumedFrame = -1;
+        private float allOpenedAtUnscaledTime = float.NegativeInfinity;
+        private string cachedSkipHintStr = "클릭하면 건너뛰기";
+        private string cachedReturnHintStr = "빈 곳을 클릭하면 처음으로";
         private int tooltipShownSlotIndex = -1;
         private bool burstSoundPlayed;
         private bool isLocalizationSubscribed;
@@ -441,6 +446,15 @@ namespace Nytherion.UI.Relics.Gacha
                 openAllButton.onClick.RemoveListener(HandleOpenAllClicked);
                 openAllButton.onClick.AddListener(HandleOpenAllClicked);
             }
+            if (backdropButton == null && backdropImage != null)
+            {
+                backdropButton = backdropImage.GetComponent<Button>();
+            }
+            if (backdropButton != null)
+            {
+                backdropButton.onClick.RemoveListener(HandleBackdropClicked);
+                backdropButton.onClick.AddListener(HandleBackdropClicked);
+            }
             if (skipCatcherButton != null)
             {
                 skipCatcherButton.onClick.RemoveListener(HandleSkipClicked);
@@ -484,6 +498,7 @@ namespace Nytherion.UI.Relics.Gacha
             openAllActive = false;
             burstSoundPlayed = false;
             skipConsumedFrame = -1;
+            allOpenedAtUnscaledTime = float.NegativeInfinity;
             tokensBeforeDraw = currentTokens;
             ClearFeedback();
             RefreshLocalizedTexts();
@@ -563,6 +578,7 @@ namespace Nytherion.UI.Relics.Gacha
             simTime = DrawPressTime;
             openAllActive = false;
             burstSoundPlayed = false;
+            allOpenedAtUnscaledTime = float.NegativeInfinity;
             RefreshCurrencyAndButtons();
             RenderFrame(simTime);
         }
@@ -752,6 +768,10 @@ namespace Nytherion.UI.Relics.Gacha
 
                 if (allDone)
                 {
+                    if (state != ShopOrbState.AllOpened)
+                    {
+                        allOpenedAtUnscaledTime = Time.unscaledTime;
+                    }
                     state = ShopOrbState.AllOpened;
                     openAllActive = false;
                     RefreshCurrencyAndButtons();
@@ -804,6 +824,10 @@ namespace Nytherion.UI.Relics.Gacha
                     for (int i = 0; i < activeSlotCount; i++)
                     {
                         if (!slotOpenFinished[i]) { allDone = false; break; }
+                    }
+                    if (allDone && state != ShopOrbState.AllOpened)
+                    {
+                        allOpenedAtUnscaledTime = Time.unscaledTime;
                     }
                     state = allDone ? ShopOrbState.AllOpened : ShopOrbState.OrbsReady;
                     if (allDone) openAllActive = false;
@@ -920,6 +944,20 @@ namespace Nytherion.UI.Relics.Gacha
             OnCloseRequested?.Invoke();
         }
 
+        /// <summary>
+        /// 결과 화면(AllOpened)에서 빈 배경을 클릭하면 첫 화면(석판)으로 돌아간다.
+        /// 마지막 카드 공개·건너뛰기 직후 실수 클릭을 막기 위해 0.35초(unscaled) 동안은 무시한다.
+        /// </summary>
+        public void HandleBackdropClicked()
+        {
+            if (Time.frameCount == skipConsumedFrame) return;
+            if (state != ShopOrbState.AllOpened) return;
+            if (Time.unscaledTime - allOpenedAtUnscaledTime < ReturnToIdleGuardSeconds) return;
+
+            OnSoundRequested?.Invoke(UISoundType.Click);
+            ResetToIdle();
+        }
+
         private bool IsHighRarity(int index)
         {
             return index >= 0 && index < activeSlotCount &&
@@ -1025,9 +1063,19 @@ namespace Nytherion.UI.Relics.Gacha
             // 8. 영웅·전설 공개 오버레이 (카드와 이름 모두 막 위)
             bool highActive = RenderHighRevealOverlay(t, f);
 
-            // 9. 건너뛰기 안내 및 클릭 캐처
+            // 9. 건너뛰기 안내 및 결과 화면 복귀 안내 / 클릭 캐처
             bool canSkip = (isDrawing && t < landed) || highActive;
-            if (skipHintText != null) skipHintText.gameObject.SetActive(canSkip);
+            bool showReturnHint = state == ShopOrbState.AllOpened && !canSkip;
+            if (skipHintText != null)
+            {
+                bool showHint = canSkip || showReturnHint;
+                skipHintText.gameObject.SetActive(showHint);
+                if (showHint)
+                {
+                    skipHintText.text = canSkip ? cachedSkipHintStr : cachedReturnHintStr;
+                    skipHintText.color = TextSkipHintColor;
+                }
+            }
             if (skipCatcherButton != null) skipCatcherButton.gameObject.SetActive(canSkip);
 
             // 10. 유물 툴팁 (카드 공개 전 / 고등급 공개 중 표시 금지)
@@ -2139,7 +2187,8 @@ namespace Nytherion.UI.Relics.Gacha
             string draw10Str = LocalizationText.Get(LocalizationTables.UI, "ui.relic_gacha.draw_10", "10회 뽑기", "Draw x10");
             string openAllStr = LocalizationText.Get(LocalizationTables.UI, "ui.relic_gacha.open_all", "전체 열기", "Open All");
             string tapOpenStr = LocalizationText.Get(LocalizationTables.UI, "ui.relic_gacha.tap_to_open", "눌러서 열기", "Click to open");
-            string skipStr = LocalizationText.Get(LocalizationTables.UI, "ui.shop.skip_hint", "클릭하면 건너뛰기", "Click to skip");
+            cachedSkipHintStr = LocalizationText.Get(LocalizationTables.UI, "ui.shop.skip_hint", "클릭하면 건너뛰기", "Click to skip");
+            cachedReturnHintStr = LocalizationText.Get(LocalizationTables.UI, "ui.relic_gacha.return_hint", "빈 곳을 클릭하면 처음으로", "Click empty space to go back");
 
             SetFittedLabel(draw1Label, draw1Str, 195f, 22f, 13f);
             SetFittedLabel(draw10Label, draw10Str, 195f, 22f, 13f);
@@ -2155,7 +2204,7 @@ namespace Nytherion.UI.Relics.Gacha
             }
             if (skipHintText != null)
             {
-                skipHintText.text = skipStr;
+                skipHintText.text = state == ShopOrbState.AllOpened ? cachedReturnHintStr : cachedSkipHintStr;
                 skipHintText.color = TextSkipHintColor;
             }
         }

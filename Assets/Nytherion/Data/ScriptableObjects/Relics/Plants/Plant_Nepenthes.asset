@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f32d1453f23a674db40f9ad8b6e206c, type: 3}
+  m_Name: Plant_Nepenthes
+  m_EditorClassIdentifier: 
+  plantId: plant_nepenthes
+  turretPrefab: {fileID: 5352447790193688730, guid: 6c8466ecdb456114d88564a4d362c063, type: 3}
+  seedFrames:
+  - {fileID: 1141943973779150984, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 4469470014687868433, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 7973470289980790473, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 2961724637876766338, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 4396750608807829294, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 2885081877548167627, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 7298824091477017295, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  - {fileID: 14704385758315243, guid: a520568bd004d7141929df53e7e22ca0, type: 3}
+  seedFps: 16
+  throwInterval: 8
+  duration: 10
+  throwFlightDuration: 0.45
+  throwFlightHeight: 0.8
+  minThrowDistance: 0.6
+  maxThrowDistance: 3
+  floorAreaName: Floor
+  growFrames:
+  - {fileID: 1223630485470956312, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: 5363114083935088601, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: -7126181687285706672, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: 7988106708619235806, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: 8214538943364171358, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: 4650923525254457054, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  - {fileID: 145010987851357612, guid: 5196ec1189bfdc54fa4957cf70ed8f22, type: 3}
+  growFps: 14
+  firstAttackDelayReduction: 0.3
+  directionMode: 0
+  idleFps: 7.6923075
+  attackFps: 12.5
+  attackFireFrameIndex: 2
+  facingDeadZoneX: 0.15
+  directionSets:
+  - idleFrames:
+    - {fileID: 7233284361400374537, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    - {fileID: -1270119843930329307, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    - {fileID: 3914657296479222059, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    - {fileID: 1859090001656279556, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    - {fileID: -195023332616610915, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    - {fileID: 6561982077045501897, guid: e6949b745c4256a40ac18cbe7ed61810, type: 3}
+    attackFrames:
+    - {fileID: -2988836185543040546, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 2861627490172235572, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 8585364350757577449, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 7879344088603718075, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 5982649524855953228, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: -8222542102195620104, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 2909751235549778811, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: -8748081852024758051, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    - {fileID: 7944275855519778398, guid: 7f9881f6294c564448f4feabc3b137b2, type: 3}
+    fireOffset: {x: 0, y: 0}
+    renderAttackBehindPlant: 0
+  baseDamage: 30
+  damageGrowthPerLevel: 0.16
+  attackInterval: 1.5
+  attackRange: 4
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 2560
+  traitType: 2
+  traitValue: 0.3
+  attackBehavior:
+    rid: 6598991769937379329
+  references:
+    version: 2
+    RefIds:
+    - rid: 6598991769937379329
+      type: {class: PlantGroundSummonAttackBehavior, ns: Nytherion.GamePlay.Skills, asm: Assembly-CSharp}
+      data:
+        summonPrefab: {fileID: 3021768108646896588, guid: 14d9f8b54a2f15a499b4c9ec36a70bcb, type: 3}
+        summonPoolTag: NepenthesSummonVFX
+        summonFrames:
+        - {fileID: 9129760725264139122, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 3405189820063369962, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -547307561951212259, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 5727808192260401698, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -249692935311516764, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 7143345198985045276, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 5779107658362079808, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 4902553585714850117, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 5236401208352381030, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -4404021064287069531, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -6788530243783366699, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -7191326163582117426, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: 4610002487266258383, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -3534202436743263439, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -5578017774880897200, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        - {fileID: -6640601807997766854, guid: fe8a0e356c82b9842980a30f19501e47, type: 3}
+        summonFps: 16.666666
+        damageFrameIndex: 6
+        biteHitPrefab: {fileID: 4691407405846541148, guid: fb1b4a3df16403447926f49a72d6e04b, type: 3}
+        biteHitPoolTag: NepenthesBiteHitVFX
+        biteHitFrames:
+        - {fileID: 6502840354407594717, guid: 6d7bdace3b79830448355d01c17d454d, type: 3}
+        - {fileID: -2362560091472447453, guid: 6d7bdace3b79830448355d01c17d454d, type: 3}
+        - {fileID: 3118663392082764119, guid: 6d7bdace3b79830448355d01c17d454d, type: 3}
+        - {fileID: -3373652930914928483, guid: 6d7bdace3b79830448355d01c17d454d, type: 3}
+        - {fileID: 2534413768473333647, guid: 6d7bdace3b79830448355d01c17d454d, type: 3}
+        biteHitFps: 16
+        biteHitYOffset: 0.41
