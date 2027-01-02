@@ -36,6 +36,8 @@ namespace Nytherion.Data.ScriptableObjects.Skill
         [Min(0.01f)] public float lifetime = 10f;
         [Tooltip("적이 없을 때 플레이어와 유지하는 거리입니다.")]
         [Min(0f)] public float followDistance = 0.8f;
+        [Tooltip("적이 없을 때 플레이어와의 거리가 이 값을 넘으면 따라가기 시작합니다.")]
+        [Min(0f)] public float followStartDistance = 1.8f;
         [Min(0.01f)] public float collisionRadius = 0.33f;
         [Tooltip("원본 이미지의 앞부분이 왼쪽인 경우에만 켭니다. 폭열 전차 원본은 오른쪽이 앞입니다.")]
         public bool invertFacing = false;

@@ -3,6 +3,7 @@ using Nytherion.Data.ScriptableObjects.Skill;
 using Nytherion.GamePlay.Characters.Enemy;
 using Nytherion.GamePlay.Combat;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Nytherion.GamePlay.Skills
 {
@@ -120,8 +121,18 @@ namespace Nytherion.GamePlay.Skills
                 bodyScale = Mathf.Max(
                     bounds.size.x / Mathf.Max(0.01f, data.nativeVisualSize.x),
                     bounds.size.y / Mathf.Max(0.01f, data.nativeVisualSize.y));
-                bodySortingLayer = body.sortingLayerID;
-                bodySortingOrder = body.sortingOrder;
+                // 대상이 GroundDepthSorting 등의 외부 SortingGroup 안에 있으면 그룹 기준으로 앞(+1)·뒤(-1)를 맞춥니다.
+                SortingGroup outerGroup = FindOutermostSortingGroup(body.transform);
+                if (outerGroup != null)
+                {
+                    bodySortingLayer = outerGroup.sortingLayerID;
+                    bodySortingOrder = outerGroup.sortingOrder;
+                }
+                else
+                {
+                    bodySortingLayer = body.sortingLayerID;
+                    bodySortingOrder = body.sortingOrder;
+                }
             }
             else
             {
@@ -171,6 +182,19 @@ namespace Nytherion.GamePlay.Skills
                 groundVisual.sortingOrder = bodySortingOrder - 1;
                 groundVisual.enabled = backSprite != null;
             }
+        }
+
+        private static SortingGroup FindOutermostSortingGroup(Transform start)
+        {
+            SortingGroup outermost = null;
+            for (Transform current = start; current != null; current = current.parent)
+            {
+                if (current.TryGetComponent(out SortingGroup group) && group.enabled)
+                {
+                    outermost = group;
+                }
+            }
+            return outermost;
         }
 
         private static float SafeScale(float value) => Mathf.Abs(value) < 0.001f ? 0.001f : value;

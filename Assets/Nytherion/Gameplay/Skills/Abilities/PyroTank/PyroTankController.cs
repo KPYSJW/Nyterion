@@ -44,6 +44,8 @@ namespace Nytherion.GamePlay.Skills
         private bool hasExploded;
         private bool isEmerging;
         private bool emergeEnteredIdle;
+        private bool isCharging;
+        private bool isFollowing;
         private float emergeStartedAt;
         private float effectSizeMultiplier = 1f;
         private float skillDamageMultiplier = 1f;
@@ -96,6 +98,8 @@ namespace Nytherion.GamePlay.Skills
             hasExploded = false;
             isEmerging = false;
             emergeEnteredIdle = false;
+            isCharging = false;
+            isFollowing = false;
             activeHatchEffect = null;
             activeBurnoutEffect = null;
             target = null;
@@ -265,7 +269,6 @@ namespace Nytherion.GamePlay.Skills
             }
 
             isEmerging = false;
-            SpawnBurnoutEffect();
             if (CheckDetonationOverlap())
             {
                 Explode();
@@ -305,14 +308,52 @@ namespace Nytherion.GamePlay.Skills
             }
 
             if (!IsValidTarget()) FindClosestEnemy();
-            // 적이 감지되면 플레이어 동행보다 돌격을 우선합니다.
+            // 적이 없으면 일정 거리 이상 벌어졌을 때만 플레이어를 따라가고, 멈춤 거리 이내에서 정지합니다.
             if (target == null)
             {
+                isCharging = false;
                 if (owner != null && owner.gameObject.activeInHierarchy)
-                    MoveTowards(owner.position, Mathf.Max(0f, data.followDistance));
+                {
+                    float stopDistance = Mathf.Max(0f, data.followDistance);
+                    float minStartDistance = Mathf.Max(stopDistance, Mathf.Max(0f, data.spawnForwardOffset) + 0.05f);
+                    float startDistance = Mathf.Max(data.followStartDistance, minStartDistance);
+                    float sqrDistanceToOwner = ((Vector2)owner.position - body.position).sqrMagnitude;
+
+                    if (!isFollowing && sqrDistanceToOwner > startDistance * startDistance)
+                    {
+                        isFollowing = true;
+                    }
+
+                    if (isFollowing)
+                    {
+                        if (sqrDistanceToOwner <= stopDistance * stopDistance)
+                        {
+                            isFollowing = false;
+                            StopMoving();
+                        }
+                        else
+                        {
+                            MoveTowards(owner.position, stopDistance);
+                        }
+                        return;
+                    }
+                }
                 else
-                    StopMoving();
+                {
+                    isFollowing = false;
+                }
+
+                StopMoving();
                 return;
+            }
+
+            isFollowing = false;
+            // 정지 또는 추종 상태에서 돌진을 시작할 때만 표적 방향으로 회전한 뒤 연기를 한 번 냅니다.
+            if (!isCharging)
+            {
+                SetFacing(target.position.x - body.position.x);
+                SpawnBurnoutEffect();
+                isCharging = true;
             }
 
             MoveTowards(target.position, 0f);
@@ -491,6 +532,8 @@ namespace Nytherion.GamePlay.Skills
         {
             isEmerging = false;
             emergeEnteredIdle = false;
+            isCharging = false;
+            isFollowing = false;
             if (body != null)
             {
                 body.velocity = Vector2.zero;

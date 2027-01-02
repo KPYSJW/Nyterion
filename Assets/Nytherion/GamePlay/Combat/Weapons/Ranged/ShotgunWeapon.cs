@@ -79,8 +79,9 @@ namespace Nytherion.GamePlay.Combat
             float halfAngle = shotgunData != null ? shotgunData.coneHalfAngle : 28f;
             float closeRangeRadius = (shotgunData != null ? shotgunData.closeRangeRadius : 0.6f) * EffectSizeMultiplier;
             float baseVisualLength = shotgunData != null ? shotgunData.blastVisualLength : 2.78f;
+            float blastPullback = shotgunData != null ? Mathf.Max(0f, shotgunData.blastPullback) : 0f;
 
-            SpawnBlastEffect(origin, aimDirection, effectiveRange, baseVisualLength);
+            SpawnBlastEffect(origin, aimDirection, effectiveRange, baseVisualLength, blastPullback);
             DealConeDamage(origin, aimDirection, effectiveRange, halfAngle, closeRangeRadius, shotgunData);
             PlayShotgunRecoil(aimDirection);
         }
@@ -89,7 +90,7 @@ namespace Nytherion.GamePlay.Combat
         {
         }
 
-        private void SpawnBlastEffect(Vector3 origin, Vector2 aimDirection, float effectiveRange, float baseVisualLength)
+        private void SpawnBlastEffect(Vector3 origin, Vector2 aimDirection, float effectiveRange, float baseVisualLength, float blastPullback)
         {
             GameObject fireEffectPrefab = GetFireEffectPrefab();
             if (fireEffectPrefab == null) return;
@@ -108,7 +109,7 @@ namespace Nytherion.GamePlay.Combat
             {
                 SpriteRenderer weaponRenderer = GetComponent<SpriteRenderer>();
                 if (weaponRenderer == null) weaponRenderer = GetComponentInChildren<SpriteRenderer>();
-                blastEffect.Play(pool, firePoint, aimDirection, effectiveRange, baseVisualLength, weaponRenderer);
+                blastEffect.Play(pool, firePoint, aimDirection, effectiveRange, baseVisualLength, weaponRenderer, blastPullback);
                 return;
             }
 

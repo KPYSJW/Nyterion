@@ -30,6 +30,7 @@ namespace Nytherion.GamePlay.Skills
         private float effectSize;
         private bool isField;
         private bool isClosing;
+        private bool flipY;
         private int appliedFieldTicks;
 
         public void Begin(RiftSkillData skill, Transform caster, Vector3 target, Quaternion rotation,
@@ -50,6 +51,8 @@ namespace Nytherion.GamePlay.Skills
             // 세 시트 모두 지속 균열 방향(틈이 세로, +X가 조준 방향)이므로 시전 순간부터 90도 회전을 적용합니다.
             transform.SetPositionAndRotation(target, rotation * Quaternion.Euler(0f, 0f, 90f));
             transform.localScale = Vector3.one * Mathf.Max(0.01f, data.visualScale * sizeMultiplier);
+            // 왼쪽 조준(조준 방향 X < 0)일 때 로컬 Y를 뒤집어 항상 위→아래로 열리게 합니다.
+            flipY = transform.right.x < -0.001f;
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (!hasSortingOrder)
             {
@@ -57,6 +60,7 @@ namespace Nytherion.GamePlay.Skills
                 hasSortingOrder = true;
             }
             spriteRenderer.sortingOrder = slashSortingOrder;
+            spriteRenderer.flipY = flipY;
             spriteRenderer.sprite = data.frames[0];
             spriteRenderer.enabled = true;
             filter = new ContactFilter2D { useTriggers = true };
@@ -82,7 +86,7 @@ namespace Nytherion.GamePlay.Skills
             {
                 // 타격 구간 동안 새로 닿는 적을 검사하고, 시전당 한 번만 타격합니다.
                 slashWindowSampled = true;
-                Rect hitRect = data.GetHitRect(currentSlashFrame);
+                Rect hitRect = GetAdjustedHitRect(currentSlashFrame);
                 ApplyDamage(hitRect.center, hitRect.size, damage);
                 if (data == null) return;
             }
@@ -92,7 +96,7 @@ namespace Nytherion.GamePlay.Skills
                 slashWindowSampled = true;
                 for (int frame = Mathf.Clamp(data.damageFrame, 0, lastSlashFrame); frame <= data.LastDamageFrame; frame++)
                 {
-                    Rect hitRect = data.GetHitRect(frame);
+                    Rect hitRect = GetAdjustedHitRect(frame);
                     ApplyDamage(hitRect.center, hitRect.size, damage);
                     if (data == null) return;
                 }
@@ -208,16 +212,30 @@ namespace Nytherion.GamePlay.Skills
                 Mathf.Abs(Vector2.Dot(delta, up)) <= half.y + extent.x * Mathf.Abs(up.x) + extent.y * Mathf.Abs(up.y);
         }
 
+        private Rect GetAdjustedHitRect(int frame)
+        {
+            Rect rect = data.GetHitRect(frame);
+            if (!flipY) return rect;
+            Vector2 center = rect.center;
+            center.y = -center.y;
+            return new Rect(center - rect.size * 0.5f, rect.size);
+        }
+
         private void OnDisable()
         {
             data = null;
             isField = false;
             isClosing = false;
+            flipY = false;
             appliedFieldTicks = 0;
             owner = null;
             hits.Clear();
             damagedTargets.Clear();
-            if (spriteRenderer != null) spriteRenderer.enabled = false;
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.flipY = false;
+                spriteRenderer.enabled = false;
+            }
         }
 
         private void OnDrawGizmosSelected()
@@ -225,7 +243,7 @@ namespace Nytherion.GamePlay.Skills
             if (data == null) return;
             Gizmos.color = Color.magenta;
             Gizmos.matrix = transform.localToWorldMatrix;
-            Rect hitRect = data.GetHitRect(currentSlashFrame);
+            Rect hitRect = GetAdjustedHitRect(currentSlashFrame);
             Gizmos.DrawWireCube(isField ? Vector2.zero : hitRect.center, isField ? data.fieldHitSize : hitRect.size);
         }
     }
