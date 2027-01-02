@@ -17,8 +17,6 @@ namespace Nytherion.GamePlay.Characters.Player
     public class PlayerEightDirectionSprite : MonoBehaviour
     {
         private const int DirectionCount = 8;
-        private const int IdleFrameCount = 2;
-        private const int RunFrameCount = 4;
         private const float DirectionAngle = 360f / DirectionCount;
         // 방향 경계에서 떨리지 않도록 현재 방향을 조금 더 유지합니다.
         private const float DirectionHoldAngle = 6f;
@@ -68,13 +66,13 @@ namespace Nytherion.GamePlay.Characters.Player
         [SerializeField] private PlayerController playerController;
 
         [Header("스프라이트 (아래, 오른쪽 아래, 오른쪽, 오른쪽 위, 위, 왼쪽 위, 왼쪽, 왼쪽 아래 순서)")]
-        [Tooltip("8방향 × 2프레임")]
+        [Tooltip("8방향 × N프레임 (최소 1프레임)")]
         [SerializeField] private Sprite[] idleSprites;
         [Tooltip("8방향 × 1프레임")]
         [SerializeField] private Sprite[] blinkSprites;
-        [Tooltip("8방향 × 4프레임")]
+        [Tooltip("8방향 × N프레임 (최소 1프레임)")]
         [SerializeField] private Sprite[] runSprites;
-        [Tooltip("8방향 × 1프레임")]
+        [Tooltip("8방향 × N프레임 (최소 1프레임)")]
         [SerializeField] private Sprite[] dashSprites;
 
         [Header("재생 속도")]
@@ -87,7 +85,11 @@ namespace Nytherion.GamePlay.Characters.Player
         private int directionIndex = 1;
         private bool lastFacingLeft;
         private bool wasRunning;
+        private bool wasDashing;
         private float stateTime;
+        private float dashElapsed;
+        private float dashDuration = 0.2f;
+        private float lastTrackedDashTime = float.NegativeInfinity;
         private bool hasVerificationAimOverride;
         private Vector2 verificationAimOverride;
 
@@ -105,8 +107,8 @@ namespace Nytherion.GamePlay.Characters.Player
         private Sprite lastAppliedOffsetSprite;
 
         public bool IsActive => useBoxCharacter && isActiveAndEnabled && spriteRenderer != null &&
-            HasSprites(idleSprites, IdleFrameCount) && HasSprites(blinkSprites, 1) &&
-            HasSprites(runSprites, RunFrameCount) && HasSprites(dashSprites, 1);
+            HasSprites(idleSprites, 1) && HasSprites(blinkSprites, 1) &&
+            HasSprites(runSprites, 1) && HasSprites(dashSprites, 1);
 
         /// <summary>화면에 최종 표시되는 8방향 인덱스입니다. (0:아래, 1:우하, 2:우, 3:우상, 4:위, 5:좌상, 6:좌, 7:좌하)</summary>
         public int DirectionIndex => directionIndex;
@@ -151,6 +153,7 @@ namespace Nytherion.GamePlay.Characters.Player
             if (Time.timeScale > 0f)
             {
                 UpdateDirection(isDashing);
+                AdvanceDashTiming(Time.deltaTime, isDashing);
                 AdvanceMountBobbing(Time.deltaTime, isDashing);
             }
 
@@ -260,12 +263,53 @@ namespace Nytherion.GamePlay.Characters.Player
 
         /// <summary>
         /// 위쪽을 볼 때는 무기를 몸 뒤에, 나머지 방향에서는 몸 앞에 표시합니다.
+        /// 근접 쉬는 자세가 활성화된 경우에는 해당 무기의 쉬는 자세 순서를 따릅니다.
         /// 자세가 고정된 무기는 무기 데이터의 순서를 그대로 사용합니다.
         /// </summary>
         public int ResolveWeaponSortingOffset(WeaponBase weapon, int defaultOffset)
         {
             if (!IsActive || weapon == null || weapon.OverrideRotation) return defaultOffset;
+            if (!weapon.IsCloneWeapon && weapon is ComboMeleeWeapon melee &&
+                melee.TryGetRestSortingOffset(IsFacingUp, out int restOffset))
+            {
+                return restOffset;
+            }
             return IsFacingUp ? -1 : Mathf.Max(1, defaultOffset);
+        }
+
+        private void AdvanceDashTiming(float deltaTime, bool isDashing)
+        {
+            if (!isDashing)
+            {
+                wasDashing = false;
+                dashElapsed = 0f;
+                return;
+            }
+
+            float currentDashTime = playerController != null ? playerController.LastDashTime : float.NegativeInfinity;
+            if (!wasDashing || currentDashTime != lastTrackedDashTime)
+            {
+                wasDashing = true;
+                lastTrackedDashTime = currentDashTime;
+                dashElapsed = 0f;
+                float speed = playerController != null && playerController.PlayerData != null
+                    ? playerController.PlayerData.dashSpeed : 0f;
+                float distance = playerController != null ? playerController.DashDistance : 0f;
+                dashDuration = speed > 0.001f && distance > 0f ? distance / speed : 0.2f;
+            }
+            else if (deltaTime > 0f)
+            {
+                dashElapsed += deltaTime;
+            }
+        }
+
+        private Sprite GetDashSprite()
+        {
+            int frameCount = GetFrameCount(dashSprites);
+            if (frameCount <= 1) return GetSprite(dashSprites, 0);
+            float ratio = dashDuration > 0.0001f ? Mathf.Clamp01(dashElapsed / dashDuration) : 1f;
+            int frame = Mathf.Min(Mathf.FloorToInt(ratio * frameCount), frameCount - 1);
+            return GetSprite(dashSprites, frame);
         }
 
         private void AdvanceMountBobbing(float deltaTime, bool isDashing)
@@ -308,7 +352,7 @@ namespace Nytherion.GamePlay.Characters.Player
             bool airborne = externalVerticalOffsetOwner != null && externalVerticalOffsetStep > 0;
             Sprite baseSprite = (mountOwner != null || airborne)
                 ? GetIdleSprite()
-                : (isDashing ? GetSprite(dashSprites, 0) : GetLocomotionSprite());
+                : (isDashing ? GetDashSprite() : GetLocomotionSprite());
 
             lastBaseSprite = baseSprite;
             int totalStep = (mountOwner != null ? currentVerticalOffsetStep : 0) +
@@ -484,7 +528,10 @@ namespace Nytherion.GamePlay.Characters.Player
             }
 
             if (isRunning)
-                return GetSprite(runSprites, Mathf.FloorToInt(stateTime * runFramesPerSecond) % RunFrameCount);
+            {
+                int runFrameCount = Mathf.Max(1, GetFrameCount(runSprites));
+                return GetSprite(runSprites, Mathf.FloorToInt(stateTime * runFramesPerSecond) % runFrameCount);
+            }
 
             return GetIdleSpriteInternal(advanceTime: false);
         }
@@ -516,7 +563,8 @@ namespace Nytherion.GamePlay.Characters.Player
 
             if (Mathf.Repeat(stateTime, blinkInterval) > blinkInterval - BlinkDuration)
                 return GetSprite(blinkSprites, 0);
-            return GetSprite(idleSprites, Mathf.FloorToInt(stateTime * idleFramesPerSecond) % IdleFrameCount);
+            int idleFrameCount = Mathf.Max(1, GetFrameCount(idleSprites));
+            return GetSprite(idleSprites, Mathf.FloorToInt(stateTime * idleFramesPerSecond) % idleFrameCount);
         }
 
         private Sprite GetSprite(Sprite[] sprites, int frame)
@@ -573,6 +621,11 @@ namespace Nytherion.GamePlay.Characters.Player
             // 아래(-90도)를 0번으로 두고 반시계 방향으로 번호를 매깁니다.
             int index = Mathf.RoundToInt((angle + 90f) / DirectionAngle);
             return (index % DirectionCount + DirectionCount) % DirectionCount;
+        }
+
+        private static int GetFrameCount(Sprite[] sprites)
+        {
+            return sprites != null ? sprites.Length / DirectionCount : 0;
         }
 
         private static bool HasSprites(Sprite[] sprites, int frameCount)

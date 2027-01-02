@@ -131,6 +131,7 @@ MonoBehaviour:
     firstRange: 97
     firstHalfAngle: 60
     hopRange: 64
+    maxReach: 88
     baseFrames:
       ringFront: []
       ringBack: []
@@ -338,6 +339,9 @@ MonoBehaviour:
         frames: []
         epicFrames: []
         legendaryFrames: []
+        tipRelicFrames: []
+        tipRelicEpicFrames: []
+        tipRelicLegendaryFrames: []
         ground: 0
         groundCenter: 0
         groundPull: 0
@@ -429,6 +433,9 @@ MonoBehaviour:
         frames: []
         epicFrames: []
         legendaryFrames: []
+        tipRelicFrames: []
+        tipRelicEpicFrames: []
+        tipRelicLegendaryFrames: []
         ground: 0
         groundCenter: 0
         groundPull: 0
@@ -505,6 +512,9 @@ MonoBehaviour:
         frames: []
         epicFrames: []
         legendaryFrames: []
+        tipRelicFrames: []
+        tipRelicEpicFrames: []
+        tipRelicLegendaryFrames: []
         ground: 0
         groundCenter: 0
         groundPull: 0
@@ -1067,6 +1077,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1318,6 +1331,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1676,6 +1692,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1722,6 +1741,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1768,6 +1790,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1814,6 +1839,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1860,6 +1888,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1906,6 +1937,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1952,6 +1986,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1998,6 +2035,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2044,6 +2084,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2981,6 +3024,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3052,6 +3098,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3521,6 +3570,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3602,6 +3654,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3914,7 +3969,6 @@ MonoBehaviour:
   waveStartDistance: 24
   waveDamageRatio: 0.7
   waveDamagePerLevel: 0.1
-  replacementRelicId: TatamiRoll
   replacedStepIndex: -1
   replacementStep:
     name: 
@@ -3929,6 +3983,8 @@ MonoBehaviour:
     bodyFollowsPose: 0
     raritySideScale: []
   replacementDamagePerLevel: 0.05
+  tipRelicDamageBonus: 1
+  tipRelicDamagePerLevel: 0.1
   idlePose:
     angle: 0
     reach: 9
@@ -3943,6 +3999,12 @@ MonoBehaviour:
   hasSecondBlade: 0
   scaleWithRange: 1
   idleFloat: 0
+  restStyle: 2
+  restAngle: 150
+  restHandleDistance: 12
+  restPosition: {x: 11, y: 1}
+  restVisibleLeftPx: 0
+  restVisibleCenterYOffsetPx: 0
   swingSounds:
   - clips:
     - {fileID: 8300000, guid: bd9cf1953c36c7a8d84f245cda0a4dbd, type: 3}
@@ -3977,4 +4039,5 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  baseAttackSizeMultiplier: 1
   maxSizeMultiplier: 2

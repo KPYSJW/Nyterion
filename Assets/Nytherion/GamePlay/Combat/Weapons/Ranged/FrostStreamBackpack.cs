@@ -27,8 +27,8 @@ namespace Nytherion.GamePlay.Combat.Weapons
         private static readonly int MainTexId = Shader.PropertyToID("_MainTex");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
 
-        private static readonly Vector2 RightTankOffset = new Vector2(-0.29f, -0.04f);
-        private static readonly Vector2 RightDownTankOffset = new Vector2(-0.21f, 0.04f);
+        private static readonly Vector2 RightTankOffset = new Vector2(-0.38f, -0.04f);
+        private static readonly Vector2 RightDownTankOffset = new Vector2(-0.28f, 0.02f);
         private static readonly Vector2 DownTankOffset = new Vector2(0f, 0.15f);
         private static readonly Vector2 RightUpTankOffset = new Vector2(-0.05f, -0.03f);
         private static readonly Vector2 UpTankOffset = new Vector2(0f, -0.03f);
@@ -36,6 +36,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
 
         [Header("등급별 등짐 그림")]
         [SerializeField] private FrostStreamBackpackTierVisual[] tierVisuals;
+        [SerializeField] private bool showStraps = false;
         [SerializeField] private Sprite frontStrapSprite;
         [SerializeField] private Sprite sideStrapSprite;
 
@@ -172,7 +173,7 @@ namespace Nytherion.GamePlay.Combat.Weapons
             tankRenderer.transform.localScale = new Vector3(VisualScale, VisualScale, 1f);
 
             // 멜빵
-            Sprite strapSprite = isUp ? null : (isSide ? sideStrapSprite : frontStrapSprite);
+            Sprite strapSprite = !showStraps || isUp ? null : (isSide ? sideStrapSprite : frontStrapSprite);
             strapRenderer.sprite = strapSprite;
             strapRenderer.flipX = isLeft;
             strapRenderer.color = tint;

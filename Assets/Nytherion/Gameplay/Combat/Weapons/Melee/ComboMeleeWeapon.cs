@@ -129,6 +129,15 @@ namespace Nytherion.GamePlay.Combat
 
         public enum HitShape { Arc, Line }
 
+        public enum RestStyle
+        {
+            AimBehind = 0,
+            Shoulder = 1,
+            Legacy = 2
+        }
+
+        private const float AimBehindReachBonus = 5f;
+
         [Serializable]
         public sealed class HitCue
         {
@@ -350,6 +359,19 @@ namespace Nytherion.GamePlay.Combat
         [Tooltip("공격하지 않을 때 위아래로 떠다니는 폭(픽셀)입니다. 0이면 움직이지 않습니다.")]
         [SerializeField, Min(0f)] private float idleFloat;
 
+        [Header("쉬는 자세")]
+        [SerializeField] private RestStyle restStyle = RestStyle.AimBehind;
+        [Tooltip("오른쪽을 볼 때 쉬는 자세의 무기 각도(0=오른쪽, 90=위, 반시계)")]
+        [SerializeField] private float restAngle = 150f;
+        [Tooltip("보이는 픽셀의 손잡이 끝(왼쪽 끝)에서 어깨 기준점까지의 거리(1/32유닛)")]
+        [SerializeField] private float restHandleDistance = 12f;
+        [Tooltip("오른쪽을 볼 때 플레이어 중심 기준 어깨 기준점 위치(1/32유닛)")]
+        [SerializeField] private Vector2 restPosition = new Vector2(11f, 1f);
+        [Tooltip("스프라이트 내 보이는 픽셀의 왼쪽 끝 X(픽셀)")]
+        [SerializeField] private float restVisibleLeftPx = 0f;
+        [Tooltip("스프라이트 피벗 대비 보이는 픽셀 세로 중심 오프셋(픽셀, 위쪽이 +)")]
+        [SerializeField] private float restVisibleCenterYOffsetPx = 0f;
+
         [Header("소리")]
         [SerializeField] private SoundSet[] swingSounds;
 
@@ -377,6 +399,7 @@ namespace Nytherion.GamePlay.Combat
         private SpriteRenderer groundRenderer;
         private SpriteRenderer ownerRenderer;
         private PlayerController playerController;
+        private PlayerEightDirectionSprite ownerEightDirectionSprite;
         private Transform owner;
 
         private Step currentStep;
@@ -401,6 +424,18 @@ namespace Nytherion.GamePlay.Combat
         private Sprite[] currentBodyFrames;
         private float recoverElapsed;
         private bool poseReady;
+        private bool hasLastDrawnBlade;
+        private Vector2 lastDrawnBladeOffset;
+        private float lastDrawnBladeAngle;
+        private float lastDrawnBladeVertical = 1f;
+        private bool useWorldSpaceRecover;
+        private Vector2 recoverStartOffset;
+        private float recoverStartWorldAngle;
+        private float recoverStartVertical = 1f;
+        private bool useWorldSpaceAttackBlend;
+        private Vector2 attackBlendStartOffset;
+        private float attackBlendStartWorldAngle;
+        private float attackBlendStartVertical = 1f;
 
         private Sprite[] effectFrames;
         private Vector2 effectOffset;
@@ -533,12 +568,55 @@ namespace Nytherion.GamePlay.Combat
             playerController = GetComponentInParent<PlayerController>();
             ownerCombat = GetComponentInParent<PlayerCombat>();
             owner = playerController != null ? playerController.transform : transform.root;
+            ownerEightDirectionSprite = owner != null ? owner.GetComponent<PlayerEightDirectionSprite>() : null;
             if (transform.parent != null) ownerRenderer = transform.parent.GetComponentInParent<SpriteRenderer>();
-            shownPose = idlePose;
-            stepStartPose = idlePose;
+            shownPose = GetRestIdlePose();
+            stepStartPose = shownPose;
             shownSize = 1f;
             stepStartSize = 1f;
             recoverElapsed = recoverTime;
+        }
+
+        private bool IsResting => currentStep == null && !IsSpinShown && !IsFlurryShown;
+
+        private bool UseShoulderRest
+        {
+            get
+            {
+                if (restStyle != RestStyle.Shoulder) return false;
+                if (ownerEightDirectionSprite == null && owner != null)
+                    ownerEightDirectionSprite = owner.GetComponent<PlayerEightDirectionSprite>();
+                return ownerEightDirectionSprite != null && ownerEightDirectionSprite.IsActive;
+            }
+        }
+
+        private Pose GetRestIdlePose()
+        {
+            Pose pose = idlePose;
+            if (restStyle == RestStyle.AimBehind)
+            {
+                pose.reach += AimBehindReachBonus;
+                if (hasSecondBlade) pose.secondReach += AimBehindReachBonus;
+            }
+            return pose;
+        }
+
+        /// <summary>쉬는 자세일 때 플레이어 본체 기준 무기 표시 순서 오프셋을 반환합니다.</summary>
+        public bool TryGetRestSortingOffset(bool isFacingUp, out int offset)
+        {
+            offset = 0;
+            if (!IsResting) return false;
+            if (restStyle == RestStyle.Shoulder)
+            {
+                offset = isFacingUp ? 1 : -1;
+                return true;
+            }
+            if (restStyle == RestStyle.AimBehind)
+            {
+                offset = -1;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>선풍기 유물의 활성 레벨입니다. 장착하지 않았거나 침묵되었으면 0입니다.</summary>
@@ -729,6 +807,7 @@ namespace Nytherion.GamePlay.Combat
             }
 
             bool wasSpinning = IsSpinShown;
+            bool wasResting = currentStep == null && !wasSpinning;
             lastAttackTime = Time.time;
             currentStep = step;
             lastEndedStep = null;
@@ -739,6 +818,18 @@ namespace Nytherion.GamePlay.Combat
             stepStartPose = shownPose;
             stepStartSize = shownSize;
             bool constantSpin = step == constantSpinStep;
+            useWorldSpaceRecover = false;
+            if (wasResting && !constantSpin && UseShoulderRest && hasLastDrawnBlade)
+            {
+                useWorldSpaceAttackBlend = true;
+                attackBlendStartOffset = lastDrawnBladeOffset;
+                attackBlendStartWorldAngle = lastDrawnBladeAngle;
+                attackBlendStartVertical = lastDrawnBladeVertical;
+            }
+            else
+            {
+                useWorldSpaceAttackBlend = false;
+            }
             spinLinger = 0f;
             // 이어서 도는 동안에는 이펙트를 끊지 않습니다.
             if (!constantSpin || !effectLoops) effectFrames = null;
@@ -977,6 +1068,18 @@ namespace Nytherion.GamePlay.Combat
             lastEndedStep = !IsConstantSpinning && !isFlurrying ? currentStep : null;
             stepStartPose = shownPose;
             stepStartSize = shownSize;
+            useWorldSpaceAttackBlend = false;
+            if (UseShoulderRest && hasLastDrawnBlade)
+            {
+                useWorldSpaceRecover = true;
+                recoverStartOffset = lastDrawnBladeOffset;
+                recoverStartWorldAngle = lastDrawnBladeAngle;
+                recoverStartVertical = lastDrawnBladeVertical;
+            }
+            else
+            {
+                useWorldSpaceRecover = false;
+            }
             currentStep = null;
             currentBodyFrames = null;
             isFlurrying = false;
@@ -1202,6 +1305,8 @@ namespace Nytherion.GamePlay.Combat
             float aim = swingAngle;
             float mirror = swingMirror;
             float drawSide;
+            bool placedByWorldSpace = false;
+            float rangeScale = 1f;
             if (IsSpinShown)
             {
                 // 틱마다 끊어 돌리면 무기가 두 개로 겹쳐 보이므로 매 프레임 조금씩 돌립니다.
@@ -1213,6 +1318,7 @@ namespace Nytherion.GamePlay.Combat
                 stepStartPose = shownPose;
                 stepStartSize = shownSize;
                 drawSide = shownPose.side;
+                rangeScale = scaleWithRange ? shownSize : 1f;
             }
             else if (currentStep != null)
             {
@@ -1223,13 +1329,74 @@ namespace Nytherion.GamePlay.Combat
                 shownPose = Blend(from, to, progress, tick == 0);
                 shownSize = tick == 0 ? Mathf.Lerp(stepStartSize, sizeAtStart, progress) : sizeAtStart;
                 drawSide = shownPose.side;
+                rangeScale = scaleWithRange ? shownSize : 1f;
+
+                if (tick == 0 && useWorldSpaceAttackBlend && progress < 1f)
+                {
+                    float toRangeScale = scaleWithRange ? sizeAtStart : 1f;
+                    ComputeBladePlacement(weaponRenderer.sprite, aim, mirror,
+                        to.angle, to.reach + chargeShake.x, to.flip, to.grip, to.side + chargeShake.y, toRangeScale,
+                        out Vector2 toPos, out float toAngle, out float toScale, out float toVertical);
+                    Vector2 ownerPos = OwnerPosition;
+                    Vector2 blendedPos = Vector2.Lerp(ownerPos + attackBlendStartOffset, toPos, progress);
+                    float blendedAngle = Mathf.LerpAngle(attackBlendStartWorldAngle, toAngle, progress);
+                    float blendedVertical = progress < 0.5f ? attackBlendStartVertical : toVertical;
+                    float baseScale = weaponData != null && weaponData.visualScale > 0f ? weaponData.visualScale : 1f;
+                    float blendedScale = Mathf.Lerp(baseScale, toScale, progress);
+                    PlaceAndRecordBlade(blendedPos, blendedAngle, blendedScale, blendedVertical);
+                    bladeWorldAngle = blendedAngle;
+                    placedByWorldSpace = true;
+                }
+                else if (tick > 0 || progress >= 1f)
+                {
+                    useWorldSpaceAttackBlend = false;
+                }
             }
-            else
+            else if (UseShoulderRest)
             {
                 float progress = recoverTime > 0f ? Mathf.Clamp01(recoverElapsed / recoverTime) : 1f;
                 shownPose = Blend(stepStartPose, idlePose, progress, true);
                 shownSize = Mathf.Lerp(stepStartSize, 1f, progress);
                 drawSide = shownPose.side;
+                rangeScale = scaleWithRange ? shownSize : 1f;
+                Transform aimPoint = transform.parent;
+                if (aimPoint != null)
+                {
+                    mirror = aimPoint.localScale.y < 0f ? -1f : 1f;
+                    aim = progress >= 1f || recoverTime <= 0f
+                        ? aimPoint.eulerAngles.z
+                        : Mathf.LerpAngle(swingAngle, aimPoint.eulerAngles.z, progress);
+                }
+
+                ComputeShoulderRestPose(weaponRenderer.sprite,
+                    out Vector2 targetOffset, out float targetAngle, out float targetVertical, out float baseScale);
+                Vector2 ownerPos = OwnerPosition;
+                if (useWorldSpaceRecover && progress < 1f)
+                {
+                    Vector2 blendedOffset = Vector2.Lerp(recoverStartOffset, targetOffset, progress);
+                    float blendedAngle = Mathf.LerpAngle(recoverStartWorldAngle, targetAngle, progress);
+                    float blendedVertical = progress < 0.5f ? recoverStartVertical : targetVertical;
+                    float blendedScale = baseScale * rangeScale;
+                    PlaceAndRecordBlade(ownerPos + blendedOffset, blendedAngle, blendedScale, blendedVertical);
+                    bladeWorldAngle = blendedAngle;
+                }
+                else
+                {
+                    useWorldSpaceRecover = false;
+                    PlaceAndRecordBlade(ownerPos + targetOffset, targetAngle, baseScale, targetVertical);
+                    bladeWorldAngle = targetAngle;
+                }
+                placedByWorldSpace = true;
+            }
+            else
+            {
+                useWorldSpaceRecover = false;
+                float progress = recoverTime > 0f ? Mathf.Clamp01(recoverElapsed / recoverTime) : 1f;
+                Pose targetIdlePose = GetRestIdlePose();
+                shownPose = Blend(stepStartPose, targetIdlePose, progress, true);
+                shownSize = Mathf.Lerp(stepStartSize, 1f, progress);
+                drawSide = shownPose.side;
+                rangeScale = scaleWithRange ? shownSize : 1f;
                 if (!IsFlurryShown && idleFloat > 0f)
                 {
                     drawSide += Mathf.Sin(Time.time * 4f) * idleFloat * progress;
@@ -1244,10 +1411,14 @@ namespace Nytherion.GamePlay.Combat
                 }
             }
 
-            float rangeScale = scaleWithRange ? shownSize : 1f;
-            bladeWorldAngle = aim + shownPose.angle * mirror;
-            PlaceBlade(transform, weaponRenderer.sprite, aim, mirror,
-                shownPose.angle, shownPose.reach + chargeShake.x, shownPose.flip, shownPose.grip, drawSide + chargeShake.y, rangeScale);
+            if (!placedByWorldSpace)
+            {
+                bladeWorldAngle = aim + shownPose.angle * mirror;
+                ComputeBladePlacement(weaponRenderer.sprite, aim, mirror,
+                    shownPose.angle, shownPose.reach + chargeShake.x, shownPose.flip, shownPose.grip, drawSide + chargeShake.y, rangeScale,
+                    out Vector2 pos, out float worldAngle, out float scale, out float vertical);
+                PlaceAndRecordBlade(pos, worldAngle, scale, vertical);
+            }
             if (hasSecondBlade) DrawSecondBlade(aim, mirror);
             if (TryDrawBody(aim, mirror, drawSide, rangeScale))
             {
@@ -1400,25 +1571,79 @@ namespace Nytherion.GamePlay.Combat
             return pose;
         }
 
-        private Vector2 HandPosition =>
-            (Vector2)(owner != null ? owner.position : transform.position) + handOffset / PixelsPerUnit;
+        private Vector2 OwnerPosition => (Vector2)(owner != null ? owner.position : transform.position);
+
+        private Vector2 HandPosition => OwnerPosition + handOffset / PixelsPerUnit;
+
+        private void ComputeShoulderRestPose(Sprite sprite, out Vector2 offsetFromOwner, out float worldAngle, out float vertical, out float scale)
+        {
+            float baseScale = weaponData != null && weaponData.visualScale > 0f ? weaponData.visualScale : 1f;
+            scale = baseScale;
+            float ppu = sprite != null && sprite.pixelsPerUnit > 0f ? sprite.pixelsPerUnit : PixelsPerUnit;
+            float pivotX = sprite != null ? sprite.pivot.x : 32f;
+            float anchorFromPivotX = ((restVisibleLeftPx - pivotX) / ppu) * baseScale + restHandleDistance / PixelsPerUnit;
+            float anchorFromPivotY = (restVisibleCenterYOffsetPx / ppu) * baseScale;
+
+            float rad = restAngle * Mathf.Deg2Rad;
+            float cos = Mathf.Cos(rad);
+            float sin = Mathf.Sin(rad);
+            Vector2 rotatedAnchor = new Vector2(
+                anchorFromPivotX * cos - anchorFromPivotY * sin,
+                anchorFromPivotX * sin + anchorFromPivotY * cos);
+            Vector2 rightOffset = restPosition / PixelsPerUnit - rotatedAnchor;
+
+            bool facingLeft = ownerEightDirectionSprite != null && ownerEightDirectionSprite.IsActive
+                ? ownerEightDirectionSprite.DirectionIndex >= 5
+                : (ownerRenderer != null && ownerRenderer.flipX);
+
+            if (facingLeft)
+            {
+                offsetFromOwner = new Vector2(-rightOffset.x, rightOffset.y);
+                worldAngle = 180f - restAngle;
+                vertical = -1f;
+            }
+            else
+            {
+                offsetFromOwner = rightOffset;
+                worldAngle = restAngle;
+                vertical = 1f;
+            }
+        }
+
+        private void ComputeBladePlacement(Sprite sprite, float aim, float mirror,
+            float angle, float reach, bool flip, float grip, float side, float sizeScale,
+            out Vector2 position, out float worldAngle, out float scale, out float vertical)
+        {
+            float baseScale = weaponData != null && weaponData.visualScale > 0f ? weaponData.visualScale : 1f;
+            scale = baseScale * sizeScale;
+            float halfWidth = sprite != null ? sprite.rect.width * 0.5f : 32f;
+            worldAngle = aim + angle * mirror;
+            Quaternion aimRotation = Quaternion.Euler(0f, 0f, aim);
+            Vector2 forward = Quaternion.Euler(0f, 0f, worldAngle) * Vector2.right;
+            Vector2 aimForward = aimRotation * Vector2.right;
+            Vector2 aimSide = aimRotation * Vector2.up;
+            position = HandPosition + aimForward * (reach * sizeScale / PixelsPerUnit) +
+                aimSide * (mirror * side * sizeScale / PixelsPerUnit) +
+                forward * ((halfWidth - grip) * scale / PixelsPerUnit);
+            vertical = mirror * (flip ? -1f : 1f);
+        }
+
+        private void PlaceAndRecordBlade(Vector2 position, float worldAngle, float scale, float vertical)
+        {
+            Place(transform, position, worldAngle, scale, vertical);
+            lastDrawnBladeOffset = position - OwnerPosition;
+            lastDrawnBladeAngle = worldAngle;
+            lastDrawnBladeVertical = vertical;
+            hasLastDrawnBlade = true;
+        }
 
         /// <summary>손잡이를 축으로 회전한 위치에 무기를 놓습니다. 부모의 좌우 반전은 상쇄합니다.</summary>
         private void PlaceBlade(Transform blade, Sprite sprite, float aim, float mirror,
             float angle, float reach, bool flip, float grip, float side = 0f, float sizeScale = 1f)
         {
-            float baseScale = weaponData != null && weaponData.visualScale > 0f ? weaponData.visualScale : 1f;
-            float scale = baseScale * sizeScale;
-            float halfWidth = sprite != null ? sprite.rect.width * 0.5f : 32f;
-            float worldAngle = aim + angle * mirror;
-            Quaternion aimRotation = Quaternion.Euler(0f, 0f, aim);
-            Vector2 forward = Quaternion.Euler(0f, 0f, worldAngle) * Vector2.right;
-            Vector2 aimForward = aimRotation * Vector2.right;
-            Vector2 aimSide = aimRotation * Vector2.up;
-            Vector2 position = HandPosition + aimForward * (reach * sizeScale / PixelsPerUnit) +
-                aimSide * (mirror * side * sizeScale / PixelsPerUnit) +
-                forward * ((halfWidth - grip) * scale / PixelsPerUnit);
-            Place(blade, position, worldAngle, scale, mirror * (flip ? -1f : 1f));
+            ComputeBladePlacement(sprite, aim, mirror, angle, reach, flip, grip, side, sizeScale,
+                out Vector2 position, out float worldAngle, out float scale, out float vertical);
+            Place(blade, position, worldAngle, scale, vertical);
         }
 
         private void Place(Transform item, Vector2 position, float worldAngle, float scale, float vertical)
@@ -2066,11 +2291,14 @@ namespace Nytherion.GamePlay.Combat
             spinLinger = 0f;
             if (weaponRenderer != null) weaponRenderer.forceRenderingOff = false;
             hitTargets.Clear();
-            shownPose = idlePose;
-            stepStartPose = idlePose;
+            shownPose = GetRestIdlePose();
+            stepStartPose = shownPose;
             shownSize = 1f;
             stepStartSize = 1f;
             recoverElapsed = recoverTime;
+            hasLastDrawnBlade = false;
+            useWorldSpaceRecover = false;
+            useWorldSpaceAttackBlend = false;
             if (secondRenderer != null)
             {
                 secondRenderer.enabled = false;

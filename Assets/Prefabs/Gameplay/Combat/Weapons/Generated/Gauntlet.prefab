@@ -122,6 +122,28 @@ MonoBehaviour:
   weaponData: {fileID: 0}
   damageMultiplier: 1
   animator: {fileID: 5304089052531858941}
+  chainHop:
+    enabled: 0
+    startTick: 2
+    maxTargets: 2
+    returnTick: 7
+    damageRatio: 1.3
+    firstRange: 88
+    firstHalfAngle: 60
+    hopRange: 64
+    maxReach: 88
+    baseFrames:
+      ringFront: []
+      ringBack: []
+      links: []
+    epicFrames:
+      ringFront: []
+      ringBack: []
+      links: []
+    legendaryFrames:
+      ringFront: []
+      ringBack: []
+      links: []
   chargedAttack:
     step:
       name: Charged
@@ -373,6 +395,12 @@ MonoBehaviour:
           - {fileID: 65542988, guid: 68999a864879720dfd3194598aa9e750, type: 3}
           - {fileID: 68820929, guid: 68999a864879720dfd3194598aa9e750, type: 3}
           - {fileID: 92249255, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+        tipCenter: {x: 0, y: 0}
+        tipRadii: {x: 0, y: 0}
+        tipStart: 0.75
+        tipDamageBonus: 0
+        tipHitEffectPrefab: {fileID: 0}
+        tipHitEffectRarityFrames: []
       sounds:
       - tick: 1
         set: 3
@@ -827,6 +855,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -933,6 +964,12 @@ MonoBehaviour:
         - {fileID: 142851815, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 223914322, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 177823778, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 4
       set: 0
@@ -1052,6 +1089,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1158,6 +1198,12 @@ MonoBehaviour:
         - {fileID: 142851815, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 223914322, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 177823778, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 1
       set: 0
@@ -1384,6 +1430,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1430,6 +1479,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1476,6 +1528,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1522,6 +1577,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1568,6 +1626,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1614,6 +1675,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1660,6 +1724,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1706,6 +1773,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1752,6 +1822,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1798,6 +1871,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1844,6 +1920,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1890,6 +1969,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1936,6 +2018,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -1982,6 +2067,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2028,6 +2116,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2074,6 +2165,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2120,6 +2214,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2166,6 +2263,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -2247,6 +2347,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 3
       activeTicks: 2
       damageRatio: 0.35
@@ -2287,6 +2393,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 5
       activeTicks: 2
       damageRatio: 0.35
@@ -2327,6 +2439,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 7
       activeTicks: 2
       damageRatio: 0.35
@@ -2367,6 +2485,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 9
       activeTicks: 2
       damageRatio: 0.35
@@ -2407,6 +2531,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 11
       activeTicks: 2
       damageRatio: 0.35
@@ -2447,6 +2577,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 13
       activeTicks: 2
       damageRatio: 0.35
@@ -2487,6 +2623,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 15
       activeTicks: 2
       damageRatio: 0.35
@@ -2527,6 +2669,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 17
       activeTicks: 2
       damageRatio: 0.35
@@ -2567,6 +2715,12 @@ MonoBehaviour:
         - {fileID: 13875517, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 3071497, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 80845020, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 1
       set: 1
@@ -2964,6 +3118,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3025,6 +3182,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3137,6 +3297,12 @@ MonoBehaviour:
         - {fileID: 65542988, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 68820929, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 92249255, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 10
       set: 2
@@ -3449,6 +3615,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3495,6 +3664,9 @@ MonoBehaviour:
       frames: []
       epicFrames: []
       legendaryFrames: []
+      tipRelicFrames: []
+      tipRelicEpicFrames: []
+      tipRelicLegendaryFrames: []
       ground: 0
       groundCenter: 0
       groundPull: 0
@@ -3611,6 +3783,12 @@ MonoBehaviour:
         - {fileID: 142851815, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 223914322, guid: 68999a864879720dfd3194598aa9e750, type: 3}
         - {fileID: 177823778, guid: 68999a864879720dfd3194598aa9e750, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     - tick: 8
       activeTicks: 2
       damageRatio: 1.2
@@ -3666,6 +3844,12 @@ MonoBehaviour:
         - {fileID: 116655194, guid: fa9138a20a9aa7550d8b41a841d6352f, type: 3}
         - {fileID: 68157905, guid: fa9138a20a9aa7550d8b41a841d6352f, type: 3}
         - {fileID: 163526684, guid: fa9138a20a9aa7550d8b41a841d6352f, type: 3}
+      tipCenter: {x: 0, y: 0}
+      tipRadii: {x: 0, y: 0}
+      tipStart: 0.75
+      tipDamageBonus: 0
+      tipHitEffectPrefab: {fileID: 0}
+      tipHitEffectRarityFrames: []
     sounds:
     - tick: 0
       set: 0
@@ -3819,6 +4003,8 @@ MonoBehaviour:
     bodyFollowsPose: 0
     raritySideScale: []
   replacementDamagePerLevel: 0.05
+  tipRelicDamageBonus: 1
+  tipRelicDamagePerLevel: 0.1
   idlePose:
     angle: 0
     reach: 9
@@ -3833,6 +4019,12 @@ MonoBehaviour:
   hasSecondBlade: 0
   scaleWithRange: 1
   idleFloat: 0
+  restStyle: 2
+  restAngle: 150
+  restHandleDistance: 12
+  restPosition: {x: 11, y: 1}
+  restVisibleLeftPx: 0
+  restVisibleCenterYOffsetPx: 0
   swingSounds:
   - clips:
     - {fileID: 8300000, guid: bd9cf1953c36c7a8d84f245cda0a4dbd, type: 3}
@@ -3867,4 +4059,5 @@ MonoBehaviour:
   - 1.08
   - 1.12
   - 1.16
+  baseAttackSizeMultiplier: 1
   maxSizeMultiplier: 2

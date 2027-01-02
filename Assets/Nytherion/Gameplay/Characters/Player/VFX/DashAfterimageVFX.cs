@@ -9,13 +9,24 @@ namespace Nytherion.GamePlay.Characters.Player
     /// </summary>
     public class DashAfterimageVFX : MonoBehaviour
     {
-        private const float SpawnInterval = 0.045f;
-        private const float Lifetime = 0.22f;
+        private const float DefaultSpawnInterval = 0.06f;
+        private const float DefaultLifetime = 0.26f;
         private const float InitialAlpha = 0.7f;
         private const int SortingOrderOffset = -1;
 
         [SerializeField] private SpriteRenderer sourceRenderer;
         [SerializeField] private Material afterimageMaterial;
+        [Header("실시간 잔상")]
+        [SerializeField, Min(0.005f)] private float afterimageSpawnInterval = DefaultSpawnInterval;
+        [SerializeField, Min(0.01f)] private float afterimageLifetime = DefaultLifetime;
+        [Tooltip("잔상 수명을 같은 길이로 나눠 보간 없이 끊어 적용하는 단계별 색입니다.")]
+        [SerializeField] private Color[] afterimageStageColors =
+        {
+            new Color(226f / 255f, 216f / 255f, 200f / 255f, 0.62f),
+            new Color(196f / 255f, 184f / 255f, 170f / 255f, 0.46f),
+            new Color(160f / 255f, 150f / 255f, 146f / 255f, 0.32f),
+            new Color(130f / 255f, 124f / 255f, 128f / 255f, 0.18f)
+        };
         [Header("대쉬 시트 미리 적용")]
         [Tooltip("해제하면 기존 흰색 잔상으로 재생합니다.")]
         [SerializeField] private bool useSpriteSheet = true;
@@ -49,9 +60,10 @@ namespace Nytherion.GamePlay.Characters.Player
         private readonly Stack<AfterimageInstance> inactiveAfterimages = new Stack<AfterimageInstance>();
 
         private Transform afterimageRoot;
+        private PlayerDustVFX dustVfx;
         private bool ownsRuntimeMaterial;
         private bool isPlaying;
-        private float nextSpawnTime;
+        private float spawnCooldown;
 
         public void Play(Vector2 direction, float distance, float duration)
         {
@@ -71,6 +83,9 @@ namespace Nytherion.GamePlay.Characters.Player
                 return;
             }
 
+            if (dustVfx == null) dustVfx = GetComponent<PlayerDustVFX>();
+            if (dustVfx != null) dustVfx.PlayDashDust(direction);
+
             if (!TryCacheMaterial())
             {
                 return;
@@ -78,7 +93,7 @@ namespace Nytherion.GamePlay.Characters.Player
 
             EnsureAfterimageRoot();
             isPlaying = true;
-            nextSpawnTime = 0f;
+            spawnCooldown = 0f;
         }
 
         public void Stop()
@@ -105,24 +120,42 @@ namespace Nytherion.GamePlay.Characters.Player
 
         private void Update()
         {
-            UpdateSpriteSheet();
-            UpdateActiveAfterimages();
+            Step(Time.deltaTime);
+        }
+
+        /// <summary>검증 등에서 지정한 시간만큼 잔상을 진행합니다.</summary>
+        public void StepForVerification(float deltaTime)
+        {
+            Step(deltaTime);
+            SyncWorldPoses();
+        }
+
+        private void Step(float deltaTime)
+        {
+            UpdateSpriteSheet(deltaTime);
+            UpdateActiveAfterimages(deltaTime);
 
             if (!isPlaying || sourceRenderer == null || sourceRenderer.sprite == null)
             {
                 return;
             }
 
-            if (Time.time < nextSpawnTime)
+            if (spawnCooldown > 0f)
             {
-                return;
+                spawnCooldown -= deltaTime;
+                if (spawnCooldown > 0f) return;
             }
 
             SpawnAfterimage();
-            nextSpawnTime = Time.time + SpawnInterval;
+            spawnCooldown = Mathf.Max(0.005f, afterimageSpawnInterval);
         }
 
         private void LateUpdate()
+        {
+            SyncWorldPoses();
+        }
+
+        private void SyncWorldPoses()
         {
             if (sheetPlaying) ApplySheetPose();
             for (int i = 0; i < activeAfterimages.Count; i++)
@@ -210,10 +243,10 @@ namespace Nytherion.GamePlay.Characters.Player
             ApplySheetPose();
         }
 
-        private void UpdateSpriteSheet()
+        private void UpdateSpriteSheet(float deltaTime)
         {
             if (!sheetPlaying || activeSheetFrames == null || activeSheetFrames.Length == 0) return;
-            sheetElapsed += Time.deltaTime;
+            sheetElapsed += deltaTime;
             int frame = Mathf.FloorToInt(sheetElapsed / sheetFrameDuration);
             if (frame >= activeSheetFrames.Length)
             {
@@ -318,11 +351,24 @@ namespace Nytherion.GamePlay.Characters.Player
             afterimage.renderer.flipY = sourceRenderer.flipY;
             afterimage.renderer.sortingLayerID = sourceRenderer.sortingLayerID;
             afterimage.renderer.sortingOrder = sortingOrder;
-            afterimage.renderer.color = new Color(1f, 1f, 1f, InitialAlpha);
+            afterimage.renderer.color = EvaluateAfterimageColor(0f);
             afterimage.elapsed = 0f;
             afterimage.root.SetActive(true);
 
             activeAfterimages.Add(afterimage);
+        }
+
+        private Color EvaluateAfterimageColor(float progress)
+        {
+            if (afterimageStageColors != null && afterimageStageColors.Length > 0)
+            {
+                int stage = Mathf.Min(
+                    Mathf.FloorToInt(Mathf.Clamp01(progress) * afterimageStageColors.Length),
+                    afterimageStageColors.Length - 1);
+                return afterimageStageColors[stage];
+            }
+
+            return new Color(1f, 1f, 1f, Mathf.Lerp(InitialAlpha, 0f, Mathf.Clamp01(progress)));
         }
 
         private AfterimageInstance CreateAfterimage()
@@ -337,14 +383,15 @@ namespace Nytherion.GamePlay.Characters.Player
             return new AfterimageInstance(root, renderer);
         }
 
-        private void UpdateActiveAfterimages()
+        private void UpdateActiveAfterimages(float deltaTime)
         {
+            float lifetime = Mathf.Max(0.01f, afterimageLifetime);
             for (int i = activeAfterimages.Count - 1; i >= 0; i--)
             {
                 AfterimageInstance afterimage = activeAfterimages[i];
-                afterimage.elapsed += Time.deltaTime;
+                afterimage.elapsed += deltaTime;
 
-                float progress = afterimage.elapsed / Lifetime;
+                float progress = afterimage.elapsed / lifetime;
                 if (progress >= 1f)
                 {
                     afterimage.root.SetActive(false);
@@ -353,9 +400,7 @@ namespace Nytherion.GamePlay.Characters.Player
                     continue;
                 }
 
-                Color color = afterimage.renderer.color;
-                color.a = Mathf.Lerp(InitialAlpha, 0f, progress);
-                afterimage.renderer.color = color;
+                afterimage.renderer.color = EvaluateAfterimageColor(progress);
             }
         }
 
@@ -363,22 +408,32 @@ namespace Nytherion.GamePlay.Characters.Player
         {
             foreach (AfterimageInstance afterimage in activeAfterimages)
             {
-                Destroy(afterimage.root);
+                if (afterimage.root != null)
+                {
+                    if (Application.isPlaying) Destroy(afterimage.root);
+                    else DestroyImmediate(afterimage.root);
+                }
             }
 
             foreach (AfterimageInstance afterimage in inactiveAfterimages)
             {
-                Destroy(afterimage.root);
+                if (afterimage.root != null)
+                {
+                    if (Application.isPlaying) Destroy(afterimage.root);
+                    else DestroyImmediate(afterimage.root);
+                }
             }
 
             if (afterimageRoot != null)
             {
-                Destroy(afterimageRoot.gameObject);
+                if (Application.isPlaying) Destroy(afterimageRoot.gameObject);
+                else DestroyImmediate(afterimageRoot.gameObject);
             }
 
             if (ownsRuntimeMaterial && afterimageMaterial != null)
             {
-                Destroy(afterimageMaterial);
+                if (Application.isPlaying) Destroy(afterimageMaterial);
+                else DestroyImmediate(afterimageMaterial);
             }
         }
 
