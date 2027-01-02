@@ -20,12 +20,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class IceShotSkillSetup
     {
         public const string OutputDir = "output/ice-shot";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string DataPath = Root + "Skill/IceShot_Skill.asset";
@@ -43,74 +40,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 ChunkPivot = new Vector2(40.5f / 56f, 0.5f);
         private const float TargetProjectileFps = 16f;
         private const float TargetVisualScale = 1f;
-
-        static IceShotSkillSetup()
-        {
-            EditorApplication.update += ProcessBridgeRequests;
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredEditMode) EditorApplication.delayCall += SetupIfMissing;
-            };
-        }
-
-        private static void ProcessBridgeRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    ApplyChunkProjectile();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyChunkProjectile();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<IceShotSkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ChunkSheetPath) != null)
-                CreateAssets();
-            IceShotSkillData data = AssetDatabase.LoadAssetAtPath<IceShotSkillData>(DataPath);
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
-                (data.hitFrames == null || data.hitFrames.Length == 0 || data.hitFrames.Any(frame => frame == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Hit.png") != null)
-                UpdateHitAnimation();
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
-                (data.castFrames == null || data.castFrames.Length != 5 || data.castFrames.Any(frame => frame == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Cast.png") != null)
-                UpdateCastAnimation();
-        }
 
         [MenuItem("Tools/Nytherion/IceShot/Update Hit Animation")]
         public static void UpdateHitAnimation()

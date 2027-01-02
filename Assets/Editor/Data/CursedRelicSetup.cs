@@ -20,20 +20,10 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class CursedRelicSetup
     {
         private const string Output = "output/cursed-relics";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
-        static CursedRelicSetup() => EditorApplication.update += Update;
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error) { File.WriteAllText(Output + "/result.txt", "FAIL " + error); Debug.LogException(error); }
-        }
 
         [MenuItem("Tools/Nytherion/Relics/의식용 단검·그리모어·불길한 인형 설정")]
         public static void Apply()

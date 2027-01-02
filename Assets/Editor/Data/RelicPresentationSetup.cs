@@ -18,47 +18,23 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>유물 효과 데이터와 슬롯 규격을 GUID를 보존하면서 Unity 에디터에서 적용한다.</summary>
-    [InitializeOnLoad]
     public static class RelicPresentationSetup
     {
         public const string Output = "output/relic-presentation";
         private const string Relics = "Assets/Nytherion/Data/ScriptableObjects/Relics/";
 
-        static RelicPresentationSetup() { EditorApplication.update += Update; }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/refresh.request"))
-            {
-                File.Delete(Output + "/refresh.request");
-                AssetDatabase.Refresh();
-                return;
-            }
-            if (File.Exists(Output + "/audit.request"))
-            {
-                File.Delete(Output + "/audit.request");
-                try { AuditScenes(); }
-                catch (Exception error) { File.WriteAllText(Output + "/scene-audit.txt", "FAIL " + error); }
-                return;
-            }
-            bool presentationOnly = File.Exists(Output + "/presentation-setup.request");
-            string request = Output + (presentationOnly ? "/presentation-setup.request" : "/setup.request");
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(!presentationOnly); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
-
         [MenuItem("Tools/Nytherion/Relics/Apply Effects And Slot Presentation")]
         public static void Apply()
         {
             Apply(true);
+        }
+
+        [MenuItem("Tools/Nytherion/Relics/Apply Slot Presentation Only")]
+        public static void ApplyPresentationOnly()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            Apply(false);
         }
 
         private static void Apply(bool configureEffects)

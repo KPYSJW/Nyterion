@@ -20,7 +20,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// 보관함·분해·툴팁·끌기 전용 무기 아이콘(두꺼운 외곽선) 임포트·연결 및 산군 수정 스프라이트 검증 도구.
     /// </summary>
-    [InitializeOnLoad]
     public static class StorageWeaponIconSetup
     {
         public const string OutputDir = "output/storage-icon";
@@ -33,48 +32,6 @@ namespace Nytherion.Editor
         private const string TigerHeldPath = "Assets/Nytherion/Art/Combat/Weapons/Sprites/TigerPaw/TigerPaw.png";
         private const string TigerBodyPath = "Assets/Nytherion/Art/Combat/Weapons/Sprites/TigerPaw/TigerPawBody.png";
         private const string TigerIconPath = "Assets/Nytherion/Art/Combat/Weapons/Icons/TigerPaw/TigerPaw_Icon.png";
-
-        static StorageWeaponIconSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    ApplyAndVerify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(ResultPath, "RESULT: FAIL\nEXCEPTION: " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyOnly();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(ResultPath, "RESULT: FAIL\nEXCEPTION: " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Inventory/보관함 무기 아이콘 적용 및 검증")]
         public static void ApplyAndVerify()

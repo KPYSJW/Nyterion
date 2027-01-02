@@ -11,7 +11,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>ManaBall의 현재 연출 설정을 기준으로 심연 연출을 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class ShamanStaffMuzzleSetup
     {
         public const string Output = "output/shaman-staff-muzzle";
@@ -20,23 +19,6 @@ namespace Nytherion.Editor
         private const string TargetSheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/AbyssalFlame/AbyssalFlameMuzzleFlash.png";
         private const string TargetPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/AbyssalFlameMuzzleFlash.prefab";
         private const string TargetAnimationFolder = "Assets/Nytherion/Art/Combat/VFX/Animations/Weapons/AbyssalFlameMuzzleFlash";
-
-        static ShamanStaffMuzzleSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/setup.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 연출/ShamanStaff 심연 연출을 ManaBall에 맞추기")]
         public static void Apply()

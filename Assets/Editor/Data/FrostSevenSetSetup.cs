@@ -22,7 +22,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FrostSevenSetSetup
     {
         private const string OutputDir = "output/frost-seven";
@@ -36,54 +35,6 @@ namespace Nytherion.Editor
             "Attacks apply Ice and can consume it to deal additional damage, firing frost shards when consumed.";
 
         private const BindingFlags NonPublicInstance = BindingFlags.NonPublic | BindingFlags.Instance;
-
-        static FrostSevenSetSetup()
-        {
-            EditorApplication.update += ProcessRequests;
-        }
-
-        private static void ProcessRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            string setupRequest = OutputDir + "/setup.request";
-            if (File.Exists(setupRequest))
-            {
-                File.Delete(setupRequest);
-                try
-                {
-                    Apply();
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            string validateRequest = OutputDir + "/validate.request";
-            if (File.Exists(validateRequest))
-            {
-                File.Delete(validateRequest);
-                try
-                {
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/만년서리 7세트 적용")]
         public static void Apply()

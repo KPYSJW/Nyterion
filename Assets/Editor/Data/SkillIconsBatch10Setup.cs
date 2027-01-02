@@ -20,13 +20,10 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class SkillIconsBatch10Setup
     {
         private const string OutputDir = "output/skill-icons";
         private const string ManifestPath = OutputDir + "/manifest.json";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
         private const string GameScenePath = "Assets/Scenes/GameScene.unity";
         private const string QuickSlotPrefabPath = "Assets/Prefabs/UI/QuickSlot/QuickSlotUI 1.prefab";
         private const string QuickSlotIconsDir = "Assets/Nytherion/Art/Skills/Icons/QuickSlot";
@@ -51,63 +48,6 @@ namespace Nytherion.Editor
         private sealed class EntryListWrapper
         {
             public Entry[] items;
-        }
-
-        static SkillIconsBatch10Setup()
-        {
-            EditorApplication.update += PollRequests;
-        }
-
-        private static void PollRequests()
-        {
-            if (Application.isBatchMode || EditorApplication.isCompiling ||
-                EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try { ApplyIcons(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply.txt", "FAIL\n" + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                string mode = File.ReadAllText(VerifyRequestPath, Encoding.UTF8).Trim();
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    if (mode == "quickslot_only")
-                    {
-                        VerifyQuickSlotAndSkillBook();
-                        return;
-                    }
-                    if (mode == "reload_if_11")
-                    {
-                        Scene cur = SceneManager.GetActiveScene();
-                        if (cur.IsValid() && cur.path == GameScenePath && cur.isDirty && cur.rootCount == 11)
-                        {
-                            EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
-                        }
-                    }
-                    VerifyAndCapture();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    string outFile = mode == "quickslot_only" ? "/quickslot_verify.txt" : "/verify.txt";
-                    File.WriteAllText(OutputDir + outFile, "OVERALL FAIL\n" + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-            }
         }
 
         private static Entry[] LoadManifest()

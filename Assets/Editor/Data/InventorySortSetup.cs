@@ -23,77 +23,11 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>정렬 버튼의 씬 참조를 Unity 에디터에서 설정하고 인스턴스·저장·UI 갱신을 검증한다.</summary>
-    [InitializeOnLoad]
     public static class InventorySortSetup
     {
         private const string Output = "output/inventory-sort";
         private const string SpritePath = "Assets/Nytherion/Art/UI/Inventory/InventorySortButton.png";
-        private const string PendingPlay = "Nytherion.InventorySort.VerifyPlay";
         private static readonly string[] ScenePaths = { "Assets/Scenes/GameScene.unity" };
-        private static double playReadyAt;
-
-        static InventorySortSetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredPlayMode)
-                    playReadyAt = EditorApplication.timeSinceStartup + 8d;
-            };
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-            if (SessionState.GetBool(PendingPlay, false) && EditorApplication.isPlaying &&
-                EditorApplication.timeSinceStartup >= playReadyAt)
-            {
-                SessionState.SetBool(PendingPlay, false);
-                try
-                {
-                    GameSceneUIRefs refs = Object.FindObjectOfType<GameSceneUIRefs>();
-                    Require(refs != null && refs.InventorySortButton != null, "실행 씬의 정렬 버튼 참조");
-                    VerifyButton(refs.InventorySortButton, null);
-                    File.WriteAllText(Output + "/play-verification.txt",
-                        "PASS " + SceneManager.GetActiveScene().name + " 플레이 모드: 씬 정렬 버튼 복제본의 클릭 → 데이터 정렬 → 24개 슬롯 갱신. 실제 소지품/세이브는 수정하지 않음.");
-                }
-                catch (Exception error) { File.WriteAllText(Output + "/play-verification.txt", "FAIL " + error); }
-                finally { if (SessionState.GetBool(PendingPlay + ".Exit", false)) EditorApplication.isPlaying = false; }
-                return;
-            }
-            if (File.Exists(Output + "/play.request"))
-            {
-                File.Delete(Output + "/play.request");
-                SessionState.SetBool(PendingPlay + ".Exit", !EditorApplication.isPlaying);
-                SessionState.SetBool(PendingPlay, true);
-                playReadyAt = EditorApplication.timeSinceStartup + 12d;
-                if (!EditorApplication.isPlaying) EditorApplication.isPlaying = true;
-                return;
-            }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                try { Verify(); }
-                catch (Exception error) { File.WriteAllText(Output + "/verification.txt", "FAIL " + error); }
-                return;
-            }
-            if (File.Exists(Output + "/pixels.request"))
-            {
-                File.Delete(Output + "/pixels.request");
-                try { VerifyPixels(); }
-                catch (Exception error) { File.WriteAllText(Output + "/pixel-verification.txt", "FAIL " + error); }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); Verify(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Inventory/Apply Sort Button")]
         public static void Apply()
@@ -431,7 +365,6 @@ namespace Nytherion.Editor
             }
         }
 
-
         [MenuItem("Tools/Nytherion/Inventory/Verify Sort Button Pixels")]
         public static void VerifyPixels()
         {
@@ -529,7 +462,6 @@ namespace Nytherion.Editor
             }
             File.WriteAllLines(Output + "/pixel-verification.txt", results);
         }
-
 
         private static int DetectPixelBlockSize()
         {

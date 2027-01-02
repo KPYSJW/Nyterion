@@ -8,29 +8,12 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class DashSpriteSheetSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Player/Effects/";
         private const string SheetPath = ArtRoot + "DashSpriteSheet.png";
         private const string PlayerPath = "Assets/Prefabs/Gameplay/Characters/Player/Player.prefab";
         private const string Output = "output/dash-sprite-sheet";
-
-        static DashSpriteSheetSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Player/대쉬 스프라이트 시트 적용")]
         public static void Apply()

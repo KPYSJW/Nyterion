@@ -9,7 +9,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BlackholeAnimationSetup
     {
         public const string Output = "output/blackhole-animation";
@@ -17,21 +16,6 @@ namespace Nytherion.Editor
         public const string SheetPath = "Assets/Nytherion/Art/Skills/Sprites/Blackhole/Blackhole.png";
         public const string Folder = "Assets/Nytherion/Art/Skills/Animations/Blackhole";
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/Blackhole_Skill.asset";
-
-        static BlackholeAnimationSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL: " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Blackhole/애니메이션과 아이콘 연결")]
         public static void Apply()

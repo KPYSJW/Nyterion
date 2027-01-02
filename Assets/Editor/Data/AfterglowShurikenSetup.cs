@@ -20,7 +20,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>잔향 표창의 휘두르기·비행 잔상·차징·발사 이펙트 그림·프리팹·데이터 연결과 검증을 수행합니다.</summary>
-    [InitializeOnLoad]
     public static class AfterglowShurikenSetup
     {
         private const string LegacyOutput = "output/afterglow-shuriken";
@@ -43,39 +42,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 CenterPivot = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TailPivot = new Vector2(0.8259f, 0.4896f);
         private static readonly Vector2 ReleasePivot = new Vector2(0.1667f, 0.5f);
-
-        static AfterglowShurikenSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-            if (File.Exists(FxApplyRequest))
-            {
-                File.Delete(FxApplyRequest);
-                try { Apply(FxResultPath); }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(FxOutput);
-                    File.WriteAllText(FxResultPath, "RESULT: FAIL\nEXCEPTION: " + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            if (File.Exists(LegacyOutput + "/setup.request"))
-            {
-                File.Delete(LegacyOutput + "/setup.request");
-                try { Apply(LegacyOutput + "/verification.txt"); }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(LegacyOutput);
-                    File.WriteAllText(LegacyOutput + "/verification.txt", "FAIL " + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Afterglow/표창 및 이펙트 적용 및 검증")]
         public static void Apply() => Apply(FxResultPath);

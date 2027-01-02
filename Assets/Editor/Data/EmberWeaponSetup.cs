@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class EmberWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Ember.asset";
@@ -30,30 +29,6 @@ namespace Nytherion.Editor
         private const string DatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
         private const string PoolPath = "Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Weapon/Rare_Weapon.asset";
         private const string Output = "output/ember";
-
-        static EmberWeaponSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            string request = File.ReadAllText(Output + "/setup.request").Trim();
-            bool verify = request == "verify";
-            File.Delete(Output + "/setup.request");
-            try
-            {
-                if (verify) VerifyAttacks();
-                else if (request == "presentation") UpdatePresentation();
-                else if (request == "tuning") ApplyTuning();
-                else if (request == "combat-feedback") ApplyCombatFeedback();
-                else CreateAssets();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + (verify ? "/attack-verification.txt" : "/setup.txt"), "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Ember/불씨 무기 생성")]
         public static void CreateAssets()
@@ -261,8 +236,11 @@ namespace Nytherion.Editor
             finally { Object.DestroyImmediate(source); }
         }
 
+        [MenuItem("Tools/Nytherion/Ember/불씨 연출 갱신")]
         public static void UpdatePresentation()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             var data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
             if (data == null) throw new InvalidOperationException("불씨 무기 데이터 누락");
             Vector3 originalPosition = data.visualPositionOffset;
@@ -293,8 +271,11 @@ namespace Nytherion.Editor
         }
 
         // 명시적인 보정 요청에서만 한 번 적용하며, 도메인 리로드나 이펙트 갱신에서는 호출하지 않습니다.
+        [MenuItem("Tools/Nytherion/Ember/불씨 밸런스 수치 적용")]
         private static void ApplyTuning()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             var data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
             if (data == null) throw new InvalidOperationException("불씨 무기 데이터 누락");
             data.visualPositionOffset = new Vector3(-0.5f, -0.1f, 0f);
@@ -314,8 +295,11 @@ namespace Nytherion.Editor
                 "PASS 이펙트 갱신 후 Inspector 착용 값 보존 / 타격 접촉점 2픽셀 추가 진입\n");
         }
 
+        [MenuItem("Tools/Nytherion/Ember/불씨 전투 피드백 적용")]
         private static void ApplyCombatFeedback()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             var data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
             if (data == null) throw new InvalidOperationException("불씨 무기 데이터 누락");
             Vector3 originalPosition = data.visualPositionOffset;

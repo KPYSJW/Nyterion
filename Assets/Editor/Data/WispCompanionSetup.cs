@@ -17,7 +17,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>첨부된 위습·파동 시트를 소환 유물로 구성합니다.</summary>
-    [InitializeOnLoad]
     public static class WispCompanionSetup
     {
         private const string Root = "Assets/Nytherion/Art/Characters/Companions/Wisp";
@@ -27,22 +26,6 @@ namespace Nytherion.Editor
         private const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Wisp.asset";
         private const string Output = "output/wisp";
         private const float FrameRate = 10f;
-
-        static WispCompanionSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Setup(); }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Nytherion/Setup Wisp Companion")]
         public static void Setup()

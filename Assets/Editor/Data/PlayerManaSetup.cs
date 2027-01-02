@@ -14,97 +14,9 @@ using UnityEngine.UI;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class PlayerManaSetup
     {
         private const string Output = "output/player-mana";
-        static PlayerManaSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating &&
-                !EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                VerifyOnly();
-                return;
-            }
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating &&
-                !EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/align.request"))
-            {
-                File.Delete(Output + "/align.request");
-                const string path = "Assets/Scenes/GameScene.unity";
-                Scene scene = SceneManager.GetSceneByPath(path);
-                bool loaded = scene.IsValid() && scene.isLoaded;
-                if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                try
-                {
-                    if (scene.isDirty && !EditorSceneManager.SaveScene(scene,
-                        Output + "/GameScene-before-align-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".unity", true))
-                        throw new InvalidOperationException("정렬 전 씬 사본 저장 실패");
-                    HPBarUI hud = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HPBarUI>(true)).Single();
-                    AlignBarCanvas(hud);
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("정렬 씬 저장 실패");
-                    File.WriteAllText(Output + "/alignment.txt", "PASS HPCanvas 픽셀 반올림 해제, 원본 크기와 비율 유지");
-                }
-                finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
-                return;
-            }
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating && File.Exists(Output + "/inspect.request"))
-            {
-                File.Delete(Output + "/inspect.request");
-                var report = new System.Text.StringBuilder();
-                foreach (HPBarUI hud in UnityEngine.Object.FindObjectsOfType<HPBarUI>(true))
-                {
-                    report.AppendLine("scene=" + hud.gameObject.scene.path + " playing=" + EditorApplication.isPlaying);
-                    var properties = new SerializedObject(hud);
-                    Image hp = properties.FindProperty("hpFillImage").objectReferenceValue as Image;
-                    if (hp == null) continue;
-                    Image background = hp.transform.parent.Find("Background")?.GetComponent<Image>();
-                    Image mp = properties.FindProperty("mpFillImage").objectReferenceValue as Image;
-                    foreach (Image image in new[] { background, hp, mp != null ? mp.transform.parent.GetComponent<Image>() : null, mp })
-                    {
-                        if (image == null) continue;
-                        Rect adjusted = image.GetPixelAdjustedRect();
-                        Rect drawn = adjusted;
-                        if (image.preserveAspect && image.sprite != null)
-                        {
-                            float aspect = image.sprite.rect.width / image.sprite.rect.height;
-                            if (aspect > drawn.width / drawn.height)
-                            {
-                                float height = drawn.width / aspect;
-                                drawn.y += (drawn.height - height) * image.rectTransform.pivot.y;
-                                drawn.height = height;
-                            }
-                            else
-                            {
-                                float width = drawn.height * aspect;
-                                drawn.x += (drawn.width - width) * image.rectTransform.pivot.x;
-                                drawn.width = width;
-                            }
-                        }
-                        Canvas canvas = image.canvas;
-                        Camera camera = canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
-                        report.AppendLine(image.name + " rect=" + image.rectTransform.rect.ToString("F5") + " adjusted=" + adjusted.ToString("F5") +
-                            " drawn=" + drawn.ToString("F5") + " screenMin=" + RectTransformUtility.WorldToScreenPoint(camera, image.transform.TransformPoint(drawn.min)).ToString("F5") +
-                            " screenMax=" + RectTransformUtility.WorldToScreenPoint(camera, image.transform.TransformPoint(drawn.max)).ToString("F5") +
-                            " preserve=" + image.preserveAspect + " sprite=" + image.sprite?.rect + " canvas=" + canvas.name + " scale=" + canvas.scaleFactor + " pixelPerfect=" + canvas.pixelPerfect);
-                    }
-                }
-                File.WriteAllText(Output + "/inspection.txt", report.ToString());
-                return;
-            }
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/result.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Player/마나 및 마나바 설정")]
         public static void Apply()
@@ -186,6 +98,28 @@ namespace Nytherion.Editor
             child.layer = parent.gameObject.layer;
             child.transform.SetParent(parent, false);
             return child.GetComponent<Image>();
+        }
+
+        [MenuItem("Tools/Nytherion/Player/마나바 캔버스 픽셀 정렬")]
+        public static void AlignManaBarCanvas()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            const string path = "Assets/Scenes/GameScene.unity";
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool loaded = scene.IsValid() && scene.isLoaded;
+            if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                if (scene.isDirty && !EditorSceneManager.SaveScene(scene,
+                    Output + "/GameScene-before-align-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".unity", true))
+                    throw new InvalidOperationException("정렬 전 씬 사본 저장 실패");
+                HPBarUI hud = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HPBarUI>(true)).Single();
+                AlignBarCanvas(hud);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("정렬 씬 저장 실패");
+            }
+            finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
         private static void AlignBarCanvas(HPBarUI hud)

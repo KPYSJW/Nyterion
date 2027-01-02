@@ -20,7 +20,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ShieldBashSkillSetup
     {
         public const string Output = "output/shield-bash";
@@ -30,31 +29,6 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Skills/ShieldBashSkill.prefab";
         private const string RelicPath = Root + "Relics/SkillRelics/Relic_ShieldBash.asset";
         private const string RelicIconPath = "Assets/Nytherion/Art/Relics/Sprites/SkillRelicS/Relic_ShieldBash.png";
-
-        static ShieldBashSkillSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            bool relicOnly = File.Exists(Output + "/relic.request");
-            if (!relicOnly && !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + (relicOnly ? "/relic.request" : "/setup.request"));
-            try
-            {
-                if (relicOnly)
-                {
-                    UpdateRelicPresentation(Require<RelicData>(RelicPath));
-                    File.WriteAllText(Output + "/relic.txt", "PASS: 실드 배쉬 마법 책 이름·32×32 전용 유물 아이콘·번역 연결 완료.");
-                }
-                else Apply();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/스킬/실드 배쉬 생성 및 검증")]
         public static void Apply()
@@ -238,6 +212,14 @@ namespace Nytherion.Editor
             if (pool.items.Any(entry => entry.item == item)) return;
             pool.items.Add(new GachaItemRate { item = item, weight = weight });
             Save(pool);
+        }
+
+        [MenuItem("Tools/Nytherion/스킬/실드 배쉬 유물 연출 갱신")]
+        private static void UpdateRelicPresentationMenu()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            UpdateRelicPresentation(Require<RelicData>(RelicPath));
         }
 
         private static void UpdateRelicPresentation(RelicData relic)

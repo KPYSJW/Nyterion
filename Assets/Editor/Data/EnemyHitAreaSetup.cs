@@ -11,7 +11,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>런타임 비용 없이 적 프리팹의 몸체 크기를 기본 스프라이트 외형에 맞춥니다.</summary>
-    [InitializeOnLoad]
     public static class EnemyHitAreaSetup
     {
         private const string Output = "output/enemy-hit-area";
@@ -19,33 +18,6 @@ namespace Nytherion.Editor
         {
             "Assets/Prefabs/Characters/Enemies", "Assets/Resources/Sprites/Monster", "Assets/Prefabs/Debug"
         };
-
-        static EnemyHitAreaSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            RunRequest("diagnose", () => ProcessPrefabs(false));
-            RunRequest("fit", () => ProcessPrefabs(true));
-        }
-
-        private static void RunRequest(string name, Action action)
-        {
-            string request = Output + "/" + name + ".request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { action(); }
-            catch (Exception exception)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/" + name + ".txt", "FAIL " + exception);
-                Debug.LogException(exception);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Enemy/Fit Hit Areas To Sprites")]
         public static void FitPrefabs() => ProcessPrefabs(true);

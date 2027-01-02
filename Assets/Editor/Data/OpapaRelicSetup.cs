@@ -15,7 +15,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// Opapa 원본 이미지가 준비되면 애니메이션, 프리팹과 소환수 유물을 구성합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class OpapaRelicSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/Opapa";
@@ -41,11 +40,6 @@ namespace Nytherion.Editor
             public string rollStart;
             public string rolling;
             public string rollStop;
-        }
-
-        static OpapaRelicSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
         }
 
         [MenuItem("Nytherion/Setup Opapa Relic")]

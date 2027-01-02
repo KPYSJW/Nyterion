@@ -19,7 +19,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>원본 시트에서 애니메이션을 만들고 폭열 전차의 프리팹과 획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class PyroTankSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/PyroTank_Skill.asset";
@@ -28,56 +27,11 @@ namespace Nytherion.Editor
         public const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Relic_PyroTank.asset";
         public const string ArtRoot = "Assets/Nytherion/Art/Skills/PyroTank";
         public const string AnimationRoot = ArtRoot + "/Animations";
-        private const string ApplyRequestPath = "output/pyrotank-redraw/apply.request";
 
         private static readonly Vector2 BodyPivot = new Vector2(0.5f, 0.21f);
         private static readonly Vector2 HatchPivot = new Vector2(0.5f, 12f / 28f);
         private static readonly Vector2 BurnoutPivot = new Vector2(36f / 48f, 2f / 28f);
         private static readonly Vector2 ExplosionPivot = new Vector2(0.5f, 29f / 112f);
-
-        static PyroTankSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.update += PollRequests;
-        }
-
-        private static void PollRequests()
-        {
-            if (Application.isBatchMode || EditorApplication.isCompiling ||
-                EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    CreateAssets();
-                    Directory.CreateDirectory("output/pyrotank-redraw");
-                    File.WriteAllText("output/pyrotank-redraw/apply.txt", "PASS\n");
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory("output/pyrotank-redraw");
-                    File.WriteAllText("output/pyrotank-redraw/apply.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += SetupIfMissing;
-                return;
-            }
-            if (AssetDatabase.LoadAssetAtPath<PyroTankSkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ArtRoot + "/Sprites/PyroTank_Idle.png") != null)
-                CreateAssets();
-        }
 
         [MenuItem("Tools/Nytherion/Pyro Tank/Create Assets")]
         public static void CreateAssets()

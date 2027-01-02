@@ -10,7 +10,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>기존 정령의 인도 무기와 투사체에 곡선 유도 설정 및 임시 4프레임 아트를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class HomingMagicSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/SpiritsGuidance.asset";
@@ -19,37 +18,6 @@ namespace Nytherion.Editor
         public const string ClipPath = AnimationFolder + "/HomingLoop.anim";
         public const string ControllerPath = AnimationFolder + "/Homing.controller";
         public const string Output = "output/homing-magic";
-
-        static HomingMagicSetup() { EditorApplication.update += Update; }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            try
-            {
-                if (File.Exists(Output + "/flight-settings.request"))
-                {
-                    File.Delete(Output + "/flight-settings.request");
-                    ApplyFlightSettings();
-                }
-                if (File.Exists(Output + "/balance.request"))
-                {
-                    File.Delete(Output + "/balance.request");
-                    UpdateBalanceDescription();
-                }
-                if (File.Exists(Output + "/setup.request"))
-                {
-                    File.Delete(Output + "/setup.request");
-                    CreateAssets();
-                }
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", error.ToString());
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Homing Magic/Apply To Spirits Guidance")]
         public static void CreateAssets()
@@ -176,8 +144,11 @@ namespace Nytherion.Editor
             File.WriteAllText(Output + "/flight-settings.txt", "PASS: 유도 회전 720도/초, 일정 유도 속도, 직진 0.05초, Kinematic 충돌 및 기존 프리팹 참조 유지");
         }
 
+        [MenuItem("Tools/Nytherion/Homing Magic/Update Balance Description")]
         private static void UpdateBalanceDescription()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             WeaponData data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
             if (data == null) throw new InvalidOperationException("정령의 인도 무기 데이터 누락");
             data.usePlayerCircleSpawn = true;

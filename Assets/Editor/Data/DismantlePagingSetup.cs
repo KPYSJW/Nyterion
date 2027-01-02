@@ -24,7 +24,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>장비·유물 분해 창의 페이지 전환 UI와 새 버튼 스프라이트를 씬에 적용하고 검증한다.</summary>
-    [InitializeOnLoad]
     public static class DismantlePagingSetup
     {
         private const string OutputDir = "output/dismantle-paging";
@@ -53,24 +52,6 @@ namespace Nytherion.Editor
             public Sprite dropdownArrow;
             public Sprite previousPageArrow;
             public Sprite nextPageArrow;
-        }
-
-        static DismantlePagingSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string requestPath = OutputDir + "/setup.request";
-            if (!File.Exists(requestPath)) return;
-            File.Delete(requestPath);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(OutputDir);
-                File.WriteAllText(OutputDir + "/result.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
         }
 
         [MenuItem("Tools/Nytherion/UI/분해 창 페이지화 및 버튼 적용")]

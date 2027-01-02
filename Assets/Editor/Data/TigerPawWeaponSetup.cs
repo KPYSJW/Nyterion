@@ -22,7 +22,6 @@ namespace Nytherion.Editor
     /// 산군(호랑이 앞발, 전설 전용 단일 무기)의 프리팹과 데이터를 만듭니다.
     /// 재질·소리·정렬·쿨타임은 건틀릿과 같게 두고 동작의 그림, 자세, 판정만 바꿉니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class TigerPawWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/TigerPaw.asset";
@@ -36,7 +35,6 @@ namespace Nytherion.Editor
         public const string ElementEffectsPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/ElementEffects/TigerPawElementEffects.asset";
         private const string ItemDatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
         private const string OutputDir = "output/tiger-paw";
-        private const string RequestFile = OutputDir + "/setup.request";
         private const string LogPath = OutputDir + "/setup.txt";
         private const string UniqueId = "c2f0a4d6-7b1e-4a83-9d35-5e8f6b7a1c29";
         private const int RarityCount = 5;
@@ -62,28 +60,6 @@ namespace Nytherion.Editor
             new Vector3(26f, 8f, 3f), new Vector3(-12f, 8f, 7f), new Vector3(14f, -8f, -5f),
             new Vector3(-27f, -14f, 0f), new Vector3(-3f, -18f, 6f), new Vector3(21f, 2f, -3f)
         };
-
-        static TigerPawWeaponSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile)) return;
-            bool tornWave = File.ReadAllText(RequestFile).Contains("waveB");
-            File.Delete(RequestFile);
-            try
-            {
-                CreateAssets(tornWave);
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(LogPath, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/TigerPaw/생성 및 갱신 - 포효 파동 D (호랑이 얼굴)")]
         public static void CreateAssets() => CreateAssets(false);

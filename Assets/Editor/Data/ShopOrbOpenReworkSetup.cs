@@ -19,13 +19,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ShopOrbOpenReworkSetup
     {
         private const string OutputDir = "output/shop-orb";
-        private const string ApplyRequestPath = OutputDir + "/open-rework-apply.request";
-        private const string RewireBurstsRequestPath = OutputDir + "/rewire-bursts.request";
-        private const string VerifyRequestPath = OutputDir + "/open-rework-verify.request";
         private const string RevealDir = "Assets/Nytherion/Art/UI/Shop/Reveal";
         private const string GameScenePath = "Assets/Scenes/GameScene.unity";
         private const string ItemDatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
@@ -36,63 +32,6 @@ namespace Nytherion.Editor
             ("OpenCharge_Legendary.png", 30),
             ("OpenCore_Legendary.png", 14),
         };
-
-        static ShopOrbOpenReworkSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    ApplyIncremental();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/open-rework-apply.txt", "FAIL\n" + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(RewireBurstsRequestPath))
-            {
-                File.Delete(RewireBurstsRequestPath);
-                try
-                {
-                    RewireBurstArraysOnly();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/rewire-bursts.txt", "FAIL\n" + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyOpenRework();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/open-rework-verify.txt", "FAIL\n" + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Shop/9번 영웅·전설 구슬 열기 연출 증분 적용")]
         public static void ApplyIncremental()

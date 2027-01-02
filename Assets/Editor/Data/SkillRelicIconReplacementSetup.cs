@@ -13,7 +13,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>스킬 유물 아이콘 교체와 기존 아이콘을 사용하는 능력치 유물을 설정합니다.</summary>
-    [InitializeOnLoad]
     public static class SkillRelicIconReplacementSetup
     {
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -38,26 +37,11 @@ namespace Nytherion.Editor
             new Entry { relic = "Relic_ChainIgnition", icon = "SkillRelicChainIgnition", id = "EmberCube", korean = "불씨 큐브", english = "Ember Cube", stat = StatType.RangedDamage, value = 3, growth = 1, rarity = Rarity.Uncommon, descriptionKr = "원거리 공격력 +3 (레벨당 +1)", descriptionEn = "Ranged attack +3 (+1 per level)" }
         };
 
-        static SkillRelicIconReplacementSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/rename.request"))
-            {
-                File.Delete(Output + "/rename.request");
-                try { RenameSkillRelics(); }
-                catch (Exception error) { File.WriteAllText(Output + "/rename-result.txt", "FAIL " + error); Debug.LogException(error); }
-                return;
-            }
-            if (!File.Exists(Output + "/apply.request")) return;
-            File.Delete(Output + "/apply.request");
-            try { Apply(); }
-            catch (Exception error) { File.WriteAllText(Output + "/result.txt", "FAIL " + error); Debug.LogException(error); }
-        }
-
+        [MenuItem("Tools/Nytherion/Relics/스킬 유물 이름 갱신")]
         private static void RenameSkillRelics()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             string[] korean = { "블랙홀 마법 책", "허수아비 마법 책", "메테오 마법 책", "그림자 분신 마법 책", "루티 마법 책", "연쇄 점화 마법 책" };
             string[] english = { "Black Hole Magic Book", "Decoy Magic Book", "Meteor Magic Book", "Shadow Clone Magic Book", "Rooti Magic Book", "Chain Ignition Magic Book" };
             for (int i = 0; i < Entries.Length; i++)

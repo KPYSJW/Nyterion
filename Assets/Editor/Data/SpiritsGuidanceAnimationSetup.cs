@@ -9,37 +9,10 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class SpiritsGuidanceAnimationSetup
     {
         private const string Output = "output/homing-magic";
         private const string Folder = "Assets/Nytherion/Art/Combat/VFX/Animations/Homing";
-
-        static SpiritsGuidanceAnimationSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/start-effects.request"))
-            {
-                File.Delete(Output + "/start-effects.request");
-                try { ApplyStartEffects(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/start-effects.txt", error.ToString());
-                    Debug.LogException(error);
-                }
-            }
-            if (!File.Exists(Output + "/variants.request")) return;
-            File.Delete(Output + "/variants.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/variants.txt", error.ToString());
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Homing Magic/Apply Three Start Effects")]
         public static void ApplyStartEffects()

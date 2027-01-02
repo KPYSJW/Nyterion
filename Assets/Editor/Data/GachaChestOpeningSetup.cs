@@ -8,40 +8,23 @@ using Nytherion.GamePlay.Characters.NPC;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class GachaChestOpeningSetup
     {
         private const string TexturePath = "Assets/Nytherion/Art/Combat/VFX/Particles/GachaChestOpening.png";
         private const string PrefabPath = "Assets/Prefabs/UI/Gacha/GachaChest.prefab";
-        private const string RequestPath = "output/gacha-opening/setup.request";
-
-        static GachaChestOpeningSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestPath)) return;
-            bool applyRequestedSettings = File.ReadAllText(RequestPath).Trim() == "replace";
-            File.Delete(RequestPath);
-            try
-            {
-                Apply(applyRequestedSettings);
-                File.WriteAllText("output/gacha-opening/result.txt", "PASS: 8프레임 참조 및 Transform 유지 확인. Unity 컴파일 완료.");
-            }
-            catch (Exception exception)
-            {
-                File.WriteAllText("output/gacha-opening/result.txt", "FAIL: " + exception);
-                Debug.LogException(exception);
-            }
-        }
 
         [MenuItem("Nytherion/가챠/상자 열기 이펙트 설정")]
         public static void Apply()
         {
             Apply(false);
+        }
+
+        [MenuItem("Tools/Nytherion/가챠/상자 열기 이펙트 교체 적용")]
+        public static void ApplyReplace()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            Apply(true);
         }
 
         private static void Apply(bool applyRequestedSettings)

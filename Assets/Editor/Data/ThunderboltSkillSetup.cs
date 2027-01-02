@@ -16,7 +16,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ThunderboltSkillSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -25,34 +24,6 @@ namespace Nytherion.Editor
         private const string SkillPath = "Assets/Prefabs/Gameplay/Skills/ThunderboltSkill.prefab";
         private const string ProjectilePath = "Assets/Prefabs/Gameplay/Skills/ThunderboltProjectile.prefab";
         private const string Sprites = "Assets/Nytherion/Art/Skills/Sprites/Thunderbolt/Thunderbolt_";
-
-        static ThunderboltSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredEditMode) EditorApplication.delayCall += SetupIfMissing;
-            };
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<ThunderboltSkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Projectile.png") != null)
-                CreateAssets();
-            ThunderboltSkillData data = AssetDatabase.LoadAssetAtPath<ThunderboltSkillData>(DataPath);
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
-                (data.hitFrames == null || data.hitFrames.Length == 0 || data.hitFrames.Any(frame => frame == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Hit.png") != null)
-                UpdateHitAnimation();
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
-                (data.castFrames == null || data.castFrames.Length != 5 || data.castFrames.Any(frame => frame == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Cast.png") != null)
-                UpdateCastAnimation();
-        }
 
         [MenuItem("Tools/Nytherion/Thunderbolt/Update Cast Animation")]
         public static void UpdateCastAnimation()

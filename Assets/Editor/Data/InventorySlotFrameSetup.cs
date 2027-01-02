@@ -14,58 +14,13 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>인벤토리 테두리의 임포트 설정을 적용하고 실제 UGUI 렌더링으로 픽셀 두께를 검증한다.</summary>
-    [InitializeOnLoad]
     public static class InventorySlotFrameSetup
     {
         private const string Output = "output/inventory-slot-frame";
         private const string PrefabPath = "Assets/Prefabs/UI/Inventory/InventorySlot.prefab";
         private const string ArtPath = "Assets/Nytherion/Art/UI/Inventory/";
-        private const string PendingPlay = "Nytherion.InventorySlotFrame.VerifyPlay";
-        private static double playReadyAt;
         private static readonly string[] SpriteNames =
             { "Slot", "CommonSlot", "UncommonSlot", "RareSlot", "EpicSlot", "LegendarySlot" };
-
-        static InventorySlotFrameSetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredPlayMode)
-                    playReadyAt = EditorApplication.timeSinceStartup + 5d;
-            };
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-            if (SessionState.GetBool(PendingPlay, false) && EditorApplication.isPlaying &&
-                EditorApplication.timeSinceStartup >= playReadyAt)
-            {
-                SessionState.SetBool(PendingPlay, false);
-                try { VerifyLiveSlots(); }
-                catch (Exception error) { File.WriteAllText(Output + "/play-verification.txt", "FAIL " + error); }
-                finally { if (SessionState.GetBool(PendingPlay + ".Exit", false)) EditorApplication.isPlaying = false; }
-                return;
-            }
-            if (File.Exists(Output + "/play.request"))
-            {
-                File.Delete(Output + "/play.request");
-                SessionState.SetBool(PendingPlay + ".Exit", !EditorApplication.isPlaying);
-                SessionState.SetBool(PendingPlay, true);
-                playReadyAt = EditorApplication.timeSinceStartup + 12d;
-                if (!EditorApplication.isPlaying) EditorApplication.isPlaying = true;
-                return;
-            }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); Verify(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         private static void VerifyLiveSlots()
         {

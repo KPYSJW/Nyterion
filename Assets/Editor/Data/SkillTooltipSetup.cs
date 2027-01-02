@@ -17,68 +17,11 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>스킬 전용 툴팁을 Unity 에디터에서 생성하고 컨트롤러 프리팹에 연결한다.</summary>
-    [InitializeOnLoad]
     public static class SkillTooltipSetup
     {
         public const string Output = "output/skill-tooltip";
         public const string PrefabPath = "Assets/Prefabs/UI/Skills/SkillTooltip.prefab";
         private const string ControllerPath = "Assets/Prefabs/Infrastructure/Managers/SkillUIController.prefab";
-
-        static SkillTooltipSetup() { EditorApplication.update += Update; }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string sceneRequest = Output + "/game-scene.request";
-            if (File.Exists(sceneRequest))
-            {
-                File.Delete(sceneRequest);
-                try { ConfigureGameScene(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/game-scene.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            string descriptionRequest = Output + "/descriptions.request";
-            if (File.Exists(descriptionRequest))
-            {
-                File.Delete(descriptionRequest);
-                try { SimplifyDescriptions(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/descriptions.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            string layoutRequest = Output + "/layout.request";
-            if (File.Exists(layoutRequest))
-            {
-                File.Delete(layoutRequest);
-                GameObject tooltip = PrefabUtility.LoadPrefabContents(PrefabPath);
-                try
-                {
-                    RectOffset padding = tooltip.GetComponent<VerticalLayoutGroup>().padding;
-                    padding.left = padding.right = 48;
-                    padding.top = 44;
-                    PrefabUtility.SaveAsPrefabAsset(tooltip, PrefabPath);
-                }
-                finally { PrefabUtility.UnloadPrefabContents(tooltip); }
-                return;
-            }
-            string request = Output + "/setup.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Create(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Skills/GameScene 툴팁 연결")]
         public static void ConfigureGameScene()
@@ -134,6 +77,22 @@ namespace Nytherion.Editor
                     "PASS GameScene: Canvas/SkillTooltip 프리팹 인스턴스, UIRefs 참조, Override Sorting=true, Order=920, 레이캐스트 차단 없음. 씬 저장 완료.");
             }
             finally { if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Nytherion/Skills/Apply Skill Tooltip Padding")]
+        public static void ApplyTooltipPadding()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            GameObject tooltip = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                RectOffset padding = tooltip.GetComponent<VerticalLayoutGroup>().padding;
+                padding.left = padding.right = 48;
+                padding.top = 44;
+                PrefabUtility.SaveAsPrefabAsset(tooltip, PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(tooltip); }
         }
 
         [MenuItem("Tools/Nytherion/Skills/Create Skill Tooltip")]

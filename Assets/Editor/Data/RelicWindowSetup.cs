@@ -28,7 +28,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>유물창 확정 디자인 v2의 스프라이트 임포트·세트 데이터 연결·프리팹·GameScene 구성 및 자동 검증을 수행한다.</summary>
-    [InitializeOnLoad]
     public static class RelicWindowSetup
     {
         public const string Output = "output/relic-window";
@@ -148,68 +147,6 @@ namespace Nytherion.Editor
         private static int lastCompileErrors = -1;
         private static int lastCompileWarnings = -1;
         private static readonly List<string> lastCompileWarningDetails = new List<string>();
-
-        static RelicWindowSetup()
-        {
-            EditorApplication.update += Update;
-            CompilationPipeline.compilationStarted += OnCompilationStarted;
-            CompilationPipeline.assemblyCompilationFinished += OnAssemblyCompilationFinished;
-        }
-
-        private static void OnCompilationStarted(object _)
-        {
-            lastCompileErrors = 0;
-            lastCompileWarnings = 0;
-            lastCompileWarningDetails.Clear();
-        }
-
-        private static void OnAssemblyCompilationFinished(string assemblyPath, CompilerMessage[] messages)
-        {
-            if (lastCompileErrors < 0) lastCompileErrors = 0;
-            if (lastCompileWarnings < 0) lastCompileWarnings = 0;
-            if (messages == null) return;
-            foreach (CompilerMessage msg in messages)
-            {
-                if (msg.type == CompilerMessageType.Error) lastCompileErrors++;
-                else if (msg.type == CompilerMessageType.Warning)
-                {
-                    lastCompileWarnings++;
-                    if (lastCompileWarningDetails.Count < 10)
-                        lastCompileWarningDetails.Add($"{msg.file}({msg.line}): {msg.message}");
-                }
-            }
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-            if (File.Exists(Output + "/setup.request"))
-            {
-                File.Delete(Output + "/setup.request");
-                try { ApplyAndVerify(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                try { VerifyOnly(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/유물창 확정 디자인 v2 적용 및 검증")]
         public static void ApplyAndVerify()

@@ -14,27 +14,10 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>오버드라이브를 폭주 혈청으로 옮기고 맨드레이크를 체력 유물로 전환합니다.</summary>
-    [InitializeOnLoad]
     public static class RampageSerumRelicSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string SerumPath = Root + "Relics/SkillRelics/RampageSerum.asset";
-
-        static RampageSerumRelicSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            const string request = "output/rampage-serum/apply.request";
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText("output/rampage-serum/result.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Relics/폭주 혈청 설정")]
         public static void Apply()

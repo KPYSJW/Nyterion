@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>균열 베기·지속·닫힘·타격 시트를 분할하고 에셋과 획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class RiftSkillSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -48,37 +47,6 @@ namespace Nytherion.Editor
         public const float ReferenceBodySize = 0.934375f;
         public static readonly Vector2 FixedSlashHitOffset = Vector2.zero;
         public static readonly Vector2 FixedSlashHitSize = new Vector2(1.2f, 2.9f);
-
-        static RiftSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.update += ProcessRequest;
-        }
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists("output/rift/setup.request")) return;
-            string request = File.ReadAllText("output/rift/setup.request").Trim();
-            File.Delete("output/rift/setup.request");
-            if (request == "relic-icon") { ApplyRelicIcon(); return; }
-            if (request == "validate") { ValidateAssets(); return; }
-            if (request == "verify-non-overwrite") { VerifyNonOverwriteOnClone(); return; }
-            CreateAssets();
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            RiftSkillData data = AssetDatabase.LoadAssetAtPath<RiftSkillData>(DataPath);
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath) != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(FieldSheetPath) != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(CloseSheetPath) != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(HitSheetPath) != null &&
-                NeedsSetup(data)) CreateAssetsInternal(applyDefaultTunableValues: false);
-        }
 
         /// <summary>에셋·프레임·프리팹 연결 누락과 옛 frameHitRects 잔존만 검사합니다. 조절 가능한 값은 검사하지 않습니다.</summary>
         public static bool NeedsSetup(RiftSkillData data)

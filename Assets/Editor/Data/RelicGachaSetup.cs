@@ -31,7 +31,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class RelicGachaSetup
     {
         private const string OutputDir = "output/relic-gacha";
@@ -44,11 +43,6 @@ namespace Nytherion.Editor
         private const string RelicDbPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/RelicDatabase.asset";
         private const string RelicGachaTablePath = "Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Relic/RelicGachaTable.asset";
         private const string DismantleRewardsPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/RelicDismantleRewards.asset";
-
-        private const string ApplyRequest = OutputDir + "/apply.request";
-        private const string VerifyPayoutRequest = OutputDir + "/verify-payout.request";
-        private const string VerifyChestRequest = OutputDir + "/verify-chest.request";
-        private const string VerifyUiRequest = OutputDir + "/verify-ui.request";
 
         private readonly struct SheetSpec
         {
@@ -98,47 +92,6 @@ namespace Nytherion.Editor
                 ["StonePop_Uncommon.png"] = new SheetSpec(47, 47, 7),
                 ["StonePop_Rare.png"] = new SheetSpec(47, 47, 7),
             };
-
-        static RelicGachaSetup()
-        {
-            EditorApplication.update += ProcessRequests;
-        }
-
-        private static void ProcessRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequest))
-            {
-                File.Delete(ApplyRequest);
-                RunSafe(OutputDir + "/apply.txt", ApplyIncremental);
-                return;
-            }
-
-            if (File.Exists(VerifyPayoutRequest))
-            {
-                File.Delete(VerifyPayoutRequest);
-                RunSafe(OutputDir + "/verify-payout.txt", VerifyPayout);
-                return;
-            }
-
-            if (File.Exists(VerifyChestRequest))
-            {
-                File.Delete(VerifyChestRequest);
-                RunSafe(OutputDir + "/verify-chest.txt", VerifyChest);
-                return;
-            }
-
-            if (File.Exists(VerifyUiRequest))
-            {
-                File.Delete(VerifyUiRequest);
-                RunSafe(OutputDir + "/verify-ui.txt", VerifyUiAndCapture);
-            }
-        }
 
         private static void RunSafe(string reportPath, Action action)
         {

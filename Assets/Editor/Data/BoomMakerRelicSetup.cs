@@ -15,7 +15,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// BoomMaker 애니메이션, 프리팹, 유물 데이터를 구성합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class BoomMakerRelicSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/RoboPilot";
@@ -37,11 +36,6 @@ namespace Nytherion.Editor
         private const string ExplosiveRobotPrefabPath = PrefabRoot + "/ExplosiveRobot.prefab";
         private const string ExplosionPrefabPath = PrefabRoot + "/RoboPilotExplosionVFX.prefab";
         private const string CompanionPrefabPath = PrefabRoot + "/BoomMaker.prefab";
-
-        static BoomMakerRelicSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
-        }
 
         [MenuItem("Nytherion/Setup BoomMaker Relic")]
         public static void SetupBoomMakerRelic()
@@ -119,31 +113,6 @@ namespace Nytherion.Editor
             AssetDatabase.Refresh();
             RelicGachaSync.SyncRelicsToGachaPools(false);
             Debug.Log("[BoomMakerRelicSetup] BoomMaker 아이콘, 애니메이션, 프리팹, 유물 등록을 완료했습니다.", relic);
-        }
-
-        private static void TryAutomaticSetup()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            {
-                EditorApplication.delayCall += TryAutomaticSetup;
-                return;
-            }
-
-            if (AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath) != null)
-            {
-                return;
-            }
-
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(CompanionIdleTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(CompanionWalkTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(CompanionSummonTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ExplosiveRobotIdleTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ExplosiveRobotRunTexturePath) == null)
-            {
-                return;
-            }
-
-            SetupBoomMakerRelic();
         }
 
         private static Sprite ConfigureAndLoadRelicIcon()

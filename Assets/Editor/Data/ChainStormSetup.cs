@@ -20,7 +20,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ChainStormSetup
     {
         private const string Output = "output/chain-storm";
@@ -29,86 +28,6 @@ namespace Nytherion.Editor
         private const string Clip = "Assets/Nytherion/Art/Combat/VFX/Animations/WindBlastProjectile.anim";
         private const string Controller = "Assets/Nytherion/Art/Combat/VFX/Animations/WindBlastProjectile.controller";
         private const string Prefab = "Assets/Prefabs/Gameplay/Combat/Projectiles/WindBlastProjectile.prefab";
-
-        static ChainStormSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/chance.request"))
-            {
-                File.Delete(Output + "/chance.request");
-                try
-                {
-                    VerifyChanceAndWind();
-                    VerifySingleTargetLightningWind();
-                    RelicTranscendenceData storm = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(Root + "LightningPursuitTranscendence.asset");
-                    RelicSetBonusData archer = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(Root + "StormArcherSet.asset");
-                    RelicSetBonusData wind = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(Root + "MobileWarriorSet.asset");
-                    Sync(LocalizationKeys.RelicTranscendenceDescription(storm.name), storm.description_KR, storm.description_EN);
-                    Sync(LocalizationKeys.RelicSetDescription(archer.synergySeriesId), archer.description_KR, archer.description_EN);
-                    Sync(LocalizationKeys.RelicSetDescription(wind.synergySeriesId), wind.description_KR, wind.description_EN);
-                    File.WriteAllText(Output + "/chance-verification.txt", "PASS 컴파일·일반 적중 번개·번개/돌풍 독립 확률·피격 위치 생성·재연쇄·풀 재사용·대시 즉시 발사·가까운 적 조준·적 없으면 무작위·중복 발사 방지·공격 시 추가 발사 없음\n");
-                }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/chance-verification.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/recompile.request"))
-            {
-                File.Delete(Output + "/recompile.request");
-                UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation(UnityEditor.Compilation.RequestScriptCompilationOptions.CleanBuildCache);
-                return;
-            }
-            if (File.Exists(Output + "/archer-vfx.request"))
-            {
-                File.Delete(Output + "/archer-vfx.request");
-                try
-                {
-                    ConnectStormArcherVFX();
-                    File.WriteAllText(Output + "/archer-reference-verification.txt", "PASS 폭풍사수 4·6세트에 번개부르미와 동일한 번개 선 프리팹 연결\n");
-                }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/archer-reference-verification.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/vfx.request"))
-            {
-                File.Delete(Output + "/vfx.request");
-                try { ConnectLightningVFX(); Verify(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/rename.request"))
-            {
-                File.Delete(Output + "/rename.request");
-                try { RenameStormIcon(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/rename.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         private static void VerifyChanceAndWind()
         {
@@ -368,8 +287,11 @@ namespace Nytherion.Editor
             }
         }
 
+        [MenuItem("Tools/Nytherion/유물/폭풍 아이콘 이름 정리")]
         private static void RenameStormIcon()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             RelicTranscendenceData storm = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(Root + "LightningPursuitTranscendence.asset");
             Sprite icon = storm.statusIcon;
             string source = AssetDatabase.GetAssetPath(icon);
@@ -512,6 +434,15 @@ namespace Nytherion.Editor
             return effect;
         }
 
+        [MenuItem("Tools/Nytherion/유물/연쇄 폭풍 번개 VFX 연결")]
+        private static void ConnectLightningVFXMenu()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            ConnectLightningVFX();
+            Verify();
+        }
+
         private static void ConnectLightningVFX()
         {
             RelicTranscendenceData storm = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(Root + "LightningPursuitTranscendence.asset");
@@ -521,8 +452,11 @@ namespace Nytherion.Editor
             AssetDatabase.SaveAssetIfDirty(storm);
         }
 
+        [MenuItem("Tools/Nytherion/유물/폭풍사수 번개 VFX 연결")]
         private static void ConnectStormArcherVFX()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             RelicSetBonusData archer = AssetDatabase.LoadAssetAtPath<RelicSetBonusData>(Root + "StormArcherSet.asset");
             CriticalChainLightningEffect[] effects = archer.bonusModules.SelectMany(module => module.effects)
                 .OfType<CriticalChainLightningEffect>().ToArray();

@@ -30,7 +30,6 @@ namespace Nytherion.Editor
     /// 발키리 전설 유물 "비상 버튼(DroneEmergencyButton)"의 에셋·프리팹·임포트 설정 생성 및 전체 검증·캡처를 수행합니다.
     /// output/valkyrie_emergency/setup.request 에 all / verify / setup 을 쓰면 자동 실행됩니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class ValkyrieEmergencyRelicSetup
     {
         public const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/CombatUtility/DroneEmergencyButton.asset";
@@ -64,7 +63,6 @@ namespace Nytherion.Editor
 
         private const string OutputDir = "output/valkyrie_emergency";
         private const string CaptureDir = OutputDir + "/capture";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 CenterPivot = new Vector2(0.5f, 0.5f);
@@ -74,45 +72,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 ExplosionPivot = new Vector2(64f / 128f, (104f - 84f) / 104f);
         private static readonly Vector2 PlayerParachutePivot = new Vector2(40f / 80f, (72f - 62f) / 72f);
         private static readonly Vector2 DroneParachutePivot = new Vector2(52f / 104f, (84f - 76f) / 84f);
-
-        static ValkyrieEmergencyRelicSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = request == "verify";
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "setup")
-                {
-                    CreateAssets();
-                }
-                else
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(OutputDir + (setupCompleted ? "/verification.txt" : "/setup.txt"), "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         /// <summary>
         /// Unity 배치 모드(-executeMethod Nytherion.Editor.ValkyrieEmergencyRelicSetup.RunBatchAll) 단일 실행 진입점입니다.

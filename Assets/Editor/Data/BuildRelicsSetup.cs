@@ -22,7 +22,6 @@ using UnityEngine.Localization.Tables;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BuildRelicsSetup
     {
         public const string OutputDir = "output/build-relics";
@@ -60,52 +59,6 @@ namespace Nytherion.Editor
                 DescriptionKr = descriptionKr;
                 DescriptionEn = descriptionEn;
                 CreateModule = createModule;
-            }
-        }
-
-        static BuildRelicsSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            string setupRequest = OutputDir + "/setup.request";
-            if (File.Exists(setupRequest))
-            {
-                File.Delete(setupRequest);
-                try
-                {
-                    CreateAssets();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/setup.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            string validateRequest = OutputDir + "/validate.request";
-            if (File.Exists(validateRequest))
-            {
-                File.Delete(validateRequest);
-                try
-                {
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
             }
         }
 

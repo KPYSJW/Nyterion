@@ -25,7 +25,6 @@ using UnityEngine.SceneManagement;
 namespace Nytherion.Editor
 {
     /// <summary>근접 공용 유물 5종을 근접 무기 조건부 StatRelicEffect로 복원·활성화하고 검증합니다.</summary>
-    [InitializeOnLoad]
     public static class MeleeCommonRelicSetup
     {
         public const string OutputDir = "output/melee-common-relics";
@@ -178,52 +177,6 @@ namespace Nytherion.Editor
                 "[Melee Weapon Equipped]\n• Attack Speed +15% (+3% / Lv)",
                 new ModifierSpec(StatType.RangedSpeed, 0.15f, 0.03f, true))
         };
-
-        static MeleeCommonRelicSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            string setupRequest = OutputDir + "/setup.request";
-            if (File.Exists(setupRequest))
-            {
-                File.Delete(setupRequest);
-                try
-                {
-                    Apply();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/setup.txt", VersionMarker + "\nFAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            string validateRequest = OutputDir + "/validate.request";
-            if (File.Exists(validateRequest))
-            {
-                File.Delete(validateRequest);
-                try
-                {
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", VersionMarker + "\nFAIL: " + error);
-                    Debug.LogException(error);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Relics/Melee Common Relics/Apply")]
         public static void Apply()

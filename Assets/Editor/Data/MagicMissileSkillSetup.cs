@@ -19,12 +19,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class MagicMissileSkillSetup
     {
         public const string OutputDir = "output/magic-missile";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string DataPath = Root + "Skill/MagicMissile_Skill.asset";
@@ -40,47 +37,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 ProjectilePivot = new Vector2(40.5f / 56f, 0.5f);
         private const float TargetProjectileFps = 16f;
         private const float TargetProjectileVisualScale = 1f;
-
-        static MagicMissileSkillSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    ApplyStarProjectile();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyStarProjectile();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/MagicMissile/Create Assets")]
         public static void CreateAssets()

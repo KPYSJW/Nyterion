@@ -14,7 +14,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class LightningSpriteSetup
     {
         private const string Output = "output/lightning-sprite";
@@ -29,29 +28,6 @@ namespace Nytherion.Editor
         private const string LaserSegment = "Assets/Prefabs/Gameplay/Combat/VFX/StormbringerLaserSegment.prefab";
         private const string LaserEffect = "Assets/Prefabs/Gameplay/Combat/VFX/StormbringerLaserVFX.prefab";
         private const string Relics = "Assets/Nytherion/Data/ScriptableObjects/Relics/";
-
-        static LightningSpriteSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            bool laser = File.Exists(Output + "/laser.request");
-            if (!laser && !File.Exists(Output + "/setup.request") && !File.Exists(Output + "/original.request")) return;
-            bool original = File.Exists(Output + "/original.request");
-            File.Delete(Output + (laser ? "/laser.request" : original ? "/original.request" : "/setup.request"));
-            try
-            {
-                if (laser) ApplyLaser();
-                else if (original) ApplyOriginal();
-                else CreateAndApply();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/번개 이펙트/번개부르미 LaserEffect 적용")]
         public static void ApplyLaser()

@@ -9,11 +9,9 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class WeaponTierVisualSetup
     {
         private const string RequestDir = "output/weapon-tier-visuals";
-        private const string RequestFile = RequestDir + "/setup.request";
         private const string ResultFile = RequestDir + "/verification.txt";
 
         private const string WeaponDataFolder = "Assets/Nytherion/Data/ScriptableObjects/Weapons";
@@ -51,31 +49,6 @@ namespace Nytherion.Editor
             (Rarity.Epic, "Epic"),
             (Rarity.Legendary, "Legendary")
         };
-
-        static WeaponTierVisualSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            File.Delete(RequestFile);
-            try
-            {
-                string report = ApplyAllTierVisualsInternal();
-                Directory.CreateDirectory(RequestDir);
-                File.WriteAllText(ResultFile, report, Encoding.UTF8);
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(RequestDir);
-                File.WriteAllText(ResultFile, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Weapons/Apply Tier Visuals")]
         public static void ApplyAllTierVisuals()

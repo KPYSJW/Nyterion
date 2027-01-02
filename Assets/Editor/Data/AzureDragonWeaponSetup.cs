@@ -26,7 +26,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// 전설 전용 원거리 무기 청룡(AzureDragon)의 스프라이트 슬라이싱, 프리팹·데이터 생성, DB/가챠 등록 및 검증을 수행합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class AzureDragonWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/AzureDragon.asset";
@@ -54,7 +53,6 @@ namespace Nytherion.Editor
         private const string PlayerSheetPath = "Assets/Nytherion/Art/Characters/Player/BoxCharacter/BoxCharacterSheet.png";
 
         private const string OutputDir = "output/azure-dragon";
-        private const string RequestFile = OutputDir + "/setup.request";
         private const string SetupLogPath = OutputDir + "/setup.txt";
         private const string UniqueId = "a7c4e912-3f68-4b5d-8e21-9c0d5f4a2b71";
 
@@ -73,29 +71,6 @@ namespace Nytherion.Editor
             new[] { 1.0f, 2.2f, 3.2f, 4.0f, 4.5f, 5.0f, 5.5f, 6.3f }.Select(v => v * RangeScale).ToArray();
         private static readonly float[] ChargedHitFronts =
             new[] { 1.2f, 2.6f, 3.6f, 4.2f, 4.9f, 5.9f, 6.6f, 7.3f, 8.0f, 8.6f, 9.1f, 9.4f }.Select(v => v * RangeScale).ToArray();
-
-        static AzureDragonWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            File.Delete(RequestFile);
-            try
-            {
-                CreateAndVerify();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(OutputDir);
-                File.WriteAllText(SetupLogPath, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/AzureDragon/청룡 에셋 생성 및 검증")]
         public static void CreateAndVerify()

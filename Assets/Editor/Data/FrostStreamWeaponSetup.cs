@@ -19,7 +19,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FrostStreamWeaponSetup
     {
         private const string WeaponSpriteFolder = "Assets/Nytherion/Art/Combat/Weapons/Sprites/FrostStream";
@@ -58,30 +57,6 @@ namespace Nytherion.Editor
             "Epic",
             "Legendary"
         };
-
-        static FrostStreamWeaponSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            string request = File.ReadAllText(Output + "/setup.request").Trim();
-            File.Delete(Output + "/setup.request");
-            try
-            {
-                if (request == "combat-tuning")
-                {
-                    ApplyCombatTuning();
-                    return;
-                }
-                Apply();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Frost Stream/냉기 방사 무기 생성")]
         public static void Apply()
@@ -1286,8 +1261,11 @@ namespace Nytherion.Editor
             }
         }
 
+        [MenuItem("Tools/Nytherion/Frost Stream/냉기 방사 전투 수치 적용")]
         private static void ApplyCombatTuning()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             WeaponData data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
             if (data == null) throw new InvalidOperationException("냉기 방사 무기 데이터 누락");
             GameObject root = PrefabUtility.LoadPrefabContents(HitPrefabPath);

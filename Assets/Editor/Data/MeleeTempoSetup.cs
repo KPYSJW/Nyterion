@@ -17,12 +17,10 @@ namespace Nytherion.Editor
     /// 근접 5종(TwinDagger, BattleStaff, Hammer, Hatchet, Spear)의 등급별 목표 초당 타격에 맞춰
     /// WeaponData.rarityCooldownMultipliers를 계산·적용하고 해당 5개 에셋만 저장합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class MeleeTempoSetup
     {
         private const string VersionHeader = "attack-tempo-v2";
         private const string OutputDir = "output/attack-tempo";
-        private const string RequestPath = OutputDir + "/setup.request";
         private const string OutputPath = OutputDir + "/setup.txt";
         private const string WeaponsRoot = "Assets/Nytherion/Data/ScriptableObjects/Weapons";
         private const float MeleePaceFloor = 0.5f;
@@ -44,36 +42,6 @@ namespace Nytherion.Editor
             new MeleeTargetSpec { assetName = "Katana",      targetHitsPerSec = new[] { 1.83f, 1.94f,  2.05f, 2.17f,  2.29f } },
             new MeleeTargetSpec { assetName = "Gauntlet",    targetHitsPerSec = new[] { 5.29f, 5.61f,  5.93f, 6.25f,  6.57f } }
         };
-
-        static MeleeTempoSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (!File.Exists(RequestPath))
-            {
-                return;
-            }
-
-            File.Delete(RequestPath);
-            try
-            {
-                ApplyMeleeTempoMultipliers();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(OutputDir);
-                File.WriteAllText(OutputPath, VersionHeader + "\nFAIL: " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Setup/Melee Tempo Setup")]
         public static void RunSetupMenu()

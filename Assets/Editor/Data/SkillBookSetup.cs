@@ -26,7 +26,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>스킬창 보라색 책 디자인의 스프라이트 임포트·프리팹·GameScene 구성 및 자동 검증을 수행한다.</summary>
-    [InitializeOnLoad]
     public static class SkillBookSetup
     {
         public const string Output = "output/skill-book";
@@ -93,52 +92,6 @@ namespace Nytherion.Editor
 
         // Galmuri11 SDF (pointSize=90, lineHeight=120) 기준: 24px에서 줄 간격 36px (+4px = 4/24*100 = 16.6667f)
         private const float DescriptionLineSpacing = 16.6667f;
-
-        static SkillBookSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-            if (File.Exists(Output + "/inspect.request"))
-            {
-                File.Delete(Output + "/inspect.request");
-                try { InspectScene(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/inspect.txt", "FAIL " + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/setup.request"))
-            {
-                File.Delete(Output + "/setup.request");
-                try { ApplyAndVerify(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                try { VerifyOnly(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Skills/보라색 책 스킬창 적용 및 검증")]
         public static void ApplyAndVerify()

@@ -20,7 +20,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ShadowBindSkillSetup
     {
         public const string Output = "output/shadow-bind";
@@ -39,26 +38,6 @@ namespace Nytherion.Editor
 
         public static readonly Vector2 DefaultNativeVisualSize = new Vector2(1.15f, 0.98f);
         public static readonly Vector2 PivotNormalized = new Vector2(0.5f, 7f / 64f);
-
-        static ShadowBindSkillSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try
-            {
-                Apply();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         /// <summary>에셋·프레임·프리팹 연결 누락 여부만 검사하며, 조절 가능한 수치(fps·크기·오프셋)는 검사하지 않습니다.</summary>
         public static bool NeedsSetup(ShadowBindSkillData data)

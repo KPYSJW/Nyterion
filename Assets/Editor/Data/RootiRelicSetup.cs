@@ -16,7 +16,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// 기존 루티 에셋의 GUID와 크기를 유지하며 소환수에서 포탑 스킬로 전환합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class RootiRelicSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/Rooti";
@@ -29,11 +28,6 @@ namespace Nytherion.Editor
             "Assets/Prefabs/Gameplay/Combat/Proj/RootiSeedProjectile.prefab";
         private const string SkillPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/Turret_Skill.asset";
         private const float FrameRate = 10f;
-
-        static RootiRelicSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
-        }
 
         [MenuItem("Nytherion/Setup Rooti Turret Skill")]
         public static void SetupRootiTurretSkill()
@@ -82,29 +76,6 @@ namespace Nytherion.Editor
 
             AssetDatabase.SaveAssets();
             Debug.Log("[RootiRelicSetup] 루티를 Jump → Landed → Idle 순서로 배치하는 포탑 스킬로 전환했습니다.", skill);
-        }
-
-        private static void TryAutomaticSetup()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += TryAutomaticSetup;
-                return;
-            }
-
-            TurretSkillData skill = AssetDatabase.LoadAssetAtPath<TurretSkillData>(SkillPath);
-            if (skill == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Rooti_Jump.png") == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Rooti_Landed.png") == null)
-            {
-                return;
-            }
-            if (!skill.launchAroundCaster || skill.turretPrefab == null || skill.turretPrefab.name != "RootiTurret" ||
-                AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationRoot + "/Rooti_Landed.anim") == null)
-            {
-                SetupRootiTurretSkill();
-            }
         }
 
         private static Sprite[] ConfigureAndLoadFrames(string path, string spriteName, int frameCount)

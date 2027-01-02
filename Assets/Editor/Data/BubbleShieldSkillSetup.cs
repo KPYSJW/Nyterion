@@ -21,7 +21,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BubbleShieldSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/BubbleShield_Skill.asset";
@@ -31,44 +30,6 @@ namespace Nytherion.Editor
         public const string HitPrefabPath = "Assets/Prefabs/Gameplay/Skills/BubbleShieldHit.prefab";
         public const string ShieldBarPath = "Assets/Nytherion/Art/UI/HUD/ShieldBarFill.png";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
-
-        static BubbleShieldSkillSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/bar-setup.request"))
-            {
-                File.Delete(Output + "/bar-setup.request");
-                try { CreateShieldBar(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/bar-setup.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/hit-setup.request"))
-            {
-                File.Delete(Output + "/hit-setup.request");
-                try { CreateHitEffect(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/hit-setup.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { CreateAssets(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Bubble Shield/스킬 에셋 생성 및 연결")]
         public static void CreateAssets()

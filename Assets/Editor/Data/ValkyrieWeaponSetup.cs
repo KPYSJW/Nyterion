@@ -24,7 +24,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ValkyrieWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Valkyrie.asset";
@@ -44,7 +43,6 @@ namespace Nytherion.Editor
         private const string PlayerPrefabPath = "Assets/Prefabs/Gameplay/Characters/Player/Player.prefab";
         private const string OutlawDataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Outlaw.asset";
         private const string OutputDir = "output/valkyrie";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 BodyPivot = new Vector2(0.5f, 0.583333f);
@@ -68,46 +66,6 @@ namespace Nytherion.Editor
             "Valkyrie_Front_UpRight.png",
             "Valkyrie_Front_Up.png"
         };
-
-        static ValkyrieWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = request == "verify" || (request == "all" && File.Exists(OutputDir + "/setup.txt"))
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Valkyrie/발키리 무기 생성 및 갱신")]
         public static void CreateAssets()

@@ -17,7 +17,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>첨부 원본을 슬라이스하고 스킬, 폭발 프리팹 및 획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class ChainIgnitionSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/ChainIgnition_Skill.asset";
@@ -27,36 +26,6 @@ namespace Nytherion.Editor
         private const string IconPath = "Assets/Nytherion/Art/Skills/Sprites/ChainIgnition/ChainIgnition_Icon.png";
         public const string SoundPath = "Assets/Nytherion/Audio/ChainIgnitionSound.wav";
         private const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Relic_ChainIgnition.asset";
-
-        static ChainIgnitionSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += SetupIfMissing;
-                return;
-            }
-            ChainIgnitionSkillData data = AssetDatabase.LoadAssetAtPath<ChainIgnitionSkillData>(DataPath);
-            Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
-            if (data == null && sheet != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath) != null)
-            {
-                CreateAssets();
-            }
-            else if (data != null && sheet != null &&
-                (data.explosionFrames == null || data.explosionFrames.Length != GetFrameCount(sheet) ||
-                 data.explosionFrames.Any(frame => frame == null || frame.rect.width != sheet.height || frame.rect.height != sheet.height)))
-            {
-                UpdateExplosionAnimation();
-            }
-            if (data != null && AssetDatabase.LoadAssetAtPath<AudioClip>(SoundPath) != null &&
-                (data.explosionSound == null || (data.wavePrefab != null && data.wavePrefab.GetComponent<AudioSource>() == null)))
-                UpdateExplosionSound();
-        }
 
         [MenuItem("Tools/Nytherion/Chain Ignition/Update Explosion Sound")]
         public static void UpdateExplosionSound()

@@ -13,60 +13,10 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>효과 현황 툴팁을 편집 가능한 씬 UI로 생성하고 기존 툴팁 진입점에 연결한다.</summary>
-    [InitializeOnLoad]
     public static class RelicEffectTooltipHierarchySetup
     {
         public const string Output = "output/relic-effect-tooltip";
         private const string ScenePath = "Assets/Scenes/GameScene.unity";
-
-        static RelicEffectTooltipHierarchySetup() { EditorApplication.update += Update; }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/requirement-icons.request"))
-            {
-                File.Delete(Output + "/requirement-icons.request");
-                try { ApplyRequirementIcons(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/requirement-icons.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/set-title-icon.request"))
-            {
-                File.Delete(Output + "/set-title-icon.request");
-                try { ApplySetTitleIcon(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/set-title-icon.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/transcendence-style.request"))
-            {
-                File.Delete(Output + "/transcendence-style.request");
-                try { ApplyTranscendenceStyle(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/transcendence-style.txt", "FAIL: " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (!File.Exists(Output + "/hierarchy.request")) return;
-            File.Delete(Output + "/hierarchy.request");
-            try { Create(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/hierarchy-setup.txt", "FAIL: " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/초월 조건 세트 아이콘 적용")]
         public static void ApplyRequirementIcons()

@@ -15,22 +15,12 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class RelicSlotRaritySetup
     {
         private const string Output = "output/relic-slot-rarity";
         private const string Inventory = "Assets/Prefabs/UI/Inventory/InventorySlot.prefab";
         private static readonly string[] Paths = { "Assets/Prefabs/UI/Relic/StorageSlot.prefab" };
         private static readonly string[] Fields = { "commonSlotSprite", "uncommonSlotSprite", "rareSlotSprite", "epicSlotSprite", "legendarySlotSprite" };
-        static RelicSlotRaritySetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            ApplyAndVerify();
-        }
 
         [MenuItem("Tools/Nytherion/Relics/Apply And Verify Rarity Slot Frames")]
         public static void ApplyAndVerify()

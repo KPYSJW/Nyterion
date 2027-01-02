@@ -13,7 +13,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class SettingsDropdownSetup
     {
         private const string Output = "output/settings-dropdown";
@@ -21,62 +20,6 @@ namespace Nytherion.Editor
         internal const string SourceImagePath = "Assets/Nytherion/Art/UI/Menu/TextInpuField.png";
         // 실제 게임의 설정 UI만 관리하고, 독립 테스트 씬은 자동으로 열거나 저장하지 않습니다.
         private static readonly string[] TargetScenePaths = { "Assets/Scenes/GameScene.unity" };
-
-        static SettingsDropdownSetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.delayCall += () => RefreshFrame();
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/artwork.request"))
-            {
-                File.Delete(Output + "/artwork.request");
-                try { ApplyArtwork(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/artwork.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-            }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/align.request"))
-            {
-                File.Delete(Output + "/align.request");
-                try { AlignResolutionLabels(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/alignment.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-            }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/setup.request"))
-            {
-                File.Delete(Output + "/setup.request");
-                try { Apply(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-            }
-            if (!File.Exists(Output + "/audit.request")) return;
-            File.Delete(Output + "/audit.request");
-            Directory.CreateDirectory(Output);
-            string report = "Playing=" + EditorApplication.isPlaying + "\nTargets=" + string.Join(",", TargetScenePaths) + "\n";
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Scene scene = SceneManager.GetSceneAt(i);
-                report += scene.path + " dirty=" + scene.isDirty + "\n";
-            }
-            foreach (TMP_Dropdown dropdown in Resources.FindObjectsOfTypeAll<TMP_Dropdown>()
-                .Where(item => item.gameObject.scene.IsValid() && item.name == "ResolutionDropdown"))
-                report += dropdown.name + " active=" + dropdown.gameObject.activeInHierarchy +
-                    " options=" + string.Join(",", dropdown.options.Select(option => option.text)) +
-                    " value=" + dropdown.value + " size=" + ((RectTransform)dropdown.transform).rect.size + "\n";
-            File.WriteAllText(Output + "/audit.txt", report);
-        }
 
         [MenuItem("Tools/Nytherion/Settings/해상도 라벨 세로 정렬 맞추기")]
         public static void AlignResolutionLabels()

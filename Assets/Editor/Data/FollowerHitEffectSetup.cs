@@ -10,29 +10,11 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FollowerHitEffectSetup
     {
         private const string Art = "Assets/Nytherion/Art/Characters/Companions/Drone/Effects/";
         private const string Combat = "Assets/Prefabs/Gameplay/Combat/";
-        private const string Request = "output/follower-hit/setup.request";
         private const float Fps = 25f;
-
-        static FollowerHitEffectSetup()
-        {
-            if (File.Exists(Request))
-                EditorApplication.update += ProcessRequest;
-        }
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            EditorApplication.update -= ProcessRequest;
-            if (!File.Exists(Request)) return;
-            File.Delete(Request);
-            Apply();
-        }
 
         [MenuItem("Nytherion/동반 유물 타격 효과 설정")]
         public static void Apply()

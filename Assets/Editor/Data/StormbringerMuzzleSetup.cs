@@ -14,12 +14,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class StormbringerMuzzleSetup
     {
         public const string OutputDir = "output/stormbringer-muzzle";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Stormbringer/TierMuzzle";
         private const string AnimFolder = "Assets/Nytherion/Art/Combat/VFX/Animations/Weapons/StormbringerTierMuzzle";
@@ -32,47 +29,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 Pivot = new Vector2(0.475f, 0.4933f);
         private const int NormalFrameCount = 6;
         private const int ChargedFrameCount = 7;
-
-        static StormbringerMuzzleSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    Apply();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    Verify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 연출/번개부르미 등급별 발사 이펙트 적용")]
         public static void Apply()

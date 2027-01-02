@@ -31,7 +31,6 @@ namespace Nytherion.Editor
     /// 발키리 드론 유물 8종을 묶는 "공군" 세트와 호위 드론 프리팹을 생성·검증합니다.
     /// output/valkyrie_airforce/setup.request 에 all 또는 verify 를 쓰면 실행됩니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class ValkyrieAirForceSetSetup
     {
         public const string SeriesId = "AirForceSeries";
@@ -50,7 +49,6 @@ namespace Nytherion.Editor
         private const string PlayerPrefabPath = "Assets/Prefabs/Gameplay/Characters/Player/Player.prefab";
 
         private const string OutputDir = "output/valkyrie_airforce";
-        private const string RequestFile = OutputDir + "/setup.request";
         private const float HitEffectScale = 0.7f;
 
         private static readonly Vector2 CenterPivot = new Vector2(0.5f, 0.5f);
@@ -63,32 +61,6 @@ namespace Nytherion.Editor
             "DroneBombBay", "DroneBurstFeeder", "DroneEmergencyButton", "DroneFocusCrystal",
             "DroneGuidedMissile", "DronePlasmaMagazine", "DroneRotaryBarrel", "DroneShieldCore", "DroneThruster"
         };
-
-        static ValkyrieAirForceSetSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            bool setupCompleted = request == "verify";
-            try
-            {
-                if (!setupCompleted) CreateAssets();
-                setupCompleted = true;
-                VerifyAll();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(OutputDir + (setupCompleted ? "/verification.txt" : "/setup.txt"), "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         /// <summary>드론 유물 셋업을 다시 실행해도 공군 세트 연결이 유지되게 합니다.</summary>
         internal static void LinkRelicToSet(RelicData relic)

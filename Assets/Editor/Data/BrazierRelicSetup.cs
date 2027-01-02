@@ -28,12 +28,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BrazierRelicSetup
     {
         public const string OutputDir = "output/brazier-relic";
-        private const string SetupRequestPath = OutputDir + "/setup.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         public const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/CombatUtility/Brazier.asset";
         public const string IconPath = "Assets/Nytherion/Art/Relics/Sprites/CombatUtility/Relic_Brazier.png";
@@ -52,46 +49,6 @@ namespace Nytherion.Editor
         private const int AuraCellSize = 88;
         private const float AuraPpu = 20f;
         private const float AuraFps = 12f;
-
-        static BrazierRelicSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(SetupRequestPath))
-            {
-                File.Delete(SetupRequestPath);
-                try
-                {
-                    CreateAssetsAndApplyDisables();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/setup_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyAll();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/화로 유물/에셋 생성 및 비활성화 적용")]
         public static void CreateAssetsAndApplyDisables()

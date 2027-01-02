@@ -12,12 +12,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ChargeBarSetup
     {
         public const string OutputDir = "output/charge-bar";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         private const string SpriteFolder = "Assets/Nytherion/Art/Characters/Player/Sprites";
         private const string BarPath = SpriteFolder + "/PlayerChargeBar.png";
@@ -30,47 +27,6 @@ namespace Nytherion.Editor
 
         private static readonly Vector2 ExpectedSliderSize = new Vector2(62.5f, 15.625f);
         private const float ExpectedCanvasY = -0.38f;
-
-        static ChargeBarSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    Apply();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    Verify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/UI/20번 차징 바 적용")]
         public static void Apply()

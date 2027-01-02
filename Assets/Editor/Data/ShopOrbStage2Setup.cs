@@ -21,7 +21,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ShopOrbStage2Setup
     {
         private const string OutputDir = "output/shop-orb";
@@ -68,52 +67,6 @@ namespace Nytherion.Editor
                 ["Flecks_Epic.png"] = (new Vector2Int(240, 135), 38),
                 ["Flecks_Legendary.png"] = (new Vector2Int(240, 135), 38),
             };
-
-        static ShopOrbStage2Setup()
-        {
-            EditorApplication.update += ProcessRequests;
-        }
-
-        private static void ProcessRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(OutputDir + "/stage2-build.request"))
-            {
-                File.Delete(OutputDir + "/stage2-build.request");
-                Directory.CreateDirectory(OutputDir);
-                try
-                {
-                    ImportOrbArtAndBuildScene();
-                }
-                catch (Exception ex)
-                {
-                    File.WriteAllText(OutputDir + "/stage2-build.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(OutputDir + "/stage2-verify.request"))
-            {
-                File.Delete(OutputDir + "/stage2-verify.request");
-                Directory.CreateDirectory(OutputDir);
-                try
-                {
-                    VerifyStage2AndCapture();
-                }
-                catch (Exception ex)
-                {
-                    File.WriteAllText(OutputDir + "/stage2-verify.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Shop/2단계 별 구슬 상점 에셋 임포트 및 씬 구성")]
         public static void ImportOrbArtAndBuildScene()

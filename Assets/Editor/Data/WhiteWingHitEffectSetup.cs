@@ -12,7 +12,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class WhiteWingHitEffectSetup
     {
         private const string Output = "output/arcane-dart-hit";
@@ -23,21 +22,6 @@ namespace Nytherion.Editor
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/WhiteWing.asset";
         private const string ProjectilePath = "Assets/Prefabs/Gameplay/Combat/Proj/WhiteWingProj.prefab";
         private const float Fps = 12f;
-
-        static WhiteWingHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/WhiteWing/타격 애니메이션 연결")]
         public static void Apply()

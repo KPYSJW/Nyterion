@@ -9,25 +9,10 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>포탈 애니메이션을 유지하며 UI 아이콘의 투명 여백만 줄입니다.</summary>
-    [InitializeOnLoad]
     public static class PortalGateIconSetup
     {
         private const string Output = "output/portal-gate";
         private const string IconName = "PortalGateIcon";
-
-        static PortalGateIconSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || !File.Exists(Output + "/icon.request")) return;
-            File.Delete(Output + "/icon.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/icon-result.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Portal Gate/아이콘 여백 보정")]
         public static void Apply()

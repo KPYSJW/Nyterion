@@ -22,7 +22,6 @@ namespace Nytherion.Editor
     /// 원거리 무기 7종(잔향·광란·불씨·고드름·부식·숲의 가시·인화 일반/차징)의 등급별 투사체와
     /// 인화 공용 이펙트(차징·발사·차징 발사·피격)를 일괄 적용하고 검증하는 에디터 도구입니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class RangedProjectileTierSetup
     {
         private const string SourceRootV6 = @"C:\Users\kyung\Desktop\ArtDrafts\Weapons\ProjectileTiers\V6";
@@ -42,7 +41,6 @@ namespace Nytherion.Editor
         private const string IgnitionHitPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/IgnitionHitVFX.prefab";
 
         private const string OutputDir = "output/ranged-projectile-tiers";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const int DefaultFrameCount = 8;
         private const float FxPixelsPerUnit = 32f;
@@ -201,46 +199,6 @@ namespace Nytherion.Editor
         private static readonly IgnitionFxSpec IgnitionHitSpec = new IgnitionFxSpec(
             "IgnitionHit", "IgnitionHit.png", IgnitionHitPrefabPath,
             64, 48, 6, 0.055f, 37f, 23.5f, 0.75f, loop: false, endEventMethod: nameof(PooledVFXAnimationEvent.AnimationFinished));
-
-        static RangedProjectileTierSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "apply")
-                {
-                    ApplyAll();
-                }
-                else
-                {
-                    ApplyAll();
-                    VerifyAll();
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = request == "verify" || File.Exists(OutputDir + "/setup.txt")
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Weapons/원거리 7종 등급별 투사체 및 인화 이펙트 적용")]
         public static void ApplyAll()

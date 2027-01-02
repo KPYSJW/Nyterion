@@ -27,7 +27,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ReactionRelicsSetup
     {
         public const string OutputDir = "output/reaction-relics";
@@ -68,54 +67,6 @@ namespace Nytherion.Editor
                 DescriptionKr = descriptionKr;
                 DescriptionEn = descriptionEn;
                 CreateModule = createModule;
-            }
-        }
-
-        static ReactionRelicsSetup()
-        {
-            EditorApplication.update += Update;
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            string setupRequest = OutputDir + "/setup.request";
-            if (File.Exists(setupRequest))
-            {
-                File.Delete(setupRequest);
-                try
-                {
-                    CreateAssets();
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", "FAIL: " + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            string validateRequest = OutputDir + "/validate.request";
-            if (File.Exists(validateRequest))
-            {
-                File.Delete(validateRequest);
-                try
-                {
-                    ValidateAll();
-                }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/validation.txt", "FAIL: " + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
             }
         }
 

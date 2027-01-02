@@ -21,70 +21,10 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>스킬 직접 보상을 해당 스킬 각인의 해금 보상으로 전환합니다.</summary>
-    [InitializeOnLoad]
     public static class SkillRelicMilestoneSetup
     {
         private const string Output = "output/skill-relic-milestones";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
-        private const string PlayPending = "Nytherion.SkillRelicMilestones.VerifyPlay";
-        private static double playReadyAt;
-
-        static SkillRelicMilestoneSetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(PlayPending, false))
-                    playReadyAt = EditorApplication.timeSinceStartup + 8d;
-            };
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-            if (File.Exists(Output + "/verify-play.request") && !EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                File.Delete(Output + "/verify-play.request");
-                SessionState.SetBool(PlayPending, true);
-                EditorApplication.isPlaying = true;
-                return;
-            }
-            if (SessionState.GetBool(PlayPending, false) && EditorApplication.isPlaying &&
-                playReadyAt > 0d && EditorApplication.timeSinceStartup >= playReadyAt)
-            {
-                var results = new List<string>();
-                try
-                {
-                    GachaManager gacha = UnityEngine.Object.FindObjectOfType<GachaManager>();
-                    ProgressionManager progression = UnityEngine.Object.FindObjectOfType<ProgressionManager>();
-                    Require(gacha != null && progression != null && progression.IsInitialized,
-                        "GameScene 플레이 모드: 가챠·진척도 매니저 초기화", results);
-                    Require(ReferenceEquals(typeof(GachaManager).GetField("progressionManager", BindingFlags.Instance |
-                        BindingFlags.NonPublic).GetValue(gacha), progression), "실제 씬 IProgressionManager DI 연결", results);
-                    Require(progression.GetAllMilestones().Any(m => m != null && m.rewards != null &&
-                        m.rewards.Any(r => r != null && r.rewardType == RewardType.RelicUnlock)), "실제 씬 해금 업적 데이터 연결", results);
-                }
-                catch (Exception error) { results.Add("FAIL " + error); }
-                finally
-                {
-                    File.WriteAllLines(Output + "/play-verification.txt", results);
-                    SessionState.SetBool(PlayPending, false);
-                    EditorApplication.isPlaying = false;
-                }
-                return;
-            }
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                VerifyOnly();
-                return;
-            }
-            if (!File.Exists(Output + "/apply.request")) return;
-            File.Delete(Output + "/apply.request");
-            Apply();
-        }
 
         [MenuItem("Tools/Nytherion/Progression/Verify Relic Unlocks")]
         public static void VerifyOnly()

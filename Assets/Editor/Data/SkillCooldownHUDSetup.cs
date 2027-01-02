@@ -10,38 +10,12 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>전투용 쿨타임 HUD를 생성하고 DI로 생성되는 스킬 컨트롤러에 연결한다.</summary>
-    [InitializeOnLoad]
     public static class SkillCooldownHUDSetup
     {
         public const string Output = "output/skill-cooldown";
         public const string PrefabPath = "Assets/Prefabs/UI/Skills/SkillCooldownHUD.prefab";
         public const string ControllerPath = "Assets/Prefabs/Infrastructure/Managers/SkillUIController.prefab";
         private const string SquarePath = "Assets/Nytherion/Art/UI/Legacy/Sprites/Square.png";
-
-        static SkillCooldownHUDSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (!EditorApplication.isCompiling && File.Exists(Output + "/refresh.request"))
-            {
-                File.Delete(Output + "/refresh.request");
-                AssetDatabase.Refresh();
-                return;
-            }
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                (!File.Exists(Output + "/setup.request") && !File.Exists(Output + "/layout.request"))) return;
-            if (File.Exists(Output + "/layout.request"))
-            {
-                File.Delete(Output + "/layout.request");
-                try { UpdateOverlayLayout(); }
-                catch (Exception error) { File.WriteAllText(Output + "/layout.txt", "FAIL " + error); Debug.LogException(error); }
-                return;
-            }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            File.Delete(Output + "/setup.request");
-            try { Create(); }
-            catch (Exception error) { File.WriteAllText(Output + "/setup.txt", "FAIL " + error); Debug.LogException(error); }
-        }
 
         [MenuItem("Tools/Nytherion/Skills/쿨타임 HUD 생성 및 연결")]
         public static void Create()

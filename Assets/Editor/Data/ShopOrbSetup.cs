@@ -29,7 +29,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ShopOrbSetup
     {
         private const string OutputDir = "output/shop-orb";
@@ -42,52 +41,6 @@ namespace Nytherion.Editor
 
         private static readonly BindingFlags NonPublicInstance = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly BindingFlags NonPublicStatic = BindingFlags.Static | BindingFlags.NonPublic;
-
-        static ShopOrbSetup()
-        {
-            EditorApplication.update += ProcessRequests;
-        }
-
-        private static void ProcessRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(OutputDir + "/stage1-apply-ratio.request"))
-            {
-                File.Delete(OutputDir + "/stage1-apply-ratio.request");
-                Directory.CreateDirectory(OutputDir);
-                try
-                {
-                    ApplyGameSceneValueRatio();
-                }
-                catch (Exception ex)
-                {
-                    File.WriteAllText(OutputDir + "/stage1-apply-ratio.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(OutputDir + "/stage1-verify.request"))
-            {
-                File.Delete(OutputDir + "/stage1-verify.request");
-                Directory.CreateDirectory(OutputDir);
-                try
-                {
-                    VerifyStage1();
-                }
-                catch (Exception ex)
-                {
-                    File.WriteAllText(OutputDir + "/stage1-verify.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-        }
 
         public static bool CheckDirtySceneAndClassify(Scene scene, out string reportText, out bool hasNonLayoutDiff)
         {

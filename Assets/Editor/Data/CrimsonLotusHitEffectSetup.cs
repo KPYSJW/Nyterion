@@ -11,7 +11,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class CrimsonLotusHitEffectSetup
     {
         private const string Output = "output/crimson-lotus-hit";
@@ -21,21 +20,6 @@ namespace Nytherion.Editor
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/CrimsonLotus.asset";
         private static readonly string[] States = { "Hit1", "Hit3" };
         private static string SheetPath(int index) => $"Assets/Nytherion/Art/Combat/VFX/Sprites/CrimsonLotus{States[index]}.png";
-
-        static CrimsonLotusHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/CrimsonLotus/타격 애니메이션 2종 연결")]
         public static void Apply()

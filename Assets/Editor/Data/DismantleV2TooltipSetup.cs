@@ -31,7 +31,6 @@ namespace Nytherion.Editor
     /// 6번 분해창(B안) + 가죽 툴팁 확정 디자인의 스프라이트 임포트, 번역 키 등록,
     /// GameScene 적용, 자동 검증 및 1920x1080 미리보기 렌더를 수행한다.
     /// </summary>
-    [InitializeOnLoad]
     public static class DismantleV2TooltipSetup
     {
         public const string OutputDir = "output/dismantle-ui";
@@ -79,48 +78,6 @@ namespace Nytherion.Editor
             "Inven_Button_SalvageWide_Off.png",
             "Inven_Tooltip.png",
         };
-
-        static DismantleV2TooltipSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    ApplyAndVerify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(ResultPath, "RESULT: FAIL\nEXCEPTION: " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    VerifyOnly();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(ResultPath, "RESULT: FAIL\nEXCEPTION: " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Inventory/분해창(B안) + 가죽 툴팁 적용 및 검증")]
         public static void ApplyAndVerify()

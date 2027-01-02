@@ -12,7 +12,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>무기 ID와 에셋 참조를 유지하면서 표시 이름과 타격 효과의 정렬을 적용합니다.</summary>
-    [InitializeOnLoad]
     public static class WeaponPresentationSetup
     {
         public const string Output = "output/weapon-presentation";
@@ -27,33 +26,6 @@ namespace Nytherion.Editor
             { "Isolation", "단절", "Isolation" },
             { "Radiance", "휘광", "Radiance" }
         };
-
-        static WeaponPresentationSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/obliteration-sorting.request"))
-            {
-                File.Delete(Output + "/obliteration-sorting.request");
-                try
-                {
-                    ApplyBeamSorting();
-                    File.WriteAllText(Output + "/obliteration-sorting.txt", "PASS 소멸·홍련 공격 -8, 시작 -7, 타격 100\n");
-                }
-                catch (Exception error) { File.WriteAllText(Output + "/obliteration-sorting.txt", "FAIL " + error); Debug.LogException(error); }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Weapons/이름 및 타격 효과 정렬 적용")]
         public static void Apply()
@@ -127,8 +99,11 @@ namespace Nytherion.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
+        [MenuItem("Tools/Nytherion/Weapons/소멸·홍련 빔 정렬 적용")]
         private static void ApplyBeamSorting()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             foreach (string path in new[] { "Assets/Prefabs/Gameplay/Combat/Proj/Player_CrimsonLotusBeam.prefab",
                 "Assets/Prefabs/Gameplay/Combat/Proj/Player_Obliteration.prefab" })
                 ConfigurePrefab(path, root => WeaponVFXHelper.ConfigureBeamSorting(root,

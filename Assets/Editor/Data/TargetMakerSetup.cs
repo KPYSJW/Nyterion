@@ -11,7 +11,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class TargetMakerSetup
     {
         public const string Output = "output/target-maker";
@@ -21,30 +20,17 @@ namespace Nytherion.Editor
         private const string AnimationFolder = "Assets/Nytherion/Art/Combat/Weapons/Animations/Blazeshade/";
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Blazeshade/";
 
-        static TargetMakerSetup() => EditorApplication.update += Update;
-
-        private static void Update()
+        [MenuItem("Tools/Nytherion/Target Maker/Update Relic Description")]
+        public static void UpdateRelicDescription()
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/description.request"))
+            RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath);
+            if (relic != null)
             {
-                File.Delete(Output + "/description.request");
-                RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath);
-                if (relic != null)
-                {
-                    RelicDescriptionSetup.ApplyDescription(relic);
-                    EditorUtility.SetDirty(relic);
-                    AssetDatabase.SaveAssetIfDirty(relic);
-                }
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { CreateAssets(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", error.ToString());
-                Debug.LogException(error);
+                RelicDescriptionSetup.ApplyDescription(relic);
+                EditorUtility.SetDirty(relic);
+                AssetDatabase.SaveAssetIfDirty(relic);
             }
         }
 

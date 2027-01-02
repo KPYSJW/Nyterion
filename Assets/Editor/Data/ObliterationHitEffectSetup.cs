@@ -11,7 +11,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ObliterationHitEffectSetup
     {
         private const string Output = "output/obliteration-hit";
@@ -21,21 +20,6 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ObliterationHitVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Obliteration.asset";
         private const float FramesPerSecond = 20f;
-
-        static ObliterationHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Obliteration/타격 애니메이션 연결")]
         public static void Apply()

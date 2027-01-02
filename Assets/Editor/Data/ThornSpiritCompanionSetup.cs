@@ -17,7 +17,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>가시령 시트·애니메이션·프리팹·유물 등록을 구성합니다.</summary>
-    [InitializeOnLoad]
     public static class ThornSpiritCompanionSetup
     {
         private const string Root = "Assets/Nytherion/Art/Characters/Companions/ThornSpirit";
@@ -29,32 +28,6 @@ namespace Nytherion.Editor
         private const string IconPath = "Assets/Nytherion/Art/Relics/Sprites/SkillRelicS/ThornSpirit.png";
         private const string Output = "output/thorn-spirit";
         private const float FrameRate = 10f;
-        static ThornSpiritCompanionSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/presentation.request"))
-            {
-                File.Delete(Output + "/presentation.request");
-                try { UpdatePresentation(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/presentation.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Setup(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Nytherion/Setup Thorn Spirit Companion")]
         public static void Setup()
@@ -201,8 +174,11 @@ namespace Nytherion.Editor
             Debug.Log("[ThornSpiritCompanionSetup] 가시령 유물 생성 및 검증 완료", relic);
         }
 
+        [MenuItem("Tools/Nytherion/Thorn Spirit/Update Presentation")]
         private static void UpdatePresentation()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             AssetDatabase.ImportAsset(IconPath, ImportAssetOptions.ForceSynchronousImport);
             TextureImporter importer = AssetImporter.GetAtPath(IconPath) as TextureImporter;
             if (importer == null) throw new MissingReferenceException("가시령 아이콘이 없습니다.");

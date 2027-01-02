@@ -16,7 +16,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FrostShatterEffectSetup
     {
         private const string Output = "output/frost-shatter";
@@ -24,21 +23,6 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/FrostShatterVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/FrostWardenSet.asset";
         private const BindingFlags PrivateInstance = BindingFlags.NonPublic | BindingFlags.Instance;
-
-        static FrostShatterEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/만년서리 냉기 소모 이펙트 연결")]
         public static void Apply()

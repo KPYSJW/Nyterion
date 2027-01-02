@@ -20,7 +20,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class DivineSwordSkillSetup
     {
         public const string Output = "output/divine-sword";
@@ -36,56 +35,11 @@ namespace Nytherion.Editor
         private const string Prefab = "Assets/Prefabs/Gameplay/Skills/DivineSwordSkill.prefab";
         private const string Relic = Root + "Relics/SkillRelics/Relic_DivineSword.asset";
 
-        static DivineSwordSkillSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
+        [MenuItem("Tools/Nytherion/스킬/신성검 이름 갱신")]
+        private static void UpdateName()
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode) return;
-            bool iconOnly = File.Exists(Output + "/icon.request");
-            bool nameOnly = File.Exists(Output + "/name.request");
-            bool relicIconOnly = File.Exists(Output + "/relic-icon.request");
-            bool bookNamesOnly = File.Exists(Output + "/book-names.request");
-            if (!iconOnly && !nameOnly && !relicIconOnly && !bookNamesOnly && !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + (iconOnly ? "/icon.request" : nameOnly ? "/name.request" : relicIconOnly ? "/relic-icon.request" : bookNamesOnly ? "/book-names.request" : "/setup.request"));
-            try
-            {
-                if (iconOnly)
-                {
-                    DivineSwordSkillData data = Require<DivineSwordSkillData>(DataPath);
-                    if (data.icon == null) data.icon = ConfigureIcon();
-                    Save(data);
-                    File.WriteAllText(Output + "/icon.txt", "PASS: 신성검 스킬 아이콘 64×64 원본 이미지 연결 완료.");
-                }
-                else if (nameOnly) UpdateName();
-                else if (bookNamesOnly)
-                {
-                    UpdateName();
-                    RelicData rift = Require<RelicData>(Root + "Relics/SkillRelics/Relic_Rift.asset");
-                    rift.koreanName = "균열 마법 책";
-                    rift.englishName = "Rift Magic Book";
-                    Save(rift);
-                    Sync(LocalizationTables.Relics, LocalizationKeys.RelicName(rift.relicName), rift.koreanName, rift.englishName);
-                    File.WriteAllText(Output + "/book-names.txt", "PASS: 균열 마법 책·신성검 마법 책 유물 이름과 번역 적용 완료.");
-                }
-                else if (relicIconOnly)
-                {
-                    RelicData relic = Require<RelicData>(Relic);
-                    relic.Image = ConfigureRelicIcon();
-                    Save(relic);
-                    File.WriteAllText(Output + "/relic-icon.txt", "PASS: 신성검 획득 유물 아이콘 32×32 이미지 연결 완료.");
-                }
-                else Apply();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
-
-        private static void UpdateName()
-        {
             DivineSwordSkillData data = Require<DivineSwordSkillData>(DataPath);
             data.skillName = "신성검";
             Save(data);
@@ -96,6 +50,39 @@ namespace Nytherion.Editor
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillName(data.skillID), data.skillName, "Divine Sword");
             Sync(LocalizationTables.Relics, LocalizationKeys.RelicName(relic.relicName), relic.koreanName, relic.englishName);
             File.WriteAllText(Output + "/name.txt", "PASS: 신성검 스킬·연결 유물 표시 이름 및 번역 연결 완료.");
+        }
+
+        [MenuItem("Tools/Nytherion/스킬/신성검 아이콘 연결")]
+        private static void ApplyIconOnly()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            DivineSwordSkillData data = Require<DivineSwordSkillData>(DataPath);
+            if (data.icon == null) data.icon = ConfigureIcon();
+            Save(data);
+        }
+
+        [MenuItem("Tools/Nytherion/스킬/신성검·균열 마법 책 이름 갱신")]
+        private static void UpdateBookNames()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            UpdateName();
+            RelicData rift = Require<RelicData>(Root + "Relics/SkillRelics/Relic_Rift.asset");
+            rift.koreanName = "균열 마법 책";
+            rift.englishName = "Rift Magic Book";
+            Save(rift);
+            Sync(LocalizationTables.Relics, LocalizationKeys.RelicName(rift.relicName), rift.koreanName, rift.englishName);
+        }
+
+        [MenuItem("Tools/Nytherion/스킬/신성검 유물 아이콘 연결")]
+        private static void ApplyRelicIconOnly()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            RelicData relic = Require<RelicData>(Relic);
+            relic.Image = ConfigureRelicIcon();
+            Save(relic);
         }
 
         [MenuItem("Tools/Nytherion/스킬/신성검 생성 및 검증")]

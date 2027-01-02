@@ -9,7 +9,6 @@ using UnityEngine.SceneManagement;
 namespace Nytherion.Editor
 {
     /// <summary>ElevenLabs UI 조작음을 Unity 임포터와 오디오 매니저 프리팹에 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class UIInteractionSoundSetup
     {
         public const string Output = "output/ui-audio";
@@ -17,23 +16,6 @@ namespace Nytherion.Editor
         public const string AudioPrefab = "Assets/Prefabs/Infrastructure/Managers/AudioManager.prefab";
         public const string PanelCloseClip = Folder + "UI_PanelClose_Leather.wav";
         public static readonly string[] Names = { "Hover", "Click", "Close", "Adjust", "Pickup", "Place", "Success", "Error" };
-
-        static UIInteractionSoundSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/setup.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/UI 조작 효과음/효과음 연결")]
         public static void Apply()

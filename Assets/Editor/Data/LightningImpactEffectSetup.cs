@@ -13,28 +13,12 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class LightningImpactEffectSetup
     {
         private const string Output = "output/lightning-impact-status";
         private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/Shared/LightningImpactEffect.png";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ShockPulseVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/StatusEffectDatabase.asset";
-
-        static LightningImpactEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/상태이상/감전 이펙트 연결")]
         public static void Apply()

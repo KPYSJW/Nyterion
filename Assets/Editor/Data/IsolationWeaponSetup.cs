@@ -15,7 +15,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class IsolationWeaponSetup
     {
         public const string Output = "output/guardian-staff";
@@ -28,44 +27,6 @@ namespace Nytherion.Editor
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/Weapons/Sprites/";
         private const string EffectFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Isolation/";
         private const string DatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
-
-        static IsolationWeaponSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(Output + "/fourth-radius.request"))
-            {
-                File.Delete(Output + "/fourth-radius.request");
-                try { IncreaseFourthAttackRadius(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/fourth-radius.txt", error.ToString());
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (File.Exists(Output + "/attack-setup.request"))
-            {
-                File.Delete(Output + "/attack-setup.request");
-                try { UpdateAttackEffects(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(Output + "/attack-setup.txt", error.ToString());
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            if (!File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { CreateAssets(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", error.ToString());
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Isolation/Create Assets")]
         public static void CreateAssets()

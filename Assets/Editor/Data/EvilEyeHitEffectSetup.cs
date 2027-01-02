@@ -9,7 +9,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class EvilEyeHitEffectSetup
     {
         private const string Output = "output/evil-eye-hit";
@@ -22,21 +21,6 @@ namespace Nytherion.Editor
         private const string ProjectilePath = "Assets/Prefabs/Gameplay/Combat/Proj/EvilEyeProj.prefab";
         private const string PoolTag = "Player_EvilEyeHitVFX";
         private const float Fps = 12f;
-
-        static EvilEyeHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/EvilEye/타격 애니메이션 연결")]
         public static void Apply()

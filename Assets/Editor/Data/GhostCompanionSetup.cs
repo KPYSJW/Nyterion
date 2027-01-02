@@ -15,7 +15,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// 유령 원본 시트를 슬라이스하고 배회 소환수 프리팹을 구성합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class GhostCompanionSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/Ghost";
@@ -29,49 +28,6 @@ namespace Nytherion.Editor
         private const float FrameRate = 10f;
         private const int IdleFrameCount = 4;
         private const int AttackFrameCount = 7;
-
-        static GhostCompanionSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
-        }
-
-        private static void TryAutomaticSetup()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += TryAutomaticSetup;
-                return;
-            }
-
-            if ((AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null ||
-                 AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath) == null) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath) != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Ghost_Idle.png") != null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Ghost_Attack.png") != null)
-            {
-                Setup();
-            }
-
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-            GhostCompanion companion = prefab != null ? prefab.GetComponent<GhostCompanion>() : null;
-            AnimationClip attackClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationRoot + "/Ghost_Attack.anim");
-            AnimationClip idleClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationRoot + "/Ghost_Idle.anim");
-            EditorCurveBinding spriteBinding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
-            if (companion != null && attackClip != null &&
-                (AnimationUtility.GetObjectReferenceCurve(attackClip, spriteBinding)?.Length != AttackFrameCount ||
-                 idleClip == null || AnimationUtility.GetObjectReferenceCurve(idleClip, spriteBinding)?.Length != IdleFrameCount))
-            {
-                UpdateAnimations();
-                AssetDatabase.SaveAssets();
-            }
-            if (companion != null &&
-                new SerializedObject(companion).FindProperty("spiritHitEffectPrefab").objectReferenceValue == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Ghost_SpiritHit.png") != null)
-            {
-                SetupAttackEffect();
-            }
-        }
 
         [MenuItem("Nytherion/Setup Ghost Companion")]
         public static void Setup()

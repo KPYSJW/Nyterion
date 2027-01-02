@@ -6,23 +6,8 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FrenzySpriteMuzzleSetup
     {
-        static FrenzySpriteMuzzleSetup() => EditorApplication.update += Update;
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = MuzzleFlashSetup.Output + "/sprite-sheet.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(MuzzleFlashSetup.Output + "/sprite-setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 연출/Frenzy 기본 스프라이트 다시 생성")]
         public static void Apply()

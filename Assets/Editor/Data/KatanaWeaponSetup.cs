@@ -27,7 +27,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class KatanaWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Katana.asset";
@@ -52,7 +51,6 @@ namespace Nytherion.Editor
         private const string ExistingMeleePrefabFolder = "Assets/Prefabs/Gameplay/Combat/Weapons/Generated";
 
         private const string OutputDir = "output/katana";
-        private const string RequestFile = OutputDir + "/setup.request";
         private const string SetupLogPath = OutputDir + "/setup.txt";
         private const string VerifyLogPath = OutputDir + "/verification.txt";
 
@@ -267,48 +265,6 @@ namespace Nytherion.Editor
             {
                 HitCount++;
                 TotalDamage += damage;
-            }
-        }
-
-        static KatanaWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = false;
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = request == "verify" || (request == "all" && setupCompleted)
-                    ? VerifyLogPath
-                    : SetupLogPath;
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
             }
         }
 

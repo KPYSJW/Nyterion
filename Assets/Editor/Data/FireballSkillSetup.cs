@@ -16,7 +16,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FireballSkillSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -25,24 +24,6 @@ namespace Nytherion.Editor
         private const string SkillPath = "Assets/Prefabs/Gameplay/Skills/FireballSkill.prefab";
         private const string ProjectilePath = "Assets/Prefabs/Gameplay/Skills/FireballProjectile.prefab";
         private const string Sprites = "Assets/Nytherion/Art/Skills/Sprites/Fireball/Fireball_";
-
-        static FireballSkillSetup() => EditorApplication.delayCall += SetupIfMissing;
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<FireballSkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Projectile.png") != null)
-                CreateAssets();
-            if (!EditorApplication.isPlayingOrWillChangePlaymode) RestoreCastAudioName();
-            FireballSkillData data = AssetDatabase.LoadAssetAtPath<FireballSkillData>(DataPath);
-            if (!EditorApplication.isPlayingOrWillChangePlaymode && data != null &&
-                (data.castFrames == null || data.castFrames.Length != 5 || data.castFrames.Any(frame => frame == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(Sprites + "Cast.png") != null)
-                UpdateCastAnimation();
-        }
 
         private static void RestoreCastAudioName()
         {

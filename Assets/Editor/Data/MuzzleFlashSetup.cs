@@ -8,7 +8,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class MuzzleFlashSetup
     {
         public const string Output = "output/muzzle-flash";
@@ -22,27 +21,6 @@ namespace Nytherion.Editor
             "Assets/Nytherion/Art/Common/Shaders/MuzzleSpark.shader"
         };
 
-        static MuzzleFlashSetup() => EditorApplication.update += Update;
-
-        static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/cleanup-particles.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try
-            {
-                CleanupParticles();
-                File.WriteAllText(Output + "/cleanup.txt", "PASS 기본 파티클·전용 코드·재질·셰이더 정리 / 테스트 씬 참조 제거\n");
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/cleanup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
-
         public static void WriteDependencies()
         {
             Directory.CreateDirectory(Output);
@@ -50,8 +28,11 @@ namespace Nytherion.Editor
                 new[] { "Assets/Nytherion/Data/ScriptableObjects/Weapons/Frenzy.asset", RapidPath, ScenePath }, true));
         }
 
+        [MenuItem("Tools/Nytherion/발사 연출/기본 파티클 정리")]
         static void CleanupParticles()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             if (File.Exists(ScenePath))
             {
                 Scene previous = SceneManager.GetActiveScene();

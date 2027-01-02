@@ -12,7 +12,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class WindStoneRelicSetup
     {
         public const string Output = "output/wind-stone";
@@ -21,21 +20,6 @@ namespace Nytherion.Editor
         public const string HitPath = "Assets/Prefabs/Gameplay/Combat/VFX/WindStoneProjHitEffect.prefab";
         public const string AnimationFolder = "Assets/Nytherion/Art/Combat/VFX/Animations/WindStone";
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/WindStone/";
-
-        static WindStoneRelicSetup() { EditorApplication.update += Update; }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { CreateAssets(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", error.ToString());
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Wind Stone/Create Relic")]
         public static void CreateAssets()

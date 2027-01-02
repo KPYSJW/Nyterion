@@ -14,7 +14,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BlazeshadeHitEffectSetup
     {
         private const string Output = "output/blazeshade-hit";
@@ -24,28 +23,6 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/BlazeshadeHitVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Blazeshade.asset";
         private const float FramesPerSecond = 18f;
-
-        static BlazeshadeHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            string request = File.Exists(Output + "/range-verification.request")
-                ? Output + "/range-verification.request" : Output + "/setup.request";
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request)) return;
-            File.Delete(request);
-            try
-            {
-                if (request.EndsWith("range-verification.request")) VerifyDamageRange();
-                else Apply();
-            }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + (request.EndsWith("range-verification.request")
-                    ? "/range-verification.txt" : "/verification.txt"), "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Blazeshade/타격 애니메이션 연결")]
         public static void Apply()

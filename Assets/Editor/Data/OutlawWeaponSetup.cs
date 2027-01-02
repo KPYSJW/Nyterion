@@ -22,7 +22,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class OutlawWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Outlaw.asset";
@@ -44,7 +43,6 @@ namespace Nytherion.Editor
         private const string DatabasePath = "Assets/Nytherion/Data/ScriptableObjects/Items/ItemDatabaseSO.asset";
         private const string RarePoolPath = "Assets/Nytherion/Data/ScriptableObjects/Gacha/GachaPool/Weapon/Rare_Weapon.asset";
         private const string OutputDir = "output/outlaw";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const float PixelsPerUnit = 32f;
         private const float WorldScale = 0.6f;
@@ -92,54 +90,6 @@ namespace Nytherion.Editor
             (EquipmentTrait.Holy, "Holy"),
             (EquipmentTrait.Demonic, "Demonic")
         };
-
-        static OutlawWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "tierfx")
-                {
-                    UpdateTierEffects();
-                }
-                else if (request == "elementfx")
-                {
-                    UpdateElementEffects();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = request == "verify" || (request == "all" && File.Exists(OutputDir + "/setup.txt"))
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Outlaw/무법자 등급별 투사체·발사·피격 이펙트 갱신")]
         public static void UpdateTierEffects()

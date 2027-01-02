@@ -11,7 +11,6 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>화면 하단 중앙 키 안내 HUD(I/U/K) 임포트, 프리팹 생성, GameScene 배치를 수행한다.</summary>
-    [InitializeOnLoad]
     public static class KeyGuideHUDSetup
     {
         public const string Output = "output/key-guide-hud";
@@ -35,33 +34,6 @@ namespace Nytherion.Editor
         public static readonly Vector2 RootSize = new Vector2(342f, 81f);
         public static readonly Vector2 RootAnchor = new Vector2(0.5f, 0f);
         public static readonly Vector2 RootPosition = new Vector2(0f, 16f);
-
-        static KeyGuideHUDSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating && File.Exists(Output + "/refresh.request"))
-            {
-                File.Delete(Output + "/refresh.request");
-                AssetDatabase.Refresh();
-                return;
-            }
-
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || !File.Exists(Output + "/setup.request"))
-                return;
-
-            File.Delete(Output + "/setup.request");
-            try
-            {
-                Apply();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem(MenuPath)]
         public static void Apply()

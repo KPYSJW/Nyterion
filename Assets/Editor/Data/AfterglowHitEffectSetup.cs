@@ -11,7 +11,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class AfterglowHitEffectSetup
     {
         private const string Output = "output/afterglow-hit";
@@ -22,21 +21,6 @@ namespace Nytherion.Editor
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Afterglow.asset";
         private const string ProjectilePath = "Assets/Prefabs/Gameplay/Combat/Proj/AfterglowProj.prefab";
         private const float Fps = 18f;
-
-        static AfterglowHitEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Afterglow/타격 애니메이션 연결")]
         public static void Apply()

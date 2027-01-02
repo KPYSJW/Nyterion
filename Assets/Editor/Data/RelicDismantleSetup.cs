@@ -22,7 +22,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class RelicDismantleSetup
     {
         private const string Output = "output/relic-dismantle";
@@ -30,21 +29,6 @@ namespace Nytherion.Editor
         private const string ManagerPath = "Assets/Prefabs/Infrastructure/Managers/RelicManager.prefab";
         private static readonly string[] ScenePaths = { "Assets/Scenes/GameScene.unity", "Assets/Scenes/test2.unity" };
         private static readonly List<string> results = new List<string>();
-
-        static RelicDismantleSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/분해 UI 설정 및 검증")]
         public static void Apply()

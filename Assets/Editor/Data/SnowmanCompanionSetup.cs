@@ -12,7 +12,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>첨부 시트로 눈사람 소환수를 만들고 기존 유물에 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class SnowmanCompanionSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/Snowman";
@@ -22,44 +21,6 @@ namespace Nytherion.Editor
         private const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/Elemental/SnowMan.asset";
         private const string HitPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/SnowmanFrostHitVFX.prefab";
         private const float FrameRate = 10f;
-
-        static SnowmanCompanionSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
-        }
-
-        private static void TryAutomaticSetup()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += TryAutomaticSetup;
-                return;
-            }
-
-            RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath);
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-            if (relic == null) return;
-            if (prefab != null && relic.effectModules != null &&
-                relic.effectModules.Any(module => module.effects != null && module.effects.Any(
-                    effect => effect is SummonedCompanionRelicEffect summon && summon.companionPrefab == prefab)))
-            {
-                SnowmanCompanion companion = prefab.GetComponent<SnowmanCompanion>();
-                if (companion != null && new SerializedObject(companion).FindProperty("frostHitEffectPrefab").objectReferenceValue == null &&
-                    AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Snowman_FrostHit.png") != null)
-                {
-                    SetupAttackEffect();
-                    AssetDatabase.SaveAssets();
-                }
-                return;
-            }
-
-            if (new[] { "Idle", "Walk", "Attack", "Dismiss" }.All(name =>
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteRoot + "/Snowman_" + name + ".png") != null))
-            {
-                Setup();
-            }
-        }
 
         [MenuItem("Nytherion/Setup Snowman Companion")]
         public static void Setup()

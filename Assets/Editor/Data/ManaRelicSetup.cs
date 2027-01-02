@@ -17,7 +17,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ManaRelicSetup
     {
         private const string Output = "output/mana-relics";
@@ -34,36 +33,29 @@ namespace Nytherion.Editor
         private static readonly float[] Regeneration = { 0f, 1f, 0.5f, 0f, 2f, 2f, 1f, 0f };
         private static readonly float[] RegenerationGrowth = { 0f, 0.25f, 0.1f, 0f, 0.4f, 0.5f, 0.2f, 0f };
 
-        static ManaRelicSetup() => EditorApplication.update += Update;
-        private static void Update()
+        [MenuItem("Tools/Nytherion/Relics/마나 유물 표시 이름 갱신")]
+        public static void UpdateManaRelicNames()
         {
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlayingOrWillChangePlaymode &&
-                File.Exists(Output + "/names.request"))
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            for (int i = 3; i <= 4; i++)
             {
-                File.Delete(Output + "/names.request");
-                try
-                {
-                    for (int i = 3; i <= 4; i++)
-                    {
-                        RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(DataRoot + "Relics/Mana/" + Ids[i] + ".asset");
-                        Require(relic != null && relic.relicName == Ids[i], "기존 유물 ID 확인");
-                        relic.koreanName = Names[i];
-                        relic.englishName = English[i];
-                        Localize(relic);
-                        EditorUtility.SetDirty(relic);
-                    }
-                    AssetDatabase.SaveAssets();
-                    File.WriteAllText(Output + "/names.txt", "PASS 자수정 / 별이 담긴 병 표시 이름 변경, 기존 ID·효과·아이콘 유지");
-                }
-                catch (Exception error) { File.WriteAllText(Output + "/names.txt", "FAIL " + error); Debug.LogException(error); }
-                return;
+                RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(DataRoot + "Relics/Mana/" + Ids[i] + ".asset");
+                Require(relic != null && relic.relicName == Ids[i], "기존 유물 ID 확인");
+                relic.koreanName = Names[i];
+                relic.englishName = English[i];
+                Localize(relic);
+                EditorUtility.SetDirty(relic);
             }
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            bool additional = File.Exists(Output + "/additional.request");
-            if (!additional && !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + (additional ? "/additional.request" : "/setup.request"));
-            try { ApplyFrom(additional ? 5 : 0); }
-            catch (Exception error) { File.WriteAllText(Output + "/result.txt", "FAIL " + error); Debug.LogException(error); }
+            AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("Tools/Nytherion/Relics/추가 마나 유물 설정")]
+        public static void ApplyAdditional()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            ApplyFrom(5);
         }
 
         [MenuItem("Tools/Nytherion/Relics/마나 유물 및 WarpGear 설정")]

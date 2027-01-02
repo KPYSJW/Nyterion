@@ -9,7 +9,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>게임용 효과음을 Unity 에셋 API로 가져오고 무기 데이터에 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class WeaponFireSoundSetup
     {
         public const string Output = "output/weapon-fire-audio";
@@ -26,35 +25,6 @@ namespace Nytherion.Editor
             0.64f, 0.48f, 0.62f, 0.64f, 0.48f, 0.4f, 0.65f, 0.58f,
             0.53f, 0.6f, 0.62f, 0.5f, 0.6f, 0.6f, 0.55f, 0.58f, 0.57f
         };
-
-        static WeaponFireSoundSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string revisionRequest = RevisionOutput + "/setup.request";
-            if (File.Exists(revisionRequest))
-            {
-                File.Delete(revisionRequest);
-                try { ApplyRevision(); }
-                catch (Exception error)
-                {
-                    File.WriteAllText(RevisionOutput + "/setup.txt", "FAIL " + error);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-            string request = Output + "/setup.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 효과음/게임 공격 효과음 갱신")]
         public static void ApplyRevision()

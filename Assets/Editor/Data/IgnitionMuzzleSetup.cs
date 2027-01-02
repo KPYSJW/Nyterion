@@ -17,13 +17,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class IgnitionMuzzleSetup
     {
         public const string OutputDir = "output/ignition-muzzle";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
-        private const string CheckDirtyRequestPath = OutputDir + "/check-dirty.request";
 
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Ignition/TierMuzzle";
         private const string AnimFolder = "Assets/Nytherion/Art/Combat/VFX/Animations/Weapons/IgnitionTierMuzzle";
@@ -50,63 +46,6 @@ namespace Nytherion.Editor
             Rarity.Epic,
             Rarity.Legendary
         };
-
-        static IgnitionMuzzleSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(CheckDirtyRequestPath))
-            {
-                File.Delete(CheckDirtyRequestPath);
-                try
-                {
-                    CheckDirtyScenes();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/dirty_check.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    Apply();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    Verify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         private static void CheckDirtyScenes()
         {

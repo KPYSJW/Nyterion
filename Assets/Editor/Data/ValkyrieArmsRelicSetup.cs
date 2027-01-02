@@ -28,7 +28,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ValkyrieArmsRelicSetup
     {
         public const string GatlingProjPrefabPath = "Assets/Prefabs/Gameplay/Combat/Proj/ValkyrieGatlingProj.prefab";
@@ -58,7 +57,6 @@ namespace Nytherion.Editor
 
         private const string OutputDir = "output/valkyrie_arms";
         private const string HeatOutputDir = "output/valkyrie_heat";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 BodyPivot = new Vector2(0.5f, 0.583333f);
@@ -70,50 +68,6 @@ namespace Nytherion.Editor
         private static readonly float[] GatlingMuzzlePairDurations = { 0.035f, 0.035f };
         private static readonly float[] GatlingHitDurations = { 0.04f, 0.04f, 0.04f, 0.04f };
         private static readonly float[] MissileExplosionDurations = { 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f, 0.05f };
-
-        static ValkyrieArmsRelicSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = false;
-            try
-            {
-                if (request == "verify")
-                {
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = setupCompleted
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Valkyrie/무장 유물 2종 생성·갱신")]
         public static void CreateAssets()

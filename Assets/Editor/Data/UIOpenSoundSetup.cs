@@ -8,7 +8,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>공통 UI 열기 효과음을 가져와 오디오 매니저와 대상 패널 프리팹에 연결한다.</summary>
-    [InitializeOnLoad]
     public static class UIOpenSoundSetup
     {
         public const string Output = "output/ui-open-audio";
@@ -20,23 +19,6 @@ namespace Nytherion.Editor
             "Assets/Prefabs/Infrastructure/Managers/RelicUIController.prefab",
             "Assets/Prefabs/Infrastructure/Managers/SkillUIController.prefab"
         };
-
-        static UIOpenSoundSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/setup.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/UI 열기 효과음/효과음 연결")]
         public static void Apply()

@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>파이어 스톰의 원본 시트를 분할하고 스킬·유물·획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class FireStormSkillSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -27,56 +26,7 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Skills/FireStormSkill.prefab";
         private const string Sprites = "Assets/Nytherion/Art/Skills/Sprites/FireStorm/FireStorm_";
         private const string HitVerifyOutputDir = "output/firestorm-hit";
-        private const string HitApplyRequestPath = HitVerifyOutputDir + "/apply.request";
         private const string HitResultPath = HitVerifyOutputDir + "/result.txt";
-
-        static FireStormSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.update += ProcessHitApplyRequest;
-        }
-
-        private static void ProcessHitApplyRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(HitApplyRequestPath))
-            {
-                return;
-            }
-
-            File.Delete(HitApplyRequestPath);
-            try
-            {
-                AssetDatabase.ImportAsset(Sprites + "Hit.png", ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
-                CreateAssets();
-                VerifyHitEffect();
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(HitVerifyOutputDir);
-                File.WriteAllText(HitResultPath, "RESULT: FAIL\nEXCEPTION: " + error);
-                Debug.LogException(error);
-            }
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            FireStormSkillData data = AssetDatabase.LoadAssetAtPath<FireStormSkillData>(DataPath);
-            if (data == null || data.skillPrefab == null || !HasValidHitFrames(data))
-            {
-                CreateAssets();
-                return;
-            }
-            if (!data.HasValidFrames)
-            {
-                SliceStormAndGroundFrames(data, forceUpdate: false);
-                Save(data);
-                Debug.Log("[FireStormSkillSetup] 회오리(8/16/6)·바닥(8/16/6) 애니메이션 연결 완료.", data);
-            }
-        }
 
         private static bool HasValidHitFrames(FireStormSkillData data) =>
             data.hitFrames != null && data.hitFrames.Length == 7 && data.hitFrames.All(frame => frame != null);
@@ -89,6 +39,16 @@ namespace Nytherion.Editor
             SliceStormAndGroundFrames(data, forceUpdate: true);
             Save(data);
             Debug.Log("[FireStormSkillSetup] 회오리(8/16/6)·바닥(8/16/6) 시트 재임포트 및 애니메이션 연결 완료.", data);
+        }
+
+        [MenuItem("Tools/Nytherion/Fire Storm/Apply Hit Effect")]
+        public static void ApplyHitEffect()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            AssetDatabase.ImportAsset(Sprites + "Hit.png", ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+            CreateAssets();
+            VerifyHitEffect();
         }
 
         [MenuItem("Tools/Nytherion/Fire Storm/Create Assets")]

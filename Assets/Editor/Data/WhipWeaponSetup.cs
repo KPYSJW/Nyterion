@@ -28,7 +28,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class WhipWeaponSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Whip.asset";
@@ -74,7 +73,6 @@ namespace Nytherion.Editor
         private const string ExistingMeleePrefabFolder = "Assets/Prefabs/Gameplay/Combat/Weapons/Generated";
 
         private const string OutputDir = "output/whip";
-        private const string RequestFile = OutputDir + "/setup.request";
         private const string SetupLogPath = OutputDir + "/setup.txt";
         private const string VerifyLogPath = OutputDir + "/verification.txt";
 
@@ -198,48 +196,6 @@ namespace Nytherion.Editor
             new ActionSpec("Lash",     8,  6, 0, 0, 3, 4, 1.2f, ComboMeleeWeapon.HitShape.Arc,  43f,  45f, 360f, 16f, -8f, 1, 4.57f, 82.3f, 41.6f),
             new ActionSpec("LashBack", 14, 0, 0, 8, 1, 2, 1.5f, ComboMeleeWeapon.HitShape.Arc,  43f,  45f, 360f, 16f, -8f, 1, 4.57f, 82.3f, 41.6f)
         };
-
-        static WhipWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = false;
-            try
-            {
-                if (request == "verify")
-                {
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = request == "verify" || (request == "all" && setupCompleted)
-                    ? VerifyLogPath
-                    : SetupLogPath;
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Whip/채찍 무기 생성 및 갱신")]
         public static void CreateAssets()

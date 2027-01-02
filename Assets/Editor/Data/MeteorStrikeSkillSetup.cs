@@ -12,7 +12,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>기존 스킬의 GUID와 기본 능력치를 보존하면서 전용 데이터 및 프리팹을 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class MeteorStrikeSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/MeteorStrike_Skill.asset";
@@ -21,18 +20,6 @@ namespace Nytherion.Editor
         public const string Output = "output/meteor-strike";
         public const string Description = "시전 순간 카메라 안의 모든 적을 조준해 운석을 하나씩 시간차로 떨어뜨립니다. 레벨이 오를수록 피해량이 증가합니다.";
         public const string EnglishDescription = "Targets every enemy in view when cast, dropping a meteor on each in quick succession. Damage increases with skill level.";
-
-        static MeteorStrikeSkillSetup() => EditorApplication.delayCall += SetupIfMissing;
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            SkillData data = AssetDatabase.LoadAssetAtPath<SkillData>(DataPath);
-            if (data != null && (!(data is MeteorStrikeSkillData meteor) ||
-                meteor.skillPrefab == null || meteor.impactPrefab == null)) CreateAssets();
-        }
 
         [MenuItem("Tools/Nytherion/Meteor Strike/Connect Assets")]
         public static void CreateAssets()

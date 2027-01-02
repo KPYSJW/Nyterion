@@ -12,12 +12,9 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class SpiritsGuidanceLeafTrailSetup
     {
         public const string OutputDir = "output/spirits-guidance-tail";
-        private const string ApplyRequestPath = OutputDir + "/apply.request";
-        private const string VerifyRequestPath = OutputDir + "/verify.request";
 
         private const string SpriteFolder = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/SpiritsGuidance/TailLeaf";
         private const string ProjPrefabPath = "Assets/Prefabs/Gameplay/Combat/Proj/Spirits'GuidanceProj.prefab";
@@ -28,47 +25,6 @@ namespace Nytherion.Editor
         private static readonly Vector2 CenterPivot = new Vector2(0.5f, 0.5f);
         private const int FrameCount = 6;
         private const float PixelsPerUnit = 32f;
-
-        static SpiritsGuidanceLeafTrailSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplyRequestPath))
-            {
-                File.Delete(ApplyRequestPath);
-                try
-                {
-                    Apply();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifyRequestPath))
-            {
-                File.Delete(VerifyRequestPath);
-                try
-                {
-                    Verify();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(OutputDir);
-                    File.WriteAllText(OutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 연출/24번 정령의 인도 잎 꼬리 적용")]
         public static void Apply()

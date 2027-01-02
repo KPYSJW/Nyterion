@@ -9,7 +9,6 @@ using UnityEngine.TextCore.LowLevel;
 namespace Nytherion.Editor
 {
     /// <summary>Galmuri 원본으로 누락된 동적 TMP 폰트 에셋을 생성한다.</summary>
-    [InitializeOnLoad]
     public static class GalmuriFontSetup
     {
         private const string Folder = "Assets/Nytherion/Art/UI/Fonts/Galmuri";
@@ -19,21 +18,6 @@ namespace Nytherion.Editor
             "Galmuri7", "Galmuri9", "Galmuri11", "Galmuri11-Bold", "Galmuri11-Condensed",
             "Galmuri14", "GalmuriMono7", "GalmuriMono9", "GalmuriMono11"
         };
-
-        static GalmuriFontSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/폰트/Galmuri TMP 에셋 준비")]
         public static void Apply()

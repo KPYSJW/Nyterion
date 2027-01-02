@@ -12,7 +12,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ThermalShockEffectSetup
     {
         private const string Output = "output/thermal-shock";
@@ -22,21 +21,6 @@ namespace Nytherion.Editor
         private const string ControllerPath = AnimationRoot + "/ThermalShockExplosion.controller";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ThermalShockExplosionVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/ThermalShockTranscendence.asset";
-
-        static ThermalShockEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/유물/열충격 폭발 애니메이션 연결")]
         public static void Apply()

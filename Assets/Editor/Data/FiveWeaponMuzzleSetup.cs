@@ -8,27 +8,11 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class FiveWeaponMuzzleSetup
     {
         public const string Output = "output/weapon-muzzle-links";
         public static readonly string[] Names = { "WhiteWing", "EvilEye", "Isolation", "Icicle", "Corrosion" };
         static readonly int[] ExpectedCounts = { 5, 6, 6, 4, 5 };
-
-        static FiveWeaponMuzzleSetup() => EditorApplication.update += Update;
-        static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/apply.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/발사 연출/추가한 5종 발사 이미지 연결")]
         public static void Apply()

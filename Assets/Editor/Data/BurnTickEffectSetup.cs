@@ -11,7 +11,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class BurnTickEffectSetup
     {
         private const string Output = "output/burn-vfx";
@@ -19,39 +18,6 @@ namespace Nytherion.Editor
         private const string TongueSheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/BurnTongueSheet.png";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/BurnTickVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/StatusEffectDatabase.asset";
-
-        static BurnTickEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-            if (File.Exists(Output + "/apply.request"))
-            {
-                File.Delete(Output + "/apply.request");
-                try { Apply(); }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/result.txt", "RESULT: FAIL\n" + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                try { Verify(); }
-                catch (Exception error)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/result.txt", "RESULT: FAIL\n" + error, Encoding.UTF8);
-                    Debug.LogException(error);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/상태이상/화상 피해 이펙트 연결")]
         public static void Apply()

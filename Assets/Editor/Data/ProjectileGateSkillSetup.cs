@@ -22,7 +22,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ProjectileGateSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/ProjectileGate_Skill.asset";
@@ -39,59 +38,11 @@ namespace Nytherion.Editor
         public const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Relic_ProjectileGate.asset";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string OutputDir = "output/projectile-gate";
-        private const string ApplyAndVerifyRequestPath = OutputDir + "/apply-and-verify.request";
         private const string VerifyResultPath = OutputDir + "/verify.txt";
         private const int GateFrameWidth = 80;
         private const int GateFrameHeight = 48;
         private const float PixelsPerUnit = 32f;
         private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
-
-        static ProjectileGateSkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.update += PollRequest;
-        }
-
-        private static void PollRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-                return;
-
-            if (!File.Exists(ApplyAndVerifyRequestPath)) return;
-            File.Delete(ApplyAndVerifyRequestPath);
-            try
-            {
-                ApplyAndVerify();
-            }
-            catch (Exception ex)
-            {
-                Directory.CreateDirectory(OutputDir);
-                File.WriteAllText(VerifyResultPath, "RESULT: FAIL\nEXCEPTION:\n" + ex, Utf8NoBom);
-                Debug.LogException(ex);
-            }
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            {
-                EditorApplication.delayCall += SetupIfMissing;
-                return;
-            }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(AppearSheetPath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(LoopSheetPath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(EndSheetPath) == null)
-                return;
-
-            ProjectileGateSkillData data = AssetDatabase.LoadAssetAtPath<ProjectileGateSkillData>(DataPath);
-            if (data == null || data.gatePrefab == null || data.skillPrefab == null ||
-                data.beamAppearAnimation == null || data.beamAnimation == null || data.beamEndAnimation == null)
-            {
-                CreateAssets();
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Projectile Gate/Create Assets")]
         public static void CreateAssets()

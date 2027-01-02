@@ -31,7 +31,6 @@ using UnityEngine.UI;
 namespace Nytherion.Editor
 {
     /// <summary>업적 14종 에셋 생성·진열장 UI/알림/키 안내 HUD 구성·검증·캡처를 수행한다.</summary>
-    [InitializeOnLoad]
     public static class AchievementSetup
     {
         public const string Output = "output/achievements";
@@ -89,7 +88,6 @@ namespace Nytherion.Editor
         private static readonly Color32 DetailRewardValColor = new Color32(232, 180, 104, 255);// #e8b468
 
         private static readonly Vector2[] OutlineOffsets = BuildOutlineOffsets();
-        private static double playReadyAt;
 
         private static Vector2[] BuildOutlineOffsets()
         {
@@ -252,91 +250,6 @@ namespace Nytherion.Editor
             KeyGuideArtRoot + "KeyGuide_Progression.png",
             KeyGuideArtRoot + "KeyGuide_Relic.png",
         };
-
-        static AchievementSetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(PlayPendingKey, false))
-                {
-                    playReadyAt = EditorApplication.timeSinceStartup + 6d;
-                }
-            };
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-
-            if (File.Exists(Output + "/refresh.request"))
-            {
-                File.Delete(Output + "/refresh.request");
-                AssetDatabase.Refresh();
-                return;
-            }
-
-            if (SessionState.GetBool(PlayPendingKey, false) && EditorApplication.isPlaying &&
-                playReadyAt > 0d && EditorApplication.timeSinceStartup >= playReadyAt)
-            {
-                RunPlayModeVerification();
-                return;
-            }
-
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-            if (File.Exists(Output + "/apply-sorting.request"))
-            {
-                File.Delete(Output + "/apply-sorting.request");
-                try { ApplyProgressionSortingOnly(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/apply-sorting.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/setup.request"))
-            {
-                File.Delete(Output + "/setup.request");
-                try { Apply(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/setup.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/verify.request"))
-            {
-                File.Delete(Output + "/verify.request");
-                try { Verify(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/verification.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(Output + "/capture.request"))
-            {
-                File.Delete(Output + "/capture.request");
-                try { CaptureAll(); }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/capture.txt", "FAIL " + ex, Encoding.UTF8);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-        }
 
         private static void RunPlayModeVerification()
         {
@@ -658,8 +571,10 @@ namespace Nytherion.Editor
                 : "GameScene 저장 실패";
         }
 
+        [MenuItem("Tools/Nytherion/Progression/업적 진열장 정렬 순서만 적용")]
         private static void ApplyProgressionSortingOnly()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
             Directory.CreateDirectory(Output);
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {

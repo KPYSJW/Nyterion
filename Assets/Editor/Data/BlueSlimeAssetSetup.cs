@@ -10,27 +10,14 @@ using Nytherion.Data.ScriptableObjects.Relics;
 namespace Nytherion.Editor
 {
     /// <summary>푸른 슬라임 에셋의 GUID와 저장 ID를 보존하며 이름을 정리합니다.</summary>
-    [InitializeOnLoad]
     public static class BlueSlimeAssetSetup
     {
-        static BlueSlimeAssetSetup() => EditorApplication.update += CheckRequest;
 
-        private static void CheckRequest()
-        {
-            const string request = "output/blue-slime/apply.request";
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request)) return;
-            File.Delete(request);
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText("output/blue-slime/result.txt", "FAIL: " + error);
-                Debug.LogException(error);
-            }
-        }
-
+        [MenuItem("Tools/Nytherion/BlueSlime/에셋 적용")]
         public static void Apply()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             const string previous = "Pengoo";
             string[] paths = AssetDatabase.GetAllAssetPaths()
                 .Where(path => path.StartsWith("Assets/") && Path.GetFileName(path).Contains(previous))

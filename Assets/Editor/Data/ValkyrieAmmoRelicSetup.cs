@@ -26,7 +26,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ValkyrieAmmoRelicSetup
     {
         public const string PlasmaProjPrefabPath = "Assets/Prefabs/Gameplay/Combat/Proj/ValkyriePlasmaProj.prefab";
@@ -45,7 +44,6 @@ namespace Nytherion.Editor
         private const string PlayerPrefabPath = "Assets/Prefabs/Gameplay/Characters/Player/Player.prefab";
 
         private const string OutputDir = "output/valkyrie_ammo";
-        private const string RequestFile = OutputDir + "/setup.request";
 
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 CenterPivot = new Vector2(0.5f, 0.5f);
@@ -54,56 +52,6 @@ namespace Nytherion.Editor
         private static readonly float[] PlasmaBulletFrameDurations = { 0.05f, 0.05f, 0.05f, 0.05f };
         private static readonly float[] PlasmaMuzzleFrameDurations = { 0.035f, 0.035f, 0.035f, 0.035f };
         private static readonly float[] PlasmaHitFrameDurations = { 0.04f, 0.04f, 0.04f, 0.04f, 0.04f, 0.04f };
-
-        static ValkyrieAmmoRelicSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(RequestFile).Trim();
-            File.Delete(RequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = false;
-            try
-            {
-                if (request == "verify")
-                {
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (request == "update_mounted_and_art")
-                {
-                    ApplyMountedOnlyAndArtUpdates();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = setupCompleted
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Valkyrie/드론 전용 설명·레이저 충돌 6프레임 반영")]
         public static void ApplyMountedOnlyAndArtUpdates()

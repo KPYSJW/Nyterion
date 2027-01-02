@@ -18,7 +18,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ManaPresentationSetup
     {
         private const string Output = "output/player-mana";
@@ -33,45 +32,29 @@ namespace Nytherion.Editor
             { "Turret_Skill", 20 }
         };
 
-        static ManaPresentationSetup() => EditorApplication.update += Update;
-
-        private static void Update()
+        [MenuItem("Tools/Nytherion/Player/현재 마나만 표시 적용")]
+        public static void ApplyCurrentManaOnly()
         {
-            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating &&
-                !EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/current-only.request"))
-            {
-                File.Delete(Output + "/current-only.request");
-                const string path = "Assets/Scenes/GameScene.unity";
-                Scene scene = SceneManager.GetSceneByPath(path);
-                bool loaded = scene.IsValid() && scene.isLoaded;
-                if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                try
-                {
-                    if (scene.isDirty) Require(EditorSceneManager.SaveScene(scene,
-                        Output + "/GameScene-before-current-text-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".unity", true), "씬 사본 저장 실패");
-                    HPBarUI hud = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HPBarUI>(true)).Single();
-                    var properties = new SerializedObject(hud);
-                    TextMeshProUGUI text = (TextMeshProUGUI)properties.FindProperty("mpText").objectReferenceValue;
-                    text.text = "100";
-                    var report = new System.Text.StringBuilder();
-                    VerifyDisplay(hud, report);
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    Require(EditorSceneManager.SaveScene(scene), "씬 저장 실패");
-                    File.WriteAllText(Output + "/current-only.txt", "PASS 현재 마나만 표시, 씬 저장\n" + report);
-                }
-                catch (Exception error) { File.WriteAllText(Output + "/current-only.txt", "FAIL " + error); Debug.LogException(error); }
-                finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
-                return;
-            }
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/presentation.request")) return;
-            File.Delete(Output + "/presentation.request");
-            try { Apply(); }
-            catch (Exception error)
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
+            const string path = "Assets/Scenes/GameScene.unity";
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool loaded = scene.IsValid() && scene.isLoaded;
+            if (!loaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
             {
-                File.WriteAllText(Output + "/presentation.txt", "FAIL " + error);
-                Debug.LogException(error);
+                if (scene.isDirty) Require(EditorSceneManager.SaveScene(scene,
+                    Output + "/GameScene-before-current-text-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".unity", true), "씬 사본 저장 실패");
+                HPBarUI hud = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HPBarUI>(true)).Single();
+                var properties = new SerializedObject(hud);
+                TextMeshProUGUI text = (TextMeshProUGUI)properties.FindProperty("mpText").objectReferenceValue;
+                text.text = "100";
+                var report = new System.Text.StringBuilder();
+                VerifyDisplay(hud, report);
+                EditorSceneManager.MarkSceneDirty(scene);
+                Require(EditorSceneManager.SaveScene(scene), "씬 저장 실패");
             }
+            finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
         [MenuItem("Tools/Nytherion/Player/마나 텍스트 및 스킬 비용 설정")]

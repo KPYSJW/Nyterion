@@ -11,7 +11,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ProjectileGateEntryEffectSetup
     {
         private const string ArtRoot = ProjectileGateSkillSetup.ArtRoot;
@@ -24,27 +23,6 @@ namespace Nytherion.Editor
         private const float FrameRate = 20f;
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 EffectPivot = new Vector2(8.5f / 32f, 0.5f);
-
-        static ProjectileGateEntryEffectSetup() => EditorApplication.delayCall += SetupIfMissing;
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            {
-                EditorApplication.delayCall += SetupIfMissing;
-                return;
-            }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            ProjectileGateSkillData data = AssetDatabase.LoadAssetAtPath<ProjectileGateSkillData>(ProjectileGateSkillSetup.DataPath);
-            if (data == null) return;
-            if (data.outputProjectileMaterial == null) CreateOutputMaterial();
-            if (data.outputEffectPrefab == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ArtRoot + "/" + ExitEffectName + ".png") != null)
-                CreateOutputEffect();
-            if ((data.entryEffectPrefabs == null || data.entryEffectPrefabs.Length == 0 || data.entryEffectPrefabs.All(p => p == null)) &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(ArtRoot + "/" + EntryEffectName + ".png") != null)
-                CreateEntryEffectOnly();
-        }
 
         [MenuItem("Tools/Nytherion/Projectile Gate/Create Entry Effects")]
         public static void CreateAssets()

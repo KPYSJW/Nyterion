@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>허수아비 자산 생성과 실제 디버그 패널의 플레이 모드 검증 도구입니다.</summary>
-    [InitializeOnLoad]
     public static class TrainingDummySetup
     {
         public const string PrefabPath = "Assets/Prefabs/Debug/TrainingDummy.prefab";
@@ -33,80 +32,7 @@ namespace Nytherion.Editor
         private static Action<EnemyBase> deathListener;
         private static int hitCount, deathCount;
         private static float waitUntil;
-        private static double readyAt, timeoutAt;
         private static bool removing;
-
-        static TrainingDummySetup()
-        {
-            EditorApplication.update += Update;
-            EditorApplication.playModeStateChanged += state =>
-            {
-                if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Pending, false))
-                {
-                    readyAt = EditorApplication.timeSinceStartup + 2d;
-                    timeoutAt = readyAt + 30d;
-                }
-            };
-        }
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
-            try
-            {
-                if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/setup.request"))
-                {
-                    File.Delete(Output + "/setup.request");
-                    CreateAssets();
-                }
-                if (!EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(Output + "/verify.request"))
-                {
-                    File.Delete(Output + "/verify.request");
-                    Verify();
-                }
-                if (!EditorApplication.isPlaying || !SessionState.GetBool(Pending, false) ||
-                    EditorApplication.timeSinceStartup < readyAt) return;
-                if (removing)
-                {
-                    if (target != null) return;
-                    Require(Object.FindObjectsOfType<TrainingDummy>().Length == 0, "제거 버튼으로 소환한 허수아비 모두 정리");
-                    Finish(null);
-                }
-                else if (target == null)
-                {
-                    PlayerManager player = Object.FindObjectOfType<PlayerManager>();
-                    panel = Object.FindObjectOfType<DebugPanelUI>();
-                    if (player == null || player.currentPlayerData == null || player.EventManager == null || panel == null)
-                    {
-                        if (EditorApplication.timeSinceStartup > timeoutAt)
-                            throw new InvalidOperationException("플레이어 및 디버그 패널 초기화 시간 초과");
-                        return;
-                    }
-                    BeginChecks(player);
-                }
-                else if (Time.time >= waitUntil)
-                {
-                    Require(hitCount > 102, "화상 지속 피해도 반복 적용되며 계속 생존");
-                    Require(!target.isDead && target.gameObject.activeInHierarchy && deathCount == 0,
-                        "직접 피해와 지속 피해 뒤에도 사망 이벤트 및 풀 반환 없음");
-                    panel.Open(false);
-                    panel.GetComponentsInChildren<Button>(true)
-                        .First(button => button.name == "RemoveTrainingDummiesButton").onClick.Invoke();
-                    panel.Close();
-                    removing = true;
-                }
-            }
-            catch (Exception exception)
-            {
-                if (SessionState.GetBool(Pending, false)) Finish(exception);
-                else
-                {
-                    Directory.CreateDirectory(Output);
-                    File.WriteAllText(Output + "/setup.txt", "FAIL " + exception);
-                    Debug.LogException(exception);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Training Dummy/Create Assets And Connect Panel")]
         public static void CreateAssets()

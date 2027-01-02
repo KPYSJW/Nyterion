@@ -8,28 +8,12 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class OpapaDashEffectSetup
     {
         private const string SheetPath = "Assets/Nytherion/Art/Characters/Companions/Opapa/Sprites/DashStart.png";
         private const string MaterialPath = "Assets/Nytherion/Art/Characters/Companions/Opapa/Sprites/Mat_DashStart.mat";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Characters/Companions/Opapa/Opapa.prefab";
         private const string Output = "output/opapa-dash";
-
-        static OpapaDashEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Opapa/돌진 출발 이펙트 적용")]
         public static void Apply()

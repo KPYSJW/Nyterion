@@ -16,38 +16,12 @@ using UnityEngine.SceneManagement;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class SunfallWeaponSetup
     {
         private const string RequestDir = "output/sunfall-setup";
-        private const string RequestFile = RequestDir + "/setup.request";
         private const string ResultFile = RequestDir + "/verification.txt";
         private const string DefaultFireSoundPath = "Assets/Nytherion/Audio/Weapons/Pyrofall_Fire.wav";
 
-        static SunfallWeaponSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(RequestFile))
-            {
-                return;
-            }
-
-            File.Delete(RequestFile);
-            try
-            {
-                CreateAssets();
-                Directory.CreateDirectory(RequestDir);
-                File.WriteAllText(ResultFile, "PASS Sunfall assets created and registered.");
-            }
-            catch (Exception error)
-            {
-                Directory.CreateDirectory(RequestDir);
-                File.WriteAllText(ResultFile, "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Weapons/Sunfall.asset";
         public const string WeaponPrefabPath = "Assets/Prefabs/Gameplay/Combat/Weapons/Generated/Sunfall.prefab";
         public const string BlastPrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/SunfallBlastVFX.prefab";

@@ -32,7 +32,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ValkyrieStage2Setup
     {
         public const string WeaponDataPath = ValkyrieWeaponSetup.DataPath;
@@ -65,11 +64,6 @@ namespace Nytherion.Editor
         private const string BubbleShieldImpactSoundPath = "Assets/Nytherion/Audio/Skills/BubbleShield_Impact.wav";
 
         private const string OutputDir = "output/valkyrie2";
-        private const string RequestFile = OutputDir + "/setup.request";
-        private const string PostCompileRequestFile = OutputDir + "/verify_r4.request";
-        private const string VerifyR7RequestFile = OutputDir + "/verify_r7.request";
-        private const string Dir8RequestFile = OutputDir + "/dir8.request";
-        private const string Step06RequestFile = OutputDir + "/step06.request";
 
         private const float PixelsPerUnit = 32f;
         private static readonly Vector2 BodyPivot = new Vector2(0.5f, 0.583333f);
@@ -79,76 +73,6 @@ namespace Nytherion.Editor
             0.055f, 0.055f, 0.055f, 0.055f, 0.055f,
             0.055f, 0.055f, 0.055f, 0.055f, 0.055f
         };
-
-        static ValkyrieStage2Setup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            string activeRequestFile = File.Exists(RequestFile)
-                ? RequestFile
-                : (File.Exists(Step06RequestFile)
-                    ? Step06RequestFile
-                    : (File.Exists(Dir8RequestFile)
-                        ? Dir8RequestFile
-                        : (File.Exists(VerifyR7RequestFile)
-                            ? VerifyR7RequestFile
-                            : (File.Exists(PostCompileRequestFile) ? PostCompileRequestFile : null))));
-            if (activeRequestFile == null)
-            {
-                return;
-            }
-
-            string request = File.ReadAllText(activeRequestFile).Trim();
-            File.Delete(activeRequestFile);
-            Directory.CreateDirectory(OutputDir);
-
-            bool setupCompleted = false;
-            try
-            {
-                if (activeRequestFile == Step06RequestFile || request == "step06")
-                {
-                    ApplyStep06UpdatesOnly();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (activeRequestFile == Dir8RequestFile || request == "dir8")
-                {
-                    ImportAndBindDir8Only();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (activeRequestFile == VerifyR7RequestFile || request == "verify")
-                {
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else if (request == "all")
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                    VerifyAll();
-                }
-                else
-                {
-                    CreateAssets();
-                    setupCompleted = true;
-                }
-            }
-            catch (Exception error)
-            {
-                string targetLog = setupCompleted
-                    ? OutputDir + "/verification.txt"
-                    : OutputDir + "/setup.txt";
-                File.WriteAllText(targetLog, "FAIL " + error, Encoding.UTF8);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Valkyrie/06단계 레이저 발사부 및 수렴거리 반영")]
         public static void ApplyStep06UpdatesOnly()

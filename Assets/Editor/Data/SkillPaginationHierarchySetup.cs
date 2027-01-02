@@ -17,24 +17,9 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>스킬 보관함 페이지 버튼을 씬에 생성하고 UI 참조를 연결한다.</summary>
-    [InitializeOnLoad]
     public static class SkillPaginationHierarchySetup
     {
         private const string Output = "output/skill-pagination";
-        static SkillPaginationHierarchySetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/setup.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/스킬/보관함 페이지 하이라키 생성·연결")]
         public static void Apply()

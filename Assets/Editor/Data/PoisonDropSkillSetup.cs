@@ -21,7 +21,6 @@ using Object = UnityEngine.Object;
 namespace Nytherion.Editor
 {
     /// <summary>독방울의 원본 시트를 분할하고 스킬·유물·획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class PoisonDropSkillSetup
     {
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
@@ -29,19 +28,6 @@ namespace Nytherion.Editor
         private const string RelicPath = Root + "Relics/SkillRelics/Relic_PoisonDrop.asset";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Skills/PoisonDropSkill.prefab";
         private const string Sprites = "Assets/Nytherion/Art/Skills/Sprites/PoisonDrop/PoisonDrop_";
-
-        static PoisonDropSkillSetup() => EditorApplication.delayCall += SetupIfMissing;
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            PoisonDropSkillData data = AssetDatabase.LoadAssetAtPath<PoisonDropSkillData>(DataPath);
-            if (data == null || data.skillPrefab == null || !data.HasValidFrames) CreateAssets();
-            SyncLocalization();
-            VerifyAssets();
-        }
 
         [MenuItem("Tools/Nytherion/Poison Drop/Create Assets")]
         public static void CreateAssets()

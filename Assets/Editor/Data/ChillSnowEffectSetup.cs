@@ -9,7 +9,6 @@ using UnityEngine;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class ChillSnowEffectSetup
     {
         private const string Output = "output/chill-snow";
@@ -18,21 +17,6 @@ namespace Nytherion.Editor
         private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/ChillCrystalVariants.png";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/ChillSnowVFX.prefab";
         private const string DataPath = "Assets/Nytherion/Data/StatusEffectDatabase.asset";
-
-        static ChillSnowEffectSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Output + "/two-variant-setup.request")) return;
-            File.Delete(Output + "/two-variant-setup.request");
-            try { Apply(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/상태이상/냉기 눈 결정 이펙트 연결")]
         public static void Apply()
@@ -169,5 +153,4 @@ namespace Nytherion.Editor
         }
     }
 }
-
 

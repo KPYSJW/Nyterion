@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class PortalGateSkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/PortalGate_Skill.asset";
@@ -29,20 +28,6 @@ namespace Nytherion.Editor
         public const string Description = "현재 위치와 마우스 방향의 카메라 화면 가장자리에 연결된 포탈을 생성합니다. 벽이 있으면 벽 앞에 생성합니다.\n포탈 위에서 [F]로 왕복합니다. 두 포탈은 지속시간과 이용 횟수를 공유합니다.";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string Output = "output/portal-gate";
-
-        static PortalGateSkillSetup() => EditorApplication.delayCall += SetupIfMissing;
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            {
-                EditorApplication.delayCall += SetupIfMissing;
-                return;
-            }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<PortalGateSkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath) != null) CreateAssets();
-        }
 
         [MenuItem("Tools/Nytherion/Portal Gate/Create Assets")]
         public static void CreateAssets()

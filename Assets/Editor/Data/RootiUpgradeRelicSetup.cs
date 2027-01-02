@@ -12,21 +12,10 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>기존 유물의 GUID·등급·모양을 보존하면서 효과와 획득 경로를 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class RootiUpgradeRelicSetup
     {
         public const string RelicRoot = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/";
         public const string Output = "output/rooti-upgrades";
-
-        static RootiUpgradeRelicSetup() => EditorApplication.update += ProcessRequest;
-
-        private static void ProcessRequest()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            Setup();
-        }
 
         [MenuItem("Tools/Nytherion/Rooti/Setup Upgrade Relics")]
         public static void Setup()

@@ -14,7 +14,6 @@ using UnityEngine.Localization.Tables;
 namespace Nytherion.Editor
 {
     /// <summary>유물 설명에는 발동 조건과 핵심 효과만 표시합니다.</summary>
-    [InitializeOnLoad]
     public static class RelicDescriptionSetup
     {
         private const string Output = "output/relic-descriptions";
@@ -63,23 +62,6 @@ namespace Nytherion.Editor
                 ["Fifth Pip"] = ("스킬 쿨타임 -10% (레벨당 -2%p)\n추가 피해: 2세트 -10~20% / 4세트 0~40% / 6세트 20~60%", "Skill cooldown -10% (-2pp per level).\nBonus damage: 2 dice -10% to +20% / 4 dice 0% to +40% / 6 dice +20% to +60%."),
                 ["Six Pip"] = ("원거리 공격 속도 +10% (레벨당 +2%)\n추가 피해: 2세트 -10~20% / 4세트 0~40% / 6세트 20~60%", "Ranged attack speed +10% (+2% per level).\nBonus damage: 2 dice -10% to +20% / 4 dice 0% to +40% / 6 dice +20% to +60%.")
             };
-
-        static RelicDescriptionSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode) return;
-            string request = Output + "/simplify.request";
-            if (!File.Exists(request)) return;
-            File.Delete(request);
-            try { SimplifyDescriptions(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/result.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         public static string GetSkillRelicName(SkillData skill, string currentName = null)
         {

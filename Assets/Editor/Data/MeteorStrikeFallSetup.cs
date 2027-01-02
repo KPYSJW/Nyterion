@@ -10,7 +10,6 @@ using UnityEngine;
 namespace Nytherion.Editor
 {
     /// <summary>메테오 스킬 전용 낙하·착탄 시트와 애니메이션을 연결합니다.</summary>
-    [InitializeOnLoad]
     public static class MeteorStrikeFallSetup
     {
         private const string Sheet = "Assets/Nytherion/Art/Combat/VFX/Sprites/Skills/MeteorStrike/MeteorStrikeSheet.png";
@@ -18,29 +17,14 @@ namespace Nytherion.Editor
         private const string ExplosionSheet = Sheet;
         private const string ExplosionClipPath = "Assets/Nytherion/Art/Combat/VFX/Animations/MeteorStrikeExplosion.anim";
         private const string ControllerPath = "Assets/Nytherion/Art/Combat/VFX/Animations/MeteorStrikeSkill.overrideController";
-        private const string Request = MeteorStrikeSkillSetup.Output + "/fall-setup.request";
         private const float ExplosionFramesPerSecond = 20f;
         private const float ExplosionDamageTime = 0.1f * 12f / ExplosionFramesPerSecond;
 
-        static MeteorStrikeFallSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Request)) return;
-            bool nameAndSpeed = File.ReadAllText(Request).Trim() == "name-and-speed";
-            File.Delete(Request);
-            if (!nameAndSpeed) { Connect(); return; }
-            try { ApplyNameAndSpeed(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(MeteorStrikeSkillSetup.Output + "/name-speed.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
-
+        [MenuItem("Tools/Nytherion/Meteor Strike/Apply Name And Speed")]
         private static void ApplyNameAndSpeed()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode) return;
             var data = AssetDatabase.LoadAssetAtPath<Nytherion.Data.ScriptableObjects.Skill.MeteorStrikeSkillData>(MeteorStrikeSkillSetup.DataPath);
             AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ExplosionClipPath);
             AnimationClip fall = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath);

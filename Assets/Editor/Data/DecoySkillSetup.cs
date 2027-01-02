@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class DecoySkillSetup
     {
         public const string DataPath = "Assets/Nytherion/Data/ScriptableObjects/Skill/Decoy_Skill.asset";
@@ -30,8 +29,6 @@ namespace Nytherion.Editor
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         public const string Output = "output/decoy";
         public const string SummonOutputDir = "output/decoy-summon";
-        private const string ApplySummonRequestPath = SummonOutputDir + "/apply.request";
-        private const string VerifySummonRequestPath = SummonOutputDir + "/verify.request";
 
         private const int SheetWidth = 512;
         private const int SheetHeight = 64;
@@ -40,60 +37,6 @@ namespace Nytherion.Editor
         private const float PixelsPerUnit = 32f;
         private const float FramesPerSecond = 16f;
         private static readonly Vector2 SummonPivot = new Vector2(0.5f, 0.375f);
-
-        static DecoySkillSetup()
-        {
-            EditorApplication.delayCall += SetupIfMissing;
-            EditorApplication.update += UpdateBridgeRequests;
-        }
-
-        private static void SetupIfMissing()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            { EditorApplication.delayCall += SetupIfMissing; return; }
-            if (!EditorApplication.isPlayingOrWillChangePlaymode &&
-                AssetDatabase.LoadAssetAtPath<DecoySkillData>(DataPath) == null &&
-                AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath) != null) CreateAssets();
-        }
-
-        private static void UpdateBridgeRequests()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                return;
-            }
-
-            if (File.Exists(ApplySummonRequestPath))
-            {
-                File.Delete(ApplySummonRequestPath);
-                try
-                {
-                    ApplySummonEffect();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(SummonOutputDir);
-                    File.WriteAllText(SummonOutputDir + "/apply_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-                return;
-            }
-
-            if (File.Exists(VerifySummonRequestPath))
-            {
-                File.Delete(VerifySummonRequestPath);
-                try
-                {
-                    VerifySummonEffect();
-                }
-                catch (Exception ex)
-                {
-                    Directory.CreateDirectory(SummonOutputDir);
-                    File.WriteAllText(SummonOutputDir + "/verify_result.txt", "FAIL\n" + ex);
-                    Debug.LogException(ex);
-                }
-            }
-        }
 
         [MenuItem("Tools/Nytherion/Decoy/Apply Summon Effect (29번)")]
         public static void ApplySummonEffect()

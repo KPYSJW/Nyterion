@@ -14,7 +14,6 @@ using Object = UnityEngine.Object;
 
 namespace Nytherion.Editor
 {
-    [InitializeOnLoad]
     public static class LightningImpactSetup
     {
         private const string Output = "output/lightning-impact";
@@ -27,21 +26,6 @@ namespace Nytherion.Editor
             "Assets/Prefabs/Gameplay/Combat/VFX/ChainLightningVFX.prefab",
             "Assets/Prefabs/Gameplay/Combat/VFX/ChainLightningSpriteVFX.prefab"
         };
-
-        static LightningImpactSetup() => EditorApplication.update += Update;
-
-        private static void Update()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode ||
-                !File.Exists(Output + "/setup.request")) return;
-            File.Delete(Output + "/setup.request");
-            try { CreateAndAssign(); }
-            catch (Exception error)
-            {
-                File.WriteAllText(Output + "/verification.txt", "FAIL " + error);
-                Debug.LogException(error);
-            }
-        }
 
         [MenuItem("Tools/Nytherion/번개 이펙트/대상 중심 피격 번개 설정")]
         public static void CreateAndAssign()

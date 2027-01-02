@@ -15,7 +15,6 @@ namespace Nytherion.Editor
     /// <summary>
     /// 블래스트 소환수의 스프라이트, 애니메이션, 프리팹과 유물 데이터를 구성합니다.
     /// </summary>
-    [InitializeOnLoad]
     public static class BlastCompanionRelicSetup
     {
         private const string ArtRoot = "Assets/Nytherion/Art/Characters/Companions/ComradeBlast";
@@ -36,11 +35,6 @@ namespace Nytherion.Editor
         private const string IconTexturePath = "Assets/Nytherion/Art/Relics/Sprites/SkillRelicS/ComradeBlast.png";
         private const string CompanionPrefabPath = PrefabRoot + "/ComradeBlast.prefab";
         private const string MissilePrefabPath = ProjectilePrefabRoot + "/ComradeBlastMissile.prefab";
-
-        static BlastCompanionRelicSetup()
-        {
-            EditorApplication.delayCall += TryAutomaticSetup;
-        }
 
         [MenuItem("Nytherion/Setup Comrade Blast Relic")]
         public static void SetupComradeBlastRelic()
@@ -73,29 +67,6 @@ namespace Nytherion.Editor
             AssetDatabase.Refresh();
             RelicGachaSync.SyncRelicsToGachaPools(false);
             Debug.Log("[BlastCompanionRelicSetup] 블래스트 소환수 유물 구성을 완료했습니다.", relic);
-        }
-
-        private static void TryAutomaticSetup()
-        {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
-            {
-                EditorApplication.delayCall += TryAutomaticSetup;
-                return;
-            }
-
-            if (AssetDatabase.LoadAssetAtPath<RelicData>(RelicPath) != null)
-            {
-                return;
-            }
-
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(IdleTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(WalkTexturePath) == null ||
-                AssetDatabase.LoadAssetAtPath<Texture2D>(MissileTexturePath) == null)
-            {
-                return;
-            }
-
-            SetupComradeBlastRelic();
         }
 
         private static void ConfigureSpriteSheet(string path, string spriteName, int frameCount)
