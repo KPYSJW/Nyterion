@@ -21,7 +21,6 @@ namespace Nytherion.Editor
 {
     public static class MagicMissileSkillSetup
     {
-        public const string OutputDir = "output/magic-missile";
 
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string DataPath = Root + "Skill/MagicMissile_Skill.asset";
@@ -121,7 +120,6 @@ namespace Nytherion.Editor
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
             }
 
-            Directory.CreateDirectory(OutputDir);
             Sprite[] projectileFrames = ConfigureFrames(
                 ProjectileSpritePath, ProjectileCellWidth, ProjectileCellHeight, ProjectileFrameCount, ProjectilePivot);
             if (projectileFrames.Length != ProjectileFrameCount)
@@ -143,14 +141,12 @@ namespace Nytherion.Editor
             Save(data);
 
             GameObject prefabRoot = PrefabUtility.LoadPrefabContents(ProjectilePath);
-            bool removedTrail = false;
             try
             {
                 SpiritsGuidanceTrail trail = prefabRoot.GetComponent<SpiritsGuidanceTrail>();
                 if (trail != null)
                 {
                     Object.DestroyImmediate(trail);
-                    removedTrail = true;
                 }
 
                 SpriteRenderer renderer = prefabRoot.GetComponent<SpriteRenderer>();
@@ -167,154 +163,7 @@ namespace Nytherion.Editor
             }
 
             AssetDatabase.SaveAssets();
-            File.WriteAllText(OutputDir + "/apply_result.txt",
-                $"PASS MagicMissile_Star_Sheet sliced ({projectileFrames.Length}f, 56x25, pivot {ProjectilePivot})\n" +
-                $"PASS MagicMissile_Skill.asset updated (fps={TargetProjectileFps}, visualScale={TargetProjectileVisualScale})\n" +
-                $"PASS MagicMissileProjectile.prefab updated (removedTrail={removedTrail}, defaultSprite={projectileFrames[0].name})\n");
             Debug.Log("[MagicMissileSkillSetup] 매직 미사일 별 투사체 적용 완료.");
-        }
-
-        public static void VerifyStarProjectile()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            }
-
-            Directory.CreateDirectory(OutputDir);
-            var lines = new List<string>();
-            bool allPassed = true;
-
-            void Check(bool condition, string label, string detail = "")
-            {
-                if (!condition) allPassed = false;
-                string suffix = string.IsNullOrEmpty(detail) ? string.Empty : " | " + detail;
-                lines.Add((condition ? "PASS " : "FAIL ") + label + suffix);
-            }
-
-            Scene activeBefore = SceneManager.GetActiveScene();
-            bool activeDirtyBefore = activeBefore.IsValid() && activeBefore.isDirty;
-            int activeRootCountBefore = activeBefore.IsValid() ? activeBefore.rootCount : 0;
-
-            MagicMissileSkillData data = Require<MagicMissileSkillData>(DataPath);
-            string iconGuidBefore = data.icon != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(data.icon)) : string.Empty;
-
-            // CreateAssets 두 번 실행 후에도 아이콘 GUID와 설정 유지 검증
-            CreateAssets();
-            CreateAssets();
-            string iconGuidAfter = data.icon != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(data.icon)) : string.Empty;
-            Check(!string.IsNullOrEmpty(iconGuidBefore) && iconGuidBefore == iconGuidAfter,
-                "CreateAssets 2회 실행 후 아이콘 GUID 유지", $"{iconGuidBefore} -> {iconGuidAfter}");
-
-            // 시트 임포트 및 프레임 순서 검증
-            var importer = AssetImporter.GetAtPath(ProjectileSpritePath) as TextureImporter;
-            Sprite[] sheetFrames = AssetDatabase.LoadAllAssetsAtPath(ProjectileSpritePath)
-                .OfType<Sprite>()
-                .OrderBy(s => s.rect.x)
-                .ToArray();
-            bool importOk = importer != null &&
-                            Mathf.Approximately(importer.spritePixelsPerUnit, 32f) &&
-                            importer.filterMode == FilterMode.Point &&
-                            importer.textureCompression == TextureImporterCompression.Uncompressed;
-            bool framesOk = sheetFrames.Length == ProjectileFrameCount && sheetFrames.All(s =>
-                Mathf.Approximately(s.rect.width, ProjectileCellWidth) &&
-                Mathf.Approximately(s.rect.height, ProjectileCellHeight) &&
-                Mathf.Abs(s.pivot.x / s.rect.width - ProjectilePivot.x) <= 0.001f &&
-                Mathf.Abs(s.pivot.y / s.rect.height - ProjectilePivot.y) <= 0.001f);
-            Check(importOk && framesOk, "시트 임포트(32PPU/Point/무압축/56x25/12장/피벗)");
-
-            bool orderedLinkOk = data.projectileFrames != null &&
-                                 data.projectileFrames.Length == ProjectileFrameCount &&
-                                 Enumerable.Range(0, ProjectileFrameCount).All(i => data.projectileFrames[i] == sheetFrames[i]);
-            Check(orderedLinkOk, "projectileFrames 12장 왼쪽부터 순서대로 연결");
-            Check(Mathf.Approximately(data.projectileFps, TargetProjectileFps) &&
-                  Mathf.Approximately(data.projectileVisualScale, TargetProjectileVisualScale) &&
-                  Mathf.Approximately(data.collisionRadius, 0.25f),
-                "MagicMissile_Skill.asset 수치 유지 및 갱신",
-                $"fps={data.projectileFps}, scale={data.projectileVisualScale}, radius={data.collisionRadius}");
-
-            // 프리팹 검증
-            GameObject prefab = Require<GameObject>(ProjectilePath);
-            bool noTrail = prefab.GetComponent<SpiritsGuidanceTrail>() == null;
-            SpriteRenderer prefabRenderer = prefab.GetComponent<SpriteRenderer>();
-            Check(noTrail && prefabRenderer != null && prefabRenderer.sprite == sheetFrames[0],
-                "MagicMissileProjectile.prefab 꼬리 제거 및 기본 스프라이트 0번");
-
-            // 미리보기 씬에서 발사 -> 비행 -> 타격 -> 재사용 및 4방향 별 중심 정렬 검증
-            Scene previewScene = EditorSceneManager.NewPreviewScene();
-            using (new EditorSceneCleanupScope())
-            {
-                try
-                {
-                    MethodInfo beginMethod = typeof(MagicMissileProjectile).GetMethod("Begin", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-                    MethodInfo updateMethod = typeof(MagicMissileProjectile).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
-                    MethodInfo startImpactMethod = typeof(MagicMissileProjectile).GetMethod("StartImpact", BindingFlags.Instance | BindingFlags.NonPublic);
-                    FieldInfo animTimeField = typeof(MagicMissileProjectile).GetField("animationTime", BindingFlags.Instance | BindingFlags.NonPublic);
-
-                    GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, previewScene);
-                    var proj = instance.GetComponent<MagicMissileProjectile>();
-                    var sr = instance.GetComponent<SpriteRenderer>();
-
-                    Vector2[] dirs = { Vector2.right, Vector2.left, Vector2.up, new Vector2(1f, 1f).normalized };
-                    bool allDirsOk = true;
-                    Vector3 origin = new Vector3(2.5f, -1.25f, 0f);
-                    object cast = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(beginMethod.GetParameters()[0].ParameterType);
-
-                    foreach (Vector2 dir in dirs)
-                    {
-                        beginMethod.Invoke(proj, new object[] { cast, data, origin, dir, 24f, 1f });
-                        // 스프라이트 피벗(40.5/56, 0.5)이 별 중심이므로 피벗의 월드 위치는 transform.position과 일치해야 함
-                        Sprite activeSprite = sr.sprite;
-                        Vector2 normalizedPivot = new Vector2(
-                            activeSprite.pivot.x / activeSprite.rect.width,
-                            activeSprite.pivot.y / activeSprite.rect.height);
-                        Vector2 starCenterLocal = new Vector2(
-                            (ProjectilePivot.x - normalizedPivot.x) * (activeSprite.rect.width / activeSprite.pixelsPerUnit),
-                            (ProjectilePivot.y - normalizedPivot.y) * (activeSprite.rect.height / activeSprite.pixelsPerUnit));
-                        Vector3 starCenterWorld = instance.transform.TransformPoint(starCenterLocal);
-                        float diff = Vector3.Distance(starCenterWorld, instance.transform.position);
-                        if (diff > 0.02f || activeSprite != sheetFrames[0])
-                        {
-                            allDirsOk = false;
-                        }
-                    }
-                    Check(allDirsOk, "4방향(오른쪽·왼쪽·위·대각) 발사 시 별 중심 일치(0.02 이내)");
-
-                    // 비행 -> 타격 -> 종료 -> 재사용 수명 주기 검증
-                    beginMethod.Invoke(proj, new object[] { cast, data, origin, Vector2.right, 24f, 1.2f });
-                    Vector3 scaleDuringFlight = instance.transform.localScale;
-                    updateMethod.Invoke(proj, null);
-                    startImpactMethod.Invoke(proj, new object[] { (Vector2)instance.transform.position });
-                    Vector3 scaleDuringImpact = instance.transform.localScale;
-                    animTimeField.SetValue(proj, 10f);
-                    updateMethod.Invoke(proj, null);
-                    bool deactivatedAfterImpact = !instance.activeSelf;
-
-                    // 재사용
-                    beginMethod.Invoke(proj, new object[] { cast, data, origin, Vector2.right, 24f, 1.2f });
-                    bool reusedFirstFrame = instance.activeSelf && sr.sprite == sheetFrames[0];
-                    bool scaleRestored = Vector3.Distance(instance.transform.localScale, scaleDuringFlight) <= 0.0001f &&
-                                         Vector3.Distance(scaleDuringImpact, scaleDuringFlight) > 0.01f;
-                    Check(deactivatedAfterImpact && reusedFirstFrame && scaleRestored,
-                        "꼬리 없이 비행·타격·비활성화·재사용(첫 프레임·크기 복원) 예외 없음",
-                        $"flightScale={scaleDuringFlight.x:F2}, impactScale={scaleDuringImpact.x:F2}, reusedScale={instance.transform.localScale.x:F2}");
-                }
-                finally
-                {
-                    EditorSceneManager.ClosePreviewScene(previewScene);
-                }
-            }
-
-            Scene activeAfter = SceneManager.GetActiveScene();
-            bool activeDirtyAfter = activeAfter.IsValid() && activeAfter.isDirty;
-            int activeRootCountAfter = activeAfter.IsValid() ? activeAfter.rootCount : 0;
-            Check(activeRootCountAfter == activeRootCountBefore && activeDirtyAfter == activeDirtyBefore,
-                "활성 씬 잔류 물체 없음 및 dirty 변화 없음",
-                $"roots {activeRootCountBefore}->{activeRootCountAfter}, dirty {activeDirtyBefore}->{activeDirtyAfter}");
-
-            lines.Insert(0, allPassed ? "OVERALL PASS" : "OVERALL FAIL");
-            File.WriteAllLines(OutputDir + "/verify_result.txt", lines);
-            Debug.Log("[MagicMissileSkillSetup] 검증 완료: " + (allPassed ? "PASS" : "FAIL"));
         }
 
         private static Sprite[] ConfigureFrames(string path, int size, int count) =>

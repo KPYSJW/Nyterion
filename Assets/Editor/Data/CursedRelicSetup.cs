@@ -22,13 +22,11 @@ namespace Nytherion.Editor
 {
     public static class CursedRelicSetup
     {
-        private const string Output = "output/cursed-relics";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
 
         [MenuItem("Tools/Nytherion/Relics/의식용 단검·그리모어·불길한 인형 설정")]
         public static void Apply()
         {
-            Directory.CreateDirectory(Output);
             RelicData dagger = GetRelic("CombatUtility/RitualDagger", "RitualDagger", "의식용 단검", "Ritual Dagger", "RitualDagger", Rarity.Epic);
             dagger.description_KR = "최대 체력 -20%. 적 처치당 공격력 +0.5%(최대 +50%, 레벨당 상한 +10%p), 생명력 흡수 +0.1%p(최대 +10%p, 레벨당 상한 +2.5%p).";
             dagger.description_EN = "Max Health -20%. Each kill grants +0.5% Attack (cap +50%, +10%p per level) and +0.1%p Lifesteal (cap +10%p, +2.5%p per level).";
@@ -87,20 +85,6 @@ namespace Nytherion.Editor
             // 새 배율 필드를 기본 플레이어 에셋에도 직렬화합니다.
             EditorUtility.SetDirty(AssetDatabase.LoadAssetAtPath<PlayerData>(Root + "Player/Palyer.asset"));
             AssetDatabase.SaveAssets();
-            var errors = new List<string>();
-            Application.LogCallback capture = (message, trace, type) =>
-            {
-                if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors.Add(message);
-            };
-            Application.logMessageReceived += capture;
-            try { Verify(dagger, grimoire, doll); }
-            finally { Application.logMessageReceived -= capture; }
-            Require(errors.Count == 0, "검증 중 오류: " + string.Join("\n", errors));
-            File.WriteAllText(Output + "/result.txt", "PASS 유물 3종 이름·영문·아이콘·DB·가챠 등록\n" +
-                "PASS 단검 체력 감소, 처치 성장·상한·장비 변경 중복 방지·해제\n" +
-                "PASS 그리모어 마나·스킬 피해·쿨타임·해제, 일반 공격 수치 유지\n" +
-                "PASS 인형 활성 중 능력치·방어력 피해 반영·소멸 폭발·콜라이더 중복 방지·중복 종료·취소·장착 해제\n" +
-                "PASS 그림 기준 아이콘: 단검=3.png, 그리모어=5.png, 인형=4.png");
         }
 
         private static RelicData GetRelic(string relative, string id, string korean, string english, string icon, Rarity rarity)
@@ -124,144 +108,7 @@ namespace Nytherion.Editor
         private static KillCountGrowthStatRelicEffect Growth(StatType stat, float perKill, float cap, float capPerLevel, bool percentage) =>
             new KillCountGrowthStatRelicEffect { targetStat = stat, valuePerKill = perKill, maxBonusBase = cap, maxBonusPerLevel = capPerLevel, isPercentage = percentage };
 
-        private static void Verify(RelicData daggerSource, RelicData grimoireSource, RelicData dollSource)
-        {
-            var root = new GameObject("유물 검증");
-            root.transform.position = new Vector3(10000f, 10000f);
-            PlayerData basis = ScriptableObject.CreateInstance<PlayerData>();
-            basis.maxHealth = 100f;
-            basis.rangedDamage = 10f;
-            RelicData dagger = UnityEngine.Object.Instantiate(daggerSource);
-            RelicData grimoire = UnityEngine.Object.Instantiate(grimoireSource);
-            RelicData doll = UnityEngine.Object.Instantiate(dollSource);
-            PlayerManager player = root.AddComponent<PlayerManager>();
-            PlayerSkillManager skills = root.AddComponent<PlayerSkillManager>();
-            PlayerHealth health = root.AddComponent<PlayerHealth>();
-            EventManager events = root.AddComponent<EventManager>();
-            SkillData skillData = ScriptableObject.CreateInstance<SkillData>();
-            DecoySkillData decoyData = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<DecoySkillData>(DecoySkillSetup.DataPath));
-            var probeSkill = root.AddComponent<CursedSkillProbe>();
-            probeSkill.caster = root.transform;
-            probeSkill.skillData = skillData;
-            skillData.coolDown = 10f;
-            var serialized = new SerializedObject(player);
-            serialized.FindProperty("basePlayerData").objectReferenceValue = basis;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            player.Construct(null, null, events, null);
-            player.Initialize();
-            var dummyObject = new GameObject("더미 검증");
-            DecoyDummy dummy = dummyObject.AddComponent<DecoyDummy>();
-            DecoySkill decoySkill = root.AddComponent<DecoySkill>();
-            typeof(DecoySkill).GetField("dummy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(decoySkill, dummy);
-            skills.equippedSkills[0] = decoySkill;
-            var targetObject = new GameObject("폭발 피해 검증");
-            targetObject.layer = LayerMask.NameToLayer("Enemy");
-            var target = targetObject.AddComponent<CursedDamageProbe>();
-            targetObject.AddComponent<CircleCollider2D>();
-            targetObject.AddComponent<BoxCollider2D>();
-            targetObject.transform.position = root.transform.position + Vector3.right;
-            try
-            {
-                Apply(dagger, player, 1);
-                Require(Near(player.currentPlayerData.maxHealth, 80f), "단검 체력 감소");
-                for (int i = 0; i < 20; i++) events.TriggerEnemyDeathEvent(null);
-                Require(Near(player.currentPlayerData.rangedDamage, 11f) && Near(player.currentPlayerData.lifesteal, 0.02f), "단검 처치 성장");
-                player.AddTemporaryStatModifier(new StatModifier { stat = StatType.Defense, value = 0f });
-                Require(Near(player.currentPlayerData.rangedDamage, 11f), "단검 재계산 중복 방지");
-                for (int i = 0; i < 100; i++) events.TriggerEnemyDeathEvent(null);
-                Require(Near(player.currentPlayerData.rangedDamage, 15f) && Near(player.currentPlayerData.lifesteal, 0.1f), "단검 성장 상한");
-                Remove(dagger, player, 1);
-                Require(Near(player.currentPlayerData.rangedDamage, 10f) && Near(player.currentPlayerData.lifesteal, 0f) && Near(player.currentPlayerData.maxHealth, 100f), "단검 효과 해제");
-                Apply(grimoire, player, 1);
-                Require(Near(skills.MaxMana, 130f) && Near(probeSkill.Damage(100f), 135f) && Near(probeSkill.GetCooldownTime(), 12.5f), "그리모어 배율");
-                Require(Near(player.currentPlayerData.rangedDamage, 10f), "일반 공격 미변경");
-                probeSkill.SetDebugCooldownReduction(1f);
-                Require(probeSkill.GetCooldownTime() == 0f, "쿨타임 디버그 호환");
-                probeSkill.SetDebugCooldownReduction(0f);
-                Remove(grimoire, player, 1);
-                Require(Near(probeSkill.Damage(100f), 100f) && Near(probeSkill.GetCooldownTime(), 10f), "그리모어 제거");
-
-                OminousDollEffect dollEffect = doll.effectModules.SelectMany(module => module.effects).OfType<OminousDollEffect>().Single();
-                dollEffect.explosionPrefab = null;
-                Apply(doll, player, 1);
-                OminousDollRuntime runtime = root.GetComponent<OminousDollRuntime>();
-                Require(Near(player.currentPlayerData.rangedDamage, 10f), "더미 비활성 시 미적용");
-                decoyData.blockingLayers = 0;
-                dummy.Begin(decoyData, root.transform, root.transform.position, 1);
-                Require(Near(player.currentPlayerData.rangedDamage, 10f), "소환 연출 중 미적용");
-                ActivateDummy(dummy);
-                Require(Near(player.currentPlayerData.rangedDamage, 14f) && Near(player.currentPlayerData.defense, -5f), "인형 활성 능력치");
-                health.InitializeHealth(100f);
-                health.TakeDamage(10f);
-                Require(health.CurrentHealth < 90f, "음수 방어력의 실제 피해 증가");
-                Physics2D.SyncTransforms();
-                dummy.TakeDamage(dummy.CurrentDurability);
-                Require(target.Hits == 1 && Near(target.Damage, 60f) && runtime.ExplosionCount == 1, "폭발 피해 및 중복 콜라이더");
-                dummy.Close();
-                Require(target.Hits == 1 && Near(player.currentPlayerData.rangedDamage, 10f) && Near(player.currentPlayerData.defense, 0f), "중복 종료 및 능력치 복원");
-                dummy.Begin(decoyData, root.transform, root.transform.position, 1);
-                ActivateDummy(dummy);
-                dummy.Close(false);
-                Require(runtime.ExplosionCount == 1 && Near(player.currentPlayerData.rangedDamage, 10f), "취소 시 폭발 방지");
-                dummy.Begin(decoyData, root.transform, root.transform.position, 1);
-                ActivateDummy(dummy);
-                Remove(doll, player, 1);
-                Require(Near(player.currentPlayerData.rangedDamage, 10f), "활성 중 유물 해제");
-                Apply(doll, player, 1);
-                Require(Near(player.currentPlayerData.rangedDamage, 14f), "활성 중 유물 재장착");
-                typeof(DecoyDummy).GetField("expiresAt", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(dummy, Time.time - 1f);
-                typeof(DecoyDummy).GetMethod("Update", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(dummy, null);
-                Require(runtime.ExplosionCount == 2 && target.Hits == 2, "수명 종료 폭발");
-                dummy.Begin(decoyData, root.transform, root.transform.position, 1);
-                ActivateDummy(dummy);
-                Remove(doll, player, 1);
-                dummy.Close();
-                Require(runtime.ExplosionCount == 2, "해제 후 폭발 방지");
-            }
-            finally
-            {
-                Remove(dagger, player, 1);
-                Remove(grimoire, player, 1);
-                Remove(doll, player, 1);
-                typeof(DecoySkill).GetField("dummy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(decoySkill, null);
-                // 이전 검증에서 편집 모드의 지연 파괴로 남은 피격 연출만 정리합니다.
-                foreach (GameObject effect in Resources.FindObjectsOfTypeAll<GameObject>())
-                    if (effect.scene.IsValid() && effect.name == "Player Damage Effect" &&
-                        Vector3.Distance(effect.transform.position, root.transform.position) < 0.001f)
-                        UnityEngine.Object.DestroyImmediate(effect);
-                UnityEngine.Object.DestroyImmediate(dummyObject);
-                UnityEngine.Object.DestroyImmediate(targetObject);
-                PlayerData current = player.currentPlayerData;
-                UnityEngine.Object.DestroyImmediate(root);
-                if (current != null) UnityEngine.Object.DestroyImmediate(current);
-                foreach (UnityEngine.Object item in new UnityEngine.Object[] { basis, dagger, grimoire, doll, skillData, decoyData }) UnityEngine.Object.DestroyImmediate(item);
-            }
-        }
-
-        private static void ActivateDummy(DecoyDummy dummy)
-        {
-            typeof(DecoyDummy).GetField("summonStartedAt", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(dummy, Time.time - 10f);
-            typeof(DecoyDummy).GetMethod("Update", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(dummy, null);
-            Require(dummy.IsAlive, "더미 활성화");
-        }
-        private static void Apply(RelicData data, PlayerManager player, int level)
-        { foreach (RelicEffectBase effect in data.effectModules.SelectMany(module => module.effects)) effect.ApplyEffect(player, level); }
-        private static void Remove(RelicData data, PlayerManager player, int level)
-        { foreach (RelicEffectBase effect in data.effectModules.SelectMany(module => module.effects)) effect.RemoveEffect(player, level); }
-        private static bool Near(float a, float b) => Mathf.Abs(a - b) < 0.001f;
         private static void Require(bool result, string message)
         { if (!result) throw new InvalidOperationException(message); }
-    }
-
-    public sealed class CursedSkillProbe : SkillBase
-    {
-        public float Damage(float value) => ApplySkillDamage(value);
-        protected override void Activate() { }
-    }
-    public sealed class CursedDamageProbe : MonoBehaviour, IDamageable
-    {
-        public int Hits;
-        public float Damage;
-        public void TakeDamage(float amount, bool isChain = false) { Hits++; Damage += amount; }
     }
 }

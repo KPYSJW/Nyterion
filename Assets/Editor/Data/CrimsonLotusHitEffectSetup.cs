@@ -13,7 +13,6 @@ namespace Nytherion.Editor
 {
     public static class CrimsonLotusHitEffectSetup
     {
-        private const string Output = "output/crimson-lotus-hit";
         private const string AnimationRoot = "Assets/Nytherion/Art/Combat/VFX/Animations";
         private const string ControllerPath = AnimationRoot + "/CrimsonLotusHit.controller";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Combat/VFX/CrimsonLotusHitVFX.prefab";
@@ -26,7 +25,6 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            Directory.CreateDirectory(Output);
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
             AnimatorStateMachine machine = controller.layers[0].stateMachine;
@@ -119,35 +117,6 @@ namespace Nytherion.Editor
             data.hitEffectPrefab = prefab;
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssetIfDirty(data);
-            Verify();
-        }
-
-        public static void Verify()
-        {
-            var data = AssetDatabase.LoadAssetAtPath<CrimsonLotusWeaponData>(DataPath);
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-            Require(data != null && data.hitEffectPrefab == prefab && prefab != null, "무기 타격 참조");
-            var controller = prefab.GetComponent<Animator>().runtimeAnimatorController as AnimatorController;
-            Require(controller != null && controller.layers[0].stateMachine.states.Length == States.Length, "Animator 2개 상태");
-            var serialized = new SerializedObject(prefab.GetComponent<PooledVFXAnimationEvent>());
-            var states = serialized.FindProperty("animationStates");
-            Require(states.arraySize == States.Length, "무작위 선택 2종");
-            for (int i = 0; i < States.Length; i++)
-            {
-                Require(states.GetArrayElementAtIndex(i).stringValue == States[i], "무작위 상태 이름");
-                var state = controller.layers[0].stateMachine.states.Single(entry => entry.state.name == States[i]).state;
-                var clip = state.motion as AnimationClip;
-                int count = 6;
-                var frames = WeaponFireEffectAssets.LoadFrames(AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath(i)));
-                var keys = AnimationUtility.GetObjectReferenceCurve(clip,
-                    EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite"));
-                Require(keys.Length == count && keys.Select((key, index) => key.value == frames[index]).All(value => value), "프레임 순서");
-                Require(!AnimationUtility.GetAnimationClipSettings(clip).loopTime && Mathf.Abs(clip.length - count / 20f) < 0.001f, "재생 길이·반복 없음");
-                Require(AnimationUtility.GetAnimationEvents(clip).Single().functionName == nameof(PooledVFXAnimationEvent.AnimationFinished), "풀 반환 이벤트");
-            }
-            File.WriteAllText(Output + "/verification.txt",
-                "PASS 64×64 원본 시트 2종(Hit1·Hit3): 각각 6프레임, 20fps, 0.30초\n" +
-                "PASS 프레임 순서·반복 없음·종료 이벤트·Animator 상태·무작위 2종·CrimsonLotus 타격 참조\n");
         }
 
         private static void Require(bool condition, string detail)

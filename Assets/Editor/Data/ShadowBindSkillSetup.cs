@@ -22,7 +22,6 @@ namespace Nytherion.Editor
 {
     public static class ShadowBindSkillSetup
     {
-        public const string Output = "output/shadow-bind";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         public const string DataPath = Root + "Skill/ShadowBind_Skill.asset";
         public const string ArtDir = "Assets/Nytherion/Art/Skills/ShadowBind/";

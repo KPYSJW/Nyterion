@@ -22,7 +22,6 @@ namespace Nytherion.Editor
 {
     public static class ShieldBashSkillSetup
     {
-        public const string Output = "output/shield-bash";
         public const string Art = "Assets/Nytherion/Art/Skills/ShieldBash/";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         public const string DataPath = Root + "Skill/ShieldBash_Skill.asset";
@@ -35,7 +34,6 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            Directory.CreateDirectory(Output);
             Sprite[] bash = Slice(Art + "ShieldBash_Light.png", new Vector2Int(72, 52), new Vector2(16f / 72f, 0.5f), 5);
             Sprite[] smoke = Slice(Art + "ShieldBash_Smoke.png", new Vector2Int(72, 52), new Vector2(12f / 72f, 9f / 52f), 5);
             Sprite[] shield = Slice(Art + "ShieldLifecycle_Sheet.png", new Vector2Int(40, 56), new Vector2(14f / 40f, 0.5f));

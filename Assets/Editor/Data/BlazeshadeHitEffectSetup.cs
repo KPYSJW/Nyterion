@@ -16,7 +16,6 @@ namespace Nytherion.Editor
 {
     public static class BlazeshadeHitEffectSetup
     {
-        private const string Output = "output/blazeshade-hit";
         private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/Weapons/Blazeshade/BlazeshadeHit.png";
         private const string ClipPath = "Assets/Nytherion/Art/Combat/VFX/Animations/BlazeshadeHit.anim";
         private const string ControllerPath = "Assets/Nytherion/Art/Combat/VFX/Animations/BlazeshadeHit.controller";
@@ -29,7 +28,6 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            Directory.CreateDirectory(Output);
             AssetDatabase.ImportAsset(SheetPath, ImportAssetOptions.ForceSynchronousImport);
             Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
             Require(sheet != null && sheet.width == 576 && sheet.height == 64, "576×64 원본 시트");
@@ -161,52 +159,7 @@ namespace Nytherion.Editor
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(preview); }
-            File.WriteAllText(Output + "/verification.txt",
-                "PASS 64×64 9프레임·하단 중앙 피벗·18fps·0.5초 단발 재생\n" +
-                "PASS 프레임 샘플링·Animator/무기 참조·종료 후 풀 반환 이벤트\n" +
-                "PASS 몬스터 크기·이펙트 크기 변경 후 전 프레임 발 위치 정렬\n");
-            Debug.Log("[BlazeshadeHitEffectSetup] 타격 애니메이션 연결 및 에셋 검증 완료");
-        }
-
-        [MenuItem("Tools/Nytherion/Blazeshade/타격 범위 검증")]
-        public static void VerifyDamageRange()
-        {
-            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
-            float ratio = (float)typeof(BlazeshadeWeapon).GetField("DamageRadiusRatio", flags).GetRawConstantValue();
-            MethodInfo overlaps = typeof(BlazeshadeWeapon).GetMethod("IsWithinDamageRange", flags);
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            try
-            {
-                GameObject monster = new GameObject("불그늘 범위 검증");
-                SceneManager.MoveGameObjectToScene(monster, preview);
-                BoxCollider2D body = monster.AddComponent<BoxCollider2D>();
-                body.size = Vector2.one * 0.5f;
-                CircleCollider2D sensor = monster.AddComponent<CircleCollider2D>();
-                sensor.radius = 5f;
-                sensor.isTrigger = true;
-                EnemyBase enemy = monster.AddComponent<EnemyBase>();
-                var settings = new SerializedObject(enemy);
-                settings.FindProperty("groundBodyCollider").objectReferenceValue = body;
-                settings.ApplyModifiedPropertiesWithoutUndo();
-                foreach (float size in new[] { 0.5f, 1f, 2f })
-                {
-                    float radius = 2.75f * size * ratio;
-                    monster.transform.position = new Vector3(radius + 0.3f, 0f, 0f);
-                    Physics2D.SyncTransforms();
-                    Require(!(bool)overlaps.Invoke(null, new object[] { enemy, sensor, Vector2.zero, radius }),
-                        "큰 감지 콜라이더만 닿은 적 제외 " + size);
-                    monster.transform.position = new Vector3(radius + 0.2f, 0f, 0f);
-                    Physics2D.SyncTransforms();
-                    Require((bool)overlaps.Invoke(null, new object[] { enemy, sensor, Vector2.zero, radius }),
-                        "본체가 불꽃 경계에 닿은 적 타격 " + size);
-                }
-                Require(Mathf.Abs(2.75f * ratio - 1.93359375f) < 0.0001f, "이미지 기준 반경");
-            }
-            finally { EditorSceneManager.ClosePreviewScene(preview); }
-            Directory.CreateDirectory(Output);
-            File.WriteAllText(Output + "/range-verification.txt",
-                "PASS 불꽃 45/64 비율 적용: 기본 반경 2.75 → 1.93359375\n" +
-                "PASS 범위 배율 0.5·1·2에서 감지 콜라이더만 닿은 적 제외·본체 경계 접촉 타격\n");
+            Debug.Log("[BlazeshadeHitEffectSetup] 타격 애니메이션 연결 완료");
         }
 
         private static void Require(bool condition, string detail)

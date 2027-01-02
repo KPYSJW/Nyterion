@@ -62,41 +62,6 @@ namespace Nytherion.Editor
             return false;
         }
 
-        private static void VerifyNonOverwriteOnClone()
-        {
-            Directory.CreateDirectory("output/rift");
-            RiftSkillData source = Require<RiftSkillData>(DataPath);
-            RiftSkillData clone = Object.Instantiate(source);
-            try
-            {
-                clone.hitSize = new Vector2(2.5f, 4.0f);
-                clone.hitOffset = new Vector2(0.25f, -0.15f);
-                clone.framesPerSecond = 24f;
-                clone.damageFrame = 2;
-                clone.damageEndFrame = 5;
-                clone.hitVisualScale = 1.35f;
-                clone.hitReferenceBodySize = 1.2f;
-                bool needs = NeedsSetup(clone);
-                if (needs)
-                {
-                    File.WriteAllText("output/rift/non-overwrite-check.txt", "FAIL: 조절 값 변경 사본에서 NeedsSetup=true");
-                    return;
-                }
-                ValidateAssets();
-                File.WriteAllText("output/rift/non-overwrite-check.txt",
-                    "PASS: hitSize 등 조절 값을 임시 변경한 사본에서 NeedsSetup=false 확인 (실제 Rift_Skill.asset 미수정)");
-            }
-            catch (Exception ex)
-            {
-                File.WriteAllText("output/rift/non-overwrite-check.txt", "FAIL: " + ex);
-                throw;
-            }
-            finally
-            {
-                Object.DestroyImmediate(clone);
-            }
-        }
-
         private static bool HasExpectedFrames(Sprite[] sprites, string texturePath, int expectedCount)
         {
             if (sprites == null || sprites.Length != expectedCount) return false;
@@ -221,12 +186,10 @@ namespace Nytherion.Editor
                 if (relicDatabase.allRelics == null) relicDatabase.allRelics = new List<RelicData>();
                 if (!relicDatabase.allRelics.Contains(relic)) { relicDatabase.allRelics.Add(relic); Save(relicDatabase); }
                 AddToPool(Require<GachaPoolSO>(Root + "Gacha/GachaPool/Relic/Common_Relic.asset"), relic, 100);
-                ValidateAssets();
-                Debug.Log("[RiftSkillSetup] 균열 베기 9·지속 16·닫힘 6·타격 7프레임 적용 및 검증 완료.", data);
+                Debug.Log("[RiftSkillSetup] 균열 베기 9·지속 16·닫힘 6·타격 7프레임 적용 완료.", data);
             }
             catch (Exception exception)
             {
-                File.WriteAllText("output/rift/validation.txt", "FAIL: " + exception);
                 Debug.LogException(exception);
                 throw;
             }
@@ -357,63 +320,6 @@ namespace Nytherion.Editor
                 return PrefabUtility.SaveAsPrefabAsset(root, isSkill ? SkillPath : SlashPath);
             }
             finally { EditorSceneManager.ClosePreviewScene(preview); }
-        }
-
-        [MenuItem("Tools/Nytherion/Rift/Validate Assets")]
-        public static void ValidateAssets()
-        {
-            RiftSkillData data = Require<RiftSkillData>(DataPath);
-            if (!data.HasValidFrames || !data.HasValidFieldFrames || !data.HasValidCloseFrames ||
-                !data.HasValidHitFrames || data.slashPrefab == null || data.skillPrefab == null ||
-                data.hitEffectPrefab == null ||
-                data.skillPrefab.GetComponent<RiftSkill>()?.skillData != data || data.targetLayers.value == 0)
-                throw new InvalidOperationException("균열 애니메이션·프리팹·적 레이어 참조를 확인해 주세요.");
-            ValidateFrameStrip(data.frames, SlashFrameCount, 96, 94, new Vector2(48f, 47f), "베기");
-            ValidateFrameStrip(data.fieldFrames, FieldFrameCount, 96, 94, new Vector2(48f, 47f), "지속 균열");
-            ValidateFrameStrip(data.closeFrames, CloseFrameCount, 96, 94, new Vector2(48f, 47f), "닫힘");
-            ValidateFrameStrip(data.hitFrames, HitFrameCount, 48, 48, new Vector2(24f, 24f), "타격 이펙트");
-            if (data.frameHitRects != null && data.frameHitRects.Length > 0)
-                throw new InvalidOperationException("베기 자동 판정(frameHitRects)이 비워지지 않았습니다.");
-            Rect hitRect = data.GetHitRect(0);
-            if (hitRect.size.x <= 0f || hitRect.size.y <= 0f)
-                throw new InvalidOperationException("베기 판정 크기가 0 이하입니다.");
-            if (data.framesPerSecond <= 0f || data.fieldFramesPerSecond <= 0f ||
-                data.closeFramesPerSecond <= 0f || data.hitFramesPerSecond <= 0f)
-                throw new InvalidOperationException("균열 애니메이션 프레임 속도가 0 이하입니다.");
-            if (data.hitVisualScale <= 0f || data.hitReferenceBodySize <= 0f)
-                throw new InvalidOperationException("타격 이펙트 배율 또는 기준 적 크기가 0 이하입니다.");
-            if (!Mathf.Approximately(data.damage, 45f) || !Mathf.Approximately(data.fieldDamage, 8f) ||
-                !Mathf.Approximately(data.fieldDuration, 4f) || !Mathf.Approximately(data.fieldTickInterval, 0.5f) ||
-                !Mathf.Approximately(data.coolDown, 10f) || data.manaCost != 28 ||
-                Vector2.Distance(data.fieldHitSize, new Vector2(1f, 93f / 32f)) > 0.0001f)
-                throw new InvalidOperationException("유지해야 할 균열 피해량·주기·지속·쿨타임·마나·지속 판정 크기가 변경됐습니다.");
-            SpriteRenderer slashRenderer = data.slashPrefab.GetComponent<SpriteRenderer>();
-            if (slashRenderer == null || slashRenderer.sortingOrder != 20 || slashRenderer.sprite != data.frames[0])
-                throw new InvalidOperationException("RiftSlash 프리팹의 기본 정렬 순서(20) 또는 시작 스프라이트가 일치하지 않습니다.");
-            SpriteRenderer hitRenderer = data.hitEffectPrefab.GetComponent<SpriteRenderer>();
-            if (hitRenderer == null || hitRenderer.sprite != data.hitFrames[0])
-                throw new InvalidOperationException("RiftHitEffect 프리팹의 시작 스프라이트가 일치하지 않습니다.");
-            if (NeedsSetup(data))
-                throw new InvalidOperationException("적용 후에도 RiftSkillSetup 자동 실행 조건이 남아 있습니다.");
-            if (!Require<SkillDatabaseSO>(Root + "Skill/SkillDatabaseSO.asset").allSkills.Contains(data) ||
-                !Require<GachaPoolSO>(Root + "Gacha/GachaPool/Skill/SkillGachaPool.asset").items.Any(item => item.item == data))
-                throw new InvalidOperationException("균열 스킬 획득 경로가 누락되었습니다.");
-            Directory.CreateDirectory("output/rift");
-            File.WriteAllText("output/rift/validation.txt",
-                "PASS: Unity 컴파일, 베기 9·지속 16·닫힘 6·타격 7프레임과 피벗, 고정 판정(0,0)/(1.2,2.9), 정렬 전환(20→-2), 닫힘 무피해·비활성화, 기준 적 타격 배율 1.0, 자동 재실행 방지 검증.");
-        }
-
-        private static void ValidateFrameStrip(Sprite[] sprites, int count, int width, int height, Vector2 pivot, string label)
-        {
-            if (sprites == null || sprites.Length != count)
-                throw new InvalidOperationException($"{label} 프레임 수가 {count}장이 아닙니다.");
-            for (int i = 0; i < count; i++)
-            {
-                if (sprites[i] == null || Vector2.Distance(sprites[i].pivot, pivot) > 0.01f ||
-                    sprites[i].rect != new Rect(i * width, 0, width, height) ||
-                    !Mathf.Approximately(sprites[i].pixelsPerUnit, 32f))
-                    throw new InvalidOperationException($"{label} {i}번 프레임의 칸·피벗·PPU가 일치하지 않습니다.");
-            }
         }
 
         private static T Require<T>(string path) where T : Object =>

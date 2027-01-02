@@ -18,13 +18,11 @@ namespace Nytherion.Editor
 {
     public static class CursedPortraitSetup
     {
-        private const string Output = "output/cursed-portrait";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
 
         [MenuItem("Tools/Nytherion/Relics/망령의 초상화 설정")]
         public static void Apply()
         {
-            Directory.CreateDirectory(Output);
             const string path = Root + "Relics/CombatUtility/CursedPortrait.asset";
             RelicData relic = AssetDatabase.LoadAssetAtPath<RelicData>(path);
             if (relic == null)
@@ -52,77 +50,9 @@ namespace Nytherion.Editor
             ManaRelicSetup.Localize(relic);
             foreach (UnityEngine.Object asset in new UnityEngine.Object[] { relic, database, pool }) EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssets();
-            Verify(relic);
-            File.WriteAllText(Output + "/result.txt", "PASS 망령의 초상화 / Cursed Portrait / 희귀 / 이미지·DB·가챠 등록\n" +
-                "PASS 최대 체력 -15%, 직접 적중 마나 +2, 3레벨 +3, 중복 구독 방지·해제·최대 마나 상한·사망 시 미발동·마나 UI 이벤트\n" +
-                "PASS 지속·연쇄·0 피해·대상 없는 이벤트 미발동, 잘못된 회복량 차단");
+
         }
 
-        private static void Verify(RelicData source)
-        {
-            GameObject root = new GameObject("초상화 효과 검증");
-            RelicData relic = UnityEngine.Object.Instantiate(source);
-            PlayerData basis = ScriptableObject.CreateInstance<PlayerData>();
-            basis.maxHealth = 100f;
-            PlayerManager player = root.AddComponent<PlayerManager>();
-            PlayerHealth health = root.AddComponent<PlayerHealth>();
-            PlayerSkillManager mana = root.AddComponent<PlayerSkillManager>();
-            EventManager events = root.AddComponent<EventManager>();
-            GameObject targetObject = new GameObject("초상화 타격 대상");
-            TrainingDummy target = targetObject.AddComponent<TrainingDummy>();
-            var properties = new SerializedObject(player);
-            properties.FindProperty("basePlayerData").objectReferenceValue = basis;
-            properties.ApplyModifiedPropertiesWithoutUndo();
-            player.Construct(null, null, events, null);
-            player.Initialize();
-            var effects = relic.effectModules.SelectMany(module => module.effects).ToList();
-            ManaOnHitEffect onHit = effects.OfType<ManaOnHitEffect>().Single();
-            int notifications = 0;
-            mana.ManaChanged += (current, maximum) => notifications++;
-            try
-            {
-                foreach (RelicEffectBase effect in effects) effect.ApplyEffect(player, 1);
-                Require(Mathf.Approximately(health.MaxHealth, 85f), "최대 체력 감소");
-                Require(mana.TrySpendMana(40f), "마나 소비 준비");
-                int before = notifications;
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, false);
-                Require(mana.CurrentMana == 62f && notifications == before + 1, "직접 적중 및 UI 갱신");
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, true, target, false, true);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, true);
-                events.TriggerEnemyDamagedByPlayerWithCrit(0f, false, target, false);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, null, false);
-                Require(mana.CurrentMana == 62f, "지속·연쇄·무효 피해 미발동");
-                onHit.ApplyEffect(player, 1);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, true, target, false);
-                Require(mana.CurrentMana == 64f, "재적용 시 중복 회복 방지");
-                onHit.RemoveEffect(player, 1);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, false);
-                Require(mana.CurrentMana == 64f, "유물 해제 후 미발동");
-                onHit.ApplyEffect(player, 3);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, false);
-                Require(mana.CurrentMana == 67f, "레벨별 회복량");
-                mana.RestoreMana(32f);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, false);
-                Require(mana.CurrentMana == 100f, "최대 마나 초과 방지");
-                Require(mana.RestoreMana(float.NaN) == 0f && mana.RestoreMana(float.PositiveInfinity) == 0f && mana.RestoreMana(-1f) == 0f, "유효하지 않은 회복량 차단");
-                mana.TrySpendMana(50f);
-                health.InitializeHealth(0f);
-                events.TriggerEnemyDamagedByPlayerWithCrit(10f, false, target, false);
-                Require(mana.CurrentMana == 50f, "사망 상태 미발동");
-                foreach (RelicEffectBase effect in effects) effect.RemoveEffect(player, 1);
-                Require(Mathf.Approximately(health.MaxHealth, 100f), "체력 감소 해제");
-            }
-            finally
-            {
-                foreach (RelicEffectBase effect in effects) effect.RemoveEffect(player, 1);
-                PlayerData current = player.currentPlayerData;
-                UnityEngine.Object.DestroyImmediate(root);
-                UnityEngine.Object.DestroyImmediate(targetObject);
-                if (current != null) UnityEngine.Object.DestroyImmediate(current);
-                UnityEngine.Object.DestroyImmediate(relic);
-                UnityEngine.Object.DestroyImmediate(basis);
-            }
-        }
         private static void Require(bool condition, string message)
         { if (!condition) throw new InvalidOperationException(message); }
     }

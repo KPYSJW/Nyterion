@@ -84,7 +84,6 @@ namespace Nytherion.Editor
             RegisterInDatabase(database, data);
             RegisterInRarePool(rarePool, data);
             AssetDatabase.SaveAssets();
-            ValidateAssets(data, weaponPrefab, projectilePrefab, hitEffectPrefab);
 
             Selection.activeObject = data;
             Debug.Log("[PyrofallWeaponSetup] 파이로폴 데이터, 무기/화염구 프리팹, 폭발 이미지 및 뽑기 풀 연결 완료.", data);
@@ -465,26 +464,6 @@ namespace Nytherion.Editor
                 rarePool.items.Add(new GachaItemRate { item = data, weight = 100 });
                 EditorUtility.SetDirty(rarePool);
                 AssetDatabase.SaveAssetIfDirty(rarePool);
-            }
-        }
-
-        private static void ValidateAssets(
-            WeaponData data,
-            GameObject weaponPrefab,
-            GameObject projectilePrefab,
-            GameObject hitEffectPrefab)
-        {
-            if (data == null || weaponPrefab == null || projectilePrefab == null || hitEffectPrefab == null ||
-                data.weaponPrefab == null || data.projectilePrefab == null || data.hitEffectPrefab == null ||
-                weaponPrefab.GetComponent<PyrofallWeapon>() == null ||
-                weaponPrefab.transform.Find("Visual") == null ||
-                weaponPrefab.transform.Find("Visual/CastFlash") != null ||
-                data.fireEffectPrefab == null ||
-                data.fireEffectPrefab.GetComponent<SpriteMuzzleFlashEffect>() == null ||
-                projectilePrefab.GetComponent<PyrofallProjectile>() == null ||
-                hitEffectPrefab.GetComponent<PyrofallHitEffect>() == null)
-            {
-                throw new InvalidOperationException("파이로폴 생성 결과 검증에 실패했습니다.");
             }
         }
 

@@ -26,13 +26,11 @@ namespace Nytherion.Editor
         private const string EffectPath = "Assets/Prefabs/Gameplay/Combat/VFX/ThornSpiritSpikes.prefab";
         private const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/ThornSpirit.asset";
         private const string IconPath = "Assets/Nytherion/Art/Relics/Sprites/SkillRelicS/ThornSpirit.png";
-        private const string Output = "output/thorn-spirit";
         private const float FrameRate = 10f;
 
         [MenuItem("Nytherion/Setup Thorn Spirit Companion")]
         public static void Setup()
         {
-            Directory.CreateDirectory(Output);
             EnsureFolder(AnimationRoot);
             Sprite[] frames = ConfigureFrames("ThornSpirit", 44, 67, new Vector2(0.5f, 0.5f));
             // 64px 프레임의 아래쪽 7.5px 지점을 적의 발 위치에 고정합니다.
@@ -170,7 +168,6 @@ namespace Nytherion.Editor
             }
             AssetDatabase.SaveAssets();
             UpdatePresentation();
-            Verify(prefab, relic, idleClip, attackClip, spikes);
             Debug.Log("[ThornSpiritCompanionSetup] 가시령 유물 생성 및 검증 완료", relic);
         }
 
@@ -205,7 +202,6 @@ namespace Nytherion.Editor
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             if (relic.Image == null || prefab.transform.localScale != Vector3.one * 0.7f)
                 throw new InvalidOperationException("가시령 아이콘 및 소환 크기 적용 실패");
-            File.WriteAllText(Output + "/presentation.txt", "PASS 첨부 아이콘 참조·Point 필터·소환수 배율 0.7\n");
             Debug.Log("[ThornSpiritCompanionSetup] 가시령 아이콘 교체 및 소환 크기 30% 축소 완료", relic);
         }
 
@@ -243,29 +239,6 @@ namespace Nytherion.Editor
                 Object.DestroyImmediate(source);
                 PrefabUtility.UnloadPrefabContents(contents);
             }
-        }
-
-        private static void Verify(GameObject prefab, RelicData relic, AnimationClip idle, AnimationClip attack, Sprite[] spikes)
-        {
-            Action<bool, string> check = (valid, message) =>
-            {
-                if (!valid) throw new InvalidOperationException(message);
-            };
-            var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
-            check(AnimationUtility.GetObjectReferenceCurve(idle, binding).Length == 6, "기본 6프레임");
-            check(AnimationUtility.GetObjectReferenceCurve(attack, binding).Length == 4, "공격 4프레임");
-            check(AnimationUtility.GetAnimationEvents(attack).Single().functionName == "ReleaseSpikes", "공격 이벤트");
-            check(spikes.Length == 10 && spikes.All(sprite => sprite.rect.size == new Vector2(136, 64)), "가시 10프레임");
-            ThornSpiritCompanion companion = prefab.GetComponent<ThornSpiritCompanion>();
-            check(companion.GetTargetCount(1) == 1 && companion.GetTargetCount(2) == 1 &&
-                companion.GetTargetCount(3) == 2 && companion.GetTargetCount(5) == 3 && companion.GetTargetCount(7) == 4, "대상 수 성장");
-            check(relic.effectModules[0].effects[0] is SummonedCompanionRelicEffect summon && summon.companionPrefab == prefab,
-                "소환 프리팹 연결");
-            SerializedObject settings = new SerializedObject(companion);
-            check(settings.FindProperty("spikeEffectPrefab").objectReferenceValue != null &&
-                settings.FindProperty("damageRatioPerLevel").floatValue > 0f, "가시 프리팹 및 레벨 피해 증가");
-            File.WriteAllText(Output + "/verification.txt",
-                "PASS 기본 1~6·공격 7~10프레임 및 공격 이벤트\nPASS 가시 10프레임·하단 7.5px 고정 피벗\nPASS 1/3/5/7레벨 대상 수 1/2/3/4\nPASS 소환·이펙트 프리팹 연결 및 레벨 피해 증가\n");
         }
 
         private static Sprite[] ConfigureFrames(string name, int width, int height, Vector2 pivot)

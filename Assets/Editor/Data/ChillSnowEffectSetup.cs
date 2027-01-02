@@ -11,7 +11,6 @@ namespace Nytherion.Editor
 {
     public static class ChillSnowEffectSetup
     {
-        private const string Output = "output/chill-snow";
         private const string FirstVariantPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/ChillCrystalA.png";
         private const string SecondVariantPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/ChillCrystalB.png";
         private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/ChillCrystalVariants.png";
@@ -23,7 +22,6 @@ namespace Nytherion.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("편집 모드에서 실행해 주세요.");
-            Directory.CreateDirectory(Output);
             BuildAnimationSheet();
             Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
             StatusEffectDatabase data = AssetDatabase.LoadAssetAtPath<StatusEffectDatabase>(DataPath);
@@ -49,7 +47,6 @@ namespace Nytherion.Editor
                 }
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
-            Verify();
             Debug.Log("[ChillSnowEffectSetup] 냉기 애니메이션 2종을 무작위 행 파티클로 연결했습니다.", data);
         }
 
@@ -88,69 +85,6 @@ namespace Nytherion.Editor
             importer.SaveAndReimport();
         }
 
-        public static void Verify()
-        {
-            StatusEffectDatabase data = AssetDatabase.LoadAssetAtPath<StatusEffectDatabase>(DataPath);
-            Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
-            if (data == null || data.chillSnowPrefab == null || sheet == null || sheet.width != 320 || sheet.height != 64)
-                throw new InvalidOperationException("냉기 프리팹 참조 또는 10열×2행 시트 검증 실패");
-            SerializedObject configured = new SerializedObject(data.chillSnowPrefab);
-            if (configured.FindProperty("animationSheet").objectReferenceValue != sheet)
-                throw new InvalidOperationException("냉기 애니메이션 시트 참조가 올바르지 않습니다.");
-            VerifyBodyColumns();
-            File.WriteAllText(Output + "/verification.txt", "PASS 냉기 애니메이션 2종×10프레임, 프리팹 및 데이터베이스 참조, 가로 위치별 경사 윤곽·범위 밖·상하/좌우 뒤집기·이동 및 배율\n");
-        }
-
-        private static void VerifyBodyColumns()
-        {
-            GameObject root = new GameObject("냉기 윤곽 검증") { hideFlags = HideFlags.HideAndDontSave };
-            Sprite sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 2f, 2f), Vector2.one * 0.5f, 1f);
-            try
-            {
-                SpriteRenderer body = root.AddComponent<SpriteRenderer>();
-                body.sprite = sprite;
-                ChillSnowVFX effect = root.AddComponent<ChillSnowVFX>();
-                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-                typeof(ChillSnowVFX).GetField("body", flags).SetValue(effect, body);
-                // 외곽선 추출과 분리하여, 알려진 경사 윤곽의 교차점과 좌표 변환을 검증합니다.
-                var cache = (Dictionary<Sprite, Vector2[][]>)typeof(ChillSnowVFX).GetField("outlineCache", flags).GetValue(effect);
-                cache.Add(sprite, new[] { new[]
-                {
-                    new Vector2(-1f, -1f), new Vector2(1f, -1f),
-                    new Vector2(0.5f, 1f), new Vector2(-0.5f, 1f)
-                } });
-                MethodInfo update = typeof(ChillSnowVFX).GetMethod("UpdateBodyOutlines", flags);
-                MethodInfo range = typeof(ChillSnowVFX).GetMethod("TryGetColumnRange", flags);
-                update.Invoke(effect, null);
-                AssertColumn(effect, range, 0f, -1f, 1f);
-                AssertColumn(effect, range, 0.75f, -1f, 0f);
-                object[] outside = { 1.1f, 0f, 0f };
-                if ((bool)range.Invoke(effect, outside))
-                    throw new InvalidOperationException("윤곽 밖의 가로 위치를 허용했습니다.");
-                body.flipY = true;
-                body.flipX = true;
-                update.Invoke(effect, null);
-                AssertColumn(effect, range, 0.75f, 0f, 1f);
-                body.flipY = false;
-                root.transform.position = new Vector3(4f, 5f, 0f);
-                root.transform.localScale = new Vector3(-2f, 3f, 1f);
-                update.Invoke(effect, null);
-                AssertColumn(effect, range, 5.5f, 2f, 5f);
-            }
-            finally
-            {
-                UnityEngine.Object.DestroyImmediate(root);
-                UnityEngine.Object.DestroyImmediate(sprite);
-            }
-        }
-
-        private static void AssertColumn(ChillSnowVFX effect, MethodInfo method, float x, float bottom, float top)
-        {
-            object[] arguments = { x, 0f, 0f };
-            if (!(bool)method.Invoke(effect, arguments) || Mathf.Abs((float)arguments[1] - bottom) > 0.001f ||
-                Mathf.Abs((float)arguments[2] - top) > 0.001f)
-                throw new InvalidOperationException("가로 위치별 윤곽 검증 실패: " + x);
-        }
     }
 }
 

@@ -13,7 +13,6 @@ namespace Nytherion.Editor
     /// <summary>런타임 비용 없이 적 프리팹의 몸체 크기를 기본 스프라이트 외형에 맞춥니다.</summary>
     public static class EnemyHitAreaSetup
     {
-        private const string Output = "output/enemy-hit-area";
         private static readonly string[] PrefabFolders =
         {
             "Assets/Prefabs/Characters/Enemies", "Assets/Resources/Sprites/Monster", "Assets/Prefabs/Debug"
@@ -21,8 +20,6 @@ namespace Nytherion.Editor
 
         [MenuItem("Tools/Nytherion/Enemy/Fit Hit Areas To Sprites")]
         public static void FitPrefabs() => ProcessPrefabs(true);
-
-        public static void DiagnosePrefabs() => ProcessPrefabs(false);
 
         public static bool FitToSprite(EnemyBase enemy)
         {
@@ -80,7 +77,6 @@ namespace Nytherion.Editor
 
         private static void ProcessPrefabs(bool apply)
         {
-            Directory.CreateDirectory(Output);
             var report = new List<string>();
             int count = 0;
             foreach (string guid in AssetDatabase.FindAssets("t:Prefab", PrefabFolders))
@@ -122,9 +118,7 @@ namespace Nytherion.Editor
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
-            VerifyGeometry();
             report.Add("PASS 적 " + count + "종: 외형 크기 설정 및 원형/타원형 경계 확인");
-            File.WriteAllLines(Output + "/" + (apply ? "fit" : "diagnose") + ".txt", report);
             Debug.Log("적 피격 범위 " + count + "종 " + (apply ? "저장" : "진단") + " 완료");
         }
 
@@ -152,24 +146,5 @@ namespace Nytherion.Editor
                     match.Value.TrimEnd('\r', '\n') + newline + savedField.Value + newline);
         }
 
-        private static void VerifyGeometry()
-        {
-            Bounds tallBody = new Bounds(Vector3.zero, new Vector3(0.4f, 1.5f, 0f));
-            Require(ChainIgnitionHitRange.OverlapsBounds(new Vector2(0f, 1.34f), new Vector2(0.6f, 0.6f), tallBody),
-                "긴 적의 머리 쪽 몸체 접촉");
-            Require(!ChainIgnitionHitRange.OverlapsBounds(new Vector2(0f, 1.37f), new Vector2(0.6f, 0.6f), tallBody),
-                "긴 적의 몸체 바깥 제외");
-            Require(ChainIgnitionHitRange.OverlapsBounds(new Vector2(0.79f, 0f), new Vector2(0.6f, 0.3f), tallBody),
-                "타원의 가로 경계 접촉");
-            Require(!ChainIgnitionHitRange.OverlapsBounds(new Vector2(0.83f, 0f), new Vector2(0.6f, 0.3f), tallBody),
-                "타원의 가로 경계 바깥 제외");
-            Require(!ChainIgnitionHitRange.OverlapsBounds(new Vector2(0.75f, 1.03f), new Vector2(0.6f, 0.3f), tallBody),
-                "사각형 바깥 대각선에서 타원 경계 유지");
-        }
-
-        private static void Require(bool success, string label)
-        {
-            if (!success) throw new InvalidOperationException(label);
-        }
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEditor;
@@ -11,7 +10,6 @@ namespace Nytherion.Editor
     [InitializeOnLoad]
     public static class TMPDynamicFontAtlasRepair
     {
-        private const string Output = "output/relic-effect-tooltip";
         private static bool pending = true;
 
         static TMPDynamicFontAtlasRepair()
@@ -26,20 +24,11 @@ namespace Nytherion.Editor
 
         private static void Update()
         {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+            if (!pending || EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode) return;
 
-            string request = Output + "/atlas-repair.request";
-            bool requested = File.Exists(request);
-            if (!pending && !requested) return;
             pending = false;
-            if (requested) File.Delete(request);
-            List<string> repaired = RepairLoadedFonts();
-            if (requested)
-            {
-                Directory.CreateDirectory(Output);
-                File.WriteAllLines(Output + "/atlas-repair.txt", repaired);
-            }
+            RepairLoadedFonts();
         }
 
         [MenuItem("Tools/Nytherion/폰트/누락된 TMP 동적 아틀라스 복구")]

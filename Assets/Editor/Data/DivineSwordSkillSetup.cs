@@ -22,7 +22,6 @@ namespace Nytherion.Editor
 {
     public static class DivineSwordSkillSetup
     {
-        public const string Output = "output/divine-sword";
         private const string Root = "Assets/Nytherion/Data/ScriptableObjects/";
         public const string DataPath = Root + "Skill/DivineSword_Skill.asset";
         private const string Sheet = "Assets/Nytherion/Art/Skills/DivineSword/DivineSword_Sheet.png";
@@ -49,7 +48,6 @@ namespace Nytherion.Editor
             Save(relic);
             Sync(LocalizationTables.Skills, LocalizationKeys.SkillName(data.skillID), data.skillName, "Divine Sword");
             Sync(LocalizationTables.Relics, LocalizationKeys.RelicName(relic.relicName), relic.koreanName, relic.englishName);
-            File.WriteAllText(Output + "/name.txt", "PASS: 신성검 스킬·연결 유물 표시 이름 및 번역 연결 완료.");
         }
 
         [MenuItem("Tools/Nytherion/스킬/신성검 아이콘 연결")]
@@ -89,7 +87,6 @@ namespace Nytherion.Editor
         public static void Apply()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            Directory.CreateDirectory(Output);
             Texture2D sheet = Require<Texture2D>(Sheet);
             if (sheet.width != 416 || sheet.height != 224) throw new InvalidOperationException("성검 시트는 104×112 크기의 4열 2행이어야 합니다.");
             WeaponFireEffectAssets.SliceGrid(sheet, new Vector2Int(104, 112), 32f);

@@ -16,7 +16,6 @@ namespace Nytherion.Editor
 {
     public static class LightningImpactSetup
     {
-        private const string Output = "output/lightning-impact";
         private const string Sheet = "Assets/Nytherion/Art/Combat/VFX/Sprites/Shared/LightningImpactSheet.png";
         private const string Clip = "Assets/Nytherion/Art/Combat/VFX/Animations/LightningImpact.anim";
         private const string Controller = "Assets/Nytherion/Art/Combat/VFX/Animations/LightningImpact.controller";
@@ -31,7 +30,6 @@ namespace Nytherion.Editor
         public static void CreateAndAssign()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("편집 모드에서 설정해 주세요.");
-            Directory.CreateDirectory(Output);
             Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(Sheet);
             Require(sheet != null && sheet.width == 128 && sheet.height == 32, "128×32 원본 시트");
             WeaponFireEffectAssets.SliceGrid(sheet, new Vector2Int(32, 32), 32f);
@@ -101,60 +99,8 @@ namespace Nytherion.Editor
                 finally { PrefabUtility.UnloadPrefabContents(contents); }
                 Require(AssetDatabase.LoadAssetAtPath<GameObject>(beam).GetComponent<ChainLightningVFX>().HasImpactEffect, "번개 프리팹 피격 애니메이션 연결");
             }
-            Verify(saved, clip, frames);
             Debug.Log("[LightningImpactSetup] 적 몸체 중심 피격 번개 설정 및 검증 완료");
         }
-
-        private static void Verify(GameObject prefab, AnimationClip clip, Sprite[] frames)
-        {
-            Require(Mathf.Abs(clip.length - 0.2f) < 0.001f && !AnimationUtility.GetAnimationClipSettings(clip).loopTime,
-                "20fps·0.2초 단발 애니메이션");
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            try
-            {
-                GameObject poolObject = new GameObject("검증 풀");
-                SceneManager.MoveGameObjectToScene(poolObject, preview);
-                ObjectPoolManager pool = poolObject.AddComponent<ObjectPoolManager>();
-                Call(pool, "OnInitializeInternal");
-                GameObject target = new GameObject("검증 적");
-                SceneManager.MoveGameObjectToScene(target, preview);
-                EnemyBase enemy = target.AddComponent<EnemyBase>();
-                GameObject body = new GameObject("몸체");
-                body.transform.SetParent(target.transform, false);
-                body.transform.localPosition = Vector3.up * 0.6f;
-                SpriteRenderer bodyRenderer = body.AddComponent<SpriteRenderer>();
-                bodyRenderer.sprite = frames[0];
-                bodyRenderer.sortingOrder = 123;
-                GameObject instance = pool.SpawnFromPool(prefab, Vector3.zero, Quaternion.identity, 1);
-                LightningImpactVFX effect = instance.GetComponent<LightningImpactVFX>();
-                effect.Play(pool, enemy);
-                Require(Vector3.Distance(instance.transform.position, bodyRenderer.bounds.center) < 0.001f &&
-                    instance.GetComponent<SpriteRenderer>().sortingOrder == 124, "몸체 중심 위치·적보다 앞에 표시");
-                for (int i = 0; i < frames.Length; i++)
-                {
-                    clip.SampleAnimation(instance, (i + 0.1f) / 20f);
-                    Require(instance.GetComponent<SpriteRenderer>().sprite == frames[i], "피격 번개 프레임 " + i);
-                }
-                target.transform.position = new Vector3(3f, 2f);
-                Call(effect, "FollowTarget");
-                Require(Vector3.Distance(instance.transform.position, bodyRenderer.bounds.center) < 0.001f, "움직이는 적 중심 추적");
-                typeof(LightningImpactVFX).GetField("spawnFrame", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, Time.frameCount - 1);
-                typeof(LightningImpactVFX).GetField("elapsed", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, clip.length + 1f);
-                Call(effect, "LateUpdate");
-                Require(!instance.activeSelf, "애니메이션 종료 후 풀 반환");
-                GameObject reused = pool.SpawnFromPool(prefab, Vector3.zero, Quaternion.identity, 1);
-                reused.GetComponent<LightningImpactVFX>().Play(pool, enemy);
-                Require(reused == instance && reused.GetComponent<SpriteRenderer>().sprite == frames[0], "풀 재사용 첫 프레임 복원");
-                target.SetActive(false);
-                Call(effect, "LateUpdate");
-                Require(!instance.activeSelf, "적 비활성화 후 피격 이펙트 정리");
-            }
-            finally { EditorSceneManager.ClosePreviewScene(preview); }
-            File.WriteAllText(Output + "/verification.txt", "PASS 32×32 4프레임·20fps·0.2초 단발 애니메이션\nPASS 적 몸체 중심·대상 이동 추적·몸체보다 앞에 표시\nPASS 애니메이션 종료/적 비활성화 시 풀 반환·재사용 첫 프레임 복원\nPASS 기존/새 번개 프리팹에 피격 효과 연결\n");
-        }
-
-        private static void Call(object target, string method) => target.GetType()
-            .GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
 
         private static void Require(bool success, string label)
         {

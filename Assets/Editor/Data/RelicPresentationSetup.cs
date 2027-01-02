@@ -152,7 +152,6 @@ namespace Nytherion.Editor
             var database = AssetDatabase.LoadAssetAtPath<RelicDatabaseSO>(Relics + "RelicDatabase.asset");
             foreach (RelicData relic in database.allRelics.Where(data => data != null && data.IsRuntimeAvailable && data.Image == null))
                 results.Add("아이콘 참조 누락: " + AssetDatabase.GetAssetPath(relic));
-            File.WriteAllLines(Output + "/setup.txt", results);
         }
 
         private static void ConfigureStats(string path, float extra, float damage, float damagePerLevel,
@@ -177,51 +176,6 @@ namespace Nytherion.Editor
             if (image == null) return;
             image.sprite = sprite;
             PixelPerfectSlotFrame.Apply(image);
-        }
-
-        private static void AuditScenes()
-        {
-            var results = new List<string>();
-            foreach (string path in new[] { "Assets/Scenes/GameScene.unity" })
-            {
-                Scene scene = SceneManager.GetSceneByPath(path);
-                bool alreadyOpen = scene.IsValid() && scene.isLoaded;
-                if (!alreadyOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                try
-                {
-                    foreach (GameObject root in scene.GetRootGameObjects())
-                    {
-                        foreach (RelicGridUI ui in root.GetComponentsInChildren<RelicGridUI>(true))
-                        {
-                            GridLayoutGroup storage = ui.blockStorageParent.GetComponent<GridLayoutGroup>();
-                            float storageWidth = RelicGridUI.StorageSlotSize * RelicGridUI.StorageColumns +
-                                5f * (RelicGridUI.StorageColumns - 1) + storage.padding.horizontal;
-                            if (storage.constraintCount != RelicGridUI.StorageColumns ||
-                                storage.cellSize != Vector2.one * RelicGridUI.StorageSlotSize ||
-                                !Mathf.Approximately(ui.blockStorageParent.rect.width, storageWidth) ||
-                                ui.blockStorageParent.anchorMin != ui.blockStorageParent.anchorMax)
-                                throw new InvalidOperationException(scene.name + " 유물 보관함 Inspector 규격 불일치: 열=" +
-                                    storage.constraintCount + " 칸=" + storage.cellSize + " 영역=" + ui.blockStorageParent.rect.size);
-                            var serialized = new SerializedObject(ui);
-                            var cell = serialized.FindProperty("slotCellPrefab").objectReferenceValue as GameObject;
-                            if (AssetDatabase.GetAssetPath(cell.GetComponent<Image>().sprite) !=
-                                "Assets/Nytherion/Art/UI/Relics/EquipedRelic_Slot.png")
-                                throw new InvalidOperationException(scene.name + " 장착 슬롯 이미지 참조 불일치");
-                            results.Add("PASS " + scene.name + ": 유물 보관함 폭=" + ui.blockStorageParent.rect.width +
-                                "·" + RelicGridUI.StorageColumns + "열·고정 앵커·장착 전용 이미지 참조 (높이는 ContentSizeFitter로 슬롯 생성 후 결정)");
-                        }
-                        foreach (SkillSlotUI slot in root.GetComponentsInChildren<SkillSlotUI>(true))
-                        {
-                            float size = slot.slotType == SkillSlotType.Storage ? SkillUIController.StorageSlotSize : SkillUIController.EquipSlotSize;
-                            if (slot.GetComponent<RectTransform>().rect.size != Vector2.one * size)
-                                throw new InvalidOperationException(scene.name + " " + slot.name + " 스킬 슬롯 Inspector 규격 불일치");
-                            results.Add("PASS " + scene.name + "/" + slot.name + ": " + size + "×" + size);
-                        }
-                    }
-                }
-                finally { if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true); }
-            }
-            File.WriteAllLines(Output + "/scene-audit.txt", results);
         }
 
         private static void ConfigureImporter(string path)

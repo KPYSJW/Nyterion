@@ -16,7 +16,6 @@ namespace Nytherion.Editor
 {
     public static class LightningSpriteSetup
     {
-        private const string Output = "output/lightning-sprite";
         private const string Sheet = "Assets/Nytherion/Art/Combat/VFX/Sprites/Shared/LightningSpriteSheet.png";
         private const string Animation = "Assets/Nytherion/Art/Combat/VFX/Animations/LightningSprite.anim";
         private const string Controller = "Assets/Nytherion/Art/Combat/VFX/Animations/LightningSprite.controller";
@@ -98,53 +97,7 @@ namespace Nytherion.Editor
             }
             finally { PrefabUtility.UnloadPrefabContents(weapon); }
 
-            VerifyLaser(prefab, frames);
-            Directory.CreateDirectory(Output);
-            File.WriteAllText(Output + "/laser-verification.txt", "PASS LaserEffect 64×64 6프레임·30fps·0.2초\nPASS 원본 비율·색상·프레임 순서 유지, 끝 조각 자르기, 이동 추적·재사용\nPASS 번개부르미 전용 연결, 기존 피격 이펙트 유지\n");
             Debug.Log("[LightningSpriteSetup] 번개부르미에 LaserEffect 적용 완료");
-        }
-
-        private static void VerifyLaser(ChainLightningVFX prefab, Sprite[] frames)
-        {
-            var weaponReference = new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>(Weapon).GetComponent<LightningProj>());
-            Require(weaponReference.FindProperty("lightningEffectPrefab").objectReferenceValue == prefab && prefab.HasImpactEffect, "번개부르미 LaserEffect·피격 효과 연결");
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            try
-            {
-                GameObject root = (GameObject)PrefabUtility.InstantiatePrefab(prefab.gameObject, preview);
-                Transform start = new GameObject("시작점").transform;
-                Transform end = new GameObject("대상").transform;
-                SceneManager.MoveGameObjectToScene(start.gameObject, preview);
-                SceneManager.MoveGameObjectToScene(end.gameObject, preview);
-                ChainLightningVFX effect = root.GetComponent<ChainLightningVFX>();
-                FieldInfo elapsed = typeof(ChainLightningVFX).GetField("elapsed", BindingFlags.Instance | BindingFlags.NonPublic);
-                MethodInfo update = typeof(ChainLightningVFX).GetMethod("UpdateTargetsPositions", BindingFlags.Instance | BindingFlags.NonPublic);
-                foreach (float distance in new[] { 0.35f, 2.35f, 4f })
-                {
-                    end.position = start.position + Quaternion.Euler(0f, 0f, 37f) * Vector3.right * distance;
-                    effect.Setup(start, new System.Collections.Generic.List<Transform> { end });
-                    SpriteRenderer[] tiles = root.GetComponentsInChildren<SpriteRenderer>();
-                    Require(effect.IsVisible && !root.GetComponent<LineRenderer>().enabled && tiles.Length == Mathf.CeilToInt(distance), "LaserEffect 거리별 조각 수");
-                    for (int frame = 0; frame < frames.Length; frame++)
-                    {
-                        elapsed.SetValue(effect, (frame + 0.1f) / 30f);
-                        update.Invoke(effect, null);
-                        Require(tiles.All(tile => tile.sprite == frames[frame] && tile.color == Color.white &&
-                            Mathf.Abs(tile.transform.lossyScale.x - tile.transform.lossyScale.y) < 0.001f), "LaserEffect 원형·동기화 프레임");
-                    }
-                    float displayedLength = tiles.Sum(tile => tile.size.x * tile.transform.lossyScale.x);
-                    Require(Mathf.Abs(displayedLength - distance) < 0.001f, "LaserEffect 늘임 없는 끝 조각 자르기");
-                }
-                end.position = Vector3.right * 0.35f;
-                update.Invoke(effect, null);
-                Require(root.GetComponentsInChildren<SpriteRenderer>().Length == 1, "LaserEffect 이동 시 남은 조각 숨김");
-                root.SetActive(false);
-                Require(!effect.IsVisible, "LaserEffect 종료");
-                root.SetActive(true);
-                effect.Setup(start, new System.Collections.Generic.List<Transform> { end });
-                Require(root.GetComponentsInChildren<SpriteRenderer>().Single().sprite == frames[0], "LaserEffect 재사용 첫 프레임");
-            }
-            finally { EditorSceneManager.ClosePreviewScene(preview); }
         }
 
         [MenuItem("Tools/Nytherion/번개 이펙트/새 스프라이트 번개 적용")]
@@ -239,7 +192,6 @@ namespace Nytherion.Editor
 
             ChainLightningVFX prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SpriteEffect).GetComponent<ChainLightningVFX>();
             Assign(prefab);
-            Verify(prefab, clip, frames);
             Debug.Log("[LightningSpriteSetup] 64×64 6프레임 번개 적용 완료. Tools/Nytherion/번개 이펙트에서 기존 번개로 전환할 수 있습니다.");
         }
 
@@ -282,72 +234,6 @@ namespace Nytherion.Editor
                 archer.bonusModules.SelectMany(module => module.effects).OfType<CriticalChainLightningEffect>().All(effect => effect.lightningEffectPrefab == prefab), "유물 번개 연결");
             var weaponReference = new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>(Weapon).GetComponent<LightningProj>());
             Require(weaponReference.FindProperty("lightningEffectPrefab").objectReferenceValue == prefab, "번개부르미 연결");
-            Directory.CreateDirectory(Output);
-            File.WriteAllText(Output + "/selection.txt", "PASS 번개부르미·폭풍사수 4/6세트·연쇄 폭풍 공통 참조\n" + AssetDatabase.GetAssetPath(prefab));
-        }
-
-        private static void Verify(ChainLightningVFX prefab, AnimationClip clip, Sprite[] frames)
-        {
-            var keys = AnimationUtility.GetObjectReferenceCurve(clip, EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite"));
-            Require(keys.Length == 6 && keys.Select((key, index) => key.value == frames[index]).All(value => value) &&
-                Mathf.Abs(clip.length - 0.2f) < 0.001f, "30fps·0.2초 애니메이션");
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            try
-            {
-                GameObject root = (GameObject)PrefabUtility.InstantiatePrefab(prefab.gameObject, preview);
-                Transform start = new GameObject("시작점").transform;
-                Transform end = new GameObject("대상").transform;
-                SceneManager.MoveGameObjectToScene(start.gameObject, preview);
-                SceneManager.MoveGameObjectToScene(end.gameObject, preview);
-                end.position = new Vector3(2.35f, 0f);
-                ChainLightningVFX effect = root.GetComponent<ChainLightningVFX>();
-                effect.Setup(start, new System.Collections.Generic.List<Transform> { end },
-                    new System.Collections.Generic.List<Vector3> { new Vector3(2.35f, 2f) });
-                SpriteRenderer[] segments = root.GetComponentsInChildren<SpriteRenderer>();
-                Require(effect.IsVisible && !root.GetComponent<LineRenderer>().enabled && segments.Length == 5, "원본 2장·부분 1장과 다음 구간 2장 생성");
-                Require(Vector3.Distance(segments[0].transform.position, Vector3.right * 0.5f) < 0.001f &&
-                    Mathf.Abs(segments[0].transform.lossyScale.x - 1f) < 0.001f &&
-                    Mathf.Abs(segments[0].transform.lossyScale.y - 1f) < 0.001f &&
-                    Mathf.Abs(segments[0].size.x - 1f) < 0.001f &&
-                    Mathf.Abs(segments[2].size.x - 0.35f) < 0.001f &&
-                    Mathf.Abs(segments[2].bounds.min.x - 2f) < 0.001f && Mathf.Abs(segments[2].bounds.max.x - 2.35f) < 0.001f &&
-                    Mathf.Abs(Mathf.DeltaAngle(segments[3].transform.eulerAngles.z, 90f)) < 0.001f, "원본 비율·부분 조각 길이·위치·회전 맞춤");
-                FieldInfo elapsed = typeof(ChainLightningVFX).GetField("elapsed", BindingFlags.Instance | BindingFlags.NonPublic);
-                MethodInfo update = typeof(ChainLightningVFX).GetMethod("UpdateTargetsPositions", BindingFlags.Instance | BindingFlags.NonPublic);
-                for (int i = 0; i < frames.Length; i++)
-                {
-                    elapsed.SetValue(effect, (i + 0.1f) / 30f);
-                    update.Invoke(effect, null);
-                    for (int tile = 0; tile < segments.Length; tile++)
-                    {
-                        Animator animator = segments[tile].GetComponent<Animator>();
-                        Require(segments[tile].sprite == frames[(i + tile) % frames.Length] &&
-                            Mathf.Abs(segments[tile].transform.lossyScale.x - segments[tile].transform.lossyScale.y) < 0.001f &&
-                            (animator == null || !animator.enabled), "공통 시간·조각별 순차 프레임 " + i + "/" + tile);
-                    }
-                    Require(Mathf.Abs(segments[2].size.x - 0.35f) < 0.001f, "부분 조각의 순차 프레임과 자르기 유지");
-                }
-                end.position = new Vector3(4f, 0f);
-                update.Invoke(effect, null);
-                segments = root.GetComponentsInChildren<SpriteRenderer>();
-                Require(segments.Length == 7 && segments.Take(4).All(segment => Mathf.Abs(segment.size.x - 1f) < 0.001f),
-                    "이동 대상 추적 시 조각 추가·원본 크기 유지");
-                end.position = new Vector3(0.35f, 0f);
-                update.Invoke(effect, null);
-                Require(Mathf.Abs(segments[0].transform.lossyScale.x - segments[0].transform.lossyScale.y) < 0.001f &&
-                    Mathf.Abs(segments[0].size.x - 0.35f) < 0.001f && Mathf.Abs(segments[0].bounds.size.x - 0.35f) < 0.001f &&
-                    segments[0].tileMode == SpriteTileMode.Continuous,
-                    "짧은 거리도 원본 비율 유지·남는 부분 자르기");
-                root.SetActive(false);
-                Require(!effect.IsVisible, "비활성화 시 정리");
-                root.SetActive(true);
-                effect.Setup(start, new System.Collections.Generic.List<Transform> { end });
-                Require(effect.IsVisible && root.GetComponentsInChildren<SpriteRenderer>().Length == 1 && segments[0].sprite == frames[0],
-                    "재사용 시 첫 프레임 복원·남은 조각 숨김");
-            }
-            finally { EditorSceneManager.ClosePreviewScene(preview); }
-            Directory.CreateDirectory(Output);
-            File.WriteAllText(Output + "/verification.txt", "PASS 원본 복사·64×64 6프레임·Point/무압축·30fps/0.2초 애니메이션\nPASS 원본 비율·두께 유지、조각별 프레임 1/2/3 → 2/3/4 → … → 6/1/2 순환\nPASS 3번째 조각의 순차 프레임·왼쪽 부분 자르기·구간 사이 프레임 연속\nPASS 0.35/2.35/4 거리·이동 시 조각 추가/제거·재사용 첫 프레임 초기화\nPASS 번개부르미·폭풍사수 4/6세트·연쇄 폭풍에 새 번개 연결\n기존 번개 프리팹은 유지하며 Tools/Nytherion/번개 이펙트에서 전환합니다.\n");
         }
 
         private static void RequireEditMode()

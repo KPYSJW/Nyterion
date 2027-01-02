@@ -24,13 +24,11 @@ namespace Nytherion.Editor
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Characters/Companions/WispCompanion.prefab";
         private const string EffectPath = "Assets/Prefabs/Gameplay/Combat/VFX/WispPulse.prefab";
         private const string RelicPath = "Assets/Nytherion/Data/ScriptableObjects/Relics/SkillRelics/Wisp.asset";
-        private const string Output = "output/wisp";
         private const float FrameRate = 10f;
 
         [MenuItem("Nytherion/Setup Wisp Companion")]
         public static void Setup()
         {
-            Directory.CreateDirectory(Output);
             EnsureFolder(AnimationRoot);
             Sprite[] frames = ConfigureFrames("Wisp", 48, 48);
             Sprite[] pulses = ConfigureFrames("Wisp_Pulse", 80, 80);
@@ -165,7 +163,6 @@ namespace Nytherion.Editor
                 summon.companionPrefab != prefab || prefab.GetComponent<WispCompanion>() == null ||
                 new SerializedObject(prefab.GetComponent<WispCompanion>()).FindProperty("pulseEffectPrefab").objectReferenceValue != effect)
                 throw new InvalidOperationException("위습 시트 또는 소환·공격 프리팹 연결 실패");
-            File.WriteAllText(Output + "/verification.txt", "PASS 소환수 48×48 8프레임·파동 80×80 8프레임\nPASS 소환·파동 프리팹 연결·유물 DB 및 에픽 가챠 등록\n");
             Debug.Log("[WispCompanionSetup] 위습 유물 생성 및 검증 완료", relic);
         }
 

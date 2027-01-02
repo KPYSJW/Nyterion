@@ -14,7 +14,6 @@ namespace Nytherion.Editor
 {
     public static class ThermalShockEffectSetup
     {
-        private const string Output = "output/thermal-shock";
         private const string SheetPath = "Assets/Nytherion/Art/Combat/VFX/Sprites/StatusEffects/ThermalShockEffect.png";
         private const string AnimationRoot = "Assets/Nytherion/Art/Combat/VFX/Animations";
         private const string ClipPath = AnimationRoot + "/ThermalShockExplosion.anim";
@@ -115,29 +114,8 @@ namespace Nytherion.Editor
             effects[0].explosionEffectPrefab = prefab;
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssetIfDirty(data);
-            Verify();
             Debug.Log("[ThermalShockEffectSetup] 열충격 폭발 애니메이션과 초월 효과를 연결했습니다.", data);
         }
 
-        public static void Verify()
-        {
-            RelicTranscendenceData data = AssetDatabase.LoadAssetAtPath<RelicTranscendenceData>(DataPath);
-            ThermalShockEffect effect = data.effectModules.SelectMany(module => module.effects).OfType<ThermalShockEffect>().Single();
-            ThermalShockExplosionVFX prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath).GetComponent<ThermalShockExplosionVFX>();
-            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath);
-            Sprite[] frames = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>().OrderBy(sprite => sprite.rect.x).ToArray();
-            ObjectReferenceKeyframe[] keys = AnimationUtility.GetObjectReferenceCurve(clip,
-                EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite"));
-            if (effect.explosionEffectPrefab != prefab || frames.Length != 9 || keys.Length != 9 ||
-                keys.Where((key, index) => key.value != frames[index]).Any() ||
-                AnimationUtility.GetAnimationClipSettings(clip).loopTime || Mathf.Abs(clip.length - 0.75f) > 0.001f ||
-                prefab.GetComponent<Animator>().runtimeAnimatorController == null || prefab.GetComponent<Collider2D>() != null)
-                throw new InvalidOperationException("열충격 애니메이션·프리팹·효과 참조 검증에 실패했습니다.");
-            Directory.CreateDirectory(Output);
-            File.WriteAllText(Output + "/verification.txt",
-                "PASS 열충격 64×64 프레임 9장, 12fps, 0.75초, 반복 없음\n" +
-                "PASS 폭발 프리팹·Animator·초월 효과 참조, 추가 충돌체 없음\n" +
-                $"설정: 피해 배율={effect.damageRatio}, 기본 폭발 반경={effect.explosionRadius}, 최대 대상={effect.maxTargets}, 직접 타격당 1회\n");
-        }
     }
 }

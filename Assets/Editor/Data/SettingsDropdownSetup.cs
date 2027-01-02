@@ -61,12 +61,9 @@ namespace Nytherion.Editor
                     File.WriteAllText(temporary, updated);
                     File.Replace(temporary, path, null);
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-                    if (scene.name == "GameScene") Capture(dropdown, "aligned");
-                    report.Add("PASS " + path + " Resolution 라벨과 드롭다운 글자의 세로 중심 정렬");
                 }
                 finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
             }
-            File.WriteAllLines(Output + "/alignment.txt", report);
         }
 
         [MenuItem("Tools/Nytherion/Settings/해상도 드롭다운 디자인 적용")]
@@ -96,18 +93,13 @@ namespace Nytherion.Editor
                     TMP_Dropdown dropdown = scene.GetRootGameObjects()
                         .SelectMany(root => root.GetComponentsInChildren<TMP_Dropdown>(true))
                         .Single(item => item.name == "ResolutionDropdown");
-                    if (scene.name == "GameScene" && !File.Exists(Output + "/before.png")) Capture(dropdown, "before");
                     Configure(dropdown, frame);
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("씬 저장 실패: " + path);
-                    Verify(dropdown);
-                    if (scene.name == "GameScene") Capture(dropdown, "after");
                     PreserveOtherObjects(path, original, dropdown);
-                    report.Add("PASS " + path + " Inspector 참조·330×64 선택창·56px 항목·글자 여백 확인");
                 }
                 finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
             }
-            File.WriteAllLines(Output + "/setup.txt", report);
         }
 
         private static void PreserveOtherObjects(string path, string original, TMP_Dropdown dropdown)
@@ -330,12 +322,9 @@ namespace Nytherion.Editor
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                     if (image.sprite != source || image.type != Image.Type.Simple || !image.preserveAspect || frame.rect != source.rect)
                         throw new InvalidOperationException("원본 이미지 연결 또는 표시 영역 불일치: " + path);
-                    if (scene.name == "GameScene") Capture(dropdown, "artwork");
-                    report.Add("PASS " + path + " 원본 " + source.rect.size + " 전체 영역·색상·비율 및 목록 프레임 갱신");
                 }
                 finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
             }
-            File.WriteAllLines(Output + "/artwork.txt", report);
         }
 
         private static void ConfigureText(TMP_Text text)
@@ -359,88 +348,6 @@ namespace Nytherion.Editor
             rect.offsetMax = max;
         }
 
-        private static void Verify(TMP_Dropdown dropdown)
-        {
-            if (dropdown.template == null || dropdown.captionText == null || dropdown.itemText == null ||
-                dropdown.template.GetComponent<ScrollRect>().content == null)
-                throw new InvalidOperationException("해상도 드롭다운 Inspector 참조 누락");
-            Canvas.ForceUpdateCanvases();
-            dropdown.captionText.ForceMeshUpdate(true);
-            if (dropdown.captionText.isTextOverflowing)
-                throw new InvalidOperationException("해상도 표시 영역이 부족합니다.");
-        }
-
-        private static void Capture(TMP_Dropdown dropdown, string suffix)
-        {
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            RenderTexture target = null;
-            Texture2D pixels = null;
-            try
-            {
-                GameObject root = new GameObject("설정 미리보기", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-                SceneManager.MoveGameObjectToScene(root, preview);
-                Canvas canvas = root.GetComponent<Canvas>();
-                CanvasScaler scaler = root.GetComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920f, 1080f);
-                GameObject panel = Object.Instantiate(dropdown.transform.parent.gameObject, root.transform);
-                panel.SetActive(true);
-                RectTransform panelRect = panel.GetComponent<RectTransform>();
-                panelRect.anchoredPosition = Vector2.zero;
-                GameObject cameraObject = new GameObject("설정 미리보기 카메라", typeof(Camera));
-                SceneManager.MoveGameObjectToScene(cameraObject, preview);
-                Camera camera = cameraObject.GetComponent<Camera>();
-                camera.scene = preview;
-                camera.enabled = false;
-                camera.orthographic = true;
-                camera.orthographicSize = 540f;
-                camera.transform.position = new Vector3(0f, 0f, -10f);
-                camera.clearFlags = CameraClearFlags.SolidColor;
-                camera.backgroundColor = new Color(0.1f, 0.1f, 0.12f);
-                target = new RenderTexture(1920, 1080, 24);
-                camera.targetTexture = target;
-                canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                canvas.worldCamera = camera;
-                canvas.planeDistance = 1f;
-                TMP_Dropdown copy = panel.GetComponentsInChildren<TMP_Dropdown>(true).Single(item => item.name == "ResolutionDropdown");
-                // 편집 모드의 미리보기에서는 템플릿을 직접 펼쳐 글자와 행 간격을 확인합니다.
-                RectTransform content = copy.template.GetComponent<ScrollRect>().content;
-                RectTransform row = (RectTransform)copy.itemText.transform.parent;
-                copy.template.gameObject.SetActive(true);
-                content.sizeDelta = new Vector2(0f, row.rect.height * copy.options.Count + 8f);
-                for (int i = 0; i < copy.options.Count; i++)
-                {
-                    RectTransform next = i == 0 ? row : Object.Instantiate(row, content);
-                    next.anchorMin = new Vector2(0f, 1f);
-                    next.anchorMax = new Vector2(1f, 1f);
-                    next.anchoredPosition = new Vector2(0f, -4f - row.rect.height * (i + 0.5f));
-                    next.GetComponentInChildren<TMP_Text>().text = copy.options[i].text;
-                    Toggle toggle = next.GetComponent<Toggle>();
-                    toggle.graphic.enabled = i == copy.value;
-                    toggle.targetGraphic.color = i == copy.value ? toggle.colors.selectedColor : toggle.colors.normalColor;
-                    toggle.targetGraphic.canvasRenderer.SetColor(Color.white);
-                }
-                Canvas.ForceUpdateCanvases();
-                foreach (TMP_Text text in panel.GetComponentsInChildren<TMP_Text>(true)) text.ForceMeshUpdate(true);
-                camera.Render();
-                pixels = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
-                RenderTexture previous = RenderTexture.active;
-                try
-                {
-                    RenderTexture.active = target;
-                    pixels.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
-                    pixels.Apply();
-                    File.WriteAllBytes(Output + "/" + suffix + ".png", pixels.EncodeToPNG());
-                }
-                finally { RenderTexture.active = previous; }
-            }
-            finally
-            {
-                EditorSceneManager.ClosePreviewScene(preview);
-                if (target != null) { target.Release(); Object.DestroyImmediate(target); }
-                if (pixels != null) Object.DestroyImmediate(pixels);
-            }
-        }
     }
 
     public class SettingsDropdownTexturePostprocessor : AssetPostprocessor

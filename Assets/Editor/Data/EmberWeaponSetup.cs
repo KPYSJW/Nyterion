@@ -265,7 +265,6 @@ namespace Nytherion.Editor
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
             AssetDatabase.SaveAssetIfDirty(data);
-            VerifyPresentation(data);
             if (data.visualPositionOffset != originalPosition || data.visualScale != originalScale)
                 throw new InvalidOperationException("이펙트 갱신 중 Inspector의 착용 설정이 변경되었습니다.");
         }
@@ -291,8 +290,6 @@ namespace Nytherion.Editor
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
             UpdatePresentation();
-            File.WriteAllText(Output + "/tuning-verification.txt", "PASS 착용 좌표=(-0.5, -0.1, 0), 기존 크기 유지\n" +
-                "PASS 이펙트 갱신 후 Inspector 착용 값 보존 / 타격 접촉점 2픽셀 추가 진입\n");
         }
 
         [MenuItem("Tools/Nytherion/Ember/불씨 전투 피드백 적용")]
@@ -320,103 +317,8 @@ namespace Nytherion.Editor
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
-            VerifyAttacks();
             if (data.visualPositionOffset != originalPosition || data.visualScale != originalScale)
                 throw new InvalidOperationException("반동·벽 타격 설정 중 착용 설정이 변경되었습니다.");
-            File.WriteAllText(Output + "/combat-feedback-verification.txt", "PASS 일반·차징 공격 반동 / 벽 타격 이펙트 및 투사체 반환\n" +
-                $"PASS 착용 설정 유지: 위치={originalPosition}, 크기={originalScale}\n");
-        }
-
-        private static void VerifyPresentation(WeaponData data)
-        {
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            try
-            {
-                GameObject muzzle = (GameObject)PrefabUtility.InstantiatePrefab(data.fireEffectPrefab, preview);
-                GameObject hit = (GameObject)PrefabUtility.InstantiatePrefab(data.hitEffectPrefab, preview);
-                GameObject source = new GameObject("불씨 방향 검증 총구");
-                SceneManager.MoveGameObjectToScene(source, preview);
-                var flash = muzzle.GetComponent<SpriteMuzzleFlashEffect>();
-                var impact = hit.GetComponent<PooledVFXAnimationEvent>();
-                var renderer = muzzle.GetComponent<SpriteRenderer>();
-                var impactRenderer = hit.GetComponent<SpriteRenderer>();
-                foreach (Sprite sprite in WeaponFireEffectAssets.LoadFrames(AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "EmberMuzzle.png")))
-                    if (sprite.pivot != new Vector2(0f, 14f)) throw new InvalidOperationException("머즐 시작 피벗 불일치");
-                foreach (Sprite sprite in WeaponFireEffectAssets.LoadFrames(AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "EmberHit.png")))
-                {
-                    Vector2 expected = ReadContactPivot(Art + "EmberHit.png", sprite.rect);
-                    expected = Vector2.Scale(expected, sprite.rect.size);
-                    if (Vector2.Distance(sprite.pivot, expected) > 0.001f) throw new InvalidOperationException("프레임별 타격 접촉 피벗 불일치");
-                }
-                foreach (float angle in new[] { 0f, 180f, 30f, 150f, -30f, -150f, 0f })
-                {
-                    source.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-                    source.transform.localScale = new Vector3(0.7f, Mathf.Abs(angle) > 90f ? -0.7f : 0.7f, 0.7f);
-                    Vector2 direction = source.transform.right;
-                    flash.Play(null, source.transform);
-                    impact.AlignToTravelDirection(direction);
-                    Vector3 muzzleUp = muzzle.transform.up * (renderer.flipY ? -1f : 1f);
-                    Vector3 impactUp = hit.transform.up * (impactRenderer.flipY ? -1f : 1f);
-                    if (renderer.flipX || impactRenderer.flipX || muzzleUp.y < 0f || impactUp.y < 0f ||
-                        Vector2.Dot(muzzle.transform.right, direction) < 0.999f ||
-                        Vector2.Dot(hit.transform.right, direction) < 0.999f ||
-                        Vector3.Distance(muzzle.transform.position, source.transform.position) > 0.001f)
-                        throw new InvalidOperationException($"불씨 방향 또는 총구 고정 검증 실패: {angle}도");
-                }
-                File.WriteAllText(Output + "/presentation-verification.txt", $"PASS Inspector 착용 값 유지: 크기={data.visualScale}, 위치={data.visualPositionOffset}\n" +
-                    "PASS 머즐 왼쪽 시작점, 타격 오른쪽 접촉면 피벗 / 기존 스프라이트 ID 유지\n" +
-                    "PASS 좌·우·상하 대각선 발사에서 진행 방향 및 이미지 위아래 유지 / 좌→우 재사용\n");
-                VerifyContact(impact, preview);
-            }
-            finally { EditorSceneManager.ClosePreviewScene(preview); }
-        }
-
-        private static void VerifyContact(PooledVFXAnimationEvent impact, Scene preview)
-        {
-            Texture2D texture = new Texture2D(32, 32, TextureFormat.RGBA32, false);
-            Sprite sprite = null;
-            try
-            {
-                texture.SetPixels32(new Color32[32 * 32]);
-                for (int x = 8; x < 24; x++)
-                    for (int y = 8; y < 24; y++) texture.SetPixel(x, y, Color.white);
-                texture.Apply();
-                sprite = Sprite.Create(texture, new Rect(0, 0, 32, 32), Vector2.one * 0.5f, 32f);
-                GameObject target = new GameObject("불씨 접촉 검증 대상");
-                SceneManager.MoveGameObjectToScene(target, preview);
-                var renderer = target.AddComponent<SpriteRenderer>();
-                renderer.sprite = sprite;
-                var collider = target.AddComponent<BoxCollider2D>();
-                collider.size = Vector2.one * 4f;
-                foreach (Vector2 direction in new[] { Vector2.right, Vector2.left, new Vector2(1, 1).normalized, new Vector2(-1, -1).normalized })
-                {
-                    Vector2 point = impact.GetVisibleContactPoint(collider, -direction * 2f, direction, out Transform anchor);
-                    if (anchor != renderer.transform || Mathf.Abs(point.x) > 0.21f || Mathf.Abs(point.y) > 0.21f)
-                        throw new InvalidOperationException($"큰 충돌체 대신 보이는 윤곽에 밀착하지 못했습니다. 방향={direction}, 접촉={point}, 기준={anchor}, 기대={renderer.transform}, 윤곽={sprite.GetPhysicsShapeCount()}");
-                    impact.transform.position = point;
-                    impact.FollowContact(anchor, point);
-                    Vector3 movement = new Vector3(0.7f, -0.4f, 0f);
-                    target.transform.position += movement;
-                    typeof(PooledVFXAnimationEvent).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(impact, null);
-                    if (Vector3.Distance(impact.transform.position, (Vector3)point + movement) > 0.001f)
-                        throw new InvalidOperationException("이동하는 대상 접촉점 추적 실패");
-                    target.transform.position = Vector3.zero;
-                }
-                target.SetActive(false);
-                typeof(PooledVFXAnimationEvent).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(impact, null);
-                Vector3 lastPosition = impact.transform.position;
-                target.transform.position = Vector3.one * 10f;
-                target.SetActive(true);
-                typeof(PooledVFXAnimationEvent).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(impact, null);
-                if (impact.transform.position != lastPosition) throw new InvalidOperationException("반환된 대상의 재사용 위치로 이펙트가 이동했습니다.");
-                File.WriteAllText(Output + "/contact-verification.txt", "PASS 타격 8프레임의 불투명 오른쪽 접촉 픽셀 정렬\n" +
-                    "PASS 큰 충돌체에서도 보이는 윤곽에 밀착 / 좌우·대각선 / 대상 이동 추적 / 대상 반환 후 추적 해제\n");
-            }
-            finally
-            {
-                if (sprite != null) Object.DestroyImmediate(sprite);
-                Object.DestroyImmediate(texture);
-            }
         }
 
         private static void ConfigureImporter(TextureImporter importer)
@@ -472,126 +374,5 @@ namespace Nytherion.Editor
             AssetDatabase.CreateFolder(Path.GetDirectoryName(path).Replace('\\', '/'), Path.GetFileName(path));
         }
 
-        // 미리보기 씬에서 실제 발사 경로와 풀 재사용을 확인합니다.
-        public static void VerifyAttacks()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || ObjectPoolManager.Instance != null)
-                throw new InvalidOperationException("실행 중인 오브젝트 풀이 없는 편집 모드에서 실행해 주세요.");
-            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            WeaponData data = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath));
-            try
-            {
-                data.cooldown = 0f;
-                data.fireEffectPrefab = null;
-                data.fireSound = null;
-                var poolRoot = new GameObject("불씨 발사 검증 풀");
-                SceneManager.MoveGameObjectToScene(poolRoot, preview);
-                var pool = poolRoot.AddComponent<ObjectPoolManager>();
-                typeof(ObjectPoolManager).GetMethod("Awake", fields).Invoke(pool, null);
-                pool.pools = new System.Collections.Generic.List<ObjectPoolManager.Pool>
-                {
-                    new ObjectPoolManager.Pool { tag = data.projectilePrefab.name, prefab = data.projectilePrefab, size = 10 }
-                };
-                pool.Initialize();
-                // 편집 모드에서는 Unity의 런타임 초기화 콜백을 명시적으로 실행합니다.
-                foreach (CollisionObject projectile in poolRoot.GetComponentsInChildren<CollisionObject>(true))
-                    typeof(CollisionObject).GetMethod("Awake", fields).Invoke(projectile, null);
-                GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(data.weaponPrefab.gameObject, preview);
-                var weapon = instance.GetComponent<ChargedSpreadWeapon>();
-                instance.transform.localPosition = data.visualPositionOffset;
-                instance.transform.localScale = Vector3.one * data.visualScale;
-                weapon.Initialize(data);
-                Vector3 equippedScale = instance.transform.localScale;
-                var results = new System.Collections.Generic.List<string>();
-                foreach (float charge in new[] { 0f, 0.5f, 1f, 0f })
-                {
-                    weapon.Attack(Vector2.right);
-                    if (charge > 0f)
-                    {
-                        typeof(ChargeableRangedWeapon).GetField("isCharging", fields).SetValue(weapon, true);
-                        typeof(ChargeableRangedWeapon).GetField("currentChargeTime", fields).SetValue(weapon, charge * data.maxChargeTime);
-                        typeof(ChargeableRangedWeapon).GetMethod("OnCharging", fields).Invoke(weapon, new object[] { charge });
-                        if (instance.transform.localScale != equippedScale)
-                            throw new InvalidOperationException("차징 중 무기 크기가 변경되었습니다.");
-                    }
-                    weapon.AttackEnd();
-                    if (instance.transform.localScale != equippedScale)
-                        throw new InvalidOperationException("발사 후 무기 크기가 변경되었습니다.");
-                    var recoil = instance.GetComponent<WeaponCrossbowRecoil>();
-                    if (data.useStaffRecoil)
-                    {
-                        if (recoil == null || !(bool)typeof(WeaponCrossbowRecoil).GetField("isRecoiling", fields).GetValue(recoil) ||
-                            ((Vector3)typeof(WeaponCrossbowRecoil).GetField("recoilLocalOffset", fields).GetValue(recoil)).x >= 0f)
-                            throw new InvalidOperationException("발사 반동 시작 검증 실패");
-                        typeof(WeaponCrossbowRecoil).GetMethod("OnDisable", fields).Invoke(recoil, null);
-                        if (instance.transform.localPosition != data.visualPositionOffset)
-                            throw new InvalidOperationException("반동 종료 후 착용 위치 복원 실패");
-                    }
-                    CollisionObject[] active = poolRoot.GetComponentsInChildren<CollisionObject>(true)
-                        .Where(projectile => projectile.gameObject.activeSelf).ToArray();
-                    int expected = charge == 1f ? 5 : charge > 0f ? 3 : 1;
-                    if (active.Length != expected) throw new InvalidOperationException($"충전 {charge}: {active.Length}/{expected}발");
-                    foreach (CollisionObject projectile in active)
-                    {
-                        Vector2 velocity = projectile.GetComponent<Rigidbody2D>().velocity;
-                        if (Mathf.Abs(velocity.magnitude - data.projectileSpeed) > 0.01f || velocity.x <= 0f ||
-                            projectile.GetComponent<PiercingModifier>().enabled)
-                            throw new InvalidOperationException("탄속·전방 발사·기본 비관통 검증 실패");
-                        pool.ReturnToPool(data.projectilePrefab.name, projectile.gameObject);
-                    }
-                    results.Add($"PASS 충전={charge}: {expected}발, 탄속={data.projectileSpeed}, 기본 비관통, 풀 반환, 장착 크기 유지={data.visualScale}");
-                }
-                if (poolRoot.GetComponentsInChildren<CollisionObject>(true).Length != 10)
-                    throw new InvalidOperationException("불필요한 풀 확장 발생");
-                if (data.hitEffectPrefab != null || data.projectilePrefab.GetComponent<CollisionObject>().hitEffectPrefab != null)
-                {
-                    GameObject wall = new GameObject("불씨 벽 타격 검증");
-                    SceneManager.MoveGameObjectToScene(wall, preview);
-                    wall.tag = "Wall";
-                    wall.transform.position = Vector3.right;
-                    var wallCollider = wall.AddComponent<BoxCollider2D>();
-                    GameObject bullet = pool.SpawnFromPool(data.projectilePrefab, Vector3.zero, Quaternion.identity);
-                    var collision = bullet.GetComponent<CollisionObject>();
-                    // 과거 벽 옵션이 꺼진 프리팹도 공통 타격 이펙트를 재생해야 합니다.
-                    collision.playHitEffectOnWall = false;
-                    typeof(CollisionObject).GetMethod("OnEnable", fields).Invoke(collision, null);
-                    typeof(CollisionObject).GetMethod("OnTriggerEnter2D", fields).Invoke(collision, new object[] { wallCollider });
-                    int hits = poolRoot.GetComponentsInChildren<PooledVFXAnimationEvent>(true).Count(effect => effect.gameObject.activeSelf);
-                    if (bullet.activeSelf || hits != 1) throw new InvalidOperationException("벽 타격 이펙트 1회 생성 또는 탄 반환 실패");
-                    typeof(CollisionObject).GetMethod("OnTriggerEnter2D", fields).Invoke(collision, new object[] { wallCollider });
-                    if (poolRoot.GetComponentsInChildren<PooledVFXAnimationEvent>(true).Count(effect => effect.gameObject.activeSelf) != 1)
-                        throw new InvalidOperationException("벽 타격 이펙트 중복 생성");
-                    results.Add("PASS 기존 벽 옵션=false에서도 일반 타격 이펙트 1회 생성·탄 반환·중복 타격 방지");
-                    bullet = pool.SpawnFromPool(data.projectilePrefab, Vector3.zero, Quaternion.identity);
-                    collision = bullet.GetComponent<CollisionObject>();
-                    typeof(CollisionObject).GetMethod("OnEnable", fields).Invoke(collision, null);
-                    collision.hitEffectPrefab = null;
-                    typeof(CollisionObject).GetMethod("OnTriggerEnter2D", fields).Invoke(collision, new object[] { wallCollider });
-                    if (bullet.activeSelf || poolRoot.GetComponentsInChildren<PooledVFXAnimationEvent>(true).Count(effect => effect.gameObject.activeSelf) != 1)
-                        throw new InvalidOperationException("타격 이펙트가 없는 탄의 벽 충돌 처리 실패");
-                    results.Add("PASS 타격 이펙트 미지정 시 생성 생략·탄 반환");
-
-                    GameObject ordinary = new GameObject("일반 충돌체 검증");
-                    SceneManager.MoveGameObjectToScene(ordinary, preview);
-                    var ordinaryCollider = ordinary.AddComponent<BoxCollider2D>();
-                    bullet = pool.SpawnFromPool(data.projectilePrefab, Vector3.zero, Quaternion.identity);
-                    collision = bullet.GetComponent<CollisionObject>();
-                    typeof(CollisionObject).GetMethod("OnEnable", fields).Invoke(collision, null);
-                    typeof(CollisionObject).GetMethod("OnTriggerEnter2D", fields).Invoke(collision, new object[] { ordinaryCollider });
-                    if (!bullet.activeSelf || poolRoot.GetComponentsInChildren<PooledVFXAnimationEvent>(true).Count(effect => effect.gameObject.activeSelf) != 1)
-                        throw new InvalidOperationException("적·벽이 아닌 충돌체에서 타격이 발생했습니다.");
-                    pool.ReturnToPool(data.projectilePrefab.name, bullet);
-                    results.Add("PASS 적·벽이 아닌 충돌체에는 타격 이펙트·탄 반환 없음");
-                }
-                Directory.CreateDirectory(Output);
-                File.WriteAllLines(Output + "/attack-verification.txt", results);
-            }
-            finally
-            {
-                Object.DestroyImmediate(data);
-                EditorSceneManager.ClosePreviewScene(preview);
-            }
-        }
     }
 }

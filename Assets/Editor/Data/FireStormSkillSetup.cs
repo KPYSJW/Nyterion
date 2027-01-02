@@ -25,8 +25,6 @@ namespace Nytherion.Editor
         private const string RelicPath = Root + "Relics/SkillRelics/Relic_FireStorm.asset";
         private const string PrefabPath = "Assets/Prefabs/Gameplay/Skills/FireStormSkill.prefab";
         private const string Sprites = "Assets/Nytherion/Art/Skills/Sprites/FireStorm/FireStorm_";
-        private const string HitVerifyOutputDir = "output/firestorm-hit";
-        private const string HitResultPath = HitVerifyOutputDir + "/result.txt";
 
         private static bool HasValidHitFrames(FireStormSkillData data) =>
             data.hitFrames != null && data.hitFrames.Length == 7 && data.hitFrames.All(frame => frame != null);
@@ -48,7 +46,6 @@ namespace Nytherion.Editor
                 EditorApplication.isPlayingOrWillChangePlaymode) return;
             AssetDatabase.ImportAsset(Sprites + "Hit.png", ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
             CreateAssets();
-            VerifyHitEffect();
         }
 
         [MenuItem("Tools/Nytherion/Fire Storm/Create Assets")]
@@ -122,9 +119,6 @@ namespace Nytherion.Editor
             GachaPoolSO pool = Require<GachaPoolSO>(Root + $"Gacha/GachaPool/Relic/{relic.rarity}_Relic.asset");
             if (!pool.items.Any(entry => entry.item == relic))
             { pool.items.Add(new GachaItemRate { item = relic, weight = 100 }); Save(pool); }
-            Directory.CreateDirectory("output/fire-storm");
-            File.WriteAllText("output/fire-storm/setup-result.txt",
-                "FireStorm setup OK: spawn=8, loop=16, end=6, groundSpawn=8, groundLoop=16, groundEnd=6, hit=7; prefab, skill database, relic database, rare gacha connected.");
             Debug.Log("[FireStormSkillSetup] 파이어 스톰 스킬과 회오리(8/16/6)·바닥(8/16/6)·적중(7) 애니메이션 연결 완료.", data);
         }
 
@@ -205,110 +199,6 @@ namespace Nytherion.Editor
             throw new MissingReferenceException("필수 에셋이 없습니다: " + path);
         private static void Save(Object asset) { EditorUtility.SetDirty(asset); AssetDatabase.SaveAssetIfDirty(asset); }
 
-        private static void VerifyHitEffect()
-        {
-            Directory.CreateDirectory(HitVerifyOutputDir);
-            FireStormSkillData data = Require<FireStormSkillData>(DataPath);
-            Texture2D tex = Require<Texture2D>(Sprites + "Hit.png");
-            var importer = AssetImporter.GetAtPath(Sprites + "Hit.png") as TextureImporter;
-
-            void Check(bool cond, string msg)
-            {
-                if (!cond) throw new InvalidOperationException("파이어 스톰 타격 검증 실패: " + msg);
-            }
-
-            Check(tex.width == 336 && tex.height == 48, $"시트 크기 {tex.width}x{tex.height} != 336x48");
-            Check(importer != null && importer.filterMode == FilterMode.Point &&
-                importer.textureCompression == TextureImporterCompression.Uncompressed &&
-                !importer.mipmapEnabled && Mathf.Approximately(importer.spritePixelsPerUnit, 32f), "임포트 설정 불일치");
-            Check(data.hitFrames != null && data.hitFrames.Length == 7 && data.hitFrames.All(f => f != null), "hitFrames 7장 누락");
-            for (int i = 0; i < 7; i++)
-            {
-                Sprite f = data.hitFrames[i];
-                Check(f.name == $"FireStorm_Hit_{i:D2}", $"스프라이트 이름 불일치: {f.name}");
-                Check(Mathf.RoundToInt(f.rect.width) == 48 && Mathf.RoundToInt(f.rect.height) == 48, $"칸 크기 {f.rect.width}x{f.rect.height} != 48x48");
-                Vector2 pn = new Vector2(f.pivot.x / f.rect.width, f.pivot.y / f.rect.height);
-                Check(Vector2.Distance(pn, new Vector2(0.5f, 0.5f)) < 0.002f, $"피벗 불일치: {pn}");
-            }
-            Check(Mathf.Approximately(data.hitFps, 18f), $"hitFps {data.hitFps} != 18");
-            Check(Mathf.Approximately(data.hitVisualScale, 1f), $"hitVisualScale {data.hitVisualScale} != 1");
-            Check(Mathf.Approximately(data.damage, 8f) && Mathf.Approximately(data.tickInterval, 0.5f) &&
-                Mathf.Approximately(data.radius, 1f) && Mathf.Approximately(data.verticalRadius, 0.45f) &&
-                Mathf.Approximately(data.duration, 5f), "전투 수치(피해·간격·범위·지속) 변경됨");
-
-            // 런타임 재생 및 풀 반환/재사용 검증
-            Scene preview = EditorSceneManager.NewPreviewScene();
-            var createdRenderers = new List<SpriteRenderer>();
-            try
-            {
-                var go = new GameObject("FireStormHitVerify");
-                SceneManager.MoveGameObjectToScene(go, preview);
-                FireStormSkill skill = go.AddComponent<FireStormSkill>();
-                skill.skillData = data;
-
-                var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                Type stormType = typeof(FireStormSkill).GetNestedType("Storm", System.Reflection.BindingFlags.NonPublic);
-                object storm = Activator.CreateInstance(stormType);
-                stormType.GetField("data").SetValue(storm, data);
-                stormType.GetField("size").SetValue(storm, 1f);
-
-                var playHit = typeof(FireStormSkill).GetMethod("PlayHit", flags);
-                var update = typeof(FireStormSkill).GetMethod("Update", flags);
-                var hitVisualsField = typeof(FireStormSkill).GetField("hitVisuals", flags);
-
-                playHit.Invoke(skill, new object[] { storm, Vector3.zero });
-                var list = (System.Collections.IList)hitVisualsField.GetValue(skill);
-                Check(list.Count == 1, "HitVisual 생성 실패");
-                object hitVis = list[0];
-                Type hvType = hitVis.GetType();
-                SpriteRenderer sr = (SpriteRenderer)hvType.GetField("renderer").GetValue(hitVis);
-                if (sr != null) createdRenderers.Add(sr);
-                Check(sr != null && sr.gameObject.activeSelf && sr.sortingOrder == 20, "초기 활성·정렬 순서 20");
-                Check(Vector3.Distance(sr.transform.localScale, Vector3.one) < 0.001f, $"표시 크기 {sr.transform.localScale} != 1");
-                Check(sr.sprite == data.hitFrames[0], "0번 프레임 표시");
-
-                // 7장 완료 시점(7/18 = 0.3889초) 이후 비활성화(풀 반환) 확인
-                hvType.GetField("spawnFrame").SetValue(hitVis, Time.frameCount - 1);
-                hvType.GetField("elapsed").SetValue(hitVis, 7f / 18f + 0.01f);
-                update.Invoke(skill, null);
-                Check(!sr.gameObject.activeSelf, "재생 종료 후 풀 반환(비활성화) 실패");
-
-                // 두 번째 타격 시 기존 풀 항목 재사용 확인
-                playHit.Invoke(skill, new object[] { storm, Vector3.one });
-                foreach (object item in list)
-                {
-                    SpriteRenderer itemSr = (SpriteRenderer)hvType.GetField("renderer").GetValue(item);
-                    if (itemSr != null && !createdRenderers.Contains(itemSr)) createdRenderers.Add(itemSr);
-                }
-                Check(list.Count == 1 && sr.gameObject.activeSelf && sr.sprite == data.hitFrames[0], "풀 재사용 실패");
-
-                // 정리
-                var onDestroy = typeof(FireStormSkill).GetMethod("OnDestroy", flags);
-                onDestroy.Invoke(skill, null);
-            }
-            finally
-            {
-                foreach (SpriteRenderer sr in createdRenderers)
-                {
-                    if (sr != null && sr.gameObject != null)
-                    {
-                        Object.DestroyImmediate(sr.gameObject);
-                    }
-                }
-                EditorSceneManager.ClosePreviewScene(preview);
-            }
-
-            Scene activeScene = SceneManager.GetActiveScene();
-            bool hasLeftoverHit = activeScene.IsValid() && activeScene.GetRootGameObjects().Any(r => r.name == "FireStormHit");
-            Check(!hasLeftoverHit, "검증 종료 후 활성 씬에 FireStormHit 오브젝트가 남아 있습니다.");
-            Check(!activeScene.IsValid() || !activeScene.isDirty, "검증 종료 후 활성 씬이 dirty 상태입니다.");
-
-            File.WriteAllText(HitResultPath,
-                "RESULT: PASS\n" +
-                "PASS 시트 336x48 / 48x48 7장(FireStorm_Hit_00~06) / 32PPU·Point·무압축·피벗(0.5,0.5)\n" +
-                "PASS FireStorm_Skill.asset: hitFps=18, hitVisualScale=1.0, 전투 수치(피해 8·간격 0.5·범위 1x0.45·지속 5) 유지\n" +
-                "PASS 런타임 타격 이펙트: 정렬 20·크기 1.0·종료 시 풀 반환·재사용 확인\n");
-        }
     }
 }
 

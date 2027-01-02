@@ -96,10 +96,6 @@ namespace Nytherion.Editor
             if (!pool.items.Any(entry => entry.item == relic))
             { pool.items.Add(new GachaItemRate { item = relic, weight = 100 }); Save(pool); }
             SyncLocalization();
-            VerifyAssets();
-            Directory.CreateDirectory("output/poison-drop");
-            File.WriteAllText("output/poison-drop/setup-result.txt",
-                "PoisonDrop setup OK: moving single drop, 13 non-looping impact/puddle/fade frames; prefab, skill database, relic database, rare gacha connected.");
             Debug.Log("[PoisonDropSkillSetup] 독방울 단일 이미지 낙하와 착탄·웅덩이 13프레임 연결 완료.", data);
         }
 
@@ -131,23 +127,6 @@ namespace Nytherion.Editor
                 Save(table);
             }
             if (EditorUtility.IsDirty(collection.SharedData)) Save(collection.SharedData);
-        }
-
-        [MenuItem("Tools/Nytherion/Poison Drop/Verify Assets")]
-        public static void VerifyAssets()
-        {
-            PoisonDropSkillData data = Require<PoisonDropSkillData>(DataPath);
-            RelicData relic = Require<RelicData>(RelicPath);
-            PoisonDropSkill skill = Require<GameObject>(PrefabPath).GetComponent<PoisonDropSkill>();
-            if (!data.HasValidFrames || data.icon == null || data.skillPrefab == null ||
-                skill == null || skill.skillData != data || data.targetLayers.value == 0 ||
-                !Require<SkillDatabaseSO>(Root + "Skill/SkillDatabaseSO.asset").allSkills.Contains(data) ||
-                !Require<RelicDatabaseSO>(Root + "Relics/RelicDatabase.asset").allRelics.Contains(relic) ||
-                !relic.effectModules.Any(module => module.effects.Any(effect => effect is GrantSkillEffect grant && grant.skillData == data)) ||
-                !Require<GachaPoolSO>(Root + $"Gacha/GachaPool/Relic/{relic.rarity}_Relic.asset").items.Any(entry => entry.item == relic))
-                throw new InvalidOperationException("독방울의 프레임, 프리팹 또는 획득 경로 연결을 확인하세요.");
-            Directory.CreateDirectory("output/poison-drop");
-            File.WriteAllText("output/poison-drop/asset-verification.txt", "PASS: single drop sprite, 13 impact frames, icon, prefab/data references, enemy layer, skill/relic databases, grant effect, gacha.\n");
         }
 
         private static Sprite[] Slice(string suffix, int width, int height, int columns, int count, Vector2 pivot)

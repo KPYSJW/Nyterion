@@ -39,30 +39,6 @@ namespace Nytherion.Editor
             if (EditorApplication.isPlaying)
                 foreach (QuickSlotUI slot in UnityEngine.Object.FindObjectsOfType<QuickSlotUI>(true))
                     slot.SetSkill(slot.CurrentSkill);
-            File.WriteAllText(Output + "/color-result.txt", "PASS Q/R/E 배경 #2B211C 적용, 크기와 위치 유지");
-        }
-
-        private static void InspectLayout()
-        {
-            var report = new System.Text.StringBuilder();
-            report.AppendLine("playing=" + EditorApplication.isPlaying);
-            foreach (QuickSlotUI slot in UnityEngine.Object.FindObjectsOfType<QuickSlotUI>(true))
-            {
-                report.AppendLine(slot.name + " scene=" + slot.gameObject.scene.path);
-                var data = new SerializedObject(slot);
-                Image background = data.FindProperty("skillIconBackground").objectReferenceValue as Image;
-                foreach (Image image in new[] { slot.GetComponent<Image>(), background, slot.IconImage })
-                {
-                    if (image == null) continue;
-                    Canvas canvas = image.canvas;
-                    Camera camera = canvas != null && canvas.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.rootCanvas.worldCamera : null;
-                    Rect adjusted = image.GetPixelAdjustedRect();
-                    Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, image.rectTransform.TransformPoint(adjusted.min));
-                    Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, image.rectTransform.TransformPoint(adjusted.max));
-                    report.AppendLine(image.name + " local=" + image.rectTransform.rect.ToString("F5") + " pos=" + image.rectTransform.anchoredPosition.ToString("F5") + " adjusted=" + adjusted.ToString("F5") + " screenMin=" + min.ToString("F5") + " screenMax=" + max.ToString("F5") + " canvasScale=" + (canvas != null ? canvas.scaleFactor : 0f) + " pixelPerfect=" + (canvas != null && canvas.pixelPerfect));
-                }
-            }
-            File.WriteAllText(Output + "/inspection.txt", report.ToString());
         }
 
         [MenuItem("Tools/Nytherion/Skills/QRE 개별 슬롯 배경 적용")]
@@ -126,8 +102,6 @@ namespace Nytherion.Editor
                 }
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
-                File.WriteAllText(Output + "/result.txt",
-                    "PASS Q/R/E 개별 이미지 연결, 통합 배경 숨김, 슬롯 108x150 / 아이콘 84x84 / 검은 배경 96x96 / 중심 (0,-21), 퀵슬롯 Canvas 개별 픽셀 반올림 해제, 프리팹 3개 및 GameScene 저장");
             }
             finally { if (!alreadyLoaded) EditorSceneManager.CloseScene(scene, true); }
         }

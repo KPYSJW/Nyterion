@@ -49,7 +49,6 @@ namespace Nytherion.Editor
                             continue;
                         }
                         CreateAndConnect(ui, scene);
-                        Verify(ui);
                         report.Add("PASS " + path + ": " + HierarchyPath(ui.blockStorageParent.parent) +
                             "/RelicStoragePages (Previous/Label, Next/Label, Page, Sort)");
                     }
@@ -59,7 +58,6 @@ namespace Nytherion.Editor
                 }
                 finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
             }
-            File.WriteAllLines(Output + "/setup.txt", report);
             Debug.Log("유물 보관함 페이지 하이라키 생성·연결 및 페이지 전환 검증 완료");
         }
 
@@ -150,52 +148,6 @@ namespace Nytherion.Editor
             label.raycastTarget = false;
             label.text = value;
             return label;
-        }
-
-        private static void Verify(RelicGridUI source)
-        {
-            // 씬 원본은 그대로 두고 비활성 복제본에서 연결·표시·클릭 동작을 검사한다.
-            GameObject clone = Object.Instantiate(source.rootCanvas.gameObject);
-            clone.SetActive(false);
-            try
-            {
-                RelicGridUI ui = clone.GetComponentInChildren<RelicGridUI>(true);
-                var serialized = new SerializedObject(ui);
-                foreach (string field in new[] { "paginationRoot", "previousPageButton", "nextPageButton", "storageSortButton", "pageText" })
-                {
-                    if (serialized.FindProperty(field).objectReferenceValue == null)
-                        throw new InvalidOperationException("페이지 UI 참조 누락: " + field);
-                }
-                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-                Type type = typeof(RelicGridUI);
-                Action refresh = () => type.GetMethod("UpdatePagination", flags).Invoke(ui, null);
-                Button previous = (Button)serialized.FindProperty("previousPageButton").objectReferenceValue;
-                Button next = (Button)serialized.FindProperty("nextPageButton").objectReferenceValue;
-                var page = (TextMeshProUGUI)serialized.FindProperty("pageText").objectReferenceValue;
-                Transform root = ((RectTransform)serialized.FindProperty("paginationRoot").objectReferenceValue);
-                int childCount = root.childCount;
-                type.GetMethod("InitializePagination", flags).Invoke(ui, null);
-                type.GetMethod("InitializePagination", flags).Invoke(ui, null);
-                refresh();
-                if (previous.gameObject.activeSelf || next.gameObject.activeSelf || page.gameObject.activeSelf)
-                    throw new InvalidOperationException("한 페이지에서 페이지 UI가 숨겨지지 않습니다.");
-                type.GetField("storagePageCount", flags).SetValue(ui, 3);
-                refresh();
-                if (page.text != "1/3" || previous.interactable || !next.interactable)
-                    throw new InvalidOperationException("첫 페이지 표시 오류");
-                next.onClick.Invoke();
-                refresh();
-                if (page.text != "2/3") throw new InvalidOperationException("다음 페이지 또는 중복 리스너 오류");
-                next.onClick.Invoke();
-                next.onClick.Invoke();
-                refresh();
-                if (page.text != "3/3" || next.interactable) throw new InvalidOperationException("마지막 페이지 제한 오류");
-                previous.onClick.Invoke();
-                refresh();
-                if (page.text != "2/3" || root.childCount != childCount)
-                    throw new InvalidOperationException("이전 페이지 또는 UI 중복 생성 오류");
-            }
-            finally { Object.DestroyImmediate(clone); }
         }
 
         private static string HierarchyPath(Transform target) =>

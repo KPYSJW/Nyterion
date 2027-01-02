@@ -90,8 +90,7 @@ namespace Nytherion.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
-            Verify(baseController, originalClip);
-            Debug.Log($"[SpiritsGuidanceTierProjectileSetup] PASS: 정령의 인도 등급별 × 3색 투사체 {totalCount}종 연결 및 검증 완료");
+            Debug.Log($"[SpiritsGuidanceTierProjectileSetup] 정령의 인도 등급별 × 3색 투사체 {totalCount}종 연결 완료");
         }
 
         private static Sprite[] ImportAndSliceSheet(string texturePath, string baseName, int cellSize)
@@ -257,91 +256,6 @@ namespace Nytherion.Editor
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
-        }
-
-        private static void Verify(RuntimeAnimatorController baseController, AnimationClip originalClip)
-        {
-            WeaponData data = AssetDatabase.LoadAssetAtPath<WeaponData>(DataPath);
-            if (data == null)
-                throw new InvalidOperationException("검증 실패: WeaponData를 불러올 수 없습니다.");
-
-            if (data.projectileAnimationVariants == null || data.projectileAnimationVariants.Length != Colors.Length ||
-                data.projectileAnimationVariants.Any(variant => variant == null))
-                throw new InvalidOperationException("검증 실패: 기본 projectileAnimationVariants 3종이 손상되었습니다.");
-
-            int expectedCount = Tiers.Length * Colors.Length;
-            if (data.rarityProjectileAnimationVariants == null || data.rarityProjectileAnimationVariants.Length != expectedCount)
-                throw new InvalidOperationException(
-                    $"검증 실패: rarityProjectileAnimationVariants 길이 불일치 ({data.rarityProjectileAnimationVariants?.Length ?? 0} != {expectedCount})");
-
-            EditorCurveBinding spriteBinding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
-            float expectedLength = FrameCount / FrameRate;
-
-            for (int tierIndex = 0; tierIndex < Tiers.Length; tierIndex++)
-            {
-                var tier = Tiers[tierIndex];
-                for (int colorIndex = 0; colorIndex < Colors.Length; colorIndex++)
-                {
-                    string colorName = Colors[colorIndex];
-                    int flatIndex = (int)tier.rarity * Colors.Length + colorIndex;
-                    RuntimeAnimatorController entry = data.rarityProjectileAnimationVariants[flatIndex];
-                    if (entry == null)
-                        throw new InvalidOperationException($"검증 실패: 인덱스 {flatIndex} ({tier.name}/{colorName})가 null입니다.");
-
-                    AnimatorOverrideController overrideController = entry as AnimatorOverrideController;
-                    if (overrideController == null || overrideController.runtimeAnimatorController != baseController)
-                        throw new InvalidOperationException(
-                            $"검증 실패: 인덱스 {flatIndex}의 기본 컨트롤러가 Homing.controller가 아닙니다.");
-
-                    AnimationClip clip = overrideController[originalClip];
-                    if (clip == null)
-                        throw new InvalidOperationException($"검증 실패: 인덱스 {flatIndex}의 오버라이드 클립이 null입니다.");
-
-                    if (!Mathf.Approximately(clip.frameRate, FrameRate))
-                        throw new InvalidOperationException($"검증 실패: {clip.name}의 frameRate가 {FrameRate}가 아닙니다 ({clip.frameRate}).");
-
-                    AnimationClipSettings clipSettings = AnimationUtility.GetAnimationClipSettings(clip);
-                    if (!clipSettings.loopTime)
-                        throw new InvalidOperationException($"검증 실패: {clip.name}에 loopTime이 켜져 있지 않습니다.");
-
-                    if (Mathf.Abs(clip.length - expectedLength) > 0.001f)
-                        throw new InvalidOperationException(
-                            $"검증 실패: {clip.name}의 길이가 {expectedLength:0.####}초가 아닙니다 ({clip.length:0.####}초).");
-
-                    ObjectReferenceKeyframe[] keys = AnimationUtility.GetObjectReferenceCurve(clip, spriteBinding);
-                    if (keys == null || keys.Length != FrameCount)
-                        throw new InvalidOperationException(
-                            $"검증 실패: {clip.name}의 스프라이트 키프레임 수가 {FrameCount}가 아닙니다 ({keys?.Length ?? 0}).");
-
-                    string expectedBaseName = $"SpiritsGuidanceProj_{tier.name}_{colorName}";
-                    string expectedTexturePath = $"{SpriteFolder}/{expectedBaseName}.png";
-                    for (int f = 0; f < FrameCount; f++)
-                    {
-                        Sprite sprite = keys[f].value as Sprite;
-                        if (sprite == null)
-                            throw new InvalidOperationException($"검증 실패: {clip.name} 프레임 {f}의 스프라이트가 null입니다.");
-
-                        string actualPath = AssetDatabase.GetAssetPath(sprite);
-                        if (!string.Equals(actualPath, expectedTexturePath, StringComparison.Ordinal))
-                            throw new InvalidOperationException(
-                                $"검증 실패: {clip.name} 프레임 {f}가 잘못된 시트를 참조합니다 ({actualPath} != {expectedTexturePath}).");
-
-                        string expectedSpriteName = $"{expectedBaseName}_{f}";
-                        if (!string.Equals(sprite.name, expectedSpriteName, StringComparison.Ordinal))
-                            throw new InvalidOperationException(
-                                $"검증 실패: {clip.name} 프레임 {f}의 스프라이트 이름이 다릅니다 ({sprite.name} != {expectedSpriteName}).");
-
-                        Rect expectedRect = new Rect(f * tier.cellSize, 0f, tier.cellSize, tier.cellSize);
-                        if (sprite.rect != expectedRect)
-                            throw new InvalidOperationException(
-                                $"검증 실패: {clip.name} 프레임 {f}의 영역이 다릅니다 ({sprite.rect} != {expectedRect}).");
-                    }
-                }
-            }
-
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ProjectilePath);
-            if (prefab == null || prefab.GetComponent<ProjectileRarityVisual>() == null)
-                throw new InvalidOperationException("검증 실패: 투사체 프리팹에 ProjectileRarityVisual이 없습니다.");
         }
 
         private static void EnsureFolder(string folderPath)

@@ -84,8 +84,6 @@ namespace Nytherion.Editor
             }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Directory.CreateDirectory("output/blue-slime");
-            File.WriteAllText("output/blue-slime/result.txt", "PASS: " + paths.Length + " assets moved with GUIDs preserved; Frog save ID verified.");
         }
     }
 }

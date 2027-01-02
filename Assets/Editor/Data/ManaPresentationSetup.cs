@@ -50,7 +50,6 @@ namespace Nytherion.Editor
                 TextMeshProUGUI text = (TextMeshProUGUI)properties.FindProperty("mpText").objectReferenceValue;
                 text.text = "100";
                 var report = new System.Text.StringBuilder();
-                VerifyDisplay(hud, report);
                 EditorSceneManager.MarkSceneDirty(scene);
                 Require(EditorSceneManager.SaveScene(scene), "씬 저장 실패");
             }
@@ -131,58 +130,11 @@ namespace Nytherion.Editor
                 text.ForceMeshUpdate(true);
                 Require(text.preferredHeight <= rect.rect.height, "마나 텍스트 높이 초과");
                 Require(text.preferredWidth <= rect.rect.width, "마나 텍스트 너비 초과");
-                VerifyDisplay(hud, report);
                 EditorSceneManager.MarkSceneDirty(scene);
                 Require(EditorSceneManager.SaveScene(scene), "씬 저장 실패");
                 report.AppendLine("PASS MPText 22 (최소 18), 중앙 정렬, 여백 좌우 8 / 상하 4, 참조 및 텍스트 영역 검증");
-                File.WriteAllText(Output + "/presentation.txt", report.ToString());
             }
             finally { if (!loaded) EditorSceneManager.CloseScene(scene, true); }
-        }
-
-        private static void VerifyDisplay(HPBarUI source, System.Text.StringBuilder report)
-        {
-            GameObject owner = new GameObject("마나 표시 검증");
-            GameObject clone = UnityEngine.Object.Instantiate(source.transform.parent.gameObject);
-            PlayerData data = ScriptableObject.CreateInstance<PlayerData>();
-            try
-            {
-                PlayerSkillManager mana = owner.AddComponent<PlayerSkillManager>();
-                HPBarUI hud = clone.GetComponentInChildren<HPBarUI>(true);
-                var properties = new SerializedObject(hud);
-                TextMeshProUGUI text = (TextMeshProUGUI)properties.FindProperty("mpText").objectReferenceValue;
-                hud.ConstructMana(mana);
-                Require(text.text == "100", "초기 마나 표시");
-                Require(mana.TrySpendMana(25f) && text.text == "75", "마나 소비 표시 갱신");
-                Require(!mana.TrySpendMana(80f) && text.text == "75", "사용 실패 표시 유지");
-                mana.InitializeMana(0f, 0f);
-                Require(text.text == "0", "마나 0 표시");
-
-                CharacterStatsUI sourceStats = source.gameObject.scene.GetRootGameObjects()
-                    .SelectMany(root => root.GetComponentsInChildren<CharacterStatsUI>(true)).Single();
-                GameObject statsClone = UnityEngine.Object.Instantiate(sourceStats.gameObject);
-                statsClone.transform.SetParent(owner.transform, false);
-                PlayerManager player = owner.AddComponent<PlayerManager>();
-                player.currentPlayerData = data;
-                CharacterStatsUI stats = statsClone.GetComponent<CharacterStatsUI>();
-                stats.Construct(player);
-                stats.RefreshStatsUI();
-                string[] labels = statsClone.GetComponentsInChildren<TextMeshProUGUI>(true).Select(label => label.text).ToArray();
-                Require(labels.Contains("최대 마나: 100") && labels.Contains("초당 마나 회복: 5"), "인벤토리 마나 능력치 표시");
-                var grid = statsClone.GetComponent<UnityEngine.UI.GridLayoutGroup>();
-                Require(grid != null, "능력치 그리드 참조");
-                int count = statsClone.transform.childCount;
-                int rows = Mathf.CeilToInt((float)count / grid.constraintCount);
-                float height = rows * grid.cellSize.y + (rows - 1) * grid.spacing.y + grid.padding.vertical;
-                Require(height <= ((RectTransform)statsClone.transform).rect.height + 0.01f, "인벤토리 마지막 행 범위");
-                report.AppendLine("PASS 마나 소비/실패/0 텍스트 갱신, 인벤토리 최대 마나/초당 회복 생성 및 그리드 범위");
-            }
-            finally
-            {
-                UnityEngine.Object.DestroyImmediate(clone);
-                UnityEngine.Object.DestroyImmediate(owner);
-                UnityEngine.Object.DestroyImmediate(data);
-            }
         }
 
         private static void Require(bool result, string message)

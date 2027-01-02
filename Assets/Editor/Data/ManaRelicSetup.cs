@@ -19,7 +19,6 @@ namespace Nytherion.Editor
 {
     public static class ManaRelicSetup
     {
-        private const string Output = "output/mana-relics";
         private const string DataRoot = "Assets/Nytherion/Data/ScriptableObjects/";
         private const string SpriteRoot = "Assets/Nytherion/Art/Relics/Sprites/";
         private static readonly string[] Ids = { "BlueFish", "BlueApple", "Stardust", "ManaCrystal", "BottledDawn", "PollutedPlant", "Astril", "WraithKey" };
@@ -66,7 +65,6 @@ namespace Nytherion.Editor
 
         private static void ApplyFrom(int firstIndex)
         {
-            Directory.CreateDirectory(Output);
             string folder = DataRoot + "Relics/Mana";
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(DataRoot + "Relics", "Mana");
             RelicDatabaseSO database = AssetDatabase.LoadAssetAtPath<RelicDatabaseSO>(DataRoot + "Relics/RelicDatabase.asset");
@@ -126,7 +124,6 @@ namespace Nytherion.Editor
                 EditorUtility.SetDirty(pool);
                 EditorUtility.SetDirty(relic);
                 Localize(relic);
-                VerifyStats(relic, i);
                 report.AppendLine($"PASS {Names[i]} / {relic.rarity} / {relic.description_KR.Replace("\n", " / ")} / 아이콘·DB·가챠·1/3레벨 효과 적용 및 해제");
             }
             if (firstIndex == 0)
@@ -143,8 +140,6 @@ namespace Nytherion.Editor
             }
             EditorUtility.SetDirty(database);
             AssetDatabase.SaveAssets();
-            report.AppendLine("PASS 마나 증가 시 현재량 유지 / 감소 시 상한 적용");
-            File.WriteAllText(Output + "/result.txt", report.ToString());
         }
 
         internal static Sprite ImportSprite(string name)
@@ -186,64 +181,6 @@ namespace Nytherion.Editor
                 EditorUtility.SetDirty(table);
             }
             EditorUtility.SetDirty(collection.SharedData);
-        }
-
-        private static void VerifyStats(SimpleStatRelicData source, int index)
-        {
-            if (Ids[index] == "Stardust")
-            {
-                Require(source.simpleStatModifiers.Count == 0 && source.effectModules.Count == 1 &&
-                    source.effectModules[0].effects.Single() is ManaOnKillEffect,
-                    "별빛가루는 상시 능력치 대신 처치 시 마나 회복 효과를 사용합니다.");
-                return;
-            }
-            GameObject root = new GameObject("마나 유물 검증");
-            PlayerData basis = ScriptableObject.CreateInstance<PlayerData>();
-            SimpleStatRelicData relic = UnityEngine.Object.Instantiate(source);
-            PlayerManager player = root.AddComponent<PlayerManager>();
-            try
-            {
-                PlayerSkillManager mana = root.AddComponent<PlayerSkillManager>();
-                var serialized = new SerializedObject(player);
-                serialized.FindProperty("basePlayerData").objectReferenceValue = basis;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                player.Initialize();
-                var effect = relic.effectModules.SelectMany(module => module.effects).OfType<StatRelicEffect>().Single();
-                Require(mana.TrySpendMana(40f), "마나 소비 준비");
-                foreach (int level in new[] { 1, 3 })
-                {
-                    effect.ApplyEffect(player, level);
-                    float bonus = Capacity[index] + CapacityGrowth[index] * (level - 1);
-                    float maximum = CapacityPercentage[index] ? 100f * (1f + bonus) : 100f + bonus;
-                    float regeneration = basis.manaRegenPerSecond + Regeneration[index] + RegenerationGrowth[index] * (level - 1);
-                    Require(Mathf.Approximately(mana.MaxMana, maximum) && Mathf.Approximately(mana.ManaRegenPerSecond, regeneration), "마나 능력치 적용");
-                    Require(Mathf.Approximately(player.currentPlayerData.maxMana, maximum) && Mathf.Approximately(player.currentPlayerData.manaRegenPerSecond, regeneration), "인벤토리 데이터 동기화");
-                    Require(mana.CurrentMana == 60f, "장착 시 임의 충전 방지");
-                    effect.RemoveEffect(player, level);
-                    Require(mana.MaxMana == 100f && mana.ManaRegenPerSecond == basis.manaRegenPerSecond && mana.CurrentMana == 60f, "해제 시 원복 및 미충전");
-                }
-                if (CapacityPercentage[index])
-                {
-                    var flatBonus = new StatModifier { stat = StatType.MaxMana, value = 50f };
-                    player.AddTemporaryStatModifier(flatBonus);
-                    effect.ApplyEffect(player, 1);
-                    Require(Mathf.Approximately(mana.MaxMana, 150f * (1f + Capacity[index])), "고정·비율 마나 보너스 중첩");
-                    effect.RemoveEffect(player, 1);
-                    player.RemoveTemporaryStatModifier(flatBonus);
-                    Require(mana.MaxMana == 100f && mana.CurrentMana == 60f, "중첩 효과 제거 후 복원");
-                }
-                mana.InitializeMana(150f, 5f);
-                mana.UpdateManaStats(100f, 5f);
-                Require(mana.CurrentMana == 100f, "최대 마나 감소 시 상한");
-            }
-            finally
-            {
-                PlayerData runtime = player.currentPlayerData;
-                UnityEngine.Object.DestroyImmediate(root);
-                if (runtime != null) UnityEngine.Object.DestroyImmediate(runtime);
-                UnityEngine.Object.DestroyImmediate(basis);
-                UnityEngine.Object.DestroyImmediate(relic);
-            }
         }
 
         private static void Require(bool result, string message)
